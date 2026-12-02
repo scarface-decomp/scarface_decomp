@@ -31,7 +31,7 @@ by machine.
 
 | | PC `Scarface.exe` 1.00.2 | Xbox `default.xbe` | Both |
 | :--- | ---: | ---: | ---: |
-| Verified functions | **10,973** | 13,170 | 24,143 |
+| Verified functions | **10,973** | 13,172 | 24,145 |
 
 Plus 11,748 in the April 2006 Xbox prototype (`game.xbe`), unreleased code, counted on its own.
 

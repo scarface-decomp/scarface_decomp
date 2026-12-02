@@ -1,8 +1,8 @@
 // ============================================================================
-// SCARFACE: THE WORLD IS YOURS — Retail Xbox default.xbe, engine/GlobalFunctions.cpp (8353 verified)
+// SCARFACE: THE WORLD IS YOURS — Retail Xbox default.xbe, engine/GlobalFunctions.cpp (8354 verified)
 // GENERATED from reports/verified_registry.json by portal/tools/registry_outputs.py. Do not edit.
-// PROGRESS: 8,353 of 15,586 functions matched (53.59%). NOT COMPLETE YET.
-// The 7,233 still to do are listed in their place in Original_Binary_Order_Xbox.cpp as "// [TODO] address name (size)"
+// PROGRESS: 8,354 of 15,586 functions matched (53.60%). NOT COMPLETE YET.
+// The 7,232 still to do are listed in their place in Original_Binary_Order_Xbox.cpp as "// [TODO] address name (size)"
 // lines, so you can see what is missing and where; matched ones are the C++ itself.
 // Every [VERIFIED] block compiled byte-for-byte with Microsoft (R) 32-bit C/C++ Optimizing Compiler Version 13.10.3052 for 80x86.
 // Blocks marked 'excerpt' are cut from the named source file and are built from that file;
@@ -156801,6 +156801,74 @@ Class_00223BB0* Class_00223BB0::sub_00223BB0(int a1, int a2, int a3)
 
 void __stdcall sub_00223C10(int a1, int a2, int a3)
 {
+}
+
+// ============================================================================
+// [VERIFIED] sub_00223C20 (0x00223C20, 144 B)
+// By: zillithegreat | Flags: /O2 /Ot /Oy /G6 /Gd /GR /Zp4
+// ============================================================================
+// sub_00223C20 (0x00223C20, 144 bytes)
+// Starter code written from the disassembly. Names and types are guesses; rename and
+// retype them as you work it out. Calls and globals already use their real addresses.
+
+struct Object
+{
+    void sub_00120220();
+};
+
+extern "C" char DAT_003D1C38[];
+extern "C" void __cdecl sub_000E9AE0(void);
+extern "C" void __cdecl sub_000F0D20(void);
+extern "C" void __cdecl sub_001096D0(void);
+extern "C" void __cdecl sub_0010C440(int);
+extern "C" void __cdecl sub_0010FC30(void);
+extern "C" void __cdecl sub_001151F0(void);
+extern "C" void __cdecl sub_00117080(void);
+extern "C" void __cdecl sub_0011AA60(int);
+extern "C" void __cdecl sub_0011D7D0(int);
+extern "C" void __cdecl sub_0011E1F0(void);
+extern "C" int __stdcall sub_001203F0(int);
+extern "C" void __cdecl sub_00125390(void);
+extern "C" void __cdecl sub_00128840(void);
+extern "C" void __cdecl sub_0012D960(int);
+extern "C" void __cdecl sub_0012F720(void);
+extern "C" void __cdecl sub_00145720(int);
+extern "C" void __cdecl sub_00149C60(int);
+extern "C" void __cdecl sub_00149E20(int);
+extern "C" void __cdecl sub_0014A050(int);
+extern "C" void __cdecl sub_001C80A0(void);
+
+class Class_00223C20
+{
+public:
+    Class_00223C20* sub_00223C20();
+    int m_Field00; // +0x00
+};
+
+Class_00223C20* Class_00223C20::sub_00223C20()
+{
+    m_Field00 = (int)DAT_003D1C38;
+    sub_0011AA60(10);
+    sub_00149E20(10);
+    sub_00149C60(10);
+    sub_0014A050(10);
+    sub_0010C440(10);
+    sub_0012D960(10);
+    sub_0011D7D0(10);
+    sub_0011E1F0();
+    sub_0012F720();
+    sub_001151F0();
+    sub_001C80A0();
+    ((Object*)sub_001203F0(10))->sub_00120220();
+    sub_001096D0();
+    sub_00128840();
+    sub_0010FC30();
+    sub_00125390();
+    sub_000E9AE0();
+    sub_00117080();
+    sub_000F0D20();
+    sub_00145720(10);
+    return this;
 }
 
 // ============================================================================

@@ -639067,6 +639067,36 @@
       "note": "",
       "what": "Script command MGM_VisibilityAddSphere: returns 0x220060 of argument 1 as a number, 2 as a vector (by value) and 3, 4 as floats.",
       "what_how": "human"
+    },
+    "xb:0x00223C20": {
+      "bin": "xb",
+      "va": "0x00223C20",
+      "size": 144,
+      "symbol": "sub_00223C20",
+      "match": "sub_00223C20",
+      "flags": "/O2 /Ot /Oy /G6 /Gd /GR /Zp4",
+      "source": "portal",
+      "verified_by": "zillithegreat",
+      "tool_used": "gemini-3.8-flash",
+      "verified_at": "2026-12-01 20:45:13",
+      "compiler": "13.10.3052",
+      "code": "// sub_00223C20 (0x00223C20, 144 bytes)\n// Starter code written from the disassembly. Names and types are guesses; rename and\n// retype them as you work it out. Calls and globals already use their real addresses.\n\nstruct Object\n{\n    void sub_00120220();\n};\n\nextern \"C\" char DAT_003D1C38[];\nextern \"C\" void __cdecl sub_000E9AE0(void);\nextern \"C\" void __cdecl sub_000F0D20(void);\nextern \"C\" void __cdecl sub_001096D0(void);\nextern \"C\" void __cdecl sub_0010C440(int);\nextern \"C\" void __cdecl sub_0010FC30(void);\nextern \"C\" void __cdecl sub_001151F0(void);\nextern \"C\" void __cdecl sub_00117080(void);\nextern \"C\" void __cdecl sub_0011AA60(int);\nextern \"C\" void __cdecl sub_0011D7D0(int);\nextern \"C\" void __cdecl sub_0011E1F0(void);\nextern \"C\" int __stdcall sub_001203F0(int);\nextern \"C\" void __cdecl sub_00125390(void);\nextern \"C\" void __cdecl sub_00128840(void);\nextern \"C\" void __cdecl sub_0012D960(int);\nextern \"C\" void __cdecl sub_0012F720(void);\nextern \"C\" void __cdecl sub_00145720(int);\nextern \"C\" void __cdecl sub_00149C60(int);\nextern \"C\" void __cdecl sub_00149E20(int);\nextern \"C\" void __cdecl sub_0014A050(int);\nextern \"C\" void __cdecl sub_001C80A0(void);\n\nclass Class_00223C20\n{\npublic:\n    Class_00223C20* sub_00223C20();\n    int m_Field00; // +0x00\n};\n\nClass_00223C20* Class_00223C20::sub_00223C20()\n{\n    m_Field00 = (int)DAT_003D1C38;\n    sub_0011AA60(10);\n    sub_00149E20(10);\n    sub_00149C60(10);\n    sub_0014A050(10);\n    sub_0010C440(10);\n    sub_0012D960(10);\n    sub_0011D7D0(10);\n    sub_0011E1F0();\n    sub_0012F720();\n    sub_001151F0();\n    sub_001C80A0();\n    ((Object*)sub_001203F0(10))->sub_00120220();\n    sub_001096D0();\n    sub_00128840();\n    sub_0010FC30();\n    sub_00125390();\n    sub_000E9AE0();\n    sub_00117080();\n    sub_000F0D20();\n    sub_00145720(10);\n    return this;\n}",
+      "note": ""
+    },
+    "xb:0x00155DA0": {
+      "bin": "xb",
+      "va": "0x00155DA0",
+      "size": 175,
+      "symbol": "GenericCharacterCamera::vfunc_39",
+      "match": "vfunc_39@GenericCharacterCamera@@|vfunc_39@GenericCharacterCamera@",
+      "flags": "/O2 /Ot /Oy /G6 /Gd /GR /Zp4",
+      "source": "portal",
+      "verified_by": "zillithegreat",
+      "tool_used": "gemini-3.8-flash",
+      "verified_at": "2026-12-01 20:47:25",
+      "compiler": "13.10.3052",
+      "code": "// GenericCharacterCamera::vfunc_39 (0x00155DA0, 175 bytes)\n// Starter code written from the disassembly. Names and types are guesses; rename and\n// retype them as you work it out. Calls and globals already use their real addresses.\n\nstruct Field28C\n{\n    void sub_00098B90(int);\n};\n\nextern \"C\" char DAT_004195CC[];\nextern \"C\" char DAT_00419D60[];\nextern \"C\" int __cdecl sub_0002AC90(int);\nextern \"C\" int __cdecl sub_002FC034(int, int, int, int, int);\n\nclass GenericCharacterCamera\n{\npublic:\n    virtual void vfunc_00();\n    virtual void vfunc_01();\n    virtual void vfunc_02();\n    virtual void vfunc_03();\n    virtual void vfunc_04();\n    virtual void vfunc_05();\n    virtual void vfunc_06();\n    virtual void vfunc_07();\n    virtual void vfunc_08();\n    virtual void vfunc_09();\n    virtual void vfunc_10();\n    virtual void vfunc_11();\n    virtual void vfunc_12();\n    virtual void vfunc_13();\n    virtual void vfunc_14();\n    virtual void vfunc_15();\n    virtual void vfunc_16();\n    virtual void vfunc_17();\n    virtual void vfunc_18();\n    virtual void vfunc_19();\n    virtual void vfunc_20();\n    virtual void vfunc_21();\n    virtual void vfunc_22();\n    virtual void vfunc_23();\n    virtual void vfunc_24();\n    virtual void vfunc_25();\n    virtual void vfunc_26();\n    virtual void vfunc_27();\n    virtual void vfunc_28();\n    virtual void vfunc_29();\n    virtual void vfunc_30();\n    virtual void vfunc_31();\n    virtual void vfunc_32();\n    virtual void vfunc_33();\n    virtual void vfunc_34();\n    virtual void vfunc_35();\n    virtual void vfunc_36();\n    virtual void vfunc_37();\n    virtual void vfunc_38();\n    virtual void vfunc_39(int a1);\n    char m_pad04[0xC];\n    int m_Field10; // +0x10\n    char m_pad14[0x221];\n    bool m_Field235; // +0x235\n    char m_pad236[0x1];\n    bool m_Field237; // +0x237\n    int m_Field238; // +0x238\n    int m_Field23C; // +0x23C\n    int m_Field240; // +0x240\n    char m_pad244[0x44];\n    int m_Field288; // +0x288\n    Field28C m_Field28C; // +0x28C\n    char m_pad28D[0x16];\n    bool m_Field2A3; // +0x2A3\n};\n\nvoid GenericCharacterCamera::vfunc_39(int a1)\n{\n    int t1, t5;\n\n    t1 = sub_0002AC90(a1);\n    if (t1) {\n        if (a1 == m_Field10) goto L_4C;\n        if (!sub_002FC034(t1, 0, (int)DAT_004195CC, (int)DAT_00419D60, 0)) goto L_4C;\n        m_Field288 = a1;\n        m_Field28C.sub_00098B90(t1);\n        goto L_56;\n    }\nL_4C:\n    m_Field288 = 0;\nL_56:\n    t5 = sub_0002AC90(*(int*)((char*)this + 0x28C));\n    if (!m_Field237) {\n        if (!t5) goto L_A2;\n        m_Field235 = true;\n        m_Field238 = *(int*)(t5 + 84);\n        m_Field23C = *(int*)(t5 + 88);\n        m_Field240 = *(int*)(t5 + 92);\n        { bool* q = &m_Field2A3; *q = true; }\n        return;\n    }\nL_A2:\n    m_Field2A3 = true;\n}",
+      "note": ""
     }
   },
   "reset": {

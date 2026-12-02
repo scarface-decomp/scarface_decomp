@@ -1,5 +1,21 @@
 [
   {
+    "time": "2026-12-01 20:47:42",
+    "user": "zillithegreat",
+    "action": "VERIFIED",
+    "symbol": "GenericCharacterCamera::vfunc_39",
+    "va": "0x00155DA0",
+    "bytes": "175/175 B"
+  },
+  {
+    "time": "2026-12-01 20:45:30",
+    "user": "zillithegreat",
+    "action": "VERIFIED",
+    "symbol": "sub_00223C20",
+    "va": "0x00223C20",
+    "bytes": "144/144 B"
+  },
+  {
     "time": "2026-12-01 19:24:26",
     "user": "RRutherrfordd (Founder)",
     "action": "VERIFIED",
@@ -1982,21 +1998,5 @@
     "symbol": "sub_00615800",
     "va": "PC 0x00615800",
     "bytes": "62/62 B"
-  },
-  {
-    "time": "2026-12-01 19:17:24",
-    "user": "RRutherrfordd (Founder)",
-    "action": "VERIFIED",
-    "symbol": "sub_00614C20",
-    "va": "PC 0x00614C20",
-    "bytes": "72/72 B"
-  },
-  {
-    "time": "2026-12-01 19:17:23",
-    "user": "RRutherrfordd (Founder)",
-    "action": "VERIFIED",
-    "symbol": "sub_00613410",
-    "va": "PC 0x00613410",
-    "bytes": "53/53 B"
   }
 ]

@@ -1,14 +1,14 @@
 {
   "schema": "scarface_progress_v1",
-  "updated_at": "2026-12-01 19:24:26",
+  "updated_at": "2026-12-01 20:47:25",
   "compiler": "Microsoft (R) 32-bit C/C++ Optimizing Compiler Version 13.10.3052 for 80x86",
   "verified": {
     "pc": 10973,
-    "xb": 13170,
+    "xb": 13172,
     "proto": 11748,
     "ps2": 3793,
-    "total": 24143,
-    "bytes": 1059693,
+    "total": 24145,
+    "bytes": 1060012,
     "ps2_bytes": 36032,
     "stubs": 2217
   },
@@ -22,9 +22,9 @@
   "source": {
     "member_functions": {
       "pc": 4395,
-      "xb": 4817,
+      "xb": 4818,
       "proto": 4520,
-      "total": 9212
+      "total": 9213
     },
     "shared_class": {
       "pc": 159,
@@ -58,28 +58,29 @@
     "10-19 B": 4063,
     "20-39 B": 9084,
     "40-79 B": 5210,
-    "80+ B": 2120
+    "80+ B": 2122
   },
   "contributors": {
     "RRutherrfordd (Founder)": 33343,
     "NoahBPeterson": 6198,
     "lemiur": 122,
-    "RRutherrford (Founder)": 21
+    "RRutherrford (Founder)": 21,
+    "zillithegreat": 2
   },
   "unattributed": 0,
   "queue": {
     "pc": 12897,
-    "xb": 9178,
+    "xb": 9176,
     "proto": 10086,
     "ps2": 20504,
-    "total": 22075,
+    "total": 22073,
     "tiers": {
       "TIER_1_QUICK": 348,
       "TIER_2_SMALL": 1884,
       "TIER_3_MEDIUM": 4395,
-      "TIER_4_LARGE": 15448
+      "TIER_4_LARGE": 15446
     },
-    "bytes": 5039877,
+    "bytes": 5039558,
     "stubs": 92
   },
   "good_first": [
@@ -93,20 +94,20 @@
       "kind": "group"
     },
     {
-      "id": "xb_0016FE60",
-      "bin": "xb",
-      "va": "0x0016FE60",
-      "symbol": "sub_0016FE60",
-      "size": 8,
-      "why": "matching it also matches its 3 look-alikes",
-      "kind": "group"
-    },
-    {
       "id": "xb_002FD289",
       "bin": "xb",
       "va": "0x002FD289",
       "symbol": "sub_002FD289",
       "size": 8,
+      "why": "matching it also matches its 3 look-alikes",
+      "kind": "group"
+    },
+    {
+      "id": "xb_0015C6C0",
+      "bin": "xb",
+      "va": "0x0015C6C0",
+      "symbol": "sub_0015C6C0",
+      "size": 10,
       "why": "matching it also matches its 3 look-alikes",
       "kind": "group"
     },
@@ -138,24 +139,6 @@
       "kind": "named"
     },
     {
-      "id": "xb_002E0600",
-      "bin": "xb",
-      "va": "0x002E0600",
-      "symbol": "sub_002E0600",
-      "size": 9,
-      "why": "matching it also matches its 3 look-alikes",
-      "kind": "group"
-    },
-    {
-      "id": "xb_0015C6C0",
-      "bin": "xb",
-      "va": "0x0015C6C0",
-      "symbol": "sub_0015C6C0",
-      "size": 10,
-      "why": "matching it also matches its 3 look-alikes",
-      "kind": "group"
-    },
-    {
       "id": "xb_002FE371",
       "bin": "xb",
       "va": "0x002FE371",
@@ -165,12 +148,30 @@
       "kind": "group"
     },
     {
-      "id": "xb_002E2EE0",
+      "id": "xb_00070CE0",
       "bin": "xb",
-      "va": "0x002E2EE0",
-      "symbol": "sub_002E2EE0",
-      "size": 16,
-      "why": "matching it also matches its 2 look-alikes",
+      "va": "0x00070CE0",
+      "symbol": "sub_00070CE0",
+      "size": 21,
+      "why": "matching it also matches its 5 look-alikes",
+      "kind": "group"
+    },
+    {
+      "id": "xb_002FF7B0",
+      "bin": "xb",
+      "va": "0x002FF7B0",
+      "symbol": "sub_002FF7B0",
+      "size": 24,
+      "why": "matching it also matches its 3 look-alikes",
+      "kind": "group"
+    },
+    {
+      "id": "xb_001254D0",
+      "bin": "xb",
+      "va": "0x001254D0",
+      "symbol": "AITask_DealerWarnTony::vfunc_49",
+      "size": 25,
+      "why": "matching it also matches its 3 look-alikes",
       "kind": "group"
     }
   ],
