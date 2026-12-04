@@ -1,0 +1,19 @@
+// bin: xb
+// va: 0x000CECF0
+// what: Releases and frees the given object when it is set and its first byte is not zero.
+// how: lifted from the Xbox machine code by c2scope's il2c_lift (cl 13.10.3052) and made readable by its tidy64; calls and globals renamed to sub_/DAT_; checked by the compiler
+// tool: c2scope il2c_lift + tidy64 (programs, no AI); what line by claude-opus-5-5
+
+extern "C" int __cdecl sub_00027600(...);
+extern "C" void __cdecl sub_0006FC30(...);
+
+extern "C" void __cdecl sub_000CECF0(int obj)
+{
+    if (obj != 0) {
+        if (*(unsigned char*)obj != 0) {
+            sub_0006FC30((unsigned int)1, (unsigned int)obj);
+            sub_00027600((unsigned int)obj);
+        }
+    }
+    return;
+}
