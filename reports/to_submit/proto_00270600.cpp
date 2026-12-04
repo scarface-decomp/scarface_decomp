@@ -1,0 +1,17 @@
+// bin: proto
+// va: 0x00270600
+// what: Creates a new 132-byte object of one kind from the given argument, or returns null if out of memory.
+// how: lifted from the prototype Xbox machine code by c2scope's il2c_lift (cl 13.10.3052) and made readable by its tidy64; calls and globals renamed to sub_/DAT_; checked by the compiler
+// tool: c2scope il2c_lift + tidy64 (programs, no AI); what line by claude-opus-5-5
+
+extern "C" int __cdecl sub_00025120(...);
+struct C_002875f0 { int sub_002875F0(unsigned int); };
+
+extern "C" int __cdecl sub_00270600(int value)
+{
+    int ptr = (int)sub_00025120((unsigned int)132);
+    if (ptr != 0) {
+        return (int)((C_002875f0*)ptr)->sub_002875F0((unsigned int)value);
+    }
+    return 0;
+}
