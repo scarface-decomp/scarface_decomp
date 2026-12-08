@@ -1820,11 +1820,8 @@ class Lifter:
                 if isinstance(e, Field) and e.kind in ("ushort", "uchar") and e.off in self.fields \
                         and self.fields[e.off].get("kind") == e.kind:
                     e.kind = self.fields[e.off]["kind"] = {"ushort": "short", "uchar": "char"}[e.kind]
-        if uns and isinstance(b, Num) and b.v == 0:
-            if o == ">":
-                return Cmp("!=", a, b)
-            if o == "<=":
-                return Cmp("==", a, b)
+        # An unsigned `> 0` / `<= 0` (test eax, eax; ja / jbe) stays one: the compiler writes `!= 0` as
+        # jne / je, so the source had `n > 0` with n unsigned (a count, a size).
         return Cmp(o, a, b, uns and o not in ("==", "!="))
 
     def fpu_cond(self, op: str, mask: int, fsw: "FSW") -> Optional[E]:
@@ -1852,7 +1849,7 @@ class Lifter:
         """The pushed arguments (first argument first) and whether the caller pops them (cdecl)."""
         i = self.i
         nxt = None
-        for k in range(i + 1, min(i + 5, len(self.insns))):
+        for k in range(i + 1, min(i + 48, len(self.insns))):   # the clean-up can come after other work
             y = self.insns[k]
             if y.off in getattr(self, "targets", ()):
                 break
@@ -2245,6 +2242,28 @@ def structure(stmts: List[S]) -> List[S]:
     return stmts
 
 
+def merge_store_returns(stmts: List[S], cx) -> List[S]:
+    """`if (c) { ...; G = t; return t; } G = 0; return 0;` becomes `if (c) { ... } else { t = 0; } G = t;
+    return t;`: two returns that store and return the same thing are one store in the source (a
+    `Create()` that keeps what it made in a global). Written as two, the 0 is stored as a constant
+    (`mov [G], 0`) instead of through eax (`xor eax, eax; mov [G], eax`)."""
+    for i in range(len(stmts) - 2):
+        blk, st, ret = stmts[i], stmts[i + 1], stmts[i + 2]
+        if not (isinstance(blk, SBlock) and blk.kind == "if" and not blk.other and len(blk.body) >= 2
+                and isinstance(st, SAssign) and st.op == "=" and isinstance(ret, SRet) and ret.fval is None):
+            continue
+        st1, ret1 = blk.body[-2], blk.body[-1]
+        if not (isinstance(st1, SAssign) and st1.op == "=" and isinstance(ret1, SRet) and ret1.fval is None
+                and isinstance(ret1.val, Temp) and ret1.val is st1.rhs and not ret1.val.d.inline):
+            continue
+        if not (_same(cx, st1.lhs, st.lhs) and ret.val is not None and _same(cx, ret.val, st.rhs)):
+            continue
+        t = ret1.val
+        merged = SBlock("ifelse", blk.cond, blk.body[:-2], [SAssign(t, st.rhs)])
+        return stmts[:i] + [merged, SAssign(st.lhs, t), SRet(t, None)] + stmts[i + 3:]
+    return stmts
+
+
 class Renderer:
     def __init__(self, lf: Lifter):
         self.lf = lf
@@ -2483,6 +2502,7 @@ def render(lf: Lifter, symbol: str, va_label: str, n: int) -> str:
     note_whole(stmts)
     rt, _fl = Renderer(lf).ret_type()
     stmts = structure(stmts)
+    stmts = merge_store_returns(stmts, lf)
     # Fields: lay out the class (offsets are what matter; types are guesses).
     has_vptr = is_method and (lf.has_vptr or bool(lf.struct("@self")["virtuals"]))
     pos = 4 if has_vptr else 0
