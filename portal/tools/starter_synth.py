@@ -2242,6 +2242,19 @@ def structure(stmts: List[S]) -> List[S]:
     return stmts
 
 
+def register_widths(insns) -> Dict[str, int]:
+    """{register: the one width it is written with}, for registers every write of which has the same width.
+    Calls (which change eax, ecx and edx) are not writes here."""
+    seen: Dict[str, Set[int]] = {}
+    for x in insns:
+        if x.mn in ("call", "push", "pop", "cmp", "test") or x.mn.startswith("j") or not x.ops:
+            continue
+        d = x.ops[0]
+        if isinstance(d, Reg) and d.parent not in ("esp", "ebp", "eax"):   # eax: the result's own rules
+            seen.setdefault(d.parent, set()).add(d.size)
+    return {r: next(iter(w)) for r, w in seen.items() if len(w) == 1}
+
+
 def merge_store_returns(stmts: List[S], cx) -> List[S]:
     """`if (c) { ...; G = t; return t; } G = 0; return 0;` becomes `if (c) { ... } else { t = 0; } G = t;
     return t;`: two returns that store and return the same thing are one store in the source (a
@@ -2300,6 +2313,27 @@ class Renderer:
                     v.d.value.callee.ret_hint = "bool"
             ts = {v.t(lf) for v in vals if not (isinstance(v, Num) and v.v == 0)}
             others = {v.t(lf) for v in vals if not isinstance(v, Num)}
+        if lf.ret_width == 1 and ones and any(isinstance(v, Var) and v.name == "r_eax" for v in vals) \
+                and others <= {"int", "bool"}:
+            # al is the result and it is kept in a register across blocks: a bool all the way, and a call
+            # whose result is passed on returns a bool too (`mov al, 1` / `xor al, al`, not eax)
+            sets: List[SAssign] = []
+
+            def find(ss):
+                for st in ss:
+                    if isinstance(st, SAssign) and isinstance(st.lhs, Var) and st.lhs.name == "r_eax":
+                        sets.append(st)
+                    if isinstance(st, SBlock):
+                        find(st.body)
+                        find(st.other)
+            find(lf.stmts)
+            calls = [st for st in sets if st.op == "=" and isinstance(st.rhs, Temp) and isinstance(st.rhs.d.value, Call)]
+            flags = [st for st in sets if st.op == "=" and isinstance(st.rhs, Num) and st.rhs.v in (0, 1)]
+            if sets and len(calls) + len(flags) == len(sets):     # eax holds nothing but the result
+                lf.eax_bool = True
+                for st in calls:
+                    st.rhs.d.value.callee.ret_hint = "bool"
+                return "bool", False
         if lf.ret_width == 4 and vals and all(isinstance(v, Cmp) for v in vals):
             for v in vals:                                       # xor eax, eax; setcc al: an int, 0 or 1
                 v.explicit = True
@@ -2658,8 +2692,13 @@ def render_body(lf: Lifter, stmts: List[S], rt: str) -> List[str]:
 
     for name in sorted(lf.locals):
         add_decl(lf.locals[name], name)
+    narrow = register_widths(lf.insns)
     for r in sorted(lf.vars):
-        add_decl("int", "r_" + r)
+        # a register only ever written 16 or 8 bits wide (mov bx, [esi+0x110]) held a short or a char
+        if r == "eax" and getattr(lf, "eax_bool", False):
+            add_decl("bool", "r_eax")
+            continue
+        add_decl({2: "ushort", 1: "uchar"}.get(narrow.get(r, 4), "int"), "r_" + r)
 
     def collect_defs(ss):
         for s in ss:
