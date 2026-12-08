@@ -65,6 +65,18 @@ CREATE = re.compile(r"(?P<alloc>sub_[0-9A-F]{8})\((?P<size>0x[0-9A-Fa-f]+|\d+)\b
                     r"if \(\w+\)\s*\{?\s*return\b[^;]*sub_[0-9A-F]{8}\(")
 
 
+
+def separate_destructors(b: str) -> set:
+    """Classes of build b whose destructor is a function of its own, called by the scalar deleting destructor
+    (reports/class_map_pc.json, from portal/tools/class_map.py; PC only)."""
+    if b != "pc":
+        return set()
+    try:
+        rows = json.loads((ROOT / "reports" / "class_map_pc.json").read_text(encoding="utf-8"))["functions"]
+    except (OSError, ValueError, KeyError):
+        return set()
+    return {r[1] for r in rows if r[2] == "destructor"}
+
 def body(entry: dict) -> str:
     """The text of the function itself: from the line that defines it to the end."""
     code, sym = entry.get("code", ""), entry.get("symbol", "")
@@ -132,9 +144,17 @@ def find(entries: Dict[str, dict], imgs: dict = None) -> Dict[str, Tuple[str, st
             m, s = FREE_TAIL.search(t), SYMBOL.match(mine[k].get("symbol", ""))
             if m and s and m.group("free") in frees:
                 dtors[s.group("cls")].append((k, m.group("free")))
+        separate = separate_destructors(b)
         for cls, found in dtors.items():
             if len(found) == 1:
                 k, free = found[0]
+                if cls in separate:
+                    # the class's own destructor is a function of its own, which this one calls first: this is
+                    # the compiler's scalar deleting destructor, and ~cls is that other function
+                    out[k] = (f"{cls}::ScalarDeletingDestructor",
+                              f"Scalar deleting destructor: it calls {cls}'s destructor, then ends `if (a1 & 1) "
+                              f"{free}(this); return this;` ({free} is the game's operator delete).")
+                    continue
                 out[k] = (f"{cls}::~{short(cls)}",
                           f"Deleting destructor: it ends `if (a1 & 1) {free}(this); return this;` ({free} is "
                           f"called that way by {sum(1 for t in texts.values() if f'{free}((int)this)' in t)} "

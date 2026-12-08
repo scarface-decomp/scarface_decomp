@@ -52,3 +52,15 @@ def test_the_projects_function_list(tmp_path):
     p.write_text("// x\n// [TODO] 0x00011000 sub_00011000 (81 B)\n// [VERIFIED] sub_000114F0 (0x000114F0, 11 B)\n"
                  "// [VERIFIED] Thing::Do (0x00011500, 6 B)\n")
     assert P.listed(p) == {0x11000: (81, False), 0x114F0: (11, True), 0x11500: (6, True)}
+
+
+def test_listed_reads_named_verified_lines(tmp_path):
+    """A verified function with a name is listed as `sub_X = Name (0x..., n B)`, and a name can hold spaces
+    (`operator new`): every form of the line is read, or the function drops out of the pairing."""
+    f = tmp_path / "Original_Binary_Order_PC_1002.cpp"
+    f.write_text("// [TODO] 0x00401010 sub_00401010 (371 B)\n"
+                 "// [VERIFIED] sub_00401000 (0x00401000, 5 B)\n"
+                 "// [VERIFIED] sub_00401200 = Pose::Pose (0x00401200, 17 B)\n"
+                 "// [VERIFIED] sub_00401300 = Foo::operator new (0x00401300, 9 B)\n", encoding="utf-8")
+    got = P.listed(f)
+    assert got == {0x00401010: (371, False), 0x00401000: (5, True), 0x00401200: (17, True), 0x00401300: (9, True)}

@@ -71,9 +71,11 @@ the work that needs neither: **writing descriptions** (below).
 - `packet` prints `hint:` lines when the function's own instructions say how its source was written
   (an 8-byte-aligned local, double `sqrt()` next to SSE code); `docs/METHODOLOGY.md` section 5 explains them.
 - `packet` prints a `lead:` line when published research ties a function with no class of its own to one
-  (`reports/class_hints_pc.json` for 11,237 PC functions, straight from scarface-p3d's coverage table;
-  `reports/class_hints_xb.json` for the archived Xbox ones, through the PC twin). It says how
-  the tie was made. "Everything that calls it is a method of that class" often means a helper, not a member:
+  (`reports/class_hints_pc.json` for 10,512 PC functions with no class in their name yet; 7,036 from the
+  project's own class map, `portal/tools/class_map.py`, read from the game's run-time type information,
+  virtual tables, constructors and callers, and the rest from scarface-p3d's coverage table, which agrees
+  with the game's own reading for 87% of the functions both cover; `reports/class_hints_xb.json` for the
+  archived Xbox ones, through the PC twin). It says how the tie was made. "Everything that calls it is a method of that class" often means a helper, not a member:
   check a lead against the code before you use it.
 - A second `lead:` line says what ThirteenAG's Scarface Fusion Fix (MIT) does with the function, where it
   touches it (`reports/fusionfix_leads_xb.json`): the name the fix calls it by, or that the fix hooks or

@@ -121,7 +121,9 @@ authors are credited in the commit history. Thank you.
   its table of which class each belongs to (`re/coverage_funcs.txt`). The list is how the whole PC game was
   paired with the Xbox one (`reports/pairing_xb_pc_study.json`, 6,069 pairs), and the table gives 1,943 Xbox
   functions that had no class a lead to one (`reports/class_hints_xb.json`); since 8 December 2026 the same table
-  gives 11,237 PC functions with no class a lead (`reports/class_hints_pc.json`), and its hand-given names gave
+  gave 11,237 PC functions with no class a lead (`reports/class_hints_pc.json`; the same day the project's own class
+  map, `portal/tools/class_map.py`, took over where the game's type information decides, and the table agrees with it
+  for 9,093 of the 10,404 functions both cover; 3,476 leads still come from the table alone), and its hand-given names gave
   149 PC constructors and virtual functions a name, each with its class checked against the game's run-time type
   information (`reports/names.json`, `by` naming scarface-p3d), and an audit against that type information corrected
   nine earlier names and withdrew three (most of them `hnr-src-2003` names from masked-address matches). Where the project already knew
