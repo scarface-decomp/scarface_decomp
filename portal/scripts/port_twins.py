@@ -248,11 +248,13 @@ def port(entry: dict, a_img, b_img, a_va: int, b_va: int, size: int, known_a: di
 
 def locate(entry: dict, a_va: int, b_img, lo: int, blob: bytes, known_a: dict, known_b: dict, to_bin: str,
            flags_for, starts: Dict[int, int], spelling: int = 0,
-           twins: Optional[Dict[int, int]] = None, row: int = 0) -> Tuple[str, Optional[dict]]:
+           twins: Optional[Dict[int, int]] = None, row: int = 0, pick: Optional[int] = None,
+           copies: Optional[list] = None) -> Tuple[str, Optional[dict]]:
     """Find where this verified source compiles to in the other build's code (blob, starting at address lo).
     ('VERIFIED', {code, flags, match, ref, va, size}) or (why not, None). starts: {address: size} of the
     functions known there; a place that is not one of them must look like a start (after padding, on a
-    16-byte line)."""
+    16-byte line). pick: check the copy at that address, when the code is found there (see --copies); copies:
+    a list that gets the addresses of every copy when the code is found more than once."""
     import msvc_verify as MV
     inc = [ROOT / "reconstructed_src" / "include", ROOT / "reconstructed_src"]
     code = entry.get("code") or ""
@@ -293,7 +295,13 @@ def locate(entry: dict, a_va: int, b_img, lo: int, blob: bytes, known_a: dict, k
         i = blob.find(needle, i + 1)
     if not found:
         return "not found in the other build", None
+    if pick is not None:
+        if pick not in found:
+            return "not found at that address", None
+        found = [pick]
     if len(found) > 1:
+        if copies is not None:
+            copies.extend(found)
         # Several identical copies there. The functions this one calls say which copy is its twin: where a
         # callee's own twin is already known (carried over before), the copy must call exactly that one.
         def agrees(va: int) -> int:
@@ -361,6 +369,11 @@ def main(argv=None) -> int:
     ap.add_argument("--out", type=Path, default=ROOT / "reports" / "to_submit")
     ap.add_argument("--dry-run", action="store_true", help="count, write nothing")
     ap.add_argument("--limit", type=int, default=0)
+    ap.add_argument("--copies", action="store_true",
+                    help="with --locate: where the code is found more than once in the other build (identical copies, "
+                         "look-alikes of each other), check every copy that is a listed function on its own and keep each "
+                         "that matches. The source then matches each copy byte for byte; its class names come from the "
+                         "first build's function, so read them as stand-ins")
     ap.add_argument("--pending", action="store_true",
                     help="also carry over matches still waiting in reports/to_submit/ (verified, not recorded yet)")
     args = ap.parse_args(argv)
@@ -427,6 +440,25 @@ def main(argv=None) -> int:
         taken |= {int(p.stem.split("_")[1], 16) for p in args.out.glob(f"{args.b}_*.cpp")}
         sources = {int(k.split(":")[1], 16): e for k, e in reg.items() if k.startswith(args.a + ":")}
         sources.update({va: e for va, e in waiting.items() if va not in sources})
+        # A source already carried over to the second build (its match there says "ported_from" or names it on its
+        # `// unit:` line) is not looked for again: its twin is matched. This skips most of the compiling.
+        carried = set()
+        for k, e in reg.items():
+            if not k.startswith(args.b + ":"):
+                continue
+            pf = str(e.get("ported_from") or "")
+            if pf.startswith(args.a + "_"):
+                try:
+                    carried.add(int(pf.split("_", 1)[1], 16))
+                except ValueError:
+                    pass
+            m = CAME_FROM.search((e.get("code") or "")[:1500])
+            if m and m.group(1) == args.a:
+                carried.add(int(m.group(2), 16))
+        skipped = sum(1 for va in sources if va in carried)
+        sources = {va: e for va, e in sources.items() if va not in carried}
+        if skipped:
+            print(f"{skipped:,} sources skipped: already carried over to the {args.b} build")
         new_starts = []
         # {address in the first build: its twin's address}, from the matches carried over so far: each file
         # in reports/to_submit/ names the function it came from in its `// unit:` line
@@ -438,8 +470,25 @@ def main(argv=None) -> int:
         for n, (a_va, entry) in enumerate(sorted(sources.items())):
             if args.limit and n >= args.limit:
                 break
+            copies: list = []
             why, got = locate(entry, a_va, b_img, lo, blob, known[args.a], known[args.b], args.b, flags_for, listed_sizes,
-                              twins=twins)
+                              twins=twins, copies=copies)
+            if got is None and why == "found more than once in the other build" and args.copies:
+                kept = 0
+                for c_va in sorted(set(copies))[:24]:
+                    if c_va in taken or c_va not in listed_sizes:
+                        continue
+                    w2, g2 = locate(entry, a_va, b_img, lo, blob, known[args.a], known[args.b], args.b, flags_for,
+                                    listed_sizes, twins=twins, pick=c_va)
+                    if g2 is None:
+                        continue
+                    taken.add(g2["va"])
+                    kept += 1
+                    if not args.dry_run:
+                        write(entry, a_va, g2["va"], g2, "same source as")
+                if kept:
+                    done["VERIFIED (one of several copies)"] += kept
+                    continue
             if got is None and why == "not found in the other build" and len(flags_for(args.b, None)) > 1:
                 # the PC game mixes /G6 and /G7 units: the same source under the second row
                 again, got = locate(entry, a_va, b_img, lo, blob, known[args.a], known[args.b], args.b, flags_for,
