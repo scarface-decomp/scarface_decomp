@@ -907,3 +907,14 @@ def test_archived_matches_are_never_pending(S, monkeypatch, tmp_path):
     monkeypatch.setattr(S, "published_keys", lambda base=None: frozenset())
     assert S.pending_keys() == ["pc:0x00401000"]
     assert list(S.make_submission("Bo")["entries"]) == ["pc:0x00401000"]
+
+
+def test_state_sends_source_names_not_their_text(S, monkeypatch, tmp_path):
+    """/api/state is asked for after every match: it names reconstructed_src's files and the page loads a file's
+    text when it is opened (/api/source). With the text, the answer came to 23 MB and took seconds."""
+    (tmp_path / "pc").mkdir()
+    (tmp_path / "pc" / "a.cpp").write_text("int a() { return 1; }\n", encoding="utf-8")
+    (tmp_path / "b.h").write_text("int b();\n", encoding="utf-8")
+    monkeypatch.setattr(S, "RECON_DIR", tmp_path)
+    assert S.list_sources(names_only=True) == {"b.h": "", "pc/a.cpp": ""}
+    assert S.list_sources()["pc/a.cpp"].startswith("int a()")

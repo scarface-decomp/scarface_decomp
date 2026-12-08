@@ -3081,10 +3081,16 @@ def script_list_payload(selected: str = "") -> dict:
     return out
 
 
-def list_sources(full: bool = False) -> Dict[str, str]:
+def list_sources(full: bool = False, names_only: bool = False) -> Dict[str, str]:
+    """reconstructed_src's files. names_only: {name: ""} for /api/state, which the page asks for after every match:
+    the files' text came to 23 MB and seconds of reading each time, and the page loads a file's text by itself
+    (/api/source) when it is opened."""
     out = {}
     for p in sorted(list(RECON_DIR.rglob("*.cpp")) + list(RECON_DIR.rglob("*.h")) + list(RECON_DIR.rglob("*.hpp"))):
         rel = str(p.relative_to(RECON_DIR)).replace("\\", "/")
+        if names_only:
+            out[rel] = ""
+            continue
         text = p.read_text(encoding="utf-8", errors="ignore")
         if not full:
             lines = text.splitlines()
@@ -3416,7 +3422,7 @@ class Handler(BaseHTTPRequestHandler):
                 remaining_pc = sum(1 for t in listed if t["status"] != "VERIFIED" and t["bin"] == "pc")
                 copies = Counter(t["in_retail"] for t in ALL_TASKS if t.get("in_retail") and t["status"] != "VERIFIED")
                 return self._json({"progress": progress(), "leaderboard": leaderboard(),
-                                   "audit_log": read_json(AUDIT_JSON, []), "sources": list_sources(),
+                                   "audit_log": read_json(AUDIT_JSON, []), "sources": list_sources(names_only=True),
                                    "tier_counts": dict(tiers), "tier_counts_pc": dict(tiers_pc), "total_remaining_indexed": remaining,
                                    "remaining_by_game": {"pc": remaining_pc, "other": remaining - remaining_pc},
                                    "repo_url": REPO_URL, "lookalikes": lookalike_summary(),

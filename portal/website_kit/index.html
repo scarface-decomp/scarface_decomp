@@ -6680,7 +6680,7 @@
     }
 
     const content = FULL_SOURCES[selectedFile] || (STATE.sources && STATE.sources[selectedFile]) || '';
-    viewer.textContent = content || (allNames.length ? '' : 'No reconstructed source files yet.');
+    viewer.textContent = content || (allNames.length ? 'Loading…' : 'No reconstructed source files yet.');
     if (allNames.length && !FULL_SOURCES[selectedFile]) loadFullSource(selectedFile);
     $('source-file-label').textContent = allNames.length ? 'File: reconstructed_src/' + selectedFile : 'File: —';
     const lineCnt = content ? content.split(NL).length : 0;
