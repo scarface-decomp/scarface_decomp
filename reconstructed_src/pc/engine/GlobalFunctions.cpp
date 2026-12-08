@@ -1,8 +1,8 @@
 // ============================================================================
-// SCARFACE: THE WORLD IS YOURS — Retail PC Scarface.exe v1.00.2, engine/GlobalFunctions.cpp (9904 verified)
+// SCARFACE: THE WORLD IS YOURS — Retail PC Scarface.exe v1.00.2, engine/GlobalFunctions.cpp (10034 verified)
 // GENERATED from reports/verified_registry.json by portal/tools/registry_outputs.py. Do not edit.
-// PROGRESS: 9,904 of 16,930 functions matched (58.50%). NOT COMPLETE YET.
-// The 7,026 still to do are listed in their place in Original_Binary_Order_PC_1002.cpp as "// [TODO] address name (size)"
+// PROGRESS: 10,034 of 16,930 functions matched (59.27%). NOT COMPLETE YET.
+// The 6,896 still to do are listed in their place in Original_Binary_Order_PC_1002.cpp as "// [TODO] address name (size)"
 // lines, so you can see what is missing and where; matched ones are the C++ itself.
 // Every [VERIFIED] block compiled byte-for-byte with Microsoft (R) 32-bit C/C++ Optimizing Compiler Version 13.10.3052 for 80x86.
 // Blocks marked 'excerpt' are cut from the named source file and are built from that file;
@@ -4105,6 +4105,48 @@ void Obj_00409090::sub_00409090(int a) {
 }
 
 // ============================================================================
+// [VERIFIED] sub_004090F0 (0x004090F0, 64 B)
+// By: RRutherrfordd (Founder) | Flags: /O2 /Ot /Oy /G7 /Gd /GR /EHsc /Zp4
+// ============================================================================
+// verify: python portal/verify.py reports/to_submit/pc_004090F0.cpp --va 0x004090F0 --bin pc --match 'sub_004090F0' --flags '/O2 /Ot /Oy /G7 /Gd /GR /EHsc /Zp4'
+// bin: pc
+// va: 0x004090F0
+// unit: same source as xb 0x000D6C20 (sub_000D6C20): its verified C++ with the addresses renamed (portal/scripts/port_twins.py)
+// tool: c2scope il2c_lift + tidy64 (programs, no AI); what line by claude-opus-5-5 (the xb match), carried over by port_twins.py
+
+// Same machine code as sub_000C51B0 (Proto 0x000C51B0), which was matched first;
+// its addresses and names were swapped for this function's.
+
+struct C_002be700 { int sub_0051EBA0(); };
+struct C_000d7830 { int sub_00409CF0(unsigned int); };
+
+extern "C" int __fastcall sub_004090F0(char* value, int unused, int obj)
+{
+    int value2;
+    int index;
+    int cursor;
+    int result = obj;
+    if (result != 0) {
+        value2 = *(int*)((char*)result + 0x10);
+        index = 0;
+        cursor = (int)value;
+        do {
+            result = (int)((C_002be700*)cursor)->sub_0051EBA0();
+            if (result == value2) {
+                if (index >= 0) {
+                    if (index < 6) {
+                        result = (int)((C_000d7830*)cursor)->sub_00409CF0((unsigned int)0);
+                    }
+                }
+            }
+            ++index;
+            cursor += 76;
+        } while (index < 6);
+    }
+    return result;
+}
+
+// ============================================================================
 // [VERIFIED] sub_00409130 (0x00409130, 27 B)
 // By: RRutherrfordd (Founder) | Flags: /O2 /Ot /Oy /G6 /Gd /GR /EHsc /Zp4
 // ============================================================================
@@ -4630,6 +4672,100 @@ int Class_00409CF0::sub_00409CF0(int a1)
 {
     m_Field00 = a1;
     return a1;
+}
+
+// ============================================================================
+// [VERIFIED] sub_00409D00 (0x00409D00, 203 B)
+// By: RRutherrfordd (Founder) | Flags: /O2 /Ot /Oy /G7 /Gd /GR /EHsc /Zp4
+// What it does: Combines the given matrix with a joint's rotation-only matrix and its inverse from the character's skeleton, writing the result back into the given matrix.
+// ============================================================================
+// verify: python portal/verify.py reports/to_submit/pc_00409D00.cpp --va 0x00409D00 --bin pc --match 'sub_00409D00' --flags '/O2 /Ot /Oy /G7 /Gd /GR /EHsc /Zp4'
+// bin: pc
+// va: 0x00409D00
+// what: Combines the given matrix with a joint's rotation-only matrix and its inverse from the character's skeleton, writing the result back into the given matrix.
+// how: twin
+// unit: same source as xb 0x000D7840 (sub_000D7840): its verified C++ with the addresses renamed (portal/scripts/port_twins.py)
+// tool: c2scope il2c_lift + tidy64 (programs, no AI); what line by claude-opus-5-5 (the xb match), carried over by port_twins.py
+
+#include <string.h>
+struct C_002439b0 { int sub_006614D0(unsigned int, unsigned int); };
+struct C_00243d60 { void sub_006618C0(); };
+
+extern "C" int __fastcall sub_00409D00(char* value, int unused, int value2, int obj)
+{
+    int v_l128[16];
+    int v_l64[16];
+    int v_l192[16];
+    int ptr;
+    int value3;
+    int ptr2;
+    int result = *(int*)(int)value;
+    if (result != 0) {
+        result = *(int*)((char*)*(int*)((char*)result + 0x178) + 0x13c);
+        if (result != 0) {
+            memcpy((void*)(int)&v_l128, (void*)(((int)*(unsigned short*)((char*)*(int*)((char*)result + 0x24) + value2 * 2) << 6) + *(int*)((char*)result + 0x18)), (unsigned int)64);
+            *(float*)&v_l128[12] = (float)0;
+            *(float*)&v_l128[13] = (float)0;
+            *(float*)&v_l128[14] = (float)0;
+            memcpy((void*)(int)&v_l64, (void*)(int)&v_l128, (unsigned int)64);
+            ((C_00243d60*)(int)&v_l64)->sub_006618C0();
+            memcpy((void*)(int)&v_l192, (void*)(int)&v_l128, (unsigned int)64);
+            ptr = (int)&v_l192;
+            ((C_002439b0*)ptr)->sub_006614D0((unsigned int)ptr, (unsigned int)obj);
+            value3 = (int)&v_l64;
+            ptr2 = (int)&v_l192;
+            result = (int)((C_002439b0*)ptr2)->sub_006614D0((unsigned int)ptr2, (unsigned int)value3);
+            memcpy((void*)obj, (void*)(int)&v_l192, (unsigned int)64);
+        }
+    }
+    return result;
+}
+
+// ============================================================================
+// [VERIFIED] sub_00409DD0 (0x00409DD0, 203 B)
+// By: RRutherrfordd (Founder) | Flags: /O2 /Ot /Oy /G7 /Gd /GR /EHsc /Zp4
+// What it does: Combines the given matrix with the inverse of a joint's rotation-only matrix and then that rotation, writing the result back into the given matrix.
+// ============================================================================
+// verify: python portal/verify.py reports/to_submit/pc_00409DD0.cpp --va 0x00409DD0 --bin pc --match 'sub_00409DD0' --flags '/O2 /Ot /Oy /G7 /Gd /GR /EHsc /Zp4'
+// bin: pc
+// va: 0x00409DD0
+// what: Combines the given matrix with the inverse of a joint's rotation-only matrix and then that rotation, writing the result back into the given matrix.
+// how: twin
+// unit: same source as xb 0x000D7910 (sub_000D7910): its verified C++ with the addresses renamed (portal/scripts/port_twins.py)
+// tool: c2scope il2c_lift + tidy64 (programs, no AI); what line by claude-opus-5-5 (the xb match), carried over by port_twins.py
+
+#include <string.h>
+struct C_002439b0 { int sub_006614D0(unsigned int, unsigned int); };
+struct C_00243d60 { void sub_006618C0(); };
+
+extern "C" int __fastcall sub_00409DD0(char* value, int unused, int value2, int obj)
+{
+    int v_l128[16];
+    int v_l64[16];
+    int v_l192[16];
+    int ptr;
+    int value3;
+    int ptr2;
+    int result = *(int*)(int)value;
+    if (result != 0) {
+        result = *(int*)((char*)*(int*)((char*)result + 0x178) + 0x13c);
+        if (result != 0) {
+            memcpy((void*)(int)&v_l128, (void*)(((int)*(unsigned short*)((char*)*(int*)((char*)result + 0x24) + value2 * 2) << 6) + *(int*)((char*)result + 0x18)), (unsigned int)64);
+            *(float*)&v_l128[12] = (float)0;
+            *(float*)&v_l128[13] = (float)0;
+            *(float*)&v_l128[14] = (float)0;
+            memcpy((void*)(int)&v_l64, (void*)(int)&v_l128, (unsigned int)64);
+            ((C_00243d60*)(int)&v_l64)->sub_006618C0();
+            memcpy((void*)(int)&v_l192, (void*)(int)&v_l64, (unsigned int)64);
+            ptr = (int)&v_l192;
+            ((C_002439b0*)ptr)->sub_006614D0((unsigned int)ptr, (unsigned int)obj);
+            value3 = (int)&v_l128;
+            ptr2 = (int)&v_l192;
+            result = (int)((C_002439b0*)ptr2)->sub_006614D0((unsigned int)ptr2, (unsigned int)value3);
+            memcpy((void*)obj, (void*)(int)&v_l192, (unsigned int)64);
+        }
+    }
+    return result;
 }
 
 // ============================================================================
@@ -13159,6 +13295,92 @@ void Class_00415150::sub_00415150()
 }
 
 // ============================================================================
+// [VERIFIED] sub_00415160 (0x00415160, 50 B)
+// By: RRutherrfordd (Founder) | Flags: /O2 /Ot /Oy /G6 /Gd /GR /EHsc /Zp4
+// What it does: Passes the given value to the two animation players at +0x20 and +0x24 and remembers it at +0x38.
+// ============================================================================
+// verify: python portal/verify.py reports/to_submit/pc_00415160.cpp --va 0x00415160 --bin pc --match 'sub_00415160'
+// bin: pc
+// va: 0x00415160
+// what: Passes the given value to the two animation players at +0x20 and +0x24 and remembers it at +0x38.
+// how: twin
+// unit: same source as xb 0x000E1180 (sub_000E1180): its verified C++ with the addresses renamed (portal/scripts/port_twins.py)
+// tool: c2scope il2c_lift + tidy64 (programs, no AI); what line by claude-opus-5-5 (the xb match), carried over by port_twins.py
+
+struct VObject {
+    virtual void Unk_00();
+    virtual void Unk_01();
+    virtual void Unk_02();
+    virtual void Unk_03();
+    virtual void Unk_04();
+    virtual void Unk_05();
+    virtual void Unk_06();
+    virtual void Unk_07();
+    virtual void Unk_08();
+    virtual void Unk_09();
+    virtual void Unk_0A();
+    virtual void Unk_0B();
+    virtual int Unk_0C();
+};
+struct VObject2 {
+    virtual void Unk_00();
+    virtual void Unk_01();
+    virtual void Unk_02();
+    virtual void Unk_03();
+    virtual void Unk_04();
+    virtual void Unk_05();
+    virtual void Unk_06();
+    virtual void Unk_07();
+    virtual void Unk_08();
+    virtual void Unk_09();
+    virtual void Unk_0A();
+    virtual void Unk_0B();
+    virtual void Unk_0C();
+    virtual void Unk_0D();
+    virtual void Unk_0E(int);
+};
+struct VObject3 {
+    virtual void Unk_00();
+    virtual void Unk_01();
+    virtual void Unk_02();
+    virtual void Unk_03();
+    virtual void Unk_04();
+    virtual void Unk_05();
+    virtual void Unk_06();
+    virtual void Unk_07();
+    virtual void Unk_08();
+    virtual void Unk_09();
+    virtual void Unk_0A();
+    virtual void Unk_0B();
+    virtual int Unk_0C();
+};
+struct VObject4 {
+    virtual void Unk_00();
+    virtual void Unk_01();
+    virtual void Unk_02();
+    virtual void Unk_03();
+    virtual void Unk_04();
+    virtual void Unk_05();
+    virtual void Unk_06();
+    virtual void Unk_07();
+    virtual void Unk_08();
+    virtual void Unk_09();
+    virtual void Unk_0A();
+    virtual void Unk_0B();
+    virtual void Unk_0C();
+    virtual void Unk_0D();
+    virtual int Unk_0E(int);
+};
+
+extern "C" void __fastcall sub_00415160(char* value, int unused, int value2)
+{
+    ((VObject2*)((VObject*)*(int*)((char*)(int)value + 0x24))->Unk_0C())->Unk_0E(value2);
+    ((VObject4*)((VObject3*)*(int*)((char*)(int)value + 0x20))->Unk_0C())->Unk_0E(value2);
+    *(float*)((char*)(int)value + 0x38) = *(float*)&value2;
+    return;
+}
+
+// ============================================================================
 // [VERIFIED] sub_004151A0 (0x004151A0, 4 B)
 // By: NoahBPeterson | Flags: /O2 /Ot /Oy /G6 /Gd /GR /EHsc /Zp4
 // ============================================================================
@@ -14105,6 +14327,45 @@ FlexibleObject::ParticleTarget::~ParticleTarget()
         target->Release();
     }
 }
+}
+
+// ============================================================================
+// [VERIFIED] sub_0041B430 (0x0041B430, 51 B)
+// By: RRutherrfordd (Founder) | Flags: /O2 /Ot /Oy /G7 /Gd /GR /EHsc /Zp4
+// What it does: Returns true when any entry in the object's list has a state byte other than 0 or 1.
+// ============================================================================
+// verify: python portal/verify.py reports/to_submit/pc_0041B430.cpp --va 0x0041B430 --bin pc --match 'sub_0041B430' --flags '/O2 /Ot /Oy /G7 /Gd /GR /EHsc /Zp4'
+// bin: pc
+// va: 0x0041B430
+// what: Returns true when any entry in the object's list has a state byte other than 0 or 1.
+// how: twin
+// unit: same source as xb 0x000E6E90 (sub_000E6E90): its verified C++ with the addresses renamed (portal/scripts/port_twins.py)
+// tool: c2scope il2c_lift + tidy64 (programs, no AI); what line by claude-opus-5-5 (the xb match), carried over by port_twins.py
+
+extern "C" bool __fastcall sub_0041B430(char* self, int edx_unused)
+{
+    int t1002;
+    int t1003;
+    int t1004;
+    int t1005;
+    bool t1006;
+    bool t1008;
+    t1002 = (int)(*(int*)((char*)((int)(self)) + 164));
+    t1003 = (int)((int)0);
+    if (t1002 > (int)0) {
+        t1004 = (int)((int)(self) + (int)20);
+        do {
+            t1005 = (int)(*(int*)((char*)(t1004)));
+            if (t1005 != (int)0 && (*(unsigned char*)&(t1005) = (unsigned char)(*(unsigned char*)((char*)(t1005) + 48)), ((unsigned char)(t1005) != (unsigned char)1 && (unsigned char)(t1005) != (unsigned char)0))) {
+                t1008 = true;
+                return (bool)(t1008);
+            }
+            t1003 = (int)(t1003 + (int)1);
+            t1004 = (int)(t1004 + (int)16);
+        } while (t1003 < t1002);
+    }
+    t1006 = false;
+    return (bool)(t1006);
 }
 
 // ============================================================================
@@ -23502,6 +23763,80 @@ L_43:
 }
 
 // ============================================================================
+// [VERIFIED] sub_00430DB0 (0x00430DB0, 159 B)
+// By: RRutherrfordd (Founder) | Flags: /O2 /Ot /Oy /G7 /Gd /GR /EHsc /Zp4
+// ============================================================================
+// verify: python portal/verify.py reports/to_submit/pc_00430DB0.cpp --va 0x00430DB0 --bin pc --match 'sub_00430DB0' --flags '/O2 /Ot /Oy /G7 /Gd /GR /EHsc /Zp4'
+// bin: pc
+// va: 0x00430DB0
+// unit: same source as xb 0x000EBE40 (sub_000EBE40): its verified C++ with the addresses renamed (portal/scripts/port_twins.py)
+// tool: c2scope il2c_lift + tidy64 (programs, no AI); what line by claude-opus-5-5 (the xb match), carried over by port_twins.py
+
+// Same machine code as sub_000D9740 (Proto 0x000D9740), which was matched first;
+// its addresses and names were swapped for this function's.
+
+struct C_000ebb90 { void sub_00430B50(unsigned int); };
+struct C_000ebd90 { void sub_00430D00(unsigned int); };
+struct C_006E8960 { int sub_006E8960(); };
+extern "C" void __cdecl sub_006DC430(...);
+
+extern "C" int __fastcall sub_00430DB0(char* value, int unused)
+{
+    int ptr2;
+    int ptr3;
+    int ptr4;
+    int ptr5;
+    int value2;
+    int ptr6;
+    int ptr7;
+    int ptr8;
+    int value3;
+    int ptr = *(int*)((char*)(int)value + 8);
+    if ((unsigned int)*(int*)((char*)ptr + 8) > 0) {
+        ptr2 = *(int*)ptr;
+        if (ptr2 != 0) {
+            do {
+                ptr3 = ptr2 + 8;
+                ((C_000ebb90*)(int)value)->sub_00430B50((unsigned int)ptr3);
+                *(int*)ptr3 = 0;
+                ptr2 = *(int*)ptr2;
+            } while (ptr2 != 0);
+        }
+        ptr4 = *(int*)((char*)(int)value + 8);
+        ptr5 = *(int*)ptr4;
+        if (ptr5 != 0) {
+            do {
+                value2 = ptr5;
+                ptr5 = *(int*)ptr5;
+                sub_006DC430((unsigned int)7, (unsigned int)value2);
+            } while (ptr5 != 0);
+        }
+        ((C_006E8960*)ptr4)->sub_006E8960();
+    }
+    int result = *(int*)((char*)(int)value + 0xc);
+    if ((unsigned int)*(int*)((char*)result + 8) > 0) {
+        ptr6 = *(int*)result;
+        if (ptr6 != 0) {
+            do {
+                ((C_000ebd90*)(int)value)->sub_00430D00((unsigned int)*(int*)((char*)ptr6 + 8));
+                ptr6 = *(int*)ptr6;
+            } while (ptr6 != 0);
+        }
+        ptr7 = *(int*)((char*)(int)value + 0xc);
+        ptr8 = *(int*)ptr7;
+        if (ptr8 != 0) {
+            do {
+                value3 = ptr8;
+                ptr8 = *(int*)ptr8;
+                sub_006DC430((unsigned int)1, (unsigned int)value3);
+            } while (ptr8 != 0);
+        }
+        return (int)((C_006E8960*)ptr7)->sub_006E8960();
+    }
+    return result;
+}
+
+// ============================================================================
 // [VERIFIED] sub_00431200 (0x00431200, 19 B)
 // By: dnb4ever | Flags: /O2 /Ot /Oy /G6 /Gd /GR /EHsc /Zp4
 // What it does: Resets this object's first field to zero and sets its byte field to two.
@@ -24104,6 +24439,39 @@ bool __cdecl sub_004318E0(void)
 
     t4 = ((Object*)sub_00430570(84, ((Object*)sub_00430570(86, 0))->sub_00430580()))->sub_00430580();
     return ((Object*)sub_00430570(85, ((Object*)sub_00430570(86, 0))->sub_00430580()))->sub_00430580() >= t4;
+}
+
+// ============================================================================
+// [VERIFIED] sub_00431AA0 (0x00431AA0, 83 B)
+// By: RRutherrfordd (Founder) | Flags: /O2 /Ot /Oy /G7 /Gd /GR /EHsc /Zp4
+// What it does: Looks up a stored game value by the next level number and subtracts the sum of three others; returns 0 when the level is 9 or more.
+// ============================================================================
+// verify: python portal/verify.py reports/to_submit/pc_00431AA0.cpp --va 0x00431AA0 --bin pc --match 'sub_00431AA0' --flags '/O2 /Ot /Oy /G7 /Gd /GR /EHsc /Zp4'
+// bin: pc
+// va: 0x00431AA0
+// what: Looks up a stored game value by the next level number and subtracts the sum of three others; returns 0 when the level is 9 or more.
+// how: twin
+// unit: same source as xb 0x000EC960 (sub_000EC960): its verified C++ with the addresses renamed (portal/scripts/port_twins.py)
+// tool: c2scope il2c_lift + tidy64 (programs, no AI); what line by claude-opus-5-5 (the xb match), carried over by port_twins.py
+
+extern "C" int __stdcall sub_00430570(unsigned int, unsigned int);
+struct C_000eb690 { int sub_00430580(); };
+
+extern "C" int __cdecl sub_00431AA0(void)
+{
+    int value2;
+    int index;
+    int value = (int)((C_000eb690*)(int)sub_00430570(86, 0))->sub_00430580() + 1;
+    if (value < 9) {
+        value2 = 0;
+        index = 0;
+        do {
+            value2 += (int)((C_000eb690*)(int)sub_00430570(87, index))->sub_00430580();
+            ++index;
+        } while (index < 3);
+        return (int)((C_000eb690*)(int)sub_00430570(90, value))->sub_00430580() - value2;
+    }
+    return 0;
 }
 
 // ============================================================================
@@ -25627,6 +25995,41 @@ void Class_00433FB0::sub_00433FB0()
 }
 
 // ============================================================================
+// [VERIFIED] sub_00434170 (0x00434170, 99 B)
+// By: RRutherrfordd (Founder) | Flags: /O2 /Ot /Oy /G7 /Gd /GR /EHsc /Zp4
+// What it does: Builds a matrix from the object's own one moved to a point transformed by a looked-up object's matrix, and passes it to a linked object.
+// ============================================================================
+// verify: python portal/verify.py reports/to_submit/pc_00434170.cpp --va 0x00434170 --bin pc --match 'sub_00434170' --flags '/O2 /Ot /Oy /G7 /Gd /GR /EHsc /Zp4'
+// bin: pc
+// va: 0x00434170
+// what: Builds a matrix from the object's own one moved to a point transformed by a looked-up object's matrix, and passes it to a linked object.
+// how: twin
+// unit: same source as xb 0x00020F30 (sub_00020F30): its verified C++ with the addresses renamed (portal/scripts/port_twins.py)
+// tool: c2scope il2c_lift + tidy64 (programs, no AI); what line by claude-opus-5-5 (the xb match), carried over by port_twins.py
+
+#include <string.h>
+extern "C" int __cdecl sub_00443A00(...);
+extern "C" int __cdecl sub_00462370(...);
+struct C_00660C90 { void sub_00660C90(unsigned int); };
+struct C_002435d0 { void sub_006610F0(unsigned int, unsigned int); };
+
+extern "C" void __fastcall sub_00434170(char* value, int unused)
+{
+    int v_l64[16];
+    int v_l76[3];
+    int ptr = (int)sub_00443A00((unsigned int)*(int*)((char*)(int)value + 0x68));
+    if (*(int*)((char*)(int)value + 0x44) != 0) {
+        if (ptr != 0) {
+            memcpy((void*)(int)&v_l64, (void*)((int)value + 4), (unsigned int)64);
+            ((C_002435d0*)(ptr + 52))->sub_006610F0((unsigned int)((int)value + 108), (unsigned int)(int)&v_l76);
+            ((C_00660C90*)(int)&v_l64)->sub_00660C90((unsigned int)(int)&v_l76);
+            ptr = (int)sub_00462370((unsigned int)*(int*)((char*)(int)value + 0x44), (unsigned int)(int)&v_l64);
+        }
+    }
+    return;
+}
+
+// ============================================================================
 // [VERIFIED] sub_00434290 (0x00434290, 89 B)
 // By: RRutherrfordd (Founder) | Flags: /O2 /Ot /Oy /G7 /Gd /GR /EHsc /Zp4
 // ============================================================================
@@ -26670,6 +27073,86 @@ void __cdecl sub_004353E0(void)
         ((Object*)t1)->vfunc_01();
         DAT_0080AB80 = 0;
     }
+}
+
+// ============================================================================
+// [VERIFIED] sub_004356C0 (0x004356C0, 147 B)
+// By: RRutherrfordd (Founder) | Flags: /O2 /Ot /Oy /G7 /Gd /GR /EHsc /Zp4
+// What it does: Checks a chain of conditions on the object's linked parts and, when all pass, hands an object over through a helper and returns true.
+// ============================================================================
+// verify: python portal/verify.py reports/to_submit/pc_004356C0.cpp --va 0x004356C0 --bin pc --match 'sub_004356C0' --flags '/O2 /Ot /Oy /G7 /Gd /GR /EHsc /Zp4'
+// bin: pc
+// va: 0x004356C0
+// what: Checks a chain of conditions on the object's linked parts and, when all pass, hands an object over through a helper and returns true.
+// how: twin
+// unit: same source as xb 0x00022430 (sub_00022430): its verified C++ with the addresses renamed (portal/scripts/port_twins.py)
+// tool: c2scope il2c_lift + tidy64 (programs, no AI); what line by claude-opus-5-5 (the xb match), carried over by port_twins.py
+
+struct VObject {
+    virtual void Unk_00();
+    virtual void Unk_01();
+    virtual void Unk_02();
+    virtual void Unk_03();
+    virtual void Unk_04();
+    virtual void Unk_05();
+    virtual void Unk_06();
+    virtual void Unk_07();
+    virtual void Unk_08();
+    virtual void Unk_09();
+    virtual void Unk_0A();
+    virtual int Unk_0B(int);
+};
+
+struct C_00021fa0 { int sub_00435190(unsigned int); };
+struct C_000eb530 { int sub_00437770(unsigned int, unsigned int); };
+struct C_001646f0 { int sub_00572C90(); };
+struct C_00239fa0 { int sub_00644B30(); };
+struct C_0023b3b0 { void sub_006440F0(unsigned int, unsigned int, unsigned int); };
+
+extern "C" bool __fastcall sub_004356C0(char* value, int unused)
+{
+    int v_l40[10];
+    int ptr4;
+    int ptr5;
+    int ptr = *(int*)((char*)(int)value + 8);
+    bool result = false;
+    int ptr2 = 0;
+    if (ptr != 0) {
+        ptr2 = *(int*)((char*)ptr + 0x18);
+    }
+    int ptr3 = 0;
+    if (ptr != 0) {
+        ptr4 = *(int*)((char*)ptr + 0xc);
+        if (ptr4 != 0) {
+            ptr3 = *(int*)((char*)ptr4 + 0x50);
+        }
+    }
+    if (ptr2 != 0) {
+        ptr4 = *(int*)((char*)(int)value + 4);
+        if (ptr4 != 0) {
+            if (ptr3 != 0) {
+                *(unsigned char*)&ptr4 = *(unsigned char*)((char*)ptr3 + 0x112);
+                if ((unsigned char)ptr4 == 0) {
+                    ptr4 = (int)((C_001646f0*)ptr3)->sub_00572C90();
+                    if ((unsigned char)ptr4 == 0) {
+                        ptr4 = (int)((C_00239fa0*)ptr2)->sub_00644B30();
+                        if ((unsigned char)ptr4 == 0) {
+                            ptr4 = ((VObject*)*(int*)((char*)(int)value + 4))->Unk_0B(ptr);
+                            if (ptr4 != 0) {
+                                if (ptr4 != *(int*)((char*)ptr2 + 0x10)) {
+                                    ((C_0023b3b0*)ptr4)->sub_006440F0((unsigned int)ptr, (unsigned int)ptr2, (unsigned int)0);
+                                    ptr5 = (int)&v_l40;
+                                    result = true;
+                                    ptr4 = (int)((C_00021fa0*)(int)value)->sub_00435190((unsigned int)(int)((C_000eb530*)ptr5)->sub_00437770((unsigned int)0, (unsigned int)1065353216));
+                                }
+                            }
+                        }
+                    }
+                }
+            }
+        }
+    }
+    return result;
 }
 
 // ============================================================================
@@ -28184,6 +28667,50 @@ typedef bool (*Class_000EAA10Less)(Class_00436C30 *, Class_00436C30 *);
 template void std::_Median<Class_00436C30 **, Class_000EAA10Less>(Class_00436C30 **, Class_00436C30 **, Class_00436C30 **, Class_000EAA10Less);
 
 // ============================================================================
+// [VERIFIED] sub_00436E80 (0x00436E80, 238 B)
+// By: RRutherrfordd (Founder) | Flags: /O2 /Ot /Oy /G6 /Gd /GR /EHsc /Zp4 | 3 external relocation(s) unchecked
+// What it does: Sorts an array of object pointers with a compare function (the standard library's std::sort loop).
+// ============================================================================
+// bin: pc
+// va: 0x00436E80
+// what: Sorts an array of object pointers with a compare function (the standard library's std::sort loop).
+// tool: Claude Opus 5.5 (std::_Sort instantiation, recognised from the disassembly)
+// verify: python portal/verify.py reports/to_submit/pc_00436E80.cpp --va 0x00436E80 --bin pc --match '?$_Sort@'
+
+#include <algorithm>
+
+// The objects being sorted; only their pointers are moved, so nothing of the class is needed here.
+struct Class_00436E80;
+
+// The compare function the caller passes: true when the first object goes before the second.
+typedef bool (__cdecl *CompareFn_00436E80)(Class_00436E80 *, Class_00436E80 *);
+
+// std::_Sort for an array of Class_00436E80 pointers ordered by a compare function.
+template void std::_Sort<Class_00436E80 **, int, CompareFn_00436E80>(Class_00436E80 **, Class_00436E80 **, int, CompareFn_00436E80);
+
+// ============================================================================
+// [VERIFIED] sub_00436F70 (0x00436F70, 238 B)
+// By: RRutherrfordd (Founder) | Flags: /O2 /Ot /Oy /G6 /Gd /GR /EHsc /Zp4 | 3 external relocation(s) unchecked
+// What it does: Sorts an array of object pointers with a compare function (the standard library's std::sort loop).
+// ============================================================================
+// bin: pc
+// va: 0x00436F70
+// what: Sorts an array of object pointers with a compare function (the standard library's std::sort loop).
+// tool: Claude Opus 5.5 (std::_Sort instantiation, recognised from the disassembly)
+// verify: python portal/verify.py reports/to_submit/pc_00436F70.cpp --va 0x00436F70 --bin pc --match '?$_Sort@'
+
+#include <algorithm>
+
+// The objects being sorted; only their pointers are moved, so nothing of the class is needed here.
+struct Class_00436F70;
+
+// The compare function the caller passes: true when the first object goes before the second.
+typedef bool (__cdecl *CompareFn_00436F70)(Class_00436F70 *, Class_00436F70 *);
+
+// std::_Sort for an array of Class_00436F70 pointers ordered by a compare function.
+template void std::_Sort<Class_00436F70 **, int, CompareFn_00436F70>(Class_00436F70 **, Class_00436F70 **, int, CompareFn_00436F70);
+
+// ============================================================================
 // [VERIFIED] sub_00437060 (0x00437060, 185 B)
 // By: dnb4ever | Flags: /O2 /Ot /Oy /G7 /Gd /GR /EHsc /Zp4
 // What it does: Probably sorts two callback lists, runs each entry in the first, then refreshes a stored value.
@@ -28669,6 +29196,55 @@ void Class_004378C0::sub_004378C0()
 }
 
 // ============================================================================
+// [VERIFIED] sub_00437E30 (0x00437E30, 145 B)
+// By: RRutherrfordd (Founder) | Flags: /O2 /Ot /Oy /G7 /Gd /GR /EHsc /Zp4
+// What it does: Sets the four corners of a four-point shape on a menu object from its stored position and size, then refreshes it when flagged.
+// ============================================================================
+// verify: python portal/verify.py reports/to_submit/pc_00437E30.cpp --va 0x00437E30 --bin pc --match 'sub_00437E30' --flags '/O2 /Ot /Oy /G7 /Gd /GR /EHsc /Zp4'
+// bin: pc
+// va: 0x00437E30
+// what: Sets the four corners of a four-point shape on a menu object from its stored position and size, then refreshes it when flagged.
+// how: twin
+// unit: same source as xb 0x00022F80 (sub_00022F80): its verified C++ with the addresses renamed (portal/scripts/port_twins.py)
+// tool: c2scope il2c_lift + tidy64 (programs, no AI); what line by claude-opus-5-5 (the xb match), carried over by port_twins.py
+
+struct VObject {
+    virtual void Unk_00();
+    virtual void Unk_01();
+    virtual void Unk_02();
+    virtual void Unk_03();
+    virtual void Unk_04();
+    virtual void Unk_05();
+    virtual void Unk_06();
+    virtual void Unk_07();
+    virtual void Unk_08();
+};
+
+struct C_00249df0 { int sub_006747C0(); };
+struct C_00249e40 { int sub_00674830(unsigned int, unsigned int, unsigned int); };
+
+extern "C" void __fastcall sub_00437E30(char* value, int unused)
+{
+    int value2;
+    int ptr = *(int*)((char*)(int)value + 0x28);
+    if (ptr != 0) {
+        value2 = (int)((C_00249df0*)ptr)->sub_006747C0();
+        if (value2 == 4) {
+            ((C_00249e40*)*(int*)((char*)(int)value + 0x28))->sub_00674830((unsigned int)0, (unsigned int)(int)*(short*)((char*)(int)value + 0x30), (unsigned int)(*(short*)((char*)(int)value + 0x32) + *(short*)((char*)(int)value + 0x2e)));
+            ((C_00249e40*)*(int*)((char*)(int)value + 0x28))->sub_00674830((unsigned int)1, (unsigned int)(*(short*)((char*)(int)value + 0x30) + *(short*)((char*)(int)value + 0x2c)), (unsigned int)(*(short*)((char*)(int)value + 0x32) + *(short*)((char*)(int)value + 0x2e)));
+            ((C_00249e40*)*(int*)((char*)(int)value + 0x28))->sub_00674830((unsigned int)2, (unsigned int)(*(short*)((char*)(int)value + 0x30) + *(short*)((char*)(int)value + 0x2c)), (unsigned int)(int)*(short*)((char*)(int)value + 0x32));
+            ((C_00249e40*)*(int*)((char*)(int)value + 0x28))->sub_00674830((unsigned int)3, (unsigned int)(int)*(short*)((char*)(int)value + 0x30), (unsigned int)(int)*(short*)((char*)(int)value + 0x32));
+            *(unsigned char*)&value2 = *(unsigned char*)((char*)(int)value + 0x24);
+            if ((unsigned char)value2 != 0) {
+                ((VObject*)*(int*)((char*)(int)value + 0x20))->Unk_08();
+                return;
+            }
+        }
+    }
+    return;
+}
+
+// ============================================================================
 // [VERIFIED] sub_00437ED0 (0x00437ED0, 91 B)
 // By: dnb4ever | Flags: /O2 /Ot /Oy /G7 /Gd /GR /EHsc /Zp4
 // What it does: Moves three points of an attached object by the given offsets and notifies its owner when a flag is set.
@@ -28712,6 +29288,47 @@ void Class_00437ED0::sub_00437ED0(int a1, int a2) {
     }
     if (m_24)
         m_20->v8();
+}
+
+// ============================================================================
+// [VERIFIED] sub_00437FB0 (0x00437FB0, 51 B)
+// By: RRutherrfordd (Founder) | Flags: /O2 /Ot /Oy /G7 /Gd /GR /EHsc /Zp4
+// What it does: Passes three values (such as a colour) to the menu object's linked element when it exists, refreshing it when flagged.
+// ============================================================================
+// verify: python portal/verify.py reports/to_submit/pc_00437FB0.cpp --va 0x00437FB0 --bin pc --match 'sub_00437FB0' --flags '/O2 /Ot /Oy /G7 /Gd /GR /EHsc /Zp4'
+// bin: pc
+// va: 0x00437FB0
+// what: Passes three values (such as a colour) to the menu object's linked element when it exists, refreshing it when flagged.
+// how: twin
+// unit: same source as xb 0x000230E0 (sub_000230E0): its verified C++ with the addresses renamed (portal/scripts/port_twins.py)
+// tool: c2scope il2c_lift + tidy64 (programs, no AI); what line by claude-opus-5-5 (the xb match), carried over by port_twins.py
+
+struct VObject {
+    virtual void Unk_00();
+    virtual void Unk_01();
+    virtual void Unk_02();
+    virtual void Unk_03();
+    virtual void Unk_04();
+    virtual void Unk_05();
+    virtual void Unk_06();
+    virtual void Unk_07();
+    virtual int Unk_08();
+};
+
+struct C_0024a3d0 { int sub_00674EB0(unsigned int, unsigned int, unsigned int); };
+
+extern "C" void __fastcall sub_00437FB0(char* value, int unused, int value2, int value3, int value4)
+{
+    unsigned char flag;
+    int ptr = *(int*)((char*)(int)value + 0x2c);
+    if (ptr != 0) {
+        ((C_0024a3d0*)ptr)->sub_00674EB0((unsigned int)(int)(short)value2, (unsigned int)(int)(short)value3, (unsigned int)(int)(short)value4);
+        flag = *(unsigned char*)((char*)(int)value + 0x24);
+        if (flag != 0) {
+            *(int*)&flag = ((VObject*)*(int*)((char*)(int)value + 0x20))->Unk_08();
+        }
+    }
+    return;
 }
 
 // ============================================================================
@@ -29581,6 +30198,36 @@ void __cdecl sub_00438D20(const char* name)
             DAT_00831AC0 = sub_0047E710(name);
         }
     }
+}
+
+// ============================================================================
+// [VERIFIED] sub_00438D60 (0x00438D60, 48 B)
+// By: RRutherrfordd (Founder) | Flags: /O2 /Ot /Oy /G7 /Gd /GR /EHsc /Zp4
+// ============================================================================
+// verify: python portal/verify.py reports/to_submit/pc_00438D60.cpp --va 0x00438D60 --bin pc --match 'sub_00438D60' --flags '/O2 /Ot /Oy /G7 /Gd /GR /EHsc /Zp4'
+// bin: pc
+// va: 0x00438D60
+// unit: same source as xb 0x00023CF0 (sub_00023CF0): its verified C++ with the addresses renamed (portal/scripts/port_twins.py)
+// tool: c2scope il2c_lift + tidy64 (programs, no AI); what line by claude-opus-5-5 (the xb match), carried over by port_twins.py
+
+// Same machine code as sub_00021A90 (Proto 0x00021A90), which was matched first;
+// its addresses and names were swapped for this function's.
+
+#include <string.h>
+extern "C" int __cdecl sub_00677C50(...);
+
+extern "C" int __cdecl sub_00438D60(int obj)
+{
+    int ptr2;
+    int ptr = obj;
+    if (ptr != 0) {
+        ptr2 = (int)strlen((char*)ptr);
+        obj = ptr2;
+        if (ptr2 != 0) {
+            return (int)sub_00677C50((unsigned int)ptr);
+        }
+    }
+    return 0;
 }
 
 // ============================================================================
@@ -33578,6 +34225,44 @@ void Class_0043E1D0::sub_0043E1D0(int a1)
 }
 
 // ============================================================================
+// [VERIFIED] sub_0043E210 (0x0043E210, 78 B)
+// By: RRutherrfordd (Founder) | Flags: /O2 /Ot /Oy /G7 /Gd /GR /EHsc /Zp4
+// What it does: Returns the start of the chosen run of set bytes in the object's byte array, or 0 when there is no such run.
+// ============================================================================
+// verify: python portal/verify.py reports/to_submit/pc_0043E210.cpp --va 0x0043E210 --bin pc --match 'sub_0043E210' --flags '/O2 /Ot /Oy /G7 /Gd /GR /EHsc /Zp4'
+// bin: pc
+// va: 0x0043E210
+// what: Returns the start of the chosen run of set bytes in the object's byte array, or 0 when there is no such run.
+// how: twin
+// unit: same source as xb 0x000CBD30 (sub_000CBD30): its verified C++ with the addresses renamed (portal/scripts/port_twins.py)
+// tool: c2scope il2c_lift + tidy64 (programs, no AI); what line by claude-opus-5-5 (the xb match), carried over by port_twins.py
+
+extern "C" int __fastcall sub_0043E210(char* value, int unused)
+{
+    int ptr;
+    int value2 = *(int*)((char*)(int)value + 0x280);
+    unsigned char flag = 0;
+    int index = 0;
+    int index2 = 0;
+    if ((unsigned int)value2 > 0) {
+        ptr = *(int*)((char*)(int)value + 0x284);
+        do {
+            if (*(unsigned char*)((char*)ptr + index2) == 0) {
+                flag = 0;
+            } else if (flag == 0) {
+                if (index == *(int*)((char*)(int)value + 0x278)) {
+                    return ptr + index2;
+                }
+                ++index;
+                flag = 1;
+            }
+            ++index2;
+        } while ((unsigned int)index2 < (unsigned int)value2);
+    }
+    return 0;
+}
+
+// ============================================================================
 // [VERIFIED] sub_0043E260 (0x0043E260, 13 B)
 // By: RRutherrfordd (Founder) | Flags: /O2 /Ot /Oy /G6 /Gd /GR /EHsc /Zp4
 // What it does: Sets the flag byte at +0x294 of the object the global 0x4870D0 points to and returns that object.
@@ -34549,6 +35234,44 @@ public:
 
 NISStreamData::~NISStreamData()
 {
+}
+
+// ============================================================================
+// [VERIFIED] sub_00441360 (0x00441360, 80 B)
+// By: RRutherrfordd (Founder) | Flags: /O2 /Ot /Oy /G7 /Gd /GR /EHsc /Zp4
+// What it does: When the object is idle and has a linked owner, resets its timer and flags, starts the owner, and moves to state 1.
+// ============================================================================
+// verify: python portal/verify.py reports/to_submit/pc_00441360.cpp --va 0x00441360 --bin pc --match 'sub_00441360' --flags '/O2 /Ot /Oy /G7 /Gd /GR /EHsc /Zp4'
+// bin: pc
+// va: 0x00441360
+// what: When the object is idle and has a linked owner, resets its timer and flags, starts the owner, and moves to state 1.
+// how: twin
+// unit: same source as xb 0x000CEAC0 (sub_000CEAC0): its verified C++ with the addresses renamed (portal/scripts/port_twins.py)
+// tool: c2scope il2c_lift + tidy64 (programs, no AI); what line by claude-opus-5-5 (the xb match), carried over by port_twins.py
+
+struct C_000ce210 { void sub_004409A0(unsigned int); };
+struct C_000ce870 { void sub_00441010(); };
+struct C_000ce980 { int sub_004411D0(unsigned int); };
+struct C_000eb530 { int sub_00437770(unsigned int, unsigned int); };
+
+extern "C" void __fastcall sub_00441360(char* value, int unused)
+{
+    int v_l40[10];
+    int value2;
+    int ptr;
+    if (*(int*)(int)value == 0) {
+        value2 = *(int*)((char*)(int)value + 4);
+        if (value2 != 0) {
+            *(unsigned char*)((char*)(int)value + 0x28) = 0;
+            *(float*)((char*)(int)value + 0x10) = (float)0;
+            ((C_000ce870*)(int)value)->sub_00441010();
+            ((C_000ce210*)*(int*)((char*)(int)value + 4))->sub_004409A0((unsigned int)*(int*)((char*)(int)value + 0x20));
+            ptr = (int)&v_l40;
+            *(int*)(int)value = 1;
+            value2 = (int)((C_000ce980*)(int)value)->sub_004411D0((unsigned int)(int)((C_000eb530*)ptr)->sub_00437770((unsigned int)0, (unsigned int)1065353216));
+        }
+    }
+    return;
 }
 
 // ============================================================================
@@ -40733,6 +41456,38 @@ int Class_00449190::sub_00449190(bool a1)
 }
 
 // ============================================================================
+// [VERIFIED] sub_00449260 (0x00449260, 130 B)
+// By: RRutherrfordd (Founder) | Flags: /O2 /Ot /Oy /G7 /Gd /GR /EHsc /Zp4
+// ============================================================================
+// verify: python portal/verify.py reports/to_submit/pc_00449260.cpp --va 0x00449260 --bin pc --match 'sub_00449260' --flags '/O2 /Ot /Oy /G7 /Gd /GR /EHsc /Zp4'
+// bin: pc
+// va: 0x00449260
+// unit: same source as xb 0x0002F780 (sub_0002F780): its verified C++ with the addresses renamed (portal/scripts/port_twins.py)
+// tool: c2scope il2c_lift + tidy64 (programs, no AI); what line by claude-opus-5-5 (the xb match), carried over by port_twins.py
+
+// Same machine code as sub_0002CAE0 (Proto 0x0002CAE0), which was matched first;
+// its addresses and names were swapped for this function's.
+
+extern "C" bool __fastcall sub_00449260(char* value, int unused, int value2, int value3, int obj, int obj2, int obj3)
+{
+    int ptr = *(int*)((char*)(int)value + 0x30) + (value2 << 3);
+    int value4 = *(unsigned char*)((char*)ptr + 6);
+    if (((int)((unsigned int)value4 >> 4) & 3) == value3) {
+        *(unsigned short*)obj2 = *(unsigned short*)((char*)ptr + 2);
+        *(int*)obj3 = *(unsigned char*)((char*)ptr + 7) & 3;
+        *(int*)obj = *(unsigned char*)((char*)ptr + 6) & 3;
+        return (bool)true;
+    }
+    if ((int)((unsigned int)value4 >> 6) == value3) {
+        *(unsigned short*)obj2 = *(unsigned short*)((char*)ptr + 4);
+        *(int*)obj3 = (int)((unsigned int)(int)*(unsigned char*)((char*)ptr + 7) >> 2) & 3;
+        *(int*)obj = (int)((unsigned int)(int)*(unsigned char*)((char*)ptr + 6) >> 2) & 3;
+        return (bool)true;
+    }
+    return (bool)false;
+}
+
+// ============================================================================
 // [VERIFIED] sub_00449340 (0x00449340, 35 B)
 // By: dnb4ever | Flags: /O2 /Ot /Oy /G6 /Gd /GR /EHsc /Zp4
 // What it does: Maps a small code byte to one of three categories: 0, 1, or 2.
@@ -42143,6 +42898,63 @@ int Class_00454260::sub_00454260()
     m_Field0C = 8;
     m_Field0E = 0;
     return 0;
+}
+
+// ============================================================================
+// [VERIFIED] sub_00455260 (0x00455260, 132 B)
+// By: RRutherrfordd (Founder) | Flags: /O2 /Ot /Oy /G7 /Gd /GR /EHsc /Zp4
+// ============================================================================
+// verify: python portal/verify.py reports/to_submit/pc_00455260.cpp --va 0x00455260 --bin pc --match 'sub_00455260' --flags '/O2 /Ot /Oy /G7 /Gd /GR /EHsc /Zp4'
+// bin: pc
+// va: 0x00455260
+// unit: same source as xb 0x0003B200 (sub_0003B200): its verified C++ with the addresses renamed (portal/scripts/port_twins.py)
+// tool: c2scope il2c_lift + tidy64 (programs, no AI); what line by claude-opus-5-5 (the xb match), carried over by port_twins.py
+
+// Same machine code as sub_00036F50 (Proto 0x00036F50), which was matched first;
+// its addresses and names were swapped for this function's.
+
+extern "C" bool __fastcall sub_00455260(char* value, int unused, int obj, int value2, int value3, int obj2)
+{
+    int ptr;
+    int value5;
+    int cursor;
+    int value6;
+    int value7;
+    int ptr2;
+    int value8;
+    *(int*)obj2 = -1;
+    int value4 = *(unsigned short*)((char*)(int)value + 0xc);
+    int index = 0;
+    if (value4 > 0) {
+        ptr = *(int*)((char*)(int)value + 0x10);
+        value5 = *(int*)((char*)obj + 8);
+        cursor = ptr;
+        do {
+            if (*(int*)cursor == value5) {
+                value6 = *(unsigned short*)((char*)ptr + index * 8 + 4);
+                if (index < value4 - 1) {
+                    value7 = *(unsigned short*)((char*)ptr + index * 8 + 12);
+                } else {
+                    value7 = *(unsigned short*)((char*)(int)value + 0xe);
+                }
+                if (value6 < 0) {
+                    break;
+                }
+                ptr2 = *(int*)((char*)(int)value + 0x14);
+                value8 = value2 + value6;
+                index = *(unsigned short*)((char*)ptr2 + (value3 + ((value8 + (value8 << 2)) << 1)) * 2 + 12);
+                *(int*)obj2 = index;
+                if (index >= value7) {
+                    break;
+                }
+                *(int*)obj2 = index - value6;
+                return (bool)true;
+            }
+            ++index;
+            cursor += 8;
+        } while (index < value4);
+    }
+    return (bool)false;
 }
 
 // ============================================================================
@@ -45164,6 +45976,40 @@ void Class_0045B0C0::sub_0045B0C0()
 }
 
 // ============================================================================
+// [VERIFIED] sub_0045B200 (0x0045B200, 53 B)
+// By: RRutherrfordd (Founder) | Flags: /O2 /Ot /Oy /G7 /Gd /GR /EHsc /Zp4
+// ============================================================================
+// verify: python portal/verify.py reports/to_submit/pc_0045B200.cpp --va 0x0045B200 --bin pc --match 'sub_0045B200' --flags '/O2 /Ot /Oy /G7 /Gd /GR /EHsc /Zp4'
+// bin: pc
+// va: 0x0045B200
+// unit: same source as xb 0x00043D20 (sub_00043D20): its verified C++ with the addresses renamed (portal/scripts/port_twins.py)
+// tool: c2scope il2c_lift + tidy64 (programs, no AI); what line by claude-opus-5-5 (the xb match), carried over by port_twins.py
+
+// Same machine code as sub_0003E7E0 (Proto 0x0003E7E0), which was matched first;
+// its addresses and names were swapped for this function's.
+
+#include <string.h>
+
+extern "C" int __cdecl sub_0045B200(int obj, int value, int obj2)
+{
+    int count;
+    int result;
+    if (value != 0) {
+        count = value;
+        result = obj;
+        do {
+            if (result != 0) {
+                memcpy((void*)result, (void*)obj2, (unsigned int)112);
+            }
+            result += 112;
+            --count;
+        } while (count != 0);
+        return result;
+    }
+    return obj;
+}
+
+// ============================================================================
 // [VERIFIED] sub_0045B590 = DrawRenderLists (0x0045B590, 723 B)
 // By: RRutherrfordd (Founder) | Flags: /O2 /Ot /Oy /G6 /Gd /GR /EHsc /Zp4
 // ============================================================================
@@ -46890,6 +47736,34 @@ Class_00461EA0* Class_00461EA0::sub_00461EA0()
 }
 
 // ============================================================================
+// [VERIFIED] sub_00461ED0 (0x00461ED0, 113 B)
+// By: RRutherrfordd (Founder) | Flags: /O2 /Ot /Oy /G6 /Gd /GR /EHsc /Zp4
+// What it does: Passes six values to two parts of a global object and stores three of them in a third part.
+// ============================================================================
+// verify: python portal/verify.py reports/to_submit/pc_00461ED0.cpp --va 0x00461ED0 --bin pc --match 'sub_00461ED0'
+// bin: pc
+// va: 0x00461ED0
+// what: Passes six values to two parts of a global object and stores three of them in a third part.
+// how: twin
+// unit: same source as xb 0x000481E0 (sub_000481E0): its verified C++ with the addresses renamed (portal/scripts/port_twins.py)
+// tool: c2scope il2c_lift + tidy64 (programs, no AI); what line by claude-opus-5-5 (the xb match), carried over by port_twins.py
+
+extern "C" int DAT_008111D0;
+struct C_0003e630 { void sub_00458300(unsigned int, unsigned int, unsigned int, unsigned int, unsigned int, unsigned int); };
+
+extern "C" int __cdecl sub_00461ED0(int value, int value2, int value3, int value4, int value5, int value6)
+{
+    ((C_0003e630*)*(int*)((char*)DAT_008111D0 + 0x10))->sub_00458300((unsigned int)value, (unsigned int)value2, (unsigned int)value3, (unsigned int)value4, (unsigned int)value5, (unsigned int)value6);
+    ((C_0003e630*)*(int*)((char*)DAT_008111D0 + 0x14))->sub_00458300((unsigned int)value, (unsigned int)value2, (unsigned int)value3, (unsigned int)value4, (unsigned int)value5, (unsigned int)value6);
+    int result = *(int*)((char*)DAT_008111D0 + 0x1c);
+    float f = *(float*)&value3;
+    *(int*)((char*)result + 0xc28) = value2;
+    *(float*)((char*)result + 0xc2c) = f;
+    *(float*)((char*)result + 0xc30) = *(float*)&value4;
+    return result;
+}
+
+// ============================================================================
 // [VERIFIED] sub_00461FB0 (0x00461FB0, 31 B)
 // By: dnb4ever | Flags: /O2 /Ot /Oy /G6 /Gd /GR /EHsc /Zp4
 // What it does: Resets this object's volatile state fields to their default values.
@@ -47578,6 +48452,39 @@ L_2B:
 }
 
 // ============================================================================
+// [VERIFIED] sub_004636F0 (0x004636F0, 39 B)
+// By: RRutherrfordd (Founder) | Flags: /O2 /Ot /Oy /G7 /Gd /GR /EHsc /Zp4
+// What it does: Returns a number read from a global object's linked part when a flag allows it, otherwise -1.
+// ============================================================================
+// verify: python portal/verify.py reports/to_submit/pc_004636F0.cpp --va 0x004636F0 --bin pc --match 'sub_004636F0' --flags '/O2 /Ot /Oy /G7 /Gd /GR /EHsc /Zp4'
+// bin: pc
+// va: 0x004636F0
+// what: Returns a number read from a global object's linked part when a flag allows it, otherwise -1.
+// how: twin
+// unit: same source as xb 0x00049250 (sub_00049250): its verified C++ with the addresses renamed (portal/scripts/port_twins.py)
+// tool: c2scope il2c_lift + tidy64 (programs, no AI); what line by claude-opus-5-5 (the xb match), carried over by port_twins.py
+
+extern "C" int DAT_008111E0;
+struct C_000554d0 { int sub_00470BC0(); };
+struct C_00260d20 { int sub_00689980(); };
+
+extern "C" int __cdecl sub_004636F0(void)
+{
+    int ptr2;
+    int ptr = DAT_008111E0;
+    if (ptr != 0) {
+        if ((*(unsigned char*)((char*)ptr + 0x80) & 16) == 0) {
+            return -1;
+        }
+        ptr2 = (int)((C_000554d0*)ptr)->sub_00470BC0();
+        if (ptr2 != 0) {
+            return (int)((C_00260d20*)ptr2)->sub_00689980();
+        }
+    }
+    return -1;
+}
+
+// ============================================================================
 // [VERIFIED] sub_00463A10 (0x00463A10, 37 B)
 // By: dnb4ever | Flags: /O2 /Ot /Oy /G6 /Gd /GR /EHsc /Zp4
 // What it does: Forwards its arguments to a method of a global object.
@@ -47904,6 +48811,34 @@ extern "C" int DAT_008111D0;
 void __cdecl sub_00464E20(int a1, int a2, int a3)
 {
     ((Object*)*(int*)(*(int*)(DAT_008111D0 + 4) + (a1 * 4)))->sub_00468A70(a2, a3);
+}
+
+// ============================================================================
+// [VERIFIED] sub_00464EA0 (0x00464EA0, 89 B)
+// By: RRutherrfordd (Founder) | Flags: /O2 /Ot /Oy /G7 /Gd /GR /EHsc /Zp4
+// What it does: Packs three byte values into one colour value, passes it on, and stores it with a byte and a number in a global object.
+// ============================================================================
+// verify: python portal/verify.py reports/to_submit/pc_00464EA0.cpp --va 0x00464EA0 --bin pc --match 'sub_00464EA0' --flags '/O2 /Ot /Oy /G7 /Gd /GR /EHsc /Zp4'
+// bin: pc
+// va: 0x00464EA0
+// what: Packs three byte values into one colour value, passes it on, and stores it with a byte and a number in a global object.
+// how: twin
+// unit: same source as xb 0x0004A510 (sub_0004A510): its verified C++ with the addresses renamed (portal/scripts/port_twins.py)
+// tool: c2scope il2c_lift + tidy64 (programs, no AI), run by Claude Opus 5.5 (the xb match), carried over by port_twins.py
+
+extern "C" int DAT_008111D0;
+struct C_0003e420 { void sub_004580D0(unsigned int, unsigned int, unsigned int, unsigned int); };
+
+extern "C" int __cdecl sub_00464EA0(int value, int value2, int value3, int value4, int value5, int value6)
+{
+    int value7 = ((((value3 | -256) << 8) | value4) << 8) | value5;
+    ((C_0003e420*)*(int*)((char*)DAT_008111D0 + 0x10))->sub_004580D0((unsigned int)value, (unsigned int)value2, (unsigned int)value7, (unsigned int)value6);
+    int result = *(int*)((char*)DAT_008111D0 + 0x1c);
+    float f = *(float*)&value6;
+    *(int*)((char*)result + 0xc38) = value7;
+    *(unsigned char*)((char*)result + 0xc40) = (unsigned char)value;
+    *(float*)((char*)result + 0xc3c) = f;
+    return result;
 }
 
 // ============================================================================
@@ -49512,6 +50447,87 @@ L_18:
 }
 
 // ============================================================================
+// [VERIFIED] sub_0046B7A0 (0x0046B7A0, 137 B)
+// By: RRutherrfordd (Founder) | Flags: /O2 /Ot /Oy /G7 /Gd /GR /EHsc /Zp4
+// ============================================================================
+// verify: python portal/verify.py reports/to_submit/pc_0046B7A0.cpp --va 0x0046B7A0 --bin pc --match 'sub_0046B7A0' --flags '/O2 /Ot /Oy /G7 /Gd /GR /EHsc /Zp4'
+// bin: pc
+// va: 0x0046B7A0
+// unit: same source as xb 0x0004FE80 (sub_0004FE80): its verified C++ with the addresses renamed (portal/scripts/port_twins.py)
+// tool: c2scope il2c_lift + tidy64 (programs, no AI); what line by claude-opus-5-5 (the xb match), carried over by port_twins.py
+
+// Same machine code as sub_000482B0 (Proto 0x000482B0), which was matched first;
+// its addresses and names were swapped for this function's.
+
+extern "C" unsigned char DAT_008111D0[];
+struct C_00054b40 { int sub_004700D0(); };
+
+extern "C" int __fastcall sub_0046B7A0(char* self, int edx_unused)
+{
+    int t1002;
+    int t1003;
+    int t1004;
+    int t1005;
+    int t1006;
+    int t1008;
+    int t1009;
+    int t1010;
+    int t1011;
+    int t1012;
+    unsigned char t1013;
+    int t1014;
+    int t1015;
+    int t1018;
+    unsigned char t1020;
+    int t1021;
+    int t1022;
+    int t1023;
+    int t1024;
+    int t1025;
+    int t1026;
+    t1002 = (int)((int)(self));
+    t1003 = (int)(*(int*)((char*)(t1002) + 356));
+    t1004 = (int)(*(int*)((char*)(t1002) + 364));
+    t1005 = (int)(t1003 | (int)(-256));
+    t1006 = (int)(t1005 << (int)8);
+    t1008 = (int)(t1006 | (int)*(int*)((char*)(t1002) + 360));
+    t1009 = (int)(t1008 << (int)8);
+    t1010 = (int)(t1009 | t1004);
+    t1011 = (int)((int)(*(int*)DAT_008111D0));
+    t1012 = (int)(*(int*)((char*)(t1011) + 16));
+    *(int*)((char*)(t1012) + 16) = (int)(t1010);
+    t1013 = (unsigned char)(*(unsigned char*)((char*)(t1002) + 68));
+    if (!(t1013 == (unsigned char)0 || (t1014 = (int)(*(int*)((char*)(t1002) + 4)), t1014 == (int)0)) || (t1014 = (int)(*(int*)((char*)(t1002))), t1014 != (int)0)) {
+        t1015 = (int)((C_00054b40*)(t1014))->sub_004700D0();
+    } else {
+        t1015 = (int)((int)0);
+    }
+    t1018 = (int)(*(int*)((char*)(t1002) + 12));
+    if ((unsigned int)(t1018) < (unsigned int)*(int*)((char*)(t1002) + 16)) {
+        t1020 = (unsigned char)((int)1);
+        do {
+            t1021 = (int)(*(int*)((char*)(t1018)));
+            *(unsigned char*)((char*)(t1021) + 132) = (unsigned char)(t1020);
+            if (t1015 != (int)0) {
+                if ((unsigned char)*(unsigned char*)((char*)(t1015) + 13) == t1020) {
+                    t1022 = (int)(*(int*)((char*)(t1018)));
+                    *(unsigned char*)((char*)(t1022) + 76) = (unsigned char)((int)0);
+                    t1023 = (int)(*(int*)((char*)(t1015) + 84));
+                    *(int*)((char*)(t1022) + 92) = (int)(t1023);
+                    t1024 = (int)(*(int*)((char*)(t1015) + 88));
+                    *(int*)((char*)(t1022) + 96) = (int)(t1024);
+                    t1025 = (int)(*(int*)((char*)(t1015) + 92));
+                    *(int*)((char*)(t1022) + 100) = (int)(t1025);
+                }
+            }
+            t1026 = (int)(*(int*)((char*)(t1002) + 16));
+            t1018 = (int)(t1018 + (int)4);
+        } while ((unsigned int)(t1018) < (unsigned int)(t1026));
+    }
+    return (int)(t1015);
+}
+
+// ============================================================================
 // [VERIFIED] sub_0046B8C0 (0x0046B8C0, 111 B)
 // By: dnb4ever | Flags: /O2 /Ot /Oy /G7 /Gd /GR /EHsc /Zp4
 // What it does: Pops the last item from a stack and passes it to a helper routine.
@@ -50814,6 +51830,30 @@ extern "C" void __stdcall sub_0046FBC0(int a1)
 }
 
 // ============================================================================
+// [VERIFIED] sub_0046FBF0 (0x0046FBF0, 35 B)
+// By: RRutherrfordd (Founder) | Flags: /O2 /Ot /Oy /G7 /Gd /GR /EHsc /Zp4
+// What it does: Sets a number and a one-bit flag on the first entry's linked part, returning that part.
+// ============================================================================
+// verify: python portal/verify.py reports/to_submit/pc_0046FBF0.cpp --va 0x0046FBF0 --bin pc --match 'sub_0046FBF0' --flags '/O2 /Ot /Oy /G7 /Gd /GR /EHsc /Zp4'
+// bin: pc
+// va: 0x0046FBF0
+// what: Sets a number and a one-bit flag on the first entry's linked part, returning that part.
+// how: twin
+// unit: same source as xb 0x000546E0 (sub_000546E0): its verified C++ with the addresses renamed (portal/scripts/port_twins.py)
+// tool: c2scope il2c_lift + tidy64 (programs, no AI); what line by claude-opus-5-5 (the xb match), carried over by port_twins.py
+
+extern "C" int __stdcall sub_00473FC0(unsigned int);
+
+extern "C" int __stdcall sub_0046FBF0(float x, int value)
+{
+    int result = *(int*)*(int*)((char*)(int)sub_00473FC0(0) + 0x44);
+    unsigned char flag = (unsigned char)(*(unsigned char*)((char*)result + 0x74) ^ ((unsigned char)(*(unsigned char*)((char*)result + 0x74) ^ (unsigned char)value) & 1));
+    *(float*)((char*)result + 0x44) = x;
+    *(unsigned char*)((char*)result + 0x74) = flag;
+    return result;
+}
+
+// ============================================================================
 // [VERIFIED] sub_0046FC20 (0x0046FC20, 32 B)
 // By: RRutherrfordd (Founder) | Flags: /O2 /Ot /Oy /G6 /Gd /GR /EHsc /Zp4
 // ============================================================================
@@ -50856,6 +51896,42 @@ bool __stdcall sub_0046FC60(int a1, bool a2)
     sub_00473FC0(0);
     *(bool*)(a1 + 72) = a2;
     return a2;
+}
+
+// ============================================================================
+// [VERIFIED] sub_0046FD50 (0x0046FD50, 63 B)
+// By: RRutherrfordd (Founder) | Flags: /O2 /Ot /Oy /G7 /Gd /GR /EHsc /Zp4
+// What it does: When the object has entries, asks a global manager to update it with on or off depending on which of two types its first entry is.
+// ============================================================================
+// verify: python portal/verify.py reports/to_submit/pc_0046FD50.cpp --va 0x0046FD50 --bin pc --match 'sub_0046FD50' --flags '/O2 /Ot /Oy /G7 /Gd /GR /EHsc /Zp4'
+// bin: pc
+// va: 0x0046FD50
+// what: When the object has entries, asks a global manager to update it with on or off depending on which of two types its first entry is.
+// how: twin
+// unit: same source as xb 0x00054840 (sub_00054840): its verified C++ with the addresses renamed (portal/scripts/port_twins.py)
+// tool: c2scope il2c_lift + tidy64 (programs, no AI), run by Claude Opus 5.5 (the xb match), carried over by port_twins.py
+
+extern "C" int DAT_008111D0;
+extern "C" int DAT_008113A0;
+extern "C" int DAT_008113A4;
+struct C_0004eb30 { int sub_0046A290(unsigned int, unsigned int); };
+
+extern "C" int __fastcall sub_0046FD50(char* value, int unused)
+{
+    int value3;
+    int result = (int)value;
+    int value2 = *(int*)((char*)result + 0x8c);
+    int ptr = *(int*)((char*)DAT_008111D0 + 0x1c);
+    if (value2 > 0) {
+        value3 = *(int*)((char*)*(int*)((char*)result + 0x84) + 8);
+        if (value3 == DAT_008113A0) {
+            return (int)((C_0004eb30*)ptr)->sub_0046A290((unsigned int)result, (unsigned int)1);
+        }
+        if (value3 == DAT_008113A4) {
+            result = (int)((C_0004eb30*)ptr)->sub_0046A290((unsigned int)result, (unsigned int)0);
+        }
+    }
+    return result;
 }
 
 // ============================================================================
@@ -52568,6 +53644,51 @@ void Class_004779D0::sub_004779D0(unsigned char a)
 }
 
 // ============================================================================
+// [VERIFIED] sub_00477A70 (0x00477A70, 44 B)
+// By: RRutherrfordd (Founder) | Flags: /O2 /Ot /Oy /G7 /Gd /GR /EHsc /Zp4
+// ============================================================================
+// verify: python portal/verify.py reports/to_submit/pc_00477A70.cpp --va 0x00477A70 --bin pc --match 'sub_00477A70' --flags '/O2 /Ot /Oy /G7 /Gd /GR /EHsc /Zp4'
+// bin: pc
+// va: 0x00477A70
+// unit: same source as xb 0x0005C800 (sub_0005C800): its verified C++ with the addresses renamed (portal/scripts/port_twins.py)
+// tool: c2scope il2c_lift + tidy64 (programs, no AI); what line by claude-opus-5-5 (the xb match), carried over by port_twins.py
+
+// Same machine code as sub_00052120 (Proto 0x00052120), which was matched first;
+// its addresses and names were swapped for this function's.
+
+struct VObject {
+    virtual void Unk_00();
+    virtual void Unk_01();
+    virtual void Unk_02();
+    virtual void Unk_03();
+    virtual void Unk_04();
+    virtual void Unk_05();
+    virtual void Unk_06();
+    virtual void Unk_07();
+    virtual void Unk_08();
+    virtual void Unk_09();
+    virtual void Unk_0A();
+    virtual int Unk_0B();
+};
+
+struct C_00473FC0 { int sub_00473FC0(unsigned int); };
+struct C_00473FE0 { int sub_00473FE0(); };
+
+extern "C" void __fastcall sub_00477A70(char* value, int unused)
+{
+    int value2 = (int)((C_00473FE0*)(int)value)->sub_00473FE0();
+    int value3 = value2;
+    int index = 0;
+    if (value3 > 0) {
+        do {
+            value2 = ((VObject*)(int)((C_00473FC0*)(int)value)->sub_00473FC0((unsigned int)index))->Unk_0B();
+            ++index;
+        } while (index < value3);
+    }
+    return;
+}
+
+// ============================================================================
 // [VERIFIED] sub_00477AA0 (0x00477AA0, 77 B)
 // By: dnb4ever | Flags: /O2 /Ot /Oy /G7 /Gd /GR /EHsc /Zp4
 // What it does: Goes through each entry in a list and gives it a converted value when its check is nonzero.
@@ -52625,6 +53746,28 @@ void Mgr_00477AA0::sub_00477AA0()
         }
         i = i + 1;
     }
+}
+
+// ============================================================================
+// [VERIFIED] sub_00477AF0 (0x00477AF0, 38 B)
+// By: RRutherrfordd (Founder) | Flags: /O2 /Ot /Oy /G6 /Gd /GR /EHsc /Zp4
+// ============================================================================
+// verify: python portal/verify.py reports/to_submit/pc_00477AF0.cpp --va 0x00477AF0 --bin pc --match 'sub_00477AF0'
+// bin: pc
+// va: 0x00477AF0
+// unit: same source as xb 0x0005C880 (sub_0005C880): its verified C++ with the addresses renamed (portal/scripts/port_twins.py)
+// tool: c2scope il2c_lift + tidy64 (programs, no AI); what line by claude-opus-5-5 (the xb match), carried over by port_twins.py
+
+// Same machine code as sub_000521A0 (Proto 0x000521A0), which was matched first;
+// its addresses and names were swapped for this function's.
+
+extern "C" float DAT_007495EC;
+struct C_00473F00 { int sub_00473F00(unsigned int, unsigned int, unsigned int, float); };
+
+extern "C" void __fastcall sub_00477AF0(char* value, int unused, float x, float x2)
+{
+    ((C_00473F00*)(int)value)->sub_00473F00((unsigned int)0, (unsigned int)*(int*)&x, (unsigned int)*(int*)&x2, (x2 - x) * DAT_007495EC);
+    return;
 }
 
 // ============================================================================
@@ -52758,6 +53901,43 @@ bool Class_00477D30::sub_00477D30(int a1)
     }
 L_D0:
     return false;
+}
+
+// ============================================================================
+// [VERIFIED] sub_00477E10 (0x00477E10, 75 B)
+// By: RRutherrfordd (Founder) | Flags: /O2 /Ot /Oy /G7 /Gd /GR /EHsc /Zp4
+// What it does: Returns true when any of three flags tied to the object's first entry is set.
+// ============================================================================
+// verify: python portal/verify.py reports/to_submit/pc_00477E10.cpp --va 0x00477E10 --bin pc --match 'sub_00477E10' --flags '/O2 /Ot /Oy /G7 /Gd /GR /EHsc /Zp4'
+// bin: pc
+// va: 0x00477E10
+// what: Returns true when any of three flags tied to the object's first entry is set.
+// how: twin
+// unit: same source as xb 0x0005CB50 (sub_0005CB50): its verified C++ with the addresses renamed (portal/scripts/port_twins.py)
+// tool: c2scope il2c_lift + tidy64 (programs, no AI); what line by claude-opus-5-5 (the xb match), carried over by port_twins.py
+
+struct C_00473FC0 { int sub_00473FC0(unsigned int); };
+
+extern "C" bool __fastcall sub_00477E10(char* value, int unused)
+{
+    int ptr2;
+    int ptr3;
+    int ptr = (int)((C_00473FC0*)(int)value)->sub_00473FC0((unsigned int)0);
+    bool result = false;
+    if (ptr != 0) {
+        ptr2 = *(int*)((char*)(int)value + 0x84);
+        if (ptr2 != 0) {
+            ptr3 = *(int*)((char*)*(int*)((char*)ptr2 + 0x14) + *(int*)((char*)ptr + 0x3c) * 4);
+            result = *(bool*)*(int*)((char*)ptr3 + 0xc);
+            if (result == 0) {
+                result = *(unsigned char*)((char*)*(int*)((char*)*(int*)((char*)ptr + 0x98) + 0x48) + 8) != 0;
+                if (result == 0) {
+                    result = *(int*)((char*)ptr3 + 0x38) != 0;
+                }
+            }
+        }
+    }
+    return result;
 }
 
 // ============================================================================
@@ -58653,6 +59833,52 @@ int Class_00484180::sub_00484180(int a1)
 }
 
 // ============================================================================
+// [VERIFIED] sub_00484270 (0x00484270, 74 B)
+// By: RRutherrfordd (Founder) | Flags: /O2 /Ot /Oy /G7 /Gd /GR /EHsc /Zp4
+// ============================================================================
+// verify: python portal/verify.py reports/to_submit/pc_00484270.cpp --va 0x00484270 --bin pc --match 'sub_00484270' --flags '/O2 /Ot /Oy /G7 /Gd /GR /EHsc /Zp4'
+// bin: pc
+// va: 0x00484270
+// unit: same source as xb 0x000C64F0 (sub_000C64F0): its verified C++ with the addresses renamed (portal/scripts/port_twins.py)
+// tool: c2scope il2c_lift + tidy64 (programs, no AI); what line by claude-opus-5-5 (the xb match), carried over by port_twins.py
+
+// Same machine code as sub_000B8980 (Proto 0x000B8980), which was matched first;
+// its addresses and names were swapped for this function's.
+
+struct C_000c58c0 { int sub_00483570(unsigned int); };
+struct C_0050DF80 { int sub_0050DF80(); };
+
+extern "C" void __fastcall sub_00484270(char* value, int unused)
+{
+    int ptr2;
+    int ptr = *(int*)((char*)(int)value + 0x5c);
+    unsigned char flag = 1;
+    int index = 0;
+    int value2 = (int)((C_0050DF80*)ptr)->sub_0050DF80();
+    if (value2 > 0) {
+        do {
+            do {
+                if (flag != 0) {
+                    if ((unsigned char)(int)((C_000c58c0*)*(int*)((char*)(int)value + 0x5c))->sub_00483570((unsigned int)index) != 0) {
+                        flag = 1;
+                        break;
+                    }
+                }
+                flag = 0;
+            } while (0);
+            ptr2 = *(int*)((char*)(int)value + 0x5c);
+            ++index;
+            value2 = (int)((C_0050DF80*)ptr2)->sub_0050DF80();
+        } while (index < value2);
+        if (flag == 0) {
+            return;
+        }
+    }
+    *(int*)((char*)(int)value + 0x60) = 0;
+    return;
+}
+
+// ============================================================================
 // [VERIFIED] sub_004842C0 (0x004842C0, 54 B)
 // By: RRutherrfordd (Founder) | Flags: /O2 /Ot /Oy /G6 /Gd /GR /EHsc /Zp4
 // ============================================================================
@@ -61782,6 +63008,66 @@ void __cdecl sub_00489A30(int a1)
 }
 
 // ============================================================================
+// [VERIFIED] sub_00489B10 (0x00489B10, 89 B)
+// By: RRutherrfordd (Founder) | Flags: /O2 /Ot /Oy /G7 /Gd /GR /EHsc /Zp4
+// ============================================================================
+// verify: python portal/verify.py reports/to_submit/pc_00489B10.cpp --va 0x00489B10 --bin pc --match 'sub_00489B10' --flags '/O2 /Ot /Oy /G7 /Gd /GR /EHsc /Zp4'
+// bin: pc
+// va: 0x00489B10
+// unit: same source as xb 0x00068610 (sub_00068610): its verified C++ with the addresses renamed (portal/scripts/port_twins.py)
+// tool: c2scope il2c_lift + tidy64 (programs, no AI); what line by claude-opus-5-5 (the xb match), carried over by port_twins.py
+
+// Same machine code as sub_0005E1E0 (Proto 0x0005E1E0), which was matched first;
+// its addresses and names were swapped for this function's.
+
+extern "C" int __cdecl sub_00489B10(int a4, int a8, int a12)
+{
+    int t1000;
+    int t1002;
+    int t1003;
+    int t1005;
+    int t1006;
+    int t1008;
+    int t1009;
+    int t1010;
+    int t1011;
+    int t1013;
+    t1000 = (int)((int)(a12));
+    t1002 = (int)((int)(a4));
+    t1003 = (int)(*(int*)((char*)(t1002)));
+    if (t1000 != (int)0) {
+        t1003 = (int)(*(int*)((char*)(t1000)));
+    }
+    t1005 = (int)(*(int*)((char*)(t1002) + 4));
+    t1006 = (int)((int)(a8));
+    if (t1003 != t1005) {
+        t1008 = (int)(*(int*)((char*)(t1006) + 4));
+        do {
+            t1009 = (int)(*(int*)((char*)(t1003)));
+        } while ((unsigned int)*(int*)((char*)(t1009) + 4) < (unsigned int)(t1008) && (t1003 = (int)(t1003 + (int)4), t1003 != t1005));
+    }
+    t1010 = (int)(*(int*)((char*)(t1002) + 8));
+    t1011 = (int)(t1005 + (int)4);
+    if ((unsigned int)(t1011) <= (unsigned int)(t1010)) {
+        *(int*)((char*)(t1002) + 4) = (int)(t1011);
+        if (t1005 != t1003) {
+            do {
+                t1005 = (int)(t1005 - (int)4);
+                t1011 = (int)(t1011 - (int)4);
+                if (t1011 != (int)0) {
+                    t1013 = (int)(*(int*)((char*)(t1005)));
+                    *(int*)((char*)(t1011)) = (int)(t1013);
+                }
+            } while (t1005 != t1003);
+        }
+        if (t1003 != (int)0) {
+            *(int*)((char*)(t1003)) = (int)(t1006);
+        }
+    }
+    return (int)(t1003);
+}
+
+// ============================================================================
 // [VERIFIED] sub_00489C30 (0x00489C30, 37 B)
 // By: RRutherrfordd (Founder) | Flags: /O2 /Ot /Oy /G6 /Gd /GR /EHsc /Zp4
 // What it does: Creates the game's single 4-byte object of this kind, keeps it in a global and returns it.
@@ -62260,6 +63546,33 @@ Class_0048A580* Class_0048A580::sub_0048A580()
     sub_0048A4B0(8092);
     sub_0048A510(2048);
     return this;
+}
+
+// ============================================================================
+// [VERIFIED] sub_0048A6A0 (0x0048A6A0, 82 B)
+// By: RRutherrfordd (Founder) | Flags: /O2 /Ot /Oy /G7 /Gd /GR /EHsc /Zp4
+// What it does: Writes a 4-byte value into the object's buffer at its current position and marks the current slot as used.
+// ============================================================================
+// verify: python portal/verify.py reports/to_submit/pc_0048A6A0.cpp --va 0x0048A6A0 --bin pc --match 'sub_0048A6A0' --flags '/O2 /Ot /Oy /G7 /Gd /GR /EHsc /Zp4'
+// bin: pc
+// va: 0x0048A6A0
+// what: Writes a 4-byte value into the object's buffer at its current position and marks the current slot as used.
+// how: twin
+// unit: same source as xb 0x00069180 (sub_00069180): its verified C++ with the addresses renamed (portal/scripts/port_twins.py)
+// tool: c2scope il2c_lift + tidy64 (programs, no AI); what line by claude-opus-5-5 (the xb match), carried over by port_twins.py
+
+#include <string.h>
+struct C_00068f90 { void sub_0048A4B0(unsigned int); };
+
+extern "C" int __fastcall sub_0048A6A0(char* value, int unused, int value2)
+{
+    int value3 = *(int*)((char*)(int)value + 0x2464) + 4;
+    *(int*)((char*)(int)value + 0x2468) = 4;
+    ((C_00068f90*)(int)value)->sub_0048A4B0((unsigned int)value3);
+    memcpy((void*)(*(int*)((char*)(int)value + 0x2464) + *(int*)(int)value), (void*)(int)&value2, (unsigned int)*(int*)((char*)(int)value + 0x2468));
+    int result = *(int*)((char*)(int)value + 0x246c);
+    *(unsigned char*)((char*)result + (int)value + 8280) = 1;
+    return result;
 }
 
 // ============================================================================
@@ -65972,6 +67285,43 @@ int __cdecl sub_004944D0(void)
 }
 
 // ============================================================================
+// [VERIFIED] sub_004944F0 (0x004944F0, 68 B)
+// By: RRutherrfordd (Founder) | Flags: /O2 /Ot /Oy /G7 /Gd /GR /EHsc /Zp4
+// ============================================================================
+// verify: python portal/verify.py reports/to_submit/pc_004944F0.cpp --va 0x004944F0 --bin pc --match 'sub_004944F0' --flags '/O2 /Ot /Oy /G7 /Gd /GR /EHsc /Zp4'
+// bin: pc
+// va: 0x004944F0
+// unit: same source as xb 0x000721D0 (sub_000721D0): its verified C++ with the addresses renamed (portal/scripts/port_twins.py)
+// tool: c2scope il2c_lift + tidy64 (programs, no AI); what line by claude-opus-5-5 (the xb match), carried over by port_twins.py
+
+// Same machine code as sub_00067A30 (Proto 0x00067A30), which was matched first;
+// its addresses and names were swapped for this function's.
+
+extern "C" int DAT_00816F34;
+struct C_00494550 { int sub_00494550(); };
+
+extern "C" int __fastcall sub_004944F0(char* value, int unused)
+{
+    int ptr = *(int*)((char*)(int)value + 8);
+    if (ptr != 0) {
+        *(int*)((char*)ptr + 0xc) = *(int*)((char*)(int)value + 0xc);
+    }
+    int ptr2 = *(int*)((char*)(int)value + 0xc);
+    if (ptr2 != 0) {
+        *(int*)((char*)ptr2 + 8) = *(int*)((char*)(int)value + 8);
+    }
+    int result = DAT_00816F34 + (((int)((unsigned int)*(int*)(int)value >> 2) & 511) << 2);
+    if (*(int*)result == (int)value) {
+        *(int*)result = *(int*)((char*)(int)value + 8);
+    }
+    int ptr3 = *(int*)((char*)(int)value + 4);
+    if (ptr3 != 0) {
+        return (int)((C_00494550*)ptr3)->sub_00494550();
+    }
+    return result;
+}
+
+// ============================================================================
 // [VERIFIED] sub_00494540 (0x00494540, 6 B)
 // By: RRutherrfordd (Founder) | Flags: /O2 /Ot /Oy /G7 /Gd /GR /EHsc /Zp4
 // What it does: Changes the 2-byte member at +0x24 by 1.
@@ -67077,6 +68427,73 @@ Class_00496860* Class_00496860::sub_00496860(int a1)
     m_Field04 = a1;
     m_Field00 = 0;
     return this;
+}
+
+// ============================================================================
+// [VERIFIED] sub_00496880 (0x00496880, 106 B)
+// By: RRutherrfordd (Founder) | Flags: /O2 /Ot /Oy /G7 /Gd /GR /EHsc /Zp4
+// ============================================================================
+// verify: python portal/verify.py reports/to_submit/pc_00496880.cpp --va 0x00496880 --bin pc --match 'sub_00496880' --flags '/O2 /Ot /Oy /G7 /Gd /GR /EHsc /Zp4'
+// bin: pc
+// va: 0x00496880
+// unit: same source as xb 0x000745F0 (sub_000745F0): its verified C++ with the addresses renamed (portal/scripts/port_twins.py)
+// tool: c2scope il2c_lift + tidy64 (programs, no AI); what line by claude-opus-5-5 (the xb match), carried over by port_twins.py
+
+// Same machine code as sub_00069F60 (Proto 0x00069F60), which was matched first;
+// its addresses and names were swapped for this function's.
+
+extern "C" int __cdecl sub_0043CE20(...);
+extern "C" int __cdecl sub_006DC390(...);
+
+extern "C" int __fastcall sub_00496880(char* self, int edx_unused, int a4)
+{
+    int t1001;
+    int t1004;
+    int t1005;
+    int t1006;
+    int t1007;
+    int t1008;
+    int t1010;
+    int t1013;
+    int t1014;
+    int t1015;
+    int t1018;
+    int t1019;
+    int t1021;
+    int t1022;
+    int t1023;
+    int t1024;
+    int t1025;
+    int t1026;
+    int t1028;
+    t1001 = (int)((int)(a4));
+    t1004 = (int)((int)(self));
+    t1005 = (int)(*(int*)((char*)(t1004)));
+    if (t1005 == (int)0 || (t1006 = (int)(*(int*)((char*)(t1005) + 8)), t1007 = (int)(*(int*)((char*)(t1004) + 4)), t1008 = (int)(t1006 + t1001), t1008 > t1007)) {
+        t1010 = (int)sub_0043CE20((unsigned int)((int)12), (unsigned int)((int)1));
+        t1013 = (int)(t1010);
+        if (t1013 != (int)0) {
+            t1014 = (int)(*(int*)((char*)(t1004) + 4));
+            t1015 = (int)sub_006DC390((unsigned int)((int)1), (unsigned int)(t1014));
+            *(int*)((char*)(t1013) + 4) = (int)(t1015);
+            t1018 = (int)(t1013);
+        } else {
+            t1018 = (int)((int)0);
+        }
+        t1019 = (int)(*(int*)((char*)(t1004)));
+        *(int*)((char*)(t1018)) = (int)(t1019);
+        *(int*)((char*)(t1018) + 8) = (int)((int)0);
+        *(int*)((char*)(t1004)) = (int)(t1018);
+    }
+    t1021 = (int)(*(int*)((char*)(t1004)));
+    t1022 = (int)(*(int*)((char*)(t1021) + 8));
+    t1023 = (int)(*(int*)((char*)(t1021) + 4));
+    t1024 = (int)(t1001 + (int)3);
+    t1025 = (int)(t1024 & (int)(-4));
+    t1026 = (int)(t1025 + t1022);
+    *(int*)((char*)(t1021) + 8) = (int)(t1026);
+    t1028 = (int)(t1023 + t1022);
+    return (int)(t1028);
 }
 
 // ============================================================================
@@ -69274,6 +70691,54 @@ void __cdecl sub_0049AC90(int a1)
     if (*(int*)(DAT_0081CBF8 + 292)) {
         ((Object*)*(int*)(DAT_0081CBF8 + 292))->sub_004A54A0(a1);
     }
+}
+
+// ============================================================================
+// [VERIFIED] sub_0049AE20 (0x0049AE20, 117 B)
+// By: RRutherrfordd (Founder) | Flags: /O2 /Ot /Oy /G7 /Gd /GR /EHsc /Zp4
+// What it does: Starts the given item when needed, registers its linked object with a global manager, sets its flags, and counts one more on a global object.
+// ============================================================================
+// verify: python portal/verify.py reports/to_submit/pc_0049AE20.cpp --va 0x0049AE20 --bin pc --match 'sub_0049AE20' --flags '/O2 /Ot /Oy /G7 /Gd /GR /EHsc /Zp4'
+// bin: pc
+// va: 0x0049AE20
+// what: Starts the given item when needed, registers its linked object with a global manager, sets its flags, and counts one more on a global object.
+// how: twin
+// unit: same source as xb 0x00077A50 (sub_00077A50): its verified C++ with the addresses renamed (portal/scripts/port_twins.py)
+// tool: c2scope il2c_lift + tidy64 (programs, no AI); what line by claude-opus-5-5 (the xb match), carried over by port_twins.py
+
+struct VObject {
+    virtual void Unk_00();
+};
+
+extern "C" int DAT_0081CBF8;
+extern "C" int DAT_0081CDAC;
+struct C_00082dc0 { void sub_004A6F60(unsigned int, unsigned int); };
+struct C_002d2350 { int sub_006F0A50(); };
+struct C_002d25b0 { void sub_006F0CB0(unsigned int); };
+
+extern "C" int __cdecl sub_0049AE20(int obj, int value)
+{
+    int v_l8[2];
+    int value2;
+    int ptr;
+    if ((unsigned char)(int)((C_002d2350*)*(int*)((char*)obj + 0x10))->sub_006F0A50() == 0) {
+        value2 = (int)&v_l8;
+        ptr = *(int*)((char*)obj + 0x10);
+        *(int*)&v_l8[0] = 0;
+        *(int*)&v_l8[1] = value;
+        ((C_002d25b0*)ptr)->sub_006F0CB0((unsigned int)value2);
+    }
+    int ptr2 = *(int*)((char*)*(int*)((char*)obj + 0x10) + 0x78);
+    if (ptr2 != 0) {
+        ((VObject*)ptr2)->Unk_00();
+        ((C_00082dc0*)DAT_0081CDAC)->sub_004A6F60((unsigned int)obj, (unsigned int)ptr2);
+        *(int*)((char*)obj + 0xc) = (*(int*)((char*)obj + 0xc) & -15) | 1;
+    }
+    int result = DAT_0081CBF8;
+    *(unsigned char*)((char*)obj + 0x18) = 0;
+    *(unsigned char*)((char*)obj + 0x19) = 1;
+    *(int*)((char*)result + 0x130) = *(int*)((char*)result + 0x130) + 1;
+    return result;
 }
 
 // ============================================================================
@@ -77617,6 +79082,144 @@ int __cdecl sub_004B4B50(bool a1)
 }
 
 // ============================================================================
+// [VERIFIED] sub_004B4BE0 (0x004B4BE0, 204 B)
+// By: RRutherrfordd (Founder) | Flags: /O2 /Ot /Oy /G7 /Gd /GR /EHsc /Zp4
+// What it does: Returns false when any entry in the chosen global lists has a type bit matching the given mask, and true otherwise.
+// ============================================================================
+// verify: python portal/verify.py reports/to_submit/pc_004B4BE0.cpp --va 0x004B4BE0 --bin pc --match 'sub_004B4BE0' --flags '/O2 /Ot /Oy /G7 /Gd /GR /EHsc /Zp4'
+// bin: pc
+// va: 0x004B4BE0
+// what: Returns false when any entry in the chosen global lists has a type bit matching the given mask, and true otherwise.
+// how: twin
+// unit: same source as xb 0x000904E0 (sub_000904E0): its verified C++ with the addresses renamed (portal/scripts/port_twins.py)
+// tool: c2scope il2c_lift + tidy64 (programs, no AI); what line by claude-opus-5-5 (the xb match), carried over by port_twins.py
+
+extern "C" unsigned char DAT_0081D5E0[];
+extern "C" unsigned char DAT_0081D5F4[];
+extern "C" unsigned char DAT_0081D5F8[];
+extern "C" unsigned char DAT_0081D5FC[];
+
+extern "C" bool __cdecl sub_004B4BE0(int a4, int a8)
+{
+    int t1001;
+    unsigned char t1;
+    int t1003;
+    int t1004;
+    int t1005;
+    int t1006;
+    int t1007;
+    int t1008;
+    int t1009;
+    int t1010;
+    int t5;
+    unsigned char t8;
+    int t1011;
+    int t1012;
+    int t1013;
+    int t1016;
+    int t1017;
+    int t1018;
+    int t1019;
+    int t12;
+    unsigned char t15;
+    int t1020;
+    int t1021;
+    int t1022;
+    int t1023;
+    int t1024;
+    int t1025;
+    int t1026;
+    int t19;
+    int t1027;
+    int t1028;
+    int t1029;
+    bool t1031;
+    bool t1034;
+    t1001 = (int)((int)(a4));
+    t1 = (unsigned char)((unsigned char)(t1001) & (unsigned char)1);
+    do {
+        if (t1 != (unsigned char)0) {
+            t1003 = (int)((int)(*(int*)DAT_0081D5F4));
+            if (t1003 != (int)0) {
+                t1004 = (int)(*(int*)((char*)(t1003)));
+                t1005 = (int)(*(int*)((char*)(t1003) + 4));
+                if (t1004 == t1005) {
+                    break;
+                }
+                t1006 = (int)((int)(a8));
+                do {
+                    t1007 = (int)(*(int*)((char*)(t1004)));
+                    t1008 = (int)(*(int*)((char*)(t1007) + 32));
+                    t1009 = (int)(t1008 << (int)13);
+                    t1010 = (int)(t1009 >> (int)13);
+                    t5 = (int)(t1006 & t1010);
+                    if (t5 != (int)0) {
+                        t1031 = false;
+                        return (bool)(t1031);
+                    }
+                    t1004 = (int)(t1004 + (int)4);
+                } while (t1004 != t1005);
+                break;
+            }
+        }
+        t8 = (unsigned char)((unsigned char)(t1001) & (unsigned char)2);
+        if (t8 != (unsigned char)0) {
+            t1011 = (int)((int)(*(int*)DAT_0081D5F8));
+            if (t1011 != (int)0) {
+                t1004 = (int)(*(int*)((char*)(t1011)));
+                t1012 = (int)(*(int*)((char*)(t1011) + 4));
+                if (t1004 == t1012) {
+                    break;
+                }
+                t1013 = (int)((int)(a8));
+                do {
+                    t1016 = (int)(*(int*)((char*)(t1004)));
+                    t1017 = (int)(*(int*)((char*)(t1016) + 32));
+                    t1018 = (int)(t1017 << (int)13);
+                    t1019 = (int)(t1018 >> (int)13);
+                    t12 = (int)(t1013 & t1019);
+                    if (t12 != (int)0) {
+                        t1031 = false;
+                        return (bool)(t1031);
+                    }
+                    t1004 = (int)(t1004 + (int)4);
+                } while (t1004 != t1012);
+                break;
+            }
+        }
+        t15 = (unsigned char)((unsigned char)(t1001) & (unsigned char)4);
+        if (t15 != (unsigned char)0) {
+            t1020 = (int)((int)(*(int*)DAT_0081D5FC));
+            if (t1020 != (int)0) {
+                t1004 = (int)(*(int*)((char*)(t1020)));
+                t1021 = (int)(*(int*)((char*)(t1020) + 4));
+                if (t1004 != t1021) {
+                    t1022 = (int)((int)(a8));
+                    do {
+                        t1023 = (int)(*(int*)((char*)(t1004)));
+                        t1024 = (int)(*(int*)((char*)(t1023) + 32));
+                        t1025 = (int)(t1024 << (int)13);
+                        t1026 = (int)(t1025 >> (int)13);
+                        t19 = (int)(t1022 & t1026);
+                        if (t19 != (int)0) {
+                            t1031 = false;
+                            return (bool)(t1031);
+                        }
+                        t1004 = (int)(t1004 + (int)4);
+                    } while (t1004 != t1021);
+                }
+            }
+        }
+    } while (0);
+    if ((t1001 != (int)15 || (t1004 = (int)((int)(*(int*)DAT_0081D5E0)), t1004 == (int)0)) || (t1027 = (int)(*(int*)((char*)(t1004) + 4)), t1028 = (int)(t1027 - (int)*(int*)((char*)(t1004))), t1029 = (int)(t1028 >> (int)2), (unsigned int)(t1029) <= (unsigned int)0)) {
+        t1034 = true;
+        return (bool)(t1034);
+    }
+    t1031 = false;
+    return (bool)(t1031);
+}
+
+// ============================================================================
 // [VERIFIED] sub_004B4CB0 (0x004B4CB0, 15 B)
 // By: RRutherrfordd (Founder) | Flags: /O2 /Ot /Oy /G6 /Gd /GR /EHsc /Zp4
 // ============================================================================
@@ -77691,6 +79294,48 @@ extern "C" List_004B4CE0* DAT_0081D618;
 int __cdecl sub_004B4CE0()
 {
     return DAT_0081D618->Back();
+}
+
+// ============================================================================
+// [VERIFIED] sub_004B4D00 (0x004B4D00, 89 B)
+// By: RRutherrfordd (Founder) | Flags: /O2 /Ot /Oy /G6 /Gd /GR /EHsc /Zp4
+// ============================================================================
+// verify: python portal/verify.py reports/to_submit/pc_004B4D00.cpp --va 0x004B4D00 --bin pc --match 'sub_004B4D00'
+// bin: pc
+// va: 0x004B4D00
+// unit: same source as xb 0x00090600 (sub_00090600): its verified C++ with the addresses renamed (portal/scripts/port_twins.py)
+// tool: the portal's starter code (no AI) (the xb match), carried over by port_twins.py
+
+// sub_004B4D00 (0x00090600, 102 bytes)
+// Starter code written from the disassembly. Names and types are guesses; rename and
+// retype them as you work it out. Calls and globals already use their real addresses.
+
+extern "C" float DAT_007C68DC;
+extern "C" float DAT_007C68E0;
+extern "C" float DAT_007C68E4;
+extern "C" int DAT_0080EFAC;
+extern "C" int DAT_0080EFB4;
+extern "C" int DAT_0081D618;
+
+void* __cdecl sub_004B4D00(void)
+{
+    int t1, t2, t3, t4;
+
+    t1 = *(int*)(DAT_0081D618 + 4);
+    if (*(int*)DAT_0081D618 != *(int*)(DAT_0081D618 + 4)) {
+        t2 = *(int*)(t1 + -4);
+        if ((unsigned int)*(int*)(t1 + -4) > (unsigned int)DAT_0080EFB4) goto L_60;
+        if ((unsigned int)(t2 & 16383) >= (unsigned int)6000) goto L_60;
+        t3 = DAT_0080EFAC;
+        if (*(int*)(DAT_0080EFAC + ((t2 & 16383) * 8) + 4) != t2) goto L_60;
+        t4 = *(int*)(t3 + ((t2 & 16383) * 8));
+        if (!*(int*)(t3 + ((t2 & 16383) * 8))) goto L_60;
+        DAT_007C68DC = *(float*)(t4 + 100);
+        DAT_007C68E0 = *(float*)(t4 + 104);
+        DAT_007C68E4 = *(float*)(t4 + 108);
+    }
+L_60:
+    return &DAT_007C68DC;
 }
 
 // ============================================================================
@@ -77890,6 +79535,48 @@ void __cdecl sub_004B4FD0(int a1)
             *end = a1;
         }
     }
+}
+
+// ============================================================================
+// [VERIFIED] sub_004B5040 (0x004B5040, 69 B)
+// By: RRutherrfordd (Founder) | Flags: /O2 /Ot /Oy /G7 /Gd /GR /EHsc /Zp4
+// ============================================================================
+// verify: python portal/verify.py reports/to_submit/pc_004B5040.cpp --va 0x004B5040 --bin pc --match 'sub_004B5040' --flags '/O2 /Ot /Oy /G7 /Gd /GR /EHsc /Zp4'
+// bin: pc
+// va: 0x004B5040
+// unit: same source as xb 0x00090940 (sub_00090940): its verified C++ with the addresses renamed (portal/scripts/port_twins.py)
+// tool: c2scope il2c_lift + tidy64 (programs, no AI); what line by claude-opus-5-5 (the xb match), carried over by port_twins.py
+
+// Same machine code as sub_00085630 (Proto 0x00085630), which was matched first;
+// its addresses and names were swapped for this function's.
+
+extern "C" int DAT_0081D618;
+
+extern "C" bool __cdecl sub_004B5040(int value)
+{
+    int cursor2;
+    int ptr2;
+    int ptr = DAT_0081D618;
+    int cursor = *(int*)ptr;
+    int value2 = *(int*)((char*)ptr + 4);
+    if (cursor != value2) {
+        do {
+            if (*(int*)cursor == value) {
+                cursor2 = cursor + 4;
+                if (cursor2 != value2) {
+                    ptr2 = cursor - cursor2;
+                    do {
+                        *(int*)((char*)ptr2 + cursor2) = *(int*)cursor2;
+                        cursor2 += 4;
+                    } while (cursor2 != value2);
+                }
+                *(int*)((char*)ptr + 4) += -4;
+                return (bool)true;
+            }
+            cursor += 4;
+        } while (cursor != value2);
+    }
+    return (bool)false;
 }
 
 // ============================================================================
@@ -78505,6 +80192,47 @@ extern "C" int __cdecl sub_004B81A0(int value, int value2, int value3, int value
     }
     result = (int)object;
     return result;
+}
+
+// ============================================================================
+// [VERIFIED] sub_004B8210 (0x004B8210, 83 B)
+// By: RRutherrfordd (Founder) | Flags: /O2 /Ot /Oy /G7 /Gd /GR /EHsc /Zp4
+// ============================================================================
+// verify: python portal/verify.py reports/to_submit/pc_004B8210.cpp --va 0x004B8210 --bin pc --match 'sub_004B8210' --flags '/O2 /Ot /Oy /G7 /Gd /GR /EHsc /Zp4'
+// bin: pc
+// va: 0x004B8210
+// unit: same source as xb 0x000936C0 (sub_000936C0): its verified C++ with the addresses renamed (portal/scripts/port_twins.py)
+// tool: c2scope il2c_lift + tidy64 (programs, no AI); what line by claude-opus-5-5 (the xb match), carried over by port_twins.py
+
+// Same machine code as sub_00087EC0 (Proto 0x00087EC0), which was matched first;
+// its addresses and names were swapped for this function's.
+
+extern "C" void __cdecl sub_0043CE70(...);
+extern "C" int __cdecl sub_004B4440(...);
+extern "C" int __cdecl sub_004B4AA0(...);
+struct C_000933d0 { void sub_004B7DB0(); };
+
+extern "C" void __cdecl sub_004B8210(int value)
+{
+    int ptr4;
+    int ptr = (int)sub_004B4440((unsigned int)(int)sub_004B4AA0((unsigned int)value));
+    int ptr2 = *(int*)ptr;
+    if (ptr2 != 0) {
+        ((C_000933d0*)ptr2)->sub_004B7DB0();
+        sub_0043CE70((unsigned int)ptr2);
+    }
+    int ptr3 = (int)sub_004B4AA0();
+    int value2 = *(int*)((char*)ptr3 + 4);
+    int cursor = ptr + 4;
+    if (cursor != value2) {
+        ptr4 = ptr - cursor;
+        do {
+            *(int*)((char*)ptr4 + cursor) = *(int*)cursor;
+            cursor += 4;
+        } while (cursor != value2);
+    }
+    *(int*)((char*)ptr3 + 4) = *(int*)((char*)ptr3 + 4) + -4;
+    return;
 }
 
 // ============================================================================
@@ -88026,6 +89754,67 @@ void Class_004CD2C0::sub_004CD2C0()
 }
 
 // ============================================================================
+// [VERIFIED] sub_004CD2F0 (0x004CD2F0, 116 B)
+// By: RRutherrfordd (Founder) | Flags: /O2 /Ot /Oy /G6 /Gd /GR /EHsc /Zp4
+// ============================================================================
+// verify: python portal/verify.py reports/to_submit/pc_004CD2F0.cpp --va 0x004CD2F0 --bin pc --match 'sub_004CD2F0'
+// bin: pc
+// va: 0x004CD2F0
+// unit: same source as xb 0x000A7770 (sub_000A7770): its verified C++ with the addresses renamed (portal/scripts/port_twins.py)
+// tool: c2scope il2c_lift + tidy64 (programs, no AI); what line by claude-opus-5-5 (the xb match), carried over by port_twins.py
+
+// Same machine code as sub_0009B8A0 (Proto 0x0009B8A0), which was matched first;
+// its addresses and names were swapped for this function's.
+
+extern "C" int __fastcall sub_004CD2F0(char* value, int unused, int obj)
+{
+    float f;
+    int value2;
+    float f2;
+    float f3;
+    int value3;
+    float f4;
+    float f5;
+    float f6;
+    float f7;
+    float f8;
+    float f9;
+    int result = obj;
+    if (result != 0) {
+        *(int*)(int)value = *(int*)((char*)result + 0x1c);
+        *(float*)((char*)(int)value + 4) = (float)0 - *(float*)((char*)result + 0x10);
+        *(int*)((char*)(int)value + 8) = *(int*)((char*)result + 0x14);
+        f = (float)0 - *(float*)((char*)result + 0xc);
+        *(float*)((char*)(int)value + 0xc) = f;
+        *(float*)((char*)(int)value + 0x10) = *(float*)((char*)result + 0x18) + f;
+        value2 = *(int*)((char*)result + 0x14);
+        f2 = *(float*)((char*)result + 0x10);
+        f3 = *(float*)((char*)result + 0xc);
+        *(int*)((char*)(int)value + 0x14) = value2;
+        *(float*)((char*)(int)value + 0x18) = f3;
+        *(float*)((char*)(int)value + 0x1c) = f2;
+        value3 = *(int*)((char*)result + 8);
+        f4 = *(float*)((char*)result + 0x10);
+        f5 = *(float*)((char*)result + 0xc);
+        *(int*)((char*)(int)value + 0x20) = value3;
+        *(float*)((char*)(int)value + 0x24) = f5;
+        *(float*)((char*)(int)value + 0x28) = f4;
+        f6 = *(float*)((char*)result + 0x1c);
+        f7 = *(float*)((char*)result + 0xc);
+        *(int*)((char*)(int)value + 0x2c) = *(int*)((char*)result + 8);
+        *(float*)((char*)(int)value + 0x30) = f7;
+        *(float*)((char*)(int)value + 0x34) = f6;
+        f8 = *(float*)((char*)result + 0x1c);
+        f9 = *(float*)((char*)result + 0xc);
+        result = *(int*)((char*)result + 0x14);
+        *(int*)((char*)(int)value + 0x38) = result;
+        *(float*)((char*)(int)value + 0x3c) = f9;
+        *(float*)((char*)(int)value + 0x40) = f8;
+    }
+    return result;
+}
+
+// ============================================================================
 // [VERIFIED] sub_004CD3D0 (0x004CD3D0, 15 B)
 // By: dnb4ever | Flags: /O2 /Ot /Oy /G6 /Gd /GR /EHsc /Zp4
 // What it does: Forwards its argument to a linked sub-object if one is attached.
@@ -88206,6 +89995,35 @@ void Class_004CD840::sub_004CD840(int a1)
         return;
     }
     m_Field00 = -1;
+}
+
+// ============================================================================
+// [VERIFIED] sub_004CD870 (0x004CD870, 70 B)
+// By: RRutherrfordd (Founder) | Flags: /O2 /Ot /Oy /G7 /Gd /GR /EHsc /Zp4
+// ============================================================================
+// verify: python portal/verify.py reports/to_submit/pc_004CD870.cpp --va 0x004CD870 --bin pc --match 'sub_004CD870' --flags '/O2 /Ot /Oy /G7 /Gd /GR /EHsc /Zp4'
+// bin: pc
+// va: 0x004CD870
+// unit: same source as xb 0x000A7D60 (sub_000A7D60): its verified C++ with the addresses renamed (portal/scripts/port_twins.py)
+// tool: c2scope il2c_lift + tidy64 (programs, no AI); what line by claude-opus-5-5 (the xb match), carried over by port_twins.py
+
+// Same machine code as sub_0009BE90 (Proto 0x0009BE90), which was matched first;
+// its addresses and names were swapped for this function's.
+
+#include <string.h>
+struct C_002434d0 { int sub_00660FF0(); };
+struct C_002439b0 { void sub_006614D0(unsigned int, unsigned int); };
+
+extern "C" bool __fastcall sub_004CD870(char* value, int unused, int obj, int obj2, int obj3)
+{
+    int value2 = *(int*)(int)value;
+    if (value2 < 0) {
+        memcpy((void*)obj3, (void*)obj, (unsigned int)64);
+        return (bool)true;
+    }
+    ((C_002439b0*)obj3)->sub_006614D0((unsigned int)((value2 << 6) + *(int*)((char*)obj2 + 0x10)), (unsigned int)obj);
+    ((C_002434d0*)obj3)->sub_00660FF0();
+    return (bool)true;
 }
 
 // ============================================================================
@@ -89861,6 +91679,52 @@ public:
 float Class_004D0AB0::sub_004D0AB0()
 {
     return m_Field74;
+}
+
+// ============================================================================
+// [VERIFIED] sub_004D0AC0 (0x004D0AC0, 68 B)
+// By: RRutherrfordd (Founder) | Flags: /O2 /Ot /Oy /G7 /Gd /GR /EHsc /Zp4
+// What it does: Copies a 3D vector from one of two linked parts chosen by a flag, returning true when one was found.
+// ============================================================================
+// verify: python portal/verify.py reports/to_submit/pc_004D0AC0.cpp --va 0x004D0AC0 --bin pc --match 'sub_004D0AC0' --flags '/O2 /Ot /Oy /G7 /Gd /GR /EHsc /Zp4'
+// bin: pc
+// va: 0x004D0AC0
+// what: Copies a 3D vector from one of two linked parts chosen by a flag, returning true when one was found.
+// how: twin
+// unit: same source as xb 0x000AB370 (sub_000AB370): its verified C++ with the addresses renamed (portal/scripts/port_twins.py)
+// tool: c2scope il2c_lift + tidy64 (programs, no AI); what line by claude-opus-5-5 (the xb match), carried over by port_twins.py
+
+extern "C" bool __fastcall sub_004D0AC0(char* value, int unused, int obj)
+{
+    unsigned char flag;
+    int ptr2;
+    int ptr3;
+    int ptr4;
+    int ptr = *(int*)((char*)(int)value + 0xc);
+    bool result = false;
+    if (ptr != 0) {
+        flag = *(unsigned char*)((char*)(int)value + 0x5ba);
+        do {
+            if (flag == 0) {
+                ptr2 = *(int*)((char*)ptr + 0xc);
+                if (ptr2 != 0) {
+                    ptr3 = ptr2;
+                    break;
+                }
+            }
+            ptr3 = *(int*)((char*)ptr + 8);
+        } while (0);
+        if (ptr3 != 0) {
+            ptr4 = *(int*)((char*)ptr3 + 0xc);
+            if (ptr4 != 0) {
+                *(int*)obj = *(int*)((char*)ptr4 + 8);
+                *(int*)((char*)obj + 4) = *(int*)((char*)ptr4 + 0xc);
+                *(int*)((char*)obj + 8) = *(int*)((char*)ptr4 + 0x10);
+                result = true;
+            }
+        }
+    }
+    return result;
 }
 
 // ============================================================================
@@ -92530,6 +94394,40 @@ float Class_004DA940::sub_004DA940()
 }
 
 // ============================================================================
+// [VERIFIED] sub_004DAB60 (0x004DAB60, 50 B)
+// By: RRutherrfordd (Founder) | Flags: /O2 /Ot /Oy /G7 /Gd /GR /EHsc /Zp4
+// ============================================================================
+// verify: python portal/verify.py reports/to_submit/pc_004DAB60.cpp --va 0x004DAB60 --bin pc --match 'sub_004DAB60' --flags '/O2 /Ot /Oy /G7 /Gd /GR /EHsc /Zp4'
+// bin: pc
+// va: 0x004DAB60
+// unit: same source as xb 0x000B6160 (sub_000B6160): its verified C++ with the addresses renamed (portal/scripts/port_twins.py)
+// tool: c2scope il2c_lift + tidy64 (programs, no AI); what line by claude-opus-5-5 (the xb match), carried over by port_twins.py
+
+// Same machine code as sub_000A8A00 (Proto 0x000A8A00), which was matched first;
+// its addresses and names were swapped for this function's.
+
+struct C_002439b0 { int sub_006614D0(unsigned int, unsigned int); };
+
+extern "C" bool __fastcall sub_004DAB60(char* value, int unused, int obj)
+{
+    int value3;
+    int ptr;
+    int value2 = *(int*)((char*)(int)value + 0x44);
+    bool result = false;
+    if (value2 != 0) {
+        value3 = *(int*)((char*)(int)value + 0x10);
+        if (value3 >= 0) {
+            ptr = *(int*)((char*)(int)value + 0xc);
+            if (ptr != 0) {
+                ((C_002439b0*)obj)->sub_006614D0((unsigned int)((value3 << 6) + *(int*)((char*)ptr + 0x10)), (unsigned int)(value2 + 52));
+                result = true;
+            }
+        }
+    }
+    return result;
+}
+
+// ============================================================================
 // [VERIFIED] sub_004DAFD0 (0x004DAFD0, 92 B)
 // By: dnb4ever | Flags: /O2 /Ot /Oy /G6 /Gd /GR /EHsc /Zp4
 // What it does: Returns a computed value unless it is blocked, and pushes it onward when it exceeds a threshold.
@@ -94170,6 +96068,70 @@ public:
 int Class_004DD450::sub_004DD450()
 {
     return m_FieldC != 0;
+}
+
+// ============================================================================
+// [VERIFIED] sub_004DD7D0 (0x004DD7D0, 89 B)
+// By: RRutherrfordd (Founder) | Flags: /O2 /Ot /Oy /G7 /Gd /GR /EHsc /Zp4
+// ============================================================================
+// verify: python portal/verify.py reports/to_submit/pc_004DD7D0.cpp --va 0x004DD7D0 --bin pc --match 'sub_004DD7D0' --flags '/O2 /Ot /Oy /G7 /Gd /GR /EHsc /Zp4'
+// bin: pc
+// va: 0x004DD7D0
+// unit: same source as xb 0x000B8C80 (sub_000B8C80): its verified C++ with the addresses renamed (portal/scripts/port_twins.py)
+// tool: c2scope il2c_lift + tidy64 (programs, no AI); what line by claude-opus-5-5 (the xb match), carried over by port_twins.py
+
+// Same machine code as sub_000AB540 (Proto 0x000AB540), which was matched first;
+// its addresses and names were swapped for this function's.
+
+extern "C" bool __fastcall sub_004DD7D0(char* value, int unused)
+{
+    int value2;
+    bool result;
+    int index;
+    int cursor;
+    if (*(int*)(int)value != 0) {
+        if (*(int*)((char*)(int)value + 4) != 0) {
+            value2 = *(int*)((char*)(int)value + 0x1c);
+            do {
+                if (value2 == 0) {
+                    value2 = *(int*)((char*)(int)value + 0x24);
+                    if (value2 == 0) {
+                        value2 = *(int*)((char*)(int)value + 0x2c);
+                        if (value2 == 0) {
+                            value2 = *(int*)((char*)(int)value + 0x34);
+                            if (value2 == 0) {
+                                value2 = *(int*)((char*)(int)value + 0x3c);
+                                if (value2 == 0) {
+                                    value2 = *(int*)((char*)(int)value + 0x44);
+                                    if (value2 == 0) {
+                                        value2 = *(int*)((char*)(int)value + 0x4c);
+                                        if (value2 == 0) {
+                                            result = false;
+                                            break;
+                                        }
+                                    }
+                                }
+                            }
+                        }
+                    }
+                }
+                result = true;
+            } while (0);
+            index = 0;
+            cursor = (int)value + 12;
+            do {
+                if (result != 0) {
+                    return result;
+                }
+                result = *(int*)cursor != 0;
+                ++index;
+                cursor += 8;
+            } while (index < 2);
+            return result;
+        }
+    }
+    result = false;
+    return result;
 }
 
 // ============================================================================
@@ -99342,6 +101304,256 @@ L_54:
 }
 
 // ============================================================================
+// [VERIFIED] sub_004EA360 (0x004EA360, 86 B)
+// By: RRutherrfordd (Founder) | Flags: /O2 /Ot /Oy /G7 /Gd /GR /EHsc /Zp4
+// What it does: Returns true when any member with flag 2 set reports success after being given the object's data.
+// ============================================================================
+// verify: python portal/verify.py reports/to_submit/pc_004EA360.cpp --va 0x004EA360 --bin pc --match 'sub_004EA360' --flags '/O2 /Ot /Oy /G7 /Gd /GR /EHsc /Zp4'
+// bin: pc
+// va: 0x004EA360
+// what: Returns true when any member with flag 2 set reports success after being given the object's data.
+// how: twin
+// unit: same source as xb 0x00225980 (sub_00225980): its verified C++ with the addresses renamed (portal/scripts/port_twins.py)
+// tool: c2scope il2c_lift + tidy64 (programs, no AI); what line by claude-opus-5-5 (the xb match), carried over by port_twins.py
+
+struct VObject {
+    virtual void Unk_00();
+    virtual void Unk_01();
+    virtual void Unk_02();
+    virtual void Unk_03();
+    virtual void Unk_04();
+    virtual void Unk_05();
+    virtual void Unk_06();
+    virtual void Unk_07();
+    virtual void Unk_08();
+    virtual void Unk_09();
+    virtual void Unk_0A();
+    virtual void Unk_0B();
+    virtual void Unk_0C();
+    virtual void Unk_0D();
+    virtual void Unk_0E();
+    virtual void Unk_0F();
+    virtual void Unk_10();
+    virtual void Unk_11();
+    virtual void Unk_12();
+    virtual void Unk_13();
+    virtual void Unk_14();
+    virtual void Unk_15();
+    virtual void Unk_16();
+    virtual void Unk_17();
+    virtual void Unk_18();
+    virtual void Unk_19();
+    virtual void Unk_1A();
+    virtual void Unk_1B();
+    virtual void Unk_1C();
+    virtual void Unk_1D();
+    virtual void Unk_1E();
+    virtual void Unk_1F();
+    virtual void Unk_20();
+    virtual void Unk_21();
+    virtual void Unk_22();
+    virtual void Unk_23();
+    virtual void Unk_24();
+    virtual void Unk_25();
+    virtual void Unk_26(int);
+};
+struct VObject2 {
+    virtual void Unk_00();
+    virtual void Unk_01();
+    virtual void Unk_02();
+    virtual void Unk_03();
+    virtual void Unk_04();
+    virtual void Unk_05();
+    virtual void Unk_06();
+    virtual void Unk_07();
+    virtual void Unk_08();
+    virtual void Unk_09();
+    virtual void Unk_0A();
+    virtual void Unk_0B();
+    virtual void Unk_0C();
+    virtual void Unk_0D();
+    virtual void Unk_0E();
+    virtual void Unk_0F();
+    virtual void Unk_10();
+    virtual void Unk_11();
+    virtual void Unk_12();
+    virtual void Unk_13();
+    virtual void Unk_14();
+    virtual void Unk_15();
+    virtual void Unk_16();
+    virtual void Unk_17();
+    virtual void Unk_18();
+    virtual void Unk_19();
+    virtual void Unk_1A();
+    virtual void Unk_1B();
+    virtual void Unk_1C();
+    virtual void Unk_1D();
+    virtual void Unk_1E();
+    virtual void Unk_1F();
+    virtual void Unk_20();
+    virtual void Unk_21();
+    virtual void Unk_22();
+    virtual void Unk_23();
+    virtual void Unk_24();
+    virtual void Unk_25();
+    virtual void Unk_26();
+    virtual void Unk_27();
+    virtual void Unk_28();
+    virtual void Unk_29();
+    virtual int Unk_2A();
+};
+
+extern "C" bool __fastcall sub_004EA360(char* value, int unused)
+{
+    int ptr;
+    int value3;
+    int ptr2;
+    int value2 = *(short*)((char*)(int)value + 0x84);
+    int index = 0;
+    if (value2 > 0) {
+        do {
+            ptr = *(int*)((char*)(int)value + 0x7c);
+            value3 = (short)index;
+            ptr2 = *(int*)((char*)ptr + value3 * 4);
+            if ((*(unsigned char*)((char*)ptr2 + 0x77) & 2) != 0) {
+                ((VObject*)ptr2)->Unk_26((int)value + 164);
+                value3 = ((VObject2*)ptr2)->Unk_2A();
+                if ((unsigned char)value3 != 0) {
+                    return (bool)true;
+                }
+            }
+            ++index;
+        } while (index < value2);
+    }
+    return (bool)false;
+}
+
+// ============================================================================
+// [VERIFIED] sub_004EA3C0 (0x004EA3C0, 92 B)
+// By: RRutherrfordd (Founder) | Flags: /O2 /Ot /Oy /G7 /Gd /GR /EHsc /Zp4
+// What it does: Returns true when any member with flag 4 set reports success after being given the object's data.
+// ============================================================================
+// verify: python portal/verify.py reports/to_submit/pc_004EA3C0.cpp --va 0x004EA3C0 --bin pc --match 'sub_004EA3C0' --flags '/O2 /Ot /Oy /G7 /Gd /GR /EHsc /Zp4'
+// bin: pc
+// va: 0x004EA3C0
+// what: Returns true when any member with flag 4 set reports success after being given the object's data.
+// how: twin
+// unit: same source as xb 0x002259E0 (sub_002259E0): its verified C++ with the addresses renamed (portal/scripts/port_twins.py)
+// tool: c2scope il2c_lift + tidy64 (programs, no AI); what line by claude-opus-5-5 (the xb match), carried over by port_twins.py
+
+struct VObject {
+    virtual void Unk_00();
+    virtual void Unk_01();
+    virtual void Unk_02();
+    virtual void Unk_03();
+    virtual void Unk_04();
+    virtual void Unk_05();
+    virtual void Unk_06();
+    virtual void Unk_07();
+    virtual void Unk_08();
+    virtual void Unk_09();
+    virtual void Unk_0A();
+    virtual void Unk_0B();
+    virtual void Unk_0C();
+    virtual void Unk_0D();
+    virtual void Unk_0E();
+    virtual void Unk_0F();
+    virtual void Unk_10();
+    virtual void Unk_11();
+    virtual void Unk_12();
+    virtual void Unk_13();
+    virtual void Unk_14();
+    virtual void Unk_15();
+    virtual void Unk_16();
+    virtual void Unk_17();
+    virtual void Unk_18();
+    virtual void Unk_19();
+    virtual void Unk_1A();
+    virtual void Unk_1B();
+    virtual void Unk_1C();
+    virtual void Unk_1D();
+    virtual void Unk_1E();
+    virtual void Unk_1F();
+    virtual void Unk_20();
+    virtual void Unk_21();
+    virtual void Unk_22();
+    virtual void Unk_23();
+    virtual void Unk_24();
+    virtual void Unk_25();
+    virtual void Unk_26(int);
+};
+struct VObject2 {
+    virtual void Unk_00();
+    virtual void Unk_01();
+    virtual void Unk_02();
+    virtual void Unk_03();
+    virtual void Unk_04();
+    virtual void Unk_05();
+    virtual void Unk_06();
+    virtual void Unk_07();
+    virtual void Unk_08();
+    virtual void Unk_09();
+    virtual void Unk_0A();
+    virtual void Unk_0B();
+    virtual void Unk_0C();
+    virtual void Unk_0D();
+    virtual void Unk_0E();
+    virtual void Unk_0F();
+    virtual void Unk_10();
+    virtual void Unk_11();
+    virtual void Unk_12();
+    virtual void Unk_13();
+    virtual void Unk_14();
+    virtual void Unk_15();
+    virtual void Unk_16();
+    virtual void Unk_17();
+    virtual void Unk_18();
+    virtual void Unk_19();
+    virtual void Unk_1A();
+    virtual void Unk_1B();
+    virtual void Unk_1C();
+    virtual void Unk_1D();
+    virtual void Unk_1E();
+    virtual void Unk_1F();
+    virtual void Unk_20();
+    virtual void Unk_21();
+    virtual void Unk_22();
+    virtual void Unk_23();
+    virtual void Unk_24();
+    virtual void Unk_25();
+    virtual void Unk_26();
+    virtual void Unk_27();
+    virtual void Unk_28();
+    virtual void Unk_29();
+    virtual int Unk_2A();
+};
+
+extern "C" bool __fastcall sub_004EA3C0(char* value, int unused)
+{
+    int value3;
+    int ptr;
+    int ptr2;
+    int value2 = *(short*)((char*)(int)value + 0x84);
+    int index = 0;
+    if (value2 > 0) {
+        do {
+            value3 = *(int*)((char*)(int)value + 0x7c);
+            ptr = (int)(short)index << 2;
+            ptr2 = *(int*)((char*)ptr + value3);
+            if ((*(unsigned char*)((char*)ptr2 + 0x77) & 4) != 0) {
+                ((VObject*)ptr2)->Unk_26((int)value + 164);
+                value3 = ((VObject2*)*(int*)((char*)ptr + *(int*)((char*)(int)value + 0x7c)))->Unk_2A();
+                if ((unsigned char)value3 != 0) {
+                    return (bool)true;
+                }
+            }
+            ++index;
+        } while (index < value2);
+    }
+    return (bool)false;
+}
+
+// ============================================================================
 // [VERIFIED] sub_004EA5B0 (0x004EA5B0, 21 B)
 // By: dnb4ever | Flags: /O2 /Ot /Oy /G6 /Gd /GR /EHsc /Zp4
 // What it does: Stores a value and sends a notification with code 9 when it is non-zero.
@@ -99879,6 +102091,159 @@ void Obj_004EAD60::sub_004EAD60(unsigned int arg) {
 }
 
 // ============================================================================
+// [VERIFIED] sub_004EAE80 (0x004EAE80, 224 B)
+// By: RRutherrfordd (Founder) | Flags: /O2 /Ot /Oy /G7 /Gd /GR /EHsc /Zp4
+// What it does: Updates every active, visible object in its list, then runs a one-time setup once its conditions are met.
+// ============================================================================
+// verify: python portal/verify.py reports/to_submit/pc_004EAE80.cpp --va 0x004EAE80 --bin pc --match 'sub_004EAE80' --flags '/O2 /Ot /Oy /G7 /Gd /GR /EHsc /Zp4'
+// bin: pc
+// va: 0x004EAE80
+// what: Updates every active, visible object in its list, then runs a one-time setup once its conditions are met.
+// how: twin
+// unit: same source as xb 0x002266D0 (sub_002266D0): its verified C++ with the addresses renamed (portal/scripts/port_twins.py)
+// tool: portal starter code (no AI) (the xb match), carried over by port_twins.py
+
+// sub_004EAE80 (0x002266D0, 223 bytes)
+// Starter code written from the disassembly. Names and types are guesses; rename and
+// retype them as you work it out. Calls and globals already use their real addresses.
+
+struct Object
+{
+    virtual void vfunc_00();
+    virtual void vfunc_01();
+    virtual void vfunc_02();
+    virtual void vfunc_03();
+    virtual void vfunc_04();
+    virtual void vfunc_05();
+    virtual void vfunc_06();
+    virtual void vfunc_07();
+    virtual void vfunc_08();
+    virtual void vfunc_09(int);
+    virtual void vfunc_10();
+    virtual void vfunc_11();
+    virtual void vfunc_12();
+    virtual void vfunc_13();
+    virtual void vfunc_14();
+    virtual void vfunc_15();
+    virtual void vfunc_16();
+    virtual void vfunc_17();
+    virtual bool vfunc_18();
+    virtual void vfunc_19();
+    virtual void vfunc_20();
+    virtual void vfunc_21();
+    virtual void vfunc_22();
+    virtual void vfunc_23();
+    virtual void vfunc_24();
+    virtual void vfunc_25();
+    virtual void vfunc_26();
+    virtual void vfunc_27();
+    virtual void vfunc_28();
+    virtual void vfunc_29();
+    virtual void vfunc_30();
+    virtual void vfunc_31();
+    virtual void vfunc_32();
+    virtual void vfunc_33();
+    virtual void vfunc_34();
+    virtual void vfunc_35();
+    virtual void vfunc_36();
+    virtual void vfunc_37();
+    virtual void vfunc_38();
+    virtual void vfunc_39();
+    virtual void vfunc_40();
+    virtual void vfunc_41();
+    virtual void vfunc_42();
+    virtual void vfunc_43();
+    virtual void vfunc_44();
+    virtual void vfunc_45();
+    virtual void vfunc_46();
+    virtual void vfunc_47();
+    virtual void vfunc_48();
+    virtual void vfunc_49();
+    virtual void vfunc_50();
+    virtual void vfunc_51();
+    virtual void vfunc_52();
+    virtual void vfunc_53();
+    virtual void vfunc_54();
+    virtual void vfunc_55();
+    virtual void vfunc_56();
+    virtual void vfunc_57();
+    virtual void vfunc_58();
+    virtual void vfunc_59();
+    virtual void vfunc_60();
+    virtual void vfunc_61();
+    virtual void vfunc_62();
+    virtual void vfunc_63();
+    virtual void vfunc_64();
+    virtual void vfunc_65();
+    virtual void vfunc_66();
+    virtual void vfunc_67();
+    virtual void vfunc_68();
+    virtual bool vfunc_69();
+    void sub_004366C0(int, int);
+};
+
+extern "C" char DAT_0073CD50[];
+extern "C" int DAT_0080AC04;
+extern "C" bool DAT_00822AF1;
+extern "C" bool __cdecl sub_0047EE30(void);
+extern "C" void __cdecl sub_004B4B50(int);
+extern "C" void __cdecl sub_0040A450(int);
+extern "C" bool __cdecl sub_005725D0(void);
+extern "C" void __cdecl sub_0060F7F0(void);
+extern "C" bool __cdecl sub_004E9090(int, int);
+extern "C" int __cdecl sub_006DC040(void);
+
+class Class_004EAE80
+{
+public:
+    void sub_004EAE80(int a1);
+    char m_pad00[0x40];
+    int m_Field40; // +0x40
+    char m_pad44[0x384];
+    int m_Field3C8; // +0x3C8
+    int m_Field3CC; // +0x3CC
+    int m_Field3D0; // +0x3D0
+    int m_Field3D4; // +0x3D4
+};
+
+void Class_004EAE80::sub_004EAE80(int a1)
+{
+    int r_ebx, r_edi, r_esi;
+
+    if (DAT_00822AF1) goto L_DB;
+    r_ebx = *(short*)(m_Field40 + 56);
+    r_edi = 0;
+    if (r_ebx <= 0) goto L_5C;
+L_20:
+    r_esi = *(int*)(*(int*)(m_Field40 + 48) + (((short)((unsigned short)r_edi)) * 4));
+    if (((Object*)r_esi)->vfunc_69()) {
+        if (*(unsigned char*)(r_esi + 30) & 1) goto L_57;
+        if (((Object*)r_esi)->vfunc_18()) goto L_57;
+        ((Object*)r_esi)->vfunc_09(a1);
+    }
+L_57:
+    r_edi += 1;
+    if (r_edi < r_ebx) goto L_20;
+L_5C:
+    r_esi = 0;
+    if (sub_005725D0()) {
+        r_esi = 1;
+    }
+    sub_0040A450(r_esi);
+    sub_0060F7F0();
+    if (!m_Field3C8) {
+        if (!sub_0047EE30()) goto L_DB;
+        if (!sub_004E9090((int)(&m_Field3D0), (int)(&m_Field3D4))) goto L_DB;
+        m_Field3C8 = 1;
+        m_Field3CC = sub_006DC040();
+        sub_004B4B50(1);
+        ((Object*)DAT_0080AC04)->sub_004366C0(1, (int)DAT_0073CD50);
+    }
+L_DB:
+    ;
+}
+
+// ============================================================================
 // [VERIFIED] sub_004EAF60 (0x004EAF60, 107 B)
 // By: RRutherrfordd (Founder) | Flags: /O2 /Ot /Oy /G7 /Gd /GR /EHsc /Zp4
 // ============================================================================
@@ -100281,6 +102646,105 @@ extern "C" Made* __cdecl sub_004F0180(void)
     Made* made = memory ? ((Made*)memory)->sub_004EFAD0() : 0;
     DAT_00822BC4 = made;
     return made;
+}
+
+// ============================================================================
+// [VERIFIED] sub_004F02D0 (0x004F02D0, 63 B)
+// By: RRutherrfordd (Founder) | Flags: /O2 /Ot /Oy /G7 /Gd /GR /EHsc /Zp4
+// What it does: Calls a handler with the given value on each member of the object's list that is not marked inactive, walking backwards.
+// ============================================================================
+// verify: python portal/verify.py reports/to_submit/pc_004F02D0.cpp --va 0x004F02D0 --bin pc --match 'sub_004F02D0' --flags '/O2 /Ot /Oy /G7 /Gd /GR /EHsc /Zp4'
+// bin: pc
+// va: 0x004F02D0
+// what: Calls a handler with the given value on each member of the object's list that is not marked inactive, walking backwards.
+// how: twin
+// unit: same source as xb 0x0022BE40 (sub_0022BE40): its verified C++ with the addresses renamed (portal/scripts/port_twins.py)
+// tool: c2scope il2c_lift + tidy64 (programs, no AI); what line by claude-opus-5-5 (the xb match), carried over by port_twins.py
+
+struct VObject {
+    virtual void Unk_00();
+    virtual void Unk_01();
+    virtual void Unk_02();
+    virtual void Unk_03();
+    virtual void Unk_04();
+    virtual void Unk_05();
+    virtual void Unk_06();
+    virtual void Unk_07();
+    virtual void Unk_08(int);
+};
+
+extern "C" void __stdcall sub_004F02D0(int value, int obj, int unused)
+{
+    int ptr;
+    int value2;
+    int ptr2;
+    int count = *(short*)((char*)obj + 0x38);
+    if (count != 0) {
+        do {
+            ptr = *(int*)((char*)obj + 0x30);
+            --count;
+            value2 = (short)count;
+            ptr2 = *(int*)((char*)ptr + value2 * 4);
+            if ((*(unsigned char*)((char*)ptr2 + 0x1e) & 1) == 0) {
+                ((VObject*)ptr2)->Unk_08(value);
+                value2 = *(short*)((char*)obj + 0x38);
+                if (count >= value2) {
+                    count = value2;
+                }
+            }
+        } while (count != 0);
+    }
+    return;
+}
+
+// ============================================================================
+// [VERIFIED] sub_004F0310 (0x004F0310, 63 B)
+// By: RRutherrfordd (Founder) | Flags: /O2 /Ot /Oy /G7 /Gd /GR /EHsc /Zp4
+// What it does: Calls a second handler with the given value on each member of the object's list that is not marked inactive, walking backwards.
+// ============================================================================
+// verify: python portal/verify.py reports/to_submit/pc_004F0310.cpp --va 0x004F0310 --bin pc --match 'sub_004F0310' --flags '/O2 /Ot /Oy /G7 /Gd /GR /EHsc /Zp4'
+// bin: pc
+// va: 0x004F0310
+// what: Calls a second handler with the given value on each member of the object's list that is not marked inactive, walking backwards.
+// how: twin
+// unit: same source as xb 0x0022BE80 (sub_0022BE80): its verified C++ with the addresses renamed (portal/scripts/port_twins.py)
+// tool: c2scope il2c_lift + tidy64 (programs, no AI); what line by claude-opus-5-5 (the xb match), carried over by port_twins.py
+
+struct VObject {
+    virtual void Unk_00();
+    virtual void Unk_01();
+    virtual void Unk_02();
+    virtual void Unk_03();
+    virtual void Unk_04();
+    virtual void Unk_05();
+    virtual void Unk_06();
+    virtual void Unk_07();
+    virtual void Unk_08();
+    virtual void Unk_09(int);
+};
+
+extern "C" void __stdcall sub_004F0310(int value, int obj, int unused)
+{
+    int ptr;
+    int value2;
+    int ptr2;
+    int count = *(short*)((char*)obj + 0x38);
+    if (count != 0) {
+        do {
+            ptr = *(int*)((char*)obj + 0x30);
+            --count;
+            value2 = (short)count;
+            ptr2 = *(int*)((char*)ptr + value2 * 4);
+            if ((*(unsigned char*)((char*)ptr2 + 0x1e) & 1) == 0) {
+                ((VObject*)ptr2)->Unk_09(value);
+                value2 = *(short*)((char*)obj + 0x38);
+                if (count >= value2) {
+                    count = value2;
+                }
+            }
+        } while (count != 0);
+    }
+    return;
 }
 
 // ============================================================================
@@ -101349,6 +103813,57 @@ L_11:
     sub_0049BF00(r_ecx, 500, 0, 3, 1);
 L_45:
     ;
+}
+
+// ============================================================================
+// [VERIFIED] sub_004F1D20 (0x004F1D20, 64 B)
+// By: RRutherrfordd (Founder) | Flags: /O2 /Ot /Oy /G7 /Gd /GR /EHsc /Zp4
+// What it does: Releases each of the five objects it holds and empties their slots.
+// ============================================================================
+// verify: python portal/verify.py reports/to_submit/pc_004F1D20.cpp --va 0x004F1D20 --bin pc --match 'sub_004F1D20' --flags '/O2 /Ot /Oy /G7 /Gd /GR /EHsc /Zp4'
+// bin: pc
+// va: 0x004F1D20
+// what: Releases each of the five objects it holds and empties their slots.
+// how: twin
+// unit: same source as xb 0x0022D810 (sub_0022D810): its verified C++ with the addresses renamed (portal/scripts/port_twins.py)
+// tool: portal starter code (no AI) (the xb match), carried over by port_twins.py
+
+// sub_004F1D20 (0x0022D810, 62 bytes)
+// Starter code written from the disassembly. Names and types are guesses; rename and
+// retype them as you work it out. Calls and globals already use their real addresses.
+
+struct Object
+{
+    virtual void vfunc_00();
+    virtual void vfunc_01();
+};
+
+extern "C" void __cdecl sub_0049B6A0(int, int, int, int);
+
+class Class_004F1D20
+{
+public:
+    void sub_004F1D20();
+    char m_pad00[0x64];
+    int m_Field64; // +0x64
+};
+
+void Class_004F1D20::sub_004F1D20()
+{
+    int r_edi, r_esi, t1;
+
+    r_esi = (int)(&m_Field64);
+    r_edi = 5;
+    do {
+        t1 = *(int*)r_esi;
+        if (*(int*)r_esi) {
+            sub_0049B6A0(t1, 500, 0, 0);
+            ((Object*)*(int*)r_esi)->vfunc_01();
+            *(int*)r_esi = 0;
+        }
+        r_esi += 4;
+        r_edi -= 1;
+    } while (r_edi);
 }
 
 // ============================================================================
@@ -103395,6 +105910,129 @@ int __cdecl sub_004F6310(void)
 }
 
 // ============================================================================
+// [VERIFIED] sub_004F6320 (0x004F6320, 82 B)
+// By: RRutherrfordd (Founder) | Flags: /O2 /Ot /Oy /G7 /Gd /GR /EHsc /Zp4
+// What it does: Records the current and previous values with a global time into a 20-entry history ring and moves to the next entry.
+// ============================================================================
+// verify: python portal/verify.py reports/to_submit/pc_004F6320.cpp --va 0x004F6320 --bin pc --match 'sub_004F6320' --flags '/O2 /Ot /Oy /G7 /Gd /GR /EHsc /Zp4'
+// bin: pc
+// va: 0x004F6320
+// what: Records the current and previous values with a global time into a 20-entry history ring and moves to the next entry.
+// how: twin
+// unit: same source as xb 0x00231C30 (sub_00231C30): its verified C++ with the addresses renamed (portal/scripts/port_twins.py)
+// tool: c2scope il2c_lift + tidy64 (programs, no AI); what line by claude-opus-5-5 (the xb match), carried over by port_twins.py
+
+extern "C" int DAT_0080AC04;
+
+extern "C" int __fastcall sub_004F6320(char* value, int unused)
+{
+    int value2 = *(int*)((char*)(int)value + 0x130);
+    *(int*)((char*)(int)value + (value2 + (value2 << 1)) * 4 + 68) = *(int*)((char*)(int)value + 0x10);
+    int value3 = *(int*)((char*)(int)value + 0x130);
+    int value4 = *(int*)((char*)(int)value + 0xc);
+    int value5 = value3 + 6;
+    *(int*)((char*)(int)value + (value5 + (value5 << 1)) * 4) = value4;
+    int value6 = *(int*)((char*)(int)value + 0x130);
+    *(int*)((char*)(int)value + (value6 + (value6 << 1)) * 4 + 64) = *(int*)((char*)DAT_0080AC04 + 0x34);
+    int value7 = *(int*)((char*)(int)value + 0x130) + 1;
+    int result = value7 / 20;
+    *(int*)((char*)(int)value + 0x130) = value7 % 20;
+    return result;
+}
+
+// ============================================================================
+// [VERIFIED] sub_004F63E0 (0x004F63E0, 106 B)
+// By: RRutherrfordd (Founder) | Flags: /O2 /Ot /Oy /G7 /Gd /GR /EHsc /Zp4
+// What it does: Sets a new current value, keeping the old one as previous, and records it in a 20-entry history ring.
+// ============================================================================
+// verify: python portal/verify.py reports/to_submit/pc_004F63E0.cpp --va 0x004F63E0 --bin pc --match 'sub_004F63E0' --flags '/O2 /Ot /Oy /G7 /Gd /GR /EHsc /Zp4'
+// bin: pc
+// va: 0x004F63E0
+// what: Sets a new current value, keeping the old one as previous, and records it in a 20-entry history ring.
+// how: twin
+// unit: same source as xb 0x00231C80 (sub_00231C80): its verified C++ with the addresses renamed (portal/scripts/port_twins.py)
+// tool: c2scope il2c_lift + tidy64 (programs, no AI); what line by claude-opus-5-5 (the xb match), carried over by port_twins.py
+
+extern "C" unsigned char DAT_0080AC04[];
+
+extern "C" int __fastcall sub_004F63E0(char* value, int unused, int value2)
+{
+    int value3 = *(int*)((char*)(int)value + 0x3c);
+    if (value3 < 0) {
+        *(int*)((char*)(int)value + 0x10) = value2;
+    }
+    int value4 = *(int*)((char*)(int)value + 0xc);
+    *(int*)((char*)(int)value + 0xc) = value2;
+    int value5 = *(int*)((char*)(int)value + 0x130);
+    *(int*)((char*)(int)value + 8) = value4;
+    int value6 = *(int*)((char*)(int)value + 0x10);
+    int value7 = value5 << 1;
+    int value8 = value5 + value7;
+    *(int*)((char*)(int)value + value8 * 4 + 68) = value6;
+    int value9 = *(int*)((char*)(int)value + 0x130);
+    int value10 = *(int*)((char*)(int)value + 0xc);
+    int value11 = value9 + 6;
+    int value12 = value11 << 1;
+    int value13 = value11 + value12;
+    *(int*)((char*)(int)value + value13 * 4) = value10;
+    int value14 = *(int*)((char*)(int)value + 0x130);
+    int ptr = *(int*)DAT_0080AC04;
+    int value15 = *(int*)((char*)ptr + 0x34);
+    int value16 = value14 << 1;
+    int value17 = value14 + value16;
+    *(int*)((char*)(int)value + value17 * 4 + 64) = value15;
+    int value18 = *(int*)((char*)(int)value + 0x130);
+    int value19 = value18 + 1;
+    int result = value19 / 20;
+    int value20 = value19 % 20;
+    *(int*)((char*)(int)value + 0x130) = value20;
+    return result;
+}
+
+// ============================================================================
+// [VERIFIED] sub_004F6450 (0x004F6450, 132 B)
+// By: RRutherrfordd (Founder) | Flags: /O2 /Ot /Oy /G7 /Gd /GR /EHsc /Zp4
+// What it does: Pops the last value off a stack (14 when empty), updates the current value, records it in a 20-entry history ring and returns it.
+// ============================================================================
+// verify: python portal/verify.py reports/to_submit/pc_004F6450.cpp --va 0x004F6450 --bin pc --match 'sub_004F6450' --flags '/O2 /Ot /Oy /G7 /Gd /GR /EHsc /Zp4'
+// bin: pc
+// va: 0x004F6450
+// what: Pops the last value off a stack (14 when empty), updates the current value, records it in a 20-entry history ring and returns it.
+// how: twin
+// unit: same source as xb 0x00231CF0 (sub_00231CF0): its verified C++ with the addresses renamed (portal/scripts/port_twins.py)
+// tool: c2scope il2c_lift + tidy64 (programs, no AI); what line by claude-opus-5-5 (the xb match), carried over by port_twins.py
+
+extern "C" int DAT_0080AC04;
+
+extern "C" int __fastcall sub_004F6450(char* value, int unused, int unused2)
+{
+    int value2 = *(int*)((char*)(int)value + 0x3c);
+    int value3 = 14;
+    if (value2 >= 0) {
+        value3 = *(int*)((char*)(int)value + value2 * 4 + 20);
+        *(int*)((char*)(int)value + 0x3c) = value2 - 1;
+    }
+    int value4 = *(int*)((char*)(int)value + 0x3c);
+    if (value4 >= 0) {
+        *(int*)((char*)(int)value + 0x10) = *(int*)((char*)(int)value + value4 * 4 + 20);
+    } else {
+        *(int*)((char*)(int)value + 0x10) = *(int*)((char*)(int)value + 0xc);
+    }
+    int value5 = *(int*)((char*)(int)value + 0x130);
+    *(int*)((char*)(int)value + (value5 + (value5 << 1)) * 4 + 68) = *(int*)((char*)(int)value + 0x10);
+    int value6 = *(int*)((char*)(int)value + 0x130);
+    int value7 = *(int*)((char*)(int)value + 0xc);
+    int value8 = value6 + 6;
+    *(int*)((char*)(int)value + (value8 + (value8 << 1)) * 4) = value7;
+    int value9 = *(int*)((char*)(int)value + 0x130);
+    *(int*)((char*)(int)value + (value9 + (value9 << 1)) * 4 + 64) = *(int*)((char*)DAT_0080AC04 + 0x34);
+    int value10 = (*(int*)((char*)(int)value + 0x130) + 1) % 20;
+    int result = value3;
+    *(int*)((char*)(int)value + 0x130) = value10;
+    return result;
+}
+
+// ============================================================================
 // [VERIFIED] sub_004F64E0 (0x004F64E0, 48 B)
 // By: dnb4ever | Flags: /O2 /Ot /Oy /G6 /Gd /GR /EHsc /Zp4
 // What it does: Resets this object's fields to defaults, including a pointer to a data table, and returns it.
@@ -103515,6 +106153,37 @@ int __cdecl sub_004F6760(void)
     }
 L_67:
     return 0;
+}
+
+// ============================================================================
+// [VERIFIED] sub_004F6840 (0x004F6840, 62 B)
+// By: RRutherrfordd (Founder) | Flags: /O2 /Ot /Oy /G7 /Gd /GR /EHsc /Zp4
+// What it does: Resets and refills one of two embedded lists with the given value, depending on a flag.
+// ============================================================================
+// verify: python portal/verify.py reports/to_submit/pc_004F6840.cpp --va 0x004F6840 --bin pc --match 'sub_004F6840' --flags '/O2 /Ot /Oy /G7 /Gd /GR /EHsc /Zp4'
+// bin: pc
+// va: 0x004F6840
+// what: Resets and refills one of two embedded lists with the given value, depending on a flag.
+// how: twin
+// unit: same source as xb 0x002320A0 (sub_002320A0): its verified C++ with the addresses renamed (portal/scripts/port_twins.py)
+// tool: c2scope il2c_lift + tidy64 (programs, no AI); what line by claude-opus-5-5 (the xb match), carried over by port_twins.py
+
+struct C_0009a3b0 { void sub_004C0E70(); };
+struct C_0009a500 { int sub_004C0FC0(unsigned int); };
+
+extern "C" void __fastcall sub_004F6840(char* value, int unused, int value2)
+{
+    int ptr;
+    if (*(unsigned char*)((char*)(int)value + 0x90) != 0) {
+        ptr = (int)value + 104;
+        ((C_0009a3b0*)ptr)->sub_004C0E70();
+        ((C_0009a500*)ptr)->sub_004C0FC0((unsigned int)value2);
+        return;
+    }
+    int ptr2 = (int)value + 40;
+    ((C_0009a3b0*)ptr2)->sub_004C0E70();
+    ((C_0009a500*)ptr2)->sub_004C0FC0((unsigned int)value2);
+    return;
 }
 
 // ============================================================================
@@ -107642,6 +110311,38 @@ Class_005086F0::~Class_005086F0()
 }
 
 // ============================================================================
+// [VERIFIED] sub_00509E10 (0x00509E10, 40 B)
+// By: RRutherrfordd (Founder) | Flags: /O2 /Ot /Oy /G7 /Gd /GR /EHsc /Zp4
+// What it does: Returns 1 unless the state is 3, or is 4 with its flag at +0x44 clear.
+// ============================================================================
+// verify: python portal/verify.py reports/to_submit/pc_00509E10.cpp --va 0x00509E10 --bin pc --match 'sub_00509E10' --flags '/O2 /Ot /Oy /G7 /Gd /GR /EHsc /Zp4'
+// bin: pc
+// va: 0x00509E10
+// what: Returns 1 unless the state is 3, or is 4 with its flag at +0x44 clear.
+// how: twin
+// unit: same source as xb 0x001017C0 (sub_001017C0): its verified C++ with the addresses renamed (portal/scripts/port_twins.py)
+// tool: c2scope il2c_lift + tidy64 (programs, no AI); what line by claude-opus-5-5 (the xb match), carried over by port_twins.py
+
+struct C_000ce360 { int sub_00673C00(); };
+
+extern "C" int __fastcall sub_00509E10(char* self, int edx_unused)
+{
+    int t1002;
+    int t1003;
+    unsigned char t1006;
+    int t1007;
+    int t1009;
+    t1002 = (int)((int)(self));
+    t1003 = (int)((C_000ce360*)((int)(self)))->sub_00673C00();
+    if (!(t1003 == (int)3 || t1003 == (int)4) || (t1006 = (unsigned char)(*(unsigned char*)((char*)(t1002) + 68)), !(t1006 == (unsigned char)0 || t1003 != (int)4))) {
+        t1007 = (int)((int)1);
+        return (int)(t1007);
+    }
+    t1009 = (int)((int)0);
+    return (int)(t1009);
+}
+
+// ============================================================================
 // [VERIFIED] sub_00509E40 (0x00509E40, 85 B)
 // By: RRutherrfordd (Founder) | Flags: /O2 /Ot /Oy /G7 /Gd /GR /EHsc /Zp4
 // ============================================================================
@@ -108089,6 +110790,58 @@ public:
 bool Class_0050B3A0::sub_0050B3A0()
 {
     return m_Field04 != m_Field08;
+}
+
+// ============================================================================
+// [VERIFIED] sub_0050B3B0 (0x0050B3B0, 59 B)
+// By: RRutherrfordd (Founder) | Flags: /O2 /Ot /Oy /G7 /Gd /GR /EHsc /Zp4
+// ============================================================================
+// verify: python portal/verify.py reports/to_submit/pc_0050B3B0.cpp --va 0x0050B3B0 --bin pc --match 'sub_0050B3B0' --flags '/O2 /Ot /Oy /G7 /Gd /GR /EHsc /Zp4'
+// bin: pc
+// va: 0x0050B3B0
+// unit: same source as xb 0x00102C70 (sub_00102C70): its verified C++ with the addresses renamed (portal/scripts/port_twins.py)
+// tool: c2scope il2c_lift + tidy64 (programs, no AI); what line by claude-opus-5-5 (the xb match), carried over by port_twins.py
+
+// Same machine code as sub_000EC7A0 (Proto 0x000EC7A0), which was matched first;
+// its addresses and names were swapped for this function's.
+
+extern "C" int __fastcall sub_0050B3B0(char* value, int unused)
+{
+    int value2 = *(int*)((char*)(int)value + 0x10);
+    int result = *(int*)((char*)(int)value + 4);
+    int value3 = (value2 - result) / 84;
+    if (value3 > 0) {
+        return result;
+    }
+    return *(int*)((char*)(int)value + 0xc) - value3 * 84;
+}
+
+// ============================================================================
+// [VERIFIED] sub_0050B3F0 (0x0050B3F0, 63 B)
+// By: RRutherrfordd (Founder) | Flags: /O2 /Ot /Oy /G7 /Gd /GR /EHsc /Zp4
+// ============================================================================
+// verify: python portal/verify.py reports/to_submit/pc_0050B3F0.cpp --va 0x0050B3F0 --bin pc --match 'sub_0050B3F0' --flags '/O2 /Ot /Oy /G7 /Gd /GR /EHsc /Zp4'
+// bin: pc
+// va: 0x0050B3F0
+// unit: same source as xb 0x00102CA0 (sub_00102CA0): its verified C++ with the addresses renamed (portal/scripts/port_twins.py)
+// tool: c2scope il2c_lift + tidy64 (programs, no AI); what line by claude-opus-5-5 (the xb match), carried over by port_twins.py
+
+// Same machine code as sub_000EC7D0 (Proto 0x000EC7D0), which was matched first;
+// its addresses and names were swapped for this function's.
+
+extern "C" int __fastcall sub_0050B3F0(char* value, int unused)
+{
+    int value2 = *(int*)((char*)(int)value + 0x10);
+    int ptr = *(int*)((char*)(int)value + 4);
+    int result = (value2 - ptr) / 84;
+    if (result > 0) {
+        *(unsigned char*)((char*)ptr + 0x4e) = 1;
+        return result;
+    }
+    int ptr2 = *(int*)((char*)(int)value + 0xc);
+    int result2 = result * 84;
+    *(unsigned char*)((char*)(ptr2 - result2) + 0x4e) = 1;
+    return result2;
 }
 
 // ============================================================================
@@ -108568,6 +111321,37 @@ int __cdecl sub_0050C530(int a1, int a2)
 {
     ((Object*)a1)->sub_0050C3B0(*(int*)a2, a2 + 4, a2 + 16, a2 + 36, *(int*)(a2 + 72), *(int*)(DAT_0080AC04 + 44));
     return a1;
+}
+
+// ============================================================================
+// [VERIFIED] sub_0050C610 (0x0050C610, 67 B)
+// By: RRutherrfordd (Founder) | Flags: /O2 /Ot /Oy /G7 /Gd /GR /EHsc /Zp4
+// ============================================================================
+// verify: python portal/verify.py reports/to_submit/pc_0050C610.cpp --va 0x0050C610 --bin pc --match 'sub_0050C610' --flags '/O2 /Ot /Oy /G7 /Gd /GR /EHsc /Zp4'
+// bin: pc
+// va: 0x0050C610
+// unit: same source as xb 0x00103FF0 (sub_00103FF0): its verified C++ with the addresses renamed (portal/scripts/port_twins.py)
+// tool: c2scope il2c_lift + tidy64 (programs, no AI); what line by claude-opus-5-5 (the xb match), carried over by port_twins.py
+
+// Same machine code as sub_000EDAF0 (Proto 0x000EDAF0), which was matched first;
+// its addresses and names were swapped for this function's.
+
+#include <string.h>
+extern "C" int __cdecl sub_0043CE20(...);
+
+extern "C" bool __fastcall sub_0050C610(char* value, int unused, int obj)
+{
+    int ptr = (int)sub_0043CE20((unsigned int)((int)strlen((char*)obj) + 1), (unsigned int)10);
+    int cursor = obj;
+    *(int*)((char*)(int)value + 0x40) = ptr;
+    int cursor2 = ptr;
+    do {
+        *(unsigned char*)&ptr = *(unsigned char*)cursor;
+        ++cursor;
+        *(unsigned char*)cursor2 = (unsigned char)ptr;
+        ++cursor2;
+    } while ((unsigned char)ptr != 0);
+    return (bool)(unsigned char)ptr;
 }
 
 // ============================================================================
@@ -112723,6 +115507,58 @@ Class_0051A430* Class_0051A430::sub_0051A430()
 }
 
 // ============================================================================
+// [VERIFIED] sub_0051A5F0 (0x0051A5F0, 35 B)
+// By: RRutherrfordd (Founder) | Flags: /O2 /Ot /Oy /G7 /Gd /GR /EHsc /Zp4
+// What it does: Switches to the next of three slots, or reapplies the current slot when the mode is 0.
+// ============================================================================
+// verify: python portal/verify.py reports/to_submit/pc_0051A5F0.cpp --va 0x0051A5F0 --bin pc --match 'sub_0051A5F0' --flags '/O2 /Ot /Oy /G7 /Gd /GR /EHsc /Zp4'
+// bin: pc
+// va: 0x0051A5F0
+// what: Switches to the next of three slots, or reapplies the current slot when the mode is 0.
+// how: twin
+// unit: same source as xb 0x001114D0 (sub_001114D0): its verified C++ with the addresses renamed (portal/scripts/port_twins.py)
+// tool: c2scope il2c_lift + tidy64 (programs, no AI); what line by claude-opus-5-5 (the xb match), carried over by port_twins.py
+
+struct C_0051A450 { int sub_0051A450(unsigned int); };
+
+extern "C" void __fastcall sub_0051A5F0(char* value, int unused)
+{
+    int value2 = *(int*)((char*)(int)value + 0xc);
+    if (*(int*)(int)value == 0) {
+        ((C_0051A450*)(int)value)->sub_0051A450((unsigned int)value2);
+        return;
+    }
+    ((C_0051A450*)(int)value)->sub_0051A450((unsigned int)((value2 + 1) % 3));
+    return;
+}
+
+// ============================================================================
+// [VERIFIED] sub_0051A620 (0x0051A620, 35 B)
+// By: RRutherrfordd (Founder) | Flags: /O2 /Ot /Oy /G7 /Gd /GR /EHsc /Zp4
+// What it does: Switches to the next of three slots, or reapplies the current slot when the mode is 1.
+// ============================================================================
+// verify: python portal/verify.py reports/to_submit/pc_0051A620.cpp --va 0x0051A620 --bin pc --match 'sub_0051A620' --flags '/O2 /Ot /Oy /G7 /Gd /GR /EHsc /Zp4'
+// bin: pc
+// va: 0x0051A620
+// what: Switches to the next of three slots, or reapplies the current slot when the mode is 1.
+// how: twin
+// unit: same source as xb 0x00111500 (sub_00111500): its verified C++ with the addresses renamed (portal/scripts/port_twins.py)
+// tool: c2scope il2c_lift + tidy64 (programs, no AI); what line by claude-opus-5-5 (the xb match), carried over by port_twins.py
+
+struct C_0051A450 { int sub_0051A450(unsigned int); };
+
+extern "C" void __fastcall sub_0051A620(char* value, int unused)
+{
+    int value2 = *(int*)((char*)(int)value + 0xc);
+    if (*(int*)(int)value == 1) {
+        ((C_0051A450*)(int)value)->sub_0051A450((unsigned int)value2);
+        return;
+    }
+    ((C_0051A450*)(int)value)->sub_0051A450((unsigned int)((value2 + 1) % 3));
+    return;
+}
+
+// ============================================================================
 // [VERIFIED] sub_0051ACB0 (0x0051ACB0, 32 B)
 // By: RRutherrfordd (Founder) | Flags: /O2 /Ot /Oy /G7 /Gd /GR /EHsc /Zp4
 // ============================================================================
@@ -114167,6 +117003,55 @@ L_37:
 }
 
 // ============================================================================
+// [VERIFIED] sub_0051D720 (0x0051D720, 85 B)
+// By: RRutherrfordd (Founder) | Flags: /O2 /Ot /Oy /G7 /Gd /GR /EHsc /Zp4
+// ============================================================================
+// verify: python portal/verify.py reports/to_submit/pc_0051D720.cpp --va 0x0051D720 --bin pc --match 'sub_0051D720' --flags '/O2 /Ot /Oy /G7 /Gd /GR /EHsc /Zp4'
+// bin: pc
+// va: 0x0051D720
+// unit: same source as xb 0x00114690 (sub_00114690): its verified C++ with the addresses renamed (portal/scripts/port_twins.py)
+// tool: c2scope il2c_lift + tidy64 (programs, no AI); what line by claude-opus-5-5 (the xb match), carried over by port_twins.py
+
+// Same machine code as sub_000FB820 (Proto 0x000FB820), which was matched first;
+// its addresses and names were swapped for this function's.
+
+extern "C" int __fastcall sub_0051D720(char* value, int unused, int obj, int value2, int obj2)
+{
+    int cursor2;
+    int cursor3;
+    int count;
+    int result = *(int*)((char*)(int)value + 4);
+    int value3 = *(int*)((char*)(int)value + 8);
+    int cursor = result + (value2 << 2);
+    if ((unsigned int)cursor <= (unsigned int)value3) {
+        cursor2 = result;
+        result = obj;
+        *(int*)((char*)(int)value + 4) = cursor;
+        if (cursor2 != result) {
+            do {
+                cursor2 -= 4;
+                cursor -= 4;
+                if (cursor != 0) {
+                    *(int*)cursor = *(int*)cursor2;
+                }
+            } while (cursor2 != result);
+        }
+        cursor3 = result;
+        if (value2 != 0) {
+            count = value2;
+            do {
+                if (cursor3 != 0) {
+                    *(int*)cursor3 = *(int*)obj2;
+                }
+                cursor3 += 4;
+                --count;
+            } while (count != 0);
+        }
+    }
+    return result;
+}
+
+// ============================================================================
 // [VERIFIED] sub_0051DC50 (0x0051DC50, 84 B)
 // By: dnb4ever | Flags: /O2 /Ot /Oy /G7 /Gd /GR /EHsc /Zp4
 // What it does: Binary-searches a sorted key table and returns the matching entry's offset into a second array, or null.
@@ -114845,6 +117730,40 @@ public:
 bool Class_0051F3F0::sub_0051F3F0()
 {
     return m_Field4C <= 2;
+}
+
+// ============================================================================
+// [VERIFIED] sub_0051F490 (0x0051F490, 72 B)
+// By: RRutherrfordd (Founder) | Flags: /O2 /Ot /Oy /G6 /Gd /GR /EHsc /Zp4
+// What it does: Sets up an object: starts two timers, zeroes a three-number vector and clears its first field.
+// ============================================================================
+// verify: python portal/verify.py reports/to_submit/pc_0051F490.cpp --va 0x0051F490 --bin pc --match 'sub_0051F490'
+// bin: pc
+// va: 0x0051F490
+// what: Sets up an object: starts two timers, zeroes a three-number vector and clears its first field.
+// how: twin
+// unit: same source as xb 0x00116360 (sub_00116360): its verified C++ with the addresses renamed (portal/scripts/port_twins.py)
+// tool: c2scope il2c_lift + tidy64 (programs, no AI); what line by claude-opus-5-5 (the xb match), carried over by port_twins.py
+
+struct C_000ca1f0 { void sub_00401250(); };
+struct C_000ca230 { void sub_00401290(); };
+struct C_000ca330 { void sub_00401490(); };
+
+extern "C" int __fastcall sub_0051F490(char* value, int unused)
+{
+    int ptr = (int)value + 4;
+    ((C_000ca1f0*)ptr)->sub_00401250();
+    int ptr2 = (int)value + 12;
+    ((C_000ca1f0*)ptr2)->sub_00401250();
+    int ptr3 = ptr2;
+    *(float*)((char*)(int)value + 0x1c) = (float)0;
+    *(float*)((char*)(int)value + 0x18) = (float)0;
+    *(float*)((char*)(int)value + 0x14) = (float)0;
+    ((C_000ca230*)ptr3)->sub_00401290();
+    int ptr4 = ptr;
+    *(int*)(int)value = 0;
+    ((C_000ca330*)ptr4)->sub_00401490();
+    return (int)value;
 }
 
 // ============================================================================
@@ -132445,6 +135364,31 @@ template <> ConcreteClassRep<BoundarySphere>::ConcreteClassRep(const char* name,
 }
 
 // ============================================================================
+// [VERIFIED] sub_00559540 (0x00559540, 31 B)
+// By: RRutherrfordd (Founder) | Flags: /O2 /Ot /Oy /G7 /Gd /GR /EHsc /Zp4
+// What it does: Returns 0 when the state is 6, 2 when it is 5, and 4 otherwise.
+// ============================================================================
+// verify: python portal/verify.py reports/to_submit/pc_00559540.cpp --va 0x00559540 --bin pc --match 'sub_00559540' --flags '/O2 /Ot /Oy /G7 /Gd /GR /EHsc /Zp4'
+// bin: pc
+// va: 0x00559540
+// what: Returns 0 when the state is 6, 2 when it is 5, and 4 otherwise.
+// how: twin
+// unit: same source as xb 0x0014A770 (sub_0014A770): its verified C++ with the addresses renamed (portal/scripts/port_twins.py)
+// tool: c2scope il2c_lift + tidy64 (programs, no AI); what line by claude-opus-5-5 (the xb match), carried over by port_twins.py
+
+extern "C" int __fastcall sub_00559540(char* value, int unused)
+{
+    switch ((unsigned int)*(int*)((char*)(int)value + 0x80)) {
+      default:
+        return 4;
+      case 6:
+        return 0;
+      case 5:
+        return 2;
+    }
+}
+
+// ============================================================================
 // [VERIFIED] sub_0055A610 (0x0055A610, 12 B)
 // By: RRutherrfordd (Founder) | Flags: /O2 /Ot /Oy /G6 /Gd /GR /EHsc /Zp4
 // ============================================================================
@@ -132977,6 +135921,43 @@ int Class_0055BD50::sub_0055BD50(int a1)
     }
 L_18:
     return r_eax;
+}
+
+// ============================================================================
+// [VERIFIED] sub_0055BEB0 (0x0055BEB0, 82 B)
+// By: RRutherrfordd (Founder) | Flags: /O2 /Ot /Oy /G7 /Gd /GR /EHsc /Zp4
+// ============================================================================
+// verify: python portal/verify.py reports/to_submit/pc_0055BEB0.cpp --va 0x0055BEB0 --bin pc --match 'sub_0055BEB0' --flags '/O2 /Ot /Oy /G7 /Gd /GR /EHsc /Zp4'
+// bin: pc
+// va: 0x0055BEB0
+// unit: same source as xb 0x0014D070 (sub_0014D070): its verified C++ with the addresses renamed (portal/scripts/port_twins.py)
+// tool: c2scope il2c_lift + tidy64 (programs, no AI); what line by claude-opus-5-5 (the xb match), carried over by port_twins.py
+
+// Same machine code as sub_001307D0 (Proto 0x001307D0), which was matched first;
+// its addresses and names were swapped for this function's.
+
+#include <string.h>
+struct C_0055BBB0 { int sub_0055BBB0(unsigned int); };
+
+extern "C" void __fastcall sub_0055BEB0(char* value, int unused)
+{
+    unsigned char flag2;
+    unsigned char flag = *(unsigned char*)((char*)(int)value + 0xa0);
+    if (flag > 0) {
+        flag2 = *(unsigned char*)((char*)(int)value + 0xa2);
+        if (flag2 <= 0) {
+            *(unsigned char*)((char*)(int)value + 0xa0) = 0;
+            *(unsigned char*)((char*)(int)value + 0xa1) = 0;
+            *(unsigned char*)((char*)(int)value + 0xa2) = 0;
+            memset((void*)(int)value, 0, (unsigned int)160);
+            return;
+        }
+        if (flag >= flag2) {
+            *(unsigned char*)((char*)(int)value + 0xa0) = (unsigned char)(flag2 - 1);
+            *(int*)&flag2 = (int)((C_0055BBB0*)(int)value)->sub_0055BBB0((unsigned int)((int)value + 164));
+        }
+    }
+    return;
 }
 
 // ============================================================================
@@ -138666,6 +141647,58 @@ int Class_00571660::sub_00571660()
 }
 
 // ============================================================================
+// [VERIFIED] sub_00571670 (0x00571670, 156 B)
+// By: RRutherrfordd (Founder) | Flags: /O2 /Ot /Oy /G7 /Gd /GR /EHsc /Zp4
+// What it does: Resets the character's animation players: stops and restarts the one at +0x17C with fresh settings and passes them to the one at +0x178.
+// ============================================================================
+// verify: python portal/verify.py reports/to_submit/pc_00571670.cpp --va 0x00571670 --bin pc --match 'sub_00571670' --flags '/O2 /Ot /Oy /G7 /Gd /GR /EHsc /Zp4'
+// bin: pc
+// va: 0x00571670
+// what: Resets the character's animation players: stops and restarts the one at +0x17C with fresh settings and passes them to the one at +0x178.
+// how: twin
+// unit: same source as xb 0x00163350 (sub_00163350): its verified C++ with the addresses renamed (portal/scripts/port_twins.py)
+// tool: c2scope il2c_lift + tidy64 (programs, no AI); what line by claude-opus-5-5 (the xb match), carried over by port_twins.py
+
+struct C_00021f30 { int sub_004350F0(unsigned int); };
+struct C_00021fa0 { void sub_00435190(unsigned int); };
+struct C_00435230 { void sub_00435230(); };
+struct C_00435340 { void sub_00435340(); };
+struct C_000221f0 { void sub_00435420(); };
+struct C_004356C0 { void sub_004356C0(); };
+extern "C" int __cdecl sub_0040A740(...);
+struct C_000db9a0 { void sub_0040D670(unsigned int); };
+struct C_000eb530 { int sub_00437770(unsigned int, unsigned int); };
+
+extern "C" void __fastcall sub_00571670(char* value, int unused, int value2)
+{
+    int v_l40[10];
+    int ptr2;
+    int ptr3;
+    ((C_000eb530*)(int)&v_l40)->sub_00437770((unsigned int)33333, (unsigned int)1065353216);
+    int ptr = *(int*)((char*)(int)value + 0x1ac);
+    if (ptr != 0) {
+        ptr2 = *(int*)((char*)ptr + 0x17c);
+        if (ptr2 != 0) {
+            sub_0040A740((unsigned int)0);
+            ((C_00435230*)ptr2)->sub_00435230();
+            ((C_000221f0*)ptr2)->sub_00435420();
+            ((C_00021f30*)ptr2)->sub_004350F0((unsigned int)(int)&v_l40);
+            if ((unsigned char)value2 != 0) {
+                ((C_00435340*)ptr2)->sub_00435340();
+                ((C_004356C0*)ptr2)->sub_004356C0();
+                ((C_00021fa0*)ptr2)->sub_00435190((unsigned int)(int)&v_l40);
+            }
+            ptr3 = *(int*)((char*)ptr + 0x178);
+            if (ptr3 != 0) {
+                ((C_000db9a0*)ptr3)->sub_0040D670((unsigned int)(int)&v_l40);
+            }
+            sub_0040A740((unsigned int)-1082130432);
+        }
+    }
+    return;
+}
+
+// ============================================================================
 // [VERIFIED] sub_005718B0 (0x005718B0, 16 B)
 // By: RRutherrfordd (Founder) | Flags: /O2 /Ot /Oy /G6 /Gd /GR /EHsc /Zp4
 // What it does: Returns whether its argument equals the field at +0x180.
@@ -143593,6 +146626,43 @@ L_3A:
 }
 
 // ============================================================================
+// [VERIFIED] sub_00574990 (0x00574990, 52 B)
+// By: RRutherrfordd (Founder) | Flags: /O2 /Ot /Oy /G7 /Gd /GR /EHsc /Zp4
+// What it does: When the character is alive or forced, passes the flag to its animation controller and returns true; otherwise false.
+// ============================================================================
+// verify: python portal/verify.py reports/to_submit/pc_00574990.cpp --va 0x00574990 --bin pc --match 'sub_00574990' --flags '/O2 /Ot /Oy /G7 /Gd /GR /EHsc /Zp4'
+// bin: pc
+// va: 0x00574990
+// what: When the character is alive or forced, passes the flag to its animation controller and returns true; otherwise false.
+// how: twin
+// unit: same source as xb 0x00166020 (sub_00166020): its verified C++ with the addresses renamed (portal/scripts/port_twins.py)
+// tool: c2scope il2c_lift + tidy64 (programs, no AI); what line by claude-opus-5-5 (the xb match), carried over by port_twins.py
+
+struct C_000d0420 { int sub_004032C0(unsigned int); };
+
+extern "C" bool __fastcall sub_00574990(char* self, int edx_unused, int a4)
+{
+    int t1001;
+    int t1002;
+    int t1003;
+    int t1004;
+    bool t1008;
+    bool t1009;
+    t1001 = (int)(*(int*)((char*)((int)(self)) + 172));
+    t1002 = (int)((int)(a4));
+    if (!(t1001 == (int)0 || (t1003 = (int)(*(int*)((char*)((int)(self)) + 348)), t1003 <= (int)0)) || (unsigned char)(t1002) != (unsigned char)0) {
+        t1004 = (int)(*(int*)((char*)((int)(self)) + 428));
+        if (t1004 != (int)0) {
+            ((C_000d0420*)(t1004))->sub_004032C0((unsigned int)(t1002));
+            t1008 = true;
+            return (bool)(t1008);
+        }
+    }
+    t1009 = false;
+    return (bool)(t1009);
+}
+
+// ============================================================================
 // [VERIFIED] sub_005749D0 (0x005749D0, 94 B)
 // By: RRutherrfordd (Founder) | Flags: /O2 /Ot /Oy /G7 /Gd /GR /EHsc /Zp4
 // ============================================================================
@@ -144824,6 +147894,74 @@ void Class_00577B70::sub_00577B70(int a1, int a2)
 }
 
 // ============================================================================
+// [VERIFIED] sub_00577DC0 (0x00577DC0, 69 B)
+// By: RRutherrfordd (Founder) | Flags: /O2 /Ot /Oy /G7 /Gd /GR /EHsc /Zp4
+// What it does: Runs a step for every item in the list of the object the character keeps a handle to, passing the given value.
+// ============================================================================
+// verify: python portal/verify.py reports/to_submit/pc_00577DC0.cpp --va 0x00577DC0 --bin pc --match 'sub_00577DC0' --flags '/O2 /Ot /Oy /G7 /Gd /GR /EHsc /Zp4'
+// bin: pc
+// va: 0x00577DC0
+// what: Runs a step for every item in the list of the object the character keeps a handle to, passing the given value.
+// how: twin
+// unit: same source as xb 0x0016C510 (sub_0016C510): its verified C++ with the addresses renamed (portal/scripts/port_twins.py)
+// tool: c2scope il2c_lift + tidy64 (programs, no AI); what line by claude-opus-5-5 (the xb match), carried over by port_twins.py
+
+extern "C" int __cdecl sub_00443A00(...);
+struct C_00164fc0 { int sub_00573560(unsigned int, unsigned int); };
+
+extern "C" void __fastcall sub_00577DC0(char* value, int unused, int value2)
+{
+    int value5;
+    int value3 = *(int*)((char*)(int)value + 0x2ac);
+    int ptr = (int)sub_00443A00((unsigned int)value3);
+    int ptr2 = ptr;
+    int value4 = *(short*)((char*)ptr2 + 0x38);
+    int index = 0;
+    if (value4 > 0) {
+        do {
+            value5 = *(int*)((char*)*(int*)((char*)ptr2 + 0x30) + (short)index * 4);
+            ptr = (int)((C_00164fc0*)(int)value)->sub_00573560((unsigned int)value5, (unsigned int)value2);
+            ++index;
+        } while (index < value4);
+    }
+    return;
+}
+
+// ============================================================================
+// [VERIFIED] sub_00577E10 (0x00577E10, 62 B)
+// By: RRutherrfordd (Founder) | Flags: /O2 /Ot /Oy /G7 /Gd /GR /EHsc /Zp4
+// What it does: Runs another step for every item in the list of the object the character keeps a handle to.
+// ============================================================================
+// verify: python portal/verify.py reports/to_submit/pc_00577E10.cpp --va 0x00577E10 --bin pc --match 'sub_00577E10' --flags '/O2 /Ot /Oy /G7 /Gd /GR /EHsc /Zp4'
+// bin: pc
+// va: 0x00577E10
+// what: Runs another step for every item in the list of the object the character keeps a handle to.
+// how: twin
+// unit: same source as xb 0x0016C560 (sub_0016C560): its verified C++ with the addresses renamed (portal/scripts/port_twins.py)
+// tool: c2scope il2c_lift + tidy64 (programs, no AI); what line by claude-opus-5-5 (the xb match), carried over by port_twins.py
+
+extern "C" int __cdecl sub_00443A00(...);
+struct C_00573630 { int sub_00573630(unsigned int); };
+
+extern "C" void __fastcall sub_00577E10(char* value, int unused)
+{
+    int value4;
+    int value2 = *(int*)((char*)(int)value + 0x2ac);
+    int ptr = (int)sub_00443A00((unsigned int)value2);
+    int ptr2 = ptr;
+    int value3 = *(short*)((char*)ptr2 + 0x38);
+    int index = 0;
+    if (value3 > 0) {
+        do {
+            value4 = *(int*)((char*)*(int*)((char*)ptr2 + 0x30) + (short)index * 4);
+            ptr = (int)((C_00573630*)(int)value)->sub_00573630((unsigned int)value4);
+            ++index;
+        } while (index < value3);
+    }
+    return;
+}
+
+// ============================================================================
 // [VERIFIED] sub_0057A550 (0x0057A550, 121 B)
 // By: RRutherrfordd (Founder) | Flags: /O2 /Ot /Oy /G7 /Gd /GR /EHsc /Zp4
 // ============================================================================
@@ -145001,6 +148139,197 @@ bool Class_0057A870::sub_0057A870()
     }
 L_37:
     return false;
+}
+
+// ============================================================================
+// [VERIFIED] sub_0057BE80 (0x0057BE80, 314 B)
+// By: RRutherrfordd (Founder) | Flags: /O2 /Ot /Oy /G7 /Gd /GR /EHsc /Zp4
+// What it does: Resets the global main character: clears its effects, cameras and animation state and optionally resets it completely.
+// ============================================================================
+// verify: python portal/verify.py reports/to_submit/pc_0057BE80.cpp --va 0x0057BE80 --bin pc --match 'sub_0057BE80' --flags '/O2 /Ot /Oy /G7 /Gd /GR /EHsc /Zp4'
+// bin: pc
+// va: 0x0057BE80
+// what: Resets the global main character: clears its effects, cameras and animation state and optionally resets it completely.
+// how: twin
+// unit: same source as xb 0x0016D870 (sub_0016D870): its verified C++ with the addresses renamed (portal/scripts/port_twins.py)
+// tool: c2scope il2c_lift + tidy64 (programs, no AI); what line by claude-opus-5-5 (the xb match), carried over by port_twins.py
+
+struct VObject {
+    virtual void Unk_00();
+    virtual void Unk_01();
+    virtual void Unk_02();
+    virtual void Unk_03();
+    virtual void Unk_04();
+    virtual void Unk_05();
+    virtual void Unk_06();
+    virtual void Unk_07();
+    virtual void Unk_08();
+    virtual void Unk_09();
+    virtual void Unk_0A();
+    virtual void Unk_0B();
+    virtual void Unk_0C();
+    virtual void Unk_0D();
+    virtual void Unk_0E();
+    virtual void Unk_0F();
+    virtual void Unk_10();
+    virtual void Unk_11();
+    virtual void Unk_12();
+    virtual void Unk_13();
+    virtual void Unk_14();
+    virtual void Unk_15();
+    virtual void Unk_16();
+    virtual void Unk_17();
+    virtual void Unk_18();
+    virtual void Unk_19();
+    virtual void Unk_1A();
+    virtual void Unk_1B();
+    virtual void Unk_1C();
+    virtual void Unk_1D();
+    virtual void Unk_1E();
+    virtual void Unk_1F();
+    virtual void Unk_20();
+    virtual void Unk_21();
+    virtual void Unk_22();
+    virtual void Unk_23();
+    virtual void Unk_24();
+    virtual void Unk_25();
+    virtual void Unk_26();
+    virtual int Unk_27();
+};
+struct VObject2 {
+    virtual void Unk_00();
+    virtual void Unk_01();
+    virtual void Unk_02();
+    virtual void Unk_03();
+    virtual void Unk_04();
+    virtual void Unk_05();
+    virtual void Unk_06();
+    virtual void Unk_07();
+    virtual void Unk_08();
+    virtual void Unk_09();
+    virtual void Unk_0A();
+    virtual void Unk_0B();
+    virtual void Unk_0C();
+    virtual void Unk_0D();
+    virtual void Unk_0E();
+    virtual void Unk_0F();
+    virtual void Unk_10();
+    virtual void Unk_11();
+    virtual void Unk_12();
+    virtual void Unk_13();
+    virtual void Unk_14();
+    virtual void Unk_15();
+    virtual void Unk_16();
+    virtual void Unk_17();
+    virtual void Unk_18();
+    virtual void Unk_19();
+    virtual void Unk_1A();
+    virtual void Unk_1B();
+    virtual void Unk_1C();
+    virtual void Unk_1D();
+    virtual void Unk_1E();
+    virtual int Unk_1F(int);
+};
+
+extern "C" int DAT_00825A78;
+extern "C" void __cdecl sub_004630D0(...);
+extern "C" int __cdecl sub_00489820(...);
+struct C_000cf520 { void sub_00401EB0(unsigned int, unsigned int); };
+struct C_000d0420 { void sub_004032C0(unsigned int); };
+struct C_000d88c0 { void sub_0040AF90(unsigned int); };
+extern "C" int __cdecl sub_0056C6E0(...);
+struct C_0015eb20 { void sub_0056C6D0(); };
+struct C_00160ff0 { void sub_0056F450(); };
+extern "C" int __cdecl sub_0056F650(...);
+struct C_00571670 { void sub_00571670(unsigned int); };
+struct C_00575160 { void sub_00575160(); };
+struct C_0016d710 { void sub_0057BD50(); };
+struct C_00170ab0 { void sub_0057F5E0(); };
+struct C_00171d20 { int sub_00580920(); };
+extern "C" int __cdecl sub_005865E0(...);
+struct C_005867F0 { void sub_005867F0(); };
+extern "C" int __cdecl sub_005868E0(...);
+struct C_0017ad00 { void sub_0058AD50(); };
+extern "C" int __cdecl sub_0058AEF0(...);
+
+extern "C" void __cdecl sub_0057BE80(int value)
+{
+    int value2;
+    int ptr2;
+    int ptr3;
+    int value3;
+    int ptr4;
+    int ptr5;
+    int ptr6;
+    int ptr7;
+    int ptr8;
+    int ptr9;
+    int value4;
+    int ptr = DAT_00825A78;
+    if (ptr != 0) {
+        value2 = ((VObject*)ptr)->Unk_27();
+        if (value2 != 0) {
+            sub_004630D0((unsigned int)value2);
+        }
+        *(unsigned char*)((char*)ptr + 0x3c8) = 255;
+        ptr2 = (int)sub_005868E0();
+        if (ptr2 != 0) {
+            if ((unsigned char)(int)sub_005865E0() != 0) {
+                ((C_005867F0*)ptr2)->sub_005867F0();
+            }
+        }
+        ptr3 = (int)sub_0056C6E0();
+        if (ptr3 != 0) {
+            ((C_0015eb20*)ptr3)->sub_0056C6D0();
+        }
+        value3 = DAT_00825A78;
+        if (value3 != 0) {
+            if (ptr == value3) {
+                ptr4 = (int)sub_0058AEF0();
+                if (ptr4 != 0) {
+                    ((C_0017ad00*)ptr4)->sub_0058AD50();
+                }
+            }
+        }
+        ((C_00575160*)ptr)->sub_00575160();
+        ptr5 = *(int*)((char*)ptr + 0x1ac);
+        if (ptr5 != 0) {
+            ptr6 = *(int*)((char*)ptr5 + 0x178);
+            if (ptr6 != 0) {
+                ((C_000d88c0*)ptr6)->sub_0040AF90((unsigned int)0);
+            }
+        }
+        ((C_00170ab0*)(ptr + 672))->sub_0057F5E0();
+        if ((unsigned char)(int)((C_00171d20*)(ptr + 744))->sub_00580920() == 0) {
+            if (*(int*)((char*)ptr + 0xac) != 0) {
+                if (*(int*)((char*)ptr + 0x15c) > 0) {
+                    ptr7 = *(int*)((char*)ptr + 0x1ac);
+                    if (ptr7 != 0) {
+                        ((C_000d0420*)ptr7)->sub_004032C0((unsigned int)0);
+                    }
+                }
+            }
+            ((C_00571670*)ptr)->sub_00571670((unsigned int)1);
+        }
+        ptr8 = *(int*)((char*)ptr + 0x1ac);
+        if (ptr8 != 0) {
+            ((C_000cf520*)ptr8)->sub_00401EB0((unsigned int)15, (unsigned int)1);
+        }
+        ((VObject2*)ptr)->Unk_1F(0);
+        if ((unsigned char)value != 0) {
+            ((C_0016d710*)ptr)->sub_0057BD50();
+        }
+        ptr9 = (int)sub_0056F650();
+        if (ptr9 != 0) {
+            ((C_00160ff0*)ptr9)->sub_0056F450();
+        }
+        value4 = *(int*)((char*)ptr + 0x18c);
+        if (value4 != 0) {
+            value4 = (int)sub_00489820((unsigned int)value4);
+            *(int*)((char*)ptr + 0x18c) = 0;
+        }
+    }
+    return;
 }
 
 // ============================================================================
@@ -147200,6 +150529,54 @@ int Class_005858C0::sub_005858C0()
     return sub_00583F10();
 L_4A:
     return r_eax;
+}
+
+// ============================================================================
+// [VERIFIED] sub_005859A0 (0x005859A0, 128 B)
+// By: RRutherrfordd (Founder) | Flags: /O2 /Ot /Oy /G7 /Gd /GR /EHsc /Zp4
+// What it does: When the state is 2 to 5, runs one of four actions picked by a type number of the object it keeps a handle to; returns whether it did.
+// ============================================================================
+// verify: python portal/verify.py reports/to_submit/pc_005859A0.cpp --va 0x005859A0 --bin pc --match 'sub_005859A0' --flags '/O2 /Ot /Oy /G7 /Gd /GR /EHsc /Zp4'
+// bin: pc
+// va: 0x005859A0
+// what: When the state is 2 to 5, runs one of four actions picked by a type number of the object it keeps a handle to; returns whether it did.
+// how: twin
+// unit: same source as xb 0x00176970 (sub_00176970): its verified C++ with the addresses renamed (portal/scripts/port_twins.py)
+// tool: c2scope il2c_lift + tidy64 (programs, no AI); what line by claude-opus-5-5 (the xb match), carried over by port_twins.py
+
+extern "C" int __cdecl sub_00443A00(...);
+struct C_005842C0 { int sub_005842C0(); };
+struct C_005843A0 { int sub_005843A0(); };
+struct C_001759d0 { int sub_00584840(unsigned int); };
+struct C_00585330 { int sub_00585330(); };
+
+extern "C" bool __fastcall sub_005859A0(char* value, int unused)
+{
+    int value2 = *(int*)(int)value;
+    if (value2 != 2) {
+        if (value2 != 3) {
+            if (value2 != 4) {
+                if (value2 != 5) {
+                    return (bool)false;
+                }
+            }
+        }
+    }
+    int value3 = *(int*)((char*)(int)sub_00443A00((unsigned int)*(int*)((char*)(int)value + 0x90)) + 0xc8) - 1;
+    switch ((unsigned int)value3) {
+      case 0:
+        ((C_001759d0*)(int)value)->sub_00584840((unsigned int)-1);
+        return (bool)true;
+      case 1:
+        ((C_00585330*)(int)value)->sub_00585330();
+        return (bool)true;
+      case 3:
+        ((C_005842C0*)(int)value)->sub_005842C0();
+        return (bool)true;
+      case 2:
+        value3 = (int)((C_005843A0*)(int)value)->sub_005843A0();
+    }
+    return (bool)true;
 }
 
 // ============================================================================
@@ -155357,6 +158734,129 @@ void __cdecl sub_00591710(int a1, int a2)
             ((Object_00591710*)made)->vfunc_17(1);
         }
     }
+}
+
+// ============================================================================
+// [VERIFIED] sub_005928B0 (0x005928B0, 123 B)
+// By: RRutherrfordd (Founder) | Flags: /O2 /Ot /Oy /G7 /Gd /GR /EHsc /Zp4
+// What it does: Swaps the object's held resource for one looked up by its ID (keeping use counts right) and, when found, starts playing it once.
+// ============================================================================
+// verify: python portal/verify.py reports/to_submit/pc_005928B0.cpp --va 0x005928B0 --bin pc --match 'sub_005928B0' --flags '/O2 /Ot /Oy /G7 /Gd /GR /EHsc /Zp4'
+// bin: pc
+// va: 0x005928B0
+// what: Swaps the object's held resource for one looked up by its ID (keeping use counts right) and, when found, starts playing it once.
+// how: twin
+// unit: same source as xb 0x00181E40 (sub_00181E40): its verified C++ with the addresses renamed (portal/scripts/port_twins.py)
+// tool: c2scope il2c_lift + tidy64 (programs, no AI); what line by claude-opus-5-5 (the xb match), carried over by port_twins.py
+
+struct VObject {
+    virtual void Unk_00();
+    virtual void Unk_01();
+    virtual void Unk_02();
+    virtual void Unk_03();
+    virtual void Unk_04();
+    virtual void Unk_05();
+    virtual void Unk_06();
+    virtual void Unk_07();
+    virtual void Unk_08();
+    virtual void Unk_09();
+    virtual void Unk_0A();
+    virtual void Unk_0B();
+    virtual void Unk_0C();
+    virtual void Unk_0D();
+    virtual void Unk_0E();
+    virtual void Unk_0F();
+    virtual void Unk_10();
+    virtual void Unk_11();
+    virtual void Unk_12();
+    virtual void Unk_13();
+    virtual void Unk_14();
+    virtual void Unk_15();
+    virtual void Unk_16();
+    virtual void Unk_17();
+    virtual void Unk_18();
+    virtual void Unk_19();
+    virtual void Unk_1A(int, int, int);
+};
+struct VObject2 {
+    virtual void Unk_00();
+    virtual void Unk_01();
+    virtual void Unk_02();
+    virtual void Unk_03();
+    virtual void Unk_04();
+    virtual void Unk_05();
+    virtual void Unk_06();
+    virtual void Unk_07();
+    virtual void Unk_08();
+    virtual void Unk_09();
+    virtual void Unk_0A();
+    virtual void Unk_0B();
+    virtual void Unk_0C();
+    virtual void Unk_0D();
+    virtual void Unk_0E();
+    virtual void Unk_0F();
+    virtual void Unk_10();
+    virtual void Unk_11();
+    virtual void Unk_12(int);
+};
+struct VObject3 {
+    virtual void Unk_00();
+    virtual void Unk_01();
+    virtual void Unk_02();
+    virtual void Unk_03();
+    virtual void Unk_04();
+    virtual void Unk_05();
+    virtual void Unk_06();
+    virtual void Unk_07();
+    virtual void Unk_08();
+    virtual void Unk_09();
+    virtual void Unk_0A();
+    virtual void Unk_0B();
+    virtual void Unk_0C();
+    virtual void Unk_0D();
+    virtual void Unk_0E();
+    virtual void Unk_0F();
+    virtual void Unk_10();
+    virtual void Unk_11();
+    virtual void Unk_12();
+    virtual void Unk_13();
+    virtual int Unk_14(int);
+};
+
+extern "C" int DAT_0080ECF4;
+struct C_00592090 { int sub_00592090(unsigned int, unsigned int); };
+
+extern "C" bool __fastcall sub_005928B0(char* value, int unused)
+{
+    int value3;
+    int ptr = *(int*)((char*)(int)value + 0x14);
+    int ptr2 = (int)value + 20;
+    if (ptr != 0) {
+        *(int*)((char*)ptr + 0x24) -= 1;
+        *(int*)ptr2 = 0;
+    }
+    int value2 = *(int*)((char*)*(int*)((char*)(int)value + 8) + 0x18);
+    int ptr3 = DAT_0080ECF4;
+    if (ptr2 != 0) {
+        *(int*)ptr2 = 0;
+    }
+    int ptr4 = *(int*)((char*)ptr3 + 0xac);
+    if (ptr4 != 0) {
+        value3 = (int)((C_00592090*)ptr4)->sub_00592090((unsigned int)value2, (unsigned int)ptr2);
+    } else {
+        value3 = 0;
+    }
+    int ptr5 = *(int*)ptr2;
+    if (ptr5 != 0) {
+        *(int*)((char*)ptr5 + 0x24) += 1;
+    }
+    if (value3 != 0) {
+        ((VObject*)*(int*)((char*)(int)value + 0x10))->Unk_1A(value3, 0, 0);
+        ((VObject2*)*(int*)((char*)(int)value + 0x10))->Unk_12(2);
+        ((VObject3*)*(int*)((char*)(int)value + 0x10))->Unk_14(1);
+        return (bool)true;
+    }
+    return (bool)false;
 }
 
 // ============================================================================
@@ -165049,6 +168549,46 @@ int __stdcall sub_005A6C10(int a1)
 }
 
 // ============================================================================
+// [VERIFIED] sub_005A6C90 (0x005A6C90, 66 B)
+// By: RRutherrfordd (Founder) | Flags: /O2 /Ot /Oy /G7 /Gd /GR /EHsc /Zp4
+// ============================================================================
+// verify: python portal/verify.py reports/to_submit/pc_005A6C90.cpp --va 0x005A6C90 --bin pc --match 'sub_005A6C90' --flags '/O2 /Ot /Oy /G7 /Gd /GR /EHsc /Zp4'
+// bin: pc
+// va: 0x005A6C90
+// unit: same source as xb 0x0019D490 (sub_0019D490): its verified C++ with the addresses renamed (portal/scripts/port_twins.py)
+// tool: c2scope il2c_lift + tidy64 (programs, no AI); what line by claude-opus-5-5 (the xb match), carried over by port_twins.py
+
+// Same machine code as sub_00173430 (Proto 0x00173430), which was matched first;
+// its addresses and names were swapped for this function's.
+
+extern "C" void __fastcall sub_005A6C90(char* value, int unused, int value2, int value3)
+{
+    int cursor;
+    int count;
+    int value5;
+    int value4 = 15 - value2;
+    if (value4 < 15) {
+        cursor = (int)value + (value4 << 2) + 32;
+        count = 15 - value4;
+        do {
+            value5 = *(int*)cursor;
+            do {
+                if (value5 == 0) {
+                    if (value3 < 0) {
+                        *(int*)cursor = 9;
+                        break;
+                    }
+                }
+                *(int*)cursor = value5 + value3;
+            } while (0);
+            cursor += 4;
+            --count;
+        } while (count != 0);
+    }
+    return;
+}
+
+// ============================================================================
 // [VERIFIED] sub_005A6CE0 (0x005A6CE0, 87 B)
 // By: NoahBPeterson | Flags: /O2 /Ot /Oy /G6 /Gd /GR /EHsc /Zp4
 // ============================================================================
@@ -166128,6 +169668,45 @@ void __cdecl sub_005ACB40(int a1)
 }
 
 // ============================================================================
+// [VERIFIED] sub_005ACE90 (0x005ACE90, 119 B)
+// By: RRutherrfordd (Founder) | Flags: /O2 /Ot /Oy /G7 /Gd /GR /EHsc /Zp4
+// ============================================================================
+// verify: python portal/verify.py reports/to_submit/pc_005ACE90.cpp --va 0x005ACE90 --bin pc --match 'sub_005ACE90' --flags '/O2 /Ot /Oy /G7 /Gd /GR /EHsc /Zp4'
+// bin: pc
+// va: 0x005ACE90
+// unit: same source as xb 0x001A9840 (sub_001A9840): its verified C++ with the addresses renamed (portal/scripts/port_twins.py)
+// tool: c2scope il2c_lift + tidy64 (programs, no AI); what line by claude-opus-5-5 (the xb match), carried over by port_twins.py
+
+// Same machine code as sub_0017F0A0 (Proto 0x0017F0A0), which was matched first;
+// its addresses and names were swapped for this function's.
+
+extern "C" int __cdecl sub_005AC110(...);
+
+extern "C" bool __fastcall sub_005ACE90(char* value, int unused, int value2)
+{
+    int index2;
+    int value4;
+    int value5;
+    int ptr = *(int*)(int)value;
+    int value3 = (*(int*)((char*)(int)value + 4) - ptr) / 12;
+    int index = 0;
+    if (value3 != 0) {
+        index2 = 0;
+        do {
+            value4 = *(int*)((char*)ptr + index2 + 4);
+            if (*(int*)((char*)(int)sub_005AC110((unsigned int)(int)&value5) + (value4 + (value4 << 1)) * 8 + 12) == value2) {
+                return (bool)true;
+            }
+            ptr = *(int*)(int)value;
+            value3 = (*(int*)((char*)(int)value + 4) - ptr) / 12;
+            ++index;
+            index2 += 12;
+        } while ((unsigned int)index < (unsigned int)value3);
+    }
+    return (bool)false;
+}
+
+// ============================================================================
 // [VERIFIED] sub_005AD010 (0x005AD010, 92 B)
 // By: dnb4ever | Flags: /O2 /Ot /Oy /G7 /Gd /GR /EHsc /Zp4
 // What it does: Calls a virtual handler on every item in the list, passing the argument.
@@ -166467,6 +170046,37 @@ extern "C" void __cdecl sub_005ADC30(void)
 }
 
 // ============================================================================
+// [VERIFIED] sub_005ADF40 (0x005ADF40, 52 B)
+// By: RRutherrfordd (Founder) | Flags: /O2 /Ot /Oy /G7 /Gd /GR /EHsc /Zp4
+// What it does: Stores the given text at +0x34, or clears it when the text is null or empty.
+// ============================================================================
+// verify: python portal/verify.py reports/to_submit/pc_005ADF40.cpp --va 0x005ADF40 --bin pc --match 'sub_005ADF40' --flags '/O2 /Ot /Oy /G7 /Gd /GR /EHsc /Zp4'
+// bin: pc
+// va: 0x005ADF40
+// what: Stores the given text at +0x34, or clears it when the text is null or empty.
+// how: twin
+// unit: same source as xb 0x001AA860 (sub_001AA860): its verified C++ with the addresses renamed (portal/scripts/port_twins.py)
+// tool: c2scope il2c_lift + tidy64 (programs, no AI); what line by claude-opus-5-5 (the xb match), carried over by port_twins.py
+
+#include <string.h>
+
+extern "C" void __fastcall sub_005ADF40(char* value, int unused, int obj)
+{
+    int ptr2;
+    int ptr = obj;
+    if (ptr != 0) {
+        ptr2 = (int)strlen((char*)ptr);
+        obj = ptr2;
+        if (ptr2 != 0) {
+            *(int*)((char*)(int)value + 0x34) = ptr;
+            return;
+        }
+    }
+    *(int*)((char*)(int)value + 0x34) = 0;
+    return;
+}
+
+// ============================================================================
 // [VERIFIED] sub_005ADF80 (0x005ADF80, 43 B)
 // By: NoahBPeterson | Flags: /O2 /Ot /Oy /G6 /Gd /GR /EHsc /Zp4
 // ============================================================================
@@ -166607,6 +170217,49 @@ extern "C" void __cdecl sub_005AEB10() {
         DAT_00827bcc = 0;
         DAT_00827bc4 = 0;
     }
+}
+
+// ============================================================================
+// [VERIFIED] sub_005AEF60 (0x005AEF60, 94 B)
+// By: RRutherrfordd (Founder) | Flags: /O2 /Ot /Oy /G7 /Gd /GR /EHsc /Zp4
+// What it does: Returns true when the object the handle stands for is one of the members listed in a certain group object.
+// ============================================================================
+// verify: python portal/verify.py reports/to_submit/pc_005AEF60.cpp --va 0x005AEF60 --bin pc --match 'sub_005AEF60' --flags '/O2 /Ot /Oy /G7 /Gd /GR /EHsc /Zp4'
+// bin: pc
+// va: 0x005AEF60
+// what: Returns true when the object the handle stands for is one of the members listed in a certain group object.
+// how: twin
+// unit: same source as xb 0x001AB7C0 (sub_001AB7C0): its verified C++ with the addresses renamed (portal/scripts/port_twins.py)
+// tool: c2scope il2c_lift + tidy64 (programs, no AI); what line by claude-opus-5-5 (the xb match), carried over by port_twins.py
+
+extern "C" int __cdecl sub_00443A00(...);
+extern "C" int __cdecl sub_005AEA20(...);
+
+extern "C" bool __cdecl sub_005AEF60(int value)
+{
+    int ptr2;
+    int value3;
+    int index;
+    int value4;
+    int ptr = (int)sub_00443A00((unsigned int)value);
+    int value2 = ptr;
+    if (value2 != 0) {
+        ptr = (int)sub_005AEA20();
+        ptr2 = ptr;
+        value3 = *(short*)((char*)ptr2 + 0x38);
+        index = 0;
+        if (value3 > 0) {
+            do {
+                value4 = *(int*)((char*)*(int*)((char*)*(int*)((char*)ptr2 + 0x30) + (short)index * 4) + 0x30);
+                ptr = (int)sub_00443A00((unsigned int)value4);
+                if (ptr == value2) {
+                    return (bool)true;
+                }
+                ++index;
+            } while (index < value3);
+        }
+    }
+    return (bool)false;
 }
 
 // ============================================================================
@@ -168055,6 +171708,113 @@ void Class_005B6A90::sub_005B6A90()
 }
 
 // ============================================================================
+// [VERIFIED] sub_005B6E90 (0x005B6E90, 82 B)
+// By: RRutherrfordd (Founder) | Flags: /O2 /Ot /Oy /G7 /Gd /GR /EHsc /Zp4
+// What it does: Switches the object to state 4, hides two elements and sets a counter to 4 if its handle still finds an object, else 10.
+// ============================================================================
+// verify: python portal/verify.py reports/to_submit/pc_005B6E90.cpp --va 0x005B6E90 --bin pc --match 'sub_005B6E90' --flags '/O2 /Ot /Oy /G7 /Gd /GR /EHsc /Zp4'
+// bin: pc
+// va: 0x005B6E90
+// what: Switches the object to state 4, hides two elements and sets a counter to 4 if its handle still finds an object, else 10.
+// how: twin
+// unit: same source as xb 0x001B3A70 (sub_001B3A70): its verified C++ with the addresses renamed (portal/scripts/port_twins.py)
+// tool: c2scope il2c_lift + tidy64 (programs, no AI); what line by claude-opus-5-5 (the xb match), carried over by port_twins.py
+
+struct VObject {
+    virtual void Unk_00();
+    virtual void Unk_01();
+    virtual void Unk_02(int);
+};
+struct VObject2 {
+    virtual void Unk_00();
+    virtual void Unk_01();
+    virtual void Unk_02();
+    virtual void Unk_03();
+    virtual void Unk_04();
+    virtual void Unk_05();
+    virtual void Unk_06();
+    virtual void Unk_07();
+    virtual void Unk_08();
+    virtual void Unk_09();
+    virtual void Unk_0A();
+    virtual void Unk_0B();
+    virtual void Unk_0C();
+    virtual void Unk_0D();
+    virtual void Unk_0E();
+    virtual void Unk_0F();
+    virtual void Unk_10();
+    virtual void Unk_11();
+    virtual void Unk_12();
+    virtual void Unk_13();
+    virtual void Unk_14();
+    virtual void Unk_15();
+    virtual void Unk_16();
+    virtual void Unk_17();
+    virtual void Unk_18();
+    virtual void Unk_19();
+    virtual void Unk_1A();
+    virtual void Unk_1B();
+    virtual void Unk_1C();
+    virtual void Unk_1D(int);
+};
+
+extern "C" int __cdecl sub_00443A00(...);
+
+extern "C" int __fastcall sub_005B6E90(char* value, int unused)
+{
+    unsigned char flag = *(unsigned char*)((char*)(int)value + 0x60);
+    int ptr = *(int*)((char*)(int)value + 0x84);
+    *(unsigned char*)((char*)(int)value + 0x60) = (unsigned char)(flag | 1);
+    *(float*)((char*)(int)value + 0x418) = (float)0;
+    *(int*)((char*)(int)value + 0xcc) = 4;
+    ((VObject*)ptr)->Unk_02(0);
+    ((VObject2*)*(int*)((char*)(int)value + 0x7c))->Unk_1D(0);
+    int result = ((int)sub_00443A00((unsigned int)*(int*)((char*)(int)value + 0x4b8)) != 0 ? -6 : 0) + 10;
+    *(int*)((char*)(int)value + 0xc8) = result;
+    return result;
+}
+
+// ============================================================================
+// [VERIFIED] sub_005B7830 (0x005B7830, 85 B)
+// By: RRutherrfordd (Founder) | Flags: /O2 /Ot /Oy /G7 /Gd /GR /EHsc /Zp4
+// What it does: Resets the object: turns off several game systems, clears four pairs of flags, sets its index to -2 and its timer to zero.
+// ============================================================================
+// verify: python portal/verify.py reports/to_submit/pc_005B7830.cpp --va 0x005B7830 --bin pc --match 'sub_005B7830' --flags '/O2 /Ot /Oy /G7 /Gd /GR /EHsc /Zp4'
+// bin: pc
+// va: 0x005B7830
+// what: Resets the object: turns off several game systems, clears four pairs of flags, sets its index to -2 and its timer to zero.
+// how: twin
+// unit: same source as xb 0x001B4B30 (sub_001B4B30): its verified C++ with the addresses renamed (portal/scripts/port_twins.py)
+// tool: c2scope il2c_lift + tidy64 (programs, no AI); what line by claude-opus-5-5 (the xb match), carried over by port_twins.py
+
+extern "C" int DAT_00829E88;
+extern "C" void __cdecl sub_0042CBD0(...);
+extern "C" void __cdecl sub_00448370(...);
+extern "C" void __cdecl sub_004483A0(...);
+struct C_005D7DB0 { void sub_005D7DB0(unsigned int); };
+struct C_001b3190 { void sub_005B6450(); };
+
+extern "C" void __fastcall sub_005B7830(char* value, int unused)
+{
+    ((C_005D7DB0*)DAT_00829E88)->sub_005D7DB0((unsigned int)-1);
+    sub_00448370((unsigned int)0);
+    sub_004483A0((unsigned int)0);
+    sub_0042CBD0((unsigned int)0);
+    int cursor = (int)value + 120;
+    int count = 4;
+    do {
+        *(unsigned char*)((char*)cursor + 1) = 0;
+        *(unsigned char*)cursor = 0;
+        cursor += 2;
+        --count;
+    } while (count != 0);
+    *(int*)((char*)(int)value + 0x68) = -2;
+    *(float*)((char*)(int)value + 0x70) = (float)0;
+    ((C_001b3190*)(int)value)->sub_005B6450();
+    return;
+}
+
+// ============================================================================
 // [VERIFIED] sub_005B8CA0 (0x005B8CA0, 119 B)
 // By: dnb4ever | Flags: /O2 /Ot /Oy /G7 /Gd /GR /EHsc /Zp4
 // What it does: Probably updates a linked counter bar from its source, then logs a value and resets its state.
@@ -168128,6 +171888,62 @@ void Obj_005B8CA0::sub_005B8CA0(int a1)
         sub_00491A70(&DAT_007515E8, r->m_10, r->m_14);
     }
     sub_005B65D0();
+}
+
+// ============================================================================
+// [VERIFIED] sub_005B95F0 (0x005B95F0, 176 B)
+// By: RRutherrfordd (Founder) | Flags: /O2 /Ot /Oy /G7 /Gd /GR /EHsc /Zp4
+// What it does: Runs the update step for the object's current state (0 to 5) unless it is in state 6.
+// ============================================================================
+// verify: python portal/verify.py reports/to_submit/pc_005B95F0.cpp --va 0x005B95F0 --bin pc --match 'sub_005B95F0' --flags '/O2 /Ot /Oy /G7 /Gd /GR /EHsc /Zp4'
+// bin: pc
+// va: 0x005B95F0
+// what: Runs the update step for the object's current state (0 to 5) unless it is in state 6.
+// how: twin
+// unit: same source as xb 0x001B69B0 (sub_001B69B0): its verified C++ with the addresses renamed (portal/scripts/port_twins.py)
+// tool: c2scope il2c_lift + tidy64 (programs, no AI); what line by claude-opus-5-5 (the xb match), carried over by port_twins.py
+
+struct C_001b2cb0 { void sub_005B5850(); };
+struct C_001b2d70 { int sub_005B5FF0(unsigned int); };
+struct C_001b38d0 { int sub_005B6D00(); };
+struct C_001b3e30 { int sub_005B5CB0(unsigned int); };
+struct C_001b4100 { int sub_005B5F50(unsigned int); };
+struct C_001b41b0 { int sub_005B6EF0(unsigned int); };
+struct C_001b42b0 { int sub_005B6FE0(unsigned int); };
+struct C_001b6550 { int sub_005B91E0(unsigned int); };
+
+extern "C" void __fastcall sub_005B95F0(char* value, int unused, int value2)
+{
+    int value3;
+    if (*(int*)((char*)(int)value + 0xcc) != 6) {
+        ((C_001b2cb0*)(int)value)->sub_005B5850();
+        value3 = *(int*)((char*)(int)value + 0xcc);
+        switch ((unsigned int)value3) {
+          case 0:
+            ((C_001b3e30*)(int)value)->sub_005B5CB0((unsigned int)value2);
+            return;
+          case 1:
+            ((C_001b4100*)(int)value)->sub_005B5F50((unsigned int)value2);
+            return;
+          case 2:
+            ((C_001b41b0*)(int)value)->sub_005B6EF0((unsigned int)value2);
+            *(unsigned char*)&value3 = *(unsigned char*)((char*)(int)value + 0x54c);
+            if ((unsigned char)value3 != 0) {
+                break;
+            }
+            ((C_001b38d0*)(int)value)->sub_005B6D00();
+            return;
+          case 3:
+            ((C_001b6550*)(int)value)->sub_005B91E0((unsigned int)value2);
+            return;
+          case 4:
+            ((C_001b2d70*)(int)value)->sub_005B5FF0((unsigned int)value2);
+            return;
+          case 5:
+            value3 = (int)((C_001b42b0*)(int)value)->sub_005B6FE0((unsigned int)value2);
+        }
+    }
+    return;
 }
 
 // ============================================================================
@@ -173166,6 +176982,330 @@ L_1A:
 L_57:
     r_eax = r_esi + 1;
     return r_eax;
+}
+
+// ============================================================================
+// [VERIFIED] sub_005C7600 (0x005C7600, 318 B)
+// By: RRutherrfordd (Founder) | Flags: /O2 /Ot /Oy /G7 /Gd /GR /EHsc /Zp4
+// What it does: Sets two modes and a highlight flag, switching its parts on or off to match and colouring them for the highlight.
+// ============================================================================
+// verify: python portal/verify.py reports/to_submit/pc_005C7600.cpp --va 0x005C7600 --bin pc --match 'sub_005C7600' --flags '/O2 /Ot /Oy /G7 /Gd /GR /EHsc /Zp4'
+// bin: pc
+// va: 0x005C7600
+// what: Sets two modes and a highlight flag, switching its parts on or off to match and colouring them for the highlight.
+// how: twin
+// unit: same source as xb 0x00199E00 (sub_00199E00): its verified C++ with the addresses renamed (portal/scripts/port_twins.py)
+// tool: c2scope il2c_lift + tidy64 (programs, no AI), run by Claude Opus 5.5 (the xb match), carried over by port_twins.py
+
+struct VObject {
+    virtual void Unk_00();
+    virtual void Unk_01();
+    virtual void Unk_02();
+    virtual void Unk_03();
+    virtual void Unk_04();
+    virtual void Unk_05();
+    virtual void Unk_06();
+    virtual void Unk_07();
+    virtual void Unk_08();
+    virtual void Unk_09();
+    virtual void Unk_0A();
+    virtual void Unk_0B();
+    virtual void Unk_0C();
+    virtual void Unk_0D();
+    virtual void Unk_0E();
+    virtual void Unk_0F();
+    virtual void Unk_10();
+    virtual int Unk_11(int);
+};
+struct VObject2 {
+    virtual void Unk_00();
+    virtual void Unk_01();
+    virtual void Unk_02();
+    virtual void Unk_03();
+    virtual void Unk_04();
+    virtual void Unk_05();
+    virtual void Unk_06();
+    virtual void Unk_07();
+    virtual void Unk_08();
+    virtual void Unk_09();
+    virtual void Unk_0A();
+    virtual void Unk_0B();
+    virtual void Unk_0C();
+    virtual void Unk_0D();
+    virtual void Unk_0E();
+    virtual void Unk_0F();
+    virtual void Unk_10();
+    virtual void Unk_11(int);
+};
+struct VObject4 {
+    virtual void Unk_00();
+    virtual void Unk_01();
+    virtual void Unk_02();
+    virtual void Unk_03();
+    virtual void Unk_04();
+    virtual void Unk_05();
+    virtual void Unk_06();
+    virtual void Unk_07();
+    virtual void Unk_08();
+    virtual void Unk_09();
+    virtual void Unk_0A();
+    virtual void Unk_0B();
+    virtual void Unk_0C();
+    virtual void Unk_0D();
+    virtual void Unk_0E();
+    virtual void Unk_0F();
+    virtual void Unk_10();
+    virtual void Unk_11(int);
+};
+struct VObject5 {
+    virtual void Unk_00();
+    virtual void Unk_01();
+    virtual void Unk_02();
+    virtual void Unk_03();
+    virtual void Unk_04();
+    virtual void Unk_05();
+    virtual void Unk_06();
+    virtual void Unk_07();
+    virtual void Unk_08();
+    virtual void Unk_09();
+    virtual void Unk_0A();
+    virtual void Unk_0B();
+    virtual void Unk_0C();
+    virtual void Unk_0D();
+    virtual void Unk_0E();
+    virtual void Unk_0F();
+    virtual void Unk_10();
+    virtual int Unk_11(int);
+};
+struct VObject6 {
+    virtual void Unk_00();
+    virtual void Unk_01();
+    virtual void Unk_02();
+    virtual void Unk_03();
+    virtual void Unk_04();
+    virtual void Unk_05();
+    virtual void Unk_06();
+    virtual void Unk_07();
+    virtual void Unk_08();
+    virtual void Unk_09();
+    virtual void Unk_0A();
+    virtual void Unk_0B();
+    virtual void Unk_0C();
+    virtual void Unk_0D();
+    virtual void Unk_0E();
+    virtual void Unk_0F();
+    virtual void Unk_10();
+    virtual void Unk_11(int);
+};
+struct VObject7 {
+    virtual void Unk_00();
+    virtual void Unk_01();
+    virtual void Unk_02();
+    virtual void Unk_03();
+    virtual void Unk_04();
+    virtual void Unk_05();
+    virtual void Unk_06();
+    virtual void Unk_07();
+    virtual void Unk_08();
+    virtual void Unk_09();
+    virtual void Unk_0A();
+    virtual void Unk_0B();
+    virtual void Unk_0C();
+    virtual void Unk_0D();
+    virtual void Unk_0E();
+    virtual void Unk_0F();
+    virtual void Unk_10();
+    virtual void Unk_11(int);
+};
+struct VObject8 {
+    virtual void Unk_00();
+    virtual void Unk_01();
+    virtual void Unk_02();
+    virtual void Unk_03();
+    virtual void Unk_04();
+    virtual void Unk_05();
+    virtual void Unk_06();
+    virtual void Unk_07();
+    virtual void Unk_08();
+    virtual void Unk_09();
+    virtual void Unk_0A();
+    virtual int Unk_0B(int, int, int);
+};
+struct VObject9 {
+    virtual void Unk_00();
+    virtual void Unk_01();
+    virtual void Unk_02();
+    virtual void Unk_03();
+    virtual void Unk_04();
+    virtual void Unk_05();
+    virtual void Unk_06();
+    virtual void Unk_07();
+    virtual void Unk_08();
+    virtual void Unk_09();
+    virtual void Unk_0A();
+    virtual void Unk_0B();
+    virtual void Unk_0C();
+    virtual void Unk_0D();
+    virtual void Unk_0E();
+    virtual void Unk_0F();
+    virtual void Unk_10();
+    virtual void Unk_11();
+    virtual void Unk_12();
+    virtual void Unk_13();
+    virtual void Unk_14();
+    virtual void Unk_15();
+    virtual void Unk_16();
+    virtual void Unk_17();
+    virtual void Unk_18();
+    virtual void Unk_19();
+    virtual void Unk_1A();
+    virtual void Unk_1B();
+    virtual void Unk_1C();
+    virtual void Unk_1D();
+    virtual void Unk_1E();
+    virtual int Unk_1F(int, int, int);
+};
+struct VObject10 {
+    virtual void Unk_00();
+    virtual void Unk_01();
+    virtual void Unk_02();
+    virtual void Unk_03();
+    virtual void Unk_04();
+    virtual void Unk_05();
+    virtual void Unk_06();
+    virtual void Unk_07();
+    virtual void Unk_08();
+    virtual void Unk_09();
+    virtual void Unk_0A();
+    virtual int Unk_0B(int, int, int);
+};
+struct VObject11 {
+    virtual void Unk_00();
+    virtual void Unk_01();
+    virtual void Unk_02();
+    virtual void Unk_03();
+    virtual void Unk_04();
+    virtual void Unk_05();
+    virtual void Unk_06();
+    virtual void Unk_07();
+    virtual void Unk_08();
+    virtual void Unk_09();
+    virtual void Unk_0A();
+    virtual void Unk_0B();
+    virtual void Unk_0C();
+    virtual void Unk_0D();
+    virtual void Unk_0E();
+    virtual void Unk_0F();
+    virtual void Unk_10();
+    virtual void Unk_11();
+    virtual void Unk_12();
+    virtual void Unk_13();
+    virtual void Unk_14();
+    virtual void Unk_15();
+    virtual void Unk_16();
+    virtual void Unk_17();
+    virtual void Unk_18();
+    virtual void Unk_19();
+    virtual void Unk_1A();
+    virtual void Unk_1B();
+    virtual void Unk_1C();
+    virtual void Unk_1D();
+    virtual void Unk_1E();
+    virtual int Unk_1F(int, int, int);
+};
+struct VObject3 {
+    virtual void Unk_00();
+    virtual void Unk_01();
+    virtual void Unk_02();
+    virtual void Unk_03();
+    virtual void Unk_04();
+    virtual void Unk_05();
+    virtual void Unk_06();
+    virtual void Unk_07();
+    virtual void Unk_08();
+    virtual void Unk_09();
+    virtual void Unk_0A();
+    virtual void Unk_0B();
+    virtual void Unk_0C();
+    virtual void Unk_0D();
+    virtual void Unk_0E();
+    virtual void Unk_0F();
+    virtual void Unk_10();
+    virtual void Unk_11();
+    virtual void Unk_12();
+    virtual void Unk_13();
+    virtual void Unk_14();
+    virtual void Unk_15();
+    virtual void Unk_16();
+    virtual void Unk_17();
+    virtual void Unk_18();
+    virtual void Unk_19();
+    virtual void Unk_1A();
+    virtual void Unk_1B();
+    virtual void Unk_1C();
+    virtual void Unk_1D();
+    virtual void Unk_1E();
+    virtual int Unk_1F(int, int, int);
+};
+
+struct C_00438190 { int sub_00438190(unsigned int); };
+struct C_0018f0d0 { int sub_005A2770(unsigned int); };
+
+extern "C" void __fastcall sub_005C7600(char* value, int unused, int unused2, int value2, int value3, int value4)
+{
+    int value5;
+    int ptr4;
+    int ptr = *(int*)((char*)(int)value + 0x78);
+    *(int*)((char*)(int)value + 0xa0) = value2;
+    if (ptr != 0) {
+        value5 = *(int*)((char*)(int)value + 0xb4);
+        if (value5 != 0) {
+            if (value2 == 7) {
+                value5 = ((VObject*)ptr)->Unk_11(0);
+            } else {
+                ((VObject2*)ptr)->Unk_11(1);
+                value5 = (int)((C_00438190*)*(int*)((char*)(int)value + 0x78))->sub_00438190((unsigned int)value2);
+            }
+        }
+    }
+    int ptr2 = *(int*)((char*)(int)value + 0xb0);
+    *(int*)((char*)(int)value + 0xa4) = value3;
+    if (ptr2 != 0) {
+        value5 = *(int*)((char*)(int)value + 0x68);
+        if (value5 != 0) {
+            if (value3 == 7) {
+                ((VObject4*)ptr2)->Unk_11(0);
+                ((C_0018f0d0*)*(int*)((char*)(int)value + 0x68))->sub_005A2770((unsigned int)(int)*(short*)((char*)(int)value + 0xbc));
+                value5 = ((VObject5*)*(int*)((char*)(int)value + 0xb4))->Unk_11(0);
+            } else {
+                ((VObject6*)*(int*)((char*)(int)value + 0xb4))->Unk_11(1);
+                ((VObject7*)*(int*)((char*)(int)value + 0xb0))->Unk_11(1);
+                ((C_00438190*)*(int*)((char*)(int)value + 0xb0))->sub_00438190((unsigned int)value3);
+                value5 = (int)((C_0018f0d0*)*(int*)((char*)(int)value + 0x68))->sub_005A2770((unsigned int)(*(short*)((char*)(int)value + 0xbc) - 20));
+            }
+        }
+    }
+    int ptr3 = *(int*)((char*)(int)value + 0x68);
+    *(unsigned char*)((char*)(int)value + 0xa8) = (unsigned char)value4;
+    if ((unsigned char)value4 != 0) {
+        ((VObject8*)ptr3)->Unk_0B(236, 236, 236);
+        ptr4 = *(int*)((char*)(int)value + 0xac);
+        if (ptr4 == 0) {
+            return;
+        }
+        ((VObject9*)ptr4)->Unk_1F(50, 0, 0);
+        return;
+    }
+    ((VObject10*)ptr3)->Unk_0B(100, 0, 0);
+    int ptr5 = *(int*)((char*)(int)value + 0xac);
+    if (ptr5 != 0) {
+        if (*(int*)((char*)(int)value + 0xa4) == 7) {
+            ((VObject11*)ptr5)->Unk_1F(236, 236, 236);
+            return;
+        }
+        ((VObject3*)ptr5)->Unk_1F(0, 0, 0);
+    }
+    return;
 }
 
 // ============================================================================
@@ -178359,6 +182499,72 @@ void __stdcall sub_005D4100(int a1, int a2, int a3)
 }
 
 // ============================================================================
+// [VERIFIED] sub_005D4140 (0x005D4140, 79 B)
+// By: RRutherrfordd (Founder) | Flags: /O2 /Ot /Oy /G6 /Gd /GR /EHsc /Zp4
+// What it does: When the object is enabled, stores a new pair of values at +0xA4 if they changed and marks it for redraw.
+// ============================================================================
+// verify: python portal/verify.py reports/to_submit/pc_005D4140.cpp --va 0x005D4140 --bin pc --match 'sub_005D4140'
+// bin: pc
+// va: 0x005D4140
+// what: When the object is enabled, stores a new pair of values at +0xA4 if they changed and marks it for redraw.
+// how: twin
+// unit: same source as xb 0x001C0980 (sub_001C0980): its verified C++ with the addresses renamed (portal/scripts/port_twins.py)
+// tool: c2scope il2c_lift + tidy64 (programs, no AI); what line by claude-opus-5-5 (the xb match), carried over by port_twins.py
+
+extern "C" void __fastcall sub_005D4140(char* value, int unused, int obj, int obj2)
+{
+    int value2;
+    unsigned char flag2;
+    unsigned char flag = *(unsigned char*)((char*)(int)value + 0x60);
+    if ((flag & 16) != 0) {
+        if (!(*(float*)obj != *(float*)((char*)(int)value + 0xa4))) {
+            if (*(float*)obj2 == *(float*)((char*)(int)value + 0xa8)) {
+                return;
+            }
+        }
+        *(int*)((char*)(int)value + 0xa4) = *(int*)obj;
+        value2 = *(int*)obj2;
+        flag2 = (unsigned char)(flag | 1);
+        *(int*)((char*)(int)value + 0xa8) = value2;
+        *(unsigned char*)((char*)(int)value + 0x60) = flag2;
+    }
+    return;
+}
+
+// ============================================================================
+// [VERIFIED] sub_005D4190 (0x005D4190, 79 B)
+// By: RRutherrfordd (Founder) | Flags: /O2 /Ot /Oy /G6 /Gd /GR /EHsc /Zp4
+// What it does: When the object is enabled, stores a new pair of values at +0xAC if they changed and marks it for redraw.
+// ============================================================================
+// verify: python portal/verify.py reports/to_submit/pc_005D4190.cpp --va 0x005D4190 --bin pc --match 'sub_005D4190'
+// bin: pc
+// va: 0x005D4190
+// what: When the object is enabled, stores a new pair of values at +0xAC if they changed and marks it for redraw.
+// how: twin
+// unit: same source as xb 0x001C09D0 (sub_001C09D0): its verified C++ with the addresses renamed (portal/scripts/port_twins.py)
+// tool: c2scope il2c_lift + tidy64 (programs, no AI); what line by claude-opus-5-5 (the xb match), carried over by port_twins.py
+
+extern "C" void __fastcall sub_005D4190(char* value, int unused, int obj, int obj2)
+{
+    int value2;
+    unsigned char flag2;
+    unsigned char flag = *(unsigned char*)((char*)(int)value + 0x60);
+    if ((flag & 16) != 0) {
+        if (!(*(float*)obj != *(float*)((char*)(int)value + 0xac))) {
+            if (*(float*)obj2 == *(float*)((char*)(int)value + 0xb0)) {
+                return;
+            }
+        }
+        *(int*)((char*)(int)value + 0xac) = *(int*)obj;
+        value2 = *(int*)obj2;
+        flag2 = (unsigned char)(flag | 1);
+        *(int*)((char*)(int)value + 0xb0) = value2;
+        *(unsigned char*)((char*)(int)value + 0x60) = flag2;
+    }
+    return;
+}
+
+// ============================================================================
 // [VERIFIED] sub_005D44A0 (0x005D44A0, 163 B)
 // By: RRutherrfordd (Founder) | Flags: /O2 /Ot /Oy /G6 /Gd /GR /EHsc /Zp4
 // ============================================================================
@@ -178790,6 +182996,70 @@ int Class_005D5740::sub_005D5740(int a1)
 }
 
 // ============================================================================
+// [VERIFIED] sub_005D5770 (0x005D5770, 268 B)
+// By: RRutherrfordd (Founder) | Flags: /O2 /Ot /Oy /G7 /Gd /GR /EHsc /Zp4
+// What it does: Maps a type number from 1 to 26 onto one of 17 groups, returning -1 for any other number.
+// ============================================================================
+// verify: python portal/verify.py reports/to_submit/pc_005D5770.cpp --va 0x005D5770 --bin pc --match 'sub_005D5770' --flags '/O2 /Ot /Oy /G7 /Gd /GR /EHsc /Zp4'
+// bin: pc
+// va: 0x005D5770
+// what: Maps a type number from 1 to 26 onto one of 17 groups, returning -1 for any other number.
+// how: twin
+// unit: same source as xb 0x001C2C00 (sub_001C2C00): its verified C++ with the addresses renamed (portal/scripts/port_twins.py)
+// tool: c2scope il2c_lift + tidy64 (programs, no AI); what line by claude-opus-5-5 (the xb match), carried over by port_twins.py
+
+extern "C" int __stdcall sub_005D5770(int value)
+{
+    int value2 = value - 1;
+    switch ((unsigned int)value2) {
+      case 0:
+      case 3:
+        return 0;
+      case 1:
+      case 2:
+        return 1;
+      case 4:
+        return 2;
+      case 6:
+        return 3;
+      case 5:
+        return 4;
+      case 7:
+        return 5;
+      case 16:
+        return 6;
+      case 17:
+      case 18:
+        return 7;
+      case 8:
+        return 8;
+      case 9:
+        return 9;
+      case 10:
+      case 11:
+        return 10;
+      case 12:
+      case 13:
+        return 11;
+      case 21:
+      case 22:
+        return 12;
+      case 14:
+      case 15:
+        return 13;
+      case 19:
+        return 14;
+      case 20:
+        return 15;
+      case 23:
+      case 24:
+      case 25:
+        return 16;
+    }
+    return value2 | -1;
+}
+
+// ============================================================================
 // [VERIFIED] sub_005D5880 (0x005D5880, 37 B)
 // By: dnb4ever | Flags: /O2 /Ot /Oy /G6 /Gd /GR /EHsc /Zp4
 // What it does: Caps the given number at 999 and saves it if it has changed.
@@ -179156,6 +183426,106 @@ Class_005D6A20* Class_005D6A20::sub_005D6A20()
     m_FieldC8 = 1 | -1;
     m_FieldCC = 1 | -1;
     return this;
+}
+
+// ============================================================================
+// [VERIFIED] sub_005D6C20 (0x005D6C20, 117 B)
+// By: RRutherrfordd (Founder) | Flags: /O2 /Ot /Oy /G7 /Gd /GR /EHsc /Zp4
+// What it does: Optionally deletes two helper objects, then hides and resets the object at +8 and clears two flags.
+// ============================================================================
+// verify: python portal/verify.py reports/to_submit/pc_005D6C20.cpp --va 0x005D6C20 --bin pc --match 'sub_005D6C20' --flags '/O2 /Ot /Oy /G7 /Gd /GR /EHsc /Zp4'
+// bin: pc
+// va: 0x005D6C20
+// what: Optionally deletes two helper objects, then hides and resets the object at +8 and clears two flags.
+// how: twin
+// unit: same source as xb 0x00190E00 (sub_00190E00): its verified C++ with the addresses renamed (portal/scripts/port_twins.py)
+// tool: c2scope il2c_lift + tidy64 (programs, no AI); what line by claude-opus-5-5 (the xb match), carried over by port_twins.py
+
+struct VObject {
+    virtual void Unk_00();
+    virtual void Unk_01();
+    virtual void Unk_02();
+    virtual void Unk_03();
+    virtual void Unk_04();
+    virtual void Unk_05();
+    virtual void Unk_06();
+    virtual void Unk_07();
+    virtual void Unk_08();
+    virtual void Unk_09();
+    virtual void Unk_0A();
+    virtual void Unk_0B();
+    virtual void Unk_0C();
+    virtual void Unk_0D();
+    virtual void Unk_0E();
+    virtual void Unk_0F();
+    virtual void Unk_10();
+    virtual void Unk_11();
+    virtual void Unk_12();
+    virtual void Unk_13();
+    virtual void Unk_14();
+    virtual void Unk_15();
+    virtual void Unk_16();
+    virtual void Unk_17();
+    virtual void Unk_18();
+    virtual void Unk_19();
+    virtual void Unk_1A();
+    virtual void Unk_1B();
+    virtual void Unk_1C();
+    virtual void Unk_1D(int);
+};
+struct VObject2 {
+    virtual void Unk_00();
+    virtual void Unk_01();
+    virtual void Unk_02();
+    virtual void Unk_03();
+    virtual void Unk_04();
+    virtual void Unk_05();
+    virtual void Unk_06();
+    virtual void Unk_07();
+    virtual void Unk_08();
+    virtual void Unk_09();
+    virtual void Unk_0A();
+    virtual void Unk_0B();
+    virtual void Unk_0C();
+    virtual void Unk_0D();
+    virtual void Unk_0E();
+    virtual void Unk_0F();
+    virtual void Unk_10();
+    virtual void Unk_11(int);
+};
+
+struct C_004384D0 { int sub_004384D0(unsigned int, unsigned int); };
+extern "C" void __cdecl sub_0043CE70(...);
+struct C_001c4660 { void sub_005DAE20(); };
+struct C_001c5730 { void sub_0055C110(); };
+
+extern "C" void __fastcall sub_005D6C20(char* value, int unused, int value2)
+{
+    int ptr;
+    int ptr2;
+    if ((unsigned char)value2 != 0) {
+        ptr = *(int*)(int)value;
+        if (ptr != 0) {
+            ((C_001c4660*)ptr)->sub_005DAE20();
+            sub_0043CE70((unsigned int)*(int*)(int)value);
+            *(int*)(int)value = 0;
+        }
+        ptr2 = *(int*)((char*)(int)value + 4);
+        if (ptr2 != 0) {
+            ((C_001c5730*)ptr2)->sub_0055C110();
+            sub_0043CE70((unsigned int)ptr2);
+            *(int*)((char*)(int)value + 4) = 0;
+        }
+    }
+    ((VObject*)*(int*)((char*)(int)value + 8))->Unk_1D(0);
+    ((VObject2*)*(int*)((char*)(int)value + 8))->Unk_11(0);
+    int value3 = (int)&value2;
+    int ptr3 = *(int*)((char*)(int)value + 8);
+    value2 = 0;
+    ((C_004384D0*)ptr3)->sub_004384D0((unsigned int)value3, (unsigned int)0);
+    *(unsigned char*)((char*)(int)value + 0xb9) = 0;
+    *(unsigned char*)((char*)(int)value + 0xb8) = 0;
+    return;
 }
 
 // ============================================================================
@@ -184713,6 +189083,134 @@ Class_005E47D0* Class_005E47D0::sub_005E47D0(int a1, int a2)
 }
 
 // ============================================================================
+// [VERIFIED] sub_005E4980 (0x005E4980, 73 B)
+// By: RRutherrfordd (Founder) | Flags: /O2 /Ot /Oy /G7 /Gd /GR /EHsc /Zp4
+// What it does: Fills every character slot of the object's text list with the given character and refreshes it.
+// ============================================================================
+// verify: python portal/verify.py reports/to_submit/pc_005E4980.cpp --va 0x005E4980 --bin pc --match 'sub_005E4980' --flags '/O2 /Ot /Oy /G7 /Gd /GR /EHsc /Zp4'
+// bin: pc
+// va: 0x005E4980
+// what: Fills every character slot of the object's text list with the given character and refreshes it.
+// how: twin
+// unit: same source as xb 0x001CC870 (sub_001CC870): its verified C++ with the addresses renamed (portal/scripts/port_twins.py)
+// tool: c2scope il2c_lift + tidy64 (programs, no AI); what line by claude-opus-5-5 (the xb match), carried over by port_twins.py
+
+struct VObject {
+    virtual void Unk_00();
+    virtual void Unk_01();
+    virtual void Unk_02();
+    virtual void Unk_03();
+    virtual void Unk_04();
+    virtual void Unk_05();
+    virtual void Unk_06();
+    virtual void Unk_07();
+    virtual int Unk_08(int);
+};
+
+struct C_001975d0 { int sub_005DBF70(); };
+struct C_00197b90 { int sub_005C5320(); };
+
+extern "C" void __fastcall sub_005E4980(char* value, int unused, int value2)
+{
+    int index;
+    int ptr2;
+    int ptr = *(int*)((char*)(int)value + 0x7c);
+    if (ptr != 0) {
+        index = 0;
+        if ((int)((C_001975d0*)ptr)->sub_005DBF70() > 0) {
+            do {
+                *(int*)((char*)((VObject*)*(int*)((char*)(int)value + 0x7c))->Unk_08(index) + 8) = (char)value2;
+                ptr2 = *(int*)((char*)(int)value + 0x7c);
+                ++index;
+            } while (index < (int)((C_001975d0*)ptr2)->sub_005DBF70());
+        }
+        ((C_00197b90*)*(int*)((char*)(int)value + 0x7c))->sub_005C5320();
+    }
+    return;
+}
+
+// ============================================================================
+// [VERIFIED] sub_005E49D0 (0x005E49D0, 116 B)
+// By: RRutherrfordd (Founder) | Flags: /O2 /Ot /Oy /G7 /Gd /GR /EHsc /Zp4
+// What it does: Copies the given text into the object's character slots, padding with zeros, or fills them with spaces when there is no text.
+// ============================================================================
+// verify: python portal/verify.py reports/to_submit/pc_005E49D0.cpp --va 0x005E49D0 --bin pc --match 'sub_005E49D0' --flags '/O2 /Ot /Oy /G7 /Gd /GR /EHsc /Zp4'
+// bin: pc
+// va: 0x005E49D0
+// what: Copies the given text into the object's character slots, padding with zeros, or fills them with spaces when there is no text.
+// how: twin
+// unit: same source as xb 0x001CC8C0 (sub_001CC8C0): its verified C++ with the addresses renamed (portal/scripts/port_twins.py)
+// tool: c2scope il2c_lift + tidy64 (programs, no AI); what line by claude-opus-5-5 (the xb match), carried over by port_twins.py
+
+#include <string.h>
+struct il2c_vc0 {
+    virtual void s0();
+    virtual void s1();
+    virtual void s2();
+    virtual void s3();
+    virtual void s4();
+    virtual void s5();
+    virtual void s6();
+    virtual void s7();
+    virtual int s8(int);
+};
+
+struct C_001975d0 { int sub_005DBF70(); };
+struct C_001cc870 { int sub_005E4980(unsigned int); };
+
+extern "C" void __fastcall sub_005E49D0(char* self, int edx_unused, int a4)
+{
+    int t1002;
+    int t1003;
+    int t1005;
+    int t1006;
+    int t1012;
+    int t1016;
+    int t1018;
+    int t1019;
+    int t1020;
+    int t1023;
+    int t1024;
+    int t1026;
+    int t1029;
+    t1002 = (int)((int)(self));
+    t1003 = (int)(*(int*)((char*)(t1002) + 124));
+    if (t1003 != (int)0) {
+        t1005 = (int)((int)(a4));
+        if (t1005 == (int)0) {
+            t1006 = (int)(t1002);
+            ((C_001cc870*)(t1006))->sub_005E4980((unsigned int)((int)32));
+            return;
+        }
+        t1012 = (int)(t1005);
+        t1016 = (int)strlen((const char*)(t1012));
+        t1018 = (int)(t1016);
+        t1019 = (int)((int)0);
+        t1020 = (int)((C_001975d0*)(t1003))->sub_005DBF70();
+        if (t1020 > (int)0) {
+            for (;;) {
+                if (t1019 < t1018) {
+                    t1023 = (int)(*(signed char*)((char*)(t1019) + t1005));
+                } else {
+                    t1023 = (int)((int)0);
+                }
+                t1024 = (int)(*(int*)((char*)(t1002) + 124));
+                t1026 = (int)((il2c_vc0*)(t1024))->s8((int)(t1019));
+                *(int*)((char*)(t1026) + 8) = (int)(t1023);
+                t1029 = (int)(*(int*)((char*)(t1002) + 124));
+                t1019 = (int)(t1019 + (int)1);
+                t1020 = (int)((C_001975d0*)(t1029))->sub_005DBF70();
+                if (t1019 >= t1020) {
+                    break;
+                }
+                t1005 = (int)((int)(a4));
+            }
+        }
+    }
+    return;
+}
+
+// ============================================================================
 // [VERIFIED] sub_005E4AD0 (0x005E4AD0, 69 B)
 // By: RRutherrfordd (Founder) | Flags: /O2 /Ot /Oy /G7 /Gd /GR /EHsc /Zp4
 // ============================================================================
@@ -188429,6 +192927,38 @@ extern "C" int DAT_0082B384;
 int __cdecl sub_005EC7B0(void)
 {
     return DAT_0082B384;
+}
+
+// ============================================================================
+// [VERIFIED] sub_005EC7C0 (0x005EC7C0, 61 B)
+// By: RRutherrfordd (Founder) | Flags: /O2 /Ot /Oy /G7 /Gd /GR /EHsc /Zp4
+// What it does: Says whether it is daytime on the game clock (hour 7 to 22); true when there is no game clock.
+// ============================================================================
+// verify: python portal/verify.py reports/to_submit/pc_005EC7C0.cpp --va 0x005EC7C0 --bin pc --match 'sub_005EC7C0' --flags '/O2 /Ot /Oy /G7 /Gd /GR /EHsc /Zp4'
+// bin: pc
+// va: 0x005EC7C0
+// what: Says whether it is daytime on the game clock (hour 7 to 22); true when there is no game clock.
+// how: twin
+// unit: same source as xb 0x001D3810 (sub_001D3810): its verified C++ with the addresses renamed (portal/scripts/port_twins.py)
+// tool: c2scope il2c_lift + tidy64 (programs, no AI); what line by claude-opus-5-5 (the xb match), carried over by port_twins.py
+
+extern "C" int DAT_0082B384;
+extern "C" void __cdecl sub_00461AE0(...);
+
+extern "C" bool __cdecl sub_005EC7C0(void)
+{
+    int value2;
+    int value3;
+    int value4;
+    int value = DAT_0082B384;
+    if (value != 0) {
+        sub_00461AE0((unsigned int)(int)&value4, (unsigned int)(int)&value3, (unsigned int)(int)&value2);
+        value = value4;
+        if ((unsigned int)value < 7 || (unsigned int)value > 22) {
+            return (bool)false;
+        }
+    }
+    return (bool)true;
 }
 
 // ============================================================================
@@ -193500,6 +198030,51 @@ int Class_005FA3D0::sub_005FA3D0()
 }
 
 // ============================================================================
+// [VERIFIED] sub_005FA3F0 (0x005FA3F0, 98 B)
+// By: RRutherrfordd (Founder) | Flags: /O2 /Ot /Oy /G7 /Gd /GR /EHsc /Zp4
+// What it does: Counts how many of its six slots are filled when its list is non-empty, otherwise returns a count worked out elsewhere.
+// ============================================================================
+// verify: python portal/verify.py reports/to_submit/pc_005FA3F0.cpp --va 0x005FA3F0 --bin pc --match 'sub_005FA3F0' --flags '/O2 /Ot /Oy /G7 /Gd /GR /EHsc /Zp4'
+// bin: pc
+// va: 0x005FA3F0
+// what: Counts how many of its six slots are filled when its list is non-empty, otherwise returns a count worked out elsewhere.
+// how: twin
+// unit: same source as xb 0x001E0F70 (sub_001E0F70): its verified C++ with the addresses renamed (portal/scripts/port_twins.py)
+// tool: c2scope il2c_lift + tidy64 (programs, no AI); what line by claude-opus-5-5 (the xb match), carried over by port_twins.py
+
+struct C_001e0e70 { int sub_005F9DD0(); };
+
+extern "C" int __fastcall sub_005FA3F0(char* value, int unused)
+{
+    int value2;
+    int result;
+    if ((unsigned int)((*(int*)((char*)(int)value + 0xb0) - *(int*)((char*)(int)value + 0xac)) >> 2) > 0) {
+        value2 = *(int*)((char*)(int)value + 0x150);
+        result = 0;
+        if (value2 != 0) {
+            result = 1;
+        }
+        if (*(int*)((char*)(int)value + 0x16c) != 0) {
+            ++result;
+        }
+        if (*(int*)((char*)(int)value + 0x188) != 0) {
+            ++result;
+        }
+        if (*(int*)((char*)(int)value + 0x1a4) != 0) {
+            ++result;
+        }
+        if (*(int*)((char*)(int)value + 0x1c0) != 0) {
+            ++result;
+        }
+        if (*(int*)((char*)(int)value + 0x1dc) != 0) {
+            ++result;
+        }
+        return result;
+    }
+    return (int)((C_001e0e70*)(int)value)->sub_005F9DD0();
+}
+
+// ============================================================================
 // [VERIFIED] sub_005FAAC0 (0x005FAAC0, 37 B)
 // By: dnb4ever | Flags: /O2 /Ot /Oy /G7 /Gd /GR /EHsc /Zp4
 // What it does: Probably returns a random index into the object's list, or -1 when the list is empty.
@@ -193632,6 +198207,42 @@ int __cdecl sub_005FB6C0(int a1, int a2)
     }
 L_17:
     return r_eax;
+}
+
+// ============================================================================
+// [VERIFIED] sub_005FB920 (0x005FB920, 84 B)
+// By: RRutherrfordd (Founder) | Flags: /O2 /Ot /Oy /G7 /Gd /GR /EHsc /Zp4
+// What it does: Builds a 12-byte name entry from the given text and appends it to the object's list if there is room.
+// ============================================================================
+// verify: python portal/verify.py reports/to_submit/pc_005FB920.cpp --va 0x005FB920 --bin pc --match 'sub_005FB920' --flags '/O2 /Ot /Oy /G7 /Gd /GR /EHsc /Zp4'
+// bin: pc
+// va: 0x005FB920
+// what: Builds a 12-byte name entry from the given text and appends it to the object's list if there is room.
+// how: twin
+// unit: same source as xb 0x001E26B0 (sub_001E26B0): its verified C++ with the addresses renamed (portal/scripts/port_twins.py)
+// tool: c2scope il2c_lift + tidy64 (programs, no AI); what line by claude-opus-5-5 (the xb match), carried over by port_twins.py
+
+extern "C" void __cdecl sub_004C11A0(...);
+
+extern "C" int __cdecl sub_005FB920(int obj, int obj2)
+{
+    int v_l12[3];
+    int result = obj2;
+    if (result != 0) {
+        if (*(unsigned char*)result != 0) {
+            sub_004C11A0((unsigned int)(int)&v_l12, (unsigned int)result);
+            result = *(int*)((char*)obj + 0x8c);
+            if ((unsigned int)result < (unsigned int)*(int*)((char*)obj + 0x90)) {
+                *(int*)((char*)obj + 0x8c) = result + 12;
+                if (result != 0) {
+                    *(int*)result = *(int*)&v_l12[0];
+                    *(int*)((char*)result + 4) = *(int*)&v_l12[1];
+                    *(int*)((char*)result + 8) = *(int*)&v_l12[2];
+                }
+            }
+        }
+    }
+    return result;
 }
 
 // ============================================================================
@@ -197645,6 +202256,41 @@ bool __cdecl sub_00602510(Entry_00602510* a, Entry_00602510* b)
 }
 
 // ============================================================================
+// [VERIFIED] sub_00602530 (0x00602530, 60 B)
+// By: RRutherrfordd (Founder) | Flags: /O2 /Ot /Oy /G7 /Gd /GR /EHsc /Zp4
+// What it does: Compares two entries for sorting: by a computed value (higher first) unless a global flag is set, then by a stored byte.
+// ============================================================================
+// verify: python portal/verify.py reports/to_submit/pc_00602530.cpp --va 0x00602530 --bin pc --match 'sub_00602530' --flags '/O2 /Ot /Oy /G7 /Gd /GR /EHsc /Zp4'
+// bin: pc
+// va: 0x00602530
+// what: Compares two entries for sorting: by a computed value (higher first) unless a global flag is set, then by a stored byte.
+// how: twin
+// unit: same source as xb 0x001E8380 (sub_001E8380): its verified C++ with the addresses renamed (portal/scripts/port_twins.py)
+// tool: c2scope il2c_lift + tidy64 (programs, no AI); what line by claude-opus-5-5 (the xb match), carried over by port_twins.py
+
+extern "C" unsigned char DAT_0082C02C[];
+struct C_001de2d0 { int sub_005F7600(); };
+
+extern "C" bool __cdecl sub_00602530(int obj, int obj2)
+{
+    bool result;
+    int value = (int)((C_001de2d0*)obj)->sub_005F7600();
+    int value2 = value;
+    int value3 = (int)((C_001de2d0*)obj2)->sub_005F7600();
+    unsigned char flag = *(unsigned char*)DAT_0082C02C;
+    if (flag == 0) {
+        if (value2 != value3) {
+            result = value2 > value3;
+            return result;
+        }
+    }
+    unsigned char flag2 = *(unsigned char*)((char*)obj + 0x14);
+    unsigned char flag3 = *(unsigned char*)((char*)obj2 + 0x14);
+    bool result2 = flag2 < (unsigned int)flag3;
+    return result2;
+}
+
+// ============================================================================
 // [VERIFIED] sub_00602570 (0x00602570, 37 B)
 // By: dnb4ever | Flags: /O2 /Ot /Oy /G7 /Gd /GR /EHsc /Zp4
 // What it does: Compares two items by a key field offset from a global value, returning whether the second sorts before the first.
@@ -197950,6 +202596,45 @@ Class_00602AC0* Class_00602AC0::sub_00602AC0()
 }
 
 // ============================================================================
+// [VERIFIED] sub_00602C50 (0x00602C50, 64 B)
+// By: RRutherrfordd (Founder) | Flags: /O2 /Ot /Oy /G7 /Gd /GR /EHsc /Zp4
+// ============================================================================
+// verify: python portal/verify.py reports/to_submit/pc_00602C50.cpp --va 0x00602C50 --bin pc --match 'sub_00602C50' --flags '/O2 /Ot /Oy /G7 /Gd /GR /EHsc /Zp4'
+// bin: pc
+// va: 0x00602C50
+// unit: same source as xb 0x0018FAD0 (sub_0018FAD0): its verified C++ with the addresses renamed (portal/scripts/port_twins.py)
+// tool: c2scope il2c_lift + tidy64 (programs, no AI); what line by claude-opus-5-5 (the xb match), carried over by port_twins.py
+
+// Same machine code as sub_001AFB80 (Proto 0x001AFB80), which was matched first;
+// its addresses and names were swapped for this function's.
+
+extern "C" int __fastcall sub_00602C50(char* value, int unused, int obj, int obj2)
+{
+    int cursor2;
+    int result = *(int*)((char*)(int)value + 4);
+    int value2 = *(int*)((char*)(int)value + 8);
+    int cursor = result + 4;
+    if ((unsigned int)cursor <= (unsigned int)value2) {
+        cursor2 = result;
+        result = obj;
+        *(int*)((char*)(int)value + 4) = cursor;
+        if (cursor2 != result) {
+            do {
+                cursor2 -= 4;
+                cursor -= 4;
+                if (cursor != 0) {
+                    *(int*)cursor = *(int*)cursor2;
+                }
+            } while (cursor2 != result);
+        }
+        if (result != 0) {
+            *(int*)result = *(int*)obj2;
+        }
+    }
+    return result;
+}
+
+// ============================================================================
 // [VERIFIED] sub_00603390 (0x00603390, 43 B)
 // By: RRutherrfordd (Founder) | Flags: /O2 /Ot /Oy /G6 /Gd /GR /EHsc /Zp4
 // ============================================================================
@@ -198040,6 +202725,28 @@ void __cdecl sub_00603580(void)
         DAT_0082C020 = 0;
     }
 }
+
+// ============================================================================
+// [VERIFIED] sub_00603650 (0x00603650, 238 B)
+// By: RRutherrfordd (Founder) | Flags: /O2 /Ot /Oy /G6 /Gd /GR /EHsc /Zp4 | 3 external relocation(s) unchecked
+// What it does: Sorts an array of object pointers with a compare function (the standard library's std::sort loop).
+// ============================================================================
+// bin: pc
+// va: 0x00603650
+// what: Sorts an array of object pointers with a compare function (the standard library's std::sort loop).
+// tool: Claude Opus 5.5 (std::_Sort instantiation, recognised from the disassembly)
+// verify: python portal/verify.py reports/to_submit/pc_00603650.cpp --va 0x00603650 --bin pc --match '?$_Sort@'
+
+#include <algorithm>
+
+// The objects being sorted; only their pointers are moved, so nothing of the class is needed here.
+struct Class_00603650;
+
+// The compare function the caller passes: true when the first object goes before the second.
+typedef bool (__cdecl *CompareFn_00603650)(Class_00603650 *, Class_00603650 *);
+
+// std::_Sort for an array of Class_00603650 pointers ordered by a compare function.
+template void std::_Sort<Class_00603650 **, int, CompareFn_00603650>(Class_00603650 **, Class_00603650 **, int, CompareFn_00603650);
 
 // ============================================================================
 // [VERIFIED] sub_00604320 (0x00604320, 30 B)
@@ -199958,6 +204665,30 @@ struct Object
 void __cdecl sub_006088B0(int a1, int a2, int a3)
 {
     ((Object*)a1)->sub_00609A40(*(int*)(a3 + 8));
+}
+
+// ============================================================================
+// [VERIFIED] sub_006088D0 = Script::StatePropObject_IsDestroyed (0x006088D0, 28 B)
+// By: RRutherrfordd (Founder) | Flags: /O2 /Ot /Oy /G6 /Gd /GR /EHsc /Zp4
+// ============================================================================
+// verify: python portal/verify.py reports/to_submit/pc_006088D0.cpp --va 0x006088D0 --bin pc --match 'sub_006088D0'
+// bin: pc
+// va: 0x006088D0
+// unit: same source as xb 0x001EE220 (sub_001EE220): its verified C++ with the addresses renamed (portal/scripts/port_twins.py)
+// tool: c2scope il2c_lift + tidy64 (programs, no AI); what line by claude-opus-5-5 (the xb match), carried over by port_twins.py
+
+// Same machine code as sub_001B4360 (Proto 0x001B4360), which was matched first;
+// its addresses and names were swapped for this function's.
+
+extern "C" float DAT_0072FA30;
+struct C_001eeef0 { double sub_006099C0(); };
+
+extern "C" bool __cdecl sub_006088D0(int obj)
+{
+    if (DAT_0072FA30 > (float)(double)((C_001eeef0*)obj)->sub_006099C0()) {
+        return (bool)true;
+    }
+    return (bool)false;
 }
 
 // ============================================================================
@@ -226112,6 +230843,60 @@ bool Class_00636A80::sub_00636A80()
 }
 
 // ============================================================================
+// [VERIFIED] sub_00636DB0 (0x00636DB0, 65 B)
+// By: RRutherrfordd (Founder) | Flags: /O2 /Ot /Oy /G7 /Gd /GR /EHsc /Zp4
+// What it does: Passes the given value to each of the four objects its handles stand for, then to its own physics part.
+// ============================================================================
+// verify: python portal/verify.py reports/to_submit/pc_00636DB0.cpp --va 0x00636DB0 --bin pc --match 'sub_00636DB0' --flags '/O2 /Ot /Oy /G7 /Gd /GR /EHsc /Zp4'
+// bin: pc
+// va: 0x00636DB0
+// what: Passes the given value to each of the four objects its handles stand for, then to its own physics part.
+// how: twin
+// unit: same source as xb 0x00217A00 (sub_00217A00): its verified C++ with the addresses renamed (portal/scripts/port_twins.py)
+// tool: c2scope il2c_lift + tidy64 (programs, no AI); what line by claude-opus-5-5 (the xb match), carried over by port_twins.py
+
+struct VObject {
+    virtual void Unk_00();
+    virtual void Unk_01();
+    virtual void Unk_02();
+    virtual void Unk_03();
+    virtual void Unk_04();
+    virtual void Unk_05();
+    virtual void Unk_06();
+    virtual void Unk_07();
+    virtual void Unk_08();
+    virtual void Unk_09();
+    virtual void Unk_0A();
+    virtual void Unk_0B();
+    virtual void Unk_0C();
+    virtual void Unk_0D();
+    virtual void Unk_0E();
+    virtual void Unk_0F();
+    virtual void Unk_10();
+    virtual void Unk_11(int);
+};
+
+extern "C" int __cdecl sub_00443A00(...);
+struct C_000ab090 { int sub_004D0810(unsigned int); };
+
+extern "C" void __fastcall sub_00636DB0(char* value, int unused, int value2)
+{
+    int ptr;
+    int cursor = (int)value + 32;
+    int count = 4;
+    do {
+        ptr = (int)sub_00443A00((unsigned int)*(int*)cursor);
+        if (ptr != 0) {
+            ((VObject*)ptr)->Unk_11(value2);
+        }
+        cursor += 4;
+        --count;
+    } while (count != 0);
+    ((C_000ab090*)((int)value + 72))->sub_004D0810((unsigned int)value2);
+    return;
+}
+
+// ============================================================================
 // [VERIFIED] sub_00636E00 (0x00636E00, 87 B)
 // By: RRutherrfordd (Founder) | Flags: /O2 /Ot /Oy /G7 /Gd /GR /EHsc /Zp4
 // ============================================================================
@@ -228298,6 +233083,92 @@ Class_0063D1F0* Class_0063D1F0::sub_0063D1F0()
 }
 
 // ============================================================================
+// [VERIFIED] sub_0063D310 (0x0063D310, 140 B)
+// By: RRutherrfordd (Founder) | Flags: /O2 /Ot /Oy /G7 /Gd /GR /EHsc /Zp4
+// ============================================================================
+// verify: python portal/verify.py reports/to_submit/pc_0063D310.cpp --va 0x0063D310 --bin pc --match 'sub_0063D310' --flags '/O2 /Ot /Oy /G7 /Gd /GR /EHsc /Zp4'
+// bin: pc
+// va: 0x0063D310
+// unit: same source as xb 0x0021DD80 (sub_0021DD80): its verified C++ with the addresses renamed (portal/scripts/port_twins.py)
+// tool: c2scope il2c_lift + tidy64 (programs, no AI); what line by claude-opus-5-5 (the xb match), carried over by port_twins.py
+
+// Same machine code as sub_001E19F0 (Proto 0x001E19F0), which was matched first;
+// its addresses and names were swapped for this function's.
+
+struct C_0021d940 { int sub_0063CEF0(unsigned int); };
+struct C_0021dba0 { int sub_0063D140(unsigned int); };
+struct C_0021dcb0 { int sub_0063D250(unsigned int, unsigned int); };
+extern "C" int __cdecl sub_006DC190(...);
+
+extern "C" bool __fastcall sub_0063D310(char* self, int edx_unused, int a4, int a8, int a12, int a16, int a20, int a24)
+{
+    int t1004;
+    int t1005;
+    int t1008;
+    int t1009;
+    int t1012;
+    int t1013;
+    int t1014;
+    int t1015;
+    int t6;
+    int t1016;
+    int t7;
+    int t1017;
+    unsigned char t9;
+    int t1018;
+    int v_l12[3];
+    int t1019;
+    int t1020;
+    int t1023;
+    int t1024;
+    int t1025;
+    int t1026;
+    int t1027;
+    int t1028;
+    unsigned char t1032;
+    bool t1034;
+    bool t1037;
+    t1004 = (int)((int)(self));
+    t1005 = (int)sub_006DC190((unsigned int)(a4), (unsigned int)((int)0));
+    t1008 = (int)(t1004);
+    t1009 = (int)((C_0021d940*)(t1008))->sub_0063CEF0((unsigned int)(t1005));
+    if (t1009 != (int)0) {
+        t1012 = (int)(*(short*)((char*)(t1009) + 14));
+        t1013 = (int)((int)(a8));
+        t1014 = (int)(*(int*)((char*)(t1004) + 36));
+        t1015 = (int)(t1012 + t1013);
+        t6 = (int)(t1015 << (int)1);
+        t1016 = (int)(t1015 + t6);
+        *(unsigned char*)&(t1009) = (unsigned char)((unsigned char)(a20));
+        t7 = (int)(t1016 << (int)2);
+        t1017 = (int)(t1014 + t7);
+        if ((unsigned char)(t1009) == (unsigned char)0 || (t9 = (unsigned char)((unsigned char)*(unsigned char*)((char*)(t1017) + 8) & (unsigned char)32), t9 == (unsigned char)0)) {
+            t1018 = (int)((int)&v_l12);
+            t1019 = (int)(t1017);
+            t1020 = (int)((C_0021dba0*)(t1019))->sub_0063D140((unsigned int)(t1018));
+            t1023 = (int)(*(int*)((char*)(t1020)));
+            t1024 = (int)((int)(a12));
+            *(int*)((char*)(t1024)) = (int)(t1023);
+            t1025 = (int)(*(int*)((char*)(t1020) + 4));
+            *(int*)((char*)(t1024) + 4) = (int)(t1025);
+            t1026 = (int)(*(int*)((char*)(t1020) + 8));
+            *(int*)((char*)(t1024) + 8) = (int)(t1026);
+            t1027 = (int)((int)(a16));
+            t1028 = (int)(t1004);
+            ((C_0021dcb0*)(t1028))->sub_0063D250((unsigned int)(t1027), (unsigned int)(t1017));
+            t1032 = (unsigned char)((unsigned char)(a24));
+            if (t1032 != (unsigned char)0) {
+                *(int*)((char*)(t1017) + 8) |= (int)32;
+            }
+            t1034 = true;
+            return (bool)(t1034);
+        }
+    }
+    t1037 = false;
+    return (bool)(t1037);
+}
+
+// ============================================================================
 // [VERIFIED] sub_0063EB80 (0x0063EB80, 15 B)
 // By: RRutherrfordd (Founder) | Flags: /O2 /Ot /Oy /G6 /Gd /GR /EHsc /Zp4
 // ============================================================================
@@ -229273,6 +234144,55 @@ extern "C" Bits_0063F4C0 DAT_0082F4CF;
 void __cdecl sub_0063F4C0(bool value)
 {
     DAT_0082F4CF.m_Flag1 = value;
+}
+
+// ============================================================================
+// [VERIFIED] sub_0063F6C0 (0x0063F6C0, 69 B)
+// By: RRutherrfordd (Founder) | Flags: /O2 /Ot /Oy /G6 /Gd /GR /EHsc /Zp4
+// What it does: Returns 1 when a set of global flags and two global numbers all say a feature is on, and 0 otherwise.
+// ============================================================================
+// verify: python portal/verify.py reports/to_submit/pc_0063F6C0.cpp --va 0x0063F6C0 --bin pc --match 'sub_0063F6C0'
+// bin: pc
+// va: 0x0063F6C0
+// what: Returns 1 when a set of global flags and two global numbers all say a feature is on, and 0 otherwise.
+// how: twin
+// unit: same source as xb 0x0021FFB0 (sub_0021FFB0): its verified C++ with the addresses renamed (portal/scripts/port_twins.py)
+// tool: c2scope il2c_lift (a lifter program, no AI; tidy64 left it as is), run by Claude Opus 5.5 (the xb match), carried over by port_twins.py
+
+extern "C" unsigned char DAT_0082F4AC[];
+extern "C" unsigned char DAT_0082F4B8[];
+extern "C" unsigned char DAT_0082F4C4[];
+extern "C" unsigned char DAT_0082F4CC[];
+
+extern "C" int __cdecl sub_0063F6C0(void)
+{
+    unsigned char t1;
+    float t1001;
+    float t1002;
+    float t1003;
+    unsigned char t1005;
+    unsigned char t5;
+    unsigned char t7;
+    int t1006;
+    int t1007;
+    t1 = (unsigned char)((unsigned char)(*(unsigned char*)DAT_0082F4CC) & (unsigned char)16);
+    t1001 = (float)((float)0);
+    if (t1 == (unsigned char)0 || (t1002 = (float)((float)(*(float*)DAT_0082F4B8)), t1002 > t1001)) {
+        t1003 = (float)((float)(*(float*)DAT_0082F4AC));
+        if (t1003 > t1001) {
+            t1005 = (unsigned char)((unsigned char)(*(unsigned char*)DAT_0082F4C4));
+            t5 = (unsigned char)(t1005 & (unsigned char)1);
+            if (t5 != (unsigned char)0) {
+                t7 = (unsigned char)(t1005 & (unsigned char)2);
+                if (t7 != (unsigned char)0) {
+                    t1006 = (int)((int)1);
+                    return (int)(t1006);
+                }
+            }
+        }
+    }
+    t1007 = (int)((int)0);
+    return (int)(t1007);
 }
 
 // ============================================================================
@@ -235359,6 +240279,130 @@ extern "C" int __fastcall sub_0065A330(char* value, int unused, int obj)
 }
 
 // ============================================================================
+// [VERIFIED] sub_0065A650 = pure3d::pddiViewState::pddiViewState (0x0065A650, 120 B)
+// By: RRutherrfordd (Founder) | Flags: /O2 /Ot /Oy /G7 /Gd /GR /EHsc /Zp4
+// ============================================================================
+// verify: python portal/verify.py reports/to_submit/pc_0065A650.cpp --va 0x0065A650 --bin pc --match 'sub_0065A650' --flags '/O2 /Ot /Oy /G7 /Gd /GR /EHsc /Zp4'
+// bin: pc
+// va: 0x0065A650
+// unit: same source as proto 0x00262C90 (sub_00262C90): its verified C++ with the addresses renamed (portal/scripts/port_twins.py)
+// tool: the portal's starter code (no AI) (the proto match), carried over by port_twins.py
+
+// sub_0065A650 (Proto 0x00262C90, 102 bytes)
+// Starter code written from the disassembly. Names and types are guesses; rename and
+// retype them as you work it out. Calls and globals already use their real addresses.
+
+extern "C" char DAT_00768610[];
+extern "C" char DAT_0076864C[];
+extern "C" int __cdecl sub_0043CE00(int);
+
+class Class_0065A650
+{
+public:
+    int sub_0065A650(int a1);
+    int m_Field00; // +0x00
+    int m_Field04; // +0x04
+    int m_Field08; // +0x08
+    int m_Field0C; // +0x0C
+};
+
+int Class_0065A650::sub_0065A650(int a1)
+{
+    int r_eax, r_ecx, r_edx;
+
+    r_ecx = (int)this;
+    r_eax = a1;
+    r_eax = a1 * 52;
+    m_Field00 = (int)DAT_0076864C;
+    r_eax = sub_0043CE00(r_eax);
+    if (r_eax) {
+        r_edx = a1 + -1;
+        r_ecx = r_eax;
+        if (r_edx < 0) goto L_52;
+        r_edx += 1;
+        do {
+            *(int*)r_ecx = (int)DAT_00768610;
+            r_ecx += 52;
+            r_edx -= 1;
+        } while (r_edx);
+        m_Field04 = a1;
+        m_Field0C = r_eax;
+        m_Field08 = 0;
+        r_eax = (int)this;
+        return r_eax;
+    }
+    r_eax = 0;
+L_52:
+    m_Field04 = a1;
+    m_Field0C = r_eax;
+    m_Field08 = 0;
+    r_eax = (int)this;
+    return r_eax;
+}
+
+// ============================================================================
+// [VERIFIED] sub_0065A700 = pure3d::pddiRenderState::pddiRenderState (0x0065A700, 108 B)
+// By: RRutherrfordd (Founder) | Flags: /O2 /Ot /Oy /G7 /Gd /GR /EHsc /Zp4
+// ============================================================================
+// verify: python portal/verify.py reports/to_submit/pc_0065A700.cpp --va 0x0065A700 --bin pc --match 'sub_0065A700' --flags '/O2 /Ot /Oy /G7 /Gd /GR /EHsc /Zp4'
+// bin: pc
+// va: 0x0065A700
+// unit: same source as proto 0x00262D30 (sub_00262D30): its verified C++ with the addresses renamed (portal/scripts/port_twins.py)
+// tool: the portal's starter code (no AI) (the proto match), carried over by port_twins.py
+
+// sub_0065A700 (Proto 0x00262D30, 102 bytes)
+// Starter code written from the disassembly. Names and types are guesses; rename and
+// retype them as you work it out. Calls and globals already use their real addresses.
+
+extern "C" char DAT_00768618[];
+extern "C" char DAT_00768654[];
+extern "C" int __cdecl sub_0043CE00(int);
+
+class Class_0065A700
+{
+public:
+    int sub_0065A700(int a1);
+    int m_Field00; // +0x00
+    int m_Field04; // +0x04
+    int m_Field08; // +0x08
+    int m_Field0C; // +0x0C
+};
+
+int Class_0065A700::sub_0065A700(int a1)
+{
+    int r_eax, r_ecx, r_edx;
+
+    r_ecx = (int)this;
+    r_eax = a1;
+    r_eax = a1 * 28;
+    m_Field00 = (int)DAT_00768654;
+    r_eax = sub_0043CE00(r_eax);
+    if (r_eax) {
+        r_edx = a1 + -1;
+        r_ecx = r_eax;
+        if (r_edx < 0) goto L_52;
+        r_edx += 1;
+        do {
+            *(int*)r_ecx = (int)DAT_00768618;
+            r_ecx += 28;
+            r_edx -= 1;
+        } while (r_edx);
+        m_Field04 = a1;
+        m_Field0C = r_eax;
+        m_Field08 = 0;
+        r_eax = (int)this;
+        return r_eax;
+    }
+    r_eax = 0;
+L_52:
+    m_Field04 = a1;
+    m_Field0C = r_eax;
+    m_Field08 = 0;
+    r_eax = (int)this;
+    return r_eax;
+}
+
+// ============================================================================
 // [VERIFIED] sub_0065A7A0 (0x0065A7A0, 84 B)
 // By: RRutherrfordd (Founder) | Flags: /O2 /Ot /Oy /G7 /Gd /GR /EHsc /Zp4
 // What it does: State stack push: moves the top up one and copies the old top state into the new slot.
@@ -235404,6 +240448,194 @@ template <class T> void pddiStack<T>::Push()
 }
 
 template void pddiStack<pddiRenderState>::Push();
+
+// ============================================================================
+// [VERIFIED] sub_0065A800 (0x0065A800, 131 B)
+// By: RRutherrfordd (Founder) | Flags: /O2 /Ot /Oy /G7 /Gd /GR /EHsc /Zp4
+// ============================================================================
+// verify: python portal/verify.py reports/to_submit/pc_0065A800.cpp --va 0x0065A800 --bin pc --match 'sub_0065A800' --flags '/O2 /Ot /Oy /G7 /Gd /GR /EHsc /Zp4'
+// bin: pc
+// va: 0x0065A800
+// unit: same source as proto 0x00262DD0 (sub_00262DD0): its verified C++ with the addresses renamed (portal/scripts/port_twins.py)
+// tool: the portal's starter code (no AI) (the proto match), carried over by port_twins.py
+
+// sub_0065A800 (Proto 0x00262DD0, 116 bytes)
+// Starter code written from the disassembly. Names and types are guesses; rename and
+// retype them as you work it out. Calls and globals already use their real addresses.
+
+extern "C" char DAT_00768620[];
+extern "C" char DAT_0076865C[];
+extern "C" char sub_0046D130[];
+extern "C" void __stdcall sub_00401A90(int, int, int, int);
+extern "C" int __cdecl sub_0043CE00(int);
+
+class Class_0065A800
+{
+public:
+    int sub_0065A800(int a1);
+    int m_Field00; // +0x00
+    int m_Field04; // +0x04
+    int m_Field08; // +0x08
+    int m_Field0C; // +0x0C
+};
+
+int Class_0065A800::sub_0065A800(int a1)
+{
+    int r_eax, r_ebp, r_edi, r_esi;
+
+    r_edi = a1;
+    r_eax = a1;
+    r_eax = a1 * 1004;
+    m_Field00 = (int)DAT_0076865C;
+    r_eax = sub_0043CE00(r_eax);
+    r_ebp = r_eax;
+    if (r_ebp) {
+        r_eax = r_edi + -1;
+        r_esi = r_ebp;
+        if (r_eax >= 0) {
+            r_edi = r_eax + 1;
+            do {
+                *(int*)r_esi = (int)DAT_00768620;
+                sub_00401A90(r_esi + 4, 124, 8, (int)sub_0046D130);
+                r_esi += 1004;
+                r_edi -= 1;
+            } while (r_edi);
+            r_edi = a1;
+        }
+        r_eax = r_ebp;
+    } else {
+        r_eax = 0;
+    }
+    m_Field04 = r_edi;
+    m_Field0C = r_eax;
+    m_Field08 = 0;
+    r_eax = (int)this;
+    return r_eax;
+}
+
+// ============================================================================
+// [VERIFIED] sub_0065A8C0 = pure3d::pddiFogState::pddiFogState (0x0065A8C0, 104 B)
+// By: RRutherrfordd (Founder) | Flags: /O2 /Ot /Oy /G7 /Gd /GR /EHsc /Zp4
+// ============================================================================
+// verify: python portal/verify.py reports/to_submit/pc_0065A8C0.cpp --va 0x0065A8C0 --bin pc --match 'sub_0065A8C0' --flags '/O2 /Ot /Oy /G7 /Gd /GR /EHsc /Zp4'
+// bin: pc
+// va: 0x0065A8C0
+// unit: same source as proto 0x00262E80 (sub_00262E80): its verified C++ with the addresses renamed (portal/scripts/port_twins.py)
+// tool: the portal's starter code (no AI) (the proto match), carried over by port_twins.py
+
+// sub_0065A8C0 (Proto 0x00262E80, 102 bytes)
+// Starter code written from the disassembly. Names and types are guesses; rename and
+// retype them as you work it out. Calls and globals already use their real addresses.
+
+extern "C" char DAT_00768628[];
+extern "C" char DAT_00768664[];
+extern "C" int __cdecl sub_0043CE00(int);
+
+class Class_0065A8C0
+{
+public:
+    int sub_0065A8C0(int a1);
+    int m_Field00; // +0x00
+    int m_Field04; // +0x04
+    int m_Field08; // +0x08
+    int m_Field0C; // +0x0C
+};
+
+int Class_0065A8C0::sub_0065A8C0(int a1)
+{
+    int r_eax, r_ecx, r_edx;
+
+    r_ecx = (int)this;
+    r_eax = a1 + (a1 * 4);
+    r_eax <<= 2;
+    m_Field00 = (int)DAT_00768664;
+    r_eax = sub_0043CE00(r_eax);
+    if (r_eax) {
+        r_edx = a1 + -1;
+        r_ecx = r_eax;
+        if (r_edx < 0) goto L_52;
+        r_edx += 1;
+        do {
+            *(int*)r_ecx = (int)DAT_00768628;
+            r_ecx += 20;
+            r_edx -= 1;
+        } while (r_edx);
+        m_Field04 = a1;
+        m_Field0C = r_eax;
+        m_Field08 = 0;
+        r_eax = (int)this;
+        return r_eax;
+    }
+    r_eax = 0;
+L_52:
+    m_Field04 = a1;
+    m_Field0C = r_eax;
+    m_Field08 = 0;
+    r_eax = (int)this;
+    return r_eax;
+}
+
+// ============================================================================
+// [VERIFIED] sub_0065A960 = pure3d::pddiStencilState::pddiStencilState (0x0065A960, 104 B)
+// By: RRutherrfordd (Founder) | Flags: /O2 /Ot /Oy /G7 /Gd /GR /EHsc /Zp4
+// ============================================================================
+// verify: python portal/verify.py reports/to_submit/pc_0065A960.cpp --va 0x0065A960 --bin pc --match 'sub_0065A960' --flags '/O2 /Ot /Oy /G7 /Gd /GR /EHsc /Zp4'
+// bin: pc
+// va: 0x0065A960
+// unit: same source as proto 0x00262F20 (sub_00262F20): its verified C++ with the addresses renamed (portal/scripts/port_twins.py)
+// tool: the portal's starter code (no AI) (the proto match), carried over by port_twins.py
+
+// sub_0065A960 (Proto 0x00262F20, 102 bytes)
+// Starter code written from the disassembly. Names and types are guesses; rename and
+// retype them as you work it out. Calls and globals already use their real addresses.
+
+extern "C" char DAT_00768630[];
+extern "C" char DAT_0076866C[];
+extern "C" int __cdecl sub_0043CE00(int);
+
+class Class_0065A960
+{
+public:
+    int sub_0065A960(int a1);
+    int m_Field00; // +0x00
+    int m_Field04; // +0x04
+    int m_Field08; // +0x08
+    int m_Field0C; // +0x0C
+};
+
+int Class_0065A960::sub_0065A960(int a1)
+{
+    int r_eax, r_ecx, r_edx;
+
+    r_ecx = (int)this;
+    r_eax = a1 + (a1 * 8);
+    r_eax <<= 2;
+    m_Field00 = (int)DAT_0076866C;
+    r_eax = sub_0043CE00(r_eax);
+    if (r_eax) {
+        r_edx = a1 + -1;
+        r_ecx = r_eax;
+        if (r_edx < 0) goto L_52;
+        r_edx += 1;
+        do {
+            *(int*)r_ecx = (int)DAT_00768630;
+            r_ecx += 36;
+            r_edx -= 1;
+        } while (r_edx);
+        m_Field04 = a1;
+        m_Field0C = r_eax;
+        m_Field08 = 0;
+        r_eax = (int)this;
+        return r_eax;
+    }
+    r_eax = 0;
+L_52:
+    m_Field04 = a1;
+    m_Field0C = r_eax;
+    m_Field08 = 0;
+    r_eax = (int)this;
+    return r_eax;
+}
 
 // ============================================================================
 // [VERIFIED] sub_0065AE00 = choreo::Transition::SetMaxCurrentAcceleration (0x0065AE00, 13 B)
@@ -238541,6 +243773,91 @@ void Unk_00668980::sub_00668980(Unk_00668980_2 *arg0, int count) {
 }
 
 // ============================================================================
+// [VERIFIED] sub_006689D0 (0x006689D0, 56 B)
+// By: RRutherrfordd (Founder) | Flags: /O2 /Ot /Oy /G7 /Gd /GR /EHsc /Zp4
+// ============================================================================
+// verify: python portal/verify.py reports/to_submit/pc_006689D0.cpp --va 0x006689D0 --bin pc --match 'sub_006689D0' --flags '/O2 /Ot /Oy /G7 /Gd /GR /EHsc /Zp4'
+// bin: pc
+// va: 0x006689D0
+// unit: same source as proto 0x0022A690 (sub_0022A690): its verified C++ with the addresses renamed (portal/scripts/port_twins.py)
+// tool: the portal's starter code (no AI) (the proto match), carried over by port_twins.py
+
+// sub_006689D0 (Proto 0x0022A690, 54 bytes)
+// Starter code written from the disassembly. Names and types are guesses; rename and
+// retype them as you work it out. Calls and globals already use their real addresses.
+
+extern "C" char DAT_00768C10[];
+
+int __cdecl sub_006689D0(int a1, int a2, int a3)
+{
+    int r_eax, r_ecx, r_edx;
+
+    r_eax = a2;
+    if (a2) {
+        r_ecx = a3;
+        r_edx = a2;
+        r_eax = a1;
+        do {
+            if (r_eax) {
+                *(int*)r_eax = (int)DAT_00768C10;
+                *(int*)(r_eax + 4) = *(int*)(r_ecx + 4);
+                *(int*)(r_eax + 8) = *(int*)(r_ecx + 8);
+            }
+            r_eax += 12;
+            r_edx -= 1;
+        } while (r_edx);
+        return r_eax;
+    }
+    r_eax = a1;
+    return r_eax;
+}
+
+// ============================================================================
+// [VERIFIED] sub_00668A10 (0x00668A10, 80 B)
+// By: RRutherrfordd (Founder) | Flags: /O2 /Ot /Oy /G7 /Gd /GR /EHsc /Zp4
+// ============================================================================
+// verify: python portal/verify.py reports/to_submit/pc_00668A10.cpp --va 0x00668A10 --bin pc --match 'sub_00668A10' --flags '/O2 /Ot /Oy /G7 /Gd /GR /EHsc /Zp4'
+// bin: pc
+// va: 0x00668A10
+// unit: same source as proto 0x0022A6D0 (sub_0022A6D0): its verified C++ with the addresses renamed (portal/scripts/port_twins.py)
+// tool: the portal's starter code (no AI) (the proto match), carried over by port_twins.py
+
+// sub_00668A10 (Proto 0x0022A6D0, 78 bytes)
+// Starter code written from the disassembly. Names and types are guesses; rename and
+// retype them as you work it out. Calls and globals already use their real addresses.
+
+extern "C" char DAT_00768C10[];
+extern "C" char DAT_00768C18[];
+
+int __cdecl sub_00668A10(int a1, int a2, int a3)
+{
+    int r_eax, r_ecx, r_edx;
+
+    r_eax = a2;
+    if (a2) {
+        r_ecx = a3;
+        r_edx = a2;
+        r_eax = a1;
+        do {
+            if (r_eax) {
+                *(int*)r_eax = (int)DAT_00768C10;
+                *(int*)(r_eax + 4) = *(int*)(r_ecx + 4);
+                *(int*)(r_eax + 8) = *(int*)(r_ecx + 8);
+                *(int*)r_eax = (int)DAT_00768C18;
+                *(int*)(r_eax + 12) = *(int*)(r_ecx + 12);
+                *(int*)(r_eax + 16) = *(int*)(r_ecx + 16);
+                *(int*)(r_eax + 20) = *(int*)(r_ecx + 20);
+            }
+            r_eax += 24;
+            r_edx -= 1;
+        } while (r_edx);
+        return r_eax;
+    }
+    r_eax = a1;
+    return r_eax;
+}
+
+// ============================================================================
 // [VERIFIED] sub_00668A60 = pure3d::Skeleton::~Skeleton (0x00668A60, 178 B)
 // By: RRutherrfordd (Founder) | Flags: /O2 /Ot /Oy /G7 /Gd /GR /EHsc /Zp4
 // ============================================================================
@@ -238703,6 +244020,47 @@ void Class_00669710::sub_00669710(int a1)
         m_Flags2C &= 0xfb;
         m_Flags1D |= 1;
     }
+}
+
+// ============================================================================
+// [VERIFIED] sub_00669760 (0x00669760, 68 B)
+// By: RRutherrfordd (Founder) | Flags: /O2 /Ot /Oy /G7 /Gd /GR /EHsc /Zp4
+// What it does: When the pose's rotations are out of date, rebuilds each joint's rotation from its matrix and clears the flag.
+// ============================================================================
+// verify: python portal/verify.py reports/to_submit/pc_00669760.cpp --va 0x00669760 --bin pc --match 'sub_00669760' --flags '/O2 /Ot /Oy /G7 /Gd /GR /EHsc /Zp4'
+// bin: pc
+// va: 0x00669760
+// what: When the pose's rotations are out of date, rebuilds each joint's rotation from its matrix and clears the flag.
+// how: twin
+// unit: same source as proto 0x0023D5A0 (sub_0023D5A0): its verified C++ with the addresses renamed (portal/scripts/port_twins.py)
+// tool: c2scope il2c_lift + tidy64 (programs, no AI); what line by claude-opus-5-5 (the proto match), carried over by port_twins.py
+
+struct C_0023fd30 { int sub_006624B0(unsigned int); };
+
+extern "C" void __fastcall sub_00669760(char* value, int unused, int unused2)
+{
+    unsigned char flag;
+    int index;
+    int index2;
+    int index3;
+    int value2;
+    if ((*(unsigned char*)((char*)(int)value + 0x2c) & 1) != 0) {
+        flag = *(unsigned char*)((char*)(int)value + 0x1c);
+        index = 0;
+        if (flag > 0) {
+            index2 = 0;
+            index3 = 0;
+            do {
+                *(int*)&flag = (int)((C_0023fd30*)(*(int*)((char*)(int)value + 0x14) + index2))->sub_006624B0((unsigned int)(*(int*)((char*)(int)value + 0x24) + index3));
+                value2 = *(unsigned char*)((char*)(int)value + 0x1c);
+                ++index;
+                index3 += 64;
+                index2 += 16;
+            } while ((unsigned int)index < (unsigned int)value2);
+        }
+        *(unsigned char*)((char*)(int)value + 0x2c) &= (unsigned char)254;
+    }
+    return;
 }
 
 // ============================================================================
@@ -239995,6 +245353,93 @@ int Class_0066CDB0::sub_0066CDB0(int index)
 }
 
 // ============================================================================
+// [VERIFIED] sub_0066D020 (0x0066D020, 179 B)
+// By: RRutherrfordd (Founder) | Flags: /O2 /Ot /Oy /G7 /Gd /GR /EHsc /Zp4
+// What it does: When blending is on, fills each animation layer's weight list with that layer's current weight.
+// ============================================================================
+// verify: python portal/verify.py reports/to_submit/pc_0066D020.cpp --va 0x0066D020 --bin pc --match 'sub_0066D020' --flags '/O2 /Ot /Oy /G7 /Gd /GR /EHsc /Zp4'
+// bin: pc
+// va: 0x0066D020
+// what: When blending is on, fills each animation layer's weight list with that layer's current weight.
+// how: twin
+// unit: same source as proto 0x00242400 (sub_00242400): its verified C++ with the addresses renamed (portal/scripts/port_twins.py)
+// tool: c2scope il2c_lift + tidy64 (programs, no AI); what line by claude-opus-5-5 (the proto match), carried over by port_twins.py
+
+struct C_002252e0 { double sub_0066A130(); };
+
+extern "C" void __fastcall sub_0066D020(char* self, int edx_unused)
+{
+    int t1002;
+    unsigned char t1;
+    int t1003;
+    int v_l4;
+    int t1007;
+    int t1008;
+    int t1009;
+    double t5;
+    struct { float f; } v_l8;
+    int t1013;
+    int t1014;
+    int t1015;
+    int t1016;
+    int t1017;
+    int t1018;
+    int t1019;
+    int t1020;
+    int t1021;
+    int t1022;
+    int t1023;
+    int t1024;
+    t1002 = (int)((int)(self));
+    t1 = (unsigned char)((unsigned char)*(unsigned char*)((char*)(t1002) + 212) & (unsigned char)2);
+    if (t1 != (unsigned char)0) {
+        t1003 = (int)(*(int*)((char*)(t1002) + 28));
+        v_l4 = (int)((int)0);
+        if ((unsigned int)(t1003) > (unsigned int)0) {
+            t1007 = (int)(t1002 + (int)192);
+            t1008 = (int)(t1002 + (int)32);
+            do {
+                t1009 = (int)(t1008);
+                t5 = (double)((C_002252e0*)(t1009))->sub_0066A130();
+                v_l8.f = (float)(t5);
+                t1013 = (int)(*(int*)((char*)(t1002) + 168));
+                t1014 = (int)(*(int*)((char*)(t1013) + 8));
+                t1015 = (int)(*(int*)((char*)(t1014) + 12));
+                t1016 = (int)((int)0);
+                if (t1015 >= (int)4) {
+                    t1017 = (int)(t1015 + (int)(-3));
+                    do {
+                        t1018 = (int)(*(int*)((char*)(t1007)));
+                        *(float*)((char*)(t1018) + (t1016)*4) = (float)(v_l8.f);
+                        t1019 = (int)(*(int*)((char*)(t1007)));
+                        t1016 = (int)(t1016 + (int)4);
+                        *(float*)((char*)(t1019) + (t1016)*4 - 12) = (float)(v_l8.f);
+                        t1020 = (int)(*(int*)((char*)(t1007)));
+                        *(float*)((char*)(t1020) + (t1016)*4 - 8) = (float)(v_l8.f);
+                        t1021 = (int)(*(int*)((char*)(t1007)));
+                        *(float*)((char*)(t1021) + (t1016)*4 - 4) = (float)(v_l8.f);
+                    } while ((unsigned int)(t1016) < (unsigned int)(t1017));
+                }
+                if ((unsigned int)(t1016) < (unsigned int)(t1015)) {
+                    do {
+                        t1022 = (int)(*(int*)((char*)(t1007)));
+                        *(float*)((char*)(t1022) + (t1016)*4) = (float)(v_l8.f);
+                        t1016 = (int)(t1016 + (int)1);
+                    } while ((unsigned int)(t1016) < (unsigned int)(t1015));
+                }
+                t1023 = (int)(v_l4);
+                t1024 = (int)(*(int*)((char*)(t1002) + 28));
+                t1003 = (int)(t1023 + (int)1);
+                t1007 = (int)(t1007 + (int)4);
+                t1008 = (int)(t1008 + (int)44);
+                v_l4 = (int)(t1003);
+            } while ((unsigned int)(t1003) < (unsigned int)(t1024));
+        }
+    }
+    return;
+}
+
+// ============================================================================
 // [VERIFIED] sub_0066D200 = pure3d::PoseAnimationController::PoseAnimationController (0x0066D200, 26 B)
 // By: NoahBPeterson | Flags: /O2 /Ot /Oy /G6 /Gd /GR /EHsc /Zp4
 // ============================================================================
@@ -241174,6 +246619,26 @@ void Class_00673720::sub_00673720(int a1, int a2)
 }
 
 // ============================================================================
+// [VERIFIED] sub_00673740 (0x00673740, 75 B)
+// By: RRutherrfordd (Founder) | Flags: /O2 /Ot /Oy /G7 /Gd /GR /EHsc /Zp4
+// What it does: Writes the object's x and y position, rounded to whole numbers, to two outputs.
+// ============================================================================
+// verify: python portal/verify.py reports/to_submit/pc_00673740.cpp --va 0x00673740 --bin pc --match 'sub_00673740' --flags '/O2 /Ot /Oy /G7 /Gd /GR /EHsc /Zp4'
+// bin: pc
+// va: 0x00673740
+// what: Writes the object's x and y position, rounded to whole numbers, to two outputs.
+// how: twin
+// unit: same source as proto 0x00205ED0 (sub_00205ED0): its verified C++ with the addresses renamed (portal/scripts/port_twins.py)
+// tool: c2scope il2c_lift + tidy64 (programs, no AI); what line by claude-opus-5-5 (the proto match), carried over by port_twins.py
+
+extern "C" void __fastcall sub_00673740(char* value, int unused, int obj, int obj2)
+{
+    *(int*)obj = (int)*(float*)((char*)(int)value + 0x18);
+    *(int*)obj2 = (int)*(float*)((char*)(int)value + 0x1c);
+    return;
+}
+
+// ============================================================================
 // [VERIFIED] sub_00673790 (0x00673790, 23 B)
 // By: NoahBPeterson | Flags: /O2 /Ot /Oy /G6 /Gd /GR /EHsc /Zp4
 // ============================================================================
@@ -241252,6 +246717,77 @@ extern "C" int DAT_00831AB0;
 int __cdecl sub_006739F0(void)
 {
     return DAT_00831AB0;
+}
+
+// ============================================================================
+// [VERIFIED] sub_00673AE0 (0x00673AE0, 120 B)
+// By: RRutherrfordd (Founder) | Flags: /O2 /Ot /Oy /G7 /Gd /GR /EHsc /Zp4
+// What it does: Copies the given text into the object's own buffer, growing the buffer when it is too small, then refreshes the object.
+// ============================================================================
+// verify: python portal/verify.py reports/to_submit/pc_00673AE0.cpp --va 0x00673AE0 --bin pc --match 'sub_00673AE0' --flags '/O2 /Ot /Oy /G7 /Gd /GR /EHsc /Zp4'
+// bin: pc
+// va: 0x00673AE0
+// what: Copies the given text into the object's own buffer, growing the buffer when it is too small, then refreshes the object.
+// how: twin
+// unit: same source as proto 0x002064C0 (sub_002064C0): its verified C++ with the addresses renamed (portal/scripts/port_twins.py)
+// tool: c2scope il2c_lift + tidy64 (programs, no AI); what line by claude-opus-5-5 (the proto match), carried over by port_twins.py
+
+struct VObject {
+    virtual void Unk_00();
+    virtual void Unk_01();
+    virtual void Unk_02();
+    virtual void Unk_03();
+    virtual void Unk_04();
+    virtual void Unk_05();
+    virtual void Unk_06();
+    virtual void Unk_07();
+    virtual void Unk_08();
+    virtual void Unk_09();
+    virtual void Unk_0A();
+    virtual void Unk_0B();
+    virtual void Unk_0C();
+    virtual void Unk_0D();
+    virtual int Unk_0E();
+};
+
+extern "C" int __cdecl sub_0043CE00(...);
+extern "C" void __cdecl sub_0043CE70(...);
+extern "C" int __cdecl sub_006762E0(...);
+extern "C" void __cdecl sub_00676300(...);
+
+extern "C" void __fastcall sub_00673AE0(char* value, int unused, int value2)
+{
+    int value4;
+    int value5;
+    int value8;
+    int value3 = (int)sub_006762E0((unsigned int)value2);
+    unsigned char flag = (unsigned char)(*(unsigned char*)((char*)(int)value + 0x53) & 2);
+    do {
+        value8 = 0;
+        if (flag != 0) {
+            value4 = *(int*)((char*)(int)value + 0x4c);
+            if (value4 != 0) {
+                if ((int)sub_006762E0((unsigned int)value4) > value3) {
+                    break;
+                }
+                sub_0043CE70((unsigned int)*(int*)((char*)(int)value + 0x4c));
+                value5 = (int)sub_0043CE00((unsigned int)(value3 + value3 + 2));
+                value8 = 1;
+            }
+        }
+        if (value8 == 0) {
+            value5 = (int)sub_0043CE00((unsigned int)(value3 + value3 + 2));
+        }
+        *(int*)((char*)(int)value + 0x4c) = value5;
+    } while (0);
+    unsigned char flag2 = *(unsigned char*)((char*)(int)value + 0x53);
+    int value6 = *(int*)((char*)(int)value + 0x4c);
+    unsigned char flag3 = (unsigned char)(flag2 | 2);
+    int value7 = value3 + 1;
+    *(unsigned char*)((char*)(int)value + 0x53) = flag3;
+    sub_00676300((unsigned int)value2, (unsigned int)value6, (unsigned int)value7);
+    ((VObject*)(int)value)->Unk_0E();
+    return;
 }
 
 // ============================================================================
@@ -241428,6 +246964,26 @@ bool Class_006747D0::sub_006747D0(bool a1)
 }
 
 // ============================================================================
+// [VERIFIED] sub_006747E0 (0x006747E0, 75 B)
+// By: RRutherrfordd (Founder) | Flags: /O2 /Ot /Oy /G7 /Gd /GR /EHsc /Zp4
+// What it does: Writes the x and y of the chosen point of the object, rounded to whole numbers, to two outputs.
+// ============================================================================
+// verify: python portal/verify.py reports/to_submit/pc_006747E0.cpp --va 0x006747E0 --bin pc --match 'sub_006747E0' --flags '/O2 /Ot /Oy /G7 /Gd /GR /EHsc /Zp4'
+// bin: pc
+// va: 0x006747E0
+// what: Writes the x and y of the chosen point of the object, rounded to whole numbers, to two outputs.
+// how: twin
+// unit: same source as proto 0x00207530 (sub_00207530): its verified C++ with the addresses renamed (portal/scripts/port_twins.py)
+// tool: c2scope il2c_lift + tidy64 (programs, no AI); what line by claude-opus-5-5 (the proto match), carried over by port_twins.py
+
+extern "C" void __fastcall sub_006747E0(char* value, int unused, int value2, int obj, int obj2)
+{
+    *(int*)obj = (int)*(float*)((char*)(int)value + value2 * 8 + 52);
+    *(int*)obj2 = (int)*(float*)((char*)(int)value + value2 * 8 + 56);
+    return;
+}
+
+// ============================================================================
 // [VERIFIED] sub_00674D70 = pure3d::frontend::Pure3dObject::Pure3dObject (0x00674D70, 107 B)
 // By: NoahBPeterson | Flags: /O2 /Ot /Oy /G6 /Gd /GR /EHsc /Zp4
 // ============================================================================
@@ -241508,6 +247064,45 @@ extern "C" void __fastcall sub_00674E00(char* value, int unused, int value2, int
     int ptr = (int)value + 72;
     ((C_006614d0*)ptr)->sub_006614D0((unsigned int)ptr, (unsigned int)value5);
     *(unsigned char*)((char*)(int)value + 0x94) |= (unsigned char)8;
+    return;
+}
+
+// ============================================================================
+// [VERIFIED] sub_006750C0 (0x006750C0, 122 B)
+// By: RRutherrfordd (Founder) | Flags: /O2 /Ot /Oy /G7 /Gd /GR /EHsc /Zp4
+// What it does: Applies a scaling matrix from three values to the object's transform around its own position and marks the transform changed.
+// ============================================================================
+// verify: python portal/verify.py reports/to_submit/pc_006750C0.cpp --va 0x006750C0 --bin pc --match 'sub_006750C0' --flags '/O2 /Ot /Oy /G7 /Gd /GR /EHsc /Zp4'
+// bin: pc
+// va: 0x006750C0
+// what: Applies a scaling matrix from three values to the object's transform around its own position and marks the transform changed.
+// how: twin
+// unit: same source as proto 0x00207DD0 (sub_00207DD0): its verified C++ with the addresses renamed (portal/scripts/port_twins.py)
+// tool: c2scope il2c_lift + tidy64 (programs, no AI); what line by claude-opus-5-5 (the proto match), carried over by port_twins.py
+
+struct C_002003c0 { void sub_006608C0(); };
+struct C_002006a0 { void sub_00660CB0(unsigned int, unsigned int, unsigned int); };
+struct C_00200e50 { void sub_006614D0(unsigned int, unsigned int); };
+struct C_00205da0 { void sub_00673610(unsigned int, unsigned int); };
+struct C_00207b70 { int sub_00674E50(unsigned int, unsigned int); };
+
+extern "C" void __fastcall sub_006750C0(char* value, int unused, int value2, int value3, int value4)
+{
+    int v_l64[16];
+    int value5;
+    int value6;
+    ((C_00205da0*)(int)value)->sub_00673610((unsigned int)(int)&value6, (unsigned int)(int)&value5);
+    ((C_00207b70*)(int)value)->sub_00674E50((unsigned int)-value6, (unsigned int)-value5);
+    ((C_002003c0*)(int)&v_l64)->sub_006608C0();
+    ((C_002006a0*)(int)&v_l64)->sub_00660CB0((unsigned int)value2, (unsigned int)value3, (unsigned int)value4);
+    int value7 = (int)&v_l64;
+    int ptr = (int)value + 72;
+    ((C_00200e50*)ptr)->sub_006614D0((unsigned int)ptr, (unsigned int)value7);
+    int value8 = value5;
+    unsigned char flag = *(unsigned char*)((char*)(int)value + 0x94);
+    int value9 = value6;
+    *(unsigned char*)((char*)(int)value + 0x94) = (unsigned char)(flag | 8);
+    ((C_00207b70*)(int)value)->sub_00674E50((unsigned int)value9, (unsigned int)value8);
     return;
 }
 
@@ -242538,6 +248133,65 @@ int Class_006790D0::sub_006790D0(unsigned int a1)
         return m_arr0C[a1];
     }
     return 0;
+}
+
+// ============================================================================
+// [VERIFIED] sub_006790F0 (0x006790F0, 73 B)
+// By: RRutherrfordd (Founder) | Flags: /O2 /Ot /Oy /G7 /Gd /GR /EHsc /Zp4
+// ============================================================================
+// verify: python portal/verify.py reports/to_submit/pc_006790F0.cpp --va 0x006790F0 --bin pc --match 'sub_006790F0' --flags '/O2 /Ot /Oy /G7 /Gd /GR /EHsc /Zp4'
+// bin: pc
+// va: 0x006790F0
+// unit: same source as proto 0x0020C1C0 (sub_0020C1C0): its verified C++ with the addresses renamed (portal/scripts/port_twins.py)
+// tool: the portal's starter code (no AI) (the proto match), carried over by port_twins.py
+
+// sub_006790F0 (Proto 0x0020C1C0, 73 bytes)
+// Starter code written from the disassembly. Names and types are guesses; rename and
+// retype them as you work it out. Calls and globals already use their real addresses.
+
+struct Object
+{
+    virtual void vfunc_00();
+    virtual void vfunc_01();
+    virtual void vfunc_02();
+    virtual void vfunc_03();
+    virtual void vfunc_04();
+    virtual void vfunc_05();
+    virtual void vfunc_06();
+    virtual void vfunc_07();
+    virtual void vfunc_08();
+    virtual void vfunc_09();
+    virtual void vfunc_10();
+    virtual void vfunc_11();
+    virtual void vfunc_12();
+    virtual void vfunc_13();
+    virtual void vfunc_14();
+    virtual void vfunc_15();
+    virtual void vfunc_16();
+    virtual void vfunc_17(int);
+    virtual void vfunc_18(int);
+};
+
+extern "C" int DAT_00831688;
+
+void __stdcall sub_006790F0(int a1, int a2, int a3)
+{
+    int r_edi, r_esi;
+
+    ((Object*)*(int*)DAT_00831688)->vfunc_17(0);
+    if (a1 > 0) {
+        r_esi = a2;
+        r_esi += 4;
+        r_edi = a1;
+        do {
+            if (*(bool*)(r_esi + -4)) {
+                ((Object*)*(int*)r_esi)->vfunc_11();
+            }
+            r_esi += 8;
+            r_edi -= 1;
+        } while (r_edi);
+    }
+    ((Object*)*(int*)DAT_00831688)->vfunc_18(0);
 }
 
 // ============================================================================
@@ -244937,6 +250591,79 @@ Class_006832F0* Class_006832F0::sub_006832F0()
 }
 
 // ============================================================================
+// [VERIFIED] sub_00683300 (0x00683300, 59 B)
+// By: RRutherrfordd (Founder) | Flags: /O2 /Ot /Oy /G7 /Gd /GR /EHsc /Zp4
+// ============================================================================
+// verify: python portal/verify.py reports/to_submit/pc_00683300.cpp --va 0x00683300 --bin pc --match 'sub_00683300' --flags '/O2 /Ot /Oy /G7 /Gd /GR /EHsc /Zp4'
+// bin: pc
+// va: 0x00683300
+// unit: same source as xb 0x0025A4C0 (sub_0025A4C0): its verified C++ with the addresses renamed (portal/scripts/port_twins.py)
+// tool: c2scope il2c_lift + tidy64 (programs, no AI); what line by claude-opus-5-5 (the xb match), carried over by port_twins.py
+
+// Same machine code as sub_002167D0 (Proto 0x002167D0), which was matched first;
+// its addresses and names were swapped for this function's.
+
+struct il2c_vc0 {
+    virtual void s0();
+    virtual void s1();
+    virtual void s2();
+    virtual void s3();
+    virtual void s4();
+    virtual void s5();
+    virtual void s6();
+    virtual void s7();
+    virtual void s8();
+    virtual void s9();
+    virtual void s10();
+    virtual void s11();
+    virtual void s12();
+    virtual void s13();
+    virtual void s14();
+    virtual void s15();
+    virtual void s16();
+    virtual void s17();
+    virtual void s18();
+    virtual void s19();
+    virtual void s20();
+    virtual void s21();
+    virtual void s22();
+    virtual void s23();
+    virtual int s24();
+};
+
+
+extern "C" bool __fastcall sub_00683300(char* self, int edx_unused)
+{
+    int t1003;
+    int t1004;
+    int t1005;
+    int t1007;
+    int t1008;
+    int t1009;
+    int t1010;
+    bool t1016;
+    bool t1020;
+    t1003 = (int)((int)(self));
+    t1004 = (int)(*(int*)((char*)(t1003) + 8));
+    t1005 = (int)(t1004 - (int)*(int*)((char*)(t1003) + 4));
+    t1007 = (int)(t1005 >> (int)2);
+    t1008 = (int)((int)0);
+    if ((unsigned int)(t1007) > (unsigned int)0) {
+        do {
+            t1009 = (int)(*(int*)((char*)(t1003) + 4));
+            t1010 = (int)(*(int*)((char*)(t1009) + (t1008)*4));
+            if (t1010 != (int)0 && (t1009 = (int)((il2c_vc0*)(t1010))->s24(), (unsigned char)(t1009) == (unsigned char)0)) {
+                t1020 = false;
+                return (bool)(t1020);
+            }
+            t1008 = (int)(t1008 + (int)1);
+        } while ((unsigned int)(t1008) < (unsigned int)(t1007));
+    }
+    t1016 = true;
+    return (bool)(t1016);
+}
+
+// ============================================================================
 // [VERIFIED] sub_00683340 (0x00683340, 123 B)
 // By: dnb4ever | Flags: /O2 /Ot /Oy /G7 /Gd /GR /EHsc /Zp4
 // What it does: Notifies each element in a list and the top entry, or formats a numbered label when there is no top entry.
@@ -244998,6 +250725,67 @@ void sub_00683340_Vec::sub_00683340() {
         } while (i < (unsigned int)cnt);
     }
     this->top->f8();
+}
+
+// ============================================================================
+// [VERIFIED] sub_006836E0 (0x006836E0, 63 B)
+// By: RRutherrfordd (Founder) | Flags: /O2 /Ot /Oy /G7 /Gd /GR /EHsc /Zp4
+// ============================================================================
+// verify: python portal/verify.py reports/to_submit/pc_006836E0.cpp --va 0x006836E0 --bin pc --match 'sub_006836E0' --flags '/O2 /Ot /Oy /G7 /Gd /GR /EHsc /Zp4'
+// bin: pc
+// va: 0x006836E0
+// unit: same source as proto 0x00216BB0 (sub_00216BB0): its verified C++ with the addresses renamed (portal/scripts/port_twins.py)
+// tool: the portal's starter code (no AI) (the proto match), carried over by port_twins.py
+
+// sub_006836E0 (Proto 0x00216BB0, 65 bytes)
+// Starter code written from the disassembly. Names and types are guesses; rename and
+// retype them as you work it out. Calls and globals already use their real addresses.
+
+struct Object
+{
+    virtual void vfunc_00();
+    virtual void vfunc_01();
+    virtual void vfunc_02();
+    virtual void vfunc_03();
+    virtual void vfunc_04();
+    virtual void vfunc_05();
+    virtual void vfunc_06();
+    virtual void vfunc_07();
+    virtual void vfunc_08();
+    virtual void vfunc_09();
+    virtual void vfunc_10();
+    virtual bool vfunc_11();
+};
+
+class Class_006836E0
+{
+public:
+    void sub_006836E0(int a1, int a2);
+    char m_pad00[0x38];
+    unsigned char m_Field38; // +0x38
+    char m_pad39[0xB];
+    int m_Field44; // +0x44
+};
+
+void Class_006836E0::sub_006836E0(int a1, int a2)
+{
+    int r_esi, t1, t3;
+
+    r_esi = a1;
+    t1 = m_Field44;
+    r_esi <<= 4;
+    r_esi += t1;
+    if (a2) {
+        ((Object*)a2)->vfunc_00();
+    }
+    t3 = *(int*)r_esi;
+    if (*(int*)r_esi) {
+        ((Object*)t3)->vfunc_01();
+    }
+    *(int*)r_esi = a2;
+    if (((Object*)a2)->vfunc_11()) {
+        m_Field38 |= 1;
+    }
 }
 
 // ============================================================================
@@ -245339,6 +251127,89 @@ void Class_00683E60::sub_00683E60(int a1, int a2, int a3)
 }
 
 // ============================================================================
+// [VERIFIED] sub_006851B0 (0x006851B0, 67 B)
+// By: RRutherrfordd (Founder) | Flags: /O2 /Ot /Oy /G7 /Gd /GR /EHsc /Zp4
+// What it does: Counts the used leading slots of the given list and passes that count back to the list.
+// ============================================================================
+// verify: python portal/verify.py reports/to_submit/pc_006851B0.cpp --va 0x006851B0 --bin pc --match 'sub_006851B0' --flags '/O2 /Ot /Oy /G7 /Gd /GR /EHsc /Zp4'
+// bin: pc
+// va: 0x006851B0
+// what: Counts the used leading slots of the given list and passes that count back to the list.
+// how: twin
+// unit: same source as proto 0x00219110 (sub_00219110): its verified C++ with the addresses renamed (portal/scripts/port_twins.py)
+// tool: c2scope il2c_lift + tidy64 (programs, no AI); what line by claude-opus-5-5 (the proto match), carried over by port_twins.py
+
+struct C_002180a0 { int sub_00689200(unsigned int); };
+
+extern "C" void __stdcall sub_006851B0(int obj)
+{
+    int value;
+    int index;
+    int index2;
+    int value2;
+    if (obj != 0) {
+        value = *(int*)((char*)obj + 0x10);
+        index = 0;
+        index2 = 0;
+        if (value > 0) {
+            value2 = *(int*)((char*)obj + 0xc);
+            while (index2 < value2) {
+                if (*(int*)((char*)*(int*)((char*)obj + 0x14) + index2 * 4) != 0) {
+                    ++index;
+                    ++index2;
+                    if (index2 < value) {
+                        continue;
+                    }
+                }
+                break;
+            }
+        }
+        ((C_002180a0*)obj)->sub_00689200((unsigned int)index);
+    }
+    return;
+}
+
+// ============================================================================
+// [VERIFIED] sub_00685200 (0x00685200, 52 B)
+// By: RRutherrfordd (Founder) | Flags: /O2 /Ot /Oy /G7 /Gd /GR /EHsc /Zp4
+// ============================================================================
+// verify: python portal/verify.py reports/to_submit/pc_00685200.cpp --va 0x00685200 --bin pc --match 'sub_00685200' --flags '/O2 /Ot /Oy /G7 /Gd /GR /EHsc /Zp4'
+// bin: pc
+// va: 0x00685200
+// unit: same source as proto 0x00219150 (sub_00219150): its verified C++ with the addresses renamed (portal/scripts/port_twins.py)
+// tool: the portal's starter code (no AI) (the proto match), carried over by port_twins.py
+
+// sub_00685200 (Proto 0x00219150, 54 bytes)
+// Starter code written from the disassembly. Names and types are guesses; rename and
+// retype them as you work it out. Calls and globals already use their real addresses.
+
+struct Object
+{
+    void sub_00688C80(int);
+};
+
+void __stdcall sub_00685200(int a1)
+{
+    int r_esi, t2;
+
+    if (!a1) goto L_32;
+    r_esi = 0;
+    if (*(int*)(a1 + 16) <= 0) goto L_31;
+L_13:
+    if (r_esi < *(int*)(a1 + 12)) {
+        if (!*(int*)(*(int*)(a1 + 20) + (r_esi * 4))) goto L_29;
+        ((Object*)*(int*)(*(int*)(a1 + 20) + (r_esi * 4)))->sub_00688C80(1);
+    }
+L_29:
+    t2 = *(int*)(a1 + 16);
+    r_esi += 1;
+    if (r_esi < t2) goto L_13;
+L_31:
+L_32:
+    ;
+}
+
+// ============================================================================
 // [VERIFIED] sub_006856B0 (0x006856B0, 73 B)
 // By: RRutherrfordd (Founder) | Flags: /O2 /Ot /Oy /G7 /Gd /GR /EHsc /Zp4
 // ============================================================================
@@ -245397,6 +251268,77 @@ int Class_006856B0::sub_006856B0()
         } while (r_esi < t5);
     }
     return *(int*)(r_ebx + 8);
+}
+
+// ============================================================================
+// [VERIFIED] sub_006859C0 (0x006859C0, 60 B)
+// By: RRutherrfordd (Founder) | Flags: /O2 /Ot /Oy /G7 /Gd /GR /EHsc /Zp4
+// What it does: Finds where to put the given item, grows that list by one slot, stores the item there and counts it.
+// ============================================================================
+// verify: python portal/verify.py reports/to_submit/pc_006859C0.cpp --va 0x006859C0 --bin pc --match 'sub_006859C0' --flags '/O2 /Ot /Oy /G7 /Gd /GR /EHsc /Zp4'
+// bin: pc
+// va: 0x006859C0
+// what: Finds where to put the given item, grows that list by one slot, stores the item there and counts it.
+// how: twin
+// unit: same source as proto 0x00219920 (sub_00219920): its verified C++ with the addresses renamed (portal/scripts/port_twins.py)
+// tool: c2scope il2c_lift + tidy64 (programs, no AI); what line by claude-opus-5-5 (the proto match), carried over by port_twins.py
+
+struct C_002180a0 { void sub_00689200(unsigned int); };
+struct C_00683EA0 { int sub_00683EA0(unsigned int); };
+struct C_00685340 { int sub_00685340(unsigned int, unsigned int); };
+
+extern "C" void __fastcall sub_006859C0(char* value, int unused, int value2)
+{
+    int ptr;
+    int ptr2;
+    int ptr3;
+    int value3;
+    if (value2 != 0) {
+        ptr = (int)((C_00683EA0*)(int)value)->sub_00683EA0((unsigned int)value2);
+        ptr2 = ptr;
+        if (ptr2 != 0) {
+            ptr3 = *(int*)ptr2;
+            value3 = *(int*)((char*)ptr3 + 0x10);
+            ((C_002180a0*)ptr3)->sub_00689200((unsigned int)(value3 + 1));
+            ptr = (int)((C_00685340*)ptr2)->sub_00685340((unsigned int)value3, (unsigned int)value2);
+            *(int*)((char*)(int)value + 0x20) += 1;
+        }
+    }
+    return;
+}
+
+// ============================================================================
+// [VERIFIED] sub_00685BB0 (0x00685BB0, 56 B)
+// By: RRutherrfordd (Founder) | Flags: /O2 /Ot /Oy /G7 /Gd /GR /EHsc /Zp4
+// What it does: Passes each slot of the given list, or zero for unused slots, to one of the object's methods.
+// ============================================================================
+// verify: python portal/verify.py reports/to_submit/pc_00685BB0.cpp --va 0x00685BB0 --bin pc --match 'sub_00685BB0' --flags '/O2 /Ot /Oy /G7 /Gd /GR /EHsc /Zp4'
+// bin: pc
+// va: 0x00685BB0
+// what: Passes each slot of the given list, or zero for unused slots, to one of the object's methods.
+// how: twin
+// unit: same source as proto 0x00219B10 (sub_00219B10): its verified C++ with the addresses renamed (portal/scripts/port_twins.py)
+// tool: c2scope il2c_lift + tidy64 (programs, no AI); what line by claude-opus-5-5 (the proto match), carried over by port_twins.py
+
+struct C_002199e0 { int sub_00685A80(unsigned int); };
+
+extern "C" void __fastcall sub_00685BB0(char* value, int unused, int obj)
+{
+    int value3;
+    int value2 = *(int*)((char*)obj + 0x10);
+    int index = 0;
+    if ((unsigned int)value2 > 0) {
+        do {
+            if (index < *(int*)((char*)obj + 0xc)) {
+                value3 = *(int*)((char*)*(int*)((char*)obj + 0x14) + index * 4);
+            } else {
+                value3 = 0;
+            }
+            ((C_002199e0*)(int)value)->sub_00685A80((unsigned int)value3);
+            ++index;
+        } while ((unsigned int)index < (unsigned int)value2);
+    }
+    return;
 }
 
 // ============================================================================
@@ -247686,6 +253628,45 @@ int Class_0068D5E0::sub_0068D5E0()
 }
 
 // ============================================================================
+// [VERIFIED] sub_0068D640 (0x0068D640, 64 B)
+// By: RRutherrfordd (Founder) | Flags: /O2 /Ot /Oy /G7 /Gd /GR /EHsc /Zp4
+// What it does: Stores a value on the object and copies it into every one of its 24-byte entries.
+// ============================================================================
+// verify: python portal/verify.py reports/to_submit/pc_0068D640.cpp --va 0x0068D640 --bin pc --match 'sub_0068D640' --flags '/O2 /Ot /Oy /G7 /Gd /GR /EHsc /Zp4'
+// bin: pc
+// va: 0x0068D640
+// what: Stores a value on the object and copies it into every one of its 24-byte entries.
+// how: twin
+// unit: same source as proto 0x0021E050 (sub_0021E050): its verified C++ with the addresses renamed (portal/scripts/port_twins.py)
+// tool: c2scope il2c_lift + tidy64 (programs, no AI); what line by claude-opus-5-5 (the proto match), carried over by port_twins.py
+
+extern "C" int __fastcall sub_0068D640(char* value, int unused, int value2)
+{
+    int cursor;
+    int value5;
+    int value6;
+    int value7;
+    int value8;
+    int value3 = *(int*)((char*)(int)value + 0x38);
+    *(int*)((char*)(int)value + 0x48) = value2;
+    int value4 = value3 << 2;
+    int result = 0;
+    if (value4 > 0) {
+        cursor = 0;
+        do {
+            value5 = *(int*)((char*)(int)value + 0x3c);
+            value6 = *(int*)((char*)(int)value + 0x48);
+            *(int*)((char*)cursor + value5 + 12) = value6;
+            value7 = *(int*)((char*)(int)value + 0x38);
+            result = result + 1;
+            value8 = value7 << 2;
+            cursor = cursor + 24;
+        } while (result < value8);
+    }
+    return result;
+}
+
+// ============================================================================
 // [VERIFIED] sub_0068DA00 = pure3d::SpriteObject::SpriteObject (0x0068DA00, 20 B)
 // By: NoahBPeterson | Flags: /O2 /Ot /Oy /G6 /Gd /GR /EHsc /Zp4
 // ============================================================================
@@ -248532,6 +254513,215 @@ int __cdecl sub_00691210(int a1)
 }
 
 // ============================================================================
+// [VERIFIED] sub_00691270 = pure3d::ParticleGeneratorLoader::~ParticleGeneratorLoader (0x00691270, 59 B)
+// By: RRutherrfordd (Founder) | Flags: /O2 /Ot /Oy /G7 /Gd /GR /EHsc /Zp4
+// What it does: Takes apart a particle-generator loader: drops each of the handlers it holds, then resets it to the base part.
+// ============================================================================
+// verify: python portal/verify.py reports/to_submit/pc_00691270.cpp --va 0x00691270 --bin pc --match 'sub_00691270' --flags '/O2 /Ot /Oy /G7 /Gd /GR /EHsc /Zp4'
+// bin: pc
+// va: 0x00691270
+// what: Takes apart a particle-generator loader: drops each of the handlers it holds, then resets it to the base part.
+// how: twin
+// unit: same source as xb 0x00270BD0 (sub_00270BD0): its verified C++ with the addresses renamed (portal/scripts/port_twins.py)
+// tool: Claude Opus 5.5 (from the bytes) (the xb match), carried over by port_twins.py
+
+extern "C" char DAT_0076AB80[];   // pure3d::ParticleGeneratorLoader's vtable
+extern "C" char DAT_0073523C[];   // core::IRefCount's vtable
+
+namespace core {
+struct IRefCount
+{
+    virtual void vfunc_00();
+    virtual void vfunc_01();   // drops a reference
+};
+}
+
+// Drops the reference p holds and clears it.
+template <class T> inline void Release(T*& p)
+{
+    if (p)
+    {
+        p->vfunc_01();
+        p = 0;
+    }
+}
+
+namespace pure3d {
+
+class ParticleGeneratorLoader
+{
+public:
+    void sub_00691270();
+    void sub_002A6940();   // core::IRefCount's part of the destructor
+    void* m_vtable;                     // +0x00
+    char m_pad04[0x04];
+    unsigned int m_HandlerCount;        // +0x08
+    core::IRefCount* m_Handlers[8];     // +0x0C
+};
+
+void ParticleGeneratorLoader::sub_00691270()
+{
+    m_vtable = DAT_0076AB80;
+    for (unsigned int i = 0; i < m_HandlerCount; i++)
+        Release(m_Handlers[i]);
+    m_vtable = DAT_0073523C;
+}
+
+}
+
+// ============================================================================
+// [VERIFIED] sub_006912D0 = pure3d::ParticleEmitterLoader::~ParticleEmitterLoader (0x006912D0, 78 B)
+// By: RRutherrfordd (Founder) | Flags: /O2 /Ot /Oy /G7 /Gd /GR /EHsc /Zp4
+// What it does: Takes apart a particle-emitter loader: drops each of the handlers it holds and the object at +0x2C, then runs the base part.
+// ============================================================================
+// verify: python portal/verify.py reports/to_submit/pc_006912D0.cpp --va 0x006912D0 --bin pc --match 'sub_006912D0' --flags '/O2 /Ot /Oy /G7 /Gd /GR /EHsc /Zp4'
+// bin: pc
+// va: 0x006912D0
+// what: Takes apart a particle-emitter loader: drops each of the handlers it holds and the object at +0x2C, then runs the base part.
+// how: twin
+// unit: same source as xb 0x00270C10 (sub_00270C10): its verified C++ with the addresses renamed (portal/scripts/port_twins.py)
+// tool: Claude Opus 5.5 (from the bytes) (the xb match), carried over by port_twins.py
+
+extern "C" char DAT_0076ABB0[];   // pure3d::ParticleEmitterLoader's vtable
+extern "C" char DAT_0039E22C[];   // core::IRefCount's vtable
+
+namespace core {
+struct IRefCount
+{
+    virtual void vfunc_00();
+    virtual void vfunc_01();   // drops a reference
+};
+}
+
+// Drops the reference p holds and clears it.
+template <class T> inline void Release(T*& p)
+{
+    if (p)
+    {
+        p->vfunc_01();
+        p = 0;
+    }
+}
+
+namespace pure3d {
+
+class ParticleEmitterLoader
+{
+public:
+    void sub_006912D0();
+    void sub_0043D6E0();   // core::IRefCount's part of the destructor
+    void* m_vtable;                     // +0x00
+    char m_pad04[0x04];
+    unsigned int m_HandlerCount;        // +0x08
+    core::IRefCount* m_Handlers[8];     // +0x0C
+    core::IRefCount* m_Field2C;         // +0x2C
+};
+
+void ParticleEmitterLoader::sub_006912D0()
+{
+    m_vtable = DAT_0076ABB0;
+    for (unsigned int i = 0; i < m_HandlerCount; i++)
+        Release(m_Handlers[i]);
+    Release(m_Field2C);
+    sub_0043D6E0();
+}
+
+}
+
+// ============================================================================
+// [VERIFIED] sub_00691320 = pure3d::ParticleSystemLoader::~ParticleSystemLoader (0x00691320, 78 B)
+// By: RRutherrfordd (Founder) | Flags: /O2 /Ot /Oy /G7 /Gd /GR /EHsc /Zp4
+// What it does: Takes apart a particle-system loader: drops each of the handlers it holds and the object at +0x38, then resets it to the base part.
+// ============================================================================
+// verify: python portal/verify.py reports/to_submit/pc_00691320.cpp --va 0x00691320 --bin pc --match 'sub_00691320' --flags '/O2 /Ot /Oy /G7 /Gd /GR /EHsc /Zp4'
+// bin: pc
+// va: 0x00691320
+// what: Takes apart a particle-system loader: drops each of the handlers it holds and the object at +0x38, then resets it to the base part.
+// how: twin
+// unit: same source as xb 0x00270C90 (sub_00270C90): its verified C++ with the addresses renamed (portal/scripts/port_twins.py)
+// tool: Claude Opus 5.5 (from the bytes) (the xb match), carried over by port_twins.py
+
+extern "C" char DAT_0076ABE0[];   // pure3d::ParticleSystemLoader's vtable
+extern "C" char DAT_0073523C[];   // core::IRefCount's vtable
+
+namespace core {
+struct IRefCount
+{
+    virtual void vfunc_00();
+    virtual void vfunc_01();   // drops a reference
+};
+}
+
+// Drops the reference p holds and clears it.
+template <class T> inline void Release(T*& p)
+{
+    if (p)
+    {
+        p->vfunc_01();
+        p = 0;
+    }
+}
+
+namespace pure3d {
+
+class ParticleSystemLoader
+{
+public:
+    void sub_00691320();
+    void sub_002A6940();   // core::IRefCount's part of the destructor
+    void* m_vtable;                     // +0x00
+    char m_pad04[0x10];
+    unsigned int m_HandlerCount;        // +0x14
+    core::IRefCount* m_Handlers[8];     // +0x18
+    core::IRefCount* m_Field38;         // +0x38
+};
+
+void ParticleSystemLoader::sub_00691320()
+{
+    m_vtable = DAT_0076ABE0;
+    for (unsigned int i = 0; i < m_HandlerCount; i++)
+        Release(m_Handlers[i]);
+    Release(m_Field38);
+    m_vtable = DAT_0073523C;
+}
+
+}
+
+// ============================================================================
+// [VERIFIED] sub_006917B0 (0x006917B0, 53 B)
+// By: RRutherrfordd (Founder) | Flags: /O2 /Ot /Oy /G7 /Gd /GR /EHsc /Zp4
+// What it does: Fills a run of 76-byte records with copies of one record.
+// ============================================================================
+// verify: python portal/verify.py reports/to_submit/pc_006917B0.cpp --va 0x006917B0 --bin pc --match 'sub_006917B0' --flags '/O2 /Ot /Oy /G7 /Gd /GR /EHsc /Zp4'
+// bin: pc
+// va: 0x006917B0
+// what: Fills a run of 76-byte records with copies of one record.
+// how: twin
+// unit: same source as proto 0x00222930 (sub_00222930): its verified C++ with the addresses renamed (portal/scripts/port_twins.py)
+// tool: c2scope il2c_lift + tidy64 (programs, no AI); what line by claude-opus-5-5 (the proto match), carried over by port_twins.py
+
+#include <string.h>
+
+extern "C" int __cdecl sub_006917B0(int obj, int value, int obj2)
+{
+    int count;
+    int result;
+    if (value != 0) {
+        count = value;
+        result = obj;
+        do {
+            if (result != 0) {
+                memcpy((void*)result, (void*)obj2, (unsigned int)76);
+            }
+            result += 76;
+            --count;
+        } while (count != 0);
+        return result;
+    }
+    return obj;
+}
+
+// ============================================================================
 // [VERIFIED] sub_00691FE0 = pure3d::ParticleAllocatorTemplate<pure3d::SpriteParticle>::~ParticleAllocatorTemplate (0x00691FE0, 49 B)
 // By: dnb4ever | Flags: /O2 /Ot /Oy /G6 /Gd /GR /EHsc /Zp4
 // What it does: Clears this object's two owned buffers and runs the base class cleanup.
@@ -249203,6 +255393,31 @@ public:
 void Class_00695000::sub_00695000()
 {
     m_Field58->sub_006A4570();
+}
+
+// ============================================================================
+// [VERIFIED] sub_00695A50 (0x00695A50, 49 B)
+// By: RRutherrfordd (Founder) | Flags: /O2 /Ot /Oy /G7 /Gd /GR /EHsc /Zp4
+// ============================================================================
+// verify: python portal/verify.py reports/to_submit/pc_00695A50.cpp --va 0x00695A50 --bin pc --match 'sub_00695A50' --flags '/O2 /Ot /Oy /G7 /Gd /GR /EHsc /Zp4'
+// bin: pc
+// va: 0x00695A50
+// unit: same source as proto 0x0022B110 (sub_0022B110): its verified C++ with the addresses renamed (portal/scripts/port_twins.py)
+// tool: the portal's starter code (no AI) (the proto match), carried over by port_twins.py
+
+// sub_00695A50 (Proto 0x0022B110, 47 bytes)
+// Starter code written from the disassembly. Names and types are guesses; rename and
+// retype them as you work it out. Calls and globals already use their real addresses.
+
+int __cdecl sub_00695A50(int a1)
+{
+    if (a1 != 0x48544F42) {
+        if (a1 != 0x54524556) {
+            return ((a1 != 0x545A5248) - 1) & 2;
+        }
+        return 1;
+    }
+    return 3;
 }
 
 // ============================================================================
@@ -252020,6 +258235,40 @@ void Class_006A95C0::sub_006A95C0()
 }
 
 // ============================================================================
+// [VERIFIED] sub_006AA250 (0x006AA250, 47 B)
+// By: RRutherrfordd (Founder) | Flags: /O2 /Ot /Oy /G7 /Gd /GR /EHsc /Zp4
+// ============================================================================
+// verify: python portal/verify.py reports/to_submit/pc_006AA250.cpp --va 0x006AA250 --bin pc --match 'sub_006AA250' --flags '/O2 /Ot /Oy /G7 /Gd /GR /EHsc /Zp4'
+// bin: pc
+// va: 0x006AA250
+// unit: same source as xb 0x002A40C0 (sub_002A40C0): its verified C++ with the addresses renamed (portal/scripts/port_twins.py)
+// tool: c2scope il2c_lift + tidy64 (programs, no AI); what line by claude-opus-5-5 (the xb match), carried over by port_twins.py
+
+// Same machine code as sub_002552F0 (Proto 0x002552F0), which was matched first;
+// its addresses and names were swapped for this function's.
+
+struct C_00292be0 { int sub_006A4980(); };
+
+extern "C" void __fastcall sub_006AA250(char* value, int unused)
+{
+    int ptr;
+    int ptr2;
+    int value2 = (*(int*)((char*)(int)value + 0x10) - *(int*)((char*)(int)value + 0xc)) >> 2;
+    int index = 0;
+    if ((unsigned int)value2 > 0) {
+        do {
+            ptr = *(int*)((char*)(int)value + 0xc);
+            ptr2 = *(int*)((char*)ptr + index * 4);
+            if (ptr2 != 0) {
+                ptr = (int)((C_00292be0*)ptr2)->sub_006A4980();
+            }
+            ++index;
+        } while ((unsigned int)index < (unsigned int)value2);
+    }
+    return;
+}
+
+// ============================================================================
 // [VERIFIED] sub_006AA630 (0x006AA630, 38 B)
 // By: RRutherrfordd (Founder) | Flags: /O2 /Ot /Oy /G6 /Gd /GR /EHsc /Zp4
 // ============================================================================
@@ -252676,6 +258925,45 @@ Class_006ACC60* Class_006ACC60::sub_006ACC60()
     m_Field04 = 0;
     m_Field00 = (int)DAT_0076C8BC;
     return this;
+}
+
+// ============================================================================
+// [VERIFIED] sub_006AD260 (0x006AD260, 51 B)
+// By: RRutherrfordd (Founder) | Flags: /O2 /Ot /Oy /G7 /Gd /GR /EHsc /Zp4
+// ============================================================================
+// verify: python portal/verify.py reports/to_submit/pc_006AD260.cpp --va 0x006AD260 --bin pc --match 'sub_006AD260' --flags '/O2 /Ot /Oy /G7 /Gd /GR /EHsc /Zp4'
+// bin: pc
+// va: 0x006AD260
+// unit: same source as proto 0x0025CC10 (sub_0025CC10): its verified C++ with the addresses renamed (portal/scripts/port_twins.py)
+// tool: the portal's starter code (no AI) (the proto match), carried over by port_twins.py
+
+// sub_006AD260 (Proto 0x0025CC10, 50 bytes)
+// Starter code written from the disassembly. Names and types are guesses; rename and
+// retype them as you work it out. Calls and globals already use their real addresses.
+
+struct Object
+{
+    void sub_006AD0A0(int);
+};
+
+int __cdecl sub_006AD260(int a1, int a2, int a3)
+{
+    int r_ebx, r_edi, r_esi;
+
+    if (a2) {
+        r_ebx = a3;
+        r_esi = a1;
+        r_edi = a2;
+        do {
+            if (r_esi) {
+                ((Object*)r_esi)->sub_006AD0A0(r_ebx);
+            }
+            r_esi += 12;
+            r_edi -= 1;
+        } while (r_edi);
+        return r_esi;
+    }
+    return a1;
 }
 
 // ============================================================================
@@ -258486,6 +264774,41 @@ void Class_006CCEC0::sub_006CCEC0(int a1)
 }
 
 // ============================================================================
+// [VERIFIED] sub_006CCF40 (0x006CCF40, 68 B)
+// By: RRutherrfordd (Founder) | Flags: /O2 /Ot /Oy /G7 /Gd /GR /EHsc /Zp4
+// ============================================================================
+// verify: python portal/verify.py reports/to_submit/pc_006CCF40.cpp --va 0x006CCF40 --bin pc --match 'sub_006CCF40' --flags '/O2 /Ot /Oy /G7 /Gd /GR /EHsc /Zp4'
+// bin: pc
+// va: 0x006CCF40
+// unit: same source as xb 0x002EA8A0 (sub_002EA8A0): its verified C++ with the addresses renamed (portal/scripts/port_twins.py)
+// tool: c2scope il2c_lift + tidy64 (programs, no AI); what line by claude-opus-5-5 (the xb match), carried over by port_twins.py
+
+// Same machine code as sub_002B8070 (Proto 0x002B8070), which was matched first;
+// its addresses and names were swapped for this function's.
+
+extern "C" int __cdecl sub_0043CE00(...);
+
+extern "C" int __fastcall sub_006CCF40(char* value, int unused, int value2, int value3)
+{
+    int ptr;
+    *(int*)((char*)(int)value + 4) = value2;
+    int value4 = (unsigned int)(value2 * value3) >> 4;
+    *(int*)((char*)(int)value + 0xc) = value4;
+    int value5 = value4 << 2;
+    *(int*)((char*)(int)value + 8) = value3;
+    *(int*)(int)value = (int)sub_0043CE00((unsigned int)value5);
+    int count = *(int*)((char*)(int)value + 0xc);
+    if (count != 0) {
+        do {
+            ptr = *(int*)(int)value;
+            --count;
+            *(int*)((char*)ptr + count * 4) = 0;
+        } while (count != 0);
+    }
+    return (int)value;
+}
+
+// ============================================================================
 // [VERIFIED] sub_006CD7A0 (0x006CD7A0, 28 B)
 // By: NoahBPeterson | Flags: /O2 /Ot /Oy /G6 /Gd /GR /EHsc /Zp4
 // ============================================================================
@@ -259027,6 +265350,40 @@ int __cdecl sub_006D07D0(void)
     DAT_00859DFC = 0;
     DAT_00859E00 = 0;
     return r_eax;
+}
+
+// ============================================================================
+// [VERIFIED] sub_006D0D10 (0x006D0D10, 111 B)
+// By: RRutherrfordd (Founder) | Flags: /O2 /Ot /Oy /G7 /Gd /GR /EHsc /Zp4
+// ============================================================================
+// verify: python portal/verify.py reports/to_submit/pc_006D0D10.cpp --va 0x006D0D10 --bin pc --match 'sub_006D0D10' --flags '/O2 /Ot /Oy /G7 /Gd /GR /EHsc /Zp4'
+// bin: pc
+// va: 0x006D0D10
+// unit: same source as xb 0x002F0460 (sub_002F0460): its verified C++ with the addresses renamed (portal/scripts/port_twins.py)
+// tool: c2scope il2c_lift + tidy64 (programs, no AI); what line by claude-opus-5-5 (the xb match), carried over by port_twins.py
+
+// Same machine code as sub_002BDBC0 (Proto 0x002BDBC0), which was matched first;
+// its addresses and names were swapped for this function's.
+
+struct C_004791A0 { void sub_004791A0(unsigned int, unsigned int); };
+struct C_002eec40 { int sub_006CF560(unsigned int); };
+struct C_002f0190 { void sub_006D0A50(unsigned int, unsigned int); };
+
+extern "C" void __fastcall sub_006D0D10(char* value, int unused, int value2, int obj, int obj2)
+{
+    int v_l24[6];
+    int value3 = *(int*)((char*)(int)value + 0x34);
+    *(int*)((char*)obj2 + 8) = value3;
+    *(int*)((char*)obj2 + 0xc) = value3;
+    if (*(unsigned char*)((char*)obj + 0xa0) != 0) {
+        ((C_004791A0*)(int)&v_l24)->sub_004791A0((unsigned int)(obj + 96), (unsigned int)value2);
+        ((C_002f0190*)obj2)->sub_006D0A50((unsigned int)(int)&v_l24, (unsigned int)obj);
+        ((C_002eec40*)obj2)->sub_006CF560((unsigned int)(int)&v_l24);
+        return;
+    }
+    ((C_002f0190*)obj2)->sub_006D0A50((unsigned int)value2, (unsigned int)obj);
+    ((C_002eec40*)obj2)->sub_006CF560((unsigned int)value2);
+    return;
 }
 
 // ============================================================================
@@ -268476,6 +274833,117 @@ void __cdecl sub_006EA380(Object* object)
 }
 
 // ============================================================================
+// [VERIFIED] sub_006EA390 (0x006EA390, 115 B)
+// By: RRutherrfordd (Founder) | Flags: /O2 /Ot /Oy /G7 /Gd /GR /EHsc /Zp4
+// What it does: Repeatedly finds the item stored under the given key and releases it as many times as it is counted, until none remain.
+// ============================================================================
+// verify: python portal/verify.py reports/to_submit/pc_006EA390.cpp --va 0x006EA390 --bin pc --match 'sub_006EA390' --flags '/O2 /Ot /Oy /G7 /Gd /GR /EHsc /Zp4'
+// bin: pc
+// va: 0x006EA390
+// what: Repeatedly finds the item stored under the given key and releases it as many times as it is counted, until none remain.
+// how: twin
+// unit: same source as xb 0x00241140 (sub_00241140): its verified C++ with the addresses renamed (portal/scripts/port_twins.py)
+// tool: c2scope il2c_lift + tidy64 (programs, no AI); what line by claude-opus-5-5 (the xb match), carried over by port_twins.py
+
+struct VObject {
+    virtual void Unk_00();
+    virtual void Unk_01();
+};
+
+struct C_002422a0 { void sub_006E9280(unsigned int); };
+struct C_002422c0 { int sub_006E92A0(unsigned int); };
+struct C_006E9750 { int sub_006E9750(unsigned int); };
+
+extern "C" void __fastcall sub_006EA390(char* value, int unused, int value2)
+{
+    int v_l32[4];
+    int v_l16[4];
+    int value3;
+    int count;
+    ((C_002422a0*)(int)&v_l32)->sub_006E9280((unsigned int)*(int*)((char*)(int)value + 0x20));
+    int ptr = (int)((C_002422c0*)(int)&v_l32)->sub_006E92A0((unsigned int)value2);
+    int ptr2 = ptr;
+    if (ptr2 != 0) {
+        do {
+            value3 = (int)((C_006E9750*)*(int*)((char*)(int)value + 0x20))->sub_006E9750((unsigned int)ptr2);
+            if (value3 > 0) {
+                count = value3;
+                do {
+                    ((VObject*)ptr2)->Unk_01();
+                    --count;
+                } while (count != 0);
+            }
+            ((C_002422a0*)(int)&v_l16)->sub_006E9280((unsigned int)*(int*)((char*)(int)value + 0x20));
+            ptr = (int)((C_002422c0*)(int)&v_l16)->sub_006E92A0((unsigned int)value2);
+            ptr2 = ptr;
+        } while (ptr2 != 0);
+    }
+    return;
+}
+
+// ============================================================================
+// [VERIFIED] sub_006EA410 (0x006EA410, 156 B)
+// By: RRutherrfordd (Founder) | Flags: /O2 /Ot /Oy /G7 /Gd /GR /EHsc /Zp4
+// What it does: Repeatedly finds the item stored under the given name (ignoring a leading dot) and releases it once per count, until none remain.
+// ============================================================================
+// verify: python portal/verify.py reports/to_submit/pc_006EA410.cpp --va 0x006EA410 --bin pc --match 'sub_006EA410' --flags '/O2 /Ot /Oy /G7 /Gd /GR /EHsc /Zp4'
+// bin: pc
+// va: 0x006EA410
+// what: Repeatedly finds the item stored under the given name (ignoring a leading dot) and releases it once per count, until none remain.
+// how: twin
+// unit: same source as xb 0x002411C0 (sub_002411C0): its verified C++ with the addresses renamed (portal/scripts/port_twins.py)
+// tool: c2scope il2c_lift + tidy64 (programs, no AI); what line by claude-opus-5-5 (the xb match), carried over by port_twins.py
+
+struct VObject {
+    virtual void Unk_00();
+    virtual void Unk_01();
+};
+
+struct C_002422a0 { void sub_006E9280(unsigned int); };
+struct C_002422c0 { int sub_006E92A0(unsigned int); };
+struct C_006E9750 { int sub_006E9750(unsigned int); };
+extern "C" int __cdecl sub_006DC230(...);
+
+extern "C" void __fastcall sub_006EA410(char* value, int unused, int obj)
+{
+    int v_l32[4];
+    int v_l16[4];
+    int value4;
+    int count;
+    int value5;
+    int value6;
+    int value2 = obj;
+    if (*(unsigned char*)obj == 46) {
+        value2 = obj + 1;
+    }
+    int value3 = (int)sub_006DC230((unsigned int)value2, (unsigned int)0);
+    ((C_002422a0*)(int)&v_l32)->sub_006E9280((unsigned int)*(int*)((char*)(int)value + 0x1c));
+    int ptr = (int)((C_002422c0*)(int)&v_l32)->sub_006E92A0((unsigned int)value3);
+    int ptr2 = ptr;
+    if (ptr2 != 0) {
+        do {
+            value4 = (int)((C_006E9750*)*(int*)((char*)(int)value + 0x1c))->sub_006E9750((unsigned int)ptr2);
+            if (value4 > 0) {
+                count = value4;
+                do {
+                    ((VObject*)ptr2)->Unk_01();
+                    --count;
+                } while (count != 0);
+            }
+            value5 = obj;
+            if (*(unsigned char*)obj == 46) {
+                value5 = obj + 1;
+            }
+            value6 = (int)sub_006DC230((unsigned int)value5, (unsigned int)0);
+            ((C_002422a0*)(int)&v_l16)->sub_006E9280((unsigned int)*(int*)((char*)(int)value + 0x1c));
+            ptr = (int)((C_002422c0*)(int)&v_l16)->sub_006E92A0((unsigned int)value6);
+            ptr2 = ptr;
+        } while (ptr2 != 0);
+    }
+    return;
+}
+
+// ============================================================================
 // [VERIFIED] sub_006EA560 (0x006EA560, 11 B)
 // By: RRutherrfordd (Founder) | Flags: /O2 /Ot /Oy /G6 /Gd /GR /EHsc /Zp4
 // ============================================================================
@@ -269272,6 +275740,68 @@ int Class_006EB110::sub_006EB110()
             return 1;
     }
     return 0;
+}
+
+// ============================================================================
+// [VERIFIED] sub_006EB150 (0x006EB150, 242 B)
+// By: RRutherrfordd (Founder) | Flags: /O2 /Ot /Oy /G7 /Gd /GR /EHsc /Zp4
+// What it does: Starts the next chunk in a chunk file: skips what is left of the parent chunk's own data, then reads the new chunk's id and sizes and returns its id.
+// ============================================================================
+// verify: python portal/verify.py reports/to_submit/pc_006EB150.cpp --va 0x006EB150 --bin pc --match 'sub_006EB150' --flags '/O2 /Ot /Oy /G7 /Gd /GR /EHsc /Zp4'
+// bin: pc
+// va: 0x006EB150
+// what: Starts the next chunk in a chunk file: skips what is left of the parent chunk's own data, then reads the new chunk's id and sizes and returns its id.
+// how: twin
+// unit: same source as xb 0x00240670 (sub_00240670): its verified C++ with the addresses renamed (portal/scripts/port_twins.py)
+// tool: Claude Opus 5.5 (from the bytes) (the xb match), carried over by port_twins.py
+
+class DataStream
+{
+public:
+    void sub_006EB050(void* buffer, int count, int size, int swap);
+    void sub_006EAFA0(unsigned int size);   // skips size bytes
+    unsigned int sub_0066E150();            // where it is
+};
+
+// One open chunk: its header, and where it starts.
+struct Chunk
+{
+    unsigned int m_Id;        // +0x00
+    unsigned int m_DataSize;  // +0x04: its own data, before its sub-chunks
+    unsigned int m_Size;      // +0x08: everything
+    unsigned int m_Start;     // +0x0C
+};
+
+class ChunkFile
+{
+public:
+    unsigned int sub_006EB150();
+    char m_pad000[0x80];
+    Chunk m_Chunks[32];       // +0x080
+    int m_Depth;              // +0x280
+    DataStream* stream;       // +0x284
+
+    unsigned int GetUInt()
+    {
+        unsigned int value;
+        stream->sub_006EB050(&value, 1, 4, 1);
+        return value;
+    }
+};
+
+unsigned int ChunkFile::sub_006EB150()
+{
+    if (++m_Depth != 0)
+    {
+        unsigned int end = m_Chunks[m_Depth - 1].m_Start + m_Chunks[m_Depth - 1].m_DataSize;
+        if (stream->sub_0066E150() < end)
+            stream->sub_006EAFA0(end - stream->sub_0066E150());
+    }
+    m_Chunks[m_Depth].m_Start = stream->sub_0066E150();
+    m_Chunks[m_Depth].m_Id = GetUInt();
+    m_Chunks[m_Depth].m_DataSize = GetUInt();
+    m_Chunks[m_Depth].m_Size = GetUInt();
+    return m_Chunks[m_Depth].m_Id;
 }
 
 // ============================================================================
@@ -274802,6 +281332,74 @@ Self* Self::sub_006F5CE0() {
 }
 
 // ============================================================================
+// [VERIFIED] sub_006F5D70 (0x006F5D70, 291 B)
+// By: RRutherrfordd (Founder) | Flags: /O2 /Ot /Oy /G7 /Gd /GR /EHsc /Zp4
+// What it does: Reads an audio record from a data stream: its name as a name key, a value, two small numbers, two flags and a sub-object; true on success.
+// ============================================================================
+// verify: python portal/verify.py reports/to_submit/pc_006F5D70.cpp --va 0x006F5D70 --bin pc --match 'sub_006F5D70' --flags '/O2 /Ot /Oy /G7 /Gd /GR /EHsc /Zp4'
+// bin: pc
+// va: 0x006F5D70
+// what: Reads an audio record from a data stream: its name as a name key, a value, two small numbers, two flags and a sub-object; true on success.
+// how: twin
+// unit: same source as xb 0x002D7050 (sub_002D7050): its verified C++ with the addresses renamed (portal/scripts/port_twins.py)
+// tool: c2scope il2c_lift + tidy64 (programs, no AI); what line by claude-opus-5-5 (the xb match), carried over by port_twins.py
+
+struct VObject {
+    virtual int Unk_00(int);
+};
+
+extern "C" int __cdecl sub_006DC190(...);
+struct C_002ce320 { void sub_006EB6A0(); };
+struct C_002ce4d0 { int sub_006EB6D0(); };
+struct C_002ce560 { int sub_006EBBD0(); };
+extern "C" int __cdecl sub_006ECC20(...);
+extern "C" int __cdecl sub_006ED500(...);
+extern "C" int __cdecl sub_006F3300(...);
+extern "C" int __cdecl sub_006F33D0(...);
+
+extern "C" bool __fastcall sub_006F5D70(char* value, int unused, int value2)
+{
+    int v_l12[3];
+    int ptr = (int)&v_l12;
+    int value3 = 0;
+    int value4 = 0;
+    unsigned char flag = 0;
+    unsigned char flag2 = 0;
+    ((C_002ce320*)ptr)->sub_006EB6A0();
+    int value5 = (int)sub_006ECC20((unsigned int)value2, (unsigned int)(int)&v_l12);
+    int ptr2 = (int)&v_l12;
+    unsigned char flag3 = (unsigned char)value5;
+    int value6 = (int)((C_002ce4d0*)ptr2)->sub_006EB6D0();
+    int value7 = (int)sub_006DC190((unsigned int)value6, (unsigned int)0);
+    int ptr3 = (int)&v_l12;
+    *(int*)((char*)(int)value + 0x2c) = value7;
+    int value8 = (int)((C_002ce560*)ptr3)->sub_006EBBD0();
+    if (flag3 != 0) {
+        value8 = (int)sub_006ED500((unsigned int)value2, (unsigned int)((int)value + 48));
+        if ((unsigned char)value8 != 0) {
+            value8 = (int)sub_006F33D0((unsigned int)value2, (unsigned int)(int)&value3);
+            if ((unsigned char)value8 != 0) {
+                value8 = (int)sub_006F33D0((unsigned int)value2, (unsigned int)(int)&value4);
+                if ((unsigned char)value8 != 0) {
+                    value8 = (int)sub_006F3300((unsigned int)value2, (unsigned int)(int)&flag);
+                    if ((unsigned char)value8 != 0) {
+                        value8 = (int)sub_006F3300((unsigned int)value2, (unsigned int)(int)&flag2);
+                        if ((unsigned char)value8 != 0) {
+                            value8 = ((VObject*)((int)value + 24))->Unk_00(value2);
+                            if ((unsigned char)value8 != 0) {
+                                *(int*)((char*)(int)value + 0x34) = ((((((flag2 & 1) << 1) | (flag & 1)) << 5) | (value4 & 31)) << 5) | (*(int*)((char*)(int)value + 0x34) & -4096) | (value3 & 31);
+                                return (bool)true;
+                            }
+                        }
+                    }
+                }
+            }
+        }
+    }
+    return (bool)false;
+}
+
+// ============================================================================
 // [VERIFIED] sub_006F5F60 (0x006F5F60, 19 B)
 // By: RRutherrfordd (Founder) | Flags: /O2 /Ot /Oy /G6 /Gd /GR /EHsc /Zp4
 // ============================================================================
@@ -276894,6 +283492,41 @@ void __cdecl sub_006FE3E0(int a1)
 }
 
 // ============================================================================
+// [VERIFIED] sub_006FE510 (0x006FE510, 47 B)
+// By: RRutherrfordd (Founder) | Flags: /O2 /Ot /Oy /G7 /Gd /GR /EHsc /Zp4
+// ============================================================================
+// verify: python portal/verify.py reports/to_submit/pc_006FE510.cpp --va 0x006FE510 --bin pc --match 'sub_006FE510' --flags '/O2 /Ot /Oy /G7 /Gd /GR /EHsc /Zp4'
+// bin: pc
+// va: 0x006FE510
+// unit: same source as xb 0x002E0490 (sub_002E0490): its verified C++ with the addresses renamed (portal/scripts/port_twins.py)
+// tool: c2scope il2c_lift + tidy64 (programs, no AI); what line by claude-opus-5-5 (the xb match), carried over by port_twins.py
+
+// Same machine code as sub_002ADCB0 (Proto 0x002ADCB0), which was matched first;
+// its addresses and names were swapped for this function's.
+
+extern "C" int __cdecl sub_006FE510(int a4)
+{
+    int t1000;
+    int t1001;
+    int t1002;
+    int t1003;
+    int t1004;
+    unsigned char t1006;
+    int t1008;
+    t1000 = (int)((int)(a4));
+    t1001 = (int)(*(int*)((char*)(t1000) + 40));
+    if (t1001 == (int)0 || (t1002 = (int)(t1001 + (int)(-8)), !(t1002 != (int)0 && (t1003 = (int)(*(int*)((char*)(t1000) + 24)), t1004 = (int)(*(int*)((char*)(t1002))), (unsigned int)(t1003) <= (unsigned int)(t1004))))) {
+        t1003 = (int)(*(int*)((char*)(t1000) + 24));
+        t1004 = (int)(*(int*)((char*)(t1000) + 20));
+        if ((unsigned int)(t1003) > (unsigned int)(t1004) || (t1006 = (unsigned char)(*(unsigned char*)((char*)(t1000) + 16)), t1006 != (unsigned char)0)) {
+            t1004 = (int)(*(int*)((char*)(t1000) + 4));
+        }
+    }
+    t1008 = (int)(t1004 - t1003);
+    return (int)(t1008);
+}
+
+// ============================================================================
 // [VERIFIED] sub_006FE680 (0x006FE680, 29 B)
 // By: dnb4ever | Flags: /O2 /Ot /Oy /G6 /Gd /GR /EHsc /Zp4
 // What it does: Resets this record's fields to zero, clears its flag, then calls a routine.
@@ -277183,6 +283816,53 @@ extern "C" void __cdecl sub_006FF740(P* p) {
     }
     p->pos++;
   }
+}
+
+// ============================================================================
+// [VERIFIED] sub_006FFC80 (0x006FFC80, 113 B)
+// By: RRutherrfordd (Founder) | Flags: /O2 /Ot /Oy /G7 /Gd /GR /EHsc /Zp4
+// What it does: Joins tokens read by the parser into its text buffer until an empty one comes, and returns the start of the joined text.
+// ============================================================================
+// verify: python portal/verify.py reports/to_submit/pc_006FFC80.cpp --va 0x006FFC80 --bin pc --match 'sub_006FFC80' --flags '/O2 /Ot /Oy /G7 /Gd /GR /EHsc /Zp4'
+// bin: pc
+// va: 0x006FFC80
+// what: Joins tokens read by the parser into its text buffer until an empty one comes, and returns the start of the joined text.
+// how: twin
+// unit: same source as xb 0x002E16C0 (sub_002E16C0): its verified C++ with the addresses renamed (portal/scripts/port_twins.py)
+// tool: c2scope il2c_lift + tidy64 (programs, no AI); what line by claude-opus-5-5 (the xb match), carried over by port_twins.py
+
+extern "C" int __cdecl sub_006FF930(...);
+
+extern "C" int __cdecl sub_006FFC80(int obj)
+{
+    int cursor2;
+    unsigned char flag;
+    int value;
+    int result = *(int*)((char*)obj + 0x2004);
+    *(unsigned char*)result = 0;
+    int cursor = result;
+    int ptr = (int)sub_006FF930((unsigned int)obj);
+    if (*(unsigned char*)ptr != 0) {
+        do {
+            *(int*)((char*)obj + 0x2004) = cursor;
+            cursor2 = ptr;
+            flag = *(unsigned char*)ptr;
+            if (flag != 0) {
+                do {
+                    *(unsigned char*)cursor = flag;
+                    value = *(int*)((char*)obj + 0x2004);
+                    ++cursor2;
+                    ++cursor;
+                    *(int*)((char*)obj + 0x2004) = value + 1;
+                    flag = *(unsigned char*)cursor2;
+                } while (flag != 0);
+            }
+            ptr = (int)sub_006FF930((unsigned int)obj);
+        } while (*(unsigned char*)ptr != 0);
+    }
+    *(unsigned char*)cursor = 0;
+    *(int*)((char*)obj + 0x2004) = *(int*)((char*)obj + 0x2004) + 1;
+    return result;
 }
 
 // ============================================================================

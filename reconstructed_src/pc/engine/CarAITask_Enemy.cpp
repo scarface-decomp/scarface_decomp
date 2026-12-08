@@ -1,8 +1,8 @@
 // ============================================================================
-// SCARFACE: THE WORLD IS YOURS — Retail PC Scarface.exe v1.00.2, engine/CarAITask_Enemy.cpp (3 verified)
+// SCARFACE: THE WORLD IS YOURS — Retail PC Scarface.exe v1.00.2, engine/CarAITask_Enemy.cpp (4 verified)
 // GENERATED from reports/verified_registry.json by portal/tools/registry_outputs.py. Do not edit.
-// PROGRESS: 3 of 6 functions matched (50.00%). NOT COMPLETE YET.
-// The 3 still to do are listed in their place in Original_Binary_Order_PC_1002.cpp as "// [TODO] address name (size)"
+// PROGRESS: 4 of 6 functions matched (66.67%). NOT COMPLETE YET.
+// The 2 still to do are listed in their place in Original_Binary_Order_PC_1002.cpp as "// [TODO] address name (size)"
 // lines, so you can see what is missing and where; matched ones are the C++ itself.
 // Every [VERIFIED] block compiled byte-for-byte with Microsoft (R) 32-bit C/C++ Optimizing Compiler Version 13.10.3052 for 80x86.
 // Blocks marked 'excerpt' are cut from the named source file and are built from that file;
@@ -114,6 +114,41 @@ void CarAITask_Enemy::vfunc_31()
     if (t2) {
         ((Object*)t2)->sub_0054C210(1);
     }
+}
+
+// ============================================================================
+// [VERIFIED] CarAITask_Enemy::vfunc_34 (0x00555240, 70 B)
+// By: RRutherrfordd (Founder) | Flags: /O2 /Ot /Oy /G6 /Gd /GR /EHsc /Zp4
+// What it does: Enemy car task: resets its targets and settings to defaults and clears the vehicle's current order.
+// ============================================================================
+// verify: python portal/verify.py reports/to_submit/pc_00555240.cpp --va 0x00555240 --bin pc --match 'vfunc_34@CarAITask_Enemy@@|vfunc_34@CarAITask_Enemy@'
+// bin: pc
+// va: 0x00555240
+// what: Enemy car task: resets its targets and settings to defaults and clears the vehicle's current order.
+// how: twin
+// unit: same source as xb 0x00146C60 (CarAITask_Enemy::vfunc_34): its verified C++ with the addresses renamed (portal/scripts/port_twins.py)
+// tool: c2scope il2c_lift + tidy64 (programs, no AI); what line by claude-opus-5-5 (the xb match), carried over by port_twins.py
+
+extern "C" int __cdecl sub_00443A00(...);
+struct C_0013cfe0 { void sub_0054C020(unsigned int); };
+struct C_001467d0 { int sub_00554DF0(unsigned int); };
+
+extern "C" void __fastcall sub_00555240(char* value, int unused)
+{
+    int value2 = -1;
+    *(int*)((char*)(int)value + 0x64) = value2;
+    *(int*)((char*)(int)value + 0x68) = value2;
+    int value3 = *(int*)((char*)(int)value + 0x28);
+    *(int*)((char*)(int)value + 0x78) = 1;
+    *(unsigned char*)((char*)(int)value + 0x7c) = 0;
+    *(unsigned char*)((char*)(int)value + 0x7e) = 1;
+    *(float*)((char*)(int)value + 0x44) = (float)0;
+    int ptr = (int)sub_00443A00((unsigned int)value3);
+    if (ptr != 0) {
+        ((C_0013cfe0*)ptr)->sub_0054C020((unsigned int)0);
+    }
+    ((C_001467d0*)(int)value)->sub_00554DF0((unsigned int)0);
+    return;
 }
 
 // ============================================================================

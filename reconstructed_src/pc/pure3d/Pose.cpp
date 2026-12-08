@@ -1,8 +1,8 @@
 // ============================================================================
-// SCARFACE: THE WORLD IS YOURS — Retail PC Scarface.exe v1.00.2, pure3d/Pose.cpp (6 verified)
+// SCARFACE: THE WORLD IS YOURS — Retail PC Scarface.exe v1.00.2, pure3d/Pose.cpp (7 verified)
 // GENERATED from reports/verified_registry.json by portal/tools/registry_outputs.py. Do not edit.
-// PROGRESS: 6 of 9 functions matched (66.67%). NOT COMPLETE YET.
-// The 3 still to do are listed in their place in Original_Binary_Order_PC_1002.cpp as "// [TODO] address name (size)"
+// PROGRESS: 7 of 9 functions matched (77.78%). NOT COMPLETE YET.
+// The 2 still to do are listed in their place in Original_Binary_Order_PC_1002.cpp as "// [TODO] address name (size)"
 // lines, so you can see what is missing and where; matched ones are the C++ itself.
 // Every [VERIFIED] block compiled byte-for-byte with Microsoft (R) 32-bit C/C++ Optimizing Compiler Version 13.10.3052 for 80x86.
 // Blocks marked 'excerpt' are cut from the named source file and are built from that file;
@@ -46,6 +46,76 @@ void Class_00669530::sub_00669530(int a1)
         v07(a1);
         m_Field1D &= 0xFD;
     }
+}
+
+// ============================================================================
+// [VERIFIED] pure3d::Pose::vfunc_07 (0x00669560, 280 B)
+// By: RRutherrfordd (Founder) | Flags: /O2 /Ot /Oy /G7 /Gd /GR /EHsc /Zp4
+// What it does: Rebuilds a skeleton pose's world matrices from each joint's rotation and position, parent by parent, then clears its changed flag.
+// ============================================================================
+// verify: python portal/verify.py reports/to_submit/pc_00669560.cpp --va 0x00669560 --bin pc --match 'vfunc_07@Pose@pure3d@@|vfunc_07@Pose@pure3d@' --flags '/O2 /Ot /Oy /G7 /Gd /GR /EHsc /Zp4'
+// bin: pc
+// va: 0x00669560
+// what: Rebuilds a skeleton pose's world matrices from each joint's rotation and position, parent by parent, then clears its changed flag.
+// how: twin
+// unit: same source as proto 0x0023D380 (pure3d::Pose::vfunc_07): its verified C++ with the addresses renamed (portal/scripts/port_twins.py)
+// tool: c2scope il2c_lift + tidy64 (programs, no AI); what line by claude-opus-5-5 (the proto match), carried over by port_twins.py
+
+#include <string.h>
+struct C_002003c0 { int sub_006608C0(); };
+struct C_00660C90 { void sub_00660C90(unsigned int); };
+struct C_00200e50 { int sub_006614D0(unsigned int, unsigned int); };
+struct C_0023ff60 { void sub_006626E0(unsigned int); };
+
+extern "C" void __fastcall sub_00669560(char* value, int unused, int value2)
+{
+    int v_l128[16];
+    int v_l64[16];
+    int ptr;
+    int index2;
+    int index3;
+    int value3;
+    int value4;
+    int ptr2;
+    int value5;
+    int ptr3;
+    if (value2 != 0) {
+        ((C_002003c0*)(int)&v_l128)->sub_006608C0();
+        ((C_0023ff60*)*(int*)((char*)(int)value + 0x14))->sub_006626E0((unsigned int)(int)&v_l128);
+        ((C_00660C90*)(int)&v_l128)->sub_00660C90((unsigned int)*(int*)((char*)(int)value + 0x18));
+        ((C_00200e50*)*(int*)((char*)(int)value + 0x10))->sub_006614D0((unsigned int)(int)&v_l128, (unsigned int)value2);
+    } else {
+        if ((*(unsigned char*)((char*)(int)value + 0x1d) & 1) == 0) {
+            return;
+        }
+        ((C_002003c0*)(int)&v_l128)->sub_006608C0();
+        ((C_0023ff60*)*(int*)((char*)(int)value + 0x14))->sub_006626E0((unsigned int)(int)&v_l128);
+        ((C_00660C90*)(int)&v_l128)->sub_00660C90((unsigned int)*(int*)((char*)(int)value + 0x18));
+        memcpy((void*)*(int*)((char*)(int)value + 0x10), (void*)(int)&v_l128, (unsigned int)64);
+    }
+    ((C_002003c0*)(int)&v_l64)->sub_006608C0();
+    int index = 1;
+    if (*(unsigned char*)((char*)(int)value + 0x1c) > 1) {
+        ptr = 64;
+        index2 = 12;
+        index3 = 16;
+        do {
+            ((C_0023ff60*)(*(int*)((char*)(int)value + 0x14) + index3))->sub_006626E0((unsigned int)(int)&v_l64);
+            ((C_00660C90*)(int)&v_l64)->sub_00660C90((unsigned int)(*(int*)((char*)(int)value + 0x18) + index2));
+            value3 = *(unsigned short*)((char*)*(int*)((char*)*(int*)((char*)(int)value + 8) + 0x24) + index * 2);
+            value4 = *(int*)((char*)(int)value + 0x10);
+            ((C_00200e50*)(ptr + value4))->sub_006614D0((unsigned int)(int)&v_l64, (unsigned int)((value3 << 6) + value4));
+            ptr2 = ptr;
+            value5 = *(unsigned char*)((char*)(int)value + 0x1c);
+            ++index;
+            ptr3 = ptr2 + 64;
+            index3 += 16;
+            index2 += 12;
+            ptr = ptr3;
+        } while ((unsigned int)index < (unsigned int)value5);
+    }
+    *(unsigned char*)((char*)(int)value + 0x1d) &= (unsigned char)254;
+    return;
 }
 
 // ============================================================================

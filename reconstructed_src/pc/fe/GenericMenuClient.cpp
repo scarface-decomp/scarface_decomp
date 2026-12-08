@@ -1,8 +1,8 @@
 // ============================================================================
-// SCARFACE: THE WORLD IS YOURS — Retail PC Scarface.exe v1.00.2, fe/GenericMenuClient.cpp (9 verified)
+// SCARFACE: THE WORLD IS YOURS — Retail PC Scarface.exe v1.00.2, fe/GenericMenuClient.cpp (10 verified)
 // GENERATED from reports/verified_registry.json by portal/tools/registry_outputs.py. Do not edit.
-// PROGRESS: 9 of 11 functions matched (81.82%). NOT COMPLETE YET.
-// The 2 still to do are listed in their place in Original_Binary_Order_PC_1002.cpp as "// [TODO] address name (size)"
+// PROGRESS: 10 of 11 functions matched (90.91%). NOT COMPLETE YET.
+// The 1 still to do are listed in their place in Original_Binary_Order_PC_1002.cpp as "// [TODO] address name (size)"
 // lines, so you can see what is missing and where; matched ones are the C++ itself.
 // Every [VERIFIED] block compiled byte-for-byte with Microsoft (R) 32-bit C/C++ Optimizing Compiler Version 13.10.3052 for 80x86.
 // Blocks marked 'excerpt' are cut from the named source file and are built from that file;
@@ -133,6 +133,50 @@ void __stdcall sub_005C45D0(bool a1, int a2)
     if (!a1) {
         FrontendPlaySound(a2);
     }
+}
+
+// ============================================================================
+// [VERIFIED] GenericMenuClient::vfunc_09 (0x005C5140, 71 B)
+// By: RRutherrfordd (Founder) | Flags: /O2 /Ot /Oy /G7 /Gd /GR /EHsc /Zp4
+// What it does: Menu client: deletes the item at the given position and removes it from its list; returns true.
+// ============================================================================
+// verify: python portal/verify.py reports/to_submit/pc_005C5140.cpp --va 0x005C5140 --bin pc --match 'vfunc_09@GenericMenuClient@@|vfunc_09@GenericMenuClient@' --flags '/O2 /Ot /Oy /G7 /Gd /GR /EHsc /Zp4'
+// bin: pc
+// va: 0x005C5140
+// what: Menu client: deletes the item at the given position and removes it from its list; returns true.
+// how: twin
+// unit: same source as xb 0x00197A00 (GenericMenuClient::vfunc_09): its verified C++ with the addresses renamed (portal/scripts/port_twins.py)
+// tool: c2scope il2c_lift + tidy64 (programs, no AI); what line by claude-opus-5-5 (the xb match), carried over by port_twins.py
+
+struct VObject {
+    virtual void Unk_00(int);
+};
+
+extern "C" bool __fastcall sub_005C5140(char* value, int unused, int value2)
+{
+    int value3;
+    int value4;
+    int ptr3;
+    int ptr4;
+    int cursor = *(int*)((char*)(int)value + 4);
+    int ptr = value2 << 2;
+    int ptr2 = *(int*)((char*)ptr + cursor);
+    if (ptr2 != 0) {
+        ((VObject*)ptr2)->Unk_00(1);
+        value3 = *(int*)((char*)(int)value + 4);
+        value4 = *(int*)((char*)(int)value + 8);
+        ptr3 = value3 + ptr;
+        cursor = ptr3 + 4;
+        if (cursor != value4) {
+            ptr4 = ptr3 - cursor;
+            do {
+                *(int*)((char*)ptr4 + cursor) = *(int*)cursor;
+                cursor += 4;
+            } while (cursor != value4);
+        }
+        *(int*)((char*)(int)value + 8) += -4;
+    }
+    return (bool)true;
 }
 
 // ============================================================================

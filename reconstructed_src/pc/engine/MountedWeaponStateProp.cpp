@@ -1,8 +1,8 @@
 // ============================================================================
-// SCARFACE: THE WORLD IS YOURS — Retail PC Scarface.exe v1.00.2, engine/MountedWeaponStateProp.cpp (5 verified)
+// SCARFACE: THE WORLD IS YOURS — Retail PC Scarface.exe v1.00.2, engine/MountedWeaponStateProp.cpp (6 verified)
 // GENERATED from reports/verified_registry.json by portal/tools/registry_outputs.py. Do not edit.
-// PROGRESS: 5 of 9 functions matched (55.56%). NOT COMPLETE YET.
-// The 4 still to do are listed in their place in Original_Binary_Order_PC_1002.cpp as "// [TODO] address name (size)"
+// PROGRESS: 6 of 9 functions matched (66.67%). NOT COMPLETE YET.
+// The 3 still to do are listed in their place in Original_Binary_Order_PC_1002.cpp as "// [TODO] address name (size)"
 // lines, so you can see what is missing and where; matched ones are the C++ itself.
 // Every [VERIFIED] block compiled byte-for-byte with Microsoft (R) 32-bit C/C++ Optimizing Compiler Version 13.10.3052 for 80x86.
 // Blocks marked 'excerpt' are cut from the named source file and are built from that file;
@@ -213,5 +213,38 @@ MountedWeaponStateProp* MountedWeaponStateProp::vfunc_01(int a1)
         sub_0043CE70((int)this);
     }
     return this;
+}
+
+// ============================================================================
+// [VERIFIED] MountedWeaponStateProp::vfunc_72 (0x00610460, 63 B)
+// By: RRutherrfordd (Founder) | Flags: /O2 /Ot /Oy /G7 /Gd /GR /EHsc /Zp4
+// What it does: When it has a link, passes its owner and that link to a helper; otherwise runs its default handler with the given value.
+// ============================================================================
+// verify: python portal/verify.py reports/to_submit/pc_00610460.cpp --va 0x00610460 --bin pc --match 'vfunc_72@MountedWeaponStateProp@@|vfunc_72@MountedWeaponStateProp@' --flags '/O2 /Ot /Oy /G7 /Gd /GR /EHsc /Zp4'
+// bin: pc
+// va: 0x00610460
+// what: When it has a link, passes its owner and that link to a helper; otherwise runs its default handler with the given value.
+// how: twin
+// unit: same source as xb 0x001F5C10 (MountedWeaponStateProp::vfunc_72): its verified C++ with the addresses renamed (portal/scripts/port_twins.py)
+// tool: c2scope il2c_lift + tidy64 (programs, no AI); what line by claude-opus-5-5 (the xb match), carried over by port_twins.py
+
+extern "C" int __cdecl sub_00443A00(...);
+struct C_001f4f90 { int sub_0060F950(unsigned int, unsigned int); };
+extern "C" int __cdecl sub_0060FD30(...);
+
+extern "C" void __fastcall sub_00610460(char* value, int unused, int value2)
+{
+    int value3;
+    int value4;
+    int value5;
+    if (*(int*)((char*)(int)value + 0x184) != 0) {
+        value3 = *(int*)((char*)(int)value + 0x154);
+        value4 = (int)sub_00443A00((unsigned int)value3);
+        value5 = *(int*)((char*)(int)value + 0x184);
+        sub_0060FD30((unsigned int)value4, (unsigned int)(int)value, (unsigned int)value5);
+        return;
+    }
+    ((C_001f4f90*)(int)value)->sub_0060F950((unsigned int)value2, (unsigned int)0);
+    return;
 }
 

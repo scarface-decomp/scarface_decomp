@@ -1,8 +1,8 @@
 // ============================================================================
-// SCARFACE: THE WORLD IS YOURS — Retail PC Scarface.exe v1.00.2, engine/WheeledVehicleObject.cpp (2 verified)
+// SCARFACE: THE WORLD IS YOURS — Retail PC Scarface.exe v1.00.2, engine/WheeledVehicleObject.cpp (3 verified)
 // GENERATED from reports/verified_registry.json by portal/tools/registry_outputs.py. Do not edit.
-// PROGRESS: 2 of 6 functions matched (33.33%). NOT COMPLETE YET.
-// The 4 still to do are listed in their place in Original_Binary_Order_PC_1002.cpp as "// [TODO] address name (size)"
+// PROGRESS: 3 of 6 functions matched (50.00%). NOT COMPLETE YET.
+// The 3 still to do are listed in their place in Original_Binary_Order_PC_1002.cpp as "// [TODO] address name (size)"
 // lines, so you can see what is missing and where; matched ones are the C++ itself.
 // Every [VERIFIED] block compiled byte-for-byte with Microsoft (R) 32-bit C/C++ Optimizing Compiler Version 13.10.3052 for 80x86.
 // Blocks marked 'excerpt' are cut from the named source file and are built from that file;
@@ -59,5 +59,60 @@ WheeledVehicleObject* WheeledVehicleObject::vfunc_01(int a1)
         sub_0043CE70((int)this);
     }
     return this;
+}
+
+// ============================================================================
+// [VERIFIED] WheeledVehicleObject::vfunc_72 (0x00633340, 120 B)
+// By: RRutherrfordd (Founder) | Flags: /O2 /Ot /Oy /G6 /Gd /GR /EHsc /Zp4
+// What it does: Rates the wheeled vehicle's physics state as 0, 1 or 2 from a reading, a count against the given limit and a speed check.
+// ============================================================================
+// verify: python portal/verify.py reports/to_submit/pc_00633340.cpp --va 0x00633340 --bin pc --match 'vfunc_72@WheeledVehicleObject@@|vfunc_72@WheeledVehicleObject@'
+// bin: pc
+// va: 0x00633340
+// what: Rates the wheeled vehicle's physics state as 0, 1 or 2 from a reading, a count against the given limit and a speed check.
+// how: twin
+// unit: same source as xb 0x00213ED0 (WheeledVehicleObject::vfunc_72): its verified C++ with the addresses renamed (portal/scripts/port_twins.py)
+// tool: c2scope il2c_lift + tidy64 (programs, no AI); what line by claude-opus-5-5 (the xb match), carried over by port_twins.py
+
+extern "C" unsigned char DAT_0072F994[];
+extern "C" unsigned char DAT_007E9D8C[];
+struct C_0009cde0 { int sub_004C36D0(); };
+struct C_000ab360 { double sub_004D0AB0(); };
+extern "C" int __cdecl sub_00636650(...);
+
+extern "C" int __stdcall sub_00633340(int a4)
+{
+    int t1004;
+    int t1007;
+    int t1008;
+    int t1009;
+    int t1010;
+    double t4;
+    int t1017;
+    float t1019;
+    int t1020;
+    int t1021;
+    int t1026;
+    int t1030;
+    t1004 = (int)sub_00636650();
+    t1007 = (int)(t1004);
+    if (t1007 != (int)0) {
+        t1008 = (int)(t1007 + (int)72);
+        if (t1008 != (int)0) {
+            t1009 = (int)(*(int*)((char*)(t1008) + 1400));
+            t1010 = (int)(t1008);
+            t4 = (double)((C_000ab360*)(t1010))->sub_004D0AB0();
+            if (!((float)(*(float*)DAT_0072F994) != (float)(t4))) {
+                t1017 = (int)((int)2);
+                return (int)(t1017);
+            }
+            if (t1009 >= (int)(a4) || (t1019 = (float)(*(float*)((char*)(t1007) + 1712)), !(!(t1019 > (float)(*(float*)DAT_007E9D8C)) && (t1020 = (int)(*(int*)((char*)(t1008) + 680)), t1021 = (int)((C_0009cde0*)(t1020))->sub_004C36D0(), t1021 < (int)2)))) {
+                t1026 = (int)((int)1);
+                return (int)(t1026);
+            }
+        }
+    }
+    t1030 = (int)((int)0);
+    return (int)(t1030);
 }
 
