@@ -52,6 +52,8 @@ CASES = {
     "Flag::vfunc_01": bytes.fromhex("8B 51 08 33 C0 85 D2 0F 95 C0 C3"),             # int: return m_Field08 != 0;
     "Short::vfunc_01": bytes.fromhex("66 8B 41 08 C3"),                              # return m_Field08; (a short)
     "No::vfunc_02": bytes.fromhex("32 C0 C2 08 00"),                                 # return false;
+    # A COM call: `this` pushed as the first argument, __stdcall (Direct3D's interfaces).
+    "Com::vfunc_01": bytes.fromhex("8B 41 0C 8B 08 50 FF 51 08 C3"),                 # m_Field0C->Release();
 }
 
 
@@ -101,6 +103,12 @@ def test_a_frame_pointer_and_a_jump_means_the_arguments_are_handed_on(tmp_path):
     code = CASES["Fwd::vfunc_01"]
     cpp = starter(image_with(tmp_path, code), code, "Fwd::vfunc_01")
     assert "vfunc_01(int a1)" in cpp and "sub_00011100(a1);" in cpp
+
+
+def test_a_com_call_is_a_stdcall_virtual_without_this_as_an_argument(tmp_path):
+    code = CASES["Com::vfunc_01"]
+    cpp = starter(image_with(tmp_path, code), code, "Com::vfunc_01")
+    assert "virtual void __stdcall vfunc_02();" in cpp and "->vfunc_02();" in cpp
 
 
 def test_sse_code_reads_as_float_code(tmp_path):
@@ -288,3 +296,22 @@ def test_a_label_before_the_end_still_compiles(tmp_path):
         img = image_with(tmp_path, code)
         res = MV.verify_submission(cpp.replace("void f()", "void sub_00011000()"), code, FLAGS, "", fn_va=FN, image=img)
         assert res.get("ok"), (res.get("compiler_error"), cpp)
+
+
+@needs_compiler
+def test_a_member_that_hands_its_own_this_on_is_one_of_the_readings(tmp_path):
+    """`void C::f(int a1, int a2) { if (a2 == 1) g(a1); else h(a1); }` with g and h members: ecx is never touched,
+    so the instructions look like a plain function's, but the compiler keeps ecx for `this` and picks other
+    registers. synthesize_variants offers that reading too."""
+    other2 = OTHER + 0x10
+    code = (bytes.fromhex("83 7C 24 08 01 75 0D 8B 44 24 04 50") + call(12, OTHER) + bytes.fromhex("C2 08 00")
+            + bytes.fromhex("8B 54 24 04 52") + call(25, other2) + bytes.fromhex("C2 08 00"))
+    img = image_with(tmp_path, code)
+    import starter_synth as SS
+    variants = SS.synthesize_variants("sub_00011000", f"0x{FN:08X}", code, DS.disassemble(code),
+                                      relocs=D.find_relocations(code, FN, img))
+    exact = []
+    for cpp in variants:
+        res = MV.verify_submission(cpp, code, FLAGS, "", fn_va=FN, image=img)
+        exact.append(bool(res.get("is_exact")))
+    assert any(exact) and not exact[0], variants

@@ -580,12 +580,46 @@ def cmd_packet(args) -> int:
     WORK.mkdir(exist_ok=True)
     out = WORK / f"{b}_{va:08X}.cpp"
     if not out.exists() or args.force:
-        body = entry["code"] if entry else synthesize_cpp(symbol, label, tb, lines, relocs=relocs)
+        body = entry["code"] if entry else best_starter(out, b, va, symbol, label, tb, lines, relocs)
         out.write_text(f"// bin: {b}\n// va: 0x{va:08X}\n// what: \n// tool: \n\n{body.rstrip()}\n", encoding="utf-8")
         print(f"\nstarter written to {out.relative_to(ROOT)}")
     else:
         print(f"\n{out.relative_to(ROOT)} is already there (kept; --force writes the starter again)")
     return 0
+
+
+def best_starter(out: Path, b: str, va: int, symbol: str, label: str, tb: bytes, lines, relocs) -> str:
+    """The starter: the instructions can be read more than one way (whether eax is returned, whether a
+    function that never touches ecx is a member handing its `this` on), so with the compiler set up each
+    reading is compiled and the one that comes closest is written. Without the compiler, the first."""
+    from disasm_synth import synthesize_all, synthesize_cpp
+    try:
+        readings = synthesize_all(symbol, label, tb, lines, relocs=relocs)
+    except Exception:
+        readings = []
+    if len(readings) < 2:
+        return readings[0] if readings else synthesize_cpp(symbol, label, tb, lines, relocs=relocs)
+    import msvc_verify as MV
+    if MV.find_msvc71_bin() is None:
+        return readings[0]
+    best, best_score = readings[0], -1
+    trial = out.with_name(out.stem + ".reading.cpp")
+    try:
+        for code in readings:
+            trial.write_text(f"// bin: {b}\n// va: 0x{va:08X}\n\n{code.rstrip()}\n", encoding="utf-8")
+            try:
+                ok, r, _t, _text = check(trial)
+            except Exception:
+                continue
+            score = 10 ** 9 if ok else (r.get("matched_bytes", -1) if r.get("ok") else -1)
+            if score > best_score:
+                best, best_score = code, score
+            if ok:
+                break
+    finally:
+        if trial.exists():
+            trial.unlink()
+    return best
 
 
 def header(text: str) -> dict:

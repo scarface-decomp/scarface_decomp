@@ -671,8 +671,21 @@ class Callee:
 
     def decls(self, virtual: bool = False) -> List[str]:
         kw = "virtual " if virtual else ""
-        return [f"    {kw}{ctype(self.ret)} {self.name}({self.params(o)});"
+        cc = "__stdcall " if virtual and getattr(self, "com", False) else ""
+        return [f"    {kw}{ctype(self.ret)} {cc}{self.name}({self.params(o)});"
                 for o in (getattr(self, "overloads", None) or [self.arg_types or []])][:1 if virtual else None]
+
+
+def _same(cx, a: "E", b: "E") -> bool:
+    """The same value: the same object, or written the same way."""
+    if a is b:
+        return True
+    if type(a) is not type(b):
+        return False
+    try:
+        return a.r(cx) == b.r(cx)
+    except Exception:
+        return False
 
 
 class Call(E):
@@ -1113,8 +1126,11 @@ class Lifter:
             for reg in w:
                 writes.setdefault(reg, []).append(k)
         self.writes = writes
+        self.ecx_explicit = any(ins[k].mn != "call" for k in writes.get("ecx", []))
         self.entry_live = live_in[0] if blocks else set()
         self.thiscall = self.is_method or ("ecx" in self.entry_live and "ecx" in self._read_before_write())
+        if getattr(self, "pass_this", False) and not self.thiscall:
+            self.thiscall = True        # a member function that hands its own `this` on (see synthesize_variants)
         if self.thiscall and not self.is_method:
             self.names["cls"] = "Class_" + (f"{self.va:08X}" if self.va is not None else "Unknown")
             self.is_method = True
@@ -1881,6 +1897,9 @@ class Lifter:
         ecx = self.reg.get("ecx")
         method_obj = ecx if (self.ecx_set and not caller_pops and ecx is not None
                              and not isinstance(ecx, (Unknown, Num))) else None
+        if (method_obj is None and getattr(self, "pass_this", False) and not self.ecx_set and not caller_pops
+                and x.ext and not self.ecx_explicit):
+            method_obj = This()         # ecx still holds this function's own `this`: a call to another method
         call: Optional[Call] = None
         if x.ext and isinstance(op, Imm):
             if method_obj is not None:
@@ -1924,7 +1943,16 @@ class Lifter:
                             break
                         k += 1
                         owner = f"Object{k}"
-                call = Call(self.callee(f"vfunc_{slot:02d}", "virtual", owner, slot), obj, args)
+                com = (not caller_pops and args and not (self.ecx_set and ecx is not None and _same(self, ecx, obj))
+                       and _same(self, args[0], obj))
+                if com:
+                    # COM: `this` goes on the stack as the first argument and the method cleans up
+                    # (__stdcall), as Direct3D's interfaces do: `dev->SetTexture(i, 0)`.
+                    args = args[1:]
+                callee = self.callee(f"vfunc_{slot:02d}", "virtual", owner, slot)
+                if com:
+                    callee.com = True
+                call = Call(callee, obj, args)
             else:
                 f = self.value(op)
                 if f is None:
@@ -2359,11 +2387,13 @@ def render_thunk(symbol: str, va_label: str, va: int, n: int, back: int, dest: i
 def synthesize_variants(symbol: str, va_label: str, target: bytes, disasm: Sequence[str], relocs=None) -> List[str]:
     """The starter code and the other readings of the same instructions, for a tool that can compile
     each and keep the one that matches. Today the second reading differs in whether the function
-    returns what is in eax: the instructions alone do not always say."""
+    returns what is in eax: the instructions alone do not always say. The third reads the function as a
+    member function that never touches ecx and calls other members with the same `this`: such a
+    function looks like a plain one, but the compiler keeps ecx free, which changes its registers."""
     out: List[str] = []
-    for flip in (False, True):
+    for flip, pass_this in ((False, False), (True, False), (False, True)):
         try:
-            code = synthesize(symbol, va_label, target, disasm, relocs, flip_value=flip)
+            code = synthesize(symbol, va_label, target, disasm, relocs, flip_value=flip, pass_this=pass_this)
         except Exception:
             continue
         if code not in out:
@@ -2372,7 +2402,7 @@ def synthesize_variants(symbol: str, va_label: str, target: bytes, disasm: Seque
 
 
 def synthesize(symbol: str, va_label: str, target: bytes, disasm: Sequence[str], relocs=None,
-               flip_value: bool = False) -> str:
+               flip_value: bool = False, pass_this: bool = False) -> str:
     m = re.search(r"0x([0-9A-Fa-f]+)", va_label or "")
     va = int(m.group(1), 16) if m else None
     thunk = adjustor_thunk(target, va)
@@ -2382,6 +2412,7 @@ def synthesize(symbol: str, va_label: str, target: bytes, disasm: Sequence[str],
     attach_relocs(insns, target, va, relocs)
     lf = Lifter(symbol, va, target, insns)
     lf.flip_value = flip_value
+    lf.pass_this = pass_this
     lf.has_vptr = lf.own_slot is not None
     lf.byte_ret = any(x.mn == "mov" and x.ops and isinstance(x.ops[0], Reg) and x.ops[0].name == "al" for x in insns)
     lf.ret_width = result_width(insns)
