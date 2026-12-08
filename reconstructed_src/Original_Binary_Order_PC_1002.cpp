@@ -28314,7 +28314,7 @@ void CollisionBehaviourTypeGroup::vfunc_13()
 // [TODO] 0x004215A0 sub_004215A0 (155 B)
 // [TODO] 0x00421640 sub_00421640 (69 B)
 // ============================================================================
-// [VERIFIED] sub_00421690 (0x00421690, 41 B)
+// [VERIFIED] sub_00421690 = CollisionBehaviourGroup_AddWorld (0x00421690, 41 B)
 // By: RRutherrfordd (Founder) | Flags: /O2 /Ot /Oy /G6 /Gd /GR /EHsc /Zp4
 // ============================================================================
 // verify: python portal/verify.py reports/to_submit/pc_00421690.cpp --va 0x00421690 --bin pc --match 'sub_00421690'
@@ -40032,7 +40032,7 @@ void __cdecl sub_00438D20(const char* name)
 
 // [TODO] 0x00438D60 sub_00438D60 (48 B)
 // ============================================================================
-// [VERIFIED] sub_00438D90 (0x00438D90, 18 B)
+// [VERIFIED] sub_00438D90 = IsTextbibleKey (0x00438D90, 18 B)
 // By: RRutherrfordd (Founder) | Flags: /O2 /Ot /Oy /G6 /Gd /GR /EHsc /Zp4
 // ============================================================================
 // verify: python portal/verify.py reports/to_submit/pc_00438D90.cpp --va 0x00438D90 --bin pc --match 'sub_00438D90'
@@ -40081,7 +40081,7 @@ void Class_00438DB0::sub_00438DB0()
 
 // [TODO] 0x00438DC0 sub_00438DC0 (351 B)
 // ============================================================================
-// [VERIFIED] sub_00438F20 (0x00438F20, 16 B)
+// [VERIFIED] sub_00438F20 = FindObjectByName (0x00438F20, 16 B)
 // By: RRutherrfordd (Founder) | Flags: /O2 /Ot /Oy /G6 /Gd /GR /EHsc /Zp4
 // ============================================================================
 // verify: python portal/verify.py reports/to_submit/pc_00438F20.cpp --va 0x00438F20 --bin pc --match 'sub_00438F20'
@@ -43883,7 +43883,7 @@ GameMemorySegmentCollection::GameMemorySegmentCollection() {}                  /
 // [TODO] 0x0043C620 sub_0043C620 (177 B)
 // [TODO] 0x0043C6E0 GameMemorySegmentCollection::vfunc_03 (36 B)
 // ============================================================================
-// [VERIFIED] sub_0043C710 (0x0043C710, 29 B)
+// [VERIFIED] sub_0043C710 = ScopedHeap::ScopedHeap (0x0043C710, 29 B)
 // By: RRutherrfordd (Founder) | Flags: /O2 /Ot /Oy /G6 /Gd /GR /EHsc /Zp4
 // ============================================================================
 // verify: python portal/verify.py reports/to_submit/pc_0043C710.cpp --va 0x0043C710 --bin pc --match 'sub_0043C710'
@@ -43914,7 +43914,7 @@ Class_0043C710* Class_0043C710::sub_0043C710(int a1)
 }
 
 // ============================================================================
-// [VERIFIED] sub_0043C730 (0x0043C730, 10 B)
+// [VERIFIED] sub_0043C730 = ScopedHeap::~ScopedHeap (0x0043C730, 10 B)
 // By: RRutherrfordd (Founder) | Flags: /O2 /Ot /Oy /G6 /Gd /GR /EHsc /Zp4
 // ============================================================================
 // verify: python portal/verify.py reports/to_submit/pc_0043C730.cpp --va 0x0043C730 --bin pc --match 'sub_0043C730'
@@ -44998,7 +44998,7 @@ void* __cdecl sub_0043CE00(unsigned int size)
 }
 
 // ============================================================================
-// [VERIFIED] sub_0043CE20 (0x0043CE20, 19 B)
+// [VERIFIED] sub_0043CE20 = AllocateInHeap (0x0043CE20, 19 B)
 // By: RRutherrfordd (Founder) | Flags: /O2 /Ot /Oy /G6 /Gd /GR /EHsc /Zp4
 // ============================================================================
 // verify: python portal/verify.py reports/to_submit/pc_0043CE20.cpp --va 0x0043CE20 --bin pc --match 'sub_0043CE20'
@@ -47384,7 +47384,7 @@ L_29:
 }
 
 // ============================================================================
-// [VERIFIED] sub_00441B60 (0x00441B60, 46 B)
+// [VERIFIED] sub_00441B60 = GameGroup::Purge (0x00441B60, 46 B)
 // By: RRutherrfordd (Founder) | Flags: /O2 /Ot /Oy /G6 /Gd /GR /EHsc /Zp4
 // ============================================================================
 // verify: python portal/verify.py reports/to_submit/pc_00441B60.cpp --va 0x00441B60 --bin pc --match 'sub_00441B60'
@@ -49995,7 +49995,7 @@ int GameSimObject::vfunc_63()
 // [TODO] 0x00443040 sub_00443040 (141 B)
 // [TODO] 0x004430D0 GameSimObject::vfunc_04 (275 B)
 // ============================================================================
-// [VERIFIED] sub_004431F0 (0x004431F0, 17 B)
+// [VERIFIED] sub_004431F0 = GameSimObject::GetSpawnObject (0x004431F0, 17 B)
 // By: RRutherrfordd (Founder) | Flags: /O2 /Ot /Oy /G6 /Gd /GR /EHsc /Zp4
 // ============================================================================
 // verify: python portal/verify.py reports/to_submit/pc_004431F0.cpp --va 0x004431F0 --bin pc --match 'sub_004431F0'
@@ -51630,7 +51630,7 @@ void CollisionBehaviourTypeGroup::vfunc_07()
 }
 
 // ============================================================================
-// [VERIFIED] sub_00443A00 (0x00443A00, 45 B)
+// [VERIFIED] sub_00443A00 = LookUpHandle (0x00443A00, 45 B)
 // By: RRutherrfordd (Founder) | Flags: /O2 /Ot /Oy /G6 /Gd /GR /EHsc /Zp4
 // What it does: Finds the object a handle stands for in the game's handle table, or 0 when the handle is stale.
 // ============================================================================
@@ -52710,7 +52710,7 @@ void Method0<void>::vfunc_00(ScriptObject* obj, void*)
 }
 
 // ============================================================================
-// [VERIFIED] sub_00446300 (0x00446300, 76 B)
+// [VERIFIED] sub_00446300 = ConcreteClassRep<GameGroup>::Init (0x00446300, 76 B)
 // By: RRutherrfordd (Founder) | Flags: /O2 /Ot /Oy /G6 /Gd /GR /EHsc /Zp4
 // What it does: Class registration for GameGroup: builds its class record and registers it with the script class table.
 // ============================================================================
@@ -53711,7 +53711,7 @@ template <> CScript::Method0<int >::Method0(void* function) : RegisteredFunction
 }
 
 // ============================================================================
-// [VERIFIED] sub_00446860 (0x00446860, 76 B)
+// [VERIFIED] sub_00446860 = ConcreteClassRep<GameSet>::Init (0x00446860, 76 B)
 // By: RRutherrfordd (Founder) | Flags: /O2 /Ot /Oy /G6 /Gd /GR /EHsc /Zp4
 // What it does: Class registration for GameSet: builds its class record and registers it with the script class table.
 // ============================================================================
@@ -83385,7 +83385,7 @@ int __cdecl sub_0048A300(int a1, int a2)
 }
 
 // ============================================================================
-// [VERIFIED] sub_0048A320 (0x0048A320, 25 B)
+// [VERIFIED] sub_0048A320 = dSprintf (0x0048A320, 25 B)
 // By: RRutherrfordd (Founder) | Flags: /O2 /Ot /Oy /G6 /Gd /GR /EHsc /Zp4
 // What it does: Formats a message from a format text and the following arguments into the given buffer (vsprintf).
 // ============================================================================
@@ -85705,7 +85705,7 @@ void* d3dShader::vfunc_24()
 }
 
 // ============================================================================
-// [VERIFIED] sub_004918D0 (0x004918D0, 8 B)
+// [VERIFIED] sub_004918D0 = myTest3 (0x004918D0, 8 B)
 // By: RRutherrfordd (Founder) | Flags: /O2 /Ot /Oy /G6 /Gd /GR /EHsc /Zp4
 // ============================================================================
 // verify: python portal/verify.py reports/to_submit/pc_004918D0.cpp --va 0x004918D0 --bin pc --match 'sub_004918D0'
@@ -87022,7 +87022,7 @@ L_25:
 }
 
 // ============================================================================
-// [VERIFIED] sub_00494580 (0x00494580, 6 B)
+// [VERIFIED] sub_00494580 = GetGlobalNamespace (0x00494580, 6 B)
 // By: RRutherrfordd (Founder) | Flags: /O2 /Ot /Oy /G6 /Gd /GR /EHsc /Zp4
 // ============================================================================
 // Same machine code as sub_0001E5D0 (0x0001E5D0), which was matched first;
@@ -87138,7 +87138,7 @@ void __cdecl sub_004949E0(void)
 // [TODO] 0x004950C0 sub_004950C0 (39 B)
 // [TODO] 0x004950F0 sub_004950F0 (82 B)
 // ============================================================================
-// [VERIFIED] sub_00495150 (0x00495150, 16 B)
+// [VERIFIED] sub_00495150 = FindOrCreateNamespace (0x00495150, 16 B)
 // By: RRutherrfordd (Founder) | Flags: /O2 /Ot /Oy /G6 /Gd /GR /EHsc /Zp4
 // ============================================================================
 // verify: python portal/verify.py reports/to_submit/pc_00495150.cpp --va 0x00495150 --bin pc --match 'sub_00495150'
@@ -102911,7 +102911,7 @@ const char* __cdecl VectorSetZ(void* object, int argc, const char** argv)
 }
 
 // ============================================================================
-// [VERIFIED] sub_004BF8A0 (0x004BF8A0, 29 B)
+// [VERIFIED] sub_004BF8A0 = VectorDot (0x004BF8A0, 29 B)
 // By: RRutherrfordd (Founder) | Flags: /O2 /Ot /Oy /G6 /Gd /GR /EHsc /Zp4
 // What it does: Returns the dot product of two three-number vectors passed by value.
 // ============================================================================
@@ -102971,7 +102971,7 @@ bool __cdecl VectorIsEqual(void* object, int argc, const char** argv)
 }
 
 // ============================================================================
-// [VERIFIED] sub_004BF9A0 (0x004BF9A0, 49 B)
+// [VERIFIED] sub_004BF9A0 = VectorDistance (0x004BF9A0, 49 B)
 // By: RRutherrfordd (Founder) | Flags: /O2 /Ot /Oy /G6 /Gd /GR /EHsc /Zp4
 // What it does: The distance between two points passed by value.
 // ============================================================================
@@ -103003,7 +103003,7 @@ float VectorDistance(math::Vector a, math::Vector b)
 }
 
 // ============================================================================
-// [VERIFIED] sub_004BF9E0 (0x004BF9E0, 31 B)
+// [VERIFIED] sub_004BF9E0 = VectorMagnitude (0x004BF9E0, 31 B)
 // By: RRutherrfordd (Founder) | Flags: /O2 /Ot /Oy /G6 /Gd /GR /EHsc /Zp4
 // What it does: Returns the length of a three-number vector passed by value.
 // ============================================================================
@@ -123145,7 +123145,7 @@ void Class_004F7C40::sub_004F7C40()
 }
 
 // ============================================================================
-// [VERIFIED] sub_004F7C60 (0x004F7C60, 57 B)
+// [VERIFIED] sub_004F7C60 = AIActionTreeCreatingTask::RetargetToUsePosition (0x004F7C60, 57 B)
 // By: RRutherrfordd (Founder) | Flags: /O2 /Ot /Oy /G6 /Gd /GR /EHsc /Zp4
 // ============================================================================
 // Same machine code as sub_000EF510 (0x000EF510), which was matched first;
@@ -123220,7 +123220,7 @@ extern "C" int __fastcall sub_004F7C60(char* value, int unused)
 }
 
 // ============================================================================
-// [VERIFIED] sub_004F7CA0 (0x004F7CA0, 68 B)
+// [VERIFIED] sub_004F7CA0 = AIActionTreeCreatingTask::RetargetToUseAngle (0x004F7CA0, 68 B)
 // By: RRutherrfordd (Founder) | Flags: /O2 /Ot /Oy /G6 /Gd /GR /EHsc /Zp4
 // ============================================================================
 // Same machine code as sub_000EF550 (0x000EF550), which was matched first;
@@ -123298,7 +123298,7 @@ extern "C" void __fastcall sub_004F7CA0(char* value, int unused)
 }
 
 // ============================================================================
-// [VERIFIED] sub_004F7CF0 (0x004F7CF0, 54 B)
+// [VERIFIED] sub_004F7CF0 = AIActionTreeCreatingTask::OrientToUseAngle (0x004F7CF0, 54 B)
 // By: RRutherrfordd (Founder) | Flags: /O2 /Ot /Oy /G6 /Gd /GR /EHsc /Zp4
 // ============================================================================
 // Same machine code as sub_000EF340 (0x000EF340), which was matched first;
@@ -123637,7 +123637,7 @@ void Class_004F8050::sub_004F8050()
 // [TODO] 0x004F8070 sub_004F8070 (706 B)
 // [TODO] 0x004F8340 AIActionTreeCreatingTask::vfunc_00 (527 B)
 // ============================================================================
-// [VERIFIED] sub_004F8550 (0x004F8550, 57 B)
+// [VERIFIED] sub_004F8550 = AIActionTreeCreatingTask::AddActionEnterLoopingStateDecideLengthAutomatically (0x004F8550, 57 B)
 // By: RRutherrfordd (Founder) | Flags: /O2 /Ot /Oy /G6 /Gd /GR /EHsc /Zp4
 // ============================================================================
 // Same machine code as sub_000EFAF0 (0x000EFAF0), which was matched first;
@@ -124697,7 +124697,7 @@ void Class_004F9D00::sub_004F9D00()
 }
 
 // ============================================================================
-// [VERIFIED] sub_004F9D10 (0x004F9D10, 11 B)
+// [VERIFIED] sub_004F9D10 = AIBehavior::SetAllowedToUseCover (0x004F9D10, 11 B)
 // By: RRutherrfordd (Founder) | Flags: /O2 /Ot /Oy /G6 /Gd /GR /EHsc /Zp4
 // ============================================================================
 // Same machine code as sub_000AB500 (0x000AB500), which was matched first;
@@ -125116,7 +125116,7 @@ void Class_004FA1C0::sub_004FA1C0()
 }
 
 // ============================================================================
-// [VERIFIED] sub_004FA210 (0x004FA210, 18 B)
+// [VERIFIED] sub_004FA210 = AIBehavior::SetDecisionTreeRegister (0x004FA210, 18 B)
 // By: RRutherrfordd (Founder) | Flags: /O2 /Ot /Oy /G6 /Gd /GR /EHsc /Zp4
 // ============================================================================
 // Same machine code as sub_000F14C0 (0x000F14C0), which was matched first;
@@ -125138,7 +125138,7 @@ int Class_004FA210::sub_004FA210(int a1, int a2)
 }
 
 // ============================================================================
-// [VERIFIED] sub_004FA230 (0x004FA230, 14 B)
+// [VERIFIED] sub_004FA230 = AIBehavior::GetDecisionTreeRegister (0x004FA230, 14 B)
 // By: RRutherrfordd (Founder) | Flags: /O2 /Ot /Oy /G6 /Gd /GR /EHsc /Zp4
 // ============================================================================
 // Same machine code as sub_000F14E0 (0x000F14E0), which was matched first;
@@ -135003,7 +135003,7 @@ int Class_00517A10::sub_00517A10()
 // [TODO] 0x00517AA0 sub_00517AA0 (90 B)
 // [TODO] 0x00517B00 sub_00517B00 (90 B)
 // ============================================================================
-// [VERIFIED] sub_00517B60 (0x00517B60, 24 B)
+// [VERIFIED] sub_00517B60 = AttractPointTemplateGroup::SetDesireSuppressionTimeRangeWithRepeat (0x00517B60, 24 B)
 // By: RRutherrfordd (Founder) | Flags: /O2 /Ot /Oy /G6 /Gd /GR /EHsc /Zp4
 // ============================================================================
 // Same machine code as sub_0010EAE0 (0x0010EAE0), which was matched first;
@@ -135031,7 +135031,7 @@ int Class_00517B60::sub_00517B60(int a1, int a2, int a3)
 }
 
 // ============================================================================
-// [VERIFIED] sub_00517B80 (0x00517B80, 24 B)
+// [VERIFIED] sub_00517B80 = AttractPointTemplateGroup::SetDesireSuppressionTimeRange (0x00517B80, 24 B)
 // By: RRutherrfordd (Founder) | Flags: /O2 /Ot /Oy /G6 /Gd /GR /EHsc /Zp4
 // ============================================================================
 // Same machine code as sub_0010EB00 (0x0010EB00), which was matched first;
@@ -135259,7 +135259,7 @@ int Class_00517CE0::sub_00517CE0(int a1)
 }
 
 // ============================================================================
-// [VERIFIED] sub_00517CF0 (0x00517CF0, 10 B)
+// [VERIFIED] sub_00517CF0 = AttractPointTemplate::SetAverageInteractTime (0x00517CF0, 10 B)
 // By: RRutherrfordd (Founder) | Flags: /O2 /Ot /Oy /G6 /Gd /GR /EHsc /Zp4
 // ============================================================================
 // Same machine code as sub_0010EC80 (0x0010EC80), which was matched first;
@@ -135283,7 +135283,7 @@ int Class_00517CF0::sub_00517CF0(int a1)
 }
 
 // ============================================================================
-// [VERIFIED] sub_00517D00 (0x00517D00, 8 B)
+// [VERIFIED] sub_00517D00 = AttractPointTemplate::FlagForUseByStaffOnly (0x00517D00, 8 B)
 // By: RRutherrfordd (Founder) | Flags: /O2 /Ot /Oy /G6 /Gd /GR /EHsc /Zp4
 // ============================================================================
 // Same machine code as sub_0010EC90 (0x0010EC90), which was matched first;
@@ -135306,7 +135306,7 @@ void Class_00517D00::sub_00517D00()
 }
 
 // ============================================================================
-// [VERIFIED] sub_00517D10 (0x00517D10, 8 B)
+// [VERIFIED] sub_00517D10 = AttractPointTemplate::FlagForUseByAnyone (0x00517D10, 8 B)
 // By: RRutherrfordd (Founder) | Flags: /O2 /Ot /Oy /G6 /Gd /GR /EHsc /Zp4
 // ============================================================================
 // Same machine code as sub_0010ECA0 (0x0010ECA0), which was matched first;
@@ -136135,7 +136135,7 @@ int Class_00518610::sub_00518610(int a1, int a2)
 }
 
 // ============================================================================
-// [VERIFIED] sub_00518680 (0x00518680, 36 B)
+// [VERIFIED] sub_00518680 = AttractPointTemplate::SetDesireSuppressionTimeRangeWithRepeat (0x00518680, 36 B)
 // By: RRutherrfordd (Founder) | Flags: /O2 /Ot /Oy /G6 /Gd /GR /EHsc /Zp4
 // ============================================================================
 // Same machine code as sub_0010F3B0 (0x0010F3B0), which was matched first;
@@ -136221,7 +136221,7 @@ int Class_005189E0::sub_005189E0(int a1, int a2)
 
 // [TODO] 0x00518A40 sub_00518A40 (84 B)
 // ============================================================================
-// [VERIFIED] sub_00518AA0 (0x00518AA0, 36 B)
+// [VERIFIED] sub_00518AA0 = AttractPointTemplate::SetDesireSuppressionTimeRange (0x00518AA0, 36 B)
 // By: RRutherrfordd (Founder) | Flags: /O2 /Ot /Oy /G6 /Gd /GR /EHsc /Zp4
 // ============================================================================
 // Same machine code as sub_0010F7C0 (0x0010F7C0), which was matched first;
@@ -139213,7 +139213,7 @@ L_23:
 }
 
 // ============================================================================
-// [VERIFIED] sub_00522A50 (0x00522A50, 13 B)
+// [VERIFIED] sub_00522A50 = AIBehavior::SetAINeedsRegularFullUpdate (0x00522A50, 13 B)
 // By: RRutherrfordd (Founder) | Flags: /O2 /Ot /Oy /G6 /Gd /GR /EHsc /Zp4
 // ============================================================================
 // Same machine code as sub_00119920 (0x00119920), which was matched first;
@@ -140105,7 +140105,7 @@ void __cdecl sub_00523B40(void)
 }
 
 // ============================================================================
-// [VERIFIED] sub_00523BA0 (0x00523BA0, 8 B)
+// [VERIFIED] sub_00523BA0 = AITask_CodeAbstract::Weight (0x00523BA0, 8 B)
 // By: RRutherrfordd (Founder) | Flags: /O2 /Ot /Oy /G6 /Gd /GR /EHsc /Zp4
 // ============================================================================
 // Same machine code as sub_0011AA40 (0x0011AA40), which was matched first;
@@ -140159,7 +140159,7 @@ void Class_00523BA0::sub_00523BA0()
 }
 
 // ============================================================================
-// [VERIFIED] sub_00523BB0 (0x00523BB0, 8 B)
+// [VERIFIED] sub_00523BB0 = AITask_CodeAbstract::Execute (0x00523BB0, 8 B)
 // By: RRutherrfordd (Founder) | Flags: /O2 /Ot /Oy /G6 /Gd /GR /EHsc /Zp4
 // ============================================================================
 // Same machine code as sub_0011AA50 (0x0011AA50), which was matched first;
@@ -148026,7 +148026,7 @@ void __cdecl sub_00526C90(void)
 // [TODO] 0x005272D0 sub_005272D0 (190 B)
 // [TODO] 0x00527390 sub_00527390 (996 B)
 // ============================================================================
-// [VERIFIED] sub_00527780 (0x00527780, 76 B)
+// [VERIFIED] sub_00527780 = ConcreteClassRep<AITask_Engage>::Init (0x00527780, 76 B)
 // By: RRutherrfordd (Founder) | Flags: /O2 /Ot /Oy /G6 /Gd /GR /EHsc /Zp4
 // What it does: Class registration for AITask_Engage: builds its class record and registers it with the script class table.
 // ============================================================================
@@ -148072,7 +148072,7 @@ template <> void ConcreteClassRep<AITask_Engage>::vfunc_02()
 }
 
 // ============================================================================
-// [VERIFIED] sub_005277D0 (0x005277D0, 76 B)
+// [VERIFIED] sub_005277D0 = ConcreteClassRep<AITask_ForcedIntimidation>::Init (0x005277D0, 76 B)
 // By: RRutherrfordd (Founder) | Flags: /O2 /Ot /Oy /G6 /Gd /GR /EHsc /Zp4
 // What it does: Class registration for AITask_ForcedIntimidation: builds its class record and registers it with the script class table.
 // ============================================================================
@@ -149747,7 +149747,7 @@ void __stdcall sub_00528AE0(int a1)
 }
 
 // ============================================================================
-// [VERIFIED] sub_00528AF0 (0x00528AF0, 56 B)
+// [VERIFIED] sub_00528AF0 = CreateTargetSetManager (0x00528AF0, 56 B)
 // By: RRutherrfordd (Founder) | Flags: /O2 /Ot /Oy /G6 /Gd /GR /EHsc /Zp4
 // ============================================================================
 // verify: python portal/verify.py reports/to_submit/pc_00528AF0.cpp --va 0x00528AF0 --bin pc --match 'sub_00528AF0'
@@ -157077,7 +157077,7 @@ void AITask_ForcedIntimidation::vfunc_50()
 
 // [TODO] 0x00532B70 AITask_ForcedIntimidation::vfunc_00 (225 B)
 // ============================================================================
-// [VERIFIED] sub_00532C60 (0x00532C60, 105 B)
+// [VERIFIED] sub_00532C60 = AITask_ForcedIntimidation::NotifyFastTalkComplete (0x00532C60, 105 B)
 // By: RRutherrfordd (Founder) | Flags: /O2 /Ot /Oy /G6 /Gd /GR /EHsc /Zp4
 // What it does: Sets the flag at +0x58 and the owner's mode to 2, then picks another mode when the given name matches known names.
 // ============================================================================
@@ -165297,7 +165297,7 @@ bool Cmd::vfunc_05(int a1, int a2, int a3)
 }
 
 // ============================================================================
-// [VERIFIED] sub_00542AD0 (0x00542AD0, 13 B)
+// [VERIFIED] sub_00542AD0 = CharacterObject::SetDisabledCarState (0x00542AD0, 13 B)
 // By: RRutherrfordd (Founder) | Flags: /O2 /Ot /Oy /G6 /Gd /GR /EHsc /Zp4
 // ============================================================================
 // Same machine code as sub_00134480 (0x00134480), which was matched first;
@@ -178839,7 +178839,7 @@ int Class_005688A0::sub_005688A0()
 // [TODO] 0x00568960 sub_00568960 (75 B)
 // [TODO] 0x005689B0 sub_005689B0 (72 B)
 // ============================================================================
-// [VERIFIED] sub_00568A00 (0x00568A00, 8 B)
+// [VERIFIED] sub_00568A00 = NISCamera::SelectCamera2 (0x00568A00, 8 B)
 // By: RRutherrfordd (Founder) | Flags: /O2 /Ot /Oy /G6 /Gd /GR /EHsc /Zp4
 // ============================================================================
 // verify: python portal/verify.py reports/to_submit/pc_00568A00.cpp --va 0x00568A00 --bin pc --match 'sub_00568A00'
@@ -183403,7 +183403,7 @@ int __cdecl sub_00571490(int a1, int a2)
 }
 
 // ============================================================================
-// [VERIFIED] sub_005714B0 (0x005714B0, 13 B)
+// [VERIFIED] sub_005714B0 = CharacterObject::SetStatePropCollisionEnabled (0x005714B0, 13 B)
 // By: RRutherrfordd (Founder) | Flags: /O2 /Ot /Oy /G6 /Gd /GR /EHsc /Zp4
 // ============================================================================
 // Same machine code as sub_001631A0 (0x001631A0), which was matched first;
@@ -183432,7 +183432,7 @@ bool Class_005714B0::sub_005714B0(bool a1)
 }
 
 // ============================================================================
-// [VERIFIED] sub_005714C0 (0x005714C0, 26 B)
+// [VERIFIED] sub_005714C0 = CharacterObject::SetCharacterType (0x005714C0, 26 B)
 // By: RRutherrfordd (Founder) | Flags: /O2 /Ot /Oy /G6 /Gd /GR /EHsc /Zp4
 // ============================================================================
 // Same machine code as sub_001631B0 (0x001631B0), which was matched first;
@@ -184388,7 +184388,7 @@ L_27:
 }
 
 // ============================================================================
-// [VERIFIED] sub_00572100 (0x00572100, 34 B)
+// [VERIFIED] sub_00572100 = CharacterObject::GetRemainingVocalMs (0x00572100, 34 B)
 // By: RRutherrfordd (Founder) | Flags: /O2 /Ot /Oy /G6 /Gd /GR /EHsc /Zp4
 // ============================================================================
 // Same machine code as sub_00163C00 (0x00163C00), which was matched first;
@@ -184805,7 +184805,7 @@ bool Class_00572240::sub_00572240()
 }
 
 // ============================================================================
-// [VERIFIED] sub_00572250 (0x00572250, 21 B)
+// [VERIFIED] sub_00572250 = CharacterObject::GetAnimationPriority (0x00572250, 21 B)
 // By: RRutherrfordd (Founder) | Flags: /O2 /Ot /Oy /G6 /Gd /GR /EHsc /Zp4
 // ============================================================================
 // Same machine code as sub_00163D50 (0x00163D50), which was matched first;
@@ -186062,7 +186062,7 @@ void Class_00572800::sub_00572800()
 
 // [TODO] 0x00572810 sub_00572810 (43 B)
 // ============================================================================
-// [VERIFIED] sub_00572840 (0x00572840, 31 B)
+// [VERIFIED] sub_00572840 = CharacterObject::SetPhysicalMode (0x00572840, 31 B)
 // By: RRutherrfordd (Founder) | Flags: /O2 /Ot /Oy /G6 /Gd /GR /EHsc /Zp4
 // ============================================================================
 // verify: python portal/verify.py reports/to_submit/pc_00572840.cpp --va 0x00572840 --bin pc --match 'sub_00572840'
@@ -186095,7 +186095,7 @@ void Class_00572840::sub_00572840(int a1)
 }
 
 // ============================================================================
-// [VERIFIED] sub_00572860 (0x00572860, 25 B)
+// [VERIFIED] sub_00572860 = CharacterObject::NoteIsNowFreeRoaming (0x00572860, 25 B)
 // By: RRutherrfordd (Founder) | Flags: /O2 /Ot /Oy /G6 /Gd /GR /EHsc /Zp4
 // ============================================================================
 // verify: python portal/verify.py reports/to_submit/pc_00572860.cpp --va 0x00572860 --bin pc --match 'sub_00572860'
@@ -186157,7 +186157,7 @@ int Class_00572880::sub_00572880()
 }
 
 // ============================================================================
-// [VERIFIED] sub_00572890 (0x00572890, 11 B)
+// [VERIFIED] sub_00572890 = CharacterObject::IsCharacterSeatedInVehicle (0x00572890, 11 B)
 // By: RRutherrfordd (Founder) | Flags: /O2 /Ot /Oy /G6 /Gd /GR /EHsc /Zp4
 // ============================================================================
 // verify: python portal/verify.py reports/to_submit/pc_00572890.cpp --va 0x00572890 --bin pc --match 'sub_00572890'
@@ -186220,7 +186220,7 @@ void Class_005728A0::sub_005728A0()
 
 // [TODO] 0x005728B0 sub_005728B0 (187 B)
 // ============================================================================
-// [VERIFIED] sub_00572970 (0x00572970, 11 B)
+// [VERIFIED] sub_00572970 = CharacterObject::IsCharacterInCar (0x00572970, 11 B)
 // By: RRutherrfordd (Founder) | Flags: /O2 /Ot /Oy /G6 /Gd /GR /EHsc /Zp4
 // ============================================================================
 // verify: python portal/verify.py reports/to_submit/pc_00572970.cpp --va 0x00572970 --bin pc --match 'sub_00572970'
@@ -186252,7 +186252,7 @@ void Class_00572970::sub_00572970()
 }
 
 // ============================================================================
-// [VERIFIED] sub_00572980 (0x00572980, 11 B)
+// [VERIFIED] sub_00572980 = CharacterObject::IsCharacterInBoat (0x00572980, 11 B)
 // By: RRutherrfordd (Founder) | Flags: /O2 /Ot /Oy /G6 /Gd /GR /EHsc /Zp4
 // ============================================================================
 // verify: python portal/verify.py reports/to_submit/pc_00572980.cpp --va 0x00572980 --bin pc --match 'sub_00572980'
@@ -186374,7 +186374,7 @@ void Class_005729B0::sub_005729B0()
 }
 
 // ============================================================================
-// [VERIFIED] sub_005729C0 (0x005729C0, 42 B)
+// [VERIFIED] sub_005729C0 = CharacterObject::IsSniping (0x005729C0, 42 B)
 // By: RRutherrfordd (Founder) | Flags: /O2 /Ot /Oy /G6 /Gd /GR /EHsc /Zp4
 // ============================================================================
 // Same machine code as sub_00164440 (0x00164440), which was matched first;
@@ -186499,7 +186499,7 @@ void Class_00572A70::sub_00572A70()
 }
 
 // ============================================================================
-// [VERIFIED] sub_00572A80 (0x00572A80, 36 B)
+// [VERIFIED] sub_00572A80 = CharacterObject::CanShootPeds (0x00572A80, 36 B)
 // By: RRutherrfordd (Founder) | Flags: /O2 /Ot /Oy /G6 /Gd /GR /EHsc /Zp4
 // ============================================================================
 // Same machine code as sub_00164500 (0x00164500), which was matched first;
@@ -187136,7 +187136,7 @@ int Class_00572E60::sub_00572E60()
 }
 
 // ============================================================================
-// [VERIFIED] sub_00572E80 (0x00572E80, 30 B)
+// [VERIFIED] sub_00572E80 = CharacterObject::StartTauntBonusTimer (0x00572E80, 30 B)
 // By: RRutherrfordd (Founder) | Flags: /O2 /Ot /Oy /G6 /Gd /GR /EHsc /Zp4
 // ============================================================================
 // verify: python portal/verify.py reports/to_submit/pc_00572E80.cpp --va 0x00572E80 --bin pc --match 'sub_00572E80'
@@ -187312,7 +187312,7 @@ int CharacterObject::vfunc_40()
 
 // [TODO] 0x00572EE0 sub_00572EE0 (71 B)
 // ============================================================================
-// [VERIFIED] sub_00572F30 (0x00572F30, 13 B)
+// [VERIFIED] sub_00572F30 = CharacterObject::SetLimbObjectId (0x00572F30, 13 B)
 // By: RRutherrfordd (Founder) | Flags: /O2 /Ot /Oy /G6 /Gd /GR /EHsc /Zp4
 // ============================================================================
 // verify: python portal/verify.py reports/to_submit/pc_00572F30.cpp --va 0x00572F30 --bin pc --match 'sub_00572F30'
@@ -188076,7 +188076,7 @@ void Class_005732C0::sub_005732C0()
 
 // [TODO] 0x005732D0 sub_005732D0 (37 B)
 // ============================================================================
-// [VERIFIED] sub_00573300 (0x00573300, 13 B)
+// [VERIFIED] sub_00573300 = CharacterObject::SetDamageableByMainCharacter (0x00573300, 13 B)
 // By: RRutherrfordd (Founder) | Flags: /O2 /Ot /Oy /G6 /Gd /GR /EHsc /Zp4
 // ============================================================================
 // verify: python portal/verify.py reports/to_submit/pc_00573300.cpp --va 0x00573300 --bin pc --match 'sub_00573300'
@@ -189138,7 +189138,7 @@ int Class_00574060::sub_00574060()
 }
 
 // ============================================================================
-// [VERIFIED] sub_00574070 (0x00574070, 44 B)
+// [VERIFIED] sub_00574070 = CharacterObject::RecognizesTony (0x00574070, 44 B)
 // By: RRutherrfordd (Founder) | Flags: /O2 /Ot /Oy /G6 /Gd /GR /EHsc /Zp4
 // ============================================================================
 // verify: python portal/verify.py reports/to_submit/pc_00574070.cpp --va 0x00574070 --bin pc --match 'sub_00574070'
@@ -189955,7 +189955,7 @@ int Class_00575460::sub_00575460()
 // [TODO] 0x00575470 sub_00575470 (103 B)
 // [TODO] 0x005754E0 sub_005754E0 (178 B)
 // ============================================================================
-// [VERIFIED] sub_005755A0 (0x005755A0, 38 B)
+// [VERIFIED] sub_005755A0 = CharacterObject::SetPhysicalModeWithNoCollision (0x005755A0, 38 B)
 // By: RRutherrfordd (Founder) | Flags: /O2 /Ot /Oy /G6 /Gd /GR /EHsc /Zp4
 // ============================================================================
 // verify: python portal/verify.py reports/to_submit/pc_005755A0.cpp --va 0x005755A0 --bin pc --match 'sub_005755A0'
@@ -190238,7 +190238,7 @@ bool CharacterObject::vfunc_37()
 // [TODO] 0x00575C00 sub_00575C00 (75 B)
 // [TODO] 0x00575C50 sub_00575C50 (105 B)
 // ============================================================================
-// [VERIFIED] sub_00575CC0 (0x00575CC0, 29 B)
+// [VERIFIED] sub_00575CC0 = CharacterObject::NotifyAbleToShootFromCover (0x00575CC0, 29 B)
 // By: RRutherrfordd (Founder) | Flags: /O2 /Ot /Oy /G6 /Gd /GR /EHsc /Zp4
 // ============================================================================
 // verify: python portal/verify.py reports/to_submit/pc_00575CC0.cpp --va 0x00575CC0 --bin pc --match 'sub_00575CC0'
@@ -190412,7 +190412,7 @@ extern "C" void __fastcall sub_00575E70(char* value, int unused, int value2, int
 
 // [TODO] 0x00575EA0 sub_00575EA0 (59 B)
 // ============================================================================
-// [VERIFIED] sub_00575EE0 (0x00575EE0, 46 B)
+// [VERIFIED] sub_00575EE0 = CharacterObject::IsEnemyOfTony (0x00575EE0, 46 B)
 // By: RRutherrfordd (Founder) | Flags: /O2 /Ot /Oy /G6 /Gd /GR /EHsc /Zp4
 // ============================================================================
 // verify: python portal/verify.py reports/to_submit/pc_00575EE0.cpp --va 0x00575EE0 --bin pc --match 'sub_00575EE0'
@@ -195022,7 +195022,7 @@ template <> void ConcreteClassRep<Stamina>::vfunc_02()
 }
 
 // ============================================================================
-// [VERIFIED] sub_00587150 (0x00587150, 13 B)
+// [VERIFIED] sub_00587150 = CharacterObject::FacePositionImmediate (0x00587150, 13 B)
 // By: RRutherrfordd (Founder) | Flags: /O2 /Ot /Oy /G6 /Gd /GR /EHsc /Zp4
 // ============================================================================
 // verify: python portal/verify.py reports/to_submit/pc_00587150.cpp --va 0x00587150 --bin pc --match 'sub_00587150'
@@ -196762,7 +196762,7 @@ void* __cdecl sub_00587B30(int a1, int a2)
 
 // [TODO] 0x00587B60 sub_00587B60 (171 B)
 // ============================================================================
-// [VERIFIED] sub_00587C10 (0x00587C10, 8 B)
+// [VERIFIED] sub_00587C10 = CharacterObject::OnCommandSequenceCompleted (0x00587C10, 8 B)
 // By: RRutherrfordd (Founder) | Flags: /O2 /Ot /Oy /G6 /Gd /GR /EHsc /Zp4
 // ============================================================================
 // Same machine code as sub_001788D0 (0x001788D0), which was matched first;
@@ -196855,7 +196855,7 @@ void Class_00587C10::sub_00587C10()
 }
 
 // ============================================================================
-// [VERIFIED] sub_00587C20 (0x00587C20, 8 B)
+// [VERIFIED] sub_00587C20 = CharacterObject::OnCommandSequenceAborted (0x00587C20, 8 B)
 // By: RRutherrfordd (Founder) | Flags: /O2 /Ot /Oy /G6 /Gd /GR /EHsc /Zp4
 // ============================================================================
 // Same machine code as sub_001788E0 (0x001788E0), which was matched first;
@@ -196949,7 +196949,7 @@ void Class_00587C20::sub_00587C20()
 }
 
 // ============================================================================
-// [VERIFIED] sub_00587C30 (0x00587C30, 8 B)
+// [VERIFIED] sub_00587C30 = CharacterObject::OnStateCreated (0x00587C30, 8 B)
 // By: RRutherrfordd (Founder) | Flags: /O2 /Ot /Oy /G6 /Gd /GR /EHsc /Zp4
 // ============================================================================
 // Same machine code as sub_001788F0 (0x001788F0), which was matched first;
@@ -197036,7 +197036,7 @@ void Class_00587C30::sub_00587C30()
 }
 
 // ============================================================================
-// [VERIFIED] sub_00587C40 (0x00587C40, 8 B)
+// [VERIFIED] sub_00587C40 = CharacterObject::OnStateDestroyed (0x00587C40, 8 B)
 // By: RRutherrfordd (Founder) | Flags: /O2 /Ot /Oy /G6 /Gd /GR /EHsc /Zp4
 // ============================================================================
 // Same machine code as sub_00178900 (0x00178900), which was matched first;
@@ -197124,7 +197124,7 @@ void Class_00587C40::sub_00587C40()
 }
 
 // ============================================================================
-// [VERIFIED] sub_00587C50 (0x00587C50, 8 B)
+// [VERIFIED] sub_00587C50 = CharacterObject::OnKilled (0x00587C50, 8 B)
 // By: RRutherrfordd (Founder) | Flags: /O2 /Ot /Oy /G6 /Gd /GR /EHsc /Zp4
 // ============================================================================
 // Same machine code as sub_00178910 (0x00178910), which was matched first;
@@ -197213,7 +197213,7 @@ void Class_00587C50::sub_00587C50()
 }
 
 // ============================================================================
-// [VERIFIED] sub_00587C60 (0x00587C60, 8 B)
+// [VERIFIED] sub_00587C60 = CharacterObject::OnCommandSequenceStarted (0x00587C60, 8 B)
 // By: RRutherrfordd (Founder) | Flags: /O2 /Ot /Oy /G6 /Gd /GR /EHsc /Zp4
 // ============================================================================
 // Same machine code as sub_00178920 (0x00178920), which was matched first;
@@ -199786,7 +199786,7 @@ void __cdecl sub_0058A110()
 
 // [TODO] 0x0058A200 sub_0058A200 (118 B)
 // ============================================================================
-// [VERIFIED] sub_0058A280 (0x0058A280, 83 B)
+// [VERIFIED] sub_0058A280 = ConcreteClassRep<CivilianInterior>::Init (0x0058A280, 83 B)
 // By: RRutherrfordd (Founder) | Flags: /O2 /Ot /Oy /G6 /Gd /GR /EHsc /Zp4
 // What it does: Class registration for CivilianInterior: builds its class record and registers it with the script class table.
 // ============================================================================
@@ -218377,7 +218377,7 @@ L_42:
 }
 
 // ============================================================================
-// [VERIFIED] sub_0059BF00 (0x0059BF00, 80 B)
+// [VERIFIED] sub_0059BF00 = FireObject::StopFire (0x0059BF00, 80 B)
 // By: NoahBPeterson | Flags: /O2 /Ot /Oy /G6 /Gd /GR /EHsc /Zp4
 // ============================================================================
 // Same machine code as sub_00188410 (0x00188410), which was matched first;
@@ -218451,7 +218451,7 @@ void Class_0059BF50::sub_0059BF50()
 // [TODO] 0x0059C1C0 sub_0059C1C0 (286 B)
 // [TODO] 0x0059C2E0 sub_0059C2E0 (118 B)
 // ============================================================================
-// [VERIFIED] sub_0059C360 (0x0059C360, 44 B)
+// [VERIFIED] sub_0059C360 = StartFireUsingTemplate (0x0059C360, 44 B)
 // By: NoahBPeterson | Flags: /O2 /Ot /Oy /G6 /Gd /GR /EHsc /Zp4
 // ============================================================================
 // Same machine code as sub_00166690 (Proto 0x00166690), which was matched first;
@@ -219971,7 +219971,7 @@ ExoticsHUD2* ExoticsHUD2::vfunc_01(int a1)
 // [TODO] 0x0059F3E0 sub_0059F3E0 (414 B)
 // [TODO] 0x0059F580 sub_0059F580 (386 B)
 // ============================================================================
-// [VERIFIED] sub_0059F710 (0x0059F710, 42 B)
+// [VERIFIED] sub_0059F710 = ExoticsHUD2::RefreshCashAndDetails (0x0059F710, 42 B)
 // By: RRutherrfordd (Founder) | Flags: /O2 /Ot /Oy /G6 /Gd /GR /EHsc /Zp4
 // ============================================================================
 // Same machine code as sub_0018C250 (0x0018C250), which was matched first;
@@ -224411,7 +224411,7 @@ void IntimidationHUD::vfunc_47()
 
 // [TODO] 0x005A7330 IntimidationHUD::vfunc_29 (1165 B)
 // ============================================================================
-// [VERIFIED] sub_005A77C0 (0x005A77C0, 77 B)
+// [VERIFIED] sub_005A77C0 = IntimidationHUD::StartWindUp (0x005A77C0, 77 B)
 // By: RRutherrfordd (Founder) | Flags: /O2 /Ot /Oy /G7 /Gd /GR /EHsc /Zp4
 // ============================================================================
 // verify: python portal/verify.py reports/to_submit/pc_005A77C0.cpp --va 0x005A77C0 --bin pc --match 'sub_005A77C0' --flags '/O2 /Ot /Oy /G7 /Gd /GR /EHsc /Zp4'
@@ -224497,7 +224497,7 @@ void Class_005A77C0::sub_005A77C0()
 }
 
 // ============================================================================
-// [VERIFIED] sub_005A7810 (0x005A7810, 8 B)
+// [VERIFIED] sub_005A7810 = IntimidationHUD::RequestStopWindUp (0x005A7810, 8 B)
 // By: RRutherrfordd (Founder) | Flags: /O2 /Ot /Oy /G6 /Gd /GR /EHsc /Zp4
 // ============================================================================
 // Same machine code as sub_001A3870 (0x001A3870), which was matched first;
@@ -225305,7 +225305,7 @@ void Class_005A9130::sub_005A9130(int a1)
 
 // [TODO] 0x005A9150 sub_005A9150 (83 B)
 // ============================================================================
-// [VERIFIED] sub_005A91B0 (0x005A91B0, 26 B)
+// [VERIFIED] sub_005A91B0 = MapHUD2::ResetActionMap (0x005A91B0, 26 B)
 // By: RRutherrfordd (Founder) | Flags: /O2 /Ot /Oy /G6 /Gd /GR /EHsc /Zp4
 // ============================================================================
 // Same machine code as sub_001A5FF0 (0x001A5FF0), which was matched first;
@@ -242046,7 +242046,7 @@ void RepGainHUD::vfunc_51()
 // [TODO] 0x005CB270 sub_005CB270 (321 B)
 // [TODO] 0x005CB3C0 sub_005CB3C0 (576 B)
 // ============================================================================
-// [VERIFIED] sub_005CB600 (0x005CB600, 17 B)
+// [VERIFIED] sub_005CB600 = RepGainHUD::Confirm (0x005CB600, 17 B)
 // By: RRutherrfordd (Founder) | Flags: /O2 /Ot /Oy /G6 /Gd /GR /EHsc /Zp4
 // ============================================================================
 // Same machine code as sub_0019DF10 (0x0019DF10), which was matched first;
@@ -244940,7 +244940,7 @@ void BusinessHUD::vfunc_50()
 
 // [TODO] 0x005D04B0 InvSelectionHUD::vfunc_42 (201 B)
 // ============================================================================
-// [VERIFIED] sub_005D0580 (0x005D0580, 13 B)
+// [VERIFIED] sub_005D0580 = InvSelectionHUD::StartInventorySelect (0x005D0580, 13 B)
 // By: RRutherrfordd (Founder) | Flags: /O2 /Ot /Oy /G6 /Gd /GR /EHsc /Zp4
 // ============================================================================
 // Same machine code as sub_001A51D0 (0x001A51D0), which was matched first;
@@ -254270,7 +254270,7 @@ void Method8_void__const_char___const_char___bool__eDialogOptions__const_char___
 
 // [TODO] 0x005D9AB0 sub_005D9AB0 (103 B)
 // ============================================================================
-// [VERIFIED] sub_005D9B20 (0x005D9B20, 83 B)
+// [VERIFIED] sub_005D9B20 = ConcreteClassRep<SystemDialogBox>::Init (0x005D9B20, 83 B)
 // By: RRutherrfordd (Founder) | Flags: /O2 /Ot /Oy /G6 /Gd /GR /EHsc /Zp4
 // What it does: Class registration for SystemDialogBox: builds its class record and registers it with the script class table.
 // ============================================================================
@@ -255648,7 +255648,7 @@ bool __cdecl sub_005DC8F0(bool a1)
 
 // [TODO] 0x005DC900 LoadPackage::vfunc_04 (262 B)
 // ============================================================================
-// [VERIFIED] sub_005DCA10 (0x005DCA10, 8 B)
+// [VERIFIED] sub_005DCA10 = LoadPackage::Reload (0x005DCA10, 8 B)
 // By: RRutherrfordd (Founder) | Flags: /O2 /Ot /Oy /G6 /Gd /GR /EHsc /Zp4
 // ============================================================================
 // Same machine code as sub_001905B0 (Proto 0x001905B0), which was matched first;
@@ -255683,7 +255683,7 @@ void Class_005DCA10::sub_005DCA10()
 // [TODO] 0x005DCA20 sub_005DCA20 (89 B)
 // [TODO] 0x005DCA80 sub_005DCA80 (128 B)
 // ============================================================================
-// [VERIFIED] sub_005DCB00 (0x005DCB00, 30 B)
+// [VERIFIED] sub_005DCB00 = LoadPackage::Unload (0x005DCB00, 30 B)
 // By: NoahBPeterson | Flags: /O2 /Ot /Oy /G6 /Gd /GR /EHsc /Zp4
 // ============================================================================
 // Same machine code as sub_001906A0 (Proto 0x001906A0), which was matched first;
@@ -257834,7 +257834,7 @@ int Class_005DFA10::sub_005DFA10()
 }
 
 // ============================================================================
-// [VERIFIED] sub_005DFA20 (0x005DFA20, 7 B)
+// [VERIFIED] sub_005DFA20 = MissionStage::GetTitle (0x005DFA20, 7 B)
 // By: RRutherrfordd (Founder) | Flags: /O2 /Ot /Oy /G6 /Gd /GR /EHsc /Zp4
 // ============================================================================
 // Same machine code as sub_00192000 (Proto 0x00192000), which was matched first;
@@ -266667,7 +266667,7 @@ void* ParticleEffectObject::vfunc_00()
 
 // [TODO] 0x005EABE0 ParticleEffectObject::vfunc_04 (141 B)
 // ============================================================================
-// [VERIFIED] sub_005EAC70 (0x005EAC70, 18 B)
+// [VERIFIED] sub_005EAC70 = ParticleEffectObject::Stop (0x005EAC70, 18 B)
 // By: RRutherrfordd (Founder) | Flags: /O2 /Ot /Oy /G6 /Gd /GR /EHsc /Zp4
 // ============================================================================
 // verify: python portal/verify.py reports/to_submit/pc_005EAC70.cpp --va 0x005EAC70 --bin pc --match 'sub_005EAC70'
@@ -270920,7 +270920,7 @@ template <> void ConcreteClassRep<SoundLocationObject>::vfunc_02()
 }
 
 // ============================================================================
-// [VERIFIED] sub_005F0070 (0x005F0070, 24 B)
+// [VERIFIED] sub_005F0070 = SoundFindBestPoi (0x005F0070, 24 B)
 // By: RRutherrfordd (Founder) | Flags: /O2 /Ot /Oy /G6 /Gd /GR /EHsc /Zp4
 // ============================================================================
 // Same machine code as sub_0019F030 (Proto 0x0019F030), which was matched first;
@@ -273996,7 +273996,7 @@ AmbientSpawnObject* AmbientSpawnObject::vfunc_01(int a1)
 
 // [TODO] 0x005F2150 AmbientSpawnObject::vfunc_50 (622 B)
 // ============================================================================
-// [VERIFIED] sub_005F23C0 (0x005F23C0, 6 B)
+// [VERIFIED] sub_005F23C0 = SpawnObject::IsEnabled (0x005F23C0, 6 B)
 // By: RRutherrfordd (Founder) | Flags: /O2 /Ot /Oy /G6 /Gd /GR /EHsc /Zp4
 // ============================================================================
 // Same machine code as sub_001D8F40 (0x001D8F40), which was matched first;
@@ -274832,7 +274832,7 @@ L_53:
 // [TODO] 0x005F3EA0 sub_005F3EA0 (52 B)
 // [TODO] 0x005F3EE0 sub_005F3EE0 (52 B)
 // ============================================================================
-// [VERIFIED] sub_005F3F20 (0x005F3F20, 27 B)
+// [VERIFIED] sub_005F3F20 = CopSpawnObject::SetVisibilityLevelValue (0x005F3F20, 27 B)
 // By: RRutherrfordd (Founder) | Flags: /O2 /Ot /Oy /G6 /Gd /GR /EHsc /Zp4
 // ============================================================================
 // Same machine code as sub_001DA480 (0x001DA480), which was matched first;
@@ -274854,7 +274854,7 @@ extern "C" int __fastcall sub_005F3F20(char* value, int unused, int value2, int 
 }
 
 // ============================================================================
-// [VERIFIED] sub_005F3F40 (0x005F3F40, 27 B)
+// [VERIFIED] sub_005F3F40 = CopSpawnObject::SetHeatLevelValue (0x005F3F40, 27 B)
 // By: RRutherrfordd (Founder) | Flags: /O2 /Ot /Oy /G6 /Gd /GR /EHsc /Zp4
 // ============================================================================
 // Same machine code as sub_001DA4A0 (0x001DA4A0), which was matched first;
@@ -276259,7 +276259,7 @@ void Class_005F8F00::sub_005F8F00(bool value)
 }
 
 // ============================================================================
-// [VERIFIED] sub_005F8F20 (0x005F8F20, 9 B)
+// [VERIFIED] sub_005F8F20 = GangNestSpawnObject::GetFleeGameplayEnabled (0x005F8F20, 9 B)
 // By: RRutherrfordd (Founder) | Flags: /O2 /Ot /Oy /G6 /Gd /GR /EHsc /Zp4
 // ============================================================================
 // Same machine code as sub_001DFC90 (0x001DFC90), which was matched first;
@@ -278559,7 +278559,7 @@ int Class_005FD1C0::sub_005FD1C0(int a1, bool a2)
 }
 
 // ============================================================================
-// [VERIFIED] sub_005FD1E0 (0x005FD1E0, 9 B)
+// [VERIFIED] sub_005FD1E0 = PropSpawnObject::IsEnabled (0x005FD1E0, 9 B)
 // By: RRutherrfordd (Founder) | Flags: /O2 /Ot /Oy /G6 /Gd /GR /EHsc /Zp4
 // ============================================================================
 // Same machine code as sub_001E3DD0 (0x001E3DD0), which was matched first;
@@ -278677,7 +278677,7 @@ void* PropSpawnObject::vfunc_00()
 // [TODO] 0x005FD920 sub_005FD920 (293 B)
 // [TODO] 0x005FDA50 sub_005FDA50 (128 B)
 // ============================================================================
-// [VERIFIED] sub_005FDAD0 (0x005FDAD0, 15 B)
+// [VERIFIED] sub_005FDAD0 = PropSpawnObject::RequestSpawn (0x005FDAD0, 15 B)
 // By: RRutherrfordd (Founder) | Flags: /O2 /Ot /Oy /G6 /Gd /GR /EHsc /Zp4
 // ============================================================================
 // Same machine code as sub_001E4640 (0x001E4640), which was matched first;
@@ -279262,7 +279262,7 @@ float ScatteredEnemyCharacterGeneratorSpawnObject::vfunc_39(int a1, int a2)
 
 // [TODO] 0x005FE7C0 ScatteredEnemyCharacterGeneratorSpawnObject::vfunc_42 (58 B)
 // ============================================================================
-// [VERIFIED] sub_005FE800 (0x005FE800, 8 B)
+// [VERIFIED] sub_005FE800 = ScatteredEnemyCharacterGeneratorSpawnObject::RequestSpawn (0x005FE800, 8 B)
 // By: RRutherrfordd (Founder) | Flags: /O2 /Ot /Oy /G6 /Gd /GR /EHsc /Zp4
 // ============================================================================
 // Same machine code as sub_001E5360 (0x001E5360), which was matched first;
@@ -283629,7 +283629,7 @@ void __cdecl sub_00602010(void)
 
 // [TODO] 0x006021C0 sub_006021C0 (190 B)
 // ============================================================================
-// [VERIFIED] sub_00602280 (0x00602280, 76 B)
+// [VERIFIED] sub_00602280 = ConcreteClassRep<DealerSpawnObject>::Init (0x00602280, 76 B)
 // By: RRutherrfordd (Founder) | Flags: /O2 /Ot /Oy /G6 /Gd /GR /EHsc /Zp4
 // What it does: Class registration for DealerSpawnObject: builds its class record and registers it with the script class table.
 // ============================================================================
@@ -283956,7 +283956,7 @@ bool Class_00602490::sub_00602490(bool a1)
 }
 
 // ============================================================================
-// [VERIFIED] sub_006024A0 (0x006024A0, 7 B)
+// [VERIFIED] sub_006024A0 = VehicleObject::GetDrugs (0x006024A0, 7 B)
 // By: RRutherrfordd (Founder) | Flags: /O2 /Ot /Oy /G6 /Gd /GR /EHsc /Zp4
 // ============================================================================
 // Same machine code as sub_0014FF20 (0x0014FF20), which was matched first;
@@ -284923,7 +284923,7 @@ bool Class_00604BC0::sub_00604BC0()
 
 // [TODO] 0x00604BD0 TriggeredSpawnObject::vfunc_56 (39 B)
 // ============================================================================
-// [VERIFIED] sub_00604C00 (0x00604C00, 8 B)
+// [VERIFIED] sub_00604C00 = TriggeredSpawnObject::RequestSpawn (0x00604C00, 8 B)
 // By: RRutherrfordd (Founder) | Flags: /O2 /Ot /Oy /G6 /Gd /GR /EHsc /Zp4
 // ============================================================================
 // Same machine code as sub_001EA850 (0x001EA850), which was matched first;
@@ -286333,7 +286333,7 @@ void ExplosionObject::vfunc_32(int a1)
 }
 
 // ============================================================================
-// [VERIFIED] sub_00606100 (0x00606100, 8 B)
+// [VERIFIED] sub_00606100 = GameObjectMover::IsMoving (0x00606100, 8 B)
 // By: RRutherrfordd (Founder) | Flags: /O2 /Ot /Oy /G6 /Gd /GR /EHsc /Zp4
 // ============================================================================
 // Same machine code as sub_001B1F70 (Proto 0x001B1F70), which was matched first;
@@ -286362,7 +286362,7 @@ bool Class_00606100::sub_00606100()
 }
 
 // ============================================================================
-// [VERIFIED] sub_00606110 (0x00606110, 23 B)
+// [VERIFIED] sub_00606110 = GameObjectMover::SetCurrentObject (0x00606110, 23 B)
 // By: RRutherrfordd (Founder) | Flags: /O2 /Ot /Oy /G6 /Gd /GR /EHsc /Zp4
 // What it does: Sets the current object: when given one, hands it to 0x98B90 of the member at +0x28.
 // ============================================================================
@@ -286421,7 +286421,7 @@ void* GameObjectMover::vfunc_00()
 
 // [TODO] 0x00606200 sub_00606200 (46 B)
 // ============================================================================
-// [VERIFIED] sub_00606230 (0x00606230, 15 B)
+// [VERIFIED] sub_00606230 = GameObjectMover::DetachAllObjects (0x00606230, 15 B)
 // By: RRutherrfordd (Founder) | Flags: /O2 /Ot /Oy /G6 /Gd /GR /EHsc /Zp4
 // ============================================================================
 // Same machine code as sub_001B20A0 (Proto 0x001B20A0), which was matched first;
@@ -286455,7 +286455,7 @@ void Class_00606230::sub_00606230()
 }
 
 // ============================================================================
-// [VERIFIED] sub_00606240 (0x00606240, 21 B)
+// [VERIFIED] sub_00606240 = GameObjectMover::Stop (0x00606240, 21 B)
 // By: NoahBPeterson | Flags: /O2 /Ot /Oy /G6 /Gd /GR /EHsc /Zp4
 // ============================================================================
 // Same machine code as sub_001B20B0 (Proto 0x001B20B0), which was matched first;
@@ -290974,7 +290974,7 @@ extern "C" void __fastcall sub_00609930(char* value, int unused, int value2)
 
 // [TODO] 0x00609960 sub_00609960 (12 B)
 // ============================================================================
-// [VERIFIED] sub_00609970 (0x00609970, 25 B)
+// [VERIFIED] sub_00609970 = StatePropObject::GetStateIndex (0x00609970, 25 B)
 // By: RRutherrfordd (Founder) | Flags: /O2 /Ot /Oy /G6 /Gd /GR /EHsc /Zp4
 // ============================================================================
 // Same machine code as sub_001EEED0 (0x001EEED0), which was matched first;
@@ -294345,7 +294345,7 @@ float Randomizer::FloatSigned()
 }
 
 // ============================================================================
-// [VERIFIED] sub_0060D870 (0x0060D870, 7 B)
+// [VERIFIED] sub_0060D870 = WeaponStateProp::GetAlternateClipAmmoCount (0x0060D870, 7 B)
 // By: RRutherrfordd (Founder) | Flags: /O2 /Ot /Oy /G6 /Gd /GR /EHsc /Zp4
 // ============================================================================
 // Same machine code as sub_001F2BD0 (0x001F2BD0), which was matched first;
@@ -295040,7 +295040,7 @@ void Class_0060E800::sub_0060E800()
 // [TODO] 0x0060EB80 sub_0060EB80 (1646 B)
 // [TODO] 0x0060F1F0 MeleeWeaponStateProp::vfunc_32 (454 B)
 // ============================================================================
-// [VERIFIED] sub_0060F3C0 (0x0060F3C0, 78 B)
+// [VERIFIED] sub_0060F3C0 = WeaponStateProp::GetTotalAmmoCount (0x0060F3C0, 78 B)
 // By: RRutherrfordd (Founder) | Flags: /O2 /Ot /Oy /G6 /Gd /GR /EHsc /Zp4
 // ============================================================================
 // verify: python portal/verify.py reports/to_submit/pc_0060F3C0.cpp --va 0x0060F3C0 --bin pc --match 'sub_0060F3C0'
@@ -328756,7 +328756,7 @@ void* RoomTriggerObject::vfunc_00()
 // [TODO] 0x00631260 sub_00631260 (53 B)
 // [TODO] 0x006312A0 sub_006312A0 (53 B)
 // ============================================================================
-// [VERIFIED] sub_006312E0 (0x006312E0, 15 B)
+// [VERIFIED] sub_006312E0 = RoomTriggerObject::SetCollisionEnabled (0x006312E0, 15 B)
 // By: RRutherrfordd (Founder) | Flags: /O2 /Ot /Oy /G6 /Gd /GR /EHsc /Zp4
 // ============================================================================
 // Same machine code as sub_001E5E10 (Proto 0x001E5E10), which was matched first;
@@ -329728,7 +329728,7 @@ void MissionTriggerObject::vfunc_32(int a1)
 }
 
 // ============================================================================
-// [VERIFIED] sub_00631C70 (0x00631C70, 15 B)
+// [VERIFIED] sub_00631C70 = TriggerVolumeObject::SetTriggerEnabled (0x00631C70, 15 B)
 // By: RRutherrfordd (Founder) | Flags: /O2 /Ot /Oy /G6 /Gd /GR /EHsc /Zp4
 // ============================================================================
 // Same machine code as sub_00212EC0 (0x00212EC0), which was matched first;
@@ -331964,7 +331964,7 @@ template <> void ConcreteClassRep<AirplaneObject>::vfunc_02()
 }
 
 // ============================================================================
-// [VERIFIED] sub_00634E10 (0x00634E10, 8 B)
+// [VERIFIED] sub_00634E10 = WheeledVehicleObject::OnStateCreated (0x00634E10, 8 B)
 // By: RRutherrfordd (Founder) | Flags: /O2 /Ot /Oy /G6 /Gd /GR /EHsc /Zp4
 // ============================================================================
 // Same machine code as sub_00215CD0 (0x00215CD0), which was matched first;
@@ -335066,7 +335066,7 @@ bool Class_00636960::sub_00636960()
 }
 
 // ============================================================================
-// [VERIFIED] sub_00636970 (0x00636970, 50 B)
+// [VERIFIED] sub_00636970 = VehicleObject::SetDoorClosed (0x00636970, 50 B)
 // By: RRutherrfordd (Founder) | Flags: /O2 /Ot /Oy /G6 /Gd /GR /EHsc /Zp4
 // ============================================================================
 // Same machine code as sub_00217630 (0x00217630), which was matched first;
@@ -335101,7 +335101,7 @@ void Class_00636970::sub_00636970(int a1)
 }
 
 // ============================================================================
-// [VERIFIED] sub_006369B0 (0x006369B0, 30 B)
+// [VERIFIED] sub_006369B0 = VehicleObject::SetDrugs (0x006369B0, 30 B)
 // By: RRutherrfordd (Founder) | Flags: /O2 /Ot /Oy /G6 /Gd /GR /EHsc /Zp4
 // ============================================================================
 // Same machine code as sub_00217670 (0x00217670), which was matched first;
@@ -336069,7 +336069,7 @@ L_39:
 // [TODO] 0x00638180 sub_00638180 (69 B)
 // [TODO] 0x006381D0 sub_006381D0 (102 B)
 // ============================================================================
-// [VERIFIED] sub_00638240 (0x00638240, 18 B)
+// [VERIFIED] sub_00638240 = VehicleObject::CallScriptOnCharacters (0x00638240, 18 B)
 // By: RRutherrfordd (Founder) | Flags: /O2 /Ot /Oy /G6 /Gd /GR /EHsc /Zp4
 // ============================================================================
 // Same machine code as sub_00218F70 (0x00218F70), which was matched first;
@@ -339700,7 +339700,7 @@ int __cdecl sub_0063CEB0(void)
 // [TODO] 0x0063CEC0 sub_0063CEC0 (40 B)
 // [TODO] 0x0063CEF0 sub_0063CEF0 (68 B)
 // ============================================================================
-// [VERIFIED] sub_0063CF40 (0x0063CF40, 43 B)
+// [VERIFIED] sub_0063CF40 = AddressManager::GroupGetCount (0x0063CF40, 43 B)
 // By: RRutherrfordd (Founder) | Flags: /O2 /Ot /Oy /G6 /Gd /GR /EHsc /Zp4
 // ============================================================================
 // Same machine code as sub_001E1600 (Proto 0x001E1600), which was matched first;
@@ -369271,7 +369271,7 @@ d3dSimpleCBVLitShader* d3dSimpleCBVLitShader::vfunc_03(int a1)
 // [TODO] 0x006604D0 sub_006604D0 (124 B)
 // [TODO] 0x00660550 sub_00660550 (126 B)
 // ============================================================================
-// [VERIFIED] sub_006605D0 (0x006605D0, 99 B)
+// [VERIFIED] sub_006605D0 = math::Vector::NormalizeSafe (0x006605D0, 99 B)
 // By: RRutherrfordd (Founder) | Flags: /O2 /Ot /Oy /G6 /Gd /GR /EHsc /Zp4
 // ============================================================================
 // Same machine code as sub_00244100 (0x00244100), which was matched first;
@@ -371780,7 +371780,7 @@ CharacterPose* CharacterPose::vfunc_03(int a1)
 }
 
 // ============================================================================
-// [VERIFIED] sub_00669D70 (0x00669D70, 26 B)
+// [VERIFIED] sub_00669D70 = pure3d::FrameController::FrameController (0x00669D70, 26 B)
 // By: RRutherrfordd (Founder) | Flags: /O2 /Ot /Oy /G6 /Gd /GR /EHsc /Zp4
 // ============================================================================
 // verify: python portal/verify.py reports/to_submit/pc_00669D70.cpp --va 0x00669D70 --bin pc --match 'sub_00669D70'
@@ -384807,7 +384807,7 @@ void Class_00689170::sub_00689170(int a1, int a2)
 }
 
 // ============================================================================
-// [VERIFIED] sub_006891A0 (0x006891A0, 32 B)
+// [VERIFIED] sub_006891A0 = pure3d::LightGroup::LightGroup (0x006891A0, 32 B)
 // By: RRutherrfordd (Founder) | Flags: /O2 /Ot /Oy /G6 /Gd /GR /EHsc /Zp4 | 1 external relocation(s) unchecked
 // What it does: Sets up an empty light group: no lights, an empty list.
 // ============================================================================
@@ -396308,7 +396308,7 @@ bool ParticleController::vfunc_24()
 
 // [TODO] 0x006A1310 pure3d::ParticleController::vfunc_25 (98 B)
 // ============================================================================
-// [VERIFIED] sub_006A1380 (0x006A1380, 54 B)
+// [VERIFIED] sub_006A1380 = pure3d::ParticleController::ParticleController (0x006A1380, 54 B)
 // By: RRutherrfordd (Founder) | Flags: /O2 /Ot /Oy /G6 /Gd /GR /Zp4
 // What it does: Makes a particle controller: a simple frame controller with its own flag, a 100-frame length and 30 a second, no systems yet, then reset.
 // ============================================================================
@@ -403980,7 +403980,7 @@ L_41:
 }
 
 // ============================================================================
-// [VERIFIED] sub_006BF3A0 (0x006BF3A0, 35 B)
+// [VERIFIED] sub_006BF3A0 = png_get_uint_32 (0x006BF3A0, 35 B)
 // By: NoahBPeterson | Flags: /O2 /Ot /Oy /G6 /Gd /GR /EHsc /Zp4
 // ============================================================================
 // Same machine code as sub_0028A870 (Proto 0x0028A870), which was matched first;
@@ -404305,7 +404305,7 @@ int __cdecl sub_006C04D0(int a1, int a2)
 #include "libpng-1.2.8/pngrutil.c"
 
 // ============================================================================
-// [VERIFIED] sub_006C1590 (0x006C1590, 577 B)
+// [VERIFIED] sub_006C1590 = png_handle_sPLT (0x006C1590, 577 B)
 // By: RRutherrfordd (Founder) | Flags: /TC /O2 /Ot /Oy /G6 /Gd /Zp4 | 16 external relocation(s) unchecked
 // What it does: Reads a PNG file's sPLT chunk (suggested palettes), checks it and stores it (libpng png_handle_sPLT, with the game's one change: an unsigned length).
 // ============================================================================
@@ -408644,7 +408644,7 @@ void __cdecl sub_006DC2F0(void)
 }
 
 // ============================================================================
-// [VERIFIED] sub_006DC350 (0x006DC350, 6 B)
+// [VERIFIED] sub_006DC350 = GetCurrentHeap (0x006DC350, 6 B)
 // By: RRutherrfordd (Founder) | Flags: /O2 /Ot /Oy /G6 /Gd /GR /EHsc /Zp4
 // ============================================================================
 // Same machine code as sub_0001E5D0 (0x0001E5D0), which was matched first;
@@ -408661,7 +408661,7 @@ int __cdecl sub_006DC350(void)
 }
 
 // ============================================================================
-// [VERIFIED] sub_006DC360 (0x006DC360, 16 B)
+// [VERIFIED] sub_006DC360 = SetCurrentHeap (0x006DC360, 16 B)
 // By: RRutherrfordd (Founder) | Flags: /O2 /Ot /Oy /G6 /Gd /GR /EHsc /Zp4
 // ============================================================================
 // Same machine code as sub_00244420 (0x00244420), which was matched first;
@@ -408975,7 +408975,7 @@ void __cdecl sub_006DC500(int a1)
 }
 
 // ============================================================================
-// [VERIFIED] sub_006DC520 (0x006DC520, 75 B)
+// [VERIFIED] sub_006DC520 = FreeMemory (0x006DC520, 75 B)
 // By: RRutherrfordd (Founder) | Flags: /O2 /Ot /Oy /G6 /Gd /GR /EHsc /Zp4
 // ============================================================================
 // Same machine code as sub_002445E0 (0x002445E0), which was matched first;
@@ -409323,7 +409323,7 @@ MemoryPool* MemoryPool::vfunc_03(int a1)
 // [TODO] 0x006DC940 sub_006DC940 (73 B)
 // [TODO] 0x006DC990 core::MemoryPool::vfunc_16 (194 B)
 // ============================================================================
-// [VERIFIED] sub_006DCA60 (0x006DCA60, 95 B)
+// [VERIFIED] sub_006DCA60 = CreateMemoryPool (0x006DCA60, 95 B)
 // By: NoahBPeterson | Flags: /O2 /Ot /Oy /G6 /Gd /GR /EHsc /Zp4
 // ============================================================================
 // Same machine code as sub_0020E7E0 (Proto 0x0020E7E0), which was matched first;
@@ -433586,7 +433586,7 @@ void Class_006EB480::sub_006EB480()
 
 // [TODO] 0x006EB490 sub_006EB490 (28 B)
 // ============================================================================
-// [VERIFIED] sub_006EB4B0 (0x006EB4B0, 38 B)
+// [VERIFIED] sub_006EB4B0 = pure3d::DrawablePose::SetPose (0x006EB4B0, 38 B)
 // By: NoahBPeterson | Flags: /O2 /Ot /Oy /G6 /Gd /GR /EHsc /Zp4
 // ============================================================================
 // Same machine code as sub_001FEC60 (Proto 0x001FEC60), which was matched first;

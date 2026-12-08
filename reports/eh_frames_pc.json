@@ -1,11 +1,11 @@
 {
  "what": "The PC game's C++ exception frames (portal/tools/eh_frames.py): per function, the objects with destructors it holds, in the order they come to life (state 0 first), whose destructor cleans each up, and where the object is (a local at an ebp offset, or a member at +n of an object whose address is kept at an ebp offset, `this` usually at -0x10), with the function's try blocks and the types they catch. The ebp offsets are the ones the clean-up code uses, counted from the exception frame (a function built with /Oy addresses the same places from esp). A match must hold the same objects in the same order, or its frame comes out different.",
  "stats": {
-  "unnamed": 934,
+  "named": 1870,
   "local": 774,
   "functions": 2737,
-  "named": 1697,
   "pointer": 1564,
+  "unnamed": 761,
   "delete": 291,
   "static": 421,
   "other": 2
@@ -22,7 +22,7 @@
      "back_to": -1,
      "funclet": "0x00709FF0",
      "calls": "0x0043C730",
-     "what": "sub_0043C730"
+     "what": "ScopedHeap::~ScopedHeap"
     }
    ]
   },
@@ -216,7 +216,7 @@
      "back_to": -1,
      "funclet": "0x0070A140",
      "calls": "0x0043C730",
-     "what": "sub_0043C730"
+     "what": "ScopedHeap::~ScopedHeap"
     },
     {
      "kind": "local",
@@ -3485,7 +3485,7 @@
      "back_to": -1,
      "funclet": "0x0070A7B0",
      "calls": "0x0043C730",
-     "what": "sub_0043C730"
+     "what": "ScopedHeap::~ScopedHeap"
     },
     {
      "kind": "pointer",
@@ -5226,7 +5226,7 @@
      "back_to": 0,
      "funclet": "0x0070AF48",
      "calls": "0x0043C730",
-     "what": "sub_0043C730"
+     "what": "ScopedHeap::~ScopedHeap"
     },
     {
      "kind": "local",
@@ -5259,7 +5259,7 @@
      "back_to": 0,
      "funclet": "0x0070AF78",
      "calls": "0x0043C730",
-     "what": "sub_0043C730"
+     "what": "ScopedHeap::~ScopedHeap"
     },
     {
      "kind": "local",
@@ -5292,7 +5292,7 @@
      "back_to": 0,
      "funclet": "0x0070AFA8",
      "calls": "0x0043C730",
-     "what": "sub_0043C730"
+     "what": "ScopedHeap::~ScopedHeap"
     }
    ]
   },
@@ -5465,7 +5465,7 @@
      "back_to": 0,
      "funclet": "0x0070B068",
      "calls": "0x0043C730",
-     "what": "sub_0043C730"
+     "what": "ScopedHeap::~ScopedHeap"
     }
    ]
   },
@@ -5537,7 +5537,7 @@
      "back_to": 0,
      "funclet": "0x0070B088",
      "calls": "0x0043C730",
-     "what": "sub_0043C730"
+     "what": "ScopedHeap::~ScopedHeap"
     }
    ]
   },
@@ -6282,7 +6282,7 @@
      "back_to": -1,
      "funclet": "0x0070B530",
      "calls": "0x0043C730",
-     "what": "sub_0043C730"
+     "what": "ScopedHeap::~ScopedHeap"
     }
    ]
   },
@@ -6392,7 +6392,7 @@
      "back_to": -1,
      "funclet": "0x0070B600",
      "calls": "0x0043C730",
-     "what": "sub_0043C730"
+     "what": "ScopedHeap::~ScopedHeap"
     }
    ],
    "shared_with": 2
@@ -6408,7 +6408,7 @@
      "back_to": -1,
      "funclet": "0x0070B600",
      "calls": "0x0043C730",
-     "what": "sub_0043C730"
+     "what": "ScopedHeap::~ScopedHeap"
     }
    ],
    "shared_with": 2
@@ -6424,7 +6424,7 @@
      "back_to": -1,
      "funclet": "0x0070B600",
      "calls": "0x0043C730",
-     "what": "sub_0043C730"
+     "what": "ScopedHeap::~ScopedHeap"
     }
    ],
    "shared_with": 2
@@ -6676,7 +6676,7 @@
      "back_to": -1,
      "funclet": "0x0070B740",
      "calls": "0x0043C730",
-     "what": "sub_0043C730"
+     "what": "ScopedHeap::~ScopedHeap"
     }
    ]
   },
@@ -6753,7 +6753,7 @@
      "back_to": -1,
      "funclet": "0x0070B7A0",
      "calls": "0x0043C730",
-     "what": "sub_0043C730"
+     "what": "ScopedHeap::~ScopedHeap"
     }
    ]
   },
@@ -6846,7 +6846,7 @@
      "back_to": -1,
      "funclet": "0x0070B820",
      "calls": "0x0043C730",
-     "what": "sub_0043C730"
+     "what": "ScopedHeap::~ScopedHeap"
     }
    ],
    "shared_with": 1
@@ -6862,7 +6862,7 @@
      "back_to": -1,
      "funclet": "0x0070B820",
      "calls": "0x0043C730",
-     "what": "sub_0043C730"
+     "what": "ScopedHeap::~ScopedHeap"
     }
    ],
    "shared_with": 1
@@ -7088,7 +7088,7 @@
      "back_to": 1,
      "funclet": "0x0070B8A0",
      "calls": "0x0043C730",
-     "what": "sub_0043C730"
+     "what": "ScopedHeap::~ScopedHeap"
     }
    ]
   },
@@ -7167,7 +7167,7 @@
      "back_to": -1,
      "funclet": "0x0070B950",
      "calls": "0x0043C730",
-     "what": "sub_0043C730"
+     "what": "ScopedHeap::~ScopedHeap"
     }
    ],
    "shared_with": 1
@@ -7183,7 +7183,7 @@
      "back_to": -1,
      "funclet": "0x0070B950",
      "calls": "0x0043C730",
-     "what": "sub_0043C730"
+     "what": "ScopedHeap::~ScopedHeap"
     }
    ],
    "shared_with": 1
@@ -7199,7 +7199,7 @@
      "back_to": -1,
      "funclet": "0x0070B970",
      "calls": "0x0043C730",
-     "what": "sub_0043C730"
+     "what": "ScopedHeap::~ScopedHeap"
     }
    ]
   },
@@ -7749,7 +7749,7 @@
      "back_to": -1,
      "funclet": "0x0070BCB0",
      "calls": "0x0043C730",
-     "what": "sub_0043C730"
+     "what": "ScopedHeap::~ScopedHeap"
     },
     {
      "kind": "delete",
@@ -9070,7 +9070,7 @@
      "back_to": -1,
      "funclet": "0x0070C350",
      "calls": "0x0043C730",
-     "what": "sub_0043C730"
+     "what": "ScopedHeap::~ScopedHeap"
     },
     {
      "kind": "local",
@@ -9229,7 +9229,7 @@
      "back_to": -1,
      "funclet": "0x0070C490",
      "calls": "0x0043C730",
-     "what": "sub_0043C730"
+     "what": "ScopedHeap::~ScopedHeap"
     }
    ]
   },
@@ -9476,7 +9476,7 @@
      "back_to": -1,
      "funclet": "0x0070C5D0",
      "calls": "0x0043C730",
-     "what": "sub_0043C730"
+     "what": "ScopedHeap::~ScopedHeap"
     },
     {
      "kind": "pointer",
@@ -9665,7 +9665,7 @@
      "back_to": -1,
      "funclet": "0x0070C6E0",
      "calls": "0x0043C730",
-     "what": "sub_0043C730"
+     "what": "ScopedHeap::~ScopedHeap"
     }
    ],
    "shared_with": 61
@@ -9681,7 +9681,7 @@
      "back_to": -1,
      "funclet": "0x0070C6E0",
      "calls": "0x0043C730",
-     "what": "sub_0043C730"
+     "what": "ScopedHeap::~ScopedHeap"
     }
    ],
    "shared_with": 61
@@ -9697,7 +9697,7 @@
      "back_to": -1,
      "funclet": "0x0070C6E0",
      "calls": "0x0043C730",
-     "what": "sub_0043C730"
+     "what": "ScopedHeap::~ScopedHeap"
     }
    ],
    "shared_with": 61
@@ -9713,7 +9713,7 @@
      "back_to": -1,
      "funclet": "0x0070C6E0",
      "calls": "0x0043C730",
-     "what": "sub_0043C730"
+     "what": "ScopedHeap::~ScopedHeap"
     }
    ],
    "shared_with": 61
@@ -9729,7 +9729,7 @@
      "back_to": -1,
      "funclet": "0x0070C6E0",
      "calls": "0x0043C730",
-     "what": "sub_0043C730"
+     "what": "ScopedHeap::~ScopedHeap"
     }
    ],
    "shared_with": 61
@@ -9745,7 +9745,7 @@
      "back_to": -1,
      "funclet": "0x0070C6E0",
      "calls": "0x0043C730",
-     "what": "sub_0043C730"
+     "what": "ScopedHeap::~ScopedHeap"
     }
    ],
    "shared_with": 61
@@ -9761,7 +9761,7 @@
      "back_to": -1,
      "funclet": "0x0070C6E0",
      "calls": "0x0043C730",
-     "what": "sub_0043C730"
+     "what": "ScopedHeap::~ScopedHeap"
     }
    ],
    "shared_with": 61
@@ -9777,7 +9777,7 @@
      "back_to": -1,
      "funclet": "0x0070C6E0",
      "calls": "0x0043C730",
-     "what": "sub_0043C730"
+     "what": "ScopedHeap::~ScopedHeap"
     }
    ],
    "shared_with": 61
@@ -9793,7 +9793,7 @@
      "back_to": -1,
      "funclet": "0x0070C6E0",
      "calls": "0x0043C730",
-     "what": "sub_0043C730"
+     "what": "ScopedHeap::~ScopedHeap"
     }
    ],
    "shared_with": 61
@@ -9809,7 +9809,7 @@
      "back_to": -1,
      "funclet": "0x0070C6E0",
      "calls": "0x0043C730",
-     "what": "sub_0043C730"
+     "what": "ScopedHeap::~ScopedHeap"
     }
    ],
    "shared_with": 61
@@ -9825,7 +9825,7 @@
      "back_to": -1,
      "funclet": "0x0070C6E0",
      "calls": "0x0043C730",
-     "what": "sub_0043C730"
+     "what": "ScopedHeap::~ScopedHeap"
     }
    ],
    "shared_with": 61
@@ -9841,7 +9841,7 @@
      "back_to": -1,
      "funclet": "0x0070C6E0",
      "calls": "0x0043C730",
-     "what": "sub_0043C730"
+     "what": "ScopedHeap::~ScopedHeap"
     }
    ],
    "shared_with": 61
@@ -9857,7 +9857,7 @@
      "back_to": -1,
      "funclet": "0x0070C6E0",
      "calls": "0x0043C730",
-     "what": "sub_0043C730"
+     "what": "ScopedHeap::~ScopedHeap"
     }
    ],
    "shared_with": 61
@@ -9873,7 +9873,7 @@
      "back_to": -1,
      "funclet": "0x0070C6E0",
      "calls": "0x0043C730",
-     "what": "sub_0043C730"
+     "what": "ScopedHeap::~ScopedHeap"
     }
    ],
    "shared_with": 61
@@ -9889,7 +9889,7 @@
      "back_to": -1,
      "funclet": "0x0070C6E0",
      "calls": "0x0043C730",
-     "what": "sub_0043C730"
+     "what": "ScopedHeap::~ScopedHeap"
     }
    ],
    "shared_with": 61
@@ -9905,7 +9905,7 @@
      "back_to": -1,
      "funclet": "0x0070C6E0",
      "calls": "0x0043C730",
-     "what": "sub_0043C730"
+     "what": "ScopedHeap::~ScopedHeap"
     }
    ],
    "shared_with": 61
@@ -9921,7 +9921,7 @@
      "back_to": -1,
      "funclet": "0x0070C6E0",
      "calls": "0x0043C730",
-     "what": "sub_0043C730"
+     "what": "ScopedHeap::~ScopedHeap"
     }
    ],
    "shared_with": 61
@@ -9937,7 +9937,7 @@
      "back_to": -1,
      "funclet": "0x0070C6E0",
      "calls": "0x0043C730",
-     "what": "sub_0043C730"
+     "what": "ScopedHeap::~ScopedHeap"
     }
    ],
    "shared_with": 61
@@ -9953,7 +9953,7 @@
      "back_to": -1,
      "funclet": "0x0070C6E0",
      "calls": "0x0043C730",
-     "what": "sub_0043C730"
+     "what": "ScopedHeap::~ScopedHeap"
     }
    ],
    "shared_with": 61
@@ -9969,7 +9969,7 @@
      "back_to": -1,
      "funclet": "0x0070C6E0",
      "calls": "0x0043C730",
-     "what": "sub_0043C730"
+     "what": "ScopedHeap::~ScopedHeap"
     }
    ],
    "shared_with": 61
@@ -9985,7 +9985,7 @@
      "back_to": -1,
      "funclet": "0x0070C6E0",
      "calls": "0x0043C730",
-     "what": "sub_0043C730"
+     "what": "ScopedHeap::~ScopedHeap"
     }
    ],
    "shared_with": 61
@@ -10001,7 +10001,7 @@
      "back_to": -1,
      "funclet": "0x0070C6E0",
      "calls": "0x0043C730",
-     "what": "sub_0043C730"
+     "what": "ScopedHeap::~ScopedHeap"
     }
    ],
    "shared_with": 61
@@ -10017,7 +10017,7 @@
      "back_to": -1,
      "funclet": "0x0070C6E0",
      "calls": "0x0043C730",
-     "what": "sub_0043C730"
+     "what": "ScopedHeap::~ScopedHeap"
     }
    ],
    "shared_with": 61
@@ -10033,7 +10033,7 @@
      "back_to": -1,
      "funclet": "0x0070C6E0",
      "calls": "0x0043C730",
-     "what": "sub_0043C730"
+     "what": "ScopedHeap::~ScopedHeap"
     }
    ],
    "shared_with": 61
@@ -10049,7 +10049,7 @@
      "back_to": -1,
      "funclet": "0x0070C6E0",
      "calls": "0x0043C730",
-     "what": "sub_0043C730"
+     "what": "ScopedHeap::~ScopedHeap"
     }
    ],
    "shared_with": 61
@@ -10065,7 +10065,7 @@
      "back_to": -1,
      "funclet": "0x0070C6E0",
      "calls": "0x0043C730",
-     "what": "sub_0043C730"
+     "what": "ScopedHeap::~ScopedHeap"
     }
    ],
    "shared_with": 61
@@ -10081,7 +10081,7 @@
      "back_to": -1,
      "funclet": "0x0070C6E0",
      "calls": "0x0043C730",
-     "what": "sub_0043C730"
+     "what": "ScopedHeap::~ScopedHeap"
     }
    ],
    "shared_with": 61
@@ -10097,7 +10097,7 @@
      "back_to": -1,
      "funclet": "0x0070C6E0",
      "calls": "0x0043C730",
-     "what": "sub_0043C730"
+     "what": "ScopedHeap::~ScopedHeap"
     }
    ],
    "shared_with": 61
@@ -10113,7 +10113,7 @@
      "back_to": -1,
      "funclet": "0x0070C6E0",
      "calls": "0x0043C730",
-     "what": "sub_0043C730"
+     "what": "ScopedHeap::~ScopedHeap"
     }
    ],
    "shared_with": 61
@@ -10129,7 +10129,7 @@
      "back_to": -1,
      "funclet": "0x0070C6E0",
      "calls": "0x0043C730",
-     "what": "sub_0043C730"
+     "what": "ScopedHeap::~ScopedHeap"
     }
    ],
    "shared_with": 61
@@ -10145,7 +10145,7 @@
      "back_to": -1,
      "funclet": "0x0070C6E0",
      "calls": "0x0043C730",
-     "what": "sub_0043C730"
+     "what": "ScopedHeap::~ScopedHeap"
     }
    ],
    "shared_with": 61
@@ -10161,7 +10161,7 @@
      "back_to": -1,
      "funclet": "0x0070C6E0",
      "calls": "0x0043C730",
-     "what": "sub_0043C730"
+     "what": "ScopedHeap::~ScopedHeap"
     }
    ],
    "shared_with": 61
@@ -10177,7 +10177,7 @@
      "back_to": -1,
      "funclet": "0x0070C6E0",
      "calls": "0x0043C730",
-     "what": "sub_0043C730"
+     "what": "ScopedHeap::~ScopedHeap"
     }
    ],
    "shared_with": 61
@@ -10193,7 +10193,7 @@
      "back_to": -1,
      "funclet": "0x0070C6E0",
      "calls": "0x0043C730",
-     "what": "sub_0043C730"
+     "what": "ScopedHeap::~ScopedHeap"
     }
    ],
    "shared_with": 61
@@ -10209,7 +10209,7 @@
      "back_to": -1,
      "funclet": "0x0070C6E0",
      "calls": "0x0043C730",
-     "what": "sub_0043C730"
+     "what": "ScopedHeap::~ScopedHeap"
     }
    ],
    "shared_with": 61
@@ -10225,7 +10225,7 @@
      "back_to": -1,
      "funclet": "0x0070C6E0",
      "calls": "0x0043C730",
-     "what": "sub_0043C730"
+     "what": "ScopedHeap::~ScopedHeap"
     }
    ],
    "shared_with": 61
@@ -10241,7 +10241,7 @@
      "back_to": -1,
      "funclet": "0x0070C6E0",
      "calls": "0x0043C730",
-     "what": "sub_0043C730"
+     "what": "ScopedHeap::~ScopedHeap"
     }
    ],
    "shared_with": 61
@@ -10257,7 +10257,7 @@
      "back_to": -1,
      "funclet": "0x0070C6E0",
      "calls": "0x0043C730",
-     "what": "sub_0043C730"
+     "what": "ScopedHeap::~ScopedHeap"
     }
    ],
    "shared_with": 61
@@ -10273,7 +10273,7 @@
      "back_to": -1,
      "funclet": "0x0070C6E0",
      "calls": "0x0043C730",
-     "what": "sub_0043C730"
+     "what": "ScopedHeap::~ScopedHeap"
     }
    ],
    "shared_with": 61
@@ -10289,7 +10289,7 @@
      "back_to": -1,
      "funclet": "0x0070C6E0",
      "calls": "0x0043C730",
-     "what": "sub_0043C730"
+     "what": "ScopedHeap::~ScopedHeap"
     }
    ],
    "shared_with": 61
@@ -10305,7 +10305,7 @@
      "back_to": -1,
      "funclet": "0x0070C6E0",
      "calls": "0x0043C730",
-     "what": "sub_0043C730"
+     "what": "ScopedHeap::~ScopedHeap"
     }
    ],
    "shared_with": 61
@@ -10321,7 +10321,7 @@
      "back_to": -1,
      "funclet": "0x0070C6E0",
      "calls": "0x0043C730",
-     "what": "sub_0043C730"
+     "what": "ScopedHeap::~ScopedHeap"
     }
    ],
    "shared_with": 61
@@ -10337,7 +10337,7 @@
      "back_to": -1,
      "funclet": "0x0070C700",
      "calls": "0x0043C730",
-     "what": "sub_0043C730"
+     "what": "ScopedHeap::~ScopedHeap"
     },
     {
      "kind": "delete",
@@ -10362,7 +10362,7 @@
      "back_to": -1,
      "funclet": "0x0070C6E0",
      "calls": "0x0043C730",
-     "what": "sub_0043C730"
+     "what": "ScopedHeap::~ScopedHeap"
     }
    ],
    "shared_with": 61
@@ -10378,7 +10378,7 @@
      "back_to": -1,
      "funclet": "0x0070C6E0",
      "calls": "0x0043C730",
-     "what": "sub_0043C730"
+     "what": "ScopedHeap::~ScopedHeap"
     }
    ],
    "shared_with": 61
@@ -10394,7 +10394,7 @@
      "back_to": -1,
      "funclet": "0x0070C6E0",
      "calls": "0x0043C730",
-     "what": "sub_0043C730"
+     "what": "ScopedHeap::~ScopedHeap"
     }
    ],
    "shared_with": 61
@@ -10410,7 +10410,7 @@
      "back_to": -1,
      "funclet": "0x0070C6E0",
      "calls": "0x0043C730",
-     "what": "sub_0043C730"
+     "what": "ScopedHeap::~ScopedHeap"
     }
    ],
    "shared_with": 61
@@ -10426,7 +10426,7 @@
      "back_to": -1,
      "funclet": "0x0070C6E0",
      "calls": "0x0043C730",
-     "what": "sub_0043C730"
+     "what": "ScopedHeap::~ScopedHeap"
     }
    ],
    "shared_with": 61
@@ -10442,7 +10442,7 @@
      "back_to": -1,
      "funclet": "0x0070C6E0",
      "calls": "0x0043C730",
-     "what": "sub_0043C730"
+     "what": "ScopedHeap::~ScopedHeap"
     }
    ],
    "shared_with": 61
@@ -10458,7 +10458,7 @@
      "back_to": -1,
      "funclet": "0x0070C6E0",
      "calls": "0x0043C730",
-     "what": "sub_0043C730"
+     "what": "ScopedHeap::~ScopedHeap"
     }
    ],
    "shared_with": 61
@@ -10474,7 +10474,7 @@
      "back_to": -1,
      "funclet": "0x0070C6E0",
      "calls": "0x0043C730",
-     "what": "sub_0043C730"
+     "what": "ScopedHeap::~ScopedHeap"
     }
    ],
    "shared_with": 61
@@ -10490,7 +10490,7 @@
      "back_to": -1,
      "funclet": "0x0070C6E0",
      "calls": "0x0043C730",
-     "what": "sub_0043C730"
+     "what": "ScopedHeap::~ScopedHeap"
     }
    ],
    "shared_with": 61
@@ -10506,7 +10506,7 @@
      "back_to": -1,
      "funclet": "0x0070C6E0",
      "calls": "0x0043C730",
-     "what": "sub_0043C730"
+     "what": "ScopedHeap::~ScopedHeap"
     }
    ],
    "shared_with": 61
@@ -10522,7 +10522,7 @@
      "back_to": -1,
      "funclet": "0x0070C6E0",
      "calls": "0x0043C730",
-     "what": "sub_0043C730"
+     "what": "ScopedHeap::~ScopedHeap"
     }
    ],
    "shared_with": 61
@@ -10538,7 +10538,7 @@
      "back_to": -1,
      "funclet": "0x0070C6E0",
      "calls": "0x0043C730",
-     "what": "sub_0043C730"
+     "what": "ScopedHeap::~ScopedHeap"
     }
    ],
    "shared_with": 61
@@ -10554,7 +10554,7 @@
      "back_to": -1,
      "funclet": "0x0070C6E0",
      "calls": "0x0043C730",
-     "what": "sub_0043C730"
+     "what": "ScopedHeap::~ScopedHeap"
     }
    ],
    "shared_with": 61
@@ -10570,7 +10570,7 @@
      "back_to": -1,
      "funclet": "0x0070C6E0",
      "calls": "0x0043C730",
-     "what": "sub_0043C730"
+     "what": "ScopedHeap::~ScopedHeap"
     }
    ],
    "shared_with": 61
@@ -10586,7 +10586,7 @@
      "back_to": -1,
      "funclet": "0x0070C6E0",
      "calls": "0x0043C730",
-     "what": "sub_0043C730"
+     "what": "ScopedHeap::~ScopedHeap"
     }
    ],
    "shared_with": 61
@@ -10602,7 +10602,7 @@
      "back_to": -1,
      "funclet": "0x0070C6E0",
      "calls": "0x0043C730",
-     "what": "sub_0043C730"
+     "what": "ScopedHeap::~ScopedHeap"
     }
    ],
    "shared_with": 61
@@ -10618,7 +10618,7 @@
      "back_to": -1,
      "funclet": "0x0070C6E0",
      "calls": "0x0043C730",
-     "what": "sub_0043C730"
+     "what": "ScopedHeap::~ScopedHeap"
     }
    ],
    "shared_with": 61
@@ -10698,7 +10698,7 @@
      "back_to": -1,
      "funclet": "0x0070C720",
      "calls": "0x0043C730",
-     "what": "sub_0043C730"
+     "what": "ScopedHeap::~ScopedHeap"
     },
     {
      "kind": "pointer",
@@ -10717,7 +10717,7 @@
      "back_to": 0,
      "funclet": "0x0070C733",
      "calls": "0x0043C730",
-     "what": "sub_0043C730"
+     "what": "ScopedHeap::~ScopedHeap"
     },
     {
      "kind": "delete",
@@ -10742,7 +10742,7 @@
      "back_to": -1,
      "funclet": "0x0070C750",
      "calls": "0x0043C730",
-     "what": "sub_0043C730"
+     "what": "ScopedHeap::~ScopedHeap"
     },
     {
      "kind": "delete",
@@ -10802,7 +10802,7 @@
      "back_to": -1,
      "funclet": "0x0070C7B0",
      "calls": "0x0043C730",
-     "what": "sub_0043C730"
+     "what": "ScopedHeap::~ScopedHeap"
     },
     {
      "kind": "local",
@@ -10811,7 +10811,7 @@
      "back_to": 0,
      "funclet": "0x0070C7B8",
      "calls": "0x0043C730",
-     "what": "sub_0043C730"
+     "what": "ScopedHeap::~ScopedHeap"
     },
     {
      "kind": "pointer",
@@ -10846,7 +10846,7 @@
      "back_to": -1,
      "funclet": "0x0070C980",
      "calls": "0x0043C730",
-     "what": "sub_0043C730"
+     "what": "ScopedHeap::~ScopedHeap"
     },
     {
      "kind": "pointer",
@@ -10865,7 +10865,7 @@
      "back_to": 0,
      "funclet": "0x0070C993",
      "calls": "0x0043C730",
-     "what": "sub_0043C730"
+     "what": "ScopedHeap::~ScopedHeap"
     },
     {
      "kind": "delete",
@@ -10891,7 +10891,7 @@
      "back_to": -1,
      "funclet": "0x0070C7E0",
      "calls": "0x0043C730",
-     "what": "sub_0043C730"
+     "what": "ScopedHeap::~ScopedHeap"
     },
     {
      "kind": "local",
@@ -10900,7 +10900,7 @@
      "back_to": 0,
      "funclet": "0x0070C7E8",
      "calls": "0x0043C730",
-     "what": "sub_0043C730"
+     "what": "ScopedHeap::~ScopedHeap"
     },
     {
      "kind": "pointer",
@@ -10919,7 +10919,7 @@
      "back_to": 0,
      "funclet": "0x0070C7FB",
      "calls": "0x0043C730",
-     "what": "sub_0043C730"
+     "what": "ScopedHeap::~ScopedHeap"
     },
     {
      "kind": "pointer",
@@ -10938,7 +10938,7 @@
      "back_to": 0,
      "funclet": "0x0070C80E",
      "calls": "0x0043C730",
-     "what": "sub_0043C730"
+     "what": "ScopedHeap::~ScopedHeap"
     },
     {
      "kind": "delete",
@@ -10963,7 +10963,7 @@
      "back_to": -1,
      "funclet": "0x0070C6E0",
      "calls": "0x0043C730",
-     "what": "sub_0043C730"
+     "what": "ScopedHeap::~ScopedHeap"
     }
    ],
    "shared_with": 61
@@ -10979,7 +10979,7 @@
      "back_to": -1,
      "funclet": "0x0070C830",
      "calls": "0x0043C730",
-     "what": "sub_0043C730"
+     "what": "ScopedHeap::~ScopedHeap"
     },
     {
      "kind": "delete",
@@ -11004,7 +11004,7 @@
      "back_to": -1,
      "funclet": "0x0070C850",
      "calls": "0x0043C730",
-     "what": "sub_0043C730"
+     "what": "ScopedHeap::~ScopedHeap"
     },
     {
      "kind": "local",
@@ -11013,7 +11013,7 @@
      "back_to": 0,
      "funclet": "0x0070C858",
      "calls": "0x0043C730",
-     "what": "sub_0043C730"
+     "what": "ScopedHeap::~ScopedHeap"
     },
     {
      "kind": "delete",
@@ -11038,7 +11038,7 @@
      "back_to": -1,
      "funclet": "0x0070C940",
      "calls": "0x0043C730",
-     "what": "sub_0043C730"
+     "what": "ScopedHeap::~ScopedHeap"
     },
     {
      "kind": "local",
@@ -11047,7 +11047,7 @@
      "back_to": 0,
      "funclet": "0x0070C948",
      "calls": "0x0043C730",
-     "what": "sub_0043C730"
+     "what": "ScopedHeap::~ScopedHeap"
     },
     {
      "kind": "pointer",
@@ -11066,7 +11066,7 @@
      "back_to": 0,
      "funclet": "0x0070C95B",
      "calls": "0x0043C730",
-     "what": "sub_0043C730"
+     "what": "ScopedHeap::~ScopedHeap"
     },
     {
      "kind": "delete",
@@ -11092,7 +11092,7 @@
      "back_to": -1,
      "funclet": "0x0070C6E0",
      "calls": "0x0043C730",
-     "what": "sub_0043C730"
+     "what": "ScopedHeap::~ScopedHeap"
     }
    ],
    "shared_with": 61
@@ -11108,7 +11108,7 @@
      "back_to": -1,
      "funclet": "0x0070C6E0",
      "calls": "0x0043C730",
-     "what": "sub_0043C730"
+     "what": "ScopedHeap::~ScopedHeap"
     }
    ],
    "shared_with": 61
@@ -11134,7 +11134,7 @@
      "back_to": -1,
      "funclet": "0x0070C88B",
      "calls": "0x0043C730",
-     "what": "sub_0043C730"
+     "what": "ScopedHeap::~ScopedHeap"
     },
     {
      "kind": "delete",
@@ -11159,7 +11159,7 @@
      "back_to": -1,
      "funclet": "0x0070C980",
      "calls": "0x0043C730",
-     "what": "sub_0043C730"
+     "what": "ScopedHeap::~ScopedHeap"
     },
     {
      "kind": "pointer",
@@ -11178,7 +11178,7 @@
      "back_to": 0,
      "funclet": "0x0070C993",
      "calls": "0x0043C730",
-     "what": "sub_0043C730"
+     "what": "ScopedHeap::~ScopedHeap"
     },
     {
      "kind": "delete",
@@ -11204,7 +11204,7 @@
      "back_to": -1,
      "funclet": "0x0070C8B0",
      "calls": "0x0043C730",
-     "what": "sub_0043C730"
+     "what": "ScopedHeap::~ScopedHeap"
     },
     {
      "kind": "local",
@@ -11213,7 +11213,7 @@
      "back_to": 0,
      "funclet": "0x0070C8B8",
      "calls": "0x0043C730",
-     "what": "sub_0043C730"
+     "what": "ScopedHeap::~ScopedHeap"
     },
     {
      "kind": "delete",
@@ -11239,7 +11239,7 @@
      "back_to": -1,
      "funclet": "0x0070C980",
      "calls": "0x0043C730",
-     "what": "sub_0043C730"
+     "what": "ScopedHeap::~ScopedHeap"
     },
     {
      "kind": "pointer",
@@ -11258,7 +11258,7 @@
      "back_to": 0,
      "funclet": "0x0070C993",
      "calls": "0x0043C730",
-     "what": "sub_0043C730"
+     "what": "ScopedHeap::~ScopedHeap"
     },
     {
      "kind": "delete",
@@ -11284,7 +11284,7 @@
      "back_to": -1,
      "funclet": "0x0070C8B0",
      "calls": "0x0043C730",
-     "what": "sub_0043C730"
+     "what": "ScopedHeap::~ScopedHeap"
     },
     {
      "kind": "local",
@@ -11293,7 +11293,7 @@
      "back_to": 0,
      "funclet": "0x0070C8B8",
      "calls": "0x0043C730",
-     "what": "sub_0043C730"
+     "what": "ScopedHeap::~ScopedHeap"
     },
     {
      "kind": "delete",
@@ -11319,7 +11319,7 @@
      "back_to": -1,
      "funclet": "0x0070C8E0",
      "calls": "0x0043C730",
-     "what": "sub_0043C730"
+     "what": "ScopedHeap::~ScopedHeap"
     },
     {
      "kind": "pointer",
@@ -11338,7 +11338,7 @@
      "back_to": 0,
      "funclet": "0x0070C8F3",
      "calls": "0x0043C730",
-     "what": "sub_0043C730"
+     "what": "ScopedHeap::~ScopedHeap"
     },
     {
      "kind": "delete",
@@ -11363,7 +11363,7 @@
      "back_to": -1,
      "funclet": "0x0070C940",
      "calls": "0x0043C730",
-     "what": "sub_0043C730"
+     "what": "ScopedHeap::~ScopedHeap"
     },
     {
      "kind": "local",
@@ -11372,7 +11372,7 @@
      "back_to": 0,
      "funclet": "0x0070C948",
      "calls": "0x0043C730",
-     "what": "sub_0043C730"
+     "what": "ScopedHeap::~ScopedHeap"
     },
     {
      "kind": "pointer",
@@ -11391,7 +11391,7 @@
      "back_to": 0,
      "funclet": "0x0070C95B",
      "calls": "0x0043C730",
-     "what": "sub_0043C730"
+     "what": "ScopedHeap::~ScopedHeap"
     },
     {
      "kind": "delete",
@@ -11417,7 +11417,7 @@
      "back_to": -1,
      "funclet": "0x0070C980",
      "calls": "0x0043C730",
-     "what": "sub_0043C730"
+     "what": "ScopedHeap::~ScopedHeap"
     },
     {
      "kind": "pointer",
@@ -11436,7 +11436,7 @@
      "back_to": 0,
      "funclet": "0x0070C993",
      "calls": "0x0043C730",
-     "what": "sub_0043C730"
+     "what": "ScopedHeap::~ScopedHeap"
     },
     {
      "kind": "delete",
@@ -11462,7 +11462,7 @@
      "back_to": -1,
      "funclet": "0x0070C980",
      "calls": "0x0043C730",
-     "what": "sub_0043C730"
+     "what": "ScopedHeap::~ScopedHeap"
     },
     {
      "kind": "pointer",
@@ -11481,7 +11481,7 @@
      "back_to": 0,
      "funclet": "0x0070C993",
      "calls": "0x0043C730",
-     "what": "sub_0043C730"
+     "what": "ScopedHeap::~ScopedHeap"
     },
     {
      "kind": "delete",
@@ -11507,7 +11507,7 @@
      "back_to": -1,
      "funclet": "0x0070C910",
      "calls": "0x0043C730",
-     "what": "sub_0043C730"
+     "what": "ScopedHeap::~ScopedHeap"
     },
     {
      "kind": "pointer",
@@ -11526,7 +11526,7 @@
      "back_to": -1,
      "funclet": "0x0070C923",
      "calls": "0x0043C730",
-     "what": "sub_0043C730"
+     "what": "ScopedHeap::~ScopedHeap"
     },
     {
      "kind": "delete",
@@ -11551,7 +11551,7 @@
      "back_to": -1,
      "funclet": "0x0070C940",
      "calls": "0x0043C730",
-     "what": "sub_0043C730"
+     "what": "ScopedHeap::~ScopedHeap"
     },
     {
      "kind": "local",
@@ -11560,7 +11560,7 @@
      "back_to": 0,
      "funclet": "0x0070C948",
      "calls": "0x0043C730",
-     "what": "sub_0043C730"
+     "what": "ScopedHeap::~ScopedHeap"
     },
     {
      "kind": "pointer",
@@ -11579,7 +11579,7 @@
      "back_to": 0,
      "funclet": "0x0070C95B",
      "calls": "0x0043C730",
-     "what": "sub_0043C730"
+     "what": "ScopedHeap::~ScopedHeap"
     },
     {
      "kind": "delete",
@@ -11605,7 +11605,7 @@
      "back_to": -1,
      "funclet": "0x0070C980",
      "calls": "0x0043C730",
-     "what": "sub_0043C730"
+     "what": "ScopedHeap::~ScopedHeap"
     },
     {
      "kind": "pointer",
@@ -11624,7 +11624,7 @@
      "back_to": 0,
      "funclet": "0x0070C993",
      "calls": "0x0043C730",
-     "what": "sub_0043C730"
+     "what": "ScopedHeap::~ScopedHeap"
     },
     {
      "kind": "delete",
@@ -11666,7 +11666,7 @@
      "back_to": -1,
      "funclet": "0x0070C9D0",
      "calls": "0x0043C730",
-     "what": "sub_0043C730"
+     "what": "ScopedHeap::~ScopedHeap"
     },
     {
      "kind": "pointer",
@@ -11691,7 +11691,7 @@
      "back_to": -1,
      "funclet": "0x0070C9F0",
      "calls": "0x0043C730",
-     "what": "sub_0043C730"
+     "what": "ScopedHeap::~ScopedHeap"
     },
     {
      "kind": "pointer",
@@ -12589,7 +12589,7 @@
      "back_to": -1,
      "funclet": "0x0070CE60",
      "calls": "0x0043C730",
-     "what": "sub_0043C730"
+     "what": "ScopedHeap::~ScopedHeap"
     },
     {
      "kind": "delete",
@@ -13458,7 +13458,7 @@
      "back_to": -1,
      "funclet": "0x0070D310",
      "calls": "0x0043C730",
-     "what": "sub_0043C730"
+     "what": "ScopedHeap::~ScopedHeap"
     },
     {
      "kind": "pointer",
@@ -13483,7 +13483,7 @@
      "back_to": -1,
      "funclet": "0x0070D330",
      "calls": "0x0043C730",
-     "what": "sub_0043C730"
+     "what": "ScopedHeap::~ScopedHeap"
     }
    ]
   },
@@ -13844,7 +13844,7 @@
      "back_to": -1,
      "funclet": "0x0070D580",
      "calls": "0x0043C730",
-     "what": "sub_0043C730"
+     "what": "ScopedHeap::~ScopedHeap"
     }
    ]
   },
@@ -13923,7 +13923,7 @@
      "back_to": -1,
      "funclet": "0x0070D600",
      "calls": "0x0043C730",
-     "what": "sub_0043C730"
+     "what": "ScopedHeap::~ScopedHeap"
     }
    ]
   },
@@ -13970,7 +13970,7 @@
      "back_to": -1,
      "funclet": "0x0070D640",
      "calls": "0x0043C730",
-     "what": "sub_0043C730"
+     "what": "ScopedHeap::~ScopedHeap"
     },
     {
      "kind": "delete",
@@ -14029,7 +14029,7 @@
      "back_to": 0,
      "funclet": "0x0070D67F",
      "calls": "0x0043C730",
-     "what": "sub_0043C730"
+     "what": "ScopedHeap::~ScopedHeap"
     }
    ]
   },
@@ -14059,7 +14059,7 @@
      "back_to": -1,
      "funclet": "0x0070D6C0",
      "calls": "0x0043C730",
-     "what": "sub_0043C730"
+     "what": "ScopedHeap::~ScopedHeap"
     }
    ]
   },
@@ -14138,7 +14138,7 @@
      "back_to": -1,
      "funclet": "0x0070D740",
      "calls": "0x0043C730",
-     "what": "sub_0043C730"
+     "what": "ScopedHeap::~ScopedHeap"
     },
     {
      "kind": "local",
@@ -14147,7 +14147,7 @@
      "back_to": -1,
      "funclet": "0x0070D748",
      "calls": "0x0043C730",
-     "what": "sub_0043C730"
+     "what": "ScopedHeap::~ScopedHeap"
     }
    ]
   },
@@ -14162,7 +14162,7 @@
      "back_to": -1,
      "funclet": "0x0070D760",
      "calls": "0x0043C730",
-     "what": "sub_0043C730"
+     "what": "ScopedHeap::~ScopedHeap"
     }
    ]
   },
@@ -14192,7 +14192,7 @@
      "back_to": -1,
      "funclet": "0x0070D7A0",
      "calls": "0x0043C730",
-     "what": "sub_0043C730"
+     "what": "ScopedHeap::~ScopedHeap"
     }
    ]
   },
@@ -15196,7 +15196,7 @@
      "back_to": -1,
      "funclet": "0x0070D9F0",
      "calls": "0x0043C730",
-     "what": "sub_0043C730"
+     "what": "ScopedHeap::~ScopedHeap"
     },
     {
      "kind": "pointer",
@@ -15496,7 +15496,7 @@
      "back_to": -1,
      "funclet": "0x0070DB30",
      "calls": "0x0043C730",
-     "what": "sub_0043C730"
+     "what": "ScopedHeap::~ScopedHeap"
     }
    ],
    "shared_with": 1
@@ -15512,7 +15512,7 @@
      "back_to": -1,
      "funclet": "0x0070DB30",
      "calls": "0x0043C730",
-     "what": "sub_0043C730"
+     "what": "ScopedHeap::~ScopedHeap"
     }
    ],
    "shared_with": 1
@@ -16276,7 +16276,7 @@
      "back_to": 0,
      "funclet": "0x0070DCEB",
      "calls": "0x0043C730",
-     "what": "sub_0043C730"
+     "what": "ScopedHeap::~ScopedHeap"
     },
     {
      "kind": "delete",
@@ -16342,7 +16342,7 @@
      "back_to": 0,
      "funclet": "0x0070DD38",
      "calls": "0x0043C730",
-     "what": "sub_0043C730"
+     "what": "ScopedHeap::~ScopedHeap"
     },
     {
      "kind": "delete",
@@ -16385,7 +16385,7 @@
      "back_to": 0,
      "funclet": "0x0070DD68",
      "calls": "0x0043C730",
-     "what": "sub_0043C730"
+     "what": "ScopedHeap::~ScopedHeap"
     },
     {
      "kind": "delete",
@@ -16668,7 +16668,7 @@
      "back_to": -1,
      "funclet": "0x0070DF20",
      "calls": "0x0043C730",
-     "what": "sub_0043C730"
+     "what": "ScopedHeap::~ScopedHeap"
     }
    ],
    "shared_with": 1
@@ -16700,7 +16700,7 @@
      "back_to": -1,
      "funclet": "0x0070DF20",
      "calls": "0x0043C730",
-     "what": "sub_0043C730"
+     "what": "ScopedHeap::~ScopedHeap"
     }
    ],
    "shared_with": 1
@@ -16774,7 +16774,7 @@
      "back_to": -1,
      "funclet": "0x0070DFB0",
      "calls": "0x0043C730",
-     "what": "sub_0043C730"
+     "what": "ScopedHeap::~ScopedHeap"
     },
     {
      "kind": "local",
@@ -16808,7 +16808,7 @@
      "back_to": -1,
      "funclet": "0x0070DFE0",
      "calls": "0x0043C730",
-     "what": "sub_0043C730"
+     "what": "ScopedHeap::~ScopedHeap"
     }
    ],
    "shared_with": 1
@@ -17007,7 +17007,7 @@
      "back_to": -1,
      "funclet": "0x0070DFE0",
      "calls": "0x0043C730",
-     "what": "sub_0043C730"
+     "what": "ScopedHeap::~ScopedHeap"
     }
    ],
    "shared_with": 1
@@ -17081,7 +17081,7 @@
      "back_to": -1,
      "funclet": "0x0070E10B",
      "calls": "0x0043C730",
-     "what": "sub_0043C730"
+     "what": "ScopedHeap::~ScopedHeap"
     },
     {
      "kind": "pointer",
@@ -17738,7 +17738,7 @@
      "back_to": -1,
      "funclet": "0x0070E4E0",
      "calls": "0x0043C730",
-     "what": "sub_0043C730"
+     "what": "ScopedHeap::~ScopedHeap"
     },
     {
      "kind": "pointer",
@@ -17783,7 +17783,7 @@
      "back_to": -1,
      "funclet": "0x0070E520",
      "calls": "0x0043C730",
-     "what": "sub_0043C730"
+     "what": "ScopedHeap::~ScopedHeap"
     }
    ]
   },
@@ -18208,7 +18208,7 @@
      "back_to": -1,
      "funclet": "0x0070E7E0",
      "calls": "0x0043C730",
-     "what": "sub_0043C730"
+     "what": "ScopedHeap::~ScopedHeap"
     }
    ],
    "shared_with": 1
@@ -18224,7 +18224,7 @@
      "back_to": -1,
      "funclet": "0x0070E7E0",
      "calls": "0x0043C730",
-     "what": "sub_0043C730"
+     "what": "ScopedHeap::~ScopedHeap"
     }
    ],
    "shared_with": 1
@@ -18288,7 +18288,7 @@
      "back_to": -1,
      "funclet": "0x0070E840",
      "calls": "0x0043C730",
-     "what": "sub_0043C730"
+     "what": "ScopedHeap::~ScopedHeap"
     },
     {
      "kind": "local",
@@ -18312,7 +18312,7 @@
      "back_to": -1,
      "funclet": "0x0070E860",
      "calls": "0x0043C730",
-     "what": "sub_0043C730"
+     "what": "ScopedHeap::~ScopedHeap"
     }
    ]
   },
@@ -20244,7 +20244,7 @@
      "back_to": -1,
      "funclet": "0x0070F200",
      "calls": "0x0043C730",
-     "what": "sub_0043C730"
+     "what": "ScopedHeap::~ScopedHeap"
     }
    ],
    "shared_with": 1
@@ -20260,7 +20260,7 @@
      "back_to": -1,
      "funclet": "0x0070F200",
      "calls": "0x0043C730",
-     "what": "sub_0043C730"
+     "what": "ScopedHeap::~ScopedHeap"
     }
    ],
    "shared_with": 1
@@ -20490,7 +20490,7 @@
      "back_to": -1,
      "funclet": "0x0070F2D0",
      "calls": "0x0043C730",
-     "what": "sub_0043C730"
+     "what": "ScopedHeap::~ScopedHeap"
     },
     {
      "kind": "local",
@@ -20499,7 +20499,7 @@
      "back_to": 0,
      "funclet": "0x0070F2D8",
      "calls": "0x0043C730",
-     "what": "sub_0043C730"
+     "what": "ScopedHeap::~ScopedHeap"
     },
     {
      "kind": "local",
@@ -20508,7 +20508,7 @@
      "back_to": 0,
      "funclet": "0x0070F2E0",
      "calls": "0x0043C730",
-     "what": "sub_0043C730"
+     "what": "ScopedHeap::~ScopedHeap"
     },
     {
      "kind": "delete",
@@ -20533,7 +20533,7 @@
      "back_to": -1,
      "funclet": "0x0070F300",
      "calls": "0x0043C730",
-     "what": "sub_0043C730"
+     "what": "ScopedHeap::~ScopedHeap"
     },
     {
      "kind": "pointer",
@@ -20654,7 +20654,7 @@
      "back_to": -1,
      "funclet": "0x0070F3A0",
      "calls": "0x0043C730",
-     "what": "sub_0043C730"
+     "what": "ScopedHeap::~ScopedHeap"
     },
     {
      "kind": "delete",
@@ -20688,7 +20688,7 @@
      "back_to": 0,
      "funclet": "0x0070F3C8",
      "calls": "0x0043C730",
-     "what": "sub_0043C730"
+     "what": "ScopedHeap::~ScopedHeap"
     },
     {
      "kind": "delete",
@@ -20873,7 +20873,7 @@
      "back_to": -1,
      "funclet": "0x0070F4C0",
      "calls": "0x0043C730",
-     "what": "sub_0043C730"
+     "what": "ScopedHeap::~ScopedHeap"
     }
    ]
   },
@@ -21322,7 +21322,7 @@
      "back_to": -1,
      "funclet": "0x0070F670",
      "calls": "0x0043C730",
-     "what": "sub_0043C730"
+     "what": "ScopedHeap::~ScopedHeap"
     },
     {
      "kind": "local",
@@ -21361,7 +21361,7 @@
      "back_to": -1,
      "funclet": "0x0070F6B0",
      "calls": "0x0043C730",
-     "what": "sub_0043C730"
+     "what": "ScopedHeap::~ScopedHeap"
     }
    ]
   },
@@ -21465,7 +21465,7 @@
      "back_to": 0,
      "funclet": "0x0070F738",
      "calls": "0x0043C730",
-     "what": "sub_0043C730"
+     "what": "ScopedHeap::~ScopedHeap"
     }
    ]
   },
@@ -21611,7 +21611,7 @@
      "back_to": 0,
      "funclet": "0x0070F828",
      "calls": "0x0043C730",
-     "what": "sub_0043C730"
+     "what": "ScopedHeap::~ScopedHeap"
     },
     {
      "kind": "delete",
@@ -21689,7 +21689,7 @@
      "back_to": -1,
      "funclet": "0x0070F8A0",
      "calls": "0x0043C730",
-     "what": "sub_0043C730"
+     "what": "ScopedHeap::~ScopedHeap"
     }
    ]
   },
@@ -21704,7 +21704,7 @@
      "back_to": -1,
      "funclet": "0x0070F8C0",
      "calls": "0x0043C730",
-     "what": "sub_0043C730"
+     "what": "ScopedHeap::~ScopedHeap"
     }
    ]
   },
@@ -22350,7 +22350,7 @@
      "back_to": -1,
      "funclet": "0x0070FC70",
      "calls": "0x0043C730",
-     "what": "sub_0043C730"
+     "what": "ScopedHeap::~ScopedHeap"
     }
    ]
   },
@@ -22572,7 +22572,7 @@
      "back_to": -1,
      "funclet": "0x0070FDA0",
      "calls": "0x0043C730",
-     "what": "sub_0043C730"
+     "what": "ScopedHeap::~ScopedHeap"
     },
     {
      "kind": "pointer",
@@ -22707,7 +22707,7 @@
      "back_to": -1,
      "funclet": "0x0070FE50",
      "calls": "0x0043C730",
-     "what": "sub_0043C730"
+     "what": "ScopedHeap::~ScopedHeap"
     },
     {
      "kind": "delete",
@@ -22732,7 +22732,7 @@
      "back_to": -1,
      "funclet": "0x0070FE70",
      "calls": "0x0043C730",
-     "what": "sub_0043C730"
+     "what": "ScopedHeap::~ScopedHeap"
     }
    ]
   },
@@ -22861,7 +22861,7 @@
      "back_to": -1,
      "funclet": "0x0070FF30",
      "calls": "0x0043C730",
-     "what": "sub_0043C730"
+     "what": "ScopedHeap::~ScopedHeap"
     }
    ]
   },
@@ -23971,7 +23971,7 @@
      "back_to": -1,
      "funclet": "0x00710450",
      "calls": "0x0043C730",
-     "what": "sub_0043C730"
+     "what": "ScopedHeap::~ScopedHeap"
     },
     {
      "kind": "local",
@@ -24274,7 +24274,7 @@
      "back_to": 0,
      "funclet": "0x0071069B",
      "calls": "0x0043C730",
-     "what": "sub_0043C730"
+     "what": "ScopedHeap::~ScopedHeap"
     }
    ]
   },
@@ -24315,7 +24315,7 @@
      "back_to": 0,
      "funclet": "0x007106DB",
      "calls": "0x0043C730",
-     "what": "sub_0043C730"
+     "what": "ScopedHeap::~ScopedHeap"
     }
    ]
   },
@@ -25077,7 +25077,7 @@
      "back_to": 12,
      "funclet": "0x00710BB9",
      "calls": "0x0043C730",
-     "what": "sub_0043C730"
+     "what": "ScopedHeap::~ScopedHeap"
     },
     {
      "kind": "static",
@@ -25102,7 +25102,7 @@
      "back_to": 13,
      "funclet": "0x00710BDB",
      "calls": "0x0043C730",
-     "what": "sub_0043C730"
+     "what": "ScopedHeap::~ScopedHeap"
     },
     {
      "kind": "delete",
@@ -25253,7 +25253,7 @@
      "back_to": 7,
      "funclet": "0x00710CEC",
      "calls": "0x0043C730",
-     "what": "sub_0043C730"
+     "what": "ScopedHeap::~ScopedHeap"
     }
    ]
   },
@@ -26874,7 +26874,7 @@
      "back_to": -1,
      "funclet": "0x00711790",
      "calls": "0x0043C730",
-     "what": "sub_0043C730"
+     "what": "ScopedHeap::~ScopedHeap"
     }
    ]
   },
@@ -27079,7 +27079,7 @@
      "back_to": -1,
      "funclet": "0x007118D0",
      "calls": "0x0043C730",
-     "what": "sub_0043C730"
+     "what": "ScopedHeap::~ScopedHeap"
     }
    ]
   },
@@ -27094,7 +27094,7 @@
      "back_to": -1,
      "funclet": "0x007118F0",
      "calls": "0x0043C730",
-     "what": "sub_0043C730"
+     "what": "ScopedHeap::~ScopedHeap"
     }
    ]
   },
@@ -27125,7 +27125,7 @@
      "back_to": -1,
      "funclet": "0x00711910",
      "calls": "0x0043C730",
-     "what": "sub_0043C730"
+     "what": "ScopedHeap::~ScopedHeap"
     },
     {
      "kind": "delete",
@@ -27544,7 +27544,7 @@
      "back_to": -1,
      "funclet": "0x00711B60",
      "calls": "0x0043C730",
-     "what": "sub_0043C730"
+     "what": "ScopedHeap::~ScopedHeap"
     }
    ]
   },
@@ -27559,7 +27559,7 @@
      "back_to": -1,
      "funclet": "0x00711B80",
      "calls": "0x0043C730",
-     "what": "sub_0043C730"
+     "what": "ScopedHeap::~ScopedHeap"
     },
     {
      "kind": "delete",
@@ -32876,7 +32876,7 @@
      "back_to": -1,
      "funclet": "0x007131D0",
      "calls": "0x0043C730",
-     "what": "sub_0043C730"
+     "what": "ScopedHeap::~ScopedHeap"
     }
    ]
   },
@@ -33210,7 +33210,7 @@
      "back_to": -1,
      "funclet": "0x007133D0",
      "calls": "0x0043C730",
-     "what": "sub_0043C730"
+     "what": "ScopedHeap::~ScopedHeap"
     }
    ]
   },
@@ -33386,7 +33386,7 @@
      "back_to": -1,
      "funclet": "0x007134F0",
      "calls": "0x0043C730",
-     "what": "sub_0043C730"
+     "what": "ScopedHeap::~ScopedHeap"
     },
     {
      "kind": "delete",
@@ -33412,7 +33412,7 @@
      "back_to": -1,
      "funclet": "0x007134F0",
      "calls": "0x0043C730",
-     "what": "sub_0043C730"
+     "what": "ScopedHeap::~ScopedHeap"
     },
     {
      "kind": "delete",
@@ -33438,7 +33438,7 @@
      "back_to": -1,
      "funclet": "0x007134F0",
      "calls": "0x0043C730",
-     "what": "sub_0043C730"
+     "what": "ScopedHeap::~ScopedHeap"
     },
     {
      "kind": "delete",
@@ -33464,7 +33464,7 @@
      "back_to": -1,
      "funclet": "0x007134F0",
      "calls": "0x0043C730",
-     "what": "sub_0043C730"
+     "what": "ScopedHeap::~ScopedHeap"
     },
     {
      "kind": "delete",
@@ -33490,7 +33490,7 @@
      "back_to": -1,
      "funclet": "0x007134F0",
      "calls": "0x0043C730",
-     "what": "sub_0043C730"
+     "what": "ScopedHeap::~ScopedHeap"
     },
     {
      "kind": "delete",
@@ -33516,7 +33516,7 @@
      "back_to": -1,
      "funclet": "0x007134F0",
      "calls": "0x0043C730",
-     "what": "sub_0043C730"
+     "what": "ScopedHeap::~ScopedHeap"
     },
     {
      "kind": "delete",
@@ -33542,7 +33542,7 @@
      "back_to": -1,
      "funclet": "0x007134F0",
      "calls": "0x0043C730",
-     "what": "sub_0043C730"
+     "what": "ScopedHeap::~ScopedHeap"
     },
     {
      "kind": "delete",
@@ -33568,7 +33568,7 @@
      "back_to": -1,
      "funclet": "0x007134F0",
      "calls": "0x0043C730",
-     "what": "sub_0043C730"
+     "what": "ScopedHeap::~ScopedHeap"
     },
     {
      "kind": "delete",
@@ -33594,7 +33594,7 @@
      "back_to": -1,
      "funclet": "0x007134F0",
      "calls": "0x0043C730",
-     "what": "sub_0043C730"
+     "what": "ScopedHeap::~ScopedHeap"
     },
     {
      "kind": "delete",
@@ -33620,7 +33620,7 @@
      "back_to": -1,
      "funclet": "0x007134F0",
      "calls": "0x0043C730",
-     "what": "sub_0043C730"
+     "what": "ScopedHeap::~ScopedHeap"
     },
     {
      "kind": "delete",
@@ -33646,7 +33646,7 @@
      "back_to": -1,
      "funclet": "0x007134F0",
      "calls": "0x0043C730",
-     "what": "sub_0043C730"
+     "what": "ScopedHeap::~ScopedHeap"
     },
     {
      "kind": "delete",
@@ -33672,7 +33672,7 @@
      "back_to": -1,
      "funclet": "0x007134F0",
      "calls": "0x0043C730",
-     "what": "sub_0043C730"
+     "what": "ScopedHeap::~ScopedHeap"
     },
     {
      "kind": "delete",
@@ -33698,7 +33698,7 @@
      "back_to": -1,
      "funclet": "0x007134F0",
      "calls": "0x0043C730",
-     "what": "sub_0043C730"
+     "what": "ScopedHeap::~ScopedHeap"
     },
     {
      "kind": "delete",
@@ -33724,7 +33724,7 @@
      "back_to": -1,
      "funclet": "0x007134F0",
      "calls": "0x0043C730",
-     "what": "sub_0043C730"
+     "what": "ScopedHeap::~ScopedHeap"
     },
     {
      "kind": "delete",
@@ -33750,7 +33750,7 @@
      "back_to": -1,
      "funclet": "0x007134F0",
      "calls": "0x0043C730",
-     "what": "sub_0043C730"
+     "what": "ScopedHeap::~ScopedHeap"
     },
     {
      "kind": "delete",
@@ -33776,7 +33776,7 @@
      "back_to": -1,
      "funclet": "0x007134F0",
      "calls": "0x0043C730",
-     "what": "sub_0043C730"
+     "what": "ScopedHeap::~ScopedHeap"
     },
     {
      "kind": "delete",
@@ -33802,7 +33802,7 @@
      "back_to": -1,
      "funclet": "0x007134F0",
      "calls": "0x0043C730",
-     "what": "sub_0043C730"
+     "what": "ScopedHeap::~ScopedHeap"
     },
     {
      "kind": "delete",
@@ -33828,7 +33828,7 @@
      "back_to": -1,
      "funclet": "0x007134F0",
      "calls": "0x0043C730",
-     "what": "sub_0043C730"
+     "what": "ScopedHeap::~ScopedHeap"
     },
     {
      "kind": "delete",
@@ -33854,7 +33854,7 @@
      "back_to": -1,
      "funclet": "0x007134F0",
      "calls": "0x0043C730",
-     "what": "sub_0043C730"
+     "what": "ScopedHeap::~ScopedHeap"
     },
     {
      "kind": "delete",
@@ -33880,7 +33880,7 @@
      "back_to": -1,
      "funclet": "0x007134F0",
      "calls": "0x0043C730",
-     "what": "sub_0043C730"
+     "what": "ScopedHeap::~ScopedHeap"
     },
     {
      "kind": "delete",
@@ -33906,7 +33906,7 @@
      "back_to": -1,
      "funclet": "0x007134F0",
      "calls": "0x0043C730",
-     "what": "sub_0043C730"
+     "what": "ScopedHeap::~ScopedHeap"
     },
     {
      "kind": "delete",
@@ -33932,7 +33932,7 @@
      "back_to": -1,
      "funclet": "0x007134F0",
      "calls": "0x0043C730",
-     "what": "sub_0043C730"
+     "what": "ScopedHeap::~ScopedHeap"
     },
     {
      "kind": "delete",
@@ -33958,7 +33958,7 @@
      "back_to": -1,
      "funclet": "0x007134F0",
      "calls": "0x0043C730",
-     "what": "sub_0043C730"
+     "what": "ScopedHeap::~ScopedHeap"
     },
     {
      "kind": "delete",
@@ -33984,7 +33984,7 @@
      "back_to": -1,
      "funclet": "0x007134F0",
      "calls": "0x0043C730",
-     "what": "sub_0043C730"
+     "what": "ScopedHeap::~ScopedHeap"
     },
     {
      "kind": "delete",
@@ -34010,7 +34010,7 @@
      "back_to": -1,
      "funclet": "0x007134F0",
      "calls": "0x0043C730",
-     "what": "sub_0043C730"
+     "what": "ScopedHeap::~ScopedHeap"
     },
     {
      "kind": "delete",
@@ -34036,7 +34036,7 @@
      "back_to": -1,
      "funclet": "0x007134F0",
      "calls": "0x0043C730",
-     "what": "sub_0043C730"
+     "what": "ScopedHeap::~ScopedHeap"
     },
     {
      "kind": "delete",
@@ -34062,7 +34062,7 @@
      "back_to": -1,
      "funclet": "0x007134F0",
      "calls": "0x0043C730",
-     "what": "sub_0043C730"
+     "what": "ScopedHeap::~ScopedHeap"
     },
     {
      "kind": "delete",
@@ -34088,7 +34088,7 @@
      "back_to": -1,
      "funclet": "0x007134F0",
      "calls": "0x0043C730",
-     "what": "sub_0043C730"
+     "what": "ScopedHeap::~ScopedHeap"
     },
     {
      "kind": "delete",
@@ -34114,7 +34114,7 @@
      "back_to": -1,
      "funclet": "0x007134F0",
      "calls": "0x0043C730",
-     "what": "sub_0043C730"
+     "what": "ScopedHeap::~ScopedHeap"
     },
     {
      "kind": "delete",
@@ -34140,7 +34140,7 @@
      "back_to": -1,
      "funclet": "0x007134F0",
      "calls": "0x0043C730",
-     "what": "sub_0043C730"
+     "what": "ScopedHeap::~ScopedHeap"
     },
     {
      "kind": "delete",
@@ -34166,7 +34166,7 @@
      "back_to": -1,
      "funclet": "0x007134F0",
      "calls": "0x0043C730",
-     "what": "sub_0043C730"
+     "what": "ScopedHeap::~ScopedHeap"
     },
     {
      "kind": "delete",
@@ -34192,7 +34192,7 @@
      "back_to": -1,
      "funclet": "0x007134F0",
      "calls": "0x0043C730",
-     "what": "sub_0043C730"
+     "what": "ScopedHeap::~ScopedHeap"
     },
     {
      "kind": "delete",
@@ -34218,7 +34218,7 @@
      "back_to": -1,
      "funclet": "0x007134F0",
      "calls": "0x0043C730",
-     "what": "sub_0043C730"
+     "what": "ScopedHeap::~ScopedHeap"
     },
     {
      "kind": "delete",
@@ -34244,7 +34244,7 @@
      "back_to": -1,
      "funclet": "0x007134F0",
      "calls": "0x0043C730",
-     "what": "sub_0043C730"
+     "what": "ScopedHeap::~ScopedHeap"
     },
     {
      "kind": "delete",
@@ -34270,7 +34270,7 @@
      "back_to": -1,
      "funclet": "0x007134F0",
      "calls": "0x0043C730",
-     "what": "sub_0043C730"
+     "what": "ScopedHeap::~ScopedHeap"
     },
     {
      "kind": "delete",
@@ -34296,7 +34296,7 @@
      "back_to": -1,
      "funclet": "0x007134F0",
      "calls": "0x0043C730",
-     "what": "sub_0043C730"
+     "what": "ScopedHeap::~ScopedHeap"
     },
     {
      "kind": "delete",
@@ -34322,7 +34322,7 @@
      "back_to": -1,
      "funclet": "0x007134F0",
      "calls": "0x0043C730",
-     "what": "sub_0043C730"
+     "what": "ScopedHeap::~ScopedHeap"
     },
     {
      "kind": "delete",
@@ -34348,7 +34348,7 @@
      "back_to": -1,
      "funclet": "0x007134F0",
      "calls": "0x0043C730",
-     "what": "sub_0043C730"
+     "what": "ScopedHeap::~ScopedHeap"
     },
     {
      "kind": "delete",
@@ -34374,7 +34374,7 @@
      "back_to": -1,
      "funclet": "0x007134F0",
      "calls": "0x0043C730",
-     "what": "sub_0043C730"
+     "what": "ScopedHeap::~ScopedHeap"
     },
     {
      "kind": "delete",
@@ -34400,7 +34400,7 @@
      "back_to": -1,
      "funclet": "0x007134F0",
      "calls": "0x0043C730",
-     "what": "sub_0043C730"
+     "what": "ScopedHeap::~ScopedHeap"
     },
     {
      "kind": "delete",
@@ -34426,7 +34426,7 @@
      "back_to": -1,
      "funclet": "0x007134F0",
      "calls": "0x0043C730",
-     "what": "sub_0043C730"
+     "what": "ScopedHeap::~ScopedHeap"
     },
     {
      "kind": "delete",
@@ -34452,7 +34452,7 @@
      "back_to": -1,
      "funclet": "0x007134F0",
      "calls": "0x0043C730",
-     "what": "sub_0043C730"
+     "what": "ScopedHeap::~ScopedHeap"
     },
     {
      "kind": "delete",
@@ -34478,7 +34478,7 @@
      "back_to": -1,
      "funclet": "0x007134F0",
      "calls": "0x0043C730",
-     "what": "sub_0043C730"
+     "what": "ScopedHeap::~ScopedHeap"
     },
     {
      "kind": "delete",
@@ -34504,7 +34504,7 @@
      "back_to": -1,
      "funclet": "0x007134F0",
      "calls": "0x0043C730",
-     "what": "sub_0043C730"
+     "what": "ScopedHeap::~ScopedHeap"
     },
     {
      "kind": "delete",
@@ -34530,7 +34530,7 @@
      "back_to": -1,
      "funclet": "0x007134F0",
      "calls": "0x0043C730",
-     "what": "sub_0043C730"
+     "what": "ScopedHeap::~ScopedHeap"
     },
     {
      "kind": "delete",
@@ -34556,7 +34556,7 @@
      "back_to": -1,
      "funclet": "0x007134F0",
      "calls": "0x0043C730",
-     "what": "sub_0043C730"
+     "what": "ScopedHeap::~ScopedHeap"
     },
     {
      "kind": "delete",
@@ -34582,7 +34582,7 @@
      "back_to": -1,
      "funclet": "0x007134F0",
      "calls": "0x0043C730",
-     "what": "sub_0043C730"
+     "what": "ScopedHeap::~ScopedHeap"
     },
     {
      "kind": "delete",
@@ -34639,7 +34639,7 @@
      "back_to": -1,
      "funclet": "0x007134F0",
      "calls": "0x0043C730",
-     "what": "sub_0043C730"
+     "what": "ScopedHeap::~ScopedHeap"
     },
     {
      "kind": "delete",
@@ -34665,7 +34665,7 @@
      "back_to": -1,
      "funclet": "0x007134F0",
      "calls": "0x0043C730",
-     "what": "sub_0043C730"
+     "what": "ScopedHeap::~ScopedHeap"
     },
     {
      "kind": "delete",
@@ -34691,7 +34691,7 @@
      "back_to": -1,
      "funclet": "0x007134F0",
      "calls": "0x0043C730",
-     "what": "sub_0043C730"
+     "what": "ScopedHeap::~ScopedHeap"
     },
     {
      "kind": "delete",
@@ -34717,7 +34717,7 @@
      "back_to": -1,
      "funclet": "0x007134F0",
      "calls": "0x0043C730",
-     "what": "sub_0043C730"
+     "what": "ScopedHeap::~ScopedHeap"
     },
     {
      "kind": "delete",
@@ -34743,7 +34743,7 @@
      "back_to": -1,
      "funclet": "0x007134F0",
      "calls": "0x0043C730",
-     "what": "sub_0043C730"
+     "what": "ScopedHeap::~ScopedHeap"
     },
     {
      "kind": "delete",
@@ -34769,7 +34769,7 @@
      "back_to": -1,
      "funclet": "0x007134F0",
      "calls": "0x0043C730",
-     "what": "sub_0043C730"
+     "what": "ScopedHeap::~ScopedHeap"
     },
     {
      "kind": "delete",
@@ -34795,7 +34795,7 @@
      "back_to": -1,
      "funclet": "0x007134F0",
      "calls": "0x0043C730",
-     "what": "sub_0043C730"
+     "what": "ScopedHeap::~ScopedHeap"
     },
     {
      "kind": "delete",
@@ -34821,7 +34821,7 @@
      "back_to": -1,
      "funclet": "0x007134F0",
      "calls": "0x0043C730",
-     "what": "sub_0043C730"
+     "what": "ScopedHeap::~ScopedHeap"
     },
     {
      "kind": "delete",
@@ -34847,7 +34847,7 @@
      "back_to": -1,
      "funclet": "0x007134F0",
      "calls": "0x0043C730",
-     "what": "sub_0043C730"
+     "what": "ScopedHeap::~ScopedHeap"
     },
     {
      "kind": "delete",
@@ -34873,7 +34873,7 @@
      "back_to": -1,
      "funclet": "0x007134F0",
      "calls": "0x0043C730",
-     "what": "sub_0043C730"
+     "what": "ScopedHeap::~ScopedHeap"
     },
     {
      "kind": "delete",
@@ -34899,7 +34899,7 @@
      "back_to": -1,
      "funclet": "0x007134F0",
      "calls": "0x0043C730",
-     "what": "sub_0043C730"
+     "what": "ScopedHeap::~ScopedHeap"
     },
     {
      "kind": "delete",
@@ -34925,7 +34925,7 @@
      "back_to": -1,
      "funclet": "0x007134F0",
      "calls": "0x0043C730",
-     "what": "sub_0043C730"
+     "what": "ScopedHeap::~ScopedHeap"
     },
     {
      "kind": "delete",
@@ -34951,7 +34951,7 @@
      "back_to": -1,
      "funclet": "0x007134F0",
      "calls": "0x0043C730",
-     "what": "sub_0043C730"
+     "what": "ScopedHeap::~ScopedHeap"
     },
     {
      "kind": "delete",
@@ -34977,7 +34977,7 @@
      "back_to": -1,
      "funclet": "0x007134F0",
      "calls": "0x0043C730",
-     "what": "sub_0043C730"
+     "what": "ScopedHeap::~ScopedHeap"
     },
     {
      "kind": "delete",
@@ -35003,7 +35003,7 @@
      "back_to": -1,
      "funclet": "0x007134F0",
      "calls": "0x0043C730",
-     "what": "sub_0043C730"
+     "what": "ScopedHeap::~ScopedHeap"
     },
     {
      "kind": "delete",
@@ -35029,7 +35029,7 @@
      "back_to": -1,
      "funclet": "0x007134F0",
      "calls": "0x0043C730",
-     "what": "sub_0043C730"
+     "what": "ScopedHeap::~ScopedHeap"
     },
     {
      "kind": "delete",
@@ -35064,7 +35064,7 @@
      "back_to": 0,
      "funclet": "0x00713538",
      "calls": "0x0043C730",
-     "what": "sub_0043C730"
+     "what": "ScopedHeap::~ScopedHeap"
     }
    ]
   },
@@ -35104,7 +35104,7 @@
      "back_to": 0,
      "funclet": "0x00713578",
      "calls": "0x0043C730",
-     "what": "sub_0043C730"
+     "what": "ScopedHeap::~ScopedHeap"
     }
    ]
   },
@@ -35583,7 +35583,7 @@
      "back_to": -1,
      "funclet": "0x00713600",
      "calls": "0x0043C730",
-     "what": "sub_0043C730"
+     "what": "ScopedHeap::~ScopedHeap"
     },
     {
      "kind": "delete",
@@ -35619,7 +35619,7 @@
      "back_to": -1,
      "funclet": "0x00713600",
      "calls": "0x0043C730",
-     "what": "sub_0043C730"
+     "what": "ScopedHeap::~ScopedHeap"
     },
     {
      "kind": "delete",
@@ -35671,7 +35671,7 @@
      "back_to": -1,
      "funclet": "0x00713600",
      "calls": "0x0043C730",
-     "what": "sub_0043C730"
+     "what": "ScopedHeap::~ScopedHeap"
     },
     {
      "kind": "delete",
@@ -35723,7 +35723,7 @@
      "back_to": -1,
      "funclet": "0x00713600",
      "calls": "0x0043C730",
-     "what": "sub_0043C730"
+     "what": "ScopedHeap::~ScopedHeap"
     },
     {
      "kind": "delete",
@@ -35957,7 +35957,7 @@
      "back_to": 3,
      "funclet": "0x0071377F",
      "calls": "0x0043C730",
-     "what": "sub_0043C730"
+     "what": "ScopedHeap::~ScopedHeap"
     }
    ]
   },
@@ -37261,7 +37261,7 @@
      "back_to": -1,
      "funclet": "0x00714000",
      "calls": "0x0043C730",
-     "what": "sub_0043C730"
+     "what": "ScopedHeap::~ScopedHeap"
     }
    ]
   },
@@ -37424,7 +37424,7 @@
      "back_to": -1,
      "funclet": "0x00714170",
      "calls": "0x0043C730",
-     "what": "sub_0043C730"
+     "what": "ScopedHeap::~ScopedHeap"
     }
    ]
   },
@@ -37520,7 +37520,7 @@
      "back_to": -1,
      "funclet": "0x00714210",
      "calls": "0x0043C730",
-     "what": "sub_0043C730"
+     "what": "ScopedHeap::~ScopedHeap"
     }
    ]
   },
@@ -37550,7 +37550,7 @@
      "back_to": -1,
      "funclet": "0x00714250",
      "calls": "0x0043C730",
-     "what": "sub_0043C730"
+     "what": "ScopedHeap::~ScopedHeap"
     }
    ]
   },
@@ -38044,7 +38044,7 @@
      "back_to": -1,
      "funclet": "0x00714950",
      "calls": "0x0043C730",
-     "what": "sub_0043C730"
+     "what": "ScopedHeap::~ScopedHeap"
     }
    ],
    "shared_with": 2
@@ -38381,7 +38381,7 @@
      "back_to": -1,
      "funclet": "0x0071471D",
      "calls": "0x0043C730",
-     "what": "sub_0043C730"
+     "what": "ScopedHeap::~ScopedHeap"
     },
     {
      "kind": "delete",
@@ -38477,7 +38477,7 @@
      "back_to": -1,
      "funclet": "0x00714950",
      "calls": "0x0043C730",
-     "what": "sub_0043C730"
+     "what": "ScopedHeap::~ScopedHeap"
     }
    ],
    "shared_with": 2
@@ -38554,7 +38554,7 @@
      "back_to": -1,
      "funclet": "0x007148C0",
      "calls": "0x0043C730",
-     "what": "sub_0043C730"
+     "what": "ScopedHeap::~ScopedHeap"
     }
    ]
   },
@@ -38583,7 +38583,7 @@
      "back_to": -1,
      "funclet": "0x00714950",
      "calls": "0x0043C730",
-     "what": "sub_0043C730"
+     "what": "ScopedHeap::~ScopedHeap"
     }
    ],
    "shared_with": 2
@@ -38688,7 +38688,7 @@
      "back_to": -1,
      "funclet": "0x00714A20",
      "calls": "0x0043C730",
-     "what": "sub_0043C730"
+     "what": "ScopedHeap::~ScopedHeap"
     },
     {
      "kind": "static",
@@ -38850,7 +38850,7 @@
      "back_to": -1,
      "funclet": "0x00714B20",
      "calls": "0x0043C730",
-     "what": "sub_0043C730"
+     "what": "ScopedHeap::~ScopedHeap"
     },
     {
      "kind": "static",
@@ -39941,7 +39941,7 @@
      "back_to": -1,
      "funclet": "0x00715110",
      "calls": "0x0043C730",
-     "what": "sub_0043C730"
+     "what": "ScopedHeap::~ScopedHeap"
     }
    ]
   },
@@ -40604,7 +40604,7 @@
      "back_to": -1,
      "funclet": "0x00715390",
      "calls": "0x0043C730",
-     "what": "sub_0043C730"
+     "what": "ScopedHeap::~ScopedHeap"
     }
    ]
   },
@@ -41592,7 +41592,7 @@
      "back_to": -1,
      "funclet": "0x00715550",
      "calls": "0x0043C730",
-     "what": "sub_0043C730"
+     "what": "ScopedHeap::~ScopedHeap"
     },
     {
      "kind": "pointer",
@@ -41657,7 +41657,7 @@
      "back_to": -1,
      "funclet": "0x007155B0",
      "calls": "0x0043C730",
-     "what": "sub_0043C730"
+     "what": "ScopedHeap::~ScopedHeap"
     },
     {
      "kind": "pointer",
@@ -43487,7 +43487,7 @@
      "back_to": -1,
      "funclet": "0x00715680",
      "calls": "0x0043C730",
-     "what": "sub_0043C730"
+     "what": "ScopedHeap::~ScopedHeap"
     }
    ]
   },
@@ -45548,7 +45548,7 @@
      "back_to": -1,
      "funclet": "0x007158A0",
      "calls": "0x0043C730",
-     "what": "sub_0043C730"
+     "what": "ScopedHeap::~ScopedHeap"
     }
    ]
   },
@@ -45563,7 +45563,7 @@
      "back_to": -1,
      "funclet": "0x007158C0",
      "calls": "0x0043C730",
-     "what": "sub_0043C730"
+     "what": "ScopedHeap::~ScopedHeap"
     },
     {
      "kind": "delete",
@@ -45624,7 +45624,7 @@
      "back_to": -1,
      "funclet": "0x00715910",
      "calls": "0x0043C730",
-     "what": "sub_0043C730"
+     "what": "ScopedHeap::~ScopedHeap"
     },
     {
      "kind": "delete",
@@ -45793,7 +45793,7 @@
      "back_to": -1,
      "funclet": "0x007159F0",
      "calls": "0x0043C730",
-     "what": "sub_0043C730"
+     "what": "ScopedHeap::~ScopedHeap"
     }
    ]
   },
@@ -45808,7 +45808,7 @@
      "back_to": -1,
      "funclet": "0x00715A10",
      "calls": "0x0043C730",
-     "what": "sub_0043C730"
+     "what": "ScopedHeap::~ScopedHeap"
     },
     {
      "kind": "delete",
@@ -47120,7 +47120,7 @@
      "back_to": -1,
      "funclet": "0x00716020",
      "calls": "0x0043C730",
-     "what": "sub_0043C730"
+     "what": "ScopedHeap::~ScopedHeap"
     }
    ]
   },
@@ -47135,7 +47135,7 @@
      "back_to": -1,
      "funclet": "0x00716040",
      "calls": "0x0043C730",
-     "what": "sub_0043C730"
+     "what": "ScopedHeap::~ScopedHeap"
     },
     {
      "kind": "delete",
@@ -47755,7 +47755,7 @@
      "back_to": 1,
      "funclet": "0x00716456",
      "calls": "0x0043C730",
-     "what": "sub_0043C730"
+     "what": "ScopedHeap::~ScopedHeap"
     }
    ]
   },
@@ -49180,7 +49180,7 @@
      "back_to": 0,
      "funclet": "0x00716BA8",
      "calls": "0x0043C730",
-     "what": "sub_0043C730"
+     "what": "ScopedHeap::~ScopedHeap"
     }
    ]
   },
@@ -49205,7 +49205,7 @@
      "back_to": 0,
      "funclet": "0x00716BCB",
      "calls": "0x0043C730",
-     "what": "sub_0043C730"
+     "what": "ScopedHeap::~ScopedHeap"
     }
    ]
   },
@@ -49220,7 +49220,7 @@
      "back_to": -1,
      "funclet": "0x00716BE0",
      "calls": "0x0043C730",
-     "what": "sub_0043C730"
+     "what": "ScopedHeap::~ScopedHeap"
     }
    ],
    "shared_with": 1
@@ -49236,7 +49236,7 @@
      "back_to": -1,
      "funclet": "0x00716BE0",
      "calls": "0x0043C730",
-     "what": "sub_0043C730"
+     "what": "ScopedHeap::~ScopedHeap"
     }
    ],
    "shared_with": 1
@@ -49252,7 +49252,7 @@
      "back_to": -1,
      "funclet": "0x00716C00",
      "calls": "0x0043C730",
-     "what": "sub_0043C730"
+     "what": "ScopedHeap::~ScopedHeap"
     },
     {
      "kind": "delete",
@@ -49286,7 +49286,7 @@
      "back_to": 0,
      "funclet": "0x00716C28",
      "calls": "0x0043C730",
-     "what": "sub_0043C730"
+     "what": "ScopedHeap::~ScopedHeap"
     }
    ]
   },
@@ -49310,7 +49310,7 @@
      "back_to": 0,
      "funclet": "0x00716C48",
      "calls": "0x0043C730",
-     "what": "sub_0043C730"
+     "what": "ScopedHeap::~ScopedHeap"
     }
    ]
   },
@@ -49325,7 +49325,7 @@
      "back_to": -1,
      "funclet": "0x00716C60",
      "calls": "0x0043C730",
-     "what": "sub_0043C730"
+     "what": "ScopedHeap::~ScopedHeap"
     },
     {
      "kind": "delete",
@@ -49405,7 +49405,7 @@
      "back_to": -1,
      "funclet": "0x00716CF0",
      "calls": "0x0043C730",
-     "what": "sub_0043C730"
+     "what": "ScopedHeap::~ScopedHeap"
     },
     {
      "kind": "delete",
@@ -49431,7 +49431,7 @@
      "back_to": -1,
      "funclet": "0x00716CF0",
      "calls": "0x0043C730",
-     "what": "sub_0043C730"
+     "what": "ScopedHeap::~ScopedHeap"
     },
     {
      "kind": "delete",
@@ -49683,7 +49683,7 @@
      "back_to": 1,
      "funclet": "0x00716EA3",
      "calls": "0x0043C730",
-     "what": "sub_0043C730"
+     "what": "ScopedHeap::~ScopedHeap"
     }
    ],
    "shared_with": 1
@@ -49718,7 +49718,7 @@
      "back_to": 1,
      "funclet": "0x00716EA3",
      "calls": "0x0043C730",
-     "what": "sub_0043C730"
+     "what": "ScopedHeap::~ScopedHeap"
     }
    ],
    "shared_with": 1
@@ -50510,7 +50510,7 @@
      "back_to": -1,
      "funclet": "0x00717270",
      "calls": "0x0043C730",
-     "what": "sub_0043C730"
+     "what": "ScopedHeap::~ScopedHeap"
     }
    ]
   },
@@ -51260,7 +51260,7 @@
      "back_to": 4,
      "funclet": "0x00717710",
      "calls": "0x0043C730",
-     "what": "sub_0043C730"
+     "what": "ScopedHeap::~ScopedHeap"
     }
    ]
   },
@@ -52006,7 +52006,7 @@
      "back_to": -1,
      "funclet": "0x00717980",
      "calls": "0x0043C730",
-     "what": "sub_0043C730"
+     "what": "ScopedHeap::~ScopedHeap"
     }
    ]
   },
@@ -52038,7 +52038,7 @@
      "back_to": -1,
      "funclet": "0x007179A0",
      "calls": "0x0043C730",
-     "what": "sub_0043C730"
+     "what": "ScopedHeap::~ScopedHeap"
     },
     {
      "kind": "delete",
@@ -52122,7 +52122,7 @@
      "back_to": 5,
      "funclet": "0x00717A1A",
      "calls": "0x0043C730",
-     "what": "sub_0043C730"
+     "what": "ScopedHeap::~ScopedHeap"
     }
    ]
   },
@@ -52277,7 +52277,7 @@
      "back_to": 1,
      "funclet": "0x00717AF3",
      "calls": "0x0043C730",
-     "what": "sub_0043C730"
+     "what": "ScopedHeap::~ScopedHeap"
     }
    ]
   },
@@ -52773,7 +52773,7 @@
      "back_to": -1,
      "funclet": "0x00717DB0",
      "calls": "0x0043C730",
-     "what": "sub_0043C730"
+     "what": "ScopedHeap::~ScopedHeap"
     }
    ]
   },
@@ -52879,7 +52879,7 @@
      "back_to": -1,
      "funclet": "0x00717E30",
      "calls": "0x0043C730",
-     "what": "sub_0043C730"
+     "what": "ScopedHeap::~ScopedHeap"
     }
    ]
   },
@@ -52894,7 +52894,7 @@
      "back_to": -1,
      "funclet": "0x00717E50",
      "calls": "0x0043C730",
-     "what": "sub_0043C730"
+     "what": "ScopedHeap::~ScopedHeap"
     },
     {
      "kind": "pointer",
@@ -53213,7 +53213,7 @@
      "back_to": -1,
      "funclet": "0x00718040",
      "calls": "0x0043C730",
-     "what": "sub_0043C730"
+     "what": "ScopedHeap::~ScopedHeap"
     }
    ]
   },
@@ -53286,7 +53286,7 @@
      "back_to": -1,
      "funclet": "0x007180E0",
      "calls": "0x0043C730",
-     "what": "sub_0043C730"
+     "what": "ScopedHeap::~ScopedHeap"
     }
    ]
   },
@@ -53403,7 +53403,7 @@
      "back_to": -1,
      "funclet": "0x007181A0",
      "calls": "0x0043C730",
-     "what": "sub_0043C730"
+     "what": "ScopedHeap::~ScopedHeap"
     }
    ]
   },
@@ -53450,7 +53450,7 @@
      "back_to": -1,
      "funclet": "0x007181E0",
      "calls": "0x0043C730",
-     "what": "sub_0043C730"
+     "what": "ScopedHeap::~ScopedHeap"
     },
     {
      "kind": "delete",
@@ -53485,7 +53485,7 @@
      "back_to": -1,
      "funclet": "0x00718210",
      "calls": "0x0043C730",
-     "what": "sub_0043C730"
+     "what": "ScopedHeap::~ScopedHeap"
     }
    ]
   },
@@ -53917,7 +53917,7 @@
      "back_to": -1,
      "funclet": "0x00718470",
      "calls": "0x0043C730",
-     "what": "sub_0043C730"
+     "what": "ScopedHeap::~ScopedHeap"
     }
    ]
   },
@@ -56662,7 +56662,7 @@
      "back_to": -1,
      "funclet": "0x00718C50",
      "calls": "0x0043C730",
-     "what": "sub_0043C730"
+     "what": "ScopedHeap::~ScopedHeap"
     }
    ]
   },
@@ -57063,7 +57063,7 @@
      "back_to": -1,
      "funclet": "0x00718E30",
      "calls": "0x0043C730",
-     "what": "sub_0043C730"
+     "what": "ScopedHeap::~ScopedHeap"
     }
    ]
   },
@@ -57198,7 +57198,7 @@
      "back_to": -1,
      "funclet": "0x00718EE0",
      "calls": "0x0043C730",
-     "what": "sub_0043C730"
+     "what": "ScopedHeap::~ScopedHeap"
     }
    ]
   },
@@ -57311,7 +57311,7 @@
      "back_to": -1,
      "funclet": "0x00718F80",
      "calls": "0x0043C730",
-     "what": "sub_0043C730"
+     "what": "ScopedHeap::~ScopedHeap"
     }
    ]
   },
@@ -57426,7 +57426,7 @@
      "back_to": -1,
      "funclet": "0x00718FE0",
      "calls": "0x0043C730",
-     "what": "sub_0043C730"
+     "what": "ScopedHeap::~ScopedHeap"
     }
    ]
   },
@@ -57717,7 +57717,7 @@
      "back_to": -1,
      "funclet": "0x00719180",
      "calls": "0x0043C730",
-     "what": "sub_0043C730"
+     "what": "ScopedHeap::~ScopedHeap"
     },
     {
      "kind": "local",
@@ -57761,7 +57761,7 @@
      "back_to": 1,
      "funclet": "0x007191B6",
      "calls": "0x0043C730",
-     "what": "sub_0043C730"
+     "what": "ScopedHeap::~ScopedHeap"
     }
    ]
   },
@@ -57858,7 +57858,7 @@
      "back_to": -1,
      "funclet": "0x00719230",
      "calls": "0x0043C730",
-     "what": "sub_0043C730"
+     "what": "ScopedHeap::~ScopedHeap"
     }
    ]
   },
@@ -58085,7 +58085,7 @@
      "back_to": -1,
      "funclet": "0x00719330",
      "calls": "0x0043C730",
-     "what": "sub_0043C730"
+     "what": "ScopedHeap::~ScopedHeap"
     },
     {
      "kind": "delete",

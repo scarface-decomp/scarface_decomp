@@ -77552,6 +77552,796 @@
       "name": "fight::TrackFactoryTemplate<CameraShakeTrack>::~TrackFactoryTemplate",
       "by": "the game's run-time type information and virtual tables (portal/tools/class_map.py), Claude for RRutherrfordd, 2026-12-08",
       "why": "fight::TrackFactoryTemplate<CameraShakeTrack>'s scalar deleting destructor (0x004138F0) calls it before freeing the object, and it stores the class's virtual table at offset 0 of `this` without returning it: the class's destructor."
+    },
+    "pc:0x00421690": {
+      "name": "CollisionBehaviourGroup_AddWorld",
+      "by": "the Xbox twin's name, through the Xbox-PC function pairing (reports/pairing_xb_pc.json), Claude for RRutherrfordd, 2026-12-08",
+      "why": "Paired with xb:0x00013030 by shape (the same instructions, addresses apart), named there: The start-up code at 0x00011702 registers this function as the typed script command CollisionBehaviourGroup_AddWorld; the binding object's own class name gives its signature: void CollisionBehaviourGroup_AddWorld(const char*)."
+    },
+    "pc:0x00424DD0": {
+      "name": "CollisionSurfaceType_SetGroup",
+      "by": "the Xbox twin's name, through the Xbox-PC function pairing (reports/pairing_xb_pc.json), Claude for RRutherrfordd, 2026-12-08",
+      "why": "Paired with xb:0x00016890 by shape (the same instructions, addresses apart), named there: The start-up code at 0x000116A8 registers this function as the typed script command CollisionSurfaceType_SetGroup; the binding object's own class name gives its signature: void CollisionSurfaceType_SetGroup(ScriptObject*)."
+    },
+    "pc:0x00438D90": {
+      "name": "IsTextbibleKey",
+      "by": "the Xbox twin's name, through the Xbox-PC function pairing (reports/pairing_xb_pc.json), Claude for RRutherrfordd, 2026-12-08",
+      "why": "Paired with xb:0x00023D20 by shape (the same instructions, addresses apart), named there: The start-up code at 0x000253F4 registers this function as the typed script command IsTextbibleKey; the binding object's own class name gives its signature: bool IsTextbibleKey(char*)."
+    },
+    "pc:0x00438F20": {
+      "name": "FindObjectByName",
+      "by": "the Xbox twin's name, through the Xbox-PC function pairing (reports/pairing_xb_pc.json), Claude for RRutherrfordd, 2026-12-08",
+      "why": "Paired with xb:0x00023EC0 by calls (its place among the twins of the functions around it in the calls), named there: FindObject(name, 0) (0x0002B770): the script object with that name, or 0."
+    },
+    "pc:0x0043AB50": {
+      "name": "ConcreteClassRep<FEObject>::Init",
+      "by": "the Xbox twin's name, through the Xbox-PC function pairing (reports/pairing_xb_pc.json), Claude for RRutherrfordd, 2026-12-08",
+      "why": "Paired with xb:0x000253C0 by text (the same strings), named there: Links the record's namespace (+0x20) under its parent record's with sub_00070520 (classLinkNamespaces, named from the game's own error message) and keeps the parent record at +0x24."
+    },
+    "pc:0x0043C710": {
+      "name": "ScopedHeap::ScopedHeap",
+      "by": "the Xbox twin's name, through the Xbox-PC function pairing (reports/pairing_xb_pc.json), Claude for RRutherrfordd, 2026-12-08",
+      "why": "Paired with xb:0x00026EC0 by shape (the same instructions, addresses apart), named there: Keeps GetCurrentHeap() in its one member and makes its argument the current heap (SetCurrentHeap); ~ScopedHeap (0x00026EE0) puts the kept one back."
+    },
+    "pc:0x0043C730": {
+      "name": "ScopedHeap::~ScopedHeap",
+      "by": "the Xbox twin's name, through the Xbox-PC function pairing (reports/pairing_xb_pc.json), Claude for RRutherrfordd, 2026-12-08",
+      "why": "Paired with xb:0x00026EE0 by calls (its place among the twins of the functions around it in the calls), named there: Puts back the heap its constructor (0x00026EC0) kept: SetCurrentHeap(m_Field00)."
+    },
+    "pc:0x0043CE20": {
+      "name": "AllocateInHeap",
+      "by": "the Xbox twin's name, through the Xbox-PC function pairing (reports/pairing_xb_pc.json), Claude for RRutherrfordd, 2026-12-08",
+      "why": "Paired with xb:0x000275B0 by shape (the same instructions, addresses apart), named there: AllocateFromHeap with the size first and the heap second: what every ConcreteClassRep<T>::Create calls, with the heap the class record keeps at +0x28."
+    },
+    "pc:0x00441B60": {
+      "name": "GameGroup::Purge",
+      "by": "the Xbox twin's name, through the Xbox-PC function pairing (reports/pairing_xb_pc.json), Claude for RRutherrfordd, 2026-12-08",
+      "why": "Paired with xb:0x00029090 by shape (the same instructions, addresses apart), named there: The start-up code at 0x0002D319 registers this function as the typed script command GameGroup::Purge; the binding object's own class name gives its signature: void GameGroup::Purge()."
+    },
+    "pc:0x00442E40": {
+      "name": "GameSimObject::FadeIn",
+      "by": "the Xbox twin's name, through the Xbox-PC function pairing (reports/pairing_xb_pc.json), Claude for RRutherrfordd, 2026-12-08",
+      "why": "Paired with xb:0x0002A180 by calls (its place among the twins of the functions around it in the calls), named there: The start-up code at 0x0002DA4B registers this function as the typed script command GameSimObject::FadeIn; the binding object's own class name gives its signature: void GameSimObject::FadeIn(float)."
+    },
+    "pc:0x004431F0": {
+      "name": "GameSimObject::GetSpawnObject",
+      "by": "the Xbox twin's name, through the Xbox-PC function pairing (reports/pairing_xb_pc.json), Claude for RRutherrfordd, 2026-12-08",
+      "why": "Paired with xb:0x0002A580 by shape (the same instructions, addresses apart), named there: The start-up code at 0x0002DA04 registers this function as the typed script command GameSimObject::GetSpawnObject; the binding object's own class name gives its signature: unsigned int GameSimObject::GetSpawnObject()."
+    },
+    "pc:0x00443A00": {
+      "name": "LookUpHandle",
+      "by": "the Xbox twin's name, through the Xbox-PC function pairing (reports/pairing_xb_pc.json), Claude for RRutherrfordd, 2026-12-08",
+      "why": "Paired with xb:0x0002AC90 by shape (the same instructions, addresses apart), named there: Finds the object a handle stands for: index = handle & 0x3FFF into the 6,000-entry table at 0x004740DC, returning the entry's object only if the entry still holds that exact handle (0 for a stale one)."
+    },
+    "pc:0x00443F50": {
+      "name": "ScriptObject::Schedule",
+      "by": "the Xbox twin's name, through the Xbox-PC function pairing (reports/pairing_xb_pc.json), Claude for RRutherrfordd, 2026-12-08",
+      "why": "Paired with xb:0x0002B150 by text (the same strings), named there: The start-up code at 0x0002E42D registers this function as the typed script command ScriptObject::Schedule; the binding object's own class name gives its signature: int ScriptObject::Schedule(int, const char*, const char*, const char*, const char*, const char*, const char*, const char*)."
+    },
+    "pc:0x00444DE0": {
+      "name": "ScriptObject::Delete",
+      "by": "the Xbox twin's name, through the Xbox-PC function pairing (reports/pairing_xb_pc.json), Claude for RRutherrfordd, 2026-12-08",
+      "why": "Paired with xb:0x0002BFA0 by shape (the same instructions, addresses apart), named there: The handler of the script command ScriptObject::Delete (0x0002DCE0) is only `mov ecx,[esp+4]; jmp` to this function: the class's own function of that name."
+    },
+    "pc:0x00446300": {
+      "name": "ConcreteClassRep<GameGroup>::Init",
+      "by": "the Xbox twin's name, through the Xbox-PC function pairing (reports/pairing_xb_pc.json), Claude for RRutherrfordd, 2026-12-08",
+      "why": "Paired with xb:0x0002D2E0 by text (the same strings), named there: Links the record's namespace (+0x20) under its parent record's with sub_00070520 (classLinkNamespaces, named from the game's own error message) and keeps the parent record at +0x24."
+    },
+    "pc:0x00446860": {
+      "name": "ConcreteClassRep<GameSet>::Init",
+      "by": "the Xbox twin's name, through the Xbox-PC function pairing (reports/pairing_xb_pc.json), Claude for RRutherrfordd, 2026-12-08",
+      "why": "Paired with xb:0x0002D6E0 by text (the same strings), named there: Links the record's namespace (+0x20) under its parent record's with sub_00070520 (classLinkNamespaces, named from the game's own error message) and keeps the parent record at +0x24."
+    },
+    "pc:0x00487FA0": {
+      "name": "CScript::CallTyped",
+      "by": "the Xbox twin's name, through the Xbox-PC function pairing (reports/pairing_xb_pc.json), Claude for RRutherrfordd, 2026-12-08",
+      "why": "Paired with xb:0x00066C90 by shape (the same instructions, addresses apart), named there: (object, binding object, argc, argv, result): stores the argument cursor (0x00476408 = [binding+4], 0x0047640C = argv, 0x00476410 = argc) and calls the binding object's first virtual function with (object, result), which converts each argument and calls the bound C++ function."
+    },
+    "pc:0x0048A320": {
+      "name": "dSprintf",
+      "by": "the Xbox twin's name, through the Xbox-PC function pairing (reports/pairing_xb_pc.json), Claude for RRutherrfordd, 2026-12-08",
+      "why": "Paired with xb:0x00068E40 by calls (its place among the twins of the functions around it in the calls), named there: (buffer, size, format, ...): vsprintf(buffer, format, the arguments); the size is not used. The name follows the published Torque engine's dSprintf (MIT licence), the engine the game's script system descends from; what the function does was read from the game."
+    },
+    "pc:0x0048A510": {
+      "name": "GrowReturnBuffer",
+      "by": "the Xbox twin's name, through the Xbox-PC function pairing (reports/pairing_xb_pc.json), Claude for RRutherrfordd, 2026-12-08",
+      "why": "Paired with xb:0x00068FF0 by shape (the same instructions, addresses apart), named there: thiscall(interpreter state, size): when size is over the capacity (+0x2474), sets the capacity to size + 0x800, allocates that from heap 3, copies the old buffer (+0x2478) over, frees it, and stores the new one."
+    },
+    "pc:0x004918D0": {
+      "name": "myTest3",
+      "by": "the Xbox twin's name, through the Xbox-PC function pairing (reports/pairing_xb_pc.json), Claude for RRutherrfordd, 2026-12-08",
+      "why": "Paired with xb:0x0006F9B0 by shape (the same instructions, addresses apart), named there: The start-up code at 0x00070ABA registers this function as the typed script command myTest3; the binding object's own class name gives its signature: int myTest3(int)."
+    },
+    "pc:0x00491A30": {
+      "name": "RegisterTypedFunction",
+      "by": "the Xbox twin's name, through the Xbox-PC function pairing (reports/pairing_xb_pc.json), Claude for RRutherrfordd, 2026-12-08",
+      "why": "Paired with xb:0x0006FB10 by shape (the same instructions, addresses apart), named there: (name, usage, binding object, fewest, most, extra): GetGlobalNamespace()->AddTypedCommand(StringToKey(name, 0), ...). Every CScript::FunctionN helper ends in it."
+    },
+    "pc:0x00491E50": {
+      "name": "LookupNamespace",
+      "by": "the Xbox twin's name, through the Xbox-PC function pairing (reports/pairing_xb_pc.json), Claude for RRutherrfordd, 2026-12-08",
+      "why": "Paired with xb:0x0006FE50 by shape (the same instructions, addresses apart), named there: Takes a name: with none, returns the global namespace (tail-jump to GetGlobalNamespace 0x00072260); otherwise StringToKey(name, 0) (0x000767E0) and tail-jumps to FindOrCreateNamespace (0x00072CD0) with the key. InitializeClassReps (0x00073650) gives every class record's namespace (+0x20) from Lookup"
+    },
+    "pc:0x00492270": {
+      "name": "RegisterTypedMethod",
+      "by": "the Xbox twin's name, through the Xbox-PC function pairing (reports/pairing_xb_pc.json), Claude for RRutherrfordd, 2026-12-08",
+      "why": "Paired with xb:0x00070280 by shape (the same instructions, addresses apart), named there: (class, name, usage, binding object, fewest, most, extra): the same as RegisterTypedFunction (0x0006FB10) on FindOrCreateNamespace(StringToKey(class, 0)), or the global namespace for no class."
+    },
+    "pc:0x00492600": {
+      "name": "classLinkNamespaces",
+      "by": "the Xbox twin's name, through the Xbox-PC function pairing (reports/pairing_xb_pc.json), Claude for RRutherrfordd, 2026-12-08",
+      "why": "Paired with xb:0x00070520 by shape (the same instructions, addresses apart), named there: Its failure path passes \"Error: classLinkNamespaces() - %s is already a child of %s - circular link error!\" (0x003A28C0) to 0x0009A2B0. It takes a parent and a child namespace, does nothing if the parent is already an ancestor of the child, reports a circular link if the child is an ancestor of the "
+    },
+    "pc:0x004926D0": {
+      "name": "RegisterConsoleCommands",
+      "by": "the Xbox twin's name, through the Xbox-PC function pairing (reports/pairing_xb_pc.json), Claude for RRutherrfordd, 2026-12-08",
+      "why": "Paired with xb:0x000705F0 by shape (the same instructions, addresses apart), named there: Walks the list of command records the start-up code filled (head 0x0047AAB0, next +0x28): finds the record's class namespace (StringToKey + FindOrCreateNamespace, or the global one for no class) and adds its handler under StringToKey(name) with the adder for the slot that is set (+0x00 string, +0x04"
+    },
+    "pc:0x00494580": {
+      "name": "GetGlobalNamespace",
+      "by": "the Xbox twin's name, through the Xbox-PC function pairing (reports/pairing_xb_pc.json), Claude for RRutherrfordd, 2026-12-08",
+      "why": "Paired with xb:0x00072260 by calls (its place among the twins of the functions around it in the calls), named there: Returns the global at 0x0047B354; LookupNamespace (0x0006FE50) returns it for an empty name."
+    },
+    "pc:0x00494590": {
+      "name": "ShutdownNamespaces",
+      "by": "the Xbox twin's name, through the Xbox-PC function pairing (reports/pairing_xb_pc.json), Claude for RRutherrfordd, 2026-12-08",
+      "why": "Paired with xb:0x00072270 by shape (the same instructions, addresses apart), named there: Walks every namespace in the 512 buckets at [0x0047B35C] and every entry on its list (+0x18, next +0x10), releasing each entry's script code (+0x08) with 0x0006E0F0."
+    },
+    "pc:0x00494740": {
+      "name": "Namespace::Lookup",
+      "by": "the Xbox twin's name, through the Xbox-PC function pairing (reports/pairing_xb_pc.json), Claude for RRutherrfordd, 2026-12-08",
+      "why": "Paired with xb:0x00072420 by shape (the same instructions, addresses apart), named there: thiscall(namespace, key): looks in bucket ((namespace key ^ key) >> 2) & 0x1FF of [0x0047B364] for an entry of this namespace (+0x0C) with that key (+0x00, next +0x14), then tries the parent (+0x04) and so on up; returns the entry or 0. How a script's call finds its function. The name follows the pu"
+    },
+    "pc:0x00494D40": {
+      "name": "NamespaceEntry::Execute",
+      "by": "the Xbox twin's name, through the Xbox-PC function pairing (reports/pairing_xb_pc.json), Claude for RRutherrfordd, 2026-12-08",
+      "why": "Paired with xb:0x000728B0 by text (the same strings), named there: thiscall(entry, argc, argv, state): runs the entry by its type (low 5 bits of +0x1A): 0 a script function, through the interpreter (0x000695B0); 1 to 5 a handler (+0x04) called as handler(object, argc, argv), its result turned to text by kind (string as is, int \"%d\", float \"%g\", void \"\", bool \"%d\");"
+    },
+    "pc:0x00495150": {
+      "name": "FindOrCreateNamespace",
+      "by": "the Xbox twin's name, through the Xbox-PC function pairing (reports/pairing_xb_pc.json), Claude for RRutherrfordd, 2026-12-08",
+      "why": "Paired with xb:0x00072CD0 by shape (the same instructions, addresses apart), named there: FindNamespace(key, 1) (0x000727C0): the namespace with that key, made if there is none. LookupNamespace (0x0006FE50) tail-jumps to it."
+    },
+    "pc:0x00495210": {
+      "name": "InitNamespaces",
+      "by": "the Xbox twin's name, through the Xbox-PC function pairing (reports/pairing_xb_pc.json), Claude for RRutherrfordd, 2026-12-08",
+      "why": "Paired with xb:0x00072D90 by text (the same strings), named there: Sets the script namespaces up: makes the \"Namespace Pool\" (0x28-byte records, at [0x0047B358]) and \"Namespace Entry Pool\" (0x1C-byte, [0x0047B360]) and the two 512-bucket tables ([0x0047B35C], [0x0047B364]), and fills the 36 engine callback keys at 0x0047B2C0 from their names (Initialize, Terminate,"
+    },
+    "pc:0x00498A00": {
+      "name": "KeyToStxString",
+      "by": "the Xbox twin's name, through the Xbox-PC function pairing (reports/pairing_xb_pc.json), Claude for RRutherrfordd, 2026-12-08",
+      "why": "Paired with xb:0x000766D0 by text (the same strings), named there: Writes a 32-bit key as \"stx\" and eight letters a-p (one per four bits, lowest first) into the next of eight 16-byte buffers at 0x004220D0, each set up as \"stx34567890\" (the letters go at +3..+10; counter at 0x00480ADC), and returns it: the text StxStringToKey (0x00076760) turns back into the key, an"
+    },
+    "pc:0x00498A90": {
+      "name": "StxStringToKey",
+      "by": "the Xbox twin's name, through the Xbox-PC function pairing (reports/pairing_xb_pc.json), Claude for RRutherrfordd, 2026-12-08",
+      "why": "Paired with xb:0x00076760 by shape (the same instructions, addresses apart), named there: If the text starts with \"stx\", reads the 8 letters after it ('a'+n, lowest four bits first) back into the 32-bit key; otherwise returns 0. The inverse of KeyToStxString (0x000766D0)."
+    },
+    "pc:0x004BF770": {
+      "name": "VectorNormalize",
+      "by": "the Xbox twin's name, through the Xbox-PC function pairing (reports/pairing_xb_pc.json), Claude for RRutherrfordd, 2026-12-08",
+      "why": "Paired with xb:0x00098D10 by shape (the same instructions, addresses apart), named there: The start-up code at 0x00099752 registers this function as the typed script command VectorNormalize; the binding object's own class name gives its signature: math::Vector VectorNormalize(math::Vector)."
+    },
+    "pc:0x004BF8A0": {
+      "name": "VectorDot",
+      "by": "the Xbox twin's name, through the Xbox-PC function pairing (reports/pairing_xb_pc.json), Claude for RRutherrfordd, 2026-12-08",
+      "why": "Paired with xb:0x00098E40 by shape (the same instructions, addresses apart), named there: The start-up code at 0x00099735 registers this function as the typed script command VectorDot; the binding object's own class name gives its signature: float VectorDot(math::Vector, math::Vector)."
+    },
+    "pc:0x004BF9A0": {
+      "name": "VectorDistance",
+      "by": "the Xbox twin's name, through the Xbox-PC function pairing (reports/pairing_xb_pc.json), Claude for RRutherrfordd, 2026-12-08",
+      "why": "Paired with xb:0x00098F60 by shape (the same instructions, addresses apart), named there: The start-up code at 0x00099718 registers this function as the typed script command VectorDistance; the binding object's own class name gives its signature: float VectorDistance(math::Vector, math::Vector)."
+    },
+    "pc:0x004BF9E0": {
+      "name": "VectorMagnitude",
+      "by": "the Xbox twin's name, through the Xbox-PC function pairing (reports/pairing_xb_pc.json), Claude for RRutherrfordd, 2026-12-08",
+      "why": "Paired with xb:0x00098FA0 by shape (the same instructions, addresses apart), named there: The start-up code at 0x00099772 registers this function as the typed script command VectorMagnitude; the binding object's own class name gives its signature: float VectorMagnitude(math::Vector)."
+    },
+    "pc:0x004F7CF0": {
+      "name": "AIActionTreeCreatingTask::OrientToUseAngle",
+      "by": "the Xbox twin's name, through the Xbox-PC function pairing (reports/pairing_xb_pc.json), Claude for RRutherrfordd, 2026-12-08",
+      "why": "Paired with xb:0x000EF340 by shape (the same instructions, addresses apart), named there: The start-up code at 0x0011C248 registers this function as the typed script command AIActionTreeCreatingTask::OrientToUseAngle; the binding object's own class name gives its signature: void AIActionTreeCreatingTask::OrientToUseAngle()."
+    },
+    "pc:0x004F7C60": {
+      "name": "AIActionTreeCreatingTask::RetargetToUsePosition",
+      "by": "the Xbox twin's name, through the Xbox-PC function pairing (reports/pairing_xb_pc.json), Claude for RRutherrfordd, 2026-12-08",
+      "why": "Paired with xb:0x000EF510 by shape (the same instructions, addresses apart), named there: The start-up code at 0x0011C1D3 registers this function as the typed script command AIActionTreeCreatingTask::RetargetToUsePosition; the binding object's own class name gives its signature: void AIActionTreeCreatingTask::RetargetToUsePosition()."
+    },
+    "pc:0x004F7CA0": {
+      "name": "AIActionTreeCreatingTask::RetargetToUseAngle",
+      "by": "the Xbox twin's name, through the Xbox-PC function pairing (reports/pairing_xb_pc.json), Claude for RRutherrfordd, 2026-12-08",
+      "why": "Paired with xb:0x000EF550 by shape (the same instructions, addresses apart), named there: The start-up code at 0x0011C1F9 registers this function as the typed script command AIActionTreeCreatingTask::RetargetToUseAngle; the binding object's own class name gives its signature: void AIActionTreeCreatingTask::RetargetToUseAngle()."
+    },
+    "pc:0x004F8550": {
+      "name": "AIActionTreeCreatingTask::AddActionEnterLoopingStateDecideLengthAutomatically",
+      "by": "the Xbox twin's name, through the Xbox-PC function pairing (reports/pairing_xb_pc.json), Claude for RRutherrfordd, 2026-12-08",
+      "why": "Paired with xb:0x000EFAF0 by shape (the same instructions, addresses apart), named there: The start-up code at 0x0011C271 registers this function as the typed script command AIActionTreeCreatingTask::AddActionEnterLoopingStateDecideLengthAutomatically; the binding object's own class name gives its signature: void AIActionTreeCreatingTask::AddActionEnterLoopingStateDecideLengthAutomatical"
+    },
+    "pc:0x004F9D10": {
+      "name": "AIBehavior::SetAllowedToUseCover",
+      "by": "the Xbox twin's name, through the Xbox-PC function pairing (reports/pairing_xb_pc.json), Claude for RRutherrfordd, 2026-12-08",
+      "why": "Paired with xb:0x000F0FB0 by calls (its place among the twins of the functions around it in the calls), named there: The start-up code at 0x0011A909 registers this function as the typed script command AIBehavior::SetAllowedToUseCover; the binding object's own class name gives its signature: void AIBehavior::SetAllowedToUseCover(bool)."
+    },
+    "pc:0x004FA210": {
+      "name": "AIBehavior::SetDecisionTreeRegister",
+      "by": "the Xbox twin's name, through the Xbox-PC function pairing (reports/pairing_xb_pc.json), Claude for RRutherrfordd, 2026-12-08",
+      "why": "Paired with xb:0x000F14C0 by shape (the same instructions, addresses apart), named there: The start-up code at 0x0011A8E3 registers this function as the typed script command AIBehavior::SetDecisionTreeRegister; the binding object's own class name gives its signature: void AIBehavior::SetDecisionTreeRegister(int, unsigned int)."
+    },
+    "pc:0x004FA230": {
+      "name": "AIBehavior::GetDecisionTreeRegister",
+      "by": "the Xbox twin's name, through the Xbox-PC function pairing (reports/pairing_xb_pc.json), Claude for RRutherrfordd, 2026-12-08",
+      "why": "Paired with xb:0x000F14E0 by shape (the same instructions, addresses apart), named there: The start-up code at 0x0011A8BA registers this function as the typed script command AIBehavior::GetDecisionTreeRegister; the binding object's own class name gives its signature: unsigned int AIBehavior::GetDecisionTreeRegister(int)."
+    },
+    "pc:0x004FEE50": {
+      "name": "AIBehavior::SetStimulusTable",
+      "by": "the Xbox twin's name, through the Xbox-PC function pairing (reports/pairing_xb_pc.json), Claude for RRutherrfordd, 2026-12-08",
+      "why": "Paired with xb:0x000F6100 by shape (the same instructions, addresses apart), named there: The start-up code at 0x0011A6EC registers this function as the typed script command AIBehavior::SetStimulusTable; the binding object's own class name gives its signature: void AIBehavior::SetStimulusTable(unsigned int, bool)."
+    },
+    "pc:0x00517B60": {
+      "name": "AttractPointTemplateGroup::SetDesireSuppressionTimeRangeWithRepeat",
+      "by": "the Xbox twin's name, through the Xbox-PC function pairing (reports/pairing_xb_pc.json), Claude for RRutherrfordd, 2026-12-08",
+      "why": "Paired with xb:0x0010EAE0 by shape (the same instructions, addresses apart), named there: The start-up code at 0x0011C481 registers this function as the typed script command AttractPointTemplateGroup::SetDesireSuppressionTimeRangeWithRepeat; the binding object's own class name gives its signature: void AttractPointTemplateGroup::SetDesireSuppressionTimeRangeWithRepeat(int, int, int)."
+    },
+    "pc:0x00517B80": {
+      "name": "AttractPointTemplateGroup::SetDesireSuppressionTimeRange",
+      "by": "the Xbox twin's name, through the Xbox-PC function pairing (reports/pairing_xb_pc.json), Claude for RRutherrfordd, 2026-12-08",
+      "why": "Paired with xb:0x0010EB00 by shape (the same instructions, addresses apart), named there: The start-up code at 0x0011C45F registers this function as the typed script command AttractPointTemplateGroup::SetDesireSuppressionTimeRange; the binding object's own class name gives its signature: void AttractPointTemplateGroup::SetDesireSuppressionTimeRange(int, int)."
+    },
+    "pc:0x00517CF0": {
+      "name": "AttractPointTemplate::SetAverageInteractTime",
+      "by": "the Xbox twin's name, through the Xbox-PC function pairing (reports/pairing_xb_pc.json), Claude for RRutherrfordd, 2026-12-08",
+      "why": "Paired with xb:0x0010EC80 by shape (the same instructions, addresses apart), named there: The start-up code at 0x0011C60A registers this function as the typed script command AttractPointTemplate::SetAverageInteractTime; the binding object's own class name gives its signature: void AttractPointTemplate::SetAverageInteractTime(int)."
+    },
+    "pc:0x00517D00": {
+      "name": "AttractPointTemplate::FlagForUseByStaffOnly",
+      "by": "the Xbox twin's name, through the Xbox-PC function pairing (reports/pairing_xb_pc.json), Claude for RRutherrfordd, 2026-12-08",
+      "why": "Paired with xb:0x0010EC90 by shape (the same instructions, addresses apart), named there: The start-up code at 0x0011C695 registers this function as the typed script command AttractPointTemplate::FlagForUseByStaffOnly; the binding object's own class name gives its signature: void AttractPointTemplate::FlagForUseByStaffOnly()."
+    },
+    "pc:0x00517D10": {
+      "name": "AttractPointTemplate::FlagForUseByAnyone",
+      "by": "the Xbox twin's name, through the Xbox-PC function pairing (reports/pairing_xb_pc.json), Claude for RRutherrfordd, 2026-12-08",
+      "why": "Paired with xb:0x0010ECA0 by shape (the same instructions, addresses apart), named there: The start-up code at 0x0011C6BA registers this function as the typed script command AttractPointTemplate::FlagForUseByAnyone; the binding object's own class name gives its signature: void AttractPointTemplate::FlagForUseByAnyone()."
+    },
+    "pc:0x00518680": {
+      "name": "AttractPointTemplate::SetDesireSuppressionTimeRangeWithRepeat",
+      "by": "the Xbox twin's name, through the Xbox-PC function pairing (reports/pairing_xb_pc.json), Claude for RRutherrfordd, 2026-12-08",
+      "why": "Paired with xb:0x0010F3B0 by shape (the same instructions, addresses apart), named there: The start-up code at 0x0011C673 registers this function as the typed script command AttractPointTemplate::SetDesireSuppressionTimeRangeWithRepeat; the binding object's own class name gives its signature: void AttractPointTemplate::SetDesireSuppressionTimeRangeWithRepeat(int, int, int)."
+    },
+    "pc:0x00518AA0": {
+      "name": "AttractPointTemplate::SetDesireSuppressionTimeRange",
+      "by": "the Xbox twin's name, through the Xbox-PC function pairing (reports/pairing_xb_pc.json), Claude for RRutherrfordd, 2026-12-08",
+      "why": "Paired with xb:0x0010F7C0 by shape (the same instructions, addresses apart), named there: The start-up code at 0x0011C651 registers this function as the typed script command AttractPointTemplate::SetDesireSuppressionTimeRange; the binding object's own class name gives its signature: void AttractPointTemplate::SetDesireSuppressionTimeRange(int, int)."
+    },
+    "pc:0x00522A50": {
+      "name": "AIBehavior::SetAINeedsRegularFullUpdate",
+      "by": "the Xbox twin's name, through the Xbox-PC function pairing (reports/pairing_xb_pc.json), Claude for RRutherrfordd, 2026-12-08",
+      "why": "Paired with xb:0x00119920 by shape (the same instructions, addresses apart), named there: The start-up code at 0x0011A73B registers this function as the typed script command AIBehavior::SetAINeedsRegularFullUpdate; the binding object's own class name gives its signature: void AIBehavior::SetAINeedsRegularFullUpdate(bool)."
+    },
+    "pc:0x00523BA0": {
+      "name": "AITask_CodeAbstract::Weight",
+      "by": "the Xbox twin's name, through the Xbox-PC function pairing (reports/pairing_xb_pc.json), Claude for RRutherrfordd, 2026-12-08",
+      "why": "Paired with xb:0x0011AA40 by shape (the same instructions, addresses apart), named there: The start-up code at 0x0011C0EF registers this function as the typed script command AITask_CodeAbstract::Weight; the binding object's own class name gives its signature: void AITask_CodeAbstract::Weight()."
+    },
+    "pc:0x00523BB0": {
+      "name": "AITask_CodeAbstract::Execute",
+      "by": "the Xbox twin's name, through the Xbox-PC function pairing (reports/pairing_xb_pc.json), Claude for RRutherrfordd, 2026-12-08",
+      "why": "Paired with xb:0x0011AA50 by shape (the same instructions, addresses apart), named there: The start-up code at 0x0011C111 registers this function as the typed script command AITask_CodeAbstract::Execute; the binding object's own class name gives its signature: void AITask_CodeAbstract::Execute()."
+    },
+    "pc:0x00524430": {
+      "name": "SemiConcreteClassRep::Create",
+      "by": "the Xbox twin's name, through the Xbox-PC function pairing (reports/pairing_xb_pc.json), Claude for RRutherrfordd, 2026-12-08",
+      "why": "Paired with xb:0x0011B010 by shape (the same instructions, addresses apart), named there: Virtual 1 of all four SemiConcreteClassRep<T> vtables (AITask_CodeAbstract, AIActionTreeCreatingTask, AITask_SharkAbstractWithTarget, CameraObject): prints \"Tried to create concrete instance of abstract script object %s\" with the class name (+0x14) and returns 0."
+    },
+    "pc:0x00527780": {
+      "name": "ConcreteClassRep<AITask_Engage>::Init",
+      "by": "the Xbox twin's name, through the Xbox-PC function pairing (reports/pairing_xb_pc.json), Claude for RRutherrfordd, 2026-12-08",
+      "why": "Paired with xb:0x0011C7F0 by text (the same strings), named there: Links the record's namespace (+0x20) under its parent record's with sub_00070520 (classLinkNamespaces, named from the game's own error message) and keeps the parent record at +0x24."
+    },
+    "pc:0x005277D0": {
+      "name": "ConcreteClassRep<AITask_ForcedIntimidation>::Init",
+      "by": "the Xbox twin's name, through the Xbox-PC function pairing (reports/pairing_xb_pc.json), Claude for RRutherrfordd, 2026-12-08",
+      "why": "Paired with xb:0x0011C840 by text (the same strings), named there: Links the record's namespace (+0x20) under its parent record's with sub_00070520 (classLinkNamespaces, named from the game's own error message) and keeps the parent record at +0x24."
+    },
+    "pc:0x00528AF0": {
+      "name": "CreateTargetSetManager",
+      "by": "the Xbox twin's name, through the Xbox-PC function pairing (reports/pairing_xb_pc.json), Claude for RRutherrfordd, 2026-12-08",
+      "why": "Paired with xb:0x0011D7D0 by shape (the same instructions, addresses apart), named there: Allocates 0x24 bytes from the heap it is given, stores TargetSetManager's vtable (0x003AE778), constructs its part at +4 (0x0011D770) and keeps it in the global at 0x00489D00 (0 when the allocation fails)."
+    },
+    "pc:0x00532C60": {
+      "name": "AITask_ForcedIntimidation::NotifyFastTalkComplete",
+      "by": "the Xbox twin's name, through the Xbox-PC function pairing (reports/pairing_xb_pc.json), Claude for RRutherrfordd, 2026-12-08",
+      "why": "Paired with xb:0x00125EE0 by text (the same strings), named there: The start-up code at 0x0011C87D registers this function as the typed script command AITask_ForcedIntimidation::NotifyFastTalkComplete; the binding object's own class name gives its signature: void AITask_ForcedIntimidation::NotifyFastTalkComplete(const char*)."
+    },
+    "pc:0x00541CD0": {
+      "name": "AICommandSequencer::Execute",
+      "by": "the Xbox twin's name, through the Xbox-PC function pairing (reports/pairing_xb_pc.json), Claude for RRutherrfordd, 2026-12-08",
+      "why": "Paired with xb:0x00133680 by text (the same strings), named there: The start-up code at 0x0013759B registers this function as the typed script command AICommandSequencer::Execute; the binding object's own class name gives its signature: void AICommandSequencer::Execute()."
+    },
+    "pc:0x00542AD0": {
+      "name": "CharacterObject::SetDisabledCarState",
+      "by": "the Xbox twin's name, through the Xbox-PC function pairing (reports/pairing_xb_pc.json), Claude for RRutherrfordd, 2026-12-08",
+      "why": "Paired with xb:0x00134480 by shape (the same instructions, addresses apart), named there: The start-up code at 0x00179ABF registers this function as the typed script command CharacterObject::SetDisabledCarState; the binding object's own class name gives its signature: void CharacterObject::SetDisabledCarState(int)."
+    },
+    "pc:0x00559160": {
+      "name": "VehicleAI::SetVehicleObject",
+      "by": "the Xbox twin's name, through the Xbox-PC function pairing (reports/pairing_xb_pc.json), Claude for RRutherrfordd, 2026-12-08",
+      "why": "Paired with xb:0x0014A3E0 by shape (the same instructions, addresses apart), named there: The start-up code at 0x0014A133 registers this function as the typed script command VehicleAI::SetVehicleObject; the binding object's own class name gives its signature: void VehicleAI::SetVehicleObject(int)."
+    },
+    "pc:0x006024A0": {
+      "name": "VehicleObject::GetDrugs",
+      "by": "the Xbox twin's name, through the Xbox-PC function pairing (reports/pairing_xb_pc.json), Claude for RRutherrfordd, 2026-12-08",
+      "why": "Paired with xb:0x0014FF20 by shape (the same instructions, addresses apart), named there: The start-up code at 0x00216F0C registers this function as the typed script command VehicleObject::GetDrugs; the binding object's own class name gives its signature: int VehicleObject::GetDrugs()."
+    },
+    "pc:0x00568A00": {
+      "name": "NISCamera::SelectCamera2",
+      "by": "the Xbox twin's name, through the Xbox-PC function pairing (reports/pairing_xb_pc.json), Claude for RRutherrfordd, 2026-12-08",
+      "why": "Paired with xb:0x0015A610 by shape (the same instructions, addresses apart), named there: The handler of the script command NISCamera::SelectCamera2 (0x0015D3F0) is only `mov ecx,[esp+4]; jmp` to this function: the class's own function of that name."
+    },
+    "pc:0x005714B0": {
+      "name": "CharacterObject::SetStatePropCollisionEnabled",
+      "by": "the Xbox twin's name, through the Xbox-PC function pairing (reports/pairing_xb_pc.json), Claude for RRutherrfordd, 2026-12-08",
+      "why": "Paired with xb:0x001631A0 by shape (the same instructions, addresses apart), named there: The start-up code at 0x00179B77 registers this function as the typed script command CharacterObject::SetStatePropCollisionEnabled; the binding object's own class name gives its signature: void CharacterObject::SetStatePropCollisionEnabled(bool)."
+    },
+    "pc:0x005714C0": {
+      "name": "CharacterObject::SetCharacterType",
+      "by": "the Xbox twin's name, through the Xbox-PC function pairing (reports/pairing_xb_pc.json), Claude for RRutherrfordd, 2026-12-08",
+      "why": "Paired with xb:0x001631B0 by shape (the same instructions, addresses apart), named there: The start-up code at 0x001799C8 registers this function as the typed script command CharacterObject::SetCharacterType; the binding object's own class name gives its signature: void CharacterObject::SetCharacterType(const char*)."
+    },
+    "pc:0x00572100": {
+      "name": "CharacterObject::GetRemainingVocalMs",
+      "by": "the Xbox twin's name, through the Xbox-PC function pairing (reports/pairing_xb_pc.json), Claude for RRutherrfordd, 2026-12-08",
+      "why": "Paired with xb:0x00163C00 by shape (the same instructions, addresses apart), named there: The handler of the script command CharacterObject::GetRemainingVocalMs (0x001780A0) is only `mov ecx,[esp+4]; jmp` to this function: the class's own function of that name."
+    },
+    "pc:0x00572250": {
+      "name": "CharacterObject::GetAnimationPriority",
+      "by": "the Xbox twin's name, through the Xbox-PC function pairing (reports/pairing_xb_pc.json), Claude for RRutherrfordd, 2026-12-08",
+      "why": "Paired with xb:0x00163D50 by shape (the same instructions, addresses apart), named there: The handler of the script command CharacterObject::GetAnimationPriority (0x00178290) is only `mov ecx,[esp+4]; jmp` to this function: the class's own function of that name."
+    },
+    "pc:0x00572520": {
+      "name": "CharacterObject::WouldRespondToTony",
+      "by": "the Xbox twin's name, through the Xbox-PC function pairing (reports/pairing_xb_pc.json), Claude for RRutherrfordd, 2026-12-08",
+      "why": "Paired with xb:0x00163FE0 by shape (the same instructions, addresses apart), named there: The start-up code at 0x00179D1B registers this function as the typed script command CharacterObject::WouldRespondToTony; the binding object's own class name gives its signature: bool CharacterObject::WouldRespondToTony()."
+    },
+    "pc:0x00572840": {
+      "name": "CharacterObject::SetPhysicalMode",
+      "by": "the Xbox twin's name, through the Xbox-PC function pairing (reports/pairing_xb_pc.json), Claude for RRutherrfordd, 2026-12-08",
+      "why": "Paired with xb:0x00164300 by shape (the same instructions, addresses apart), named there: The start-up code at 0x00179BE0 registers this function as the typed script command CharacterObject::SetPhysicalMode; the binding object's own class name gives its signature: void CharacterObject::SetPhysicalMode(const char*)."
+    },
+    "pc:0x00572860": {
+      "name": "CharacterObject::NoteIsNowFreeRoaming",
+      "by": "the Xbox twin's name, through the Xbox-PC function pairing (reports/pairing_xb_pc.json), Claude for RRutherrfordd, 2026-12-08",
+      "why": "Paired with xb:0x00164320 by shape (the same instructions, addresses apart), named there: The start-up code at 0x00179BBB registers this function as the typed script command CharacterObject::NoteIsNowFreeRoaming; the binding object's own class name gives its signature: void CharacterObject::NoteIsNowFreeRoaming()."
+    },
+    "pc:0x00572890": {
+      "name": "CharacterObject::IsCharacterSeatedInVehicle",
+      "by": "the Xbox twin's name, through the Xbox-PC function pairing (reports/pairing_xb_pc.json), Claude for RRutherrfordd, 2026-12-08",
+      "why": "Paired with xb:0x00164350 by calls (its place among the twins of the functions around it in the calls), named there: The handler of the script command CharacterObject::IsCharacterSeatedInVehicle (0x001781D0) is only `mov ecx,[esp+4]; jmp` to this function: the class's own function of that name."
+    },
+    "pc:0x00572970": {
+      "name": "CharacterObject::IsCharacterInCar",
+      "by": "the Xbox twin's name, through the Xbox-PC function pairing (reports/pairing_xb_pc.json), Claude for RRutherrfordd, 2026-12-08",
+      "why": "Paired with xb:0x001643F0 by calls (its place among the twins of the functions around it in the calls), named there: The handler of the script command CharacterObject::IsCharacterInCar (0x001781C0) is only `mov ecx,[esp+4]; jmp` to this function: the class's own function of that name."
+    },
+    "pc:0x00572980": {
+      "name": "CharacterObject::IsCharacterInBoat",
+      "by": "the Xbox twin's name, through the Xbox-PC function pairing (reports/pairing_xb_pc.json), Claude for RRutherrfordd, 2026-12-08",
+      "why": "Paired with xb:0x00164400 by calls (its place among the twins of the functions around it in the calls), named there: The handler of the script command CharacterObject::IsCharacterInBoat (0x001781E0) is only `mov ecx,[esp+4]; jmp` to this function: the class's own function of that name."
+    },
+    "pc:0x005729C0": {
+      "name": "CharacterObject::IsSniping",
+      "by": "the Xbox twin's name, through the Xbox-PC function pairing (reports/pairing_xb_pc.json), Claude for RRutherrfordd, 2026-12-08",
+      "why": "Paired with xb:0x00164440 by shape (the same instructions, addresses apart), named there: The handler of the script command CharacterObject::IsSniping (0x00178680) is only `mov ecx,[esp+4]; jmp` to this function: the class's own function of that name."
+    },
+    "pc:0x00572A80": {
+      "name": "CharacterObject::CanShootPeds",
+      "by": "the Xbox twin's name, through the Xbox-PC function pairing (reports/pairing_xb_pc.json), Claude for RRutherrfordd, 2026-12-08",
+      "why": "Paired with xb:0x00164500 by shape (the same instructions, addresses apart), named there: The start-up code at 0x00179CF6 registers this function as the typed script command CharacterObject::CanShootPeds; the binding object's own class name gives its signature: bool CharacterObject::CanShootPeds()."
+    },
+    "pc:0x00572E80": {
+      "name": "CharacterObject::StartTauntBonusTimer",
+      "by": "the Xbox twin's name, through the Xbox-PC function pairing (reports/pairing_xb_pc.json), Claude for RRutherrfordd, 2026-12-08",
+      "why": "Paired with xb:0x001648D0 by shape (the same instructions, addresses apart), named there: The start-up code at 0x00179A9A registers this function as the typed script command CharacterObject::StartTauntBonusTimer; the binding object's own class name gives its signature: void CharacterObject::StartTauntBonusTimer()."
+    },
+    "pc:0x00572F30": {
+      "name": "CharacterObject::SetLimbObjectId",
+      "by": "the Xbox twin's name, through the Xbox-PC function pairing (reports/pairing_xb_pc.json), Claude for RRutherrfordd, 2026-12-08",
+      "why": "Paired with xb:0x00164980 by shape (the same instructions, addresses apart), named there: The start-up code at 0x00179A78 registers this function as the typed script command CharacterObject::SetLimbObjectId; the binding object's own class name gives its signature: void CharacterObject::SetLimbObjectId(int)."
+    },
+    "pc:0x00573300": {
+      "name": "CharacterObject::SetDamageableByMainCharacter",
+      "by": "the Xbox twin's name, through the Xbox-PC function pairing (reports/pairing_xb_pc.json), Claude for RRutherrfordd, 2026-12-08",
+      "why": "Paired with xb:0x00164D60 by shape (the same instructions, addresses apart), named there: The start-up code at 0x00179D84 registers this function as the typed script command CharacterObject::SetDamageableByMainCharacter; the binding object's own class name gives its signature: void CharacterObject::SetDamageableByMainCharacter(bool)."
+    },
+    "pc:0x00574070": {
+      "name": "CharacterObject::RecognizesTony",
+      "by": "the Xbox twin's name, through the Xbox-PC function pairing (reports/pairing_xb_pc.json), Claude for RRutherrfordd, 2026-12-08",
+      "why": "Paired with xb:0x00165620 by shape (the same instructions, addresses apart), named there: The handler of the script command CharacterObject::RecognizesTony (0x00178710) is only `mov ecx,[esp+4]; jmp` to this function: the class's own function of that name."
+    },
+    "pc:0x005740A0": {
+      "name": "CharacterObject::AddTask",
+      "by": "the Xbox twin's name, through the Xbox-PC function pairing (reports/pairing_xb_pc.json), Claude for RRutherrfordd, 2026-12-08",
+      "why": "Paired with xb:0x00165650 by shape (the same instructions, addresses apart), named there: The start-up code at 0x00179A56 registers this function as the typed script command CharacterObject::AddTask; the binding object's own class name gives its signature: void CharacterObject::AddTask(ScriptObject*)."
+    },
+    "pc:0x005755A0": {
+      "name": "CharacterObject::SetPhysicalModeWithNoCollision",
+      "by": "the Xbox twin's name, through the Xbox-PC function pairing (reports/pairing_xb_pc.json), Claude for RRutherrfordd, 2026-12-08",
+      "why": "Paired with xb:0x00166CB0 by shape (the same instructions, addresses apart), named there: The start-up code at 0x00179C02 registers this function as the typed script command CharacterObject::SetPhysicalModeWithNoCollision; the binding object's own class name gives its signature: void CharacterObject::SetPhysicalModeWithNoCollision(const char*)."
+    },
+    "pc:0x00575CC0": {
+      "name": "CharacterObject::NotifyAbleToShootFromCover",
+      "by": "the Xbox twin's name, through the Xbox-PC function pairing (reports/pairing_xb_pc.json), Claude for RRutherrfordd, 2026-12-08",
+      "why": "Paired with xb:0x00167400 by shape (the same instructions, addresses apart), named there: The start-up code at 0x00179D5F registers this function as the typed script command CharacterObject::NotifyAbleToShootFromCover; the binding object's own class name gives its signature: void CharacterObject::NotifyAbleToShootFromCover(bool)."
+    },
+    "pc:0x00575EE0": {
+      "name": "CharacterObject::IsEnemyOfTony",
+      "by": "the Xbox twin's name, through the Xbox-PC function pairing (reports/pairing_xb_pc.json), Claude for RRutherrfordd, 2026-12-08",
+      "why": "Paired with xb:0x00167670 by shape (the same instructions, addresses apart), named there: The start-up code at 0x00179D3D registers this function as the typed script command CharacterObject::IsEnemyOfTony; the binding object's own class name gives its signature: bool CharacterObject::IsEnemyOfTony()."
+    },
+    "pc:0x00576D10": {
+      "name": "CharacterObject::IsSuppressingTonyDialogue",
+      "by": "the Xbox twin's name, through the Xbox-PC function pairing (reports/pairing_xb_pc.json), Claude for RRutherrfordd, 2026-12-08",
+      "why": "Paired with xb:0x00168810 by text (the same strings), named there: The handler of the script command CharacterObject::IsSuppressingTonyDialogue (0x00178670) is only `mov ecx,[esp+4]; jmp` to this function: the class's own function of that name."
+    },
+    "pc:0x005777E0": {
+      "name": "CharacterObject::GetVehicleID",
+      "by": "the Xbox twin's name, through the Xbox-PC function pairing (reports/pairing_xb_pc.json), Claude for RRutherrfordd, 2026-12-08",
+      "why": "Paired with xb:0x00169370 by shape (the same instructions, addresses apart), named there: The handler of the script command CharacterObject::GetVehicleID (0x00178170) is only `mov ecx,[esp+4]; jmp` to this function: the class's own function of that name."
+    },
+    "pc:0x0057A4B0": {
+      "name": "CharacterObject::InitializeAttack",
+      "by": "the Xbox twin's name, through the Xbox-PC function pairing (reports/pairing_xb_pc.json), Claude for RRutherrfordd, 2026-12-08",
+      "why": "Paired with xb:0x0016BC60 by shape (the same instructions, addresses apart), named there: The start-up code at 0x00179B03 registers this function as the typed script command CharacterObject::InitializeAttack; the binding object's own class name gives its signature: void CharacterObject::InitializeAttack(ScriptObject*, float)."
+    },
+    "pc:0x0057C880": {
+      "name": "CDT_EnableCapability",
+      "by": "the Xbox twin's name, through the Xbox-PC function pairing (reports/pairing_xb_pc.json), Claude for RRutherrfordd, 2026-12-08",
+      "why": "Paired with xb:0x0016E310 by text (the same strings), named there: The start-up code at 0x0017A4F5 registers this function as the typed script command CDT_EnableCapability; the binding object's own class name gives its signature: void CDT_EnableCapability(ScriptObject*, unsigned int, bool)."
+    },
+    "pc:0x0057D4D0": {
+      "name": "CDT_Initialize",
+      "by": "the Xbox twin's name, through the Xbox-PC function pairing (reports/pairing_xb_pc.json), Claude for RRutherrfordd, 2026-12-08",
+      "why": "Paired with xb:0x0016F040 by text (the same strings), named there: The start-up code at 0x0017A4D8 registers this function as the typed script command CDT_Initialize; the binding object's own class name gives its signature: void CDT_Initialize(ScriptObject*, unsigned int)."
+    },
+    "pc:0x0057DCE0": {
+      "name": "ScriptCharacter::CreateCriminalDealDefconModule",
+      "by": "the Xbox twin's name, through the Xbox-PC function pairing (reports/pairing_xb_pc.json), Claude for RRutherrfordd, 2026-12-08",
+      "why": "Paired with xb:0x0016F8C0 by shape (the same instructions, addresses apart), named there: The start-up code at 0x0017A321 registers this function as the typed script command ScriptCharacter::CreateCriminalDealDefconModule; the binding object's own class name gives its signature: void ScriptCharacter::CreateCriminalDealDefconModule()."
+    },
+    "pc:0x00587150": {
+      "name": "CharacterObject::FacePositionImmediate",
+      "by": "the Xbox twin's name, through the Xbox-PC function pairing (reports/pairing_xb_pc.json), Claude for RRutherrfordd, 2026-12-08",
+      "why": "Paired with xb:0x00177F60 by shape (the same instructions, addresses apart), named there: The start-up code at 0x00179AE1 registers this function as the typed script command CharacterObject::FacePositionImmediate; the binding object's own class name gives its signature: void CharacterObject::FacePositionImmediate(math::Vector)."
+    },
+    "pc:0x00587C10": {
+      "name": "CharacterObject::OnCommandSequenceCompleted",
+      "by": "the Xbox twin's name, through the Xbox-PC function pairing (reports/pairing_xb_pc.json), Claude for RRutherrfordd, 2026-12-08",
+      "why": "Paired with xb:0x001788D0 by shape (the same instructions, addresses apart), named there: The start-up code at 0x00179C8D registers this function as the typed script command CharacterObject::OnCommandSequenceCompleted; the binding object's own class name gives its signature: void CharacterObject::OnCommandSequenceCompleted(const char*)."
+    },
+    "pc:0x00587C20": {
+      "name": "CharacterObject::OnCommandSequenceAborted",
+      "by": "the Xbox twin's name, through the Xbox-PC function pairing (reports/pairing_xb_pc.json), Claude for RRutherrfordd, 2026-12-08",
+      "why": "Paired with xb:0x001788E0 by shape (the same instructions, addresses apart), named there: The start-up code at 0x00179CB2 registers this function as the typed script command CharacterObject::OnCommandSequenceAborted; the binding object's own class name gives its signature: void CharacterObject::OnCommandSequenceAborted(const char*, int, bool)."
+    },
+    "pc:0x00587C30": {
+      "name": "CharacterObject::OnStateCreated",
+      "by": "the Xbox twin's name, through the Xbox-PC function pairing (reports/pairing_xb_pc.json), Claude for RRutherrfordd, 2026-12-08",
+      "why": "Paired with xb:0x001788F0 by shape (the same instructions, addresses apart), named there: The start-up code at 0x0017995F registers this function as the typed script command CharacterObject::OnStateCreated; the binding object's own class name gives its signature: void CharacterObject::OnStateCreated(). Also registered as ScriptCharacter::OnStateCreated, WheeledVehicleObject::OnStateDestr"
+    },
+    "pc:0x00587C40": {
+      "name": "CharacterObject::OnStateDestroyed",
+      "by": "the Xbox twin's name, through the Xbox-PC function pairing (reports/pairing_xb_pc.json), Claude for RRutherrfordd, 2026-12-08",
+      "why": "Paired with xb:0x00178900 by shape (the same instructions, addresses apart), named there: The start-up code at 0x00179984 registers this function as the typed script command CharacterObject::OnStateDestroyed; the binding object's own class name gives its signature: void CharacterObject::OnStateDestroyed(). Also registered as ScriptCharacter::OnStateDestroyed, VehicleObject::EnterVehicleC"
+    },
+    "pc:0x00587C50": {
+      "name": "CharacterObject::OnKilled",
+      "by": "the Xbox twin's name, through the Xbox-PC function pairing (reports/pairing_xb_pc.json), Claude for RRutherrfordd, 2026-12-08",
+      "why": "Paired with xb:0x00178910 by shape (the same instructions, addresses apart), named there: The start-up code at 0x001799A6 registers this function as the typed script command CharacterObject::OnKilled; the binding object's own class name gives its signature: void CharacterObject::OnKilled(unsigned int, unsigned int). Also registered as CivilianBase::OnKilled, ScriptCharacter::OnKilled, DW"
+    },
+    "pc:0x00587C60": {
+      "name": "CharacterObject::OnCommandSequenceStarted",
+      "by": "the Xbox twin's name, through the Xbox-PC function pairing (reports/pairing_xb_pc.json), Claude for RRutherrfordd, 2026-12-08",
+      "why": "Paired with xb:0x00178920 by shape (the same instructions, addresses apart), named there: The start-up code at 0x00179C6B registers this function as the typed script command CharacterObject::OnCommandSequenceStarted; the binding object's own class name gives its signature: void CharacterObject::OnCommandSequenceStarted(const char*). Also registered as DWHenchman::OnCommandSequenceStarted"
+    },
+    "pc:0x0058A280": {
+      "name": "ConcreteClassRep<CivilianInterior>::Init",
+      "by": "the Xbox twin's name, through the Xbox-PC function pairing (reports/pairing_xb_pc.json), Claude for RRutherrfordd, 2026-12-08",
+      "why": "Paired with xb:0x0017A530 by text (the same strings), named there: Links the record's namespace (+0x20) under its parent record's with sub_00070520 (classLinkNamespaces, named from the game's own error message) and keeps the parent record at +0x24."
+    },
+    "pc:0x0059BF00": {
+      "name": "FireObject::StopFire",
+      "by": "the Xbox twin's name, through the Xbox-PC function pairing (reports/pairing_xb_pc.json), Claude for RRutherrfordd, 2026-12-08",
+      "why": "Paired with xb:0x00188410 by shape (the same instructions, addresses apart), named there: The start-up code at 0x00188AF4 registers this function as the typed script command FireObject::StopFire; the binding object's own class name gives its signature: void FireObject::StopFire()."
+    },
+    "pc:0x0059C360": {
+      "name": "StartFireUsingTemplate",
+      "by": "the Xbox twin's name, through the Xbox-PC function pairing (reports/pairing_xb_pc.json), Claude for RRutherrfordd, 2026-12-08",
+      "why": "Paired with xb:0x001887E0 by shape (the same instructions, addresses apart), named there: The start-up code at 0x00188B33 registers this function as the typed script command StartFireUsingTemplate; the binding object's own class name gives its signature: ScriptObject* StartFireUsingTemplate(ScriptObject*)."
+    },
+    "pc:0x0059C390": {
+      "name": "StartFireUsingTemplateAt",
+      "by": "the Xbox twin's name, through the Xbox-PC function pairing (reports/pairing_xb_pc.json), Claude for RRutherrfordd, 2026-12-08",
+      "why": "Paired with xb:0x00188810 by shape (the same instructions, addresses apart), named there: The start-up code at 0x00188B53 registers this function as the typed script command StartFireUsingTemplateAt; the binding object's own class name gives its signature: ScriptObject* StartFireUsingTemplateAt(ScriptObject*, ScriptObject*)."
+    },
+    "pc:0x0059F710": {
+      "name": "ExoticsHUD2::RefreshCashAndDetails",
+      "by": "the Xbox twin's name, through the Xbox-PC function pairing (reports/pairing_xb_pc.json), Claude for RRutherrfordd, 2026-12-08",
+      "why": "Paired with xb:0x0018C250 by shape (the same instructions, addresses apart), named there: The handler of the script command ExoticsHUD2::RefreshCashAndDetails (0x001BC810) is only `mov ecx,[esp+4]; jmp` to this function: the class's own function of that name."
+    },
+    "pc:0x005CB600": {
+      "name": "RepGainHUD::Confirm",
+      "by": "the Xbox twin's name, through the Xbox-PC function pairing (reports/pairing_xb_pc.json), Claude for RRutherrfordd, 2026-12-08",
+      "why": "Paired with xb:0x0019DF10 by shape (the same instructions, addresses apart), named there: The handler of the script command RepGainHUD::Confirm (0x001BE270) is only `mov ecx,[esp+4]; jmp` to this function: the class's own function of that name."
+    },
+    "pc:0x005A77C0": {
+      "name": "IntimidationHUD::StartWindUp",
+      "by": "the Xbox twin's name, through the Xbox-PC function pairing (reports/pairing_xb_pc.json), Claude for RRutherrfordd, 2026-12-08",
+      "why": "Paired with xb:0x001A3810 by text (the same strings), named there: The handler of the script command IntimidationHUD::StartWindUp (0x001BEB00) is only `mov ecx,[esp+4]; jmp` to this function: the class's own function of that name."
+    },
+    "pc:0x005A7810": {
+      "name": "IntimidationHUD::RequestStopWindUp",
+      "by": "the Xbox twin's name, through the Xbox-PC function pairing (reports/pairing_xb_pc.json), Claude for RRutherrfordd, 2026-12-08",
+      "why": "Paired with xb:0x001A3870 by shape (the same instructions, addresses apart), named there: The handler of the script command IntimidationHUD::RequestStopWindUp (0x001BEB10) is only `mov ecx,[esp+4]; jmp` to this function: the class's own function of that name."
+    },
+    "pc:0x005D0580": {
+      "name": "InvSelectionHUD::StartInventorySelect",
+      "by": "the Xbox twin's name, through the Xbox-PC function pairing (reports/pairing_xb_pc.json), Claude for RRutherrfordd, 2026-12-08",
+      "why": "Paired with xb:0x001A51D0 by shape (the same instructions, addresses apart), named there: The handler of the script command InvSelectionHUD::StartInventorySelect (0x001BEC90) is only `mov ecx,[esp+4]; jmp` to this function: the class's own function of that name."
+    },
+    "pc:0x005A91B0": {
+      "name": "MapHUD2::ResetActionMap",
+      "by": "the Xbox twin's name, through the Xbox-PC function pairing (reports/pairing_xb_pc.json), Claude for RRutherrfordd, 2026-12-08",
+      "why": "Paired with xb:0x001A5FF0 by shape (the same instructions, addresses apart), named there: The handler of the script command MapHUD2::ResetActionMap (0x001BEEE0) is only `mov ecx,[esp+4]; jmp` to this function: the class's own function of that name."
+    },
+    "pc:0x005AA330": {
+      "name": "MapHUD2::DeactivateMaxiMap",
+      "by": "the Xbox twin's name, through the Xbox-PC function pairing (reports/pairing_xb_pc.json), Claude for RRutherrfordd, 2026-12-08",
+      "why": "Paired with xb:0x001A6B70 by text (the same strings), named there: The handler of the script command MapHUD2::DeactivateMaxiMap (0x001BEEC0) is only `mov ecx,[esp+4]; jmp` to this function: the class's own function of that name."
+    },
+    "pc:0x005D9B20": {
+      "name": "ConcreteClassRep<SystemDialogBox>::Init",
+      "by": "the Xbox twin's name, through the Xbox-PC function pairing (reports/pairing_xb_pc.json), Claude for RRutherrfordd, 2026-12-08",
+      "why": "Paired with xb:0x001C3440 by text (the same strings), named there: Links the record's namespace (+0x20) under its parent record's with sub_00070520 (classLinkNamespaces, named from the game's own error message) and keeps the parent record at +0x24."
+    },
+    "pc:0x005DCA10": {
+      "name": "LoadPackage::Reload",
+      "by": "the Xbox twin's name, through the Xbox-PC function pairing (reports/pairing_xb_pc.json), Claude for RRutherrfordd, 2026-12-08",
+      "why": "Paired with xb:0x001C5A40 by shape (the same instructions, addresses apart), named there: The handler of the script command LoadPackage::Reload (0x001C71A0) is only `mov ecx,[esp+4]; jmp` to this function: the class's own function of that name."
+    },
+    "pc:0x005DCB00": {
+      "name": "LoadPackage::Unload",
+      "by": "the Xbox twin's name, through the Xbox-PC function pairing (reports/pairing_xb_pc.json), Claude for RRutherrfordd, 2026-12-08",
+      "why": "Paired with xb:0x001C5B30 by shape (the same instructions, addresses apart), named there: The handler of the script command LoadPackage::Unload (0x001C7190) is only `mov ecx,[esp+4]; jmp` to this function: the class's own function of that name."
+    },
+    "pc:0x005DFA20": {
+      "name": "MissionStage::GetTitle",
+      "by": "the Xbox twin's name, through the Xbox-PC function pairing (reports/pairing_xb_pc.json), Claude for RRutherrfordd, 2026-12-08",
+      "why": "Paired with xb:0x001C8810 by shape (the same instructions, addresses apart), named there: The start-up code at 0x001C8B8C registers this function as the typed script command MissionStage::GetTitle; the binding object's own class name gives its signature: char* MissionStage::GetTitle()."
+    },
+    "pc:0x005EAC70": {
+      "name": "ParticleEffectObject::Stop",
+      "by": "the Xbox twin's name, through the Xbox-PC function pairing (reports/pairing_xb_pc.json), Claude for RRutherrfordd, 2026-12-08",
+      "why": "Paired with xb:0x001D2190 by shape (the same instructions, addresses apart), named there: The handler of the script command ParticleEffectObject::Stop (0x001D2B10) is only `mov ecx,[esp+4]; jmp` to this function: the class's own function of that name."
+    },
+    "pc:0x005F0070": {
+      "name": "SoundFindBestPoi",
+      "by": "the Xbox twin's name, through the Xbox-PC function pairing (reports/pairing_xb_pc.json), Claude for RRutherrfordd, 2026-12-08",
+      "why": "Paired with xb:0x001D7010 by shape (the same instructions, addresses apart), named there: The start-up code at 0x001D7134 registers this function as the typed script command SoundFindBestPoi; the binding object's own class name gives its signature: int SoundFindBestPoi(bool)."
+    },
+    "pc:0x005F23C0": {
+      "name": "SpawnObject::IsEnabled",
+      "by": "the Xbox twin's name, through the Xbox-PC function pairing (reports/pairing_xb_pc.json), Claude for RRutherrfordd, 2026-12-08",
+      "why": "Paired with xb:0x001D8F40 by shape (the same instructions, addresses apart), named there: The start-up code at 0x001E7CAF registers this function as the typed script command SpawnObject::IsEnabled; the binding object's own class name gives its signature: bool SpawnObject::IsEnabled()."
+    },
+    "pc:0x005F3F20": {
+      "name": "CopSpawnObject::SetVisibilityLevelValue",
+      "by": "the Xbox twin's name, through the Xbox-PC function pairing (reports/pairing_xb_pc.json), Claude for RRutherrfordd, 2026-12-08",
+      "why": "Paired with xb:0x001DA480 by shape (the same instructions, addresses apart), named there: The start-up code at 0x001E804D registers this function as the typed script command CopSpawnObject::SetVisibilityLevelValue; the binding object's own class name gives its signature: void CopSpawnObject::SetVisibilityLevelValue(int, int)."
+    },
+    "pc:0x005F3F40": {
+      "name": "CopSpawnObject::SetHeatLevelValue",
+      "by": "the Xbox twin's name, through the Xbox-PC function pairing (reports/pairing_xb_pc.json), Claude for RRutherrfordd, 2026-12-08",
+      "why": "Paired with xb:0x001DA4A0 by shape (the same instructions, addresses apart), named there: The start-up code at 0x001E806F registers this function as the typed script command CopSpawnObject::SetHeatLevelValue; the binding object's own class name gives its signature: void CopSpawnObject::SetHeatLevelValue(int, int)."
+    },
+    "pc:0x005F3F60": {
+      "name": "CopSpawnObject::SetVisibilityHeatTableSpawnCount",
+      "by": "the Xbox twin's name, through the Xbox-PC function pairing (reports/pairing_xb_pc.json), Claude for RRutherrfordd, 2026-12-08",
+      "why": "Paired with xb:0x001DA4C0 by shape (the same instructions, addresses apart), named there: The start-up code at 0x001E8091 registers this function as the typed script command CopSpawnObject::SetVisibilityHeatTableSpawnCount; the binding object's own class name gives its signature: void CopSpawnObject::SetVisibilityHeatTableSpawnCount(int, int, int, int, int)."
+    },
+    "pc:0x005F8F20": {
+      "name": "GangNestSpawnObject::GetFleeGameplayEnabled",
+      "by": "the Xbox twin's name, through the Xbox-PC function pairing (reports/pairing_xb_pc.json), Claude for RRutherrfordd, 2026-12-08",
+      "why": "Paired with xb:0x001DFC90 by shape (the same instructions, addresses apart), named there: The start-up code at 0x001E7E5D registers this function as the typed script command GangNestSpawnObject::GetFleeGameplayEnabled; the binding object's own class name gives its signature: bool GangNestSpawnObject::GetFleeGameplayEnabled()."
+    },
+    "pc:0x005FD1E0": {
+      "name": "PropSpawnObject::IsEnabled",
+      "by": "the Xbox twin's name, through the Xbox-PC function pairing (reports/pairing_xb_pc.json), Claude for RRutherrfordd, 2026-12-08",
+      "why": "Paired with xb:0x001E3DD0 by shape (the same instructions, addresses apart), named there: The start-up code at 0x001E5BC2 registers this function as the typed script command PropSpawnObject::IsEnabled; the binding object's own class name gives its signature: bool PropSpawnObject::IsEnabled()."
+    },
+    "pc:0x005FDAD0": {
+      "name": "PropSpawnObject::RequestSpawn",
+      "by": "the Xbox twin's name, through the Xbox-PC function pairing (reports/pairing_xb_pc.json), Claude for RRutherrfordd, 2026-12-08",
+      "why": "Paired with xb:0x001E4640 by shape (the same instructions, addresses apart), named there: The start-up code at 0x001E5B7E registers this function as the typed script command PropSpawnObject::RequestSpawn; the binding object's own class name gives its signature: void PropSpawnObject::RequestSpawn()."
+    },
+    "pc:0x005FE800": {
+      "name": "ScatteredEnemyCharacterGeneratorSpawnObject::RequestSpawn",
+      "by": "the Xbox twin's name, through the Xbox-PC function pairing (reports/pairing_xb_pc.json), Claude for RRutherrfordd, 2026-12-08",
+      "why": "Paired with xb:0x001E5360 by shape (the same instructions, addresses apart), named there: The start-up code at 0x001E801B registers this function as the typed script command ScatteredEnemyCharacterGeneratorSpawnObject::RequestSpawn; the binding object's own class name gives its signature: void ScatteredEnemyCharacterGeneratorSpawnObject::RequestSpawn()."
+    },
+    "pc:0x00602280": {
+      "name": "ConcreteClassRep<DealerSpawnObject>::Init",
+      "by": "the Xbox twin's name, through the Xbox-PC function pairing (reports/pairing_xb_pc.json), Claude for RRutherrfordd, 2026-12-08",
+      "why": "Paired with xb:0x001E81E0 by text (the same strings), named there: Links the record's namespace (+0x20) under its parent record's with sub_00070520 (classLinkNamespaces, named from the game's own error message) and keeps the parent record at +0x24."
+    },
+    "pc:0x00604C00": {
+      "name": "TriggeredSpawnObject::RequestSpawn",
+      "by": "the Xbox twin's name, through the Xbox-PC function pairing (reports/pairing_xb_pc.json), Claude for RRutherrfordd, 2026-12-08",
+      "why": "Paired with xb:0x001EA850 by shape (the same instructions, addresses apart), named there: The start-up code at 0x001E80C7 registers this function as the typed script command TriggeredSpawnObject::RequestSpawn; the binding object's own class name gives its signature: void TriggeredSpawnObject::RequestSpawn()."
+    },
+    "pc:0x00606100": {
+      "name": "GameObjectMover::IsMoving",
+      "by": "the Xbox twin's name, through the Xbox-PC function pairing (reports/pairing_xb_pc.json), Claude for RRutherrfordd, 2026-12-08",
+      "why": "Paired with xb:0x001EBC10 by shape (the same instructions, addresses apart), named there: The start-up code at 0x001EDF94 registers this function as the typed script command GameObjectMover::IsMoving; the binding object's own class name gives its signature: bool GameObjectMover::IsMoving()."
+    },
+    "pc:0x00606110": {
+      "name": "GameObjectMover::SetCurrentObject",
+      "by": "the Xbox twin's name, through the Xbox-PC function pairing (reports/pairing_xb_pc.json), Claude for RRutherrfordd, 2026-12-08",
+      "why": "Paired with xb:0x001EBC20 by shape (the same instructions, addresses apart), named there: The start-up code at 0x001EE01F registers this function as the typed script command GameObjectMover::SetCurrentObject; the binding object's own class name gives its signature: void GameObjectMover::SetCurrentObject(ScriptObject*)."
+    },
+    "pc:0x00606230": {
+      "name": "GameObjectMover::DetachAllObjects",
+      "by": "the Xbox twin's name, through the Xbox-PC function pairing (reports/pairing_xb_pc.json), Claude for RRutherrfordd, 2026-12-08",
+      "why": "Paired with xb:0x001EBD30 by shape (the same instructions, addresses apart), named there: The start-up code at 0x001EE066 registers this function as the typed script command GameObjectMover::DetachAllObjects; the binding object's own class name gives its signature: void GameObjectMover::DetachAllObjects()."
+    },
+    "pc:0x00606240": {
+      "name": "GameObjectMover::Stop",
+      "by": "the Xbox twin's name, through the Xbox-PC function pairing (reports/pairing_xb_pc.json), Claude for RRutherrfordd, 2026-12-08",
+      "why": "Paired with xb:0x001EBD40 by shape (the same instructions, addresses apart), named there: The start-up code at 0x001EDFD8 registers this function as the typed script command GameObjectMover::Stop; the binding object's own class name gives its signature: void GameObjectMover::Stop()."
+    },
+    "pc:0x00609970": {
+      "name": "StatePropObject::GetStateIndex",
+      "by": "the Xbox twin's name, through the Xbox-PC function pairing (reports/pairing_xb_pc.json), Claude for RRutherrfordd, 2026-12-08",
+      "why": "Paired with xb:0x001EEED0 by shape (the same instructions, addresses apart), named there: The handler of the script command StatePropObject::GetStateIndex (0x001EE120) is only `mov ecx,[esp+4]; jmp` to this function: the class's own function of that name."
+    },
+    "pc:0x0060B0F0": {
+      "name": "StatePropObject::PlayPickupSound",
+      "by": "the Xbox twin's name, through the Xbox-PC function pairing (reports/pairing_xb_pc.json), Claude for RRutherrfordd, 2026-12-08",
+      "why": "Paired with xb:0x001F0610 by text (the same strings), named there: The handler of the script command StatePropObject::PlayPickupSound (0x001EE3A0) is only `mov ecx,[esp+4]; jmp` to this function: the class's own function of that name."
+    },
+    "pc:0x0060D870": {
+      "name": "WeaponStateProp::GetAlternateClipAmmoCount",
+      "by": "the Xbox twin's name, through the Xbox-PC function pairing (reports/pairing_xb_pc.json), Claude for RRutherrfordd, 2026-12-08",
+      "why": "Paired with xb:0x001F2BD0 by shape (the same instructions, addresses apart), named there: The handler of the script command WeaponStateProp::GetAlternateClipAmmoCount (0x001EEA60) is only `mov ecx,[esp+4]; jmp` to this function: the class's own function of that name."
+    },
+    "pc:0x0060F3C0": {
+      "name": "WeaponStateProp::GetTotalAmmoCount",
+      "by": "the Xbox twin's name, through the Xbox-PC function pairing (reports/pairing_xb_pc.json), Claude for RRutherrfordd, 2026-12-08",
+      "why": "Paired with xb:0x001F49F0 by shape (the same instructions, addresses apart), named there: The handler of the script command WeaponStateProp::GetTotalAmmoCount (0x001EE9D0) is only `mov ecx,[esp+4]; jmp` to this function: the class's own function of that name."
+    },
+    "pc:0x006312E0": {
+      "name": "RoomTriggerObject::SetCollisionEnabled",
+      "by": "the Xbox twin's name, through the Xbox-PC function pairing (reports/pairing_xb_pc.json), Claude for RRutherrfordd, 2026-12-08",
+      "why": "Paired with xb:0x002127B0 by shape (the same instructions, addresses apart), named there: The start-up code at 0x00212A44 registers this function as the typed script command RoomTriggerObject::SetCollisionEnabled; the binding object's own class name gives its signature: void RoomTriggerObject::SetCollisionEnabled(bool). Also registered as VisibilityTriggerObject::SetCollisionEnabled."
+    },
+    "pc:0x00631C70": {
+      "name": "TriggerVolumeObject::SetTriggerEnabled",
+      "by": "the Xbox twin's name, through the Xbox-PC function pairing (reports/pairing_xb_pc.json), Claude for RRutherrfordd, 2026-12-08",
+      "why": "Paired with xb:0x00212EC0 by shape (the same instructions, addresses apart), named there: The start-up code at 0x00212DDA registers this function as the typed script command TriggerVolumeObject::SetTriggerEnabled; the binding object's own class name gives its signature: void TriggerVolumeObject::SetTriggerEnabled(bool)."
+    },
+    "pc:0x00634E10": {
+      "name": "WheeledVehicleObject::OnStateCreated",
+      "by": "the Xbox twin's name, through the Xbox-PC function pairing (reports/pairing_xb_pc.json), Claude for RRutherrfordd, 2026-12-08",
+      "why": "Paired with xb:0x00215CD0 by shape (the same instructions, addresses apart), named there: The start-up code at 0x00215DE7 registers this function as the typed script command WheeledVehicleObject::OnStateCreated; the binding object's own class name gives its signature: void WheeledVehicleObject::OnStateCreated(). Also registered as VehicleObject::OnStateCreated, TrafficCar::OnStateCreated"
+    },
+    "pc:0x00636970": {
+      "name": "VehicleObject::SetDoorClosed",
+      "by": "the Xbox twin's name, through the Xbox-PC function pairing (reports/pairing_xb_pc.json), Claude for RRutherrfordd, 2026-12-08",
+      "why": "Paired with xb:0x00217630 by shape (the same instructions, addresses apart), named there: The start-up code at 0x00216EA3 registers this function as the typed script command VehicleObject::SetDoorClosed; the binding object's own class name gives its signature: void VehicleObject::SetDoorClosed(int)."
+    },
+    "pc:0x006369B0": {
+      "name": "VehicleObject::SetDrugs",
+      "by": "the Xbox twin's name, through the Xbox-PC function pairing (reports/pairing_xb_pc.json), Claude for RRutherrfordd, 2026-12-08",
+      "why": "Paired with xb:0x00217670 by shape (the same instructions, addresses apart), named there: The start-up code at 0x00216F53 registers this function as the typed script command VehicleObject::SetDrugs; the binding object's own class name gives its signature: void VehicleObject::SetDrugs(int)."
+    },
+    "pc:0x00638240": {
+      "name": "VehicleObject::CallScriptOnCharacters",
+      "by": "the Xbox twin's name, through the Xbox-PC function pairing (reports/pairing_xb_pc.json), Claude for RRutherrfordd, 2026-12-08",
+      "why": "Paired with xb:0x00218F70 by shape (the same instructions, addresses apart), named there: The start-up code at 0x00216DAF registers this function as the typed script command VehicleObject::CallScriptOnCharacters; the binding object's own class name gives its signature: void VehicleObject::CallScriptOnCharacters(const char*)."
+    },
+    "pc:0x006382C0": {
+      "name": "VehicleObject::AddTask",
+      "by": "the Xbox twin's name, through the Xbox-PC function pairing (reports/pairing_xb_pc.json), Claude for RRutherrfordd, 2026-12-08",
+      "why": "Paired with xb:0x00218FF0 by shape (the same instructions, addresses apart), named there: The start-up code at 0x00216D8D registers this function as the typed script command VehicleObject::AddTask; the binding object's own class name gives its signature: void VehicleObject::AddTask(ScriptObject*)."
+    },
+    "pc:0x0063CF40": {
+      "name": "AddressManager::GroupGetCount",
+      "by": "the Xbox twin's name, through the Xbox-PC function pairing (reports/pairing_xb_pc.json), Claude for RRutherrfordd, 2026-12-08",
+      "why": "Paired with xb:0x0021D990 by shape (the same instructions, addresses apart), named there: The start-up code at 0x002227AF registers this function as the typed script command AddressManager::GroupGetCount; the binding object's own class name gives its signature: int AddressManager::GroupGetCount(const char*)."
+    },
+    "pc:0x004F4A80": {
+      "name": "CVM_SetSpawnObjectsEnabled",
+      "by": "the Xbox twin's name, through the Xbox-PC function pairing (reports/pairing_xb_pc.json), Claude for RRutherrfordd, 2026-12-08",
+      "why": "Paired with xb:0x002304D0 by shape (the same instructions, addresses apart), named there: The start-up code at 0x00230D02 registers this function as the typed script command CVM_SetSpawnObjectsEnabled; the binding object's own class name gives its signature: void CVM_SetSpawnObjectsEnabled(bool)."
+    },
+    "pc:0x006EB4B0": {
+      "name": "pure3d::DrawablePose::SetPose",
+      "by": "the Xbox twin's name, through the Xbox-PC function pairing (reports/pairing_xb_pc.json), Claude for RRutherrfordd, 2026-12-08",
+      "why": "Paired with xb:0x00241790 by shape (the same instructions, addresses apart), named there: Hit & Run's 10 July 2003 PS2 prototype has a linker map (SRR2.MAP); its SetPose__13tDrawablePoseP5tPose pairs with the function at 0x000F52F0 of Hit & Run's retail Xbox build by the same slot of the class's table of virtual functions in both builds; its parameter list adds up to the bytes the Xbox f"
+    },
+    "pc:0x006605D0": {
+      "name": "math::Vector::NormalizeSafe",
+      "by": "the Xbox twin's name, through the Xbox-PC function pairing (reports/pairing_xb_pc.json), Claude for RRutherrfordd, 2026-12-08",
+      "why": "Paired with xb:0x00244100 by shape (the same instructions, addresses apart), named there: Normalizes x, y, z and returns the old length, but sets a vector shorter than the threshold at 0x00458248 to zero instead of dividing by almost nothing."
+    },
+    "pc:0x006DC350": {
+      "name": "GetCurrentHeap",
+      "by": "the Xbox twin's name, through the Xbox-PC function pairing (reports/pairing_xb_pc.json), Claude for RRutherrfordd, 2026-12-08",
+      "why": "Paired with xb:0x00244410 by calls (its place among the twins of the functions around it in the calls), named there: Returns the global at 0x00493B54, the heap the game's new allocates from: OperatorNew (0x00027590) passes it to AllocateFromHeap, and SetCurrentHeap (0x00244420) swaps it."
+    },
+    "pc:0x006DC360": {
+      "name": "SetCurrentHeap",
+      "by": "the Xbox twin's name, through the Xbox-PC function pairing (reports/pairing_xb_pc.json), Claude for RRutherrfordd, 2026-12-08",
+      "why": "Paired with xb:0x00244420 by calls (its place among the twins of the functions around it in the calls), named there: Stores its argument in 0x00493B54 (the heap GetCurrentHeap returns and OperatorNew allocates from) and returns the one that was there."
+    },
+    "pc:0x006DC520": {
+      "name": "FreeMemory",
+      "by": "the Xbox twin's name, through the Xbox-PC function pairing (reports/pairing_xb_pc.json), Claude for RRutherrfordd, 2026-12-08",
+      "why": "Paired with xb:0x002445E0 by shape (the same instructions, addresses apart), named there: Finds the heap that owns the block (trying the one it found last, 0x00493B60, first), remembers it, and calls that heap's free on the block."
+    },
+    "pc:0x006DCA60": {
+      "name": "CreateMemoryPool",
+      "by": "the Xbox twin's name, through the Xbox-PC function pairing (reports/pairing_xb_pc.json), Claude for RRutherrfordd, 2026-12-08",
+      "why": "Paired with xb:0x00251B90 by shape (the same instructions, addresses apart), named there: (out, element size, element count, ?, heap, name, ?, ?): allocates 0x38 bytes from the heap (noting it at 0x0045894C), constructs a core::MemoryPool (0x00251A70), sets it up (0x00251930) with the other arguments, calls its first virtual function, and stores it through out. The Namespace, Trigger, Fi"
+    },
+    "pc:0x006891A0": {
+      "name": "pure3d::LightGroup::LightGroup",
+      "by": "the Xbox twin's name, through the Xbox-PC function pairing (reports/pairing_xb_pc.json), Claude for RRutherrfordd, 2026-12-08",
+      "why": "Paired with xb:0x00260300 by shape (the same instructions, addresses apart), named there: It calls pure3d::Entity's constructor (0x242DA0), clears +0x0C..+0x18, stores the vtable 0x3D5DD0, whose type information names pure3d::LightGroup, and returns this with a plain ret: the default constructor. pure3d::LightGroupLoader::vfunc_06 (0x27EFC0) calls it right after operator new."
+    },
+    "pc:0x0068BCF0": {
+      "name": "pure3d::Image8::GetUsedColours",
+      "by": "the Xbox twin's name, through the Xbox-PC function pairing (reports/pairing_xb_pc.json), Claude for RRutherrfordd, 2026-12-08",
+      "why": "Paired with xb:0x00263040 by shape (the same instructions, addresses apart), named there: Hit & Run's 10 July 2003 PS2 prototype has a linker map (SRR2.MAP). Its class tImage8 is this game's pure3d::Image8: after their base class (tImage there with 11 slots, pure3d::Image here with 15), each has 8 slots of its own. Slot 12 of tImage8 is GetUsedColours in that map, which lines up with slo"
+    },
+    "pc:0x00669D70": {
+      "name": "pure3d::FrameController::FrameController",
+      "by": "the Xbox twin's name, through the Xbox-PC function pairing (reports/pairing_xb_pc.json), Claude for RRutherrfordd, 2026-12-08",
+      "why": "Paired with xb:0x002731A0 by shape (the same instructions, addresses apart), named there: It stores the vtable 0x3D72DC, whose type information names pure3d::FrameController, after pure3d::Entity's constructor, and sets its flags at +0x0C/+0x0D to 0 and 1: the default constructor. pure3d::MultiController's constructor (0x272B20) calls it first."
+    },
+    "pc:0x0066A110": {
+      "name": "pure3d::SimpleFrameController::vfunc_24",
+      "by": "the Xbox twin's name, through the Xbox-PC function pairing (reports/pairing_xb_pc.json), Claude for RRutherrfordd, 2026-12-08",
+      "why": "Paired with xb:0x00273540 by shape (the same instructions, addresses apart), named there: Slot 24 of pure3d::SimpleFrameController's vtable (0x3D73C4); ParticleController's slot 24 (0x291DC0) calls it directly as the base-class version."
+    },
+    "pc:0x00699C60": {
+      "name": "pure3d::Glyph::Glyph",
+      "by": "the Xbox twin's name, through the Xbox-PC function pairing (reports/pairing_xb_pc.json), Claude for RRutherrfordd, 2026-12-08",
+      "why": "Paired with xb:0x0027D590 by shape (the same instructions, addresses apart), named there: Careful guess: no RTTI for this record. It is the constructor of the 0x30-byte records of TextureFont's glyph table: TextureFontLoader (0x27E2F0) builds the table with new[] and the vector constructor iterator, which is handed this function; it fills the first 0x14 bytes through 0x2A9270 (a quad, th"
+    },
+    "pc:0x006A1380": {
+      "name": "pure3d::ParticleController::ParticleController",
+      "by": "the Xbox twin's name, through the Xbox-PC function pairing (reports/pairing_xb_pc.json), Claude for RRutherrfordd, 2026-12-08",
+      "why": "Paired with xb:0x00291E80 by shape (the same instructions, addresses apart), named there: It calls SimpleFrameController's constructor (0x273350), stores pure3d::ParticleController's vtable 0x3D89F4, sets its defaults (flag, 100.0, 30.0, an empty system list), calls its own slot 25 and returns this with a plain ret: the default constructor."
+    },
+    "pc:0x006AA0B0": {
+      "name": "pure3d::ImageConverter::UpdateSurface",
+      "by": "the Xbox twin's name, through the Xbox-PC function pairing (reports/pairing_xb_pc.json), Claude for RRutherrfordd, 2026-12-08",
+      "why": "Paired with xb:0x00298F40 by text (the same strings), named there: The only function that uses the message \"ImageConverter::UpdateSurface():  Pixel format for texture is not s...\" (it hands it to a logging call), so the message names the function it is in. The game's class information already puts this function in pure3d::ImageConverter's table."
+    },
+    "pc:0x006AA140": {
+      "name": "pure3d::ImageConverter::UpdateVolumeTexture",
+      "by": "the Xbox twin's name, through the Xbox-PC function pairing (reports/pairing_xb_pc.json), Claude for RRutherrfordd, 2026-12-08",
+      "why": "Paired with xb:0x00298FD0 by text (the same strings), named there: Hit & Run's 10 July 2003 PS2 prototype has a linker map (SRR2.MAP). Its class tImageConverter is this game's pure3d::ImageConverter: both tables of virtual functions have 9 slots. Slot 6 of tImageConverter is UpdateVolumeTexture in that map, which lines up with slot 6 here."
+    },
+    "pc:0x006BF3A0": {
+      "name": "png_get_uint_32",
+      "by": "the Xbox twin's name, through the Xbox-PC function pairing (reports/pairing_xb_pc.json), Claude for RRutherrfordd, 2026-12-08",
+      "why": "Paired with xb:0x002C8590 by shape (the same instructions, addresses apart), named there: The same 35 bytes as png_get_uint_32 in that build (the symcov report compares code with the addresses masked), and the report names no other function for this code; the code around it is libpng (the program holds its version string)."
+    },
+    "pc:0x006C1590": {
+      "name": "png_handle_sPLT",
+      "by": "the Xbox twin's name, through the Xbox-PC function pairing (reports/pairing_xb_pc.json), Claude for RRutherrfordd, 2026-12-08",
+      "why": "Paired with xb:0x002CA770 by shape (the same instructions, addresses apart), named there: libpng 1.2.8 functions whose compiled bytes equal the game's call this address where the published source calls png_handle_sPLT."
     }
   },
   "members": {
