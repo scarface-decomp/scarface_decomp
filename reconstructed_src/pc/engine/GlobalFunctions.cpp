@@ -80970,7 +80970,7 @@ PauseManager::~PauseManager()
 }
 
 // ============================================================================
-// [VERIFIED] sub_004F0780 = Class_sub_004F0780::Class_sub_004F0780 (0x004F0780, 115 B)
+// [VERIFIED] sub_004F0780 = PauseManager::PauseManager (0x004F0780, 115 B)
 // By: RRutherrfordd (Founder) | Flags: /O2 /Ot /Oy /G6 /Gd /GR /EHsc /Zp4 | 1 external relocation(s) unchecked
 // ============================================================================
 // sub_004F0780 - PC constructor (Xbox counterpart 0x0022C280).
@@ -134716,7 +134716,7 @@ L_27:
 }
 
 // ============================================================================
-// [VERIFIED] sub_0059C400 = Class_sub_0059C400::Class_sub_0059C400 (0x0059C400, 95 B)
+// [VERIFIED] sub_0059C400 = FireTemplate::FireTemplate (0x0059C400, 95 B)
 // By: RRutherrfordd (Founder) | Cleaned up by: RRutherrfordd (Founder) | Flags: /O2 /Ot /Oy /G6 /Gd /GR /EHsc /Zp4 | 3 external relocation(s) unchecked
 // ============================================================================
 // sub_0059C400 (PC 0x0059C400, 95 bytes)
@@ -197562,7 +197562,7 @@ void Class_006524E0::sub_006524E0(int value)
 }
 
 // ============================================================================
-// [VERIFIED] sub_00652650 = sim::PhysicsJoint::SetParentObject (0x00652650, 15 B)
+// [VERIFIED] sub_00652650 = pure3d::d3dSimpleShader::SetBlendMode (0x00652650, 15 B)
 // By: NoahBPeterson | Flags: /O2 /Ot /Oy /G6 /Gd /GR /EHsc /Zp4
 // ============================================================================
 // Same machine code as sub_0025D8F0 (Proto 0x0025D8F0), which was matched first;
@@ -200434,7 +200434,7 @@ Class_00668410* Class_00668410::sub_00668410(int a1)
 }
 
 // ============================================================================
-// [VERIFIED] sub_006684D0 = tAnimatedObjectFrameController::Clone (0x006684D0, 31 B)
+// [VERIFIED] sub_006684D0 = CreatePose (0x006684D0, 31 B)
 // By: RRutherrfordd (Founder) | Flags: /O2 /Ot /Oy /G6 /Gd /GR /EHsc /Zp4
 // ============================================================================
 // verify: python portal/verify.py reports/to_submit/pc_006684D0.cpp --va 0x006684D0 --bin pc --match 'sub_006684D0'
@@ -200552,7 +200552,7 @@ L_36:
 }
 
 // ============================================================================
-// [VERIFIED] sub_00668900 (0x00668900, 30 B)
+// [VERIFIED] sub_00668900 = pure3d::SkeletonLoader::SkeletonLoader (0x00668900, 30 B)
 // By: RRutherrfordd (Founder) | Flags: /O2 /Ot /Oy /G6 /Gd /GR /EHsc /Zp4
 // ============================================================================
 // verify: python portal/verify.py reports/to_submit/pc_00668900.cpp --va 0x00668900 --bin pc --match 'sub_00668900'
@@ -204116,7 +204116,7 @@ int Class_0067E810::sub_0067E810()
 }
 
 // ============================================================================
-// [VERIFIED] sub_0067E920 = Class_0067E920::Class_0067E920 (0x0067E920, 501 B)
+// [VERIFIED] sub_0067E920 = pure3d::Shader::Shader (0x0067E920, 501 B)
 // By: RRutherrfordd (Founder) | Flags: /O2 /Ot /Oy /G7 /Gd /GR /EHsc /Zp4 | 1 external relocation(s) unchecked
 // ============================================================================
 // sub_0067E920 (PC 0x0067E920, 501 bytes)
@@ -204563,7 +204563,7 @@ Class_00680700* Class_00680700::sub_00680700()
 }
 
 // ============================================================================
-// [VERIFIED] sub_00680770 (0x00680770, 233 B)
+// [VERIFIED] sub_00680770 = pure3d::ShadowMeshImpl::ShadowMeshImpl (0x00680770, 233 B)
 // By: NoahBPeterson | Flags: /O2 /Ot /Oy /G6 /Gd /GR /EHsc /Zp4
 // ============================================================================
 // Same machine code as sub_00213E70 (Proto 0x00213E70), which was matched first;
@@ -204755,7 +204755,7 @@ extern "C" void __fastcall sub_00680F00(char* value, int unused, int obj)
 }
 
 // ============================================================================
-// [VERIFIED] sub_00680F30 (0x00680F30, 27 B)
+// [VERIFIED] sub_00680F30 = pure3d::ShadowMeshLoader::ShadowMeshLoader (0x00680F30, 27 B)
 // By: NoahBPeterson | Flags: /O2 /Ot /Oy /G6 /Gd /GR /EHsc /Zp4
 // ============================================================================
 // Same machine code as sub_00214630 (Proto 0x00214630), which was matched first;
@@ -204879,7 +204879,7 @@ void __stdcall sub_006838D0(int a1, int a2)
 }
 
 // ============================================================================
-// [VERIFIED] sub_00683B70 (0x00683B70, 48 B)
+// [VERIFIED] sub_00683B70 = pure3d::DrawableContainer::DrawableContainer (0x00683B70, 48 B)
 // By: NoahBPeterson | Flags: /O2 /Ot /Oy /G6 /Gd /GR /EHsc /Zp4
 // ============================================================================
 // Same machine code as sub_00217060 (Proto 0x00217060), which was matched first;
@@ -205277,7 +205277,7 @@ int __cdecl sub_00686630(int a1)
 }
 
 // ============================================================================
-// [VERIFIED] sub_00686640 (0x00686640, 95 B)
+// [VERIFIED] sub_00686640 = pure3d::ParticleEmitter::ParticleEmitter (0x00686640, 95 B)
 // By: RRutherrfordd (Founder) | Flags: /O2 /Ot /Oy /G6 /Gd /GR /EHsc /Zp4
 // ============================================================================
 // verify: python portal/verify.py reports/to_submit/pc_00686640.cpp --va 0x00686640 --bin pc --match 'sub_00686640'
@@ -206659,7 +206659,7 @@ tImageHandler* tImageFactory::FindHandler(tImageHandler::Format format)
 }
 
 // ============================================================================
-// [VERIFIED] sub_0068B580 (0x0068B580, 52 B)
+// [VERIFIED] sub_0068B580 = pure3d::ImageHandler::ImageHandler (0x0068B580, 52 B)
 // By: RRutherrfordd (Founder) | Flags: /O2 /Ot /Oy /G6 /Gd /GR /EHsc /Zp4
 // What it does: Sets up the object: clears its members, stores the default and reads two values from the global device.
 // ============================================================================
@@ -206958,7 +206958,7 @@ Class_0068DA00* Class_0068DA00::sub_0068DA00()
 }
 
 // ============================================================================
-// [VERIFIED] sub_0068E6F0 (0x0068E6F0, 138 B)
+// [VERIFIED] sub_0068E6F0 = pure3d::SpriteLoader::SpriteLoader (0x0068E6F0, 138 B)
 // By: RRutherrfordd (Founder) | Flags: /O2 /Ot /Oy /G6 /Gd /GR /Zp4
 // What it does: Sets up a sprite loader for chunk 0x19005: two flags cleared, a new image converter, its own image loader (kept with a reference) and a new helper.
 // ============================================================================
@@ -208276,7 +208276,7 @@ Class_0069BC50* Class_0069BC50::sub_0069BC50()
 }
 
 // ============================================================================
-// [VERIFIED] sub_0069C4E0 (0x0069C4E0, 105 B)
+// [VERIFIED] sub_0069C4E0 = pure3d::TextureLoader::TextureLoader (0x0069C4E0, 105 B)
 // By: RRutherrfordd (Founder) | Flags: /O2 /Ot /Oy /G6 /Gd /GR /Zp4
 // What it does: Sets up a texture loader: registered for chunk 0x19000, with a new 0xA4-byte helper object and a new 4-byte one of its own.
 // ============================================================================
@@ -209769,7 +209769,7 @@ void Class_006A4980::sub_006A4980()
 }
 
 // ============================================================================
-// [VERIFIED] sub_006A4990 (0x006A4990, 58 B)
+// [VERIFIED] sub_006A4990 = pure3d::PrimGroupLoader::PrimGroupLoader (0x006A4990, 58 B)
 // By: RRutherrfordd (Founder) | Flags: /O2 /Ot /Oy /G6 /Gd /GR /EHsc /Zp4 | 1 external relocation(s) unchecked
 // What it does: Sets up a primitive-group loader: no shader yet, its counts and flags cleared, two of its fields set to all bits.
 // ============================================================================
@@ -210883,7 +210883,7 @@ Class_006AF480* Class_006AF480::sub_006AF480(int a1)
 }
 
 // ============================================================================
-// [VERIFIED] sub_006B7400 (0x006B7400, 89 B)
+// [VERIFIED] sub_006B7400 = pure3d::VertexList::VertexList (0x006B7400, 89 B)
 // By: NoahBPeterson | Flags: /O2 /Ot /Oy /G6 /Gd /GR /EHsc /Zp4
 // ============================================================================
 // Same machine code as sub_00279DC0 (Proto 0x00279DC0), which was matched first;
@@ -224269,7 +224269,7 @@ Class_006EAE70* Class_006EAE70::sub_006EAE70(int a1, int a2, int a3)
 }
 
 // ============================================================================
-// [VERIFIED] sub_006EAEE0 (0x006EAEE0, 103 B)
+// [VERIFIED] sub_006EAEE0 = content::LoadStream::LoadStream (0x006EAEE0, 103 B)
 // By: RRutherrfordd (Founder) | Flags: /O2 /Ot /Oy /G7 /Gd /GR /EHsc /Zp4
 // ============================================================================
 // bin: pc
@@ -225303,7 +225303,7 @@ void __cdecl sub_006EC630(int a1)
 }
 
 // ============================================================================
-// [VERIFIED] sub_006EC650 (0x006EC650, 25 B)
+// [VERIFIED] sub_006EC650 = om::EntityLoader::EntityLoader (0x006EC650, 25 B)
 // By: NoahBPeterson | Flags: /O2 /Ot /Oy /G6 /Gd /GR /EHsc /Zp4
 // ============================================================================
 // Same machine code as sub_00291400 (Proto 0x00291400), which was matched first;
@@ -232115,7 +232115,7 @@ Class_00703560* Class_00703560::sub_00703560(int a1)
 }
 
 // ============================================================================
-// [VERIFIED] sub_00703F80 (0x00703F80, 77 B)
+// [VERIFIED] sub_00703F80 = pure3d::d3dPrimBuffer::d3dPrimBuffer (0x00703F80, 77 B)
 // By: RRutherrfordd (Founder) | Flags: /O2 /Ot /Oy /G6 /Gd /GR /EHsc /Zp4
 // ============================================================================
 // bin: pc
@@ -232177,7 +232177,7 @@ Class_00703F80* Class_00703F80::sub_00703F80(int a1)
 }
 
 // ============================================================================
-// [VERIFIED] sub_007044D0 = AllocPointSpriteShader (0x007044D0, 33 B)
+// [VERIFIED] sub_007044D0 (0x007044D0, 33 B)
 // By: RRutherrfordd (Founder) | Flags: /O2 /Ot /Oy /G6 /Gd /GR /Zp4
 // What it does: Shader factory: allocates 0x80 bytes with operator new and builds the shader there with constructor 0x007048E0 for the context; null if out of memory.
 // ============================================================================
@@ -232282,7 +232282,7 @@ pure3d::pddiBaseShader* sub_00704530(pure3d::pddiRenderContext* context, const c
 }
 
 // ============================================================================
-// [VERIFIED] sub_00704560 = AllocProjectedTextureShader (0x00704560, 33 B)
+// [VERIFIED] sub_00704560 (0x00704560, 33 B)
 // By: RRutherrfordd (Founder) | Flags: /O2 /Ot /Oy /G6 /Gd /GR /Zp4
 // What it does: Shader factory: allocates 0xA4 bytes with operator new and builds the shader there with constructor 0x007050F0 for the context; null if out of memory.
 // ============================================================================
@@ -232667,7 +232667,7 @@ pure3d::pddiBaseShader* sub_00704740(pure3d::pddiRenderContext* context, const c
 }
 
 // ============================================================================
-// [VERIFIED] sub_007048E0 = pure3d::d3dPointSpriteShader::d3dPointSpriteShader (0x007048E0, 50 B)
+// [VERIFIED] sub_007048E0 = pure3d::d3dErrorShader::d3dErrorShader (0x007048E0, 50 B)
 // By: NoahBPeterson | Flags: /O2 /Ot /Oy /G6 /Gd /GR /EHsc /Zp4
 // ============================================================================
 // Same machine code as sub_002856B0 (Proto 0x002856B0), which was matched first;
@@ -232803,7 +232803,7 @@ int Class_00704A10::sub_00704A10(int a1)
 }
 
 // ============================================================================
-// [VERIFIED] sub_00704BE0 (0x00704BE0, 49 B)
+// [VERIFIED] sub_00704BE0 = pure3d::d3dReflShader::d3dReflShader (0x00704BE0, 49 B)
 // By: NoahBPeterson | Flags: /O2 /Ot /Oy /G6 /Gd /GR /EHsc /Zp4
 // ============================================================================
 // Same machine code as sub_00285AD0 (Proto 0x00285AD0), which was matched first;
@@ -233265,7 +233265,7 @@ extern "C" void __fastcall sub_00708EC0(char* value, int unused, int obj)
 }
 
 // ============================================================================
-// [VERIFIED] sub_00709030 (0x00709030, 44 B)
+// [VERIFIED] sub_00709030 = pure3d::d3dShadowShader::d3dShadowShader (0x00709030, 44 B)
 // By: NoahBPeterson | Flags: /O2 /Ot /Oy /G6 /Gd /GR /EHsc /Zp4
 // ============================================================================
 // Same machine code as sub_002875F0 (Proto 0x002875F0), which was matched first;
@@ -233297,7 +233297,7 @@ Class_00709030* Class_00709030::sub_00709030(int a1)
 }
 
 // ============================================================================
-// [VERIFIED] sub_00709350 (0x00709350, 25 B)
+// [VERIFIED] sub_00709350 = pure3d::d3dDecalShader::d3dDecalShader (0x00709350, 25 B)
 // By: NoahBPeterson | Flags: /O2 /Ot /Oy /G6 /Gd /GR /EHsc /Zp4
 // ============================================================================
 // Same machine code as sub_0020DAB0 (Proto 0x0020DAB0), which was matched first;

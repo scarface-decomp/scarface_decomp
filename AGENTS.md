@@ -70,8 +70,9 @@ the work that needs neither: **writing descriptions** (below).
   `/arch:SSE`, or `/TC` for a public C library). `keep` writes both into the file's `// verify:` line, and recording uses them.
 - `packet` prints `hint:` lines when the function's own instructions say how its source was written
   (an 8-byte-aligned local, double `sqrt()` next to SSE code); `docs/METHODOLOGY.md` section 5 explains them.
-- `packet` prints a `lead:` line when published research ties an Xbox function with no class of its own to one
-  (`reports/class_hints_xb.json`, from scarface-p3d's coverage table through the PC game's twin). It says how
+- `packet` prints a `lead:` line when published research ties a function with no class of its own to one
+  (`reports/class_hints_pc.json` for 11,237 PC functions, straight from scarface-p3d's coverage table;
+  `reports/class_hints_xb.json` for the archived Xbox ones, through the PC twin). It says how
   the tie was made. "Everything that calls it is a method of that class" often means a helper, not a member:
   check a lead against the code before you use it.
 - A second `lead:` line says what ThirteenAG's Scarface Fusion Fix (MIT) does with the function, where it

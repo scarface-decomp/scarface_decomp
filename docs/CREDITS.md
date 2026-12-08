@@ -120,7 +120,11 @@ authors are credited in the commit history. Thank you.
 * From the same research, since 25 November 2026: its list of the PC game's functions (`re/idb_funcs.txt`) and
   its table of which class each belongs to (`re/coverage_funcs.txt`). The list is how the whole PC game was
   paired with the Xbox one (`reports/pairing_xb_pc_study.json`, 6,069 pairs), and the table gives 1,943 Xbox
-  functions that had no class a lead to one (`reports/class_hints_xb.json`). Where the project already knew
+  functions that had no class a lead to one (`reports/class_hints_xb.json`); since 8 December 2026 the same table
+  gives 11,237 PC functions with no class a lead (`reports/class_hints_pc.json`), and its hand-given names gave
+  149 PC constructors and virtual functions a name, each with its class checked against the game's run-time type
+  information (`reports/names.json`, `by` naming scarface-p3d), and an audit against that type information corrected
+  nine earlier names and withdrew three (most of them `hnr-src-2003` names from masked-address matches). Where the project already knew
   the class, the table's virtual-table attributions agreed for 1,312 of 1,509 pairs. No name was taken.
 * The fonts of the website and the portal: [Anton](https://github.com/googlefonts/AntonFont) (The Anton
   Project Authors), [Josefin Sans](https://github.com/ThomasJockin/JosefinSansFont-master) (The Josefin
