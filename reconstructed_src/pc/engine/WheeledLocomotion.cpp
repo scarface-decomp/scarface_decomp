@@ -1,13 +1,71 @@
 // ============================================================================
-// SCARFACE: THE WORLD IS YOURS — Retail PC Scarface.exe v1.00.2, engine/WheeledLocomotion.cpp (5 verified)
+// SCARFACE: THE WORLD IS YOURS — Retail PC Scarface.exe v1.00.2, engine/WheeledLocomotion.cpp (7 verified)
 // GENERATED from reports/verified_registry.json by portal/tools/registry_outputs.py. Do not edit.
-// PROGRESS: 5 of 9 functions matched (55.56%). NOT COMPLETE YET.
-// The 4 still to do are listed in their place in Original_Binary_Order_PC_1002.cpp as "// [TODO] address name (size)"
+// PROGRESS: 7 of 9 functions matched (77.78%). NOT COMPLETE YET.
+// The 2 still to do are listed in their place in Original_Binary_Order_PC_1002.cpp as "// [TODO] address name (size)"
 // lines, so you can see what is missing and where; matched ones are the C++ itself.
 // Every [VERIFIED] block compiled byte-for-byte with Microsoft (R) 32-bit C/C++ Optimizing Compiler Version 13.10.3052 for 80x86.
 // Blocks marked 'excerpt' are cut from the named source file and are built from that file;
 // every other block compiles on its own. The file as a whole is not one translation unit.
 // ============================================================================
+
+// ============================================================================
+// [VERIFIED] WheeledLocomotion::vfunc_04 (0x004C34B0, 87 B)
+// By: dnb4ever | Flags: /O2 /Ot /Oy /G7 /Gd /GR /EHsc /Zp4
+// What it does: Resets this object by cleaning up its sub-objects and each element in its list, then clearing its state.
+// ============================================================================
+// bin: pc
+// va: 0x004C34B0
+// what: Resets this object by cleaning up its sub-objects and each element in its list, then clearing its state.
+// tool: claude-haiku
+struct Self0
+{
+    void sub_005E1BB0();
+};
+
+struct AObj
+{
+    void sub_004D0B60(int a);
+};
+
+struct BObj
+{
+    void sub_004E5CC0();
+};
+
+struct Elem
+{
+    void sub_004E3360();
+};
+
+class Class_004C34B0
+{
+public:
+    void sub_004C34B0();
+    char m_pad00[4];
+    AObj* m_Field04;
+    BObj* m_Field08;
+    int m_Field0C;
+    char* m_Field10;
+    float m_Field14;
+    unsigned char m_Field18;
+};
+
+void Class_004C34B0::sub_004C34B0()
+{
+    ((Self0*)this)->sub_005E1BB0();
+    if (m_Field04) {
+        m_Field04->sub_004D0B60(0);
+    }
+    if (m_Field08) {
+        m_Field08->sub_004E5CC0();
+    }
+    for (int i = 0; i < m_Field0C; i++) {
+        ((Elem*)(m_Field10 + i * 0x224))->sub_004E3360();
+    }
+    m_Field18 = 0;
+    m_Field14 = -1.0f;
+}
 
 // ============================================================================
 // [VERIFIED] WheeledLocomotion::vfunc_02 (0x004C3510, 76 B)
@@ -192,6 +250,30 @@ void WheeledLocomotion::vfunc_07(int a1)
             r_edi += 1;
             r_ebx += 548;
         } while (r_edi < m_Field0C);
+    }
+}
+
+// ============================================================================
+// [VERIFIED] WheeledLocomotion::vfunc_08 (0x004C3880, 44 B)
+// By: dnb4ever | Flags: /O2 /Ot /Oy /G7 /Gd /GR /EHsc /Zp4
+// What it does: Runs a per-element update on every entry in this object's list.
+// ============================================================================
+// bin: pc
+// va: 0x004C3880
+// what: Runs a per-element update on every entry in this object's list.
+// tool: claude-haiku
+extern "C" void __fastcall sub_004E39D0(void* p);
+
+extern "C" void __fastcall sub_004C3880(char* self)
+{
+    int i = 0;
+    if (*(int*)(self + 0xc) > 0) {
+        int b = 0;
+        do {
+            sub_004E39D0(*(char**)(self + 0x10) + b);
+            i++;
+            b += 0x224;
+        } while (i < *(int*)(self + 0xc));
     }
 }
 

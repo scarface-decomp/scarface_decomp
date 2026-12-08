@@ -1,8 +1,8 @@
 // ============================================================================
-// SCARFACE: THE WORLD IS YOURS — Retail PC Scarface.exe v1.00.2, engine/AddressSpawnObject.cpp (6 verified)
+// SCARFACE: THE WORLD IS YOURS — Retail PC Scarface.exe v1.00.2, engine/AddressSpawnObject.cpp (8 verified)
 // GENERATED from reports/verified_registry.json by portal/tools/registry_outputs.py. Do not edit.
-// PROGRESS: 6 of 18 functions matched (33.33%). NOT COMPLETE YET.
-// The 12 still to do are listed in their place in Original_Binary_Order_PC_1002.cpp as "// [TODO] address name (size)"
+// PROGRESS: 8 of 18 functions matched (44.44%). NOT COMPLETE YET.
+// The 10 still to do are listed in their place in Original_Binary_Order_PC_1002.cpp as "// [TODO] address name (size)"
 // lines, so you can see what is missing and where; matched ones are the C++ itself.
 // Every [VERIFIED] block compiled byte-for-byte with Microsoft (R) 32-bit C/C++ Optimizing Compiler Version 13.10.3052 for 80x86.
 // Blocks marked 'excerpt' are cut from the named source file and are built from that file;
@@ -59,6 +59,30 @@ AddressSpawnObject* AddressSpawnObject::vfunc_01(int a1)
         sub_0043CE70((int)this);
     }
     return this;
+}
+
+// ============================================================================
+// [VERIFIED] AddressSpawnObject::vfunc_51 (0x005F1EC0, 36 B)
+// By: dnb4ever | Flags: /O2 /Ot /Oy /G6 /Gd /GR /EHsc /Zp4
+// What it does: Returns whether a stored squared value is less than a second squared value.
+// ============================================================================
+// bin: pc
+// va: 0x005F1EC0
+// what: Returns whether a stored squared value is less than a second squared value.
+// tool: claude-haiku
+class Class_005F1EC0
+{
+public:
+    int sub_005F1EC0();
+    char m_pad00[0xE0];
+    float m_FieldE0; // +0xE0
+    char m_padE4[0x134];
+    float m_Field218; // +0x218
+};
+
+int Class_005F1EC0::sub_005F1EC0()
+{
+    return m_Field218 < m_FieldE0 * m_FieldE0;
 }
 
 // ============================================================================
@@ -216,6 +240,28 @@ void AddressSpawnObject::vfunc_13()
     if (m_FieldD8) {
         m_FieldD8 = sub_007027CC(sub_004447B0(t4), 0, (int)DAT_007B8C70, (int)DAT_007DB4E4, 0);
     }
+}
+
+// ============================================================================
+// [VERIFIED] AddressSpawnObject::vfunc_37 (0x005FB6E0, 30 B)
+// By: dnb4ever | Flags: /O2 /Ot /Oy /G7 /Gd /GR /EHsc /Zp4
+// What it does: Probably refreshes a stored byte setting by passing it through a helper together with a fixed global value.
+// ============================================================================
+// bin: pc
+// va: 0x005FB6E0
+// what: Probably refreshes a stored byte setting by passing it through a helper together with a fixed global value.
+// tool: claude-haiku
+extern "C" char DAT_00831664[];
+extern "C" unsigned char __stdcall sub_005FB120(char* a, unsigned char b, int c);
+
+struct Self {
+    char p00[0xe8];
+    unsigned char mE8;
+};
+
+extern "C" void __fastcall sub_005FB6E0(Self* self, int unused)
+{
+    self->mE8 = sub_005FB120(DAT_00831664, self->mE8, 1);
 }
 
 // ============================================================================

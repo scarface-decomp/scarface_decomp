@@ -1,8 +1,8 @@
 // ============================================================================
-// SCARFACE: THE WORLD IS YOURS — Retail PC Scarface.exe v1.00.2, engine/GlanceAbsentMindedly.cpp (2 verified)
+// SCARFACE: THE WORLD IS YOURS — Retail PC Scarface.exe v1.00.2, engine/GlanceAbsentMindedly.cpp (3 verified)
 // GENERATED from reports/verified_registry.json by portal/tools/registry_outputs.py. Do not edit.
-// PROGRESS: 2 of 4 functions matched (50.00%). NOT COMPLETE YET.
-// The 2 still to do are listed in their place in Original_Binary_Order_PC_1002.cpp as "// [TODO] address name (size)"
+// PROGRESS: 3 of 4 functions matched (75.00%). NOT COMPLETE YET.
+// The 1 still to do are listed in their place in Original_Binary_Order_PC_1002.cpp as "// [TODO] address name (size)"
 // lines, so you can see what is missing and where; matched ones are the C++ itself.
 // Every [VERIFIED] block compiled byte-for-byte with Microsoft (R) 32-bit C/C++ Optimizing Compiler Version 13.10.3052 for 80x86.
 // Blocks marked 'excerpt' are cut from the named source file and are built from that file;
@@ -62,5 +62,35 @@ extern "C" void __fastcall sub_004F89A0(char* value, int unused, int obj)
     int v_l36[9];
     ((C_0051eb30*)obj)->sub_0051EB30((unsigned int)0, (unsigned int)(int)sub_00571270((int)&v_l36, (int)value + 20, (float)(double)((C_005709d0*)(int)value)->sub_005709D0()));
     return;
+}
+
+// ============================================================================
+// [VERIFIED] GlanceAbsentMindedly::vfunc_03 (0x004F8FC0, 32 B)
+// By: dnb4ever | Flags: /O2 /Ot /Oy /G6 /Gd /GR /EHsc /Zp4
+// What it does: Passes a value computed from two fixed numbers to a member routine.
+// ============================================================================
+// bin: pc
+// va: 0x004F8FC0
+// what: Passes a value computed from two fixed numbers to a member routine.
+// tool: claude-haiku
+extern "C" int __cdecl sub_00401330(int, int);
+
+class Inner_004F8FC0
+{
+public:
+    void sub_00401200(int);
+};
+
+class Class_004F8FC0
+{
+public:
+    void sub_004F8FC0();
+    char m_pad00[0x8];
+    Inner_004F8FC0 m_Field08; // +0x08
+};
+
+void Class_004F8FC0::sub_004F8FC0()
+{
+    m_Field08.sub_00401200(sub_00401330(7000, 14000));
 }
 

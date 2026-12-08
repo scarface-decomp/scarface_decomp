@@ -1,8 +1,8 @@
 // ============================================================================
-// SCARFACE: THE WORLD IS YOURS — Retail PC Scarface.exe v1.00.2, pure3d/CharacterAnimationLayer.cpp (5 verified)
+// SCARFACE: THE WORLD IS YOURS — Retail PC Scarface.exe v1.00.2, pure3d/CharacterAnimationLayer.cpp (6 verified)
 // GENERATED from reports/verified_registry.json by portal/tools/registry_outputs.py. Do not edit.
-// PROGRESS: 5 of 9 functions matched (55.56%). NOT COMPLETE YET.
-// The 4 still to do are listed in their place in Original_Binary_Order_PC_1002.cpp as "// [TODO] address name (size)"
+// PROGRESS: 6 of 9 functions matched (66.67%). NOT COMPLETE YET.
+// The 3 still to do are listed in their place in Original_Binary_Order_PC_1002.cpp as "// [TODO] address name (size)"
 // lines, so you can see what is missing and where; matched ones are the C++ itself.
 // Every [VERIFIED] block compiled byte-for-byte with Microsoft (R) 32-bit C/C++ Optimizing Compiler Version 13.10.3052 for 80x86.
 // Blocks marked 'excerpt' are cut from the named source file and are built from that file;
@@ -52,6 +52,53 @@ CharacterAnimationLayer* CharacterAnimationLayer::vfunc_03(int a1)
     return this;
 }
 
+}
+
+// ============================================================================
+// [VERIFIED] pure3d::CharacterAnimationLayer::vfunc_04 (0x0066BE00, 9 B)
+// By: dnb4ever | Flags: /O2 /Ot /Oy /G6 /Gd /GR /EHsc /Zp4
+// What it does: Forwards the call to a virtual method on an embedded member.
+// ============================================================================
+// bin: pc
+// va: 0x0066BE00
+// what: Forwards the call to a virtual method on an embedded member.
+// tool: x86-msvc71-r001 (fine-tuned local model)
+// Same machine code as sub_00245B50 (Proto 0x00245B50), which was matched first;
+// its addresses and names were swapped for this function's.
+// sub_0066BE00 (Proto 0x0066BE00, 9 bytes)
+// Starter code written from the disassembly. Names and types are guesses; rename and
+// retype them as you work it out. Calls and globals already use their real addresses.
+
+struct Field28
+{
+    virtual void vfunc_00();
+    virtual void vfunc_01();
+    virtual void vfunc_02();
+    virtual void vfunc_03();
+    virtual void vfunc_04();
+    virtual void vfunc_05();
+    virtual void vfunc_06();
+    virtual void vfunc_07();
+    virtual void vfunc_08();
+    virtual void vfunc_09();
+    virtual void vfunc_10();
+    virtual void vfunc_11();
+    virtual void vfunc_12();
+    virtual void vfunc_13();
+    virtual void vfunc_14();
+};
+
+class Class_0066BE00
+{
+public:
+    void sub_0066BE00();
+    char m_pad00[0x28];
+    Field28 m_Field28; // +0x28
+};
+
+void Class_0066BE00::sub_0066BE00()
+{
+    m_Field28.vfunc_14();
 }
 
 // ============================================================================

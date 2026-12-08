@@ -1,13 +1,88 @@
 // ============================================================================
-// SCARFACE: THE WORLD IS YOURS — Retail PC Scarface.exe v1.00.2, engine/AITask_PedTraffic.cpp (2 verified)
+// SCARFACE: THE WORLD IS YOURS — Retail PC Scarface.exe v1.00.2, engine/AITask_PedTraffic.cpp (4 verified)
 // GENERATED from reports/verified_registry.json by portal/tools/registry_outputs.py. Do not edit.
-// PROGRESS: 2 of 6 functions matched (33.33%). NOT COMPLETE YET.
-// The 4 still to do are listed in their place in Original_Binary_Order_PC_1002.cpp as "// [TODO] address name (size)"
+// PROGRESS: 4 of 6 functions matched (66.67%). NOT COMPLETE YET.
+// The 2 still to do are listed in their place in Original_Binary_Order_PC_1002.cpp as "// [TODO] address name (size)"
 // lines, so you can see what is missing and where; matched ones are the C++ itself.
 // Every [VERIFIED] block compiled byte-for-byte with Microsoft (R) 32-bit C/C++ Optimizing Compiler Version 13.10.3052 for 80x86.
 // Blocks marked 'excerpt' are cut from the named source file and are built from that file;
 // every other block compiles on its own. The file as a whole is not one translation unit.
 // ============================================================================
+
+// ============================================================================
+// [VERIFIED] AITask_PedTraffic::vfunc_37 (0x005118E0, 41 B)
+// By: dnb4ever | Flags: /O2 /Ot /Oy /G6 /Gd /GR /EHsc /Zp4
+// What it does: Calls a reset routine on a linked component and sends a command to another object.
+// ============================================================================
+// bin: pc
+// va: 0x005118E0
+// what: Calls a reset routine on a linked component and sends a command to another object.
+// tool: claude-haiku
+class Inner_005118E0
+{
+public:
+    void sub_00520BF0();
+};
+
+class Other_005118E0
+{
+public:
+    void sub_005708F0(int);
+};
+
+class Class_005118E0
+{
+public:
+    Inner_005118E0* sub_0050D6C0();
+    Other_005118E0* sub_0050D6B0();
+    void sub_005118E0();
+};
+
+void Class_005118E0::sub_005118E0()
+{
+    Inner_005118E0* a = (Inner_005118E0*)this->sub_0050D6C0();
+    Inner_005118E0* c = *(Inner_005118E0**)((char*)a + 0x154);
+    c->sub_00520BF0();
+    Other_005118E0* b = this->sub_0050D6B0();
+    ((Other_005118E0*)((char*)b + 0x1b0))->sub_005708F0(0);
+}
+
+// ============================================================================
+// [VERIFIED] AITask_PedTraffic::vfunc_41 (0x00511910, 29 B)
+// By: dnb4ever | Flags: /O2 /Ot /Oy /G6 /Gd /GR /EHsc /Zp4
+// What it does: Sends a command to a sub-object and then runs a follow-up routine.
+// ============================================================================
+// bin: pc
+// va: 0x00511910
+// what: Sends a command to a sub-object and then runs a follow-up routine.
+// tool: claude-haiku
+class Inner_00511910
+{
+public:
+    void sub_005708F0(int a1);
+};
+
+class Outer_00511910
+{
+public:
+    char m_pad00[0x1b0];
+    Inner_00511910 m_1b0;
+};
+
+class Class_00511910
+{
+public:
+    void sub_00511910();
+    Outer_00511910* sub_0050D6B0();
+    void sub_0050D6C0();
+};
+
+void Class_00511910::sub_00511910()
+{
+    Outer_00511910* o = sub_0050D6B0();
+    o->m_1b0.sub_005708F0(0);
+    sub_0050D6C0();
+}
 
 // ============================================================================
 // [VERIFIED] AITask_PedTraffic::vfunc_00 (0x00512190, 6 B)

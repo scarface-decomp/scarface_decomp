@@ -1,8 +1,8 @@
 // ============================================================================
-// SCARFACE: THE WORLD IS YOURS — Retail PC Scarface.exe v1.00.2, fe/PauseMenuPageMain.cpp (4 verified)
+// SCARFACE: THE WORLD IS YOURS — Retail PC Scarface.exe v1.00.2, fe/PauseMenuPageMain.cpp (5 verified)
 // GENERATED from reports/verified_registry.json by portal/tools/registry_outputs.py. Do not edit.
-// PROGRESS: 4 of 7 functions matched (57.14%). NOT COMPLETE YET.
-// The 3 still to do are listed in their place in Original_Binary_Order_PC_1002.cpp as "// [TODO] address name (size)"
+// PROGRESS: 5 of 7 functions matched (71.43%). NOT COMPLETE YET.
+// The 2 still to do are listed in their place in Original_Binary_Order_PC_1002.cpp as "// [TODO] address name (size)"
 // lines, so you can see what is missing and where; matched ones are the C++ itself.
 // Every [VERIFIED] block compiled byte-for-byte with Microsoft (R) 32-bit C/C++ Optimizing Compiler Version 13.10.3052 for 80x86.
 // Blocks marked 'excerpt' are cut from the named source file and are built from that file;
@@ -30,6 +30,49 @@ public:
 void* PauseMenuPageMain::vfunc_00()
 {
     return DAT_0082AA9C;
+}
+
+// ============================================================================
+// [VERIFIED] PauseMenuPageMain::vfunc_35 (0x005E3D80, 107 B)
+// By: dnb4ever | Flags: /O2 /Ot /Oy /G6 /Gd /GR /EHsc /Zp4
+// What it does: Checks a condition, otherwise creates a helper object and starts or stops it depending on the flag.
+// ============================================================================
+// bin: pc
+// va: 0x005E3D80
+// what: Checks a condition, otherwise creates a helper object and starts or stops it depending on the flag.
+// tool: claude-haiku
+// sub_005E3D80 (107 bytes): thiscall, three stack args (ret 0xc); a2/a3 unused.
+extern "C" int __stdcall sub_00430570(int, int, int);
+
+struct Obj_005E3D80
+{
+    void sub_00430920();
+    void sub_004309D0();
+};
+
+class Class_005E3D80
+{
+public:
+    unsigned char sub_005E3D80(int a1, int a2, int a3);
+    unsigned char sub_005D9EB0(int a1, int a2, int a3);
+    char m_pad00[0x7c];
+};
+
+unsigned char Class_005E3D80::sub_005E3D80(int a1, int a2, int a3)
+{
+    if (sub_005D9EB0(a1, 0, 0)) {
+        return 1;
+    }
+    if ((unsigned char)a1 != 0) {
+        int p = (int)this ? (int)this + 0x7c : 0;
+        Obj_005E3D80* o = (Obj_005E3D80*)((int (__stdcall*)(int, int, int))sub_00430570)(0xd1, p, 0);
+        o->sub_00430920();
+        return 0;
+    }
+    int p = (int)this ? (int)this + 0x7c : 0;
+    Obj_005E3D80* o = (Obj_005E3D80*)((int (__stdcall*)(int, int))sub_00430570)(0xd1, p);
+    o->sub_004309D0();
+    return 0;
 }
 
 // ============================================================================

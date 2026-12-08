@@ -1,8 +1,8 @@
 // ============================================================================
-// SCARFACE: THE WORLD IS YOURS — Retail PC Scarface.exe v1.00.2, pure3d/d3dShader.cpp (2 verified)
+// SCARFACE: THE WORLD IS YOURS — Retail PC Scarface.exe v1.00.2, pure3d/d3dShader.cpp (4 verified)
 // GENERATED from reports/verified_registry.json by portal/tools/registry_outputs.py. Do not edit.
-// PROGRESS: 2 of 10 functions matched (20.00%). NOT COMPLETE YET.
-// The 8 still to do are listed in their place in Original_Binary_Order_PC_1002.cpp as "// [TODO] address name (size)"
+// PROGRESS: 4 of 10 functions matched (40.00%). NOT COMPLETE YET.
+// The 6 still to do are listed in their place in Original_Binary_Order_PC_1002.cpp as "// [TODO] address name (size)"
 // lines, so you can see what is missing and where; matched ones are the C++ itself.
 // Every [VERIFIED] block compiled byte-for-byte with Microsoft (R) 32-bit C/C++ Optimizing Compiler Version 13.10.3052 for 80x86.
 // Blocks marked 'excerpt' are cut from the named source file and are built from that file;
@@ -93,5 +93,73 @@ d3dShader* d3dShader::vfunc_03(int a1)
     return this;
 }
 
+}
+
+// ============================================================================
+// [VERIFIED] pure3d::d3dShader::vfunc_12 (0x00652B60, 94 B)
+// By: dnb4ever | Flags: /O2 /Ot /Oy /G6 /Gd /GR /EHsc /Zp4
+// What it does: Probably switches a shared current-object slot to this object when its value differs, otherwise re-applies its state.
+// ============================================================================
+// bin: pc
+// va: 0x00652B60
+// what: Probably switches a shared current-object slot to this object when its value differs, otherwise re-applies its state.
+// tool: claude-haiku
+extern "C" char DAT_007ec540[];
+extern "C" char DAT_00830a5c[];
+
+#define D10(p) virtual void p##0(); virtual void p##1(); virtual void p##2(); virtual void p##3(); virtual void p##4(); virtual void p##5(); virtual void p##6(); virtual void p##7(); virtual void p##8(); virtual void p##9();
+
+class Obj652B60
+{
+public:
+    D10(a)
+    virtual void a10();
+    virtual int m11();
+    virtual void a12();
+    virtual void m13();
+    virtual void m14();
+    virtual void m15(int a1);
+    char m_pad04[8];
+    int m_Field0C; // +0x0C
+    void sub_00652B60(int a1);
+};
+
+void Obj652B60::sub_00652B60(int a1)
+{
+    if (m_Field0C != *(int*)DAT_007ec540) {
+        Obj652B60* g = *(Obj652B60**)DAT_00830a5c;
+        if (g) {
+            g->m14();
+        }
+        *(int*)DAT_007ec540 = m_Field0C;
+        m13();
+        m15(a1);
+        *(Obj652B60**)DAT_00830a5c = this;
+        return;
+    }
+    if (m11() != 1) {
+        m15(a1);
+    }
+}
+
+// ============================================================================
+// [VERIFIED] pure3d::d3dShader::vfunc_22 (0x00707360, 38 B)
+// By: dnb4ever | Flags: /O2 /Ot /Oy /G6 /Gd /GR /EHsc /Zp4
+// What it does: Copies five values from a fixed offset inside this object into the output.
+// ============================================================================
+// bin: pc
+// va: 0x00707360
+// what: Copies five values from a fixed offset inside this object into the output.
+// tool: claude-haiku
+struct Blk5 {
+    unsigned int v[5];
+};
+
+struct Obj {
+    void sub_00707360(Blk5* out);
+};
+
+void Obj::sub_00707360(Blk5* out) {
+    *out = *(Blk5*)((char*)this + 0x50);
 }
 

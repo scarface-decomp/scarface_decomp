@@ -890,3 +890,20 @@ def test_the_protection_removed_copy_under_the_official_name_is_explained(tmp_pa
     text = "\n".join(lines)
     assert "NOT USED on its own" in text and "another region's patch won't do" in text
     assert exe.exists() and not (tmp_path / "Scarface_unprotected.exe").exists()
+
+
+def test_archived_matches_are_never_pending(S, monkeypatch, tmp_path):
+    """The archived builds' matches are loaded beside the live registry for help, but they are on GitHub
+    already: a submission must not carry them (a contributor's bundle came out at 30,619 entries)."""
+    live = tmp_path / "reports" / "verified_registry.json"
+    (tmp_path / "reports" / "archive").mkdir(parents=True)
+    live.write_text('{"entries": {}}', encoding="utf-8")
+    (tmp_path / "reports" / "archive" / "registry_xb.json").write_text('{"entries": {}}', encoding="utf-8")
+    monkeypatch.setenv("SCARFACE_ARCHIVE", "on")
+    monkeypatch.setattr(S, "REGISTRY_JSON", live)
+    reg = {"entries": {"xb:0x00011000": {"bin": "xb", "code": "int a();"},
+                       "pc:0x00401000": {"bin": "pc", "code": "int b();"}}}
+    monkeypatch.setattr(S, "REGISTRY", reg)
+    monkeypatch.setattr(S, "published_keys", lambda base=None: frozenset())
+    assert S.pending_keys() == ["pc:0x00401000"]
+    assert list(S.make_submission("Bo")["entries"]) == ["pc:0x00401000"]

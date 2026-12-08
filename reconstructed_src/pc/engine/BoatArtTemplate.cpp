@@ -1,9 +1,7 @@
 // ============================================================================
-// SCARFACE: THE WORLD IS YOURS — Retail PC Scarface.exe v1.00.2, engine/BoatArtTemplate.cpp (3 verified)
+// SCARFACE: THE WORLD IS YOURS — Retail PC Scarface.exe v1.00.2, engine/BoatArtTemplate.cpp (4 verified)
 // GENERATED from reports/verified_registry.json by portal/tools/registry_outputs.py. Do not edit.
-// PROGRESS: 3 of 4 functions matched (75.00%). NOT COMPLETE YET.
-// The 1 still to do are listed in their place in Original_Binary_Order_PC_1002.cpp as "// [TODO] address name (size)"
-// lines, so you can see what is missing and where; matched ones are the C++ itself.
+// PROGRESS: COMPLETE. All 4 functions are matched.
 // Every [VERIFIED] block compiled byte-for-byte with Microsoft (R) 32-bit C/C++ Optimizing Compiler Version 13.10.3052 for 80x86.
 // Blocks marked 'excerpt' are cut from the named source file and are built from that file;
 // every other block compiles on its own. The file as a whole is not one translation unit.
@@ -59,6 +57,35 @@ BoatArtTemplate* BoatArtTemplate::vfunc_01(int a1)
         sub_0043CE70((int)this);
     }
     return this;
+}
+
+// ============================================================================
+// [VERIFIED] BoatArtTemplate::vfunc_04 (0x0061C050, 30 B)
+// By: dnb4ever | Flags: /O2 /Ot /Oy /G7 /Gd /GR /EHsc /Zp4
+// ============================================================================
+// Same machine code as AirplaneArtTemplate::vfunc_04 (PC 0x0061B650), which was matched first;
+// its addresses and names were swapped for this function's.
+// bin: pc
+// va: 0x0061C050
+// what: Runs a base routine, then a follow-up routine when the object's flag is set.
+// tool: claude-haiku
+extern "C" void __stdcall sub_0062A260(int);
+
+class Class_0061C050
+{
+public:
+    void sub_0061C050(int a1);
+    void sub_0061BE60();
+    char m_pad00[0x22];
+    bool m_Field22; // +0x22
+};
+
+void Class_0061C050::sub_0061C050(int a1)
+{
+    sub_0062A260(a1);
+    if (m_Field22) {
+        sub_0061BE60();
+    }
 }
 
 // ============================================================================

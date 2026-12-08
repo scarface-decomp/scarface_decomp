@@ -1,8 +1,8 @@
 // ============================================================================
-// SCARFACE: THE WORLD IS YOURS — Retail PC Scarface.exe v1.00.2, core/SimpleFrameController.cpp (9 verified)
+// SCARFACE: THE WORLD IS YOURS — Retail PC Scarface.exe v1.00.2, core/SimpleFrameController.cpp (10 verified)
 // GENERATED from reports/verified_registry.json by portal/tools/registry_outputs.py. Do not edit.
-// PROGRESS: 9 of 15 functions matched (60.00%). NOT COMPLETE YET.
-// The 6 still to do are listed in their place in Original_Binary_Order_PC_1002.cpp as "// [TODO] address name (size)"
+// PROGRESS: 10 of 15 functions matched (66.67%). NOT COMPLETE YET.
+// The 5 still to do are listed in their place in Original_Binary_Order_PC_1002.cpp as "// [TODO] address name (size)"
 // lines, so you can see what is missing and where; matched ones are the C++ itself.
 // Every [VERIFIED] block compiled byte-for-byte with Microsoft (R) 32-bit C/C++ Optimizing Compiler Version 13.10.3052 for 80x86.
 // Blocks marked 'excerpt' are cut from the named source file and are built from that file;
@@ -61,6 +61,61 @@ int SimpleFrameController::vfunc_27()
     return m_Field30;
 }
 
+}
+
+// ============================================================================
+// [VERIFIED] pure3d::SimpleFrameController::vfunc_08 (0x00669F70, 91 B)
+// By: dnb4ever | Flags: /O2 /Ot /Oy /G7 /Gd /GR /EHsc /Zp4
+// What it does: When active and an owner is set, asks the owner to compute a new value and notifies when the mode requires it.
+// ============================================================================
+// bin: pc
+// va: 0x00669F70
+// what: When active and an owner is set, asks the owner to compute a new value and notifies when the mode requires it.
+// tool: claude-haiku
+class Owner {
+public:
+    float sub_0066EF40(int* a, int* b, int c, float d, int e, int f, bool g, int h);
+};
+
+class Self {
+public:
+    virtual void v00();
+    virtual void v01();
+    virtual void v02();
+    virtual void v03();
+    virtual void v04();
+    virtual void v05();
+    virtual void v06();
+    virtual void v07();
+    virtual void v08();
+    virtual void v09();
+
+    char m_pad04[0x0C - 4];
+    unsigned char m_0C;
+    unsigned char m_0D;
+    char m_pad0E[0x10 - 0x0E];
+    float m_10;
+    int m_14;
+    int m_18;
+    int m_1C;
+    int m_20;
+    int m_24;
+    float m_28;
+    int m_2C;
+    Owner* m_30;
+
+    void sub_00669F70(float a, bool b);
+};
+
+void Self::sub_00669F70(float a, bool b) {
+    if (m_30 != 0) {
+        if (m_0D != 0) {
+            m_28 = m_30->sub_0066EF40((int*)&m_1C, (int*)&m_2C, *(int*)&m_28, a * m_10, m_20, m_24, m_18 == 0, m_14);
+            if (m_0C == 1 || b == true) {
+                this->v09();
+            }
+        }
+    }
 }
 
 // ============================================================================

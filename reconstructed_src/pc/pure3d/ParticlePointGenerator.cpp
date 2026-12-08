@@ -1,13 +1,54 @@
 // ============================================================================
-// SCARFACE: THE WORLD IS YOURS — Retail PC Scarface.exe v1.00.2, pure3d/ParticlePointGenerator.cpp (3 verified)
+// SCARFACE: THE WORLD IS YOURS — Retail PC Scarface.exe v1.00.2, pure3d/ParticlePointGenerator.cpp (4 verified)
 // GENERATED from reports/verified_registry.json by portal/tools/registry_outputs.py. Do not edit.
-// PROGRESS: 3 of 7 functions matched (42.86%). NOT COMPLETE YET.
-// The 4 still to do are listed in their place in Original_Binary_Order_PC_1002.cpp as "// [TODO] address name (size)"
+// PROGRESS: 4 of 7 functions matched (57.14%). NOT COMPLETE YET.
+// The 3 still to do are listed in their place in Original_Binary_Order_PC_1002.cpp as "// [TODO] address name (size)"
 // lines, so you can see what is missing and where; matched ones are the C++ itself.
 // Every [VERIFIED] block compiled byte-for-byte with Microsoft (R) 32-bit C/C++ Optimizing Compiler Version 13.10.3052 for 80x86.
 // Blocks marked 'excerpt' are cut from the named source file and are built from that file;
 // every other block compiles on its own. The file as a whole is not one translation unit.
 // ============================================================================
+
+// ============================================================================
+// [VERIFIED] pure3d::ParticlePointGenerator::vfunc_10 (0x006AB820, 46 B)
+// By: dnb4ever | Flags: /O2 /Ot /Oy /G7 /Gd /GR /EHsc /Zp4
+// What it does: Returns one of three stored floats by index, or a default value for other indexes.
+// ============================================================================
+// bin: pc
+// va: 0x006AB820
+// what: Returns one of three stored floats by index, or a default value for other indexes.
+// tool: x86-msvc71-r001 (fine-tuned local model)
+// Same machine code as sub_002927E0 (0x002927E0), which was matched first;
+// its addresses and names were swapped for this function's.
+// bin: xb
+// va: 0x006AB820
+// what: Returns the float at +0x3C, +0x40, +0x44, or the constant at 0x0072F994, chosen by argument 1 (1 to 4).
+// tool: Claude Opus 5.5 (generated from the shape 'pick one of four floats by a small index', checked on decomp.me preset 266 by example)
+extern "C" const float DAT_0072F994;
+
+class Class_006AB820
+{
+public:
+    float sub_006AB820(int which);
+    char m_pad00[0x3C];
+    float m_Field3C; // +0x3C
+    float m_Field40; // +0x40
+    float m_Field44; // +0x44
+};
+
+float Class_006AB820::sub_006AB820(int which)
+{
+    switch (which)
+    {
+    case 1:
+        return m_Field3C;
+    case 2:
+        return m_Field40;
+    case 3:
+        return m_Field44;
+    }
+    return DAT_0072F994;
+}
 
 // ============================================================================
 // [VERIFIED] pure3d::ParticlePointGenerator::vfunc_11 (0x006AB850, 15 B)

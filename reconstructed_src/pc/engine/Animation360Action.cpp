@@ -1,8 +1,8 @@
 // ============================================================================
-// SCARFACE: THE WORLD IS YOURS — Retail PC Scarface.exe v1.00.2, engine/Animation360Action.cpp (6 verified)
+// SCARFACE: THE WORLD IS YOURS — Retail PC Scarface.exe v1.00.2, engine/Animation360Action.cpp (7 verified)
 // GENERATED from reports/verified_registry.json by portal/tools/registry_outputs.py. Do not edit.
-// PROGRESS: 6 of 9 functions matched (66.67%). NOT COMPLETE YET.
-// The 3 still to do are listed in their place in Original_Binary_Order_PC_1002.cpp as "// [TODO] address name (size)"
+// PROGRESS: 7 of 9 functions matched (77.78%). NOT COMPLETE YET.
+// The 2 still to do are listed in their place in Original_Binary_Order_PC_1002.cpp as "// [TODO] address name (size)"
 // lines, so you can see what is missing and where; matched ones are the C++ itself.
 // Every [VERIFIED] block compiled byte-for-byte with Microsoft (R) 32-bit C/C++ Optimizing Compiler Version 13.10.3052 for 80x86.
 // Blocks marked 'excerpt' are cut from the named source file and are built from that file;
@@ -136,6 +136,48 @@ Animation360Action* Animation360Action::vfunc_03(int a1)
         sub_0043CE70((int)this);
     }
     return this;
+}
+
+// ============================================================================
+// [VERIFIED] Animation360Action::vfunc_09 (0x00434980, 45 B)
+// By: dnb4ever | Flags: /O2 /Ot /Oy /G7 /Gd /GR /EHsc /Zp4
+// What it does: Dispatches to one of two virtual checks based on the first argument, returning false for other values.
+// ============================================================================
+// bin: pc
+// va: 0x00434980
+// what: Dispatches to one of two virtual checks based on the first argument, returning false for other values.
+// tool: claude-haiku
+// sub_00434980 (0x00434980, 45 bytes)
+
+struct Class_00434980
+{
+    virtual void vfunc_00();
+    virtual void vfunc_01();
+    virtual void vfunc_02();
+    virtual void vfunc_03();
+    virtual void vfunc_04();
+    virtual void vfunc_05();
+    virtual void vfunc_06();
+    virtual void vfunc_07();
+    virtual void vfunc_08();
+    virtual void vfunc_09();
+    virtual void vfunc_10();
+    virtual void vfunc_11();
+    virtual bool vfunc_12(int a);
+    virtual bool vfunc_13(int a);
+    bool sub_00434980(int a1, int a2);
+};
+
+bool Class_00434980::sub_00434980(int a1, int a2)
+{
+    switch (a1)
+    {
+    case 0:
+        return vfunc_12(a2);
+    case 1:
+        return vfunc_13(a2);
+    }
+    return false;
 }
 
 // ============================================================================

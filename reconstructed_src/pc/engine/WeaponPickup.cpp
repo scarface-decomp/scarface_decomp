@@ -1,9 +1,7 @@
 // ============================================================================
-// SCARFACE: THE WORLD IS YOURS — Retail PC Scarface.exe v1.00.2, engine/WeaponPickup.cpp (2 verified)
+// SCARFACE: THE WORLD IS YOURS — Retail PC Scarface.exe v1.00.2, engine/WeaponPickup.cpp (3 verified)
 // GENERATED from reports/verified_registry.json by portal/tools/registry_outputs.py. Do not edit.
-// PROGRESS: 2 of 3 functions matched (66.67%). NOT COMPLETE YET.
-// The 1 still to do are listed in their place in Original_Binary_Order_PC_1002.cpp as "// [TODO] address name (size)"
-// lines, so you can see what is missing and where; matched ones are the C++ itself.
+// PROGRESS: COMPLETE. All 3 functions are matched.
 // Every [VERIFIED] block compiled byte-for-byte with Microsoft (R) 32-bit C/C++ Optimizing Compiler Version 13.10.3052 for 80x86.
 // Blocks marked 'excerpt' are cut from the named source file and are built from that file;
 // every other block compiles on its own. The file as a whole is not one translation unit.
@@ -59,5 +57,63 @@ WeaponPickup* WeaponPickup::vfunc_01(int a1)
         sub_0043CE70((int)this);
     }
     return this;
+}
+
+// ============================================================================
+// [VERIFIED] WeaponPickup::vfunc_13 (0x0060D4E0, 104 B)
+// By: dnb4ever | Flags: /O2 /Ot /Oy /G6 /Gd /GR /EHsc /Zp4
+// What it does: Sets a flag, notifies a global handler, and stores a resolved sub-object into a field, creating it if missing.
+// ============================================================================
+// bin: pc
+// va: 0x0060D4E0
+// what: Sets a flag, notifies a global handler, and stores a resolved sub-object into a field, creating it if missing.
+// tool: claude-haiku
+extern "C" int DAT_0082fefc;
+extern "C" char DAT_0082fef8[];
+extern "C" char DAT_0074c64c[];
+extern "C" void* sub_00443A00(void* p);
+extern "C" void* sub_00444540(void* a, int b);
+
+#define VV(n) virtual void v##n() {}
+
+struct Vt_0060D4E0 {
+    VV(0) VV(1) VV(2) VV(3) VV(4) VV(5) VV(6) VV(7) VV(8) VV(9)
+    VV(10) VV(11) VV(12) VV(13) VV(14) VV(15) VV(16) VV(17) VV(18) VV(19)
+    VV(20) VV(21) VV(22) VV(23) VV(24) VV(25) VV(26) VV(27) VV(28)
+    virtual void f29(void* a);
+};
+
+struct Glob_0060D4E0 {
+    void* sub_004BF5D0(int a);
+};
+
+struct Node_0060D4E0 {
+    char pad0[0x14c];
+    void* m14c;
+    void* sub_00444310(int a, int b);
+};
+
+class Obj_0060D4E0 {
+public:
+    void sub_0060D4E0();
+    char pad0[0x1e];
+    unsigned char m1e;
+    char pad1[0xc0 - 0x1f];
+    void* mc0;
+    char pad2[0x130 - 0xc4];
+    void* m130;
+};
+
+void Obj_0060D4E0::sub_0060D4E0() {
+    m1e = m1e | 2;
+    void* g = ((Glob_0060D4E0*)DAT_0082fef8)->sub_004BF5D0(DAT_0082fefc);
+    ((Vt_0060D4E0*)g)->f29(this);
+    Node_0060D4E0* edi = (Node_0060D4E0*)sub_00443A00(mc0);
+    void* r = sub_00443A00(edi->m14c);
+    m130 = r;
+    if (r == 0) {
+        void* q = edi->sub_00444310((int)DAT_0074c64c, 0);
+        m130 = sub_00444540(q, 0);
+    }
 }
 

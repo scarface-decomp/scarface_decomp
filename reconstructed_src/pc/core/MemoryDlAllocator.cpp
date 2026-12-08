@@ -1,8 +1,8 @@
 // ============================================================================
-// SCARFACE: THE WORLD IS YOURS — Retail PC Scarface.exe v1.00.2, core/MemoryDlAllocator.cpp (5 verified)
+// SCARFACE: THE WORLD IS YOURS — Retail PC Scarface.exe v1.00.2, core/MemoryDlAllocator.cpp (7 verified)
 // GENERATED from reports/verified_registry.json by portal/tools/registry_outputs.py. Do not edit.
-// PROGRESS: 5 of 11 functions matched (45.45%). NOT COMPLETE YET.
-// The 6 still to do are listed in their place in Original_Binary_Order_PC_1002.cpp as "// [TODO] address name (size)"
+// PROGRESS: 7 of 11 functions matched (63.64%). NOT COMPLETE YET.
+// The 4 still to do are listed in their place in Original_Binary_Order_PC_1002.cpp as "// [TODO] address name (size)"
 // lines, so you can see what is missing and where; matched ones are the C++ itself.
 // Every [VERIFIED] block compiled byte-for-byte with Microsoft (R) 32-bit C/C++ Optimizing Compiler Version 13.10.3052 for 80x86.
 // Blocks marked 'excerpt' are cut from the named source file and are built from that file;
@@ -57,6 +57,50 @@ extern "C" bool __fastcall sub_006E09E0(char* value, int unused, int value2)
         return (bool)true;
     }
     return (bool)false;
+}
+
+// ============================================================================
+// [VERIFIED] core::MemoryDlAllocator::vfunc_10 (0x006E0A00, 86 B)
+// By: dnb4ever | Flags: /O2 /Ot /Oy /G7 /Gd /GR /EHsc /Zp4
+// What it does: Fills in up to four output values from this object's counters and always returns true.
+// ============================================================================
+// bin: pc
+// va: 0x006E0A00
+// what: Fills in up to four output values from this object's counters and always returns true.
+// tool: claude-haiku
+extern "C" int DAT_0085cd50;
+
+struct Obj {
+  char pad[0x18];
+  int f18;
+  int f1c_unused;
+  int f20_unused;
+  int f24_unused;
+  int f28;
+  int f2c;
+  int f30;
+  bool sub_006E0A00(int* a1, int* a2, int* a3, int* a4);
+};
+
+bool Obj::sub_006E0A00(int* a1, int* a2, int* a3, int* a4) {
+  int g = DAT_0085cd50;
+  if (a1) {
+    int e = f18 - f2c;
+    *a1 = e;
+    if ((unsigned int)f28 > 0) {
+      *a1 = e - g + 8;
+    }
+  }
+  if (a2) {
+    *a2 = 0;
+  }
+  if (a3) {
+    *a3 = f28;
+  }
+  if (a4) {
+    *a4 = f30 + g - 8;
+  }
+  return true;
 }
 
 // ============================================================================
@@ -148,5 +192,52 @@ int MemoryDlAllocator::vfunc_02()
     return m_Field3C;
 }
 
+}
+
+// ============================================================================
+// [VERIFIED] core::MemoryDlAllocator::vfunc_01 (0x006E1DB0, 79 B)
+// By: dnb4ever | Flags: /O2 /Ot /Oy /G7 /Gd /GR /EHsc /Zp4
+// What it does: Probably advances a timed step: when a counter reaches 1, calls a method and frees a memory block if a flag is set.
+// ============================================================================
+// bin: pc
+// va: 0x006E1DB0
+// what: Probably advances a timed step: when a counter reaches 1, calls a method and frees a memory block if a flag is set.
+// tool: claude-haiku
+extern "C" int __cdecl radMemoryRoundUp(int a, int b);
+extern "C" void __cdecl sub_006DC430(int a, int b);
+
+struct X {
+  virtual void v0();
+  virtual void v1();
+  virtual void v2();
+  virtual void v3(int a);
+  char pad0[0x10 - 4];
+  int f10;
+  char pad1[0x38 - 0x14];
+  unsigned char f38;
+  unsigned char f39;
+  char pad2[0x3c - 0x3a];
+  int f3c;
+  int f40;
+  void sub_006E1DB0();
+};
+
+void X::sub_006E1DB0() {
+  if (f3c == 1) {
+    unsigned char b = f38;
+    int s = f10;
+    int d = f40;
+    if (f39 == 0) {
+      v3(1);
+    } else {
+      v3(0);
+    }
+    if (b == 1) {
+      int r = radMemoryRoundUp(0x48, 4);
+      sub_006DC430(d, s - r);
+    }
+  } else {
+    f3c = f3c - 1;
+  }
 }
 

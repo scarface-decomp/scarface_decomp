@@ -1,9 +1,7 @@
 // ============================================================================
-// SCARFACE: THE WORLD IS YOURS — Retail PC Scarface.exe v1.00.2, engine/AnimationStateCondition.cpp (2 verified)
+// SCARFACE: THE WORLD IS YOURS — Retail PC Scarface.exe v1.00.2, engine/AnimationStateCondition.cpp (3 verified)
 // GENERATED from reports/verified_registry.json by portal/tools/registry_outputs.py. Do not edit.
-// PROGRESS: 2 of 3 functions matched (66.67%). NOT COMPLETE YET.
-// The 1 still to do are listed in their place in Original_Binary_Order_PC_1002.cpp as "// [TODO] address name (size)"
-// lines, so you can see what is missing and where; matched ones are the C++ itself.
+// PROGRESS: COMPLETE. All 3 functions are matched.
 // Every [VERIFIED] block compiled byte-for-byte with Microsoft (R) 32-bit C/C++ Optimizing Compiler Version 13.10.3052 for 80x86.
 // Blocks marked 'excerpt' are cut from the named source file and are built from that file;
 // every other block compiles on its own. The file as a whole is not one translation unit.
@@ -46,6 +44,39 @@ int AnimationStateCondition::vfunc_08(int a1)
     }
 L_16:
     return r_eax;
+}
+
+// ============================================================================
+// [VERIFIED] AnimationStateCondition::vfunc_15 (0x0040F7C0, 35 B)
+// By: dnb4ever | Flags: /O2 /Ot /Oy /G6 /Gd /GR /EHsc /Zp4
+// What it does: Probably checks whether a linked object's sub-part accepts this object, returning the result.
+// ============================================================================
+// bin: pc
+// va: 0x0040F7C0
+// what: Probably checks whether a linked object's sub-part accepts this object, returning the result.
+// tool: claude-haiku
+// verify: python portal/verify.py reports/to_submit/pc_0040F7C0.cpp --va 0x0040F7C0 --bin pc --match 'sub_0040F7C0'
+// bin: pc
+// va: 0x0040F7C0
+
+extern "C" bool __fastcall sub_00668380(int self, int unused_edx, int a1);
+
+class Class_0040F7C0
+{
+public:
+    bool sub_0040F7C0(int a1, int a2);
+};
+
+bool Class_0040F7C0::sub_0040F7C0(int a1, int a2)
+{
+    bool r = false;
+    if (a1 != 0) {
+        int o = *(int *)(a1 + 0x10);
+        if (o != 0) {
+            r = sub_00668380(o + 0x148, o, (int)this + 0x10);
+        }
+    }
+    return r;
 }
 
 // ============================================================================

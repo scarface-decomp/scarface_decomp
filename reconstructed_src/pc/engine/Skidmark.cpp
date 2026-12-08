@@ -1,8 +1,8 @@
 // ============================================================================
-// SCARFACE: THE WORLD IS YOURS — Retail PC Scarface.exe v1.00.2, engine/Skidmark.cpp (1 verified)
+// SCARFACE: THE WORLD IS YOURS — Retail PC Scarface.exe v1.00.2, engine/Skidmark.cpp (2 verified)
 // GENERATED from reports/verified_registry.json by portal/tools/registry_outputs.py. Do not edit.
-// PROGRESS: 1 of 3 functions matched (33.33%). NOT COMPLETE YET.
-// The 2 still to do are listed in their place in Original_Binary_Order_PC_1002.cpp as "// [TODO] address name (size)"
+// PROGRESS: 2 of 3 functions matched (66.67%). NOT COMPLETE YET.
+// The 1 still to do are listed in their place in Original_Binary_Order_PC_1002.cpp as "// [TODO] address name (size)"
 // lines, so you can see what is missing and where; matched ones are the C++ itself.
 // Every [VERIFIED] block compiled byte-for-byte with Microsoft (R) 32-bit C/C++ Optimizing Compiler Version 13.10.3052 for 80x86.
 // Blocks marked 'excerpt' are cut from the named source file and are built from that file;
@@ -42,5 +42,45 @@ void Skidmark::vfunc_01(int a1)
     ((Object*)a1)->sub_00427260((int)this + 1596);
 }
 
+}
+
+// ============================================================================
+// [VERIFIED] renderer::Skidmark::vfunc_02 (0x00476480, 54 B)
+// By: dnb4ever | Flags: /O2 /Ot /Oy /G6 /Gd /GR /EHsc /Zp4
+// What it does: Fetches a vector from a sub-object and copies it into the output.
+// ============================================================================
+// bin: pc
+// va: 0x00476480
+// what: Fetches a vector from a sub-object and copies it into the output.
+// tool: claude-haiku
+struct Vec4
+{
+    float x;
+    int y;
+    int z;
+    int w;
+};
+
+class Sub
+{
+public:
+    void sub_004202D0(Vec4* p);
+};
+
+class Class_00476480
+{
+public:
+    void sub_00476480(Vec4* a1);
+    char m_pad00[0x63C];
+};
+
+void Class_00476480::sub_00476480(Vec4* a1)
+{
+    Vec4 tmp;
+    ((Sub*)((char*)this + 0x63C))->sub_004202D0(&tmp);
+    a1->x = tmp.x;
+    a1->y = tmp.y;
+    a1->z = tmp.z;
+    a1->w = tmp.w;
 }
 

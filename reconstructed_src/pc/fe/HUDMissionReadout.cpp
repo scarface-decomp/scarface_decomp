@@ -1,8 +1,8 @@
 // ============================================================================
-// SCARFACE: THE WORLD IS YOURS — Retail PC Scarface.exe v1.00.2, fe/HUDMissionReadout.cpp (3 verified)
+// SCARFACE: THE WORLD IS YOURS — Retail PC Scarface.exe v1.00.2, fe/HUDMissionReadout.cpp (5 verified)
 // GENERATED from reports/verified_registry.json by portal/tools/registry_outputs.py. Do not edit.
-// PROGRESS: 3 of 9 functions matched (33.33%). NOT COMPLETE YET.
-// The 6 still to do are listed in their place in Original_Binary_Order_PC_1002.cpp as "// [TODO] address name (size)"
+// PROGRESS: 5 of 9 functions matched (55.56%). NOT COMPLETE YET.
+// The 4 still to do are listed in their place in Original_Binary_Order_PC_1002.cpp as "// [TODO] address name (size)"
 // lines, so you can see what is missing and where; matched ones are the C++ itself.
 // Every [VERIFIED] block compiled byte-for-byte with Microsoft (R) 32-bit C/C++ Optimizing Compiler Version 13.10.3052 for 80x86.
 // Blocks marked 'excerpt' are cut from the named source file and are built from that file;
@@ -71,6 +71,156 @@ void HUDMissionReadout::vfunc_29()
         return;
     }
     m_FieldA0 = sub_00438F20((int)DAT_007553D0);
+}
+
+// ============================================================================
+// [VERIFIED] HUDMissionReadout::vfunc_04 (0x005CF810, 103 B)
+// By: dnb4ever | Flags: /O2 /Ot /Oy /G7 /Gd /GR /EHsc /Zp4
+// What it does: Runs the base update, checks state, and sends update messages to two linked objects.
+// ============================================================================
+// bin: pc
+// va: 0x005CF810
+// what: Runs the base update, checks state, and sends update messages to two linked objects.
+// tool: claude-haiku
+struct S {
+    void sub_005A38A0(int a);
+};
+
+#define D10(p)                                                                                                         \
+    virtual void p##0();                                                                                               \
+    virtual void p##1();                                                                                               \
+    virtual void p##2();                                                                                               \
+    virtual void p##3();                                                                                               \
+    virtual void p##4();                                                                                               \
+    virtual void p##5();                                                                                               \
+    virtual void p##6();                                                                                               \
+    virtual void p##7();                                                                                               \
+    virtual void p##8();                                                                                               \
+    virtual void p##9();
+struct VTS {
+    D10(a)
+    D10(b)
+    virtual void d20();
+    virtual void d21();
+    virtual void d22();
+    virtual void d23();
+    virtual void d24();
+    virtual void d25();
+    virtual void d26();
+    virtual void d27();
+    virtual void d28();
+    virtual void m29();
+    D10(c)
+    D10(d)
+    virtual void d50();
+    virtual void d51();
+    virtual void d52();
+    virtual void d53();
+    virtual void d54();
+    virtual void d55();
+    virtual void d56();
+    virtual void d57();
+    virtual void d58();
+    virtual void m59(int a);
+    virtual void m60();
+};
+
+struct VT7 {
+    virtual void v0();
+    virtual void v1();
+    virtual void v2();
+    virtual void v3();
+    virtual void v4();
+    virtual void v5();
+    virtual void v6();
+    virtual void m7(int a, int b, int c);
+};
+
+struct VT17 {
+    virtual void v0();
+    virtual void v1();
+    virtual void v2();
+    virtual void v3();
+    virtual void v4();
+    virtual void v5();
+    virtual void v6();
+    virtual void v7();
+    virtual void v8();
+    virtual void v9();
+    virtual void v10();
+    virtual void v11();
+    virtual void v12();
+    virtual void v13();
+    virtual void v14();
+    virtual void v15();
+    virtual void v16();
+    virtual void m17(int a);
+};
+
+struct Unk_005CF810 {
+    char pad_00[0x6c]; /* off 0x0 */
+    int unk6c;         /* off 0x6c */
+    int unk70;         /* off 0x70 */
+    char pad_74[0x4];  /* off 0x74 */
+    int unk78;         /* off 0x78 */
+    char pad_7c[0x8];  /* off 0x7c */
+    void *unk84;       /* off 0x84 */
+    char pad_88[0x10]; /* off 0x88 */
+    int unk98;         /* off 0x98 */
+    char pad_9c[0x4];  /* off 0x9c */
+    void *unkA0;       /* off 0xa0 */
+};
+
+extern "C" void __fastcall sub_005CF810(Unk_005CF810 *self, int unused, int arg) {
+    ((S *)(void *)self)->sub_005A38A0(arg);
+    ((VTS *)(void *)self)->m29();
+    ((VTS *)(void *)self)->m59(self->unk98);
+    ((VTS *)(void *)self)->m60();
+    ((VT7 *)self->unk84)->m7(self->unk78, (int)&self->unk6c, (int)&self->unk70);
+    if (self->unkA0 != 0) {
+        ((VT17 *)self->unkA0)->m17(0);
+    }
+}
+
+// ============================================================================
+// [VERIFIED] HUDMissionReadout::vfunc_31 (0x005CF900, 81 B)
+// By: dnb4ever | Flags: /O2 /Ot /Oy /G6 /Gd /GR /EHsc /Zp4
+// What it does: Creates a small record, copies two blocks of data into it, and stores it on this object.
+// ============================================================================
+// bin: pc
+// va: 0x005CF900
+// what: Creates a small record, copies two blocks of data into it, and stores it on this object.
+// tool: claude-haiku
+extern "C" void* __cdecl sub_0043CE20(unsigned int size, int flag);
+extern "C" void __cdecl sub_006DE9B0(void* dst, void* src, unsigned int n);
+
+struct Blk {
+    Blk* sub_005CF750();
+};
+
+struct Self {
+    char pad00[0x4c];
+    int m4c;
+    char pad50[0x70 - 0x50];
+    char m70[4];
+    char pad74[0xa4 - 0x74];
+    char mA4[0x20];
+    void sub_005A40D0();
+};
+
+extern "C" void __fastcall sub_005CF900(Self* self, int unused)
+{
+    void* p = sub_0043CE20(0x2c, 7);
+    char* e;
+    if (p) {
+        e = (char*)((Blk*)p)->sub_005CF750();
+    } else {
+        e = 0;
+    }
+    sub_006DE9B0(e + 8, self->mA4, 0x20);
+    sub_006DE9B0(e + 0x28, self->m70, 4);
+    self->m4c = (int)e;
+    self->sub_005A40D0();
 }
 
 // ============================================================================

@@ -1,8 +1,8 @@
 // ============================================================================
-// SCARFACE: THE WORLD IS YOURS — Retail PC Scarface.exe v1.00.2, pure3d/pddiBaseContext.cpp (17 verified)
+// SCARFACE: THE WORLD IS YOURS — Retail PC Scarface.exe v1.00.2, pure3d/pddiBaseContext.cpp (19 verified)
 // GENERATED from reports/verified_registry.json by portal/tools/registry_outputs.py. Do not edit.
-// PROGRESS: 17 of 20 functions matched (85.00%). NOT COMPLETE YET.
-// The 3 still to do are listed in their place in Original_Binary_Order_PC_1002.cpp as "// [TODO] address name (size)"
+// PROGRESS: 19 of 20 functions matched (95.00%). NOT COMPLETE YET.
+// The 1 still to do are listed in their place in Original_Binary_Order_PC_1002.cpp as "// [TODO] address name (size)"
 // lines, so you can see what is missing and where; matched ones are the C++ itself.
 // Every [VERIFIED] block compiled byte-for-byte with Microsoft (R) 32-bit C/C++ Optimizing Compiler Version 13.10.3052 for 80x86.
 // Blocks marked 'excerpt' are cut from the named source file and are built from that file;
@@ -238,6 +238,41 @@ public:
 void Class_00659B00::sub_00659B00(int value)
 {
     m_Field150->m_Field04 = value;
+}
+
+// ============================================================================
+// [VERIFIED] pure3d::pddiBaseContext::vfunc_64 (0x00659B20, 55 B)
+// By: dnb4ever | Flags: /O2 /Ot /Oy /G6 /Gd /GR /EHsc /Zp4
+// What it does: Stores four flags into a nested settings block and returns that block's address.
+// ============================================================================
+// bin: pc
+// va: 0x00659B20
+// what: Stores four flags into a nested settings block and returns that block's address.
+// tool: x86-msvc71-r001 (fine-tuned local model)
+struct Unk_00659B20 {
+    char pad_00[0x18]; /* off 0x0 */
+    bool unk18;        /* off 0x18 */
+    bool unk19;        /* off 0x19 */
+    bool unk1A;        /* off 0x1A */
+    bool unk1B;        /* off 0x1B */
+};
+
+class Class_00659B20 {
+  public:
+    int sub_00659B20(bool arg0, bool arg1, bool arg2, bool arg3);
+    char m_pad00[0x150];      /* off 0x0 */
+    Unk_00659B20 *m_Field150; /* off 0x150 */
+};
+
+int Class_00659B20::sub_00659B20(bool arg0, bool arg1, bool arg2, bool arg3) {
+    Unk_00659B20 *ptr;
+
+    m_Field150->unk18 = arg0;
+    m_Field150->unk19 = arg1;
+    m_Field150->unk1A = arg2;
+    ptr = m_Field150;
+    m_Field150->unk1B = arg3;
+    return (int)ptr;
 }
 
 // ============================================================================
@@ -679,6 +714,41 @@ public:
 void Class_00659D30::sub_00659D30(bool value)
 {
     m_Field158->m_Field04 = value;
+}
+
+// ============================================================================
+// [VERIFIED] pure3d::pddiBaseContext::vfunc_88 (0x00659D50, 42 B)
+// By: dnb4ever | Flags: /O2 /Ot /Oy /G6 /Gd /GR /EHsc /Zp4
+// What it does: Writes three values into a nested block and returns the block's address.
+// ============================================================================
+// bin: pc
+// va: 0x00659D50
+// what: Writes three values into a nested block and returns the block's address.
+// tool: x86-msvc71-r001 (fine-tuned local model)
+// sub_00659D50 (Proto 0x00659D50, 42 bytes)
+
+struct Unk_00659D50 {
+    char pad_00[0x8]; /* off 0x0 */
+    int unk08;        /* off 0x8 */
+    int unk0C;        /* off 0xC */
+    int unk10;        /* off 0x10 */
+};
+
+class Class_00659D50 {
+  public:
+    int sub_00659D50(int arg0, int arg1, int arg2);
+    char pad_00[0x158]; /* off 0x0 */
+    int unk158;         /* off 0x158 */
+};
+
+int Class_00659D50::sub_00659D50(int arg0, int arg1, int arg2) {
+    int result;
+
+    ((Unk_00659D50 *)unk158)->unk0C = arg1;
+    ((Unk_00659D50 *)unk158)->unk10 = arg2;
+    result = unk158;
+    ((Unk_00659D50 *)unk158)->unk08 = arg0;
+    return result;
 }
 
 // ============================================================================

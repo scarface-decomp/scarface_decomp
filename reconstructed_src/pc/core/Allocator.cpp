@@ -1,9 +1,7 @@
 // ============================================================================
-// SCARFACE: THE WORLD IS YOURS — Retail PC Scarface.exe v1.00.2, core/Allocator.cpp (14 verified)
+// SCARFACE: THE WORLD IS YOURS — Retail PC Scarface.exe v1.00.2, core/Allocator.cpp (15 verified)
 // GENERATED from reports/verified_registry.json by portal/tools/registry_outputs.py. Do not edit.
-// PROGRESS: 14 of 15 functions matched (93.33%). NOT COMPLETE YET.
-// The 1 still to do are listed in their place in Original_Binary_Order_PC_1002.cpp as "// [TODO] address name (size)"
-// lines, so you can see what is missing and where; matched ones are the C++ itself.
+// PROGRESS: COMPLETE. All 15 functions are matched.
 // Every [VERIFIED] block compiled byte-for-byte with Microsoft (R) 32-bit C/C++ Optimizing Compiler Version 13.10.3052 for 80x86.
 // Blocks marked 'excerpt' are cut from the named source file and are built from that file;
 // every other block compiles on its own. The file as a whole is not one translation unit.
@@ -747,5 +745,38 @@ void Allocator::vfunc_02()
     m_Field30->vfunc_02();
 }
 
+}
+
+// ============================================================================
+// [VERIFIED] MemoryManager::Allocator::vfunc_03 (0x0043CEF0, 34 B)
+// By: dnb4ever | Flags: /O2 /Ot /Oy /G6 /Gd /GR /EHsc /Zp4
+// What it does: Runs a cleanup routine and frees this object when the flag bit is set, returning the object pointer.
+// ============================================================================
+// bin: pc
+// va: 0x0043CEF0
+// what: Runs a cleanup routine and frees this object when the flag bit is set, returning the object pointer.
+// tool: x86-msvc71-r001 (fine-tuned local model)
+// verify: python portal/verify.py reports/to_submit/pc_0043CEF0.cpp --va 0x0043CEF0 --bin pc --match 'sub_0043CEF0'
+// bin: pc
+// va: 0x0043CEF0
+// unit: byte twin of xb 0x000270F0 (sub_000270F0): its verified C++ with the addresses renamed (portal/scripts/port_twins.py)
+// tool: Claude Opus 5.5 (the xb match), carried over by port_twins.py
+
+// sub_0043CEF0 (0x000270F0, 34 bytes)
+
+extern "C" void __cdecl sub_0043D6E0(void);
+extern "C" void __cdecl sub_006DC520(int);
+
+class Class_0043CEF0 {
+  public:
+    int sub_0043CEF0(int arg0);
+};
+
+int Class_0043CEF0::sub_0043CEF0(int arg0) {
+    sub_0043D6E0();
+    if ((arg0 & 1) && this) {
+        sub_006DC520((int)this);
+    }
+    return (int)this;
 }
 

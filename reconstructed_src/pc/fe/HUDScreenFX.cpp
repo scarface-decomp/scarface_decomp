@@ -1,13 +1,71 @@
 // ============================================================================
-// SCARFACE: THE WORLD IS YOURS — Retail PC Scarface.exe v1.00.2, fe/HUDScreenFX.cpp (3 verified)
+// SCARFACE: THE WORLD IS YOURS — Retail PC Scarface.exe v1.00.2, fe/HUDScreenFX.cpp (6 verified)
 // GENERATED from reports/verified_registry.json by portal/tools/registry_outputs.py. Do not edit.
-// PROGRESS: 3 of 9 functions matched (33.33%). NOT COMPLETE YET.
-// The 6 still to do are listed in their place in Original_Binary_Order_PC_1002.cpp as "// [TODO] address name (size)"
+// PROGRESS: 6 of 9 functions matched (66.67%). NOT COMPLETE YET.
+// The 3 still to do are listed in their place in Original_Binary_Order_PC_1002.cpp as "// [TODO] address name (size)"
 // lines, so you can see what is missing and where; matched ones are the C++ itself.
 // Every [VERIFIED] block compiled byte-for-byte with Microsoft (R) 32-bit C/C++ Optimizing Compiler Version 13.10.3052 for 80x86.
 // Blocks marked 'excerpt' are cut from the named source file and are built from that file;
 // every other block compiles on its own. The file as a whole is not one translation unit.
 // ============================================================================
+
+// ============================================================================
+// [VERIFIED] HUDScreenFX::vfunc_29 (0x005CC0B0, 148 B)
+// By: dnb4ever | Flags: /O2 /Ot /Oy /G7 /Gd /GR /EHsc /Zp4
+// What it does: Creates four linked resources from game data and sets up a helper object that is reused if already present.
+// ============================================================================
+// bin: pc
+// va: 0x005CC0B0
+// what: Creates four linked resources from game data and sets up a helper object that is reused if already present.
+// tool: claude-haiku
+extern "C" char DAT_00754CD8;
+extern "C" char DAT_00754CC8;
+extern "C" char DAT_00754CB8;
+extern "C" char DAT_00754CAC;
+extern "C" void* __cdecl sub_00438F20(void* p);
+extern "C" void* __cdecl sub_0043CE20(int size, int flags);
+
+class Obj_005CC0B0_Inner
+{
+public:
+    void* sub_005DBED0(int a, int b);
+    void sub_004073F0();
+    void sub_005DBE20(int a, int b);
+};
+
+class Obj_005CC0B0
+{
+public:
+    char m_pad00[0x78];
+    void* m_78;
+    void* m_7c;
+    void* m_80;
+    void* m_84;
+    void* m_88;
+    void sub_005A3870();
+    void sub_005CC0B0();
+};
+
+void Obj_005CC0B0::sub_005CC0B0()
+{
+    sub_005A3870();
+    m_78 = sub_00438F20(&DAT_00754CD8);
+    m_7c = sub_00438F20(&DAT_00754CC8);
+    m_80 = sub_00438F20(&DAT_00754CB8);
+    m_84 = sub_00438F20(&DAT_00754CAC);
+    if (m_88 == 0)
+    {
+        void* p = sub_0043CE20(0x18, 7);
+        void* r;
+        if (p != 0)
+            r = ((Obj_005CC0B0_Inner*)p)->sub_005DBED0(1, 7);
+        else
+            r = 0;
+        m_88 = r;
+    }
+    ((Obj_005CC0B0_Inner*)m_88)->sub_004073F0();
+    ((Obj_005CC0B0_Inner*)m_88)->sub_005DBE20((int)m_84, 7);
+}
 
 // ============================================================================
 // [VERIFIED] HUDScreenFX::vfunc_00 (0x005CC970, 6 B)
@@ -123,6 +181,65 @@ bool HUDScreenFX::vfunc_37(int a1, int a2)
 }
 
 // ============================================================================
+// [VERIFIED] HUDScreenFX::vfunc_44 (0x005CCA60, 142 B)
+// By: dnb4ever | Flags: /O2 /Ot /Oy /G7 /Gd /GR /EHsc /Zp4
+// What it does: Clears this object's state fields, resets two game resources and creates three linked entries.
+// ============================================================================
+// bin: pc
+// va: 0x005CCA60
+// what: Clears this object's state fields, resets two game resources and creates three linked entries.
+// tool: claude-haiku
+extern "C" int __stdcall sub_00430570(int a, int b, int c);
+extern "C" char DAT_00828908[];
+extern "C" char DAT_00828920[];
+
+struct Gobj_005CCA60 {
+    void sub_004C0E70();
+};
+
+struct Ent_005CCA60 {
+    void sub_00430920();
+};
+
+class HUDElement2 {
+public:
+    bool ActivateElement(int a);
+};
+
+class sub_005CCA60_Obj : public HUDElement2 {
+public:
+    bool sub_005CCA60(int a1);
+    char pad0[0x60];
+    unsigned char f60;
+    char pad1[0x6c - 0x61];
+    int f6c;
+    int f70;
+    int f74;
+    char pad2[0x94 - 0x78];
+    int f94;
+    int f98;
+    int f9c;
+};
+
+bool sub_005CCA60_Obj::sub_005CCA60(int a1)
+{
+    if (HUDElement2::ActivateElement(0)) return true;
+    f60 &= 0xfe;
+    f6c = 0;
+    f70 = 0;
+    f74 = 0;
+    f94 = 0;
+    f98 = 0;
+    f9c = 0;
+    ((Gobj_005CCA60*)DAT_00828908)->sub_004C0E70();
+    ((Gobj_005CCA60*)DAT_00828920)->sub_004C0E70();
+    ((Ent_005CCA60*)sub_00430570(0xc6, (int)this + 0x64, 0))->sub_00430920();
+    ((Ent_005CCA60*)sub_00430570(0xce, (int)this + 0x64, 1))->sub_00430920();
+    ((Ent_005CCA60*)sub_00430570(0xcf, (int)this + 0x64, 0))->sub_00430920();
+    return false;
+}
+
+// ============================================================================
 // [VERIFIED] HUDScreenFX::vfunc_01 (0x005CD4F0, 30 B)
 // By: RRutherrfordd (Founder) | Flags: /O2 /Ot /Oy /G6 /Gd /GR /EHsc /Zp4
 // ============================================================================
@@ -149,5 +266,94 @@ HUDScreenFX* HUDScreenFX::vfunc_01(int a1)
         sub_0043CE70((int)this);
     }
     return this;
+}
+
+// ============================================================================
+// [VERIFIED] HUDScreenFX::vfunc_54 (0x005CD510, 109 B)
+// By: dnb4ever | Flags: /O2 /Ot /Oy /G7 /Gd /GR /EHsc /Zp4
+// What it does: Checks up to three conditions for the given index and triggers a follow-up action when they pass.
+// ============================================================================
+// bin: pc
+// va: 0x005CD510
+// what: Checks up to three conditions for the given index and triggers a follow-up action when they pass.
+// tool: claude-haiku
+extern "C" void __stdcall sub_005A3990(int a);
+
+struct VB {
+    virtual void v00();
+    virtual void v01();
+    virtual void v02();
+    virtual void v03();
+    virtual void v04();
+    virtual void v05();
+    virtual void v06();
+    virtual void v07();
+    virtual void v08();
+    virtual void v09();
+    virtual void v10();
+    virtual void v11();
+    virtual void v12();
+    virtual void v13();
+    virtual void v14();
+    virtual void v15();
+    virtual void v16();
+    virtual void v17();
+    virtual void v18();
+    virtual void v19();
+    virtual void v20();
+    virtual void v21();
+    virtual void v22();
+    virtual void v23();
+    virtual void v24();
+    virtual void v25();
+    virtual void v26();
+    virtual void v27();
+    virtual void v28();
+    virtual void v29();
+    virtual void v30();
+    virtual void v31();
+    virtual void v32();
+    virtual void v33();
+    virtual void v34();
+    virtual void v35();
+    virtual void v36();
+    virtual void v37(int a, int b);
+};
+
+struct Q {
+    bool sub_005CCB60(int a);
+    bool sub_005CCAF0(int a);
+    bool sub_005CCC00(int a);
+};
+
+class Class_005CD510
+{
+public:
+    void sub_005CD510(int a);
+    char m_pad00[0x60];
+    unsigned char m_60;
+    char m_pad61[0x6c - 0x61];
+    int m_6c;
+    int m_70;
+    int m_74;
+};
+
+void Class_005CD510::sub_005CD510(int a)
+{
+    if (!(m_60 & 1)) return;
+    sub_005A3990(a);
+    bool bl = true;
+    if (m_70 != 0) {
+        bl = ((Q*)this)->sub_005CCB60(a);
+    }
+    if (m_6c != 0) {
+        bl = ((Q*)this)->sub_005CCAF0(a) && bl;
+    }
+    if (m_74 != 0) {
+        if (!((Q*)this)->sub_005CCC00(a)) return;
+    }
+    if (bl) {
+        ((VB*)this)->v37(0, 0);
+    }
 }
 

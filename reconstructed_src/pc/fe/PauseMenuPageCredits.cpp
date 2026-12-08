@@ -1,8 +1,8 @@
 // ============================================================================
-// SCARFACE: THE WORLD IS YOURS — Retail PC Scarface.exe v1.00.2, fe/PauseMenuPageCredits.cpp (2 verified)
+// SCARFACE: THE WORLD IS YOURS — Retail PC Scarface.exe v1.00.2, fe/PauseMenuPageCredits.cpp (3 verified)
 // GENERATED from reports/verified_registry.json by portal/tools/registry_outputs.py. Do not edit.
-// PROGRESS: 2 of 7 functions matched (28.57%). NOT COMPLETE YET.
-// The 5 still to do are listed in their place in Original_Binary_Order_PC_1002.cpp as "// [TODO] address name (size)"
+// PROGRESS: 3 of 7 functions matched (42.86%). NOT COMPLETE YET.
+// The 4 still to do are listed in their place in Original_Binary_Order_PC_1002.cpp as "// [TODO] address name (size)"
 // lines, so you can see what is missing and where; matched ones are the C++ itself.
 // Every [VERIFIED] block compiled byte-for-byte with Microsoft (R) 32-bit C/C++ Optimizing Compiler Version 13.10.3052 for 80x86.
 // Blocks marked 'excerpt' are cut from the named source file and are built from that file;
@@ -30,6 +30,59 @@ public:
 void* PauseMenuPageCredits::vfunc_00()
 {
     return DAT_0082ABA4;
+}
+
+// ============================================================================
+// [VERIFIED] PauseMenuPageCredits::vfunc_60 (0x005E2BC0, 54 B)
+// By: dnb4ever | Flags: /O2 /Ot /Oy /G6 /Gd /GR /EHsc /Zp4
+// What it does: Copies a value from one block into another, then passes a summed value to a linked object.
+// ============================================================================
+// bin: pc
+// va: 0x005E2BC0
+// what: Copies a value from one block into another, then passes a summed value to a linked object.
+// tool: claude-haiku
+class sub_005E2BC0_V {
+public:
+    virtual void f0() throw(...);
+    virtual void f1() throw(...);
+    virtual void f2() throw(...);
+    virtual void f3() throw(...);
+};
+
+struct sub_005E2BC0_Q {
+    char pad[0x28];
+    int m28;
+    char pad2[0x38 - 0x2c];
+    int m38;
+};
+
+class sub_005E2BC0_P {
+public:
+    char pad[0x14];
+    int m14;
+    void sub_005C4D90(int a) throw(...);
+};
+
+class sub_005E2BC0_Obj {
+public:
+    char pad[0x68];
+    sub_005E2BC0_Q* m68;
+    sub_005E2BC0_P* m6c;
+    char pad2[0xa8 - 0x70];
+    sub_005E2BC0_V sub_a8;
+    void sub_005E2BC0() throw(...);
+};
+
+void sub_005E2BC0_Obj::sub_005E2BC0() throw(...) {
+    sub_a8.f3();
+    sub_005E2BC0_P* p = m6c;
+    if (p != 0) {
+        sub_005E2BC0_Q* q = m68;
+        p->m14 = q->m38;
+        sub_005E2BC0_Q* r = m68;
+        int v = r->m38 + r->m28;
+        m6c->sub_005C4D90(v);
+    }
 }
 
 // ============================================================================

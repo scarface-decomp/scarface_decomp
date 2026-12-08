@@ -1,9 +1,7 @@
 // ============================================================================
-// SCARFACE: THE WORLD IS YOURS — Retail PC Scarface.exe v1.00.2, engine/Animation360Track.cpp (15 verified)
+// SCARFACE: THE WORLD IS YOURS — Retail PC Scarface.exe v1.00.2, engine/Animation360Track.cpp (16 verified)
 // GENERATED from reports/verified_registry.json by portal/tools/registry_outputs.py. Do not edit.
-// PROGRESS: 15 of 16 functions matched (93.75%). NOT COMPLETE YET.
-// The 1 still to do are listed in their place in Original_Binary_Order_PC_1002.cpp as "// [TODO] address name (size)"
-// lines, so you can see what is missing and where; matched ones are the C++ itself.
+// PROGRESS: COMPLETE. All 16 functions are matched.
 // Every [VERIFIED] block compiled byte-for-byte with Microsoft (R) 32-bit C/C++ Optimizing Compiler Version 13.10.3052 for 80x86.
 // Blocks marked 'excerpt' are cut from the named source file and are built from that file;
 // every other block compiles on its own. The file as a whole is not one translation unit.
@@ -479,6 +477,42 @@ float Animation360Track::vfunc_16()
 int __cdecl sub_0050DF80()
 {
     return 0x1;
+}
+
+// ============================================================================
+// [VERIFIED] Animation360Track::vfunc_21 (0x00643DC0, 79 B)
+// By: dnb4ever | Flags: /O2 /Ot /Oy /G6 /Gd /GR /EHsc /Zp4
+// What it does: Looks up an object through a virtual call and tests whether its x and y position passes the given query.
+// ============================================================================
+// bin: pc
+// va: 0x00643DC0
+// what: Looks up an object through a virtual call and tests whether its x and y position passes the given query.
+// tool: claude-haiku
+class Q_00643DC0 {
+public:
+    bool sub_00645280(float x, float y, void* p);
+};
+
+class Obj_00643DC0 {
+public:
+    bool sub_00643DC0(void* p, Q_00643DC0* q);
+    virtual void v0() {} virtual void v1() {} virtual void v2() {} virtual void v3() {} virtual void v4() {} virtual void v5() {} virtual void v6() {} virtual void v7() {}
+    virtual void v8() {} virtual void v9() {} virtual void v10() {} virtual void v11() {} virtual void v12() {} virtual void v13() {} virtual void v14() {} virtual void v15() {}
+    virtual float v16();
+    virtual float v17();
+    virtual void v18() {}
+    virtual void v19() {}
+    virtual void* v20(void* p);
+};
+
+bool Obj_00643DC0::sub_00643DC0(void* p, Q_00643DC0* q) {
+    void* edi = v20(p);
+    if (edi == 0) {
+        return false;
+    }
+    float x = v16();
+    float y = v17();
+    return q->sub_00645280(x, y, edi);
 }
 
 // ============================================================================

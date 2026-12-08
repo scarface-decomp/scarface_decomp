@@ -1,13 +1,138 @@
 // ============================================================================
-// SCARFACE: THE WORLD IS YOURS — Retail PC Scarface.exe v1.00.2, fe/BusinessHUD.cpp (4 verified)
+// SCARFACE: THE WORLD IS YOURS — Retail PC Scarface.exe v1.00.2, fe/BusinessHUD.cpp (6 verified)
 // GENERATED from reports/verified_registry.json by portal/tools/registry_outputs.py. Do not edit.
-// PROGRESS: 4 of 11 functions matched (36.36%). NOT COMPLETE YET.
-// The 7 still to do are listed in their place in Original_Binary_Order_PC_1002.cpp as "// [TODO] address name (size)"
+// PROGRESS: 6 of 11 functions matched (54.55%). NOT COMPLETE YET.
+// The 5 still to do are listed in their place in Original_Binary_Order_PC_1002.cpp as "// [TODO] address name (size)"
 // lines, so you can see what is missing and where; matched ones are the C++ itself.
 // Every [VERIFIED] block compiled byte-for-byte with Microsoft (R) 32-bit C/C++ Optimizing Compiler Version 13.10.3052 for 80x86.
 // Blocks marked 'excerpt' are cut from the named source file and are built from that file;
 // every other block compiles on its own. The file as a whole is not one translation unit.
 // ============================================================================
+
+// ============================================================================
+// [VERIFIED] BusinessHUD::vfunc_00 (0x005B5650, 48 B)
+// By: dnb4ever | Flags: /O2 /Ot /Oy /G7 /Gd /GR /EHsc /Zp4
+// What it does: Notifies the owned object when a flag is set and the stored value is nonzero.
+// ============================================================================
+// bin: pc
+// va: 0x005B5650
+// what: Notifies the owned object when a flag is set and the stored value is nonzero.
+// tool: claude-haiku
+extern "C" char DAT_0074FDA4;
+
+struct Obj
+{
+    virtual void vfunc_00();
+    virtual void vfunc_01();
+    virtual void vfunc_02(int, int);
+};
+
+struct Outer
+{
+    char m_pad00[0x60];
+    unsigned char m_Field60; // +0x60
+    char m_pad61[0xB];
+    Obj* m_Field6C; // +0x6C
+    void sub_005B4270();
+    void sub_005B4E40();
+};
+
+class Class_005B5650
+{
+public:
+    void sub_005B5650();
+    char m_pad00[0x4];
+    int m_Field04; // +0x04
+};
+
+void Class_005B5650::sub_005B5650()
+{
+    Outer* s = (Outer*)((char*)this - 0x68);
+    if (m_Field04 != 0) {
+        if (s->m_Field60 & 0x10) {
+            s->m_Field6C->vfunc_02(0, (int)&DAT_0074FDA4);
+            s->sub_005B4270();
+            s->sub_005B4E40();
+        }
+    }
+}
+
+// ============================================================================
+// [VERIFIED] BusinessHUD::vfunc_00 (0x005C2BD0, 79 B)
+// By: dnb4ever | Flags: /O2 /Ot /Oy /G7 /Gd /GR /EHsc /Zp4
+// What it does: Handles two game messages, setting a flag from a count value and passing the count to the linked object.
+// ============================================================================
+// bin: pc
+// va: 0x005C2BD0
+// what: Handles two game messages, setting a flag from a count value and passing the count to the linked object.
+// tool: claude-haiku
+struct Obj_005C2BD0
+{
+    virtual void d0();
+    virtual void d1();
+    virtual void d2();
+    virtual void d3();
+    virtual void d4();
+    virtual void d5();
+    virtual void d6();
+    virtual void d7();
+    virtual void d8();
+    virtual void d9();
+    virtual void d10();
+    virtual void d11();
+    virtual void d12();
+    virtual void d13();
+    virtual void d14();
+    virtual void d15();
+    virtual void d16();
+    virtual void d17();
+    virtual void d18();
+    virtual void d19();
+    virtual void d20();
+    virtual void d21();
+    virtual void d22();
+    virtual void d23();
+    virtual void d24();
+    virtual void d25();
+    virtual void d26();
+    virtual void d27();
+    virtual void d28();
+    virtual void d29();
+    virtual void d30();
+    virtual void d31();
+    virtual void d32();
+    virtual void d33();
+    virtual void d34();
+    virtual void d35();
+    virtual void v36(int a, int b);
+    void sub_005B55F0(int a);
+};
+
+struct Arg_005C2BD0
+{
+    char m_pad00[0x8];
+    int m_Field08;
+};
+
+class Class_005C2BD0
+{
+public:
+    void sub_005C2BD0(int a1, int a2);
+    char m_pad00[0x15];
+    bool m_Field15;
+};
+
+void Class_005C2BD0::sub_005C2BD0(int a1, int a2)
+{
+    if (a1 == 200) {
+        m_Field15 = ((Arg_005C2BD0*)a2)->m_Field08 > 0;
+        ((Obj_005C2BD0*)((char*)this - 0x64))->v36(1, 1);
+        return;
+    }
+    if (a1 == 202) {
+        ((Obj_005C2BD0*)((char*)this - 0x64))->sub_005B55F0(((Arg_005C2BD0*)a2)->m_Field08);
+    }
+}
 
 // ============================================================================
 // [VERIFIED] BusinessHUD::vfunc_51 (0x005C2C20, 32 B)

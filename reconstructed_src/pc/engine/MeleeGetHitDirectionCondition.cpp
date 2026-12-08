@@ -1,9 +1,7 @@
 // ============================================================================
-// SCARFACE: THE WORLD IS YOURS — Retail PC Scarface.exe v1.00.2, engine/MeleeGetHitDirectionCondition.cpp (2 verified)
+// SCARFACE: THE WORLD IS YOURS — Retail PC Scarface.exe v1.00.2, engine/MeleeGetHitDirectionCondition.cpp (3 verified)
 // GENERATED from reports/verified_registry.json by portal/tools/registry_outputs.py. Do not edit.
-// PROGRESS: 2 of 3 functions matched (66.67%). NOT COMPLETE YET.
-// The 1 still to do are listed in their place in Original_Binary_Order_PC_1002.cpp as "// [TODO] address name (size)"
-// lines, so you can see what is missing and where; matched ones are the C++ itself.
+// PROGRESS: COMPLETE. All 3 functions are matched.
 // Every [VERIFIED] block compiled byte-for-byte with Microsoft (R) 32-bit C/C++ Optimizing Compiler Version 13.10.3052 for 80x86.
 // Blocks marked 'excerpt' are cut from the named source file and are built from that file;
 // every other block compiles on its own. The file as a whole is not one translation unit.
@@ -77,5 +75,48 @@ MeleeGetHitDirectionCondition* MeleeGetHitDirectionCondition::vfunc_03(int a1)
         sub_006E9810((int)this);
     }
     return this;
+}
+
+// ============================================================================
+// [VERIFIED] MeleeGetHitDirectionCondition::vfunc_15 (0x004100C0, 41 B)
+// By: dnb4ever | Flags: /O2 /Ot /Oy /G7 /Gd /GR /EHsc /Zp4
+// What it does: Returns whether this object's value matches one looked up from a given object's linked record.
+// ============================================================================
+// bin: pc
+// va: 0x004100C0
+// what: Returns whether this object's value matches one looked up from a given object's linked record.
+// tool: claude-haiku
+extern "C" int __cdecl sub_00443A00(int a);
+
+class Obj_004100C0
+{
+public:
+    char m_pad00[0x1C];
+    int m_Field1C;
+};
+
+class Obj2_004100C0
+{
+public:
+    char m_pad00[0x150];
+    int m_Field150;
+};
+
+class Class_004100C0
+{
+public:
+    bool sub_004100C0(Obj_004100C0* a1, int a2);
+    char m_pad00[0x10];
+    int m_Field10;
+};
+
+bool Class_004100C0::sub_004100C0(Obj_004100C0* a1, int a2)
+{
+    bool r = false;
+    if (a1) {
+        Obj2_004100C0* p = (Obj2_004100C0*)sub_00443A00(a1->m_Field1C);
+        r = (m_Field10 == p->m_Field150);
+    }
+    return r;
 }
 

@@ -1,0 +1,332 @@
+// ============================================================================
+// SCARFACE: THE WORLD IS YOURS — Retail PC Scarface.exe v1.00.2, om/AllocatorNew__.cpp (11 verified)
+// GENERATED from reports/verified_registry.json by portal/tools/registry_outputs.py. Do not edit.
+// PROGRESS: 11 of 12 functions matched (91.67%). NOT COMPLETE YET.
+// The 1 still to do are listed in their place in Original_Binary_Order_PC_1002.cpp as "// [TODO] address name (size)"
+// lines, so you can see what is missing and where; matched ones are the C++ itself.
+// Every [VERIFIED] block compiled byte-for-byte with Microsoft (R) 32-bit C/C++ Optimizing Compiler Version 13.10.3052 for 80x86.
+// Blocks marked 'excerpt' are cut from the named source file and are built from that file;
+// every other block compiles on its own. The file as a whole is not one translation unit.
+// ============================================================================
+
+// ============================================================================
+// [VERIFIED] om::MetaAttrib<container::ArrayDynamic<om::String, container::AllocatorNew>>::vfunc_00 (0x004A7DB0, 68 B)
+// By: dnb4ever | Flags: /O2 /Ot /Oy /G6 /Gd /GR /EHsc /Zp4
+// What it does: Initializes the object and, when a flag bit is set, invokes a stored callback and sends a short setup record.
+// ============================================================================
+// bin: pc
+// va: 0x004A7DB0
+// what: Initializes the object and, when a flag bit is set, invokes a stored callback and sends a short setup record.
+// tool: claude-haiku
+extern "C" char DAT_007C6200[];
+extern "C" void __cdecl sub_004A7960(void);
+extern "C" void __cdecl sub_006EE890(int, int);
+extern "C" void (__fastcall *DAT_0072F1B4)(void*);
+
+class Class_004A7DB0
+{
+public:
+    Class_004A7DB0* sub_004A7DB0(unsigned char a1);
+};
+
+Class_004A7DB0* Class_004A7DB0::sub_004A7DB0(unsigned char a1)
+{
+    int loc[2];
+
+    sub_004A7960();
+    if (a1 & 1) {
+        DAT_0072F1B4((void*)DAT_007C6200);
+        loc[0] = 28;
+        loc[1] = 4;
+        sub_006EE890((int)loc, (int)this);
+    }
+    return this;
+}
+
+// ============================================================================
+// [VERIFIED] om::MetaAttrib<container::ArrayDynamic<om::String, container::AllocatorNew>>::vfunc_02 (0x004A8200, 26 B)
+// By: dnb4ever | Flags: /O2 /Ot /Oy /G6 /Gd /GR /EHsc /Zp4
+// What it does: Forwards a value to a routine with an offset added to the object's stored base value.
+// ============================================================================
+// bin: pc
+// va: 0x004A8200
+// what: Forwards a value to a routine with an offset added to the object's stored base value.
+// tool: claude-haiku
+extern "C" void __cdecl sub_004A8220(int a, int);
+
+class Class_sub_004A8200
+{
+public:
+    void sub_004A8200(int a1, int a2);
+    char m_pad00[0x14];
+    volatile int m_14;
+};
+
+void Class_sub_004A8200::sub_004A8200(int a1, int a2)
+{
+    int base = m_14;
+    sub_004A8220(a1, base + a2);
+}
+
+// ============================================================================
+// [VERIFIED] om::MetaAttribScalar<container::ArrayDynamic<unsigned short, container::AllocatorNew>>::vfunc_02 (0x004A8290, 26 B)
+// By: dnb4ever | Flags: /O2 /Ot /Oy /G6 /Gd /GR /EHsc /Zp4
+// ============================================================================
+// Same machine code as om::MetaAttribScalar<container::ArrayDynamic<unsigned short, container::AllocatorNew>>::vfunc_01 (PC 0x004A89D0), which was matched first;
+// its addresses and names were swapped for this function's.
+// bin: pc
+// va: 0x004A8290
+// what: Forwards a value to a routine with an offset added to the object's stored base value.
+// tool: claude-haiku
+extern "C" void __cdecl sub_004A82B0(int a, int);
+
+class Class_sub_004A8290
+{
+public:
+    void sub_004A8290(int a1, int a2);
+    char m_pad00[0x14];
+    volatile int m_Field14;
+};
+
+void Class_sub_004A8290::sub_004A8290(int a1, int a2)
+{
+    int base = m_Field14;
+    sub_004A82B0(a1, base + a2);
+}
+
+// ============================================================================
+// [VERIFIED] om::MetaAttrib<container::ArrayDynamic<container::ArrayDynamic<om::String, container::AllocatorNew>, container::AllocatorNew>>::vfunc_02 (0x004A83B0, 26 B)
+// By: dnb4ever | Flags: /O2 /Ot /Oy /G6 /Gd /GR /EHsc /Zp4
+// What it does: Forwards a value to a routine with an offset added to the object's stored base value.
+// ============================================================================
+// bin: pc
+// va: 0x004A83B0
+// what: Forwards a value to a routine with an offset added to the object's stored base value.
+// tool: claude-haiku
+extern "C" void __cdecl sub_004A83D0(int a, int);
+
+class Class_sub_004A83B0
+{
+public:
+    void sub_004A83B0(int a1, int a2);
+    char m_pad00[0x14];
+    volatile int m_14;
+};
+
+void Class_sub_004A83B0::sub_004A83B0(int a1, int a2)
+{
+    int base = m_14;
+    sub_004A83D0(a1, base + a2);
+}
+
+// ============================================================================
+// [VERIFIED] om::MetaAttribScalar<container::ArrayDynamic<unsigned short, container::AllocatorNew>>::vfunc_03 (0x004A84C0, 19 B)
+// By: dnb4ever | Flags: /O2 /Ot /Oy /G7 /Gd /GR /EHsc /Zp4
+// What it does: Calls a method on an object found at an offset from this one, passing it the address of a field.
+// ============================================================================
+// bin: pc
+// va: 0x004A84C0
+// what: Calls a method on an object found at an offset from this one, passing it the address of a field.
+// tool: claude-haiku
+class Class_004A84E0
+{
+public:
+    void sub_004A84E0(int p);
+};
+
+class Class_004A84C0
+{
+public:
+    void sub_004A84C0(int a1);
+    char m_pad00[0x14];
+    int m_Field14;
+    char m_pad18[0x24];
+    int m_Field3C;
+};
+
+void Class_004A84C0::sub_004A84C0(int a1)
+{
+    Class_004A84E0* o = (Class_004A84E0*)(m_Field14 + a1);
+    o->sub_004A84E0((int)(&m_Field3C));
+}
+
+// ============================================================================
+// [VERIFIED] om::MetaAttribScalar<container::ArrayDynamic<unsigned short, container::AllocatorNew>>::vfunc_00 (0x004A85E0, 68 B)
+// By: dnb4ever | Flags: /O2 /Ot /Oy /G6 /Gd /GR /EHsc /Zp4
+// What it does: Initializes the object and, when a flag bit is set, invokes a stored callback and sends a short setup record.
+// ============================================================================
+// bin: pc
+// va: 0x004A85E0
+// what: Initializes the object and, when a flag bit is set, invokes a stored callback and sends a short setup record.
+// tool: claude-haiku
+extern "C" char DAT_007C61A0[];
+extern "C" int DAT_0072F1B4;
+extern "C" void __cdecl sub_006EE890(int a, int b);
+
+struct Dummy_8630 { void sub_004A8630(); };
+typedef void (Dummy_8630::*PFN_1B4)();
+
+class sub_004A85E0_Obj {
+public:
+    sub_004A85E0_Obj* sub_004A85E0(int a1);
+};
+
+sub_004A85E0_Obj* sub_004A85E0_Obj::sub_004A85E0(int a1)
+{
+    ((Dummy_8630*)this)->sub_004A8630();
+    if (a1 & 1) {
+        PFN_1B4 fp = *(PFN_1B4*)&DAT_0072F1B4;
+        (((Dummy_8630*)DAT_007C61A0)->*fp)();
+        int local[2];
+        local[0] = 76;
+        local[1] = 4;
+        sub_006EE890((int)local, (int)this);
+    }
+    return this;
+}
+
+// ============================================================================
+// [VERIFIED] om::MetaAttribScalar<container::ArrayDynamic<om::String, container::AllocatorNew>>::vfunc_03 (0x004A8710, 19 B)
+// By: dnb4ever | Flags: /O2 /Ot /Oy /G7 /Gd /GR /EHsc /Zp4
+// What it does: Passes the address of a field to a method on an object found at an offset from this one.
+// ============================================================================
+// bin: pc
+// va: 0x004A8710
+// what: Passes the address of a field to a method on an object found at an offset from this one.
+// tool: claude-haiku
+class Target_004A8730
+{
+public:
+    void sub_004A8730(int* p);
+};
+
+class Class_004A8710
+{
+public:
+    void sub_004A8710(int a1);
+    char m_pad00[0x14];
+    int m_Field14;
+    char m_pad18[0x24];
+    int m_Field3C;
+};
+
+void Class_004A8710::sub_004A8710(int a1)
+{
+    ((Target_004A8730*)(m_Field14 + a1))->sub_004A8730(&m_Field3C);
+}
+
+// ============================================================================
+// [VERIFIED] om::MetaAttribScalar<container::ArrayDynamic<om::String, container::AllocatorNew>>::vfunc_00 (0x004A88B0, 68 B)
+// By: dnb4ever | Flags: /O2 /Ot /Oy /G6 /Gd /GR /EHsc /Zp4
+// What it does: Initializes the object and, when a flag bit is set, fires a stored callback and sends a 76-byte setup record.
+// ============================================================================
+// bin: pc
+// va: 0x004A88B0
+// what: Initializes the object and, when a flag bit is set, fires a stored callback and sends a 76-byte setup record.
+// tool: claude-haiku
+extern "C" char DAT_007C6138[];
+extern "C" void (__fastcall* DAT_0072F1B4)(void*);
+extern "C" void __cdecl sub_006EE890(int, int);
+
+struct sub_004A88B0_L {
+    int a;
+    int b;
+};
+
+class Class_004A88B0
+{
+public:
+    void sub_004A8900() throw(...);
+    Class_004A88B0* sub_004A88B0(int a1) throw(...);
+};
+
+Class_004A88B0* Class_004A88B0::sub_004A88B0(int a1) throw(...)
+{
+    sub_004A8900();
+    if (a1 & 1) {
+        DAT_0072F1B4((void*)DAT_007C6138);
+        sub_004A88B0_L l;
+        l.a = 0x4c;
+        l.b = 4;
+        sub_006EE890((int)&l, (int)this);
+    }
+    return this;
+}
+
+// ============================================================================
+// [VERIFIED] om::MetaAttribScalar<container::ArrayDynamic<unsigned short, container::AllocatorNew>>::vfunc_01 (0x004A89D0, 26 B)
+// By: dnb4ever | Flags: /O2 /Ot /Oy /G6 /Gd /GR /EHsc /Zp4
+// What it does: Forwards a value to a routine with an offset added to the object's stored base value.
+// ============================================================================
+// bin: pc
+// va: 0x004A89D0
+// what: Forwards a value to a routine with an offset added to the object's stored base value.
+// tool: claude-haiku
+extern "C" void __cdecl sub_004A89F0(int a, int);
+
+class Class_sub_004A89D0
+{
+public:
+    void sub_004A89D0(int a1, int a2);
+    char m_pad00[0x14];
+    volatile int m_Field14;
+};
+
+void Class_sub_004A89D0::sub_004A89D0(int a1, int a2)
+{
+    int base = m_Field14;
+    sub_004A89F0(a1, base + a2);
+}
+
+// ============================================================================
+// [VERIFIED] om::MetaAttrib<container::ArrayDynamic<om::String, container::AllocatorNew>>::vfunc_01 (0x004AB690, 26 B)
+// By: dnb4ever | Flags: /O2 /Ot /Oy /G6 /Gd /GR /EHsc /Zp4
+// ============================================================================
+// Same machine code as om::MetaAttrib<container::ArrayDynamic<om::String, container::AllocatorNew>>::vfunc_02 (PC 0x004A8200), which was matched first;
+// its addresses and names were swapped for this function's.
+// bin: pc
+// va: 0x004AB690
+// what: Forwards a value to a routine with an offset added to the object's stored base value.
+// tool: claude-haiku
+extern "C" void __cdecl sub_004AB6B0(int a, int);
+
+class Class_sub_004AB690
+{
+public:
+    void sub_004AB690(int a1, int a2);
+    char m_pad00[0x14];
+    volatile int m_14;
+};
+
+void Class_sub_004AB690::sub_004AB690(int a1, int a2)
+{
+    int base = m_14;
+    sub_004AB6B0(a1, base + a2);
+}
+
+// ============================================================================
+// [VERIFIED] om::MetaAttrib<container::ArrayDynamic<container::ArrayDynamic<om::String, container::AllocatorNew>, container::AllocatorNew>>::vfunc_01 (0x004AB8D0, 26 B)
+// By: dnb4ever | Flags: /O2 /Ot /Oy /G6 /Gd /GR /EHsc /Zp4
+// ============================================================================
+// Same machine code as om::MetaAttrib<container::ArrayDynamic<container::ArrayDynamic<om::String, container::AllocatorNew>, container::AllocatorNew>>::vfunc_02 (PC 0x004A83B0), which was matched first;
+// its addresses and names were swapped for this function's.
+// bin: pc
+// va: 0x004AB8D0
+// what: Forwards a value to a routine with an offset added to the object's stored base value.
+// tool: claude-haiku
+extern "C" void __cdecl sub_004AB8F0(int a, int);
+
+class Class_sub_004AB8D0
+{
+public:
+    void sub_004AB8D0(int a1, int a2);
+    char m_pad00[0x14];
+    volatile int m_14;
+};
+
+void Class_sub_004AB8D0::sub_004AB8D0(int a1, int a2)
+{
+    int base = m_14;
+    sub_004AB8F0(a1, base + a2);
+}
+

@@ -1,13 +1,55 @@
 // ============================================================================
-// SCARFACE: THE WORLD IS YOURS — Retail PC Scarface.exe v1.00.2, fe/HUDTimer.cpp (8 verified)
+// SCARFACE: THE WORLD IS YOURS — Retail PC Scarface.exe v1.00.2, fe/HUDTimer.cpp (10 verified)
 // GENERATED from reports/verified_registry.json by portal/tools/registry_outputs.py. Do not edit.
-// PROGRESS: 8 of 12 functions matched (66.67%). NOT COMPLETE YET.
-// The 4 still to do are listed in their place in Original_Binary_Order_PC_1002.cpp as "// [TODO] address name (size)"
+// PROGRESS: 10 of 12 functions matched (83.33%). NOT COMPLETE YET.
+// The 2 still to do are listed in their place in Original_Binary_Order_PC_1002.cpp as "// [TODO] address name (size)"
 // lines, so you can see what is missing and where; matched ones are the C++ itself.
 // Every [VERIFIED] block compiled byte-for-byte with Microsoft (R) 32-bit C/C++ Optimizing Compiler Version 13.10.3052 for 80x86.
 // Blocks marked 'excerpt' are cut from the named source file and are built from that file;
 // every other block compiles on its own. The file as a whole is not one translation unit.
 // ============================================================================
+
+// ============================================================================
+// [VERIFIED] HUDTimer::vfunc_29 (0x005CEA20, 65 B)
+// By: dnb4ever | Flags: /O2 /Ot /Oy /G6 /Gd /GR /EHsc /Zp4
+// What it does: Looks up four named values from game data and stores them into fields of this object.
+// ============================================================================
+// bin: pc
+// va: 0x005CEA20
+// what: Looks up four named values from game data and stores them into fields of this object.
+// tool: x86-msvc71-r001 (fine-tuned local model)
+// Same machine code as sub_001A5C30 (0x001A5C30), which was matched first;
+// its addresses and names were swapped for this function's.
+// sub_005CEA20 (0x005CEA20, 65 bytes)
+// Starter code written from the disassembly. Names and types are guesses; rename and
+// retype them as you work it out. Calls and globals already use their real addresses.
+
+extern "C" char DAT_00755130[];
+extern "C" char DAT_0075513C[];
+extern "C" char DAT_00755148[];
+extern "C" char DAT_00755158[];
+extern "C" int __cdecl sub_00438F20(int);
+extern "C" void __cdecl sub_005A3870(void);
+
+class Class_005CEA20
+{
+public:
+    void sub_005CEA20();
+    char m_pad00[0x68];
+    int m_Field68; // +0x68
+    int m_Field6C; // +0x6C
+    int m_Field70; // +0x70
+    int m_Field74; // +0x74
+};
+
+void Class_005CEA20::sub_005CEA20()
+{
+    sub_005A3870();
+    m_Field68 = sub_00438F20((int)DAT_00755158);
+    m_Field6C = sub_00438F20((int)DAT_00755148);
+    m_Field70 = sub_00438F20((int)DAT_0075513C);
+    m_Field74 = sub_00438F20((int)DAT_00755130);
+}
 
 // ============================================================================
 // [VERIFIED] HUDTimer::vfunc_04 (0x005CEA70, 47 B)
@@ -167,6 +209,44 @@ void HUDTimer::vfunc_30(int a1)
     m_Field80 = *(int*)(*(int*)(a1 + 4) + 8);
     a1 = a1;
     sub_005A3A80(a1);
+}
+
+// ============================================================================
+// [VERIFIED] HUDTimer::vfunc_35 (0x005CEB10, 107 B)
+// By: dnb4ever | Flags: /O2 /Ot /Oy /G6 /Gd /GR /EHsc /Zp4
+// What it does: Starts or stops a helper object on this entity based on the flag, returning early if the base check passes.
+// ============================================================================
+// bin: pc
+// va: 0x005CEB10
+// what: Starts or stops a helper object on this entity based on the flag, returning early if the base check passes.
+// tool: claude-haiku
+extern "C" void sub_00430570(void);
+
+struct R {
+    void sub_00430920(void);
+    void sub_004309D0(void);
+};
+
+struct Self {
+    char pad00[0x64];
+    bool sub_005A3AF0(int a, int b, int c);
+    bool sub_005CEB10(int a1, int a2, int a3);
+};
+
+bool Self::sub_005CEB10(int a1, int a2, int a3) {
+    if (sub_005A3AF0(a1, 0, 0)) {
+        return true;
+    }
+    if ((unsigned char)a1 != 0) {
+        void* q = this ? (void*)((char*)this + 0x64) : 0;
+        R* r = (R*)((void* (__stdcall*)(int, int, int))sub_00430570)(0x9c, (int)q, 1);
+        r->sub_00430920();
+        return false;
+    }
+    void* q2 = this ? (void*)((char*)this + 0x64) : 0;
+    R* r2 = (R*)((void* (__stdcall*)(int, int))sub_00430570)(0x9c, (int)q2);
+    r2->sub_004309D0();
+    return false;
 }
 
 // ============================================================================

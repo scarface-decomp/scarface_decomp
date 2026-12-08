@@ -1,8 +1,8 @@
 // ============================================================================
-// SCARFACE: THE WORLD IS YOURS — Retail PC Scarface.exe v1.00.2, fe/EmpireHUD.cpp (4 verified)
+// SCARFACE: THE WORLD IS YOURS — Retail PC Scarface.exe v1.00.2, fe/EmpireHUD.cpp (7 verified)
 // GENERATED from reports/verified_registry.json by portal/tools/registry_outputs.py. Do not edit.
-// PROGRESS: 4 of 8 functions matched (50.00%). NOT COMPLETE YET.
-// The 4 still to do are listed in their place in Original_Binary_Order_PC_1002.cpp as "// [TODO] address name (size)"
+// PROGRESS: 7 of 8 functions matched (87.50%). NOT COMPLETE YET.
+// The 1 still to do are listed in their place in Original_Binary_Order_PC_1002.cpp as "// [TODO] address name (size)"
 // lines, so you can see what is missing and where; matched ones are the C++ itself.
 // Every [VERIFIED] block compiled byte-for-byte with Microsoft (R) 32-bit C/C++ Optimizing Compiler Version 13.10.3052 for 80x86.
 // Blocks marked 'excerpt' are cut from the named source file and are built from that file;
@@ -136,6 +136,124 @@ bool EmpireHUD::vfunc_45(int a1)
     }
     m_Field7D = (unsigned char)r_ebx;
     return false;
+}
+
+// ============================================================================
+// [VERIFIED] EmpireHUD::vfunc_00 (0x005B9590, 47 B)
+// By: dnb4ever | Flags: /O2 /Ot /Oy /G7 /Gd /GR /EHsc /Zp4
+// What it does: Notifies the owned object when a flag is set, then closes its helper when a second flag is also set.
+// ============================================================================
+// bin: pc
+// va: 0x005B9590
+// what: Notifies the owned object when a flag is set, then closes its helper when a second flag is also set.
+// tool: claude-haiku
+extern "C" char DAT_00750F80[];
+class VB_005B9590 { public: virtual void v0(); virtual void v1(); virtual void v2(int a, int b); };
+class B_005B80F0 { public: void sub_005B80F0(); };
+
+class Obj_005B9590 {
+public:
+    char pad00[4];
+    int m_Field04;
+    void sub_005B9590();
+};
+
+void Obj_005B9590::sub_005B9590() {
+    char* t = (char*)this - 0x68;
+    if (m_Field04) {
+        if (*(unsigned char*)(t + 0x60) & 0x10) {
+            ((VB_005B9590*)*(int*)(t + 0x6c))->v2(0, (int)DAT_00750F80);
+            if (*(unsigned char*)(t + 0x7d)) {
+                ((B_005B80F0*)t)->sub_005B80F0();
+                return;
+            }
+        }
+    }
+}
+
+// ============================================================================
+// [VERIFIED] EmpireHUD::vfunc_01 (0x005B95C0, 47 B)
+// By: dnb4ever | Flags: /O2 /Ot /Oy /G7 /Gd /GR /EHsc /Zp4
+// What it does: Notifies the owned object when a flag is set, then closes its helper when a second flag is also set.
+// ============================================================================
+// bin: pc
+// va: 0x005B95C0
+// what: Notifies the owned object when a flag is set, then closes its helper when a second flag is also set.
+// tool: claude-haiku
+struct Obj_005B95C0 {
+  virtual void v0();
+  virtual void v1();
+  virtual void v2();
+  virtual void v3(int a, int b);
+};
+
+struct Outer_005B95C0 {
+  char pad000[0x60];
+  unsigned char m60;
+  char pad061[0x0b];
+  Obj_005B95C0* m6c;
+  char pad070[0x0d];
+  unsigned char m7d;
+  void sub_005B80F0();
+};
+
+extern char DAT_00750f80;
+
+class Cls_005B95C0 {
+public:
+  char pad000[4];
+  int m_04;
+  void sub_005B95C0();
+};
+
+void Cls_005B95C0::sub_005B95C0() {
+  Outer_005B95C0* o = (Outer_005B95C0*)((char*)this - 0x68);
+  if (m_04 != 0) {
+    if ((o->m60 & 0x10) != 0) {
+      o->m6c->v3(0, (int)&DAT_00750f80);
+      if (o->m7d != 0) {
+        o->sub_005B80F0();
+        return;
+      }
+    }
+  }
+}
+
+// ============================================================================
+// [VERIFIED] EmpireHUD::vfunc_35 (0x005C36D0, 107 B)
+// By: dnb4ever | Flags: /O2 /Ot /Oy /G6 /Gd /GR /EHsc /Zp4
+// What it does: Creates a helper object of a fixed type and starts or stops it depending on the flag, after a base check.
+// ============================================================================
+// bin: pc
+// va: 0x005C36D0
+// what: Creates a helper object of a fixed type and starts or stops it depending on the flag, after a base check.
+// tool: claude-haiku
+extern "C" void sub_00430570();
+
+struct Obj2 {
+  void sub_00430920();
+  void sub_004309D0();
+};
+
+struct Obj {
+  bool sub_005A3AF0(int a, int b, int c);
+  bool sub_005C36D0(int a1, int a2, int a3);
+};
+
+bool Obj::sub_005C36D0(int a1, int a2, int a3) {
+  if (this->sub_005A3AF0(a1, 0, 0)) {
+    return true;
+  }
+  if ((unsigned char)a1 != 0) {
+    char* x = (this != 0) ? ((char*)this + 0x64) : 0;
+    Obj2* r = (Obj2*)((int (__stdcall*)(int, int, int))sub_00430570)(0xc7, (int)x, 0);
+    r->sub_00430920();
+    return false;
+  }
+  char* x = (this != 0) ? ((char*)this + 0x64) : 0;
+  Obj2* r = (Obj2*)((int (__stdcall*)(int, int))sub_00430570)(0xc7, (int)x);
+  r->sub_004309D0();
+  return false;
 }
 
 // ============================================================================

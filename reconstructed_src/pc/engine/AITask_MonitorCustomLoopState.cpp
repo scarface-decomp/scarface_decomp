@@ -1,13 +1,44 @@
 // ============================================================================
-// SCARFACE: THE WORLD IS YOURS — Retail PC Scarface.exe v1.00.2, engine/AITask_MonitorCustomLoopState.cpp (5 verified)
+// SCARFACE: THE WORLD IS YOURS — Retail PC Scarface.exe v1.00.2, engine/AITask_MonitorCustomLoopState.cpp (6 verified)
 // GENERATED from reports/verified_registry.json by portal/tools/registry_outputs.py. Do not edit.
-// PROGRESS: 5 of 9 functions matched (55.56%). NOT COMPLETE YET.
-// The 4 still to do are listed in their place in Original_Binary_Order_PC_1002.cpp as "// [TODO] address name (size)"
+// PROGRESS: 6 of 9 functions matched (66.67%). NOT COMPLETE YET.
+// The 3 still to do are listed in their place in Original_Binary_Order_PC_1002.cpp as "// [TODO] address name (size)"
 // lines, so you can see what is missing and where; matched ones are the C++ itself.
 // Every [VERIFIED] block compiled byte-for-byte with Microsoft (R) 32-bit C/C++ Optimizing Compiler Version 13.10.3052 for 80x86.
 // Blocks marked 'excerpt' are cut from the named source file and are built from that file;
 // every other block compiles on its own. The file as a whole is not one translation unit.
 // ============================================================================
+
+// ============================================================================
+// [VERIFIED] AITask_MonitorCustomLoopState::vfunc_37 (0x00534060, 25 B)
+// By: dnb4ever | Flags: /O2 /Ot /Oy /G6 /Gd /GR /EHsc /Zp4
+// What it does: Passes the address of an internal field to a routine, or zero when the object is null.
+// ============================================================================
+// bin: pc
+// va: 0x00534060
+// what: Passes the address of an internal field to a routine, or zero when the object is null.
+// tool: claude-haiku
+extern "C" void __cdecl sub_00511EC0(int);
+
+class Class_00534060
+{
+public:
+    void sub_00534060();
+    char m_pad00[0x54];
+    int m_Field54; // +0x54
+};
+
+void Class_00534060::sub_00534060()
+{
+    int a;
+
+    if (this) {
+        a = (int)((char*)this + 0x54);
+    } else {
+        a = 0;
+    }
+    sub_00511EC0(a);
+}
 
 // ============================================================================
 // [VERIFIED] AITask_MonitorCustomLoopState::vfunc_46 (0x005340B0, 33 B)

@@ -1,13 +1,44 @@
 // ============================================================================
-// SCARFACE: THE WORLD IS YOURS — Retail PC Scarface.exe v1.00.2, engine/AITask_TauntTony.cpp (3 verified)
+// SCARFACE: THE WORLD IS YOURS — Retail PC Scarface.exe v1.00.2, engine/AITask_TauntTony.cpp (5 verified)
 // GENERATED from reports/verified_registry.json by portal/tools/registry_outputs.py. Do not edit.
-// PROGRESS: 3 of 7 functions matched (42.86%). NOT COMPLETE YET.
-// The 4 still to do are listed in their place in Original_Binary_Order_PC_1002.cpp as "// [TODO] address name (size)"
+// PROGRESS: 5 of 7 functions matched (71.43%). NOT COMPLETE YET.
+// The 2 still to do are listed in their place in Original_Binary_Order_PC_1002.cpp as "// [TODO] address name (size)"
 // lines, so you can see what is missing and where; matched ones are the C++ itself.
 // Every [VERIFIED] block compiled byte-for-byte with Microsoft (R) 32-bit C/C++ Optimizing Compiler Version 13.10.3052 for 80x86.
 // Blocks marked 'excerpt' are cut from the named source file and are built from that file;
 // every other block compiles on its own. The file as a whole is not one translation unit.
 // ============================================================================
+
+// ============================================================================
+// [VERIFIED] AITask_TauntTony::vfunc_44 (0x00537240, 44 B)
+// By: dnb4ever | Flags: /O2 /Ot /Oy /G7 /Gd /GR /EHsc /Zp4
+// What it does: Sets a flag to true when the looked-up name is empty or on an exclusion list.
+// ============================================================================
+// bin: pc
+// va: 0x00537240
+// what: Sets a flag to true when the looked-up name is empty or on an exclusion list.
+// tool: claude-haiku
+extern "C" char DAT_00744B20[];
+extern "C" bool __cdecl IsNonEmptyNonExcludedName(int);
+
+class Obj_00537240 {
+public:
+    int sub_00444310();
+};
+
+class Class_00537240 {
+public:
+    void sub_00537240();
+    int sub_0050D6B0(char* p, int z);
+    char m_pad00[0xC8];
+    bool m_FieldC8;
+};
+
+void Class_00537240::sub_00537240()
+{
+    Obj_00537240* o = (Obj_00537240*)sub_0050D6B0(DAT_00744B20, 0);
+    m_FieldC8 = !IsNonEmptyNonExcludedName(o->sub_00444310());
+}
 
 // ============================================================================
 // [VERIFIED] AITask_TauntTony::vfunc_47 (0x005372B0, 101 B)
@@ -81,6 +112,50 @@ int AITask_TauntTony::vfunc_47()
 {
     static int id = sub_004920B0("gAITW_TauntLowBallsTony", 0);
     return id;
+}
+
+// ============================================================================
+// [VERIFIED] AITask_TauntTony::vfunc_49 (0x00537460, 51 B)
+// By: dnb4ever | Flags: /O2 /Ot /Oy /G7 /Gd /GR /EHsc /Zp4
+// What it does: Raises a high-water timestamp from the game clock and resets a sub-object when its check fails.
+// ============================================================================
+// bin: pc
+// va: 0x00537460
+// what: Raises a high-water timestamp from the game clock and resets a sub-object when its check fails.
+// tool: claude-haiku
+extern "C" char* DAT_0080AC04;
+extern "C" int DAT_00824C10;
+
+class Class_0050C1E0
+{
+public:
+    bool sub_0050C1E0();
+};
+
+class Class_0050C220
+{
+public:
+    void sub_0050C220();
+};
+
+class Class_00537460
+{
+public:
+    void sub_00537460();
+    char m_pad00[0x5C];
+    int m_Field5C; // +0x5C
+};
+
+void Class_00537460::sub_00537460()
+{
+    int t = *(int*)(DAT_0080AC04 + 0x2c) + 0x3a98;
+    if (t >= DAT_00824C10) {
+        DAT_00824C10 = t;
+    }
+    if (!((Class_0050C1E0*)((char*)this + 0x5c))->sub_0050C1E0()) {
+        ((Class_0050C220*)((char*)this + 0x5c))->sub_0050C220();
+        return;
+    }
 }
 
 // ============================================================================

@@ -1,8 +1,8 @@
 // ============================================================================
-// SCARFACE: THE WORLD IS YOURS — Retail PC Scarface.exe v1.00.2, engine/ActiveAirplaneObject.cpp (6 verified)
+// SCARFACE: THE WORLD IS YOURS — Retail PC Scarface.exe v1.00.2, engine/ActiveAirplaneObject.cpp (7 verified)
 // GENERATED from reports/verified_registry.json by portal/tools/registry_outputs.py. Do not edit.
-// PROGRESS: 6 of 15 functions matched (40.00%). NOT COMPLETE YET.
-// The 9 still to do are listed in their place in Original_Binary_Order_PC_1002.cpp as "// [TODO] address name (size)"
+// PROGRESS: 7 of 15 functions matched (46.67%). NOT COMPLETE YET.
+// The 8 still to do are listed in their place in Original_Binary_Order_PC_1002.cpp as "// [TODO] address name (size)"
 // lines, so you can see what is missing and where; matched ones are the C++ itself.
 // Every [VERIFIED] block compiled byte-for-byte with Microsoft (R) 32-bit C/C++ Optimizing Compiler Version 13.10.3052 for 80x86.
 // Blocks marked 'excerpt' are cut from the named source file and are built from that file;
@@ -177,6 +177,52 @@ void ActiveAirplaneObject::vfunc_08()
     if (sub_00443A00(m_Field65C)) {
         m_Field660.sub_004C0380(sub_00443A00(m_Field65C) + 236);
     }
+}
+
+// ============================================================================
+// [VERIFIED] ActiveAirplaneObject::vfunc_19 (0x00636560, 47 B)
+// By: dnb4ever | Flags: /O2 /Ot /Oy /G7 /Gd /GR /EHsc /Zp4
+// What it does: Passes a stored byte to a sub-object routine and then to a linked interface, if one exists.
+// ============================================================================
+// bin: pc
+// va: 0x00636560
+// what: Passes a stored byte to a sub-object routine and then to a linked interface, if one exists.
+// tool: claude-haiku
+class Iface_00636560
+{
+public:
+    virtual void v00();
+    virtual void v01();
+    virtual void v02();
+    virtual void v03();
+    virtual void v04();
+    virtual void v05();
+    virtual void v06(unsigned char b);
+};
+
+class Sub48_00636560
+{
+public:
+    void sub_004D3D10(unsigned char b);
+};
+
+class Obj_00636560
+{
+public:
+    char m_pad00[0x10];
+    Iface_00636560* m_10;
+    char m_pad14[0x34];
+    int m_48;
+    char m_pad4c[0x5F1];
+    unsigned char m_63d;
+    void sub_00636560(int a1);
+};
+
+void Obj_00636560::sub_00636560(int a1)
+{
+    ((Sub48_00636560*)((char*)this + 0x48))->sub_004D3D10(m_63d);
+    if (m_10 != 0)
+        m_10->v06(m_63d);
 }
 
 // ============================================================================

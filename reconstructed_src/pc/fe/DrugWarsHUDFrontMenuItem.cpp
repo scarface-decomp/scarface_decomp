@@ -1,13 +1,73 @@
 // ============================================================================
-// SCARFACE: THE WORLD IS YOURS — Retail PC Scarface.exe v1.00.2, fe/DrugWarsHUDFrontMenuItem.cpp (2 verified)
+// SCARFACE: THE WORLD IS YOURS — Retail PC Scarface.exe v1.00.2, fe/DrugWarsHUDFrontMenuItem.cpp (3 verified)
 // GENERATED from reports/verified_registry.json by portal/tools/registry_outputs.py. Do not edit.
-// PROGRESS: 2 of 5 functions matched (40.00%). NOT COMPLETE YET.
-// The 3 still to do are listed in their place in Original_Binary_Order_PC_1002.cpp as "// [TODO] address name (size)"
+// PROGRESS: 3 of 5 functions matched (60.00%). NOT COMPLETE YET.
+// The 2 still to do are listed in their place in Original_Binary_Order_PC_1002.cpp as "// [TODO] address name (size)"
 // lines, so you can see what is missing and where; matched ones are the C++ itself.
 // Every [VERIFIED] block compiled byte-for-byte with Microsoft (R) 32-bit C/C++ Optimizing Compiler Version 13.10.3052 for 80x86.
 // Blocks marked 'excerpt' are cut from the named source file and are built from that file;
 // every other block compiles on its own. The file as a whole is not one translation unit.
 // ============================================================================
+
+// ============================================================================
+// [VERIFIED] DrugWarsHUD::DrugWarsHUDFrontMenuItem::vfunc_05 (0x005B1140, 132 B)
+// By: dnb4ever | Flags: /O2 /Ot /Oy /G7 /Gd /GR /EHsc /Zp4
+// What it does: Probably looks up two values from a request and forwards them to two linked objects, setting one's state from the result.
+// ============================================================================
+// bin: pc
+// va: 0x005B1140
+// what: Probably looks up two values from a request and forwards them to two linked objects, setting one's state from the result.
+// tool: claude-haiku
+extern "C" char DAT_0074FF78;
+extern "C" char DAT_0074FF5C;
+extern "C" char DAT_0073BB10;
+extern "C" int __cdecl sub_00491A70(...);
+extern "C" int (__cdecl* DAT_0072F1F0)(int);
+
+struct VI {
+    virtual void v00() {} virtual void v01() {} virtual void v02() {} virtual void v03() {}
+    virtual void v04() {} virtual void v05() {} virtual void v06() {} virtual void v07() {}
+    virtual void v08() {} virtual void v09() {} virtual void v10() {} virtual void v11() {}
+    virtual void v12() {} virtual void v13() {} virtual void v14() {} virtual void v15() {}
+    virtual void v16() {}
+    virtual void v17(int a) {}
+    virtual void v18() {} virtual void v19() {} virtual void v20() {} virtual void v21() {}
+    virtual void v22() {} virtual void v23() {} virtual void v24() {} virtual void v25() {}
+    virtual void v26() {} virtual void v27() {} virtual void v28() {} virtual void v29() {}
+    virtual void v30() {} virtual void v31() {} virtual void v32() {} virtual void v33() {}
+    virtual void v34() {} virtual void v35() {} virtual void v36() {} virtual void v37() {}
+    virtual void v38() {}
+    virtual void v39(int a, int b, int c) {}
+    void sub_00438190(int a);
+};
+
+struct Req { char p0[8]; int f8; int fc; };
+
+struct Ctx {
+    char pad[0x34];
+    VI* m34;
+    VI* m38;
+    void sub_005B1140(Req* a1);
+};
+
+void Ctx::sub_005B1140(Req* a1) {
+    int edi = a1->f8;
+    int ebx = a1->fc;
+    if (m34) {
+        int r = sub_00491A70((int)&DAT_0074FF78, edi, ebx, (int)&DAT_0073BB10);
+        m34->v39(r, 0, 0);
+    }
+    if (m38) {
+        int r = sub_00491A70((int)&DAT_0074FF5C, edi, ebx);
+        edi = DAT_0072F1F0(r);
+        if (edi < 0) {
+            m38->v17(0);
+            return;
+        }
+        m38->v17(1);
+        m38->sub_00438190(edi);
+    }
+}
 
 // ============================================================================
 // [VERIFIED] DrugWarsHUD::DrugWarsHUDFrontMenuItem::vfunc_03 (0x005B11D0, 55 B)

@@ -1,9 +1,7 @@
 // ============================================================================
-// SCARFACE: THE WORLD IS YOURS — Retail PC Scarface.exe v1.00.2, pure3d/d3dExtDepthOfField.cpp (4 verified)
+// SCARFACE: THE WORLD IS YOURS — Retail PC Scarface.exe v1.00.2, pure3d/d3dExtDepthOfField.cpp (5 verified)
 // GENERATED from reports/verified_registry.json by portal/tools/registry_outputs.py. Do not edit.
-// PROGRESS: 4 of 5 functions matched (80.00%). NOT COMPLETE YET.
-// The 1 still to do are listed in their place in Original_Binary_Order_PC_1002.cpp as "// [TODO] address name (size)"
-// lines, so you can see what is missing and where; matched ones are the C++ itself.
+// PROGRESS: COMPLETE. All 5 functions are matched.
 // Every [VERIFIED] block compiled byte-for-byte with Microsoft (R) 32-bit C/C++ Optimizing Compiler Version 13.10.3052 for 80x86.
 // Blocks marked 'excerpt' are cut from the named source file and are built from that file;
 // every other block compiles on its own. The file as a whole is not one translation unit.
@@ -120,5 +118,41 @@ d3dExtDepthOfField* d3dExtDepthOfField::vfunc_00(int a1)
     return this;
 }
 
+}
+
+// ============================================================================
+// [VERIFIED] pure3d::d3dExtDepthOfField::vfunc_03 (0x0065DD10, 71 B)
+// By: dnb4ever | Flags: /O2 /Ot /Oy /G6 /Gd /GR /EHsc /Zp4
+// What it does: Doubles the input and clamps it to a fixed range, storing the result (0 below the range, 2 above it).
+// ============================================================================
+// bin: pc
+// va: 0x0065DD10
+// what: Doubles the input and clamps it to a fixed range, storing the result (0 below the range, 2 above it).
+// tool: claude-haiku
+extern "C" float DAT_0072F994;
+extern "C" float DAT_00764008;
+
+class Class_0065DD10
+{
+public:
+    void sub_0065DD10(float a1);
+    char m_pad00[0x28];
+    float m_Field28;
+};
+
+void Class_0065DD10::sub_0065DD10(float a1)
+{
+    float t1 = a1 + a1;
+    if (t1 >= DAT_0072F994) {
+        if (t1 <= DAT_00764008) {
+            m_Field28 = t1;
+            return;
+        }
+    }
+    if (t1 > DAT_00764008) {
+        m_Field28 = 2.0f;
+        return;
+    }
+    m_Field28 = 0.0f;
 }
 

@@ -1,8 +1,8 @@
 // ============================================================================
-// SCARFACE: THE WORLD IS YOURS — Retail PC Scarface.exe v1.00.2, fe/PauseMenuPageRewards.cpp (4 verified)
+// SCARFACE: THE WORLD IS YOURS — Retail PC Scarface.exe v1.00.2, fe/PauseMenuPageRewards.cpp (6 verified)
 // GENERATED from reports/verified_registry.json by portal/tools/registry_outputs.py. Do not edit.
-// PROGRESS: 4 of 12 functions matched (33.33%). NOT COMPLETE YET.
-// The 8 still to do are listed in their place in Original_Binary_Order_PC_1002.cpp as "// [TODO] address name (size)"
+// PROGRESS: 6 of 12 functions matched (50.00%). NOT COMPLETE YET.
+// The 6 still to do are listed in their place in Original_Binary_Order_PC_1002.cpp as "// [TODO] address name (size)"
 // lines, so you can see what is missing and where; matched ones are the C++ itself.
 // Every [VERIFIED] block compiled byte-for-byte with Microsoft (R) 32-bit C/C++ Optimizing Compiler Version 13.10.3052 for 80x86.
 // Blocks marked 'excerpt' are cut from the named source file and are built from that file;
@@ -216,6 +216,100 @@ void PauseMenuPageRewards::vfunc_65()
     if (r_eax == 2) {
         sub_005E4B20(1);
         r_eax = sub_004A44D0((int)DAT_007503C8);
+    }
+}
+
+// ============================================================================
+// [VERIFIED] PauseMenuPageRewards::vfunc_59 (0x005E4DB0, 136 B)
+// By: dnb4ever | Flags: /O2 /Ot /Oy /G7 /Gd /GR /EHsc /Zp4
+// What it does: Cycles a selected character through a fixed ordering when the item is active, and plays a sound.
+// ============================================================================
+// bin: pc
+// va: 0x005E4DB0
+// what: Cycles a selected character through a fixed ordering when the item is active, and plays a sound.
+// tool: claude-haiku
+extern "C" char DAT_0074d020[];
+extern "C" void __cdecl FrontendPlaySound(int a);
+
+struct Obj68 { int sub_005DBF70(); };
+
+struct VB {
+    virtual void v0(); virtual void v1(); virtual void v2(); virtual void v3();
+    virtual void v4(); virtual void v5(); virtual void v6();
+    virtual char* v7();
+};
+
+struct DS7c { void sub_005C5320(); };
+
+class sub_005E4DB0_Obj {
+public:
+    void sub_005E4DB0();
+    void sub_005E1D80();
+    void sub_005E4AD0();
+};
+
+void sub_005E4DB0_Obj::sub_005E4DB0()
+{
+    char* s = (char*)this;
+    if (*(int*)(s + 0x7c) == 0) return;
+    int o68 = *(int*)(s + 0x68);
+    if (o68 == 0) return;
+    int e80 = *(int*)(s + 0x80);
+    if (e80 == 1) {
+        if (((Obj68*)o68)->sub_005DBF70() > 0) {
+            sub_005E1D80();
+            return sub_005E4AD0();
+        }
+        return;
+    }
+    if (e80 != 2) return;
+    char* r = ((VB*)*(int*)(s + 0x7c))->v7();
+    if (r) {
+        int c = *(int*)(r + 8);
+        if (c == 0x20) {
+            c = 0x39;
+        } else if (c == 0x30) {
+            c = 0x5a;
+        } else if (c == 0x41) {
+            c = 0x20;
+        } else {
+            c = c - 1;
+        }
+        *(int*)(r + 8) = c;
+    }
+    ((DS7c*)*(int*)(s + 0x7c))->sub_005C5320();
+    FrontendPlaySound((int)DAT_0074d020);
+}
+
+// ============================================================================
+// [VERIFIED] PauseMenuPageRewards::vfunc_54 (0x005E5010, 34 B)
+// By: dnb4ever | Flags: /O2 /Ot /Oy /G7 /Gd /GR /EHsc /Zp4
+// What it does: Runs a base routine, then notifies a linked object with this value.
+// ============================================================================
+// bin: pc
+// va: 0x005E5010
+// what: Runs a base routine, then notifies a linked object with this value.
+// tool: claude-haiku
+struct Field7C_005E5010
+{
+    virtual void vfunc_00();
+    virtual void vfunc_01(int a);
+};
+
+class Class_005E5010
+{
+public:
+    void sub_005E5010(int a1);
+    void sub_005E1C10(int a);
+    char m_pad00[0x7C];
+    Field7C_005E5010* m_Field7C;
+};
+
+void Class_005E5010::sub_005E5010(int a1)
+{
+    sub_005E1C10(a1);
+    if (m_Field7C) {
+        m_Field7C->vfunc_01(a1);
     }
 }
 

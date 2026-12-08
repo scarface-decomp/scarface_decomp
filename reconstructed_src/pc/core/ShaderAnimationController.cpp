@@ -1,13 +1,42 @@
 // ============================================================================
-// SCARFACE: THE WORLD IS YOURS — Retail PC Scarface.exe v1.00.2, core/ShaderAnimationController.cpp (2 verified)
+// SCARFACE: THE WORLD IS YOURS — Retail PC Scarface.exe v1.00.2, core/ShaderAnimationController.cpp (4 verified)
 // GENERATED from reports/verified_registry.json by portal/tools/registry_outputs.py. Do not edit.
-// PROGRESS: 2 of 5 functions matched (40.00%). NOT COMPLETE YET.
-// The 3 still to do are listed in their place in Original_Binary_Order_PC_1002.cpp as "// [TODO] address name (size)"
+// PROGRESS: 4 of 5 functions matched (80.00%). NOT COMPLETE YET.
+// The 1 still to do are listed in their place in Original_Binary_Order_PC_1002.cpp as "// [TODO] address name (size)"
 // lines, so you can see what is missing and where; matched ones are the C++ itself.
 // Every [VERIFIED] block compiled byte-for-byte with Microsoft (R) 32-bit C/C++ Optimizing Compiler Version 13.10.3052 for 80x86.
 // Blocks marked 'excerpt' are cut from the named source file and are built from that file;
 // every other block compiles on its own. The file as a whole is not one translation unit.
 // ============================================================================
+
+// ============================================================================
+// [VERIFIED] pure3d::ShaderAnimationController::vfunc_28 (0x006A27E0, 36 B)
+// By: dnb4ever | Flags: /O2 /Ot /Oy /G7 /Gd /GR /EHsc /Zp4
+// What it does: Returns true when the given record is valid and its tag matches a fixed code.
+// ============================================================================
+// bin: pc
+// va: 0x006A27E0
+// what: Returns true when the given record is valid and its tag matches a fixed code.
+// tool: x86-msvc71-r001 (fine-tuned local model)
+// sub_006A27E0 (Proto 0x006A27E0, 36 bytes)
+
+struct Unk_006A27E0 {
+    char pad_00[0x18]; /* off 0x0 */
+    int unk18;         /* off 0x18 */
+    char pad_1C[0x8];  /* off 0x1C */
+    int unk24;         /* off 0x24 */
+};
+
+bool __stdcall sub_006A27E0(int a1) {
+    Unk_006A27E0 *obj = (Unk_006A27E0 *)a1;
+
+    if (a1) {
+        if (obj->unk24 > 0) {
+            return obj->unk18 == 0x44414853;
+        }
+    }
+    return false;
+}
 
 // ============================================================================
 // [VERIFIED] pure3d::ShaderAnimationController::vfunc_03 (0x006A2A10, 57 B)
@@ -122,5 +151,59 @@ int ShaderAnimationController::vfunc_05()
     return 0;
 }
 
+}
+
+// ============================================================================
+// [VERIFIED] pure3d::ShaderAnimationController::vfunc_07 (0x006A2C20, 99 B)
+// By: dnb4ever | Flags: /O2 /Ot /Oy /G6 /Gd /GR /EHsc /Zp4
+// What it does: Finds a related object using one of two lookup keys and swaps it into the held slot.
+// ============================================================================
+// bin: pc
+// va: 0x006A2C20
+// what: Finds a related object using one of two lookup keys and swaps it into the held slot.
+// tool: claude-haiku
+extern "C" char DAT_007B9190[];
+extern "C" char DAT_007C05E4[];
+extern "C" char DAT_007C0148[];
+extern "C" int __cdecl sub_007027CC(int a, int b, int c, int d, int e);
+
+class Base_006A2C20 {
+public:
+    virtual void v0();
+    virtual void v1();
+    virtual void v2();
+    virtual void v3();
+    virtual void v4();
+    virtual void v5();
+    virtual void v6();
+    virtual void v7();
+    virtual void v8();
+    virtual Base_006A2C20* v9();
+};
+
+class Class_006A2C20 {
+public:
+    char pad0[0x34];
+    Base_006A2C20* m_34;
+    void sub_006A2C20(int a1);
+};
+
+void Class_006A2C20::sub_006A2C20(int a1)
+{
+    Base_006A2C20* r;
+    Base_006A2C20* p = (Base_006A2C20*)sub_007027CC(a1, 0, (int)DAT_007B9190, (int)DAT_007C05E4, 0);
+    if (p) {
+        r = p->v9();
+    } else {
+        r = (Base_006A2C20*)sub_007027CC(a1, 0, (int)DAT_007B9190, (int)DAT_007C0148, 0);
+    }
+    if (r) {
+        r->v0();
+    }
+    Base_006A2C20* old = m_34;
+    if (old) {
+        old->v1();
+    }
+    m_34 = r;
 }
 

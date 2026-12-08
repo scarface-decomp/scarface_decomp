@@ -1,8 +1,8 @@
 // ============================================================================
-// SCARFACE: THE WORLD IS YOURS — Retail PC Scarface.exe v1.00.2, core/ControllerDirectInput.cpp (7 verified)
+// SCARFACE: THE WORLD IS YOURS — Retail PC Scarface.exe v1.00.2, core/ControllerDirectInput.cpp (8 verified)
 // GENERATED from reports/verified_registry.json by portal/tools/registry_outputs.py. Do not edit.
-// PROGRESS: 7 of 20 functions matched (35.00%). NOT COMPLETE YET.
-// The 13 still to do are listed in their place in Original_Binary_Order_PC_1002.cpp as "// [TODO] address name (size)"
+// PROGRESS: 8 of 20 functions matched (40.00%). NOT COMPLETE YET.
+// The 12 still to do are listed in their place in Original_Binary_Order_PC_1002.cpp as "// [TODO] address name (size)"
 // lines, so you can see what is missing and where; matched ones are the C++ itself.
 // Every [VERIFIED] block compiled byte-for-byte with Microsoft (R) 32-bit C/C++ Optimizing Compiler Version 13.10.3052 for 80x86.
 // Blocks marked 'excerpt' are cut from the named source file and are built from that file;
@@ -251,6 +251,61 @@ int ControllerDirectInput::vfunc_07()
     return (int)DAT_00771830;
 }
 
+}
+
+// ============================================================================
+// [VERIFIED] core::ControllerDirectInput::vfunc_20 (0x006DE170, 94 B)
+// By: dnb4ever | Flags: /O2 /Ot /Oy /G6 /Gd /GR /EHsc /Zp4
+// What it does: Probably notifies a handler object, then passes the argument to each entry in a linked list.
+// ============================================================================
+// bin: pc
+// va: 0x006DE170
+// what: Probably notifies a handler object, then passes the argument to each entry in a linked list.
+// tool: claude-haiku
+typedef int (__stdcall *F7)(void*);
+typedef int (__stdcall *F10)(void*, int, int, int*, int);
+
+struct Obj2 {
+  virtual void v0();
+  virtual void v1();
+  virtual void v2();
+  virtual void v3();
+  virtual void v4();
+  virtual void v5();
+  virtual void v6();
+  virtual void v7();
+  virtual void v8();
+  virtual void v9();
+  virtual void v10();
+  virtual void v11();
+  virtual void v12();
+  virtual void v13();
+  virtual void v14();
+  virtual void v15();
+  virtual void v16();
+  virtual void v17(int a);
+};
+
+struct Holder {
+  char pad0[0x260];
+  void* f260;
+  void* f264;
+  void sub_006DE170(int a1);
+};
+
+void Holder::sub_006DE170(int a1) {
+  if (f260) {
+    int L = -1;
+    int r = ((F7)(*(void***)f260)[7])(f260);
+    if (r >= 0) {
+      ((F10)(*(void***)f260)[10])(f260, 0x14, 0, &L, 0);
+    }
+  }
+  Obj2* p = (Obj2*)f264;
+  while (p) {
+    p->v17(a1);
+    p = *(Obj2**)((char*)p + 0x174);
+  }
 }
 
 // ============================================================================

@@ -1,8 +1,8 @@
 // ============================================================================
-// SCARFACE: THE WORLD IS YOURS — Retail PC Scarface.exe v1.00.2, engine/AirplaneObject.cpp (16 verified)
+// SCARFACE: THE WORLD IS YOURS — Retail PC Scarface.exe v1.00.2, engine/AirplaneObject.cpp (21 verified)
 // GENERATED from reports/verified_registry.json by portal/tools/registry_outputs.py. Do not edit.
-// PROGRESS: 16 of 41 functions matched (39.02%). NOT COMPLETE YET.
-// The 25 still to do are listed in their place in Original_Binary_Order_PC_1002.cpp as "// [TODO] address name (size)"
+// PROGRESS: 21 of 41 functions matched (51.22%). NOT COMPLETE YET.
+// The 20 still to do are listed in their place in Original_Binary_Order_PC_1002.cpp as "// [TODO] address name (size)"
 // lines, so you can see what is missing and where; matched ones are the C++ itself.
 // Every [VERIFIED] block compiled byte-for-byte with Microsoft (R) 32-bit C/C++ Optimizing Compiler Version 13.10.3052 for 80x86.
 // Blocks marked 'excerpt' are cut from the named source file and are built from that file;
@@ -301,6 +301,38 @@ AirplaneObject* AirplaneObject::vfunc_01(int a1)
 }
 
 // ============================================================================
+// [VERIFIED] AirplaneObject::vfunc_59 (0x00636640, 15 B)
+// By: dnb4ever | Flags: /O2 /Ot /Oy /G7 /Gd /GR /EHsc /Zp4
+// What it does: Returns the bitwise OR of two flag bytes stored on this object.
+// ============================================================================
+// bin: pc
+// va: 0x00636640
+// what: Returns the bitwise OR of two flag bytes stored on this object.
+// tool: x86-msvc71-r001 (fine-tuned local model)
+// verify: python portal/verify.py reports/to_submit/pc_00636640.cpp --va 0x00636640 --bin pc --match 'sub_00636640'
+// bin: pc
+// va: 0x00636640
+// what: Returns the byte at +0xE8 with the byte at +0x98 ORed into it.
+// how: twin
+// unit: byte twin of xb 0x002172E0 (sub_002172E0): its verified C++ with the addresses renamed (portal/scripts/port_twins.py)
+// tool: Gemini 4 Neon (the xb match), carried over by port_twins.py
+
+class Class_00636640
+{
+public:
+    unsigned char sub_00636640();
+    char m_pad00[0x98];
+    unsigned char m_Field98; // +0x98
+    char m_pad99[0x4F];
+    unsigned char m_FieldE8; // +0xE8
+};
+
+unsigned char Class_00636640::sub_00636640()
+{
+    return m_FieldE8 | m_Field98;
+}
+
+// ============================================================================
 // [VERIFIED] AirplaneObject::vfunc_09 (0x00636710, 11 B)
 // By: RRutherrfordd (Founder) | Flags: /O2 /Ot /Oy /G6 /Gd /GR /EHsc /Zp4
 // ============================================================================
@@ -394,6 +426,74 @@ void AirplaneObject::vfunc_04(int a1)
 {
     sub_004430D0(0);
     vfunc_33(1);
+}
+
+// ============================================================================
+// [VERIFIED] AirplaneObject::vfunc_39 (0x006368D0, 31 B)
+// By: dnb4ever | Flags: /O2 /Ot /Oy /G7 /Gd /GR /EHsc /Zp4
+// What it does: Returns an int from a nested object if the flag is set and the links exist, otherwise zero.
+// ============================================================================
+// bin: pc
+// va: 0x006368D0
+// what: Returns an int from a nested object if the flag is set and the links exist, otherwise zero.
+// tool: claude-haiku
+class Class_006368D0
+{
+public:
+    int sub_006368D0();
+    char m_pad00[0xAC];
+    int m_FieldAC; // +0xAC
+    char m_padB0[0x14];
+    int m_FieldC4; // +0xC4
+};
+
+int Class_006368D0::sub_006368D0()
+{
+    char* p;
+
+    if (m_FieldAC) {
+        p = (char*)m_FieldC4;
+        if (p) {
+            p = p + 0x48;
+            if (p) {
+                return *(int*)(p + 0x14);
+            }
+        }
+    }
+    return 0;
+}
+
+// ============================================================================
+// [VERIFIED] AirplaneObject::vfunc_40 (0x006368F0, 31 B)
+// By: dnb4ever | Flags: /O2 /Ot /Oy /G7 /Gd /GR /EHsc /Zp4
+// What it does: Returns an int from a deeper nested object if the flag is set and the links exist, otherwise zero.
+// ============================================================================
+// bin: pc
+// va: 0x006368F0
+// what: Returns an int from a deeper nested object if the flag is set and the links exist, otherwise zero.
+// tool: claude-haiku
+class Class_006368F0
+{
+public:
+    int sub_006368F0();
+    char m_pad00[0xAC];
+    int m_FieldAC; // +0xAC
+    char m_padB0[0x14];
+    int m_FieldC4; // +0xC4
+};
+
+int Class_006368F0::sub_006368F0()
+{
+    if (m_FieldAC) {
+        char* t = (char*)m_FieldC4;
+        if (t) {
+            char* q = t + 0x48;
+            if (q) {
+                return *(int*)(q + 0x20);
+            }
+        }
+    }
+    return 0;
 }
 
 // ============================================================================
@@ -501,6 +601,45 @@ void AirplaneObject::vfunc_14()
         ((Object*)sub_00442E30())->vfunc_40((int)this, *(int*)(m_FieldC4 + 1604));
     }
     vfunc_33(0);
+}
+
+// ============================================================================
+// [VERIFIED] AirplaneObject::vfunc_34 (0x00637500, 34 B)
+// By: dnb4ever | Flags: /O2 /Ot /Oy /G6 /Gd /GR /EHsc /Zp4
+// What it does: Looks up a resource with the stored key and returns whether its status check is nonzero.
+// ============================================================================
+// bin: pc
+// va: 0x00637500
+// what: Looks up a resource with the stored key and returns whether its status check is nonzero.
+// tool: claude-haiku
+extern "C" char DAT_0082EA70[];
+extern "C" int DAT_0082EA74;
+
+class Res_00637500
+{
+public:
+    int sub_00442580();
+};
+
+class Glob_00637500
+{
+public:
+    Res_00637500* sub_004BF5D0(int, int);
+};
+
+class Class_00637500
+{
+public:
+    int sub_00637500();
+    char m_pad00[0x10];
+    Res_00637500* m_Field10; // +0x10
+};
+
+int Class_00637500::sub_00637500()
+{
+    Res_00637500* m = m_Field10;
+    Res_00637500* r = ((Glob_00637500*)DAT_0082EA70)->sub_004BF5D0(DAT_0082EA74, (int)m);
+    return r->sub_00442580() != 0;
 }
 
 // ============================================================================
@@ -981,6 +1120,72 @@ bool AirplaneObject::vfunc_54()
         }
     }
     return m_FlagA5_2;
+}
+
+// ============================================================================
+// [VERIFIED] AirplaneObject::vfunc_33 (0x00639950, 127 B)
+// By: dnb4ever | Flags: /O2 /Ot /Oy /G7 /Gd /GR /EHsc /Zp4
+// What it does: Notifies a global target to enter or exit its state, then updates the object's flags to match.
+// ============================================================================
+// bin: pc
+// va: 0x00639950
+// what: Notifies a global target to enter or exit its state, then updates the object's flags to match.
+// tool: claude-haiku
+extern "C" char DAT_0082EA70[];
+extern "C" int DAT_0082EA74;
+
+class Target_00639950
+{
+public:
+    virtual void vf00(); virtual void vf01(); virtual void vf02(); virtual void vf03(); virtual void vf04();
+    virtual void vf05(); virtual void vf06(); virtual void vf07(); virtual void vf08(); virtual void vf09();
+    virtual void vf10(); virtual void vf11(); virtual void vf12(); virtual void vf13(); virtual void vf14();
+    virtual void vf15(); virtual void vf16(); virtual void vf17(); virtual void vf18(); virtual void vf19();
+    virtual void vf20(); virtual void vf21(); virtual void vf22(); virtual void vf23(); virtual void vf24();
+    virtual void vf25(); virtual void vf26(); virtual void vf27(); virtual void vf28();
+    virtual void vf29(void* a);
+    virtual void vf30(void* a);
+};
+
+class Glob_00639950
+{
+public:
+    Target_00639950* sub_004BF5D0(int a);
+};
+
+class Obj_00639950
+{
+public:
+    void sub_005F7500();
+    void sub_005F7520();
+};
+
+class Class_00639950
+{
+public:
+    void sub_00639950(bool a1);
+    void sub_00636760();
+    char m_pad00[0xAC];
+    int m_FieldAC;
+    char m_padB0[0x10];
+    unsigned char m_FieldC0;
+    int m_FieldC4;
+};
+
+void Class_00639950::sub_00639950(bool a1)
+{
+    if (a1) {
+        Target_00639950* t = ((Glob_00639950*)DAT_0082EA70)->sub_004BF5D0(DAT_0082EA74);
+        t->vf29(this);
+        ((Obj_00639950*)(*(int*)(m_FieldAC + 0x30)))->sub_005F7500();
+    } else {
+        Target_00639950* t = ((Glob_00639950*)DAT_0082EA70)->sub_004BF5D0(DAT_0082EA74);
+        t->vf30(this);
+        ((Obj_00639950*)(*(int*)(m_FieldAC + 0x30)))->sub_005F7520();
+        if (m_FieldC0)
+            sub_00636760();
+        m_FieldC0 = (m_FieldC4 != 0);
+    }
 }
 
 // ============================================================================

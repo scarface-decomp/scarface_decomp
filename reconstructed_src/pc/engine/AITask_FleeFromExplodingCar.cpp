@@ -1,13 +1,54 @@
 // ============================================================================
-// SCARFACE: THE WORLD IS YOURS — Retail PC Scarface.exe v1.00.2, engine/AITask_FleeFromExplodingCar.cpp (3 verified)
+// SCARFACE: THE WORLD IS YOURS — Retail PC Scarface.exe v1.00.2, engine/AITask_FleeFromExplodingCar.cpp (4 verified)
 // GENERATED from reports/verified_registry.json by portal/tools/registry_outputs.py. Do not edit.
-// PROGRESS: 3 of 6 functions matched (50.00%). NOT COMPLETE YET.
-// The 3 still to do are listed in their place in Original_Binary_Order_PC_1002.cpp as "// [TODO] address name (size)"
+// PROGRESS: 4 of 6 functions matched (66.67%). NOT COMPLETE YET.
+// The 2 still to do are listed in their place in Original_Binary_Order_PC_1002.cpp as "// [TODO] address name (size)"
 // lines, so you can see what is missing and where; matched ones are the C++ itself.
 // Every [VERIFIED] block compiled byte-for-byte with Microsoft (R) 32-bit C/C++ Optimizing Compiler Version 13.10.3052 for 80x86.
 // Blocks marked 'excerpt' are cut from the named source file and are built from that file;
 // every other block compiles on its own. The file as a whole is not one translation unit.
 // ============================================================================
+
+// ============================================================================
+// [VERIFIED] AITask_FleeFromExplodingCar::vfunc_37 (0x0050F7B0, 62 B)
+// By: dnb4ever | Flags: /O2 /Ot /Oy /G6 /Gd /GR /EHsc /Zp4
+// What it does: Copies a block of values from a linked sub-object and runs a setup routine.
+// ============================================================================
+// bin: pc
+// va: 0x0050F7B0
+// what: Copies a block of values from a linked sub-object and runs a setup routine.
+// tool: claude-haiku
+struct V {
+    int a0;
+    int a4;
+    int a8;
+};
+
+struct Sub54 {
+    V* sub_0041D3B0(void);
+};
+
+struct Self {
+    char pad00[0x54];
+    char pad54[0x64 + 4];
+    volatile int m_bc;
+    volatile int m_c0;
+    volatile int m_c4;
+    volatile int m_c8;
+    volatile int m_cc;
+    void sub_0050EFB0(int a);
+    void sub_0050F7B0(void);
+};
+
+void Self::sub_0050F7B0(void) {
+    V* v = ((Sub54*)((char*)this + 0x54))->sub_0041D3B0();
+    m_bc = 0;
+    m_c0 = v->a0;
+    m_c4 = v->a4;
+    m_c8 = v->a8;
+    m_cc = 0;
+    sub_0050EFB0(1);
+}
 
 // ============================================================================
 // [VERIFIED] AITask_FleeFromExplodingCar::vfunc_39 (0x0050F8E0, 41 B)

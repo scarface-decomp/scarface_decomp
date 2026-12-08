@@ -1,8 +1,8 @@
 // ============================================================================
-// SCARFACE: THE WORLD IS YOURS — Retail PC Scarface.exe v1.00.2, engine/ResourceLoader.cpp (3 verified)
+// SCARFACE: THE WORLD IS YOURS — Retail PC Scarface.exe v1.00.2, engine/ResourceLoader.cpp (4 verified)
 // GENERATED from reports/verified_registry.json by portal/tools/registry_outputs.py. Do not edit.
-// PROGRESS: 3 of 5 functions matched (60.00%). NOT COMPLETE YET.
-// The 2 still to do are listed in their place in Original_Binary_Order_PC_1002.cpp as "// [TODO] address name (size)"
+// PROGRESS: 4 of 5 functions matched (80.00%). NOT COMPLETE YET.
+// The 1 still to do are listed in their place in Original_Binary_Order_PC_1002.cpp as "// [TODO] address name (size)"
 // lines, so you can see what is missing and where; matched ones are the C++ itself.
 // Every [VERIFIED] block compiled byte-for-byte with Microsoft (R) 32-bit C/C++ Optimizing Compiler Version 13.10.3052 for 80x86.
 // Blocks marked 'excerpt' are cut from the named source file and are built from that file;
@@ -30,6 +30,56 @@ public:
 void* ResourceLoader::vfunc_00()
 {
     return DAT_0082BF70;
+}
+
+// ============================================================================
+// [VERIFIED] ResourceLoader::vfunc_42 (0x005FE550, 42 B)
+// By: dnb4ever | Flags: /O2 /Ot /Oy /G7 /Gd /GR /EHsc /Zp4
+// What it does: Returns true if any entry in the object's list has a nonzero status in its low seven bits.
+// ============================================================================
+// bin: pc
+// va: 0x005FE550
+// what: Returns true if any entry in the object's list has a nonzero status in its low seven bits.
+// tool: x86-msvc71-r001 (fine-tuned local model)
+// verify: python portal/verify.py reports/to_submit/pc_005FE550.cpp --va 0x005FE550 --bin pc --match 'sub_005FE550'
+// bin: pc
+// va: 0x005FE550
+// unit: byte twin of xb 0x001E6760 (sub_001E6760): its verified C++ with the addresses renamed (portal/scripts/port_twins.py)
+// tool: Claude Opus 5.5 (the xb match), carried over by port_twins.py
+
+// sub_005FE550 (0x001E6760, 42 bytes)
+// Starter code written from the disassembly. Names and types are guesses; rename and
+// retype them as you work it out. Calls and globals already use their real addresses.
+
+class Class_005FE550
+{
+public:
+    bool sub_005FE550();
+    char m_pad00[0x78];
+    int m_Field78; // +0x78
+};
+
+bool Class_005FE550::sub_005FE550()
+{
+    int r_eax, r_ecx, r_edx, r_esi;
+
+    r_ecx = (int)this;
+    r_edx = m_Field78;
+    r_eax = 0;
+    if (r_edx > 0) {
+        r_ecx += 124;
+        do {
+            r_esi = *(int*)r_ecx;
+            if (*(unsigned char*)(r_esi + 22) & 127) goto L_26;
+            r_eax += 1;
+            r_ecx += 4;
+        } while (r_eax < r_edx);
+    }
+    r_eax = 0;
+    return r_eax;
+L_26:
+    r_eax = 1;
+    return r_eax;
 }
 
 // ============================================================================

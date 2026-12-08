@@ -1,8 +1,8 @@
 // ============================================================================
-// SCARFACE: THE WORLD IS YOURS — Retail PC Scarface.exe v1.00.2, fe/ExoticsHUD2.cpp (16 verified)
+// SCARFACE: THE WORLD IS YOURS — Retail PC Scarface.exe v1.00.2, fe/ExoticsHUD2.cpp (18 verified)
 // GENERATED from reports/verified_registry.json by portal/tools/registry_outputs.py. Do not edit.
-// PROGRESS: 16 of 29 functions matched (55.17%). NOT COMPLETE YET.
-// The 13 still to do are listed in their place in Original_Binary_Order_PC_1002.cpp as "// [TODO] address name (size)"
+// PROGRESS: 18 of 29 functions matched (62.07%). NOT COMPLETE YET.
+// The 11 still to do are listed in their place in Original_Binary_Order_PC_1002.cpp as "// [TODO] address name (size)"
 // lines, so you can see what is missing and where; matched ones are the C++ itself.
 // Every [VERIFIED] block compiled byte-for-byte with Microsoft (R) 32-bit C/C++ Optimizing Compiler Version 13.10.3052 for 80x86.
 // Blocks marked 'excerpt' are cut from the named source file and are built from that file;
@@ -751,6 +751,92 @@ void ExoticsHUD2::vfunc_47()
 }
 
 // ============================================================================
+// [VERIFIED] ExoticsHUD2::vfunc_48 (0x005A3C60, 87 B)
+// By: dnb4ever | Flags: /O2 /Ot /Oy /G7 /Gd /GR /EHsc /Zp4
+// What it does: Clears a HUD status flag, shows the current count as a message when set, and refreshes the display.
+// ============================================================================
+// bin: pc
+// va: 0x005A3C60
+// what: Clears a HUD status flag, shows the current count as a message when set, and refreshes the display.
+// tool: gemini-4 (high effort)
+extern "C" {
+    __declspec(dllimport) int __cdecl sprintf(char*, const char*, ...);
+    void __cdecl sub_00439630(char*, const char*, int, int, int);
+    extern char DAT_0074DE60[];
+    extern char DAT_0074DD50[];
+    extern int DAT_007D4004;
+}
+
+class ExoticsHUD2 {
+public:
+    unsigned char pad04[0x54];
+    int m_58;
+    int m_5C;
+    unsigned char m_60;
+
+    virtual void vfunc_00();
+    virtual void vfunc_01();
+    virtual void vfunc_02();
+    virtual void vfunc_03();
+    virtual void vfunc_04();
+    virtual void vfunc_05();
+    virtual void vfunc_06();
+    virtual void vfunc_07();
+    virtual void vfunc_08();
+    virtual void vfunc_09();
+    virtual void vfunc_10();
+    virtual void vfunc_11();
+    virtual void vfunc_12();
+    virtual void vfunc_13();
+    virtual void vfunc_14();
+    virtual void vfunc_15();
+    virtual void vfunc_16();
+    virtual void vfunc_17();
+    virtual void vfunc_18();
+    virtual void vfunc_19();
+    virtual void vfunc_20();
+    virtual void vfunc_21();
+    virtual void vfunc_22();
+    virtual void vfunc_23();
+    virtual void vfunc_24();
+    virtual void vfunc_25();
+    virtual void vfunc_26();
+    virtual void vfunc_27();
+    virtual void vfunc_28();
+    virtual void vfunc_29();
+    virtual void vfunc_30();
+    virtual void vfunc_31();
+    virtual void vfunc_32();
+    virtual void vfunc_33();
+    virtual void vfunc_34();
+    virtual void vfunc_35();
+    virtual void vfunc_36();
+    virtual void vfunc_37();
+    virtual void vfunc_38();
+    virtual void vfunc_39();
+    virtual void vfunc_40();
+    virtual void vfunc_41();
+    virtual void vfunc_42();
+    virtual void vfunc_43();
+    virtual void vfunc_44(int);
+    virtual void vfunc_45();
+    virtual void vfunc_46();
+    virtual void vfunc_47();
+    virtual void vfunc_48();
+};
+
+void ExoticsHUD2::vfunc_48() {
+    char buf[64];
+    m_60 &= 0x9F;
+    if (m_58) {
+        sprintf(buf, DAT_0074DE60, m_58);
+        sub_00439630(buf, DAT_0074DD50, DAT_007D4004, 2, 1);
+    }
+    vfunc_29();
+    vfunc_44(1);
+}
+
+// ============================================================================
 // [VERIFIED] ExoticsHUD2::vfunc_49 (0x005A3CC0, 11 B)
 // By: RRutherrfordd (Founder) | Flags: /O2 /Ot /Oy /G6 /Gd /GR /EHsc /Zp4
 // ============================================================================
@@ -969,6 +1055,54 @@ public:
 void ExoticsHUD2::vfunc_51()
 {
     sub_0049B6A0(sub_0049BE20((int)DAT_0073E070), 500, 0, 0);
+}
+
+// ============================================================================
+// [VERIFIED] ExoticsHUD2::vfunc_58 (0x005A4070, 86 B)
+// By: dnb4ever | Flags: /O2 /Ot /Oy /G7 /Gd /GR /EHsc /Zp4
+// What it does: Clears all six item slots, shutting down and freeing each item and its attached object.
+// ============================================================================
+// bin: pc
+// va: 0x005A4070
+// what: Clears all six item slots, shutting down and freeing each item and its attached object.
+// tool: claude-haiku
+class Q_005A4070 {
+public:
+    void sub_0055C110();
+};
+
+class Item_005A4070 {
+public:
+    virtual void v0(int flags);
+    Q_005A4070* m4;
+};
+
+extern "C" void OperatorDelete(void* p);
+
+class Obj_005A4070 {
+public:
+    void sub_005A4070();
+    char pad0[0x2c];
+    Item_005A4070* arr[6];
+};
+
+void Obj_005A4070::sub_005A4070() {
+    for (int o = 0; o < 2; o++) {
+        for (int i = 0; i < 3; i++) {
+            Item_005A4070** slot = &arr[o * 3 + i];
+            if (*slot != 0) {
+                Q_005A4070* q = (*slot)->m4;
+                if (q != 0) {
+                    q->sub_0055C110();
+                    OperatorDelete(q);
+                }
+                if (*slot != 0) {
+                    (*slot)->v0(1);
+                }
+                *slot = 0;
+            }
+        }
+    }
 }
 
 // ============================================================================

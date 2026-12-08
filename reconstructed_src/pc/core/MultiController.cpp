@@ -1,8 +1,8 @@
 // ============================================================================
-// SCARFACE: THE WORLD IS YOURS — Retail PC Scarface.exe v1.00.2, core/MultiController.cpp (9 verified)
+// SCARFACE: THE WORLD IS YOURS — Retail PC Scarface.exe v1.00.2, core/MultiController.cpp (10 verified)
 // GENERATED from reports/verified_registry.json by portal/tools/registry_outputs.py. Do not edit.
-// PROGRESS: 9 of 15 functions matched (60.00%). NOT COMPLETE YET.
-// The 6 still to do are listed in their place in Original_Binary_Order_PC_1002.cpp as "// [TODO] address name (size)"
+// PROGRESS: 10 of 15 functions matched (66.67%). NOT COMPLETE YET.
+// The 5 still to do are listed in their place in Original_Binary_Order_PC_1002.cpp as "// [TODO] address name (size)"
 // lines, so you can see what is missing and where; matched ones are the C++ itself.
 // Every [VERIFIED] block compiled byte-for-byte with Microsoft (R) 32-bit C/C++ Optimizing Compiler Version 13.10.3052 for 80x86.
 // Blocks marked 'excerpt' are cut from the named source file and are built from that file;
@@ -53,6 +53,43 @@ int MultiController::vfunc_19()
     return m_Field34;
 }
 
+}
+
+// ============================================================================
+// [VERIFIED] pure3d::MultiController::vfunc_08 (0x00692820, 28 B)
+// By: dnb4ever | Flags: /O2 /Ot /Oy /G7 /Gd /GR /EHsc /Zp4
+// What it does: Advances a timer by the frame time times a rate, and fires an event when the flag is set.
+// ============================================================================
+// bin: pc
+// va: 0x00692820
+// what: Advances a timer by the frame time times a rate, and fires an event when the flag is set.
+// tool: claude-haiku
+class Self_00692820
+{
+public:
+    virtual void v0() {}
+    virtual void v1() {}
+    virtual void v2() {}
+    virtual void v3() {}
+    virtual void v4() {}
+    virtual void v5() {}
+    virtual void v6() {}
+    virtual void v7() {}
+    virtual void v8() {}
+    virtual void v9() {}
+    void sub_00692820(float dt, unsigned char flag);
+    char m_pad04[0xc];
+    float m_10;
+    float m_14;
+    float m_18;
+};
+
+void Self_00692820::sub_00692820(float dt, unsigned char flag)
+{
+    m_10 = dt * m_18 + m_10;
+    if (flag == 1) {
+        v9();
+    }
 }
 
 // ============================================================================

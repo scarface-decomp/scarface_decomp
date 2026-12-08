@@ -1,13 +1,39 @@
 // ============================================================================
-// SCARFACE: THE WORLD IS YOURS — Retail PC Scarface.exe v1.00.2, pure3d/QuaternionChannel.cpp (2 verified)
+// SCARFACE: THE WORLD IS YOURS — Retail PC Scarface.exe v1.00.2, pure3d/QuaternionChannel.cpp (3 verified)
 // GENERATED from reports/verified_registry.json by portal/tools/registry_outputs.py. Do not edit.
-// PROGRESS: 2 of 5 functions matched (40.00%). NOT COMPLETE YET.
-// The 3 still to do are listed in their place in Original_Binary_Order_PC_1002.cpp as "// [TODO] address name (size)"
+// PROGRESS: 3 of 5 functions matched (60.00%). NOT COMPLETE YET.
+// The 2 still to do are listed in their place in Original_Binary_Order_PC_1002.cpp as "// [TODO] address name (size)"
 // lines, so you can see what is missing and where; matched ones are the C++ itself.
 // Every [VERIFIED] block compiled byte-for-byte with Microsoft (R) 32-bit C/C++ Optimizing Compiler Version 13.10.3052 for 80x86.
 // Blocks marked 'excerpt' are cut from the named source file and are built from that file;
 // every other block compiles on its own. The file as a whole is not one translation unit.
 // ============================================================================
+
+// ============================================================================
+// [VERIFIED] pure3d::QuaternionChannel::vfunc_03 (0x0066FC70, 60 B)
+// By: dnb4ever | Flags: /O2 /Ot /Oy /G7 /Gd /GR /EHsc /Zp4
+// What it does: Reads one entry from two tables: a short converted to a float and a four-value record copied out.
+// ============================================================================
+// bin: pc
+// va: 0x0066FC70
+// what: Reads one entry from two tables: a short converted to a float and a four-value record copied out.
+// tool: claude-haiku
+struct Ent { int a; int b; int c; int d; };
+
+struct T {
+    char p0[0x14];
+    short* f14;
+    Ent* f18;
+    void sub_0066FC70(int idx, float* f, Ent* out) throw(...);
+};
+
+void T::sub_0066FC70(int idx, float* f, Ent* out) throw(...)
+{
+    short v = f14[idx];
+    *f = (float)v;
+    Ent* e = f18 + idx;
+    *out = *e;
+}
 
 // ============================================================================
 // [VERIFIED] pure3d::QuaternionChannel::vfunc_06 (0x00672230, 37 B)

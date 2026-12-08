@@ -1,8 +1,8 @@
 // ============================================================================
-// SCARFACE: THE WORLD IS YOURS — Retail PC Scarface.exe v1.00.2, engine/ScriptCharacter.cpp (3 verified)
+// SCARFACE: THE WORLD IS YOURS — Retail PC Scarface.exe v1.00.2, engine/ScriptCharacter.cpp (4 verified)
 // GENERATED from reports/verified_registry.json by portal/tools/registry_outputs.py. Do not edit.
-// PROGRESS: 3 of 6 functions matched (50.00%). NOT COMPLETE YET.
-// The 3 still to do are listed in their place in Original_Binary_Order_PC_1002.cpp as "// [TODO] address name (size)"
+// PROGRESS: 4 of 6 functions matched (66.67%). NOT COMPLETE YET.
+// The 2 still to do are listed in their place in Original_Binary_Order_PC_1002.cpp as "// [TODO] address name (size)"
 // lines, so you can see what is missing and where; matched ones are the C++ itself.
 // Every [VERIFIED] block compiled byte-for-byte with Microsoft (R) 32-bit C/C++ Optimizing Compiler Version 13.10.3052 for 80x86.
 // Blocks marked 'excerpt' are cut from the named source file and are built from that file;
@@ -160,5 +160,49 @@ void ScriptCharacter::vfunc_14()
     sub_00578160();
     sub_00492520((int)this, 1, (int)DAT_00748984);
     ((Object*)DAT_00825CF4.sub_004BF5D0(DAT_00825CF8))->vfunc_30((int)this);
+}
+
+// ============================================================================
+// [VERIFIED] ScriptCharacter::vfunc_66 (0x0057CB10, 94 B)
+// By: dnb4ever | Flags: /O2 /Ot /Oy /G7 /Gd /GR /EHsc /Zp4
+// What it does: Probably updates a timer and, when a flag and counter are set, writes a log message for the entry.
+// ============================================================================
+// bin: pc
+// va: 0x0057CB10
+// what: Probably updates a timer and, when a flag and counter are set, writes a log message for the entry.
+// tool: claude-haiku
+extern "C" void* __cdecl sub_004C0CE0(int x);
+extern "C" void __cdecl sub_00491BF0(int level, char* fmt, void* a);
+extern "C" char DAT_00748E38[];
+extern "C" char DAT_00748E1C[];
+
+struct Obj {
+    bool sub_005DEE50(int a);
+};
+
+extern "C" Obj* DAT_0082A408;
+
+struct Self {
+    char p00[0xc];
+    int m0c;
+    int m10;
+    char p14[0x430 - 0x14];
+    unsigned char m430;
+    void sub_005E1BB0();
+};
+
+extern "C" void __fastcall sub_0057CB10(Self* self, int unused)
+{
+    self->sub_005E1BB0();
+    int edi = self->m0c;
+    if (edi != 0 && self->m430 != 0) {
+        void* r = sub_004C0CE0(self->m10);
+        sub_00491BF0(2, DAT_00748E38, r);
+        if (DAT_0082A408->sub_005DEE50(edi)) {
+            int v = self->m10;
+            void* r2 = sub_004C0CE0(v);
+            sub_00491BF0(2, DAT_00748E1C, r2);
+        }
+    }
 }
 

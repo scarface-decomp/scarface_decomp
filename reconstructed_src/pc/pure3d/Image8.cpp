@@ -1,8 +1,8 @@
 // ============================================================================
-// SCARFACE: THE WORLD IS YOURS — Retail PC Scarface.exe v1.00.2, pure3d/Image8.cpp (9 verified)
+// SCARFACE: THE WORLD IS YOURS — Retail PC Scarface.exe v1.00.2, pure3d/Image8.cpp (11 verified)
 // GENERATED from reports/verified_registry.json by portal/tools/registry_outputs.py. Do not edit.
-// PROGRESS: 9 of 13 functions matched (69.23%). NOT COMPLETE YET.
-// The 4 still to do are listed in their place in Original_Binary_Order_PC_1002.cpp as "// [TODO] address name (size)"
+// PROGRESS: 11 of 13 functions matched (84.62%). NOT COMPLETE YET.
+// The 2 still to do are listed in their place in Original_Binary_Order_PC_1002.cpp as "// [TODO] address name (size)"
 // lines, so you can see what is missing and where; matched ones are the C++ itself.
 // Every [VERIFIED] block compiled byte-for-byte with Microsoft (R) 32-bit C/C++ Optimizing Compiler Version 13.10.3052 for 80x86.
 // Blocks marked 'excerpt' are cut from the named source file and are built from that file;
@@ -99,6 +99,61 @@ int Image8::vfunc_16()
     return m_Field428;
 }
 
+}
+
+// ============================================================================
+// [VERIFIED] pure3d::Image8::vfunc_12 (0x0068BD00, 25 B)
+// By: dnb4ever | Flags: /O2 /Ot /Oy /G7 /Gd /GR /EHsc /Zp4
+// What it does: Writes one byte into a grid buffer at the given column and row.
+// ============================================================================
+// bin: pc
+// va: 0x0068BD00
+// what: Writes one byte into a grid buffer at the given column and row.
+// tool: claude-haiku
+class Class_0068BD00
+{
+public:
+    void sub_0068BD00(int a1, int a2, unsigned char a3);
+    char m_pad00[0x0c];
+    int m_0c;
+    char m_pad10[0x10];
+    int m_20;
+};
+
+void Class_0068BD00::sub_0068BD00(int a1, int a2, unsigned char a3)
+{
+    char* p = (char*)(m_20 + m_0c * a2 + a1);
+    *p = a3;
+}
+
+// ============================================================================
+// [VERIFIED] pure3d::Image8::vfunc_22 (0x0068BD20, 22 B)
+// By: dnb4ever | Flags: /O2 /Ot /Oy /G7 /Gd /GR /EHsc /Zp4
+// What it does: Reads one byte from a grid buffer at the given column and row.
+// ============================================================================
+// bin: pc
+// va: 0x0068BD20
+// what: Reads one byte from a grid buffer at the given column and row.
+// tool: x86-msvc71-r001 (fine-tuned local model)
+// Same machine code as sub_0021A850 (Proto 0x0021A850), which was matched first;
+// its addresses and names were swapped for this function's.
+// sub_0068BD20 (Proto 0x0068BD20, 22 bytes)
+// Starter code written from the disassembly. Names and types are guesses; rename and
+// retype them as you work it out. Calls and globals already use their real addresses.
+
+class Class_0068BD20
+{
+public:
+    int sub_0068BD20(int a1, int a2);
+    char m_pad00[0xC];
+    int m_Field0C; // +0x0C
+    char m_pad10[0x10];
+    int m_Field20; // +0x20
+};
+
+int Class_0068BD20::sub_0068BD20(int a1, int a2)
+{
+    return *(unsigned char*)((m_Field0C * a2) + m_Field20 + a1);
 }
 
 // ============================================================================

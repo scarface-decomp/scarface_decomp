@@ -1,9 +1,7 @@
 // ============================================================================
-// SCARFACE: THE WORLD IS YOURS — Retail PC Scarface.exe v1.00.2, engine/TraceFireTemplate.cpp (1 verified)
+// SCARFACE: THE WORLD IS YOURS — Retail PC Scarface.exe v1.00.2, engine/TraceFireTemplate.cpp (2 verified)
 // GENERATED from reports/verified_registry.json by portal/tools/registry_outputs.py. Do not edit.
-// PROGRESS: 1 of 2 functions matched (50.00%). NOT COMPLETE YET.
-// The 1 still to do are listed in their place in Original_Binary_Order_PC_1002.cpp as "// [TODO] address name (size)"
-// lines, so you can see what is missing and where; matched ones are the C++ itself.
+// PROGRESS: COMPLETE. All 2 functions are matched.
 // Every [VERIFIED] block compiled byte-for-byte with Microsoft (R) 32-bit C/C++ Optimizing Compiler Version 13.10.3052 for 80x86.
 // Blocks marked 'excerpt' are cut from the named source file and are built from that file;
 // every other block compiles on its own. The file as a whole is not one translation unit.
@@ -30,5 +28,35 @@ public:
 void* TraceFireTemplate::vfunc_00()
 {
     return DAT_0082D134;
+}
+
+// ============================================================================
+// [VERIFIED] TraceFireTemplate::vfunc_10 (0x00619F70, 31 B)
+// By: dnb4ever | Flags: /O2 /Ot /Oy /G7 /Gd /GR /EHsc /Zp4
+// What it does: Looks up and caches a value from the stored key on first use, then sets a flag.
+// ============================================================================
+// bin: pc
+// va: 0x00619F70
+// what: Looks up and caches a value from the stored key on first use, then sets a flag.
+// tool: claude-haiku
+class CSub00619F70
+{
+public:
+    void sub_00619F70();
+    char pad0[0x20];
+    unsigned short m_Field20;
+    unsigned char m_Field22;
+    int m_Field24;
+};
+
+extern "C" __cdecl int sub_0047E750(unsigned short);
+
+void CSub00619F70::sub_00619F70()
+{
+    if (!m_Field24)
+    {
+        m_Field24 = sub_0047E750(m_Field20);
+    }
+    m_Field22 = 1;
 }
 

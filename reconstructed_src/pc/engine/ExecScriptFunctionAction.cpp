@@ -1,8 +1,8 @@
 // ============================================================================
-// SCARFACE: THE WORLD IS YOURS — Retail PC Scarface.exe v1.00.2, engine/ExecScriptFunctionAction.cpp (2 verified)
+// SCARFACE: THE WORLD IS YOURS — Retail PC Scarface.exe v1.00.2, engine/ExecScriptFunctionAction.cpp (3 verified)
 // GENERATED from reports/verified_registry.json by portal/tools/registry_outputs.py. Do not edit.
-// PROGRESS: 2 of 5 functions matched (40.00%). NOT COMPLETE YET.
-// The 3 still to do are listed in their place in Original_Binary_Order_PC_1002.cpp as "// [TODO] address name (size)"
+// PROGRESS: 3 of 5 functions matched (60.00%). NOT COMPLETE YET.
+// The 2 still to do are listed in their place in Original_Binary_Order_PC_1002.cpp as "// [TODO] address name (size)"
 // lines, so you can see what is missing and where; matched ones are the C++ itself.
 // Every [VERIFIED] block compiled byte-for-byte with Microsoft (R) 32-bit C/C++ Optimizing Compiler Version 13.10.3052 for 80x86.
 // Blocks marked 'excerpt' are cut from the named source file and are built from that file;
@@ -38,6 +38,71 @@ public:
 bool ExecScriptFunctionAction::vfunc_04()
 {
     return m_Field10;
+}
+
+// ============================================================================
+// [VERIFIED] ExecScriptFunctionAction::vfunc_07 (0x0041A3B0, 97 B)
+// By: dnb4ever | Flags: /O2 /Ot /Oy /G6 /Gd /GR /EHsc /Zp4
+// What it does: Probably returns false and logs a message when a check value equals zero, otherwise returns true.
+// ============================================================================
+// bin: pc
+// va: 0x0041A3B0
+// what: Probably returns false and logs a message when a check value equals zero, otherwise returns true.
+// tool: claude-haiku
+struct Obj2 {
+    virtual void f0();
+    virtual void f1();
+    virtual void f2();
+    virtual void f3();
+    virtual void f4();
+    virtual void f5();
+    virtual void f6();
+    virtual void f7();
+    virtual void f8();
+    virtual void f9();
+    virtual void f10();
+    virtual void f11();
+    virtual void f12();
+    virtual void f13();
+    virtual void f14();
+    virtual void f15();
+    virtual float f16();
+    char* sub_004E6DA0();
+};
+
+struct Obj3 {
+    int sub_00402D20();
+};
+
+struct Glob {
+    char pad00[0x2c];
+    int m2c;
+};
+
+extern "C" Glob* DAT_0080ac04;
+extern "C" float DAT_0072f994;
+extern "C" char DAT_00731054[];
+extern "C" void sub_00491A70(int, int, char*);
+
+struct Self {
+    char pad00[8];
+    Obj2* m08;
+    Obj3* m0c;
+    char m10;
+    int m14;
+    bool sub_0041A3B0(int a1);
+};
+
+bool Self::sub_0041A3B0(int a1) {
+    m14 = DAT_0080ac04->m2c;
+    if (m08->f16() == DAT_0072f994) {
+        int e = m0c->sub_00402D20();
+        char* s = m08->sub_004E6DA0();
+        if (s && *s) sub_00491A70((int)DAT_00731054, e, s);
+        m10 = 1;
+        return false;
+    }
+    return true;
 }
 
 // ============================================================================

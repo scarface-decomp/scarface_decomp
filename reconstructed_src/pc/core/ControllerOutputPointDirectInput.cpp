@@ -1,8 +1,8 @@
 // ============================================================================
-// SCARFACE: THE WORLD IS YOURS — Retail PC Scarface.exe v1.00.2, core/ControllerOutputPointDirectInput.cpp (4 verified)
+// SCARFACE: THE WORLD IS YOURS — Retail PC Scarface.exe v1.00.2, core/ControllerOutputPointDirectInput.cpp (7 verified)
 // GENERATED from reports/verified_registry.json by portal/tools/registry_outputs.py. Do not edit.
-// PROGRESS: 4 of 8 functions matched (50.00%). NOT COMPLETE YET.
-// The 4 still to do are listed in their place in Original_Binary_Order_PC_1002.cpp as "// [TODO] address name (size)"
+// PROGRESS: 7 of 8 functions matched (87.50%). NOT COMPLETE YET.
+// The 1 still to do are listed in their place in Original_Binary_Order_PC_1002.cpp as "// [TODO] address name (size)"
 // lines, so you can see what is missing and where; matched ones are the C++ itself.
 // Every [VERIFIED] block compiled byte-for-byte with Microsoft (R) 32-bit C/C++ Optimizing Compiler Version 13.10.3052 for 80x86.
 // Blocks marked 'excerpt' are cut from the named source file and are built from that file;
@@ -39,6 +39,43 @@ void* Class_0050C210::sub_0050C210()
 }
 
 // ============================================================================
+// [VERIFIED] core::ControllerOutputPointDirectInput::vfunc_05 (0x006DCF50, 20 B)
+// By: dnb4ever | Flags: /O2 /Ot /Oy /G6 /Gd /GR /EHsc /Zp4
+// What it does: Returns one of two fixed data addresses, chosen by a state field.
+// ============================================================================
+// bin: pc
+// va: 0x006DCF50
+// what: Returns one of two fixed data addresses, chosen by a state field.
+// tool: x86-msvc71-r001 (fine-tuned local model)
+// Same machine code as sub_002A0510 (Proto 0x002A0510), which was matched first;
+// its addresses and names were swapped for this function's.
+// sub_006DCF50 (Proto 0x006DCF50, 20 bytes)
+// Starter code written from the disassembly. Names and types are guesses; rename and
+// retype them as you work it out. Calls and globals already use their real addresses.
+
+extern "C" char DAT_00733A28[];
+extern "C" char DAT_00771770[];
+
+class Class_006DCF50
+{
+public:
+    int sub_006DCF50();
+    char m_pad00[0x138];
+    int m_Field138; // +0x138
+};
+
+int Class_006DCF50::sub_006DCF50()
+{
+    int r_eax;
+
+    r_eax = (int)DAT_00771770;
+    if (m_Field138 != 1) {
+        r_eax = (int)DAT_00733A28;
+    }
+    return r_eax;
+}
+
+// ============================================================================
 // [VERIFIED] core::ControllerOutputPointDirectInput::vfunc_06 (0x006DCF70, 7 B)
 // By: RRutherrfordd (Founder) | Flags: /O2 /Ot /Oy /G6 /Gd /GR /EHsc /Zp4
 // What it does: Returns the float member at +0x194.
@@ -61,6 +98,50 @@ public:
 float Class_006DCF70::sub_006DCF70()
 {
     return m_Field194;
+}
+
+// ============================================================================
+// [VERIFIED] core::ControllerOutputPointDirectInput::vfunc_07 (0x006DCF80, 73 B)
+// By: dnb4ever | Flags: /O2 /Ot /Oy /G6 /Gd /GR /EHsc /Zp4
+// What it does: Clamps the given value to the 0-to-1 range and stores it.
+// ============================================================================
+// bin: pc
+// va: 0x006DCF80
+// what: Clamps the given value to the 0-to-1 range and stores it.
+// tool: x86-msvc71-r001 (fine-tuned local model)
+// Same machine code as sub_002439F0 (0x002439F0), which was matched first;
+// its addresses and names were swapped for this function's.
+// bin: pc
+// va: 0x006DCF80
+// what: 
+// tool: the portal's starter code (no AI)
+
+// sub_006DCF80 (PC 0x006DCF80, 73 bytes)
+// Starter code written from the disassembly. Names and types are guesses; rename and
+// retype them as you work it out. Calls and globals already use their real addresses.
+
+extern "C" float DAT_0072F994;
+extern "C" float DAT_00763FFC;
+
+class Class_006DCF80
+{
+public:
+    void sub_006DCF80(float a1);
+    char m_pad00[0x194];
+    float m_Field194; // +0x194
+};
+
+void Class_006DCF80::sub_006DCF80(float a1)
+{
+    if (a1 < DAT_0072F994) {
+        m_Field194 = 0.0f;
+        return;
+    }
+    if (a1 > DAT_00763FFC) {
+        m_Field194 = 1.0f;
+        return;
+    }
+    m_Field194 = a1;
 }
 
 // ============================================================================
@@ -89,6 +170,33 @@ public:
 };
 
 ControllerOutputPointDirectInput::ControllerOutputPointDirectInput() {}                  // building one is what makes the compiler write its tables and the thunk
+}
+
+// ============================================================================
+// [VERIFIED] core::ControllerOutputPointDirectInput::vfunc_08 (0x006DCFE0, 36 B)
+// By: dnb4ever | Flags: /O2 /Ot /Oy /G6 /Gd /GR /EHsc /Zp4
+// What it does: Calls a virtual method on the given object, passing a fixed id and two pointers into this object.
+// ============================================================================
+// bin: pc
+// va: 0x006DCFE0
+// what: Calls a virtual method on the given object, passing a fixed id and two pointers into this object.
+// tool: claude-haiku
+extern "C" char DAT_007746AC[];
+
+typedef void (__stdcall* FN18_006DCFE0)(void*, int, int, int, int);
+
+class Class_006DCFE0
+{
+public:
+    void sub_006DCFE0(int a1);
+    char m_pad00[0x14C];
+    int m_Field14C; // +0x14C
+};
+
+void Class_006DCFE0::sub_006DCFE0(int a1)
+{
+    FN18_006DCFE0 f = (FN18_006DCFE0)((void**)*(void***)a1)[18];
+    f((void*)a1, (int)DAT_007746AC, (int)this + 0x154, (int)(&m_Field14C), 0);
 }
 
 // ============================================================================

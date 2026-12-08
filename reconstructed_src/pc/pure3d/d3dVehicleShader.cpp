@@ -1,8 +1,8 @@
 // ============================================================================
-// SCARFACE: THE WORLD IS YOURS — Retail PC Scarface.exe v1.00.2, pure3d/d3dVehicleShader.cpp (12 verified)
+// SCARFACE: THE WORLD IS YOURS — Retail PC Scarface.exe v1.00.2, pure3d/d3dVehicleShader.cpp (15 verified)
 // GENERATED from reports/verified_registry.json by portal/tools/registry_outputs.py. Do not edit.
-// PROGRESS: 12 of 20 functions matched (60.00%). NOT COMPLETE YET.
-// The 8 still to do are listed in their place in Original_Binary_Order_PC_1002.cpp as "// [TODO] address name (size)"
+// PROGRESS: 15 of 20 functions matched (75.00%). NOT COMPLETE YET.
+// The 5 still to do are listed in their place in Original_Binary_Order_PC_1002.cpp as "// [TODO] address name (size)"
 // lines, so you can see what is missing and where; matched ones are the C++ itself.
 // Every [VERIFIED] block compiled byte-for-byte with Microsoft (R) 32-bit C/C++ Optimizing Compiler Version 13.10.3052 for 80x86.
 // Blocks marked 'excerpt' are cut from the named source file and are built from that file;
@@ -382,6 +382,131 @@ int Class_00708120::sub_00708120(int a1)
 {
     m_Field88 = a1;
     return a1;
+}
+
+// ============================================================================
+// [VERIFIED] pure3d::d3dVehicleShader::vfunc_32 (0x00708130, 115 B)
+// By: dnb4ever | Flags: /O2 /Ot /Oy /G6 /Gd /GR /EHsc /Zp4
+// What it does: Copies three values into this object, scales them by a fixed factor, and sets the fourth to the scaled 1.0.
+// ============================================================================
+// bin: pc
+// va: 0x00708130
+// what: Copies three values into this object, scales them by a fixed factor, and sets the fourth to the scaled 1.0.
+// tool: claude-haiku
+extern "C" float DAT_007495e8;
+
+struct Unk_00708130 {
+    char pad_00[0xc0];                  /* off 0x0 */
+    union {
+        unsigned int volatile unkC0[4]; /* off 0xc0 */
+        float volatile field_C0[4];       /* off 0xc0 */
+    };
+};
+
+struct Obj {
+    void sub_00708130(unsigned int* src);
+};
+
+void Obj::sub_00708130(unsigned int* src) {
+    Unk_00708130* self = (Unk_00708130*)this;
+    self->unkC0[0] = src[0];
+    self->unkC0[1] = src[1];
+    self->unkC0[2] = src[2];
+    self->field_C0[3] = 1.0f;
+    self->field_C0[0] = self->field_C0[0] * DAT_007495e8;
+    self->field_C0[1] = self->field_C0[1] * DAT_007495e8;
+    self->field_C0[2] = self->field_C0[2] * DAT_007495e8;
+    self->field_C0[3] = self->field_C0[3] * DAT_007495e8;
+}
+
+// ============================================================================
+// [VERIFIED] pure3d::d3dVehicleShader::vfunc_33 (0x007081B0, 92 B)
+// By: dnb4ever | Flags: /O2 /Ot /Oy /G6 /Gd /GR /EHsc /Zp4
+// What it does: Probably sets a color from the three bytes of the argument, scaled to floats, with the fourth value set to 1.0.
+// ============================================================================
+// bin: pc
+// va: 0x007081B0
+// what: Probably sets a color from the three bytes of the argument, scaled to floats, with the fourth value set to 1.0.
+// tool: claude-haiku
+extern "C" float DAT_007359b0;
+
+struct Unk_007081B0 {
+    char pad_00[0xd0]; /* off 0x0 */
+    float unkD0;       /* off 0xd0 */
+    float unkD4;       /* off 0xd4 */
+    float unkD8;       /* off 0xd8 */
+    float unkDC;       /* off 0xdc */
+};
+
+struct Unk_007081B0_arg {
+    union {
+        unsigned int unk00; /* off 0x0 */
+        struct {
+            char pad_00[1]; /* off 0x0 */
+            unsigned char unk01; /* off 0x1 */
+            unsigned char unk02; /* off 0x2 */
+        };
+    };
+};
+
+struct Obj {
+    void sub_007081B0(unsigned char* p);
+};
+
+void Obj::sub_007081B0(unsigned char* p) {
+    Unk_007081B0_arg* arg = (Unk_007081B0_arg*)p;
+    Unk_007081B0* self = (Unk_007081B0*)this;
+    self->unkD0 = (float)arg->unk02 * DAT_007359b0;
+    self->unkD4 = (float)arg->unk01 * DAT_007359b0;
+    int v = arg->unk00 & 0xff;
+    self->unkDC = 1.0f;
+    self->unkD8 = (float)v * DAT_007359b0;
+}
+
+// ============================================================================
+// [VERIFIED] pure3d::d3dVehicleShader::vfunc_34 (0x00708210, 92 B)
+// By: dnb4ever | Flags: /O2 /Ot /Oy /G6 /Gd /GR /EHsc /Zp4
+// What it does: Probably sets a color from the three bytes of the argument, scaled to floats, with the fourth value set to 1.0.
+// ============================================================================
+// bin: pc
+// va: 0x00708210
+// what: Probably sets a color from the three bytes of the argument, scaled to floats, with the fourth value set to 1.0.
+// tool: claude-haiku
+extern "C" {
+    extern float DAT_007359b0;
+}
+
+struct Unk_00708210 {
+    char pad_00[0xe0]; /* off 0x0 */
+    float unkE0;       /* off 0xe0 */
+    float unkE4;       /* off 0xe4 */
+    float unkE8;       /* off 0xe8 */
+    float unkEC;       /* off 0xec */
+};
+
+struct Unk_00708210_arg {
+    union {
+        unsigned int unk00; /* off 0x0 */
+        struct {
+            char pad_00[1]; /* off 0x0 */
+            unsigned char unk01; /* off 0x1 */
+            unsigned char unk02; /* off 0x2 */
+        };
+    };
+};
+
+struct Col210 {
+    void sub_00708210(void* arg);
+};
+
+void Col210::sub_00708210(void* arg) {
+    Unk_00708210_arg* p = (Unk_00708210_arg*)arg;
+    Unk_00708210* self = (Unk_00708210*)this;
+    self->unkE0 = (float)p->unk02 * DAT_007359b0;
+    self->unkE4 = (float)p->unk01 * DAT_007359b0;
+    int v = p->unk00 & 0xff;
+    self->unkEC = 1.0f;
+    self->unkE8 = (float)v * DAT_007359b0;
 }
 
 // ============================================================================

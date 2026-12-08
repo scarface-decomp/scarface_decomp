@@ -2737,10 +2737,12 @@ def pending_count() -> int:
 
 
 def pending_keys() -> List[str]:
-    """Matches saved on this computer that are not on GitHub yet."""
+    """Matches saved on this computer that are not on GitHub yet. The archived builds' matches (read from
+    reports/archive/ beside the live registry) are on GitHub already and can't be added to: never pending."""
     pub = published_keys()
     with STATE_LOCK:
-        return [k for k in REGISTRY.get("entries", {}) if k not in pub]
+        return [k for k, e in REGISTRY.get("entries", {}).items()
+                if k not in pub and RS.is_active(str((e or {}).get("bin") or k.split(":")[0]), REGISTRY_JSON)]
 
 
 def make_submission(user: str) -> dict:

@@ -1,13 +1,55 @@
 // ============================================================================
-// SCARFACE: THE WORLD IS YOURS — Retail PC Scarface.exe v1.00.2, audio/SeqEventPlayTrack.cpp (4 verified)
+// SCARFACE: THE WORLD IS YOURS — Retail PC Scarface.exe v1.00.2, audio/SeqEventPlayTrack.cpp (5 verified)
 // GENERATED from reports/verified_registry.json by portal/tools/registry_outputs.py. Do not edit.
-// PROGRESS: 4 of 5 functions matched (80.00%). NOT COMPLETE YET.
-// The 1 still to do are listed in their place in Original_Binary_Order_PC_1002.cpp as "// [TODO] address name (size)"
-// lines, so you can see what is missing and where; matched ones are the C++ itself.
+// PROGRESS: COMPLETE. All 5 functions are matched.
 // Every [VERIFIED] block compiled byte-for-byte with Microsoft (R) 32-bit C/C++ Optimizing Compiler Version 13.10.3052 for 80x86.
 // Blocks marked 'excerpt' are cut from the named source file and are built from that file;
 // every other block compiles on its own. The file as a whole is not one translation unit.
 // ============================================================================
+
+// ============================================================================
+// [VERIFIED] audio::SeqEventPlayTrack::vfunc_01 (0x006F84F0, 103 B)
+// By: dnb4ever | Flags: /O2 /Ot /Oy /G7 /Gd /GR /EHsc /Zp4
+// What it does: Returns 1 only if a series of five checks on the given value all pass.
+// ============================================================================
+// bin: pc
+// va: 0x006F84F0
+// what: Returns 1 only if a series of five checks on the given value all pass.
+// tool: claude-haiku
+extern "C" bool __cdecl sub_006F33F0(int a, int b);
+extern "C" bool __cdecl sub_006F3330(int a, unsigned char b);
+extern "C" bool __cdecl sub_006ECBD0(int a, int b);
+
+struct C0 {
+    bool sub_006F5760(int a);
+};
+
+class Class_006F84F0
+{
+public:
+    int sub_006F84F0(int a1);
+    int m_Field00;
+    int m_Field04;
+    int m_Field08;
+    int m_Field0C;
+    unsigned char m_Field10;
+};
+
+int Class_006F84F0::sub_006F84F0(int a1)
+{
+    if (((C0*)this)->sub_006F5760(a1)) {
+        if (sub_006F33F0(a1, m_Field08)) {
+            if (sub_006F33F0(a1, m_Field0C)) {
+                if (sub_006F3330(a1, m_Field10)) {
+                    if (sub_006ECBD0(a1, (int)&m_Field00 + 0x14)) {
+                        return 1;
+                    }
+                }
+            }
+        }
+    }
+    return 0;
+}
 
 // ============================================================================
 // [VERIFIED] audio::SeqEventPlayTrack::vfunc_00 (0x006F8560, 103 B)

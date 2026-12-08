@@ -1,9 +1,7 @@
 // ============================================================================
-// SCARFACE: THE WORLD IS YOURS — Retail PC Scarface.exe v1.00.2, engine/OceanPrimitive.cpp (3 verified)
+// SCARFACE: THE WORLD IS YOURS — Retail PC Scarface.exe v1.00.2, engine/OceanPrimitive.cpp (4 verified)
 // GENERATED from reports/verified_registry.json by portal/tools/registry_outputs.py. Do not edit.
-// PROGRESS: 3 of 4 functions matched (75.00%). NOT COMPLETE YET.
-// The 1 still to do are listed in their place in Original_Binary_Order_PC_1002.cpp as "// [TODO] address name (size)"
-// lines, so you can see what is missing and where; matched ones are the C++ itself.
+// PROGRESS: COMPLETE. All 4 functions are matched.
 // Every [VERIFIED] block compiled byte-for-byte with Microsoft (R) 32-bit C/C++ Optimizing Compiler Version 13.10.3052 for 80x86.
 // Blocks marked 'excerpt' are cut from the named source file and are built from that file;
 // every other block compiles on its own. The file as a whole is not one translation unit.
@@ -74,6 +72,77 @@ void OceanPrimitive::vfunc_08()
 int __cdecl sub_004707B0()
 {
     return 0x20000;
+}
+
+// ============================================================================
+// [VERIFIED] renderer::OceanPrimitive::vfunc_13 (0x004707C0, 32 B)
+// By: dnb4ever | Flags: /O2 /Ot /Oy /G6 /Gd /GR /EHsc /Zp4
+// What it does: Looks up an object and, if found, hands it a field address and sets a timer value.
+// ============================================================================
+// bin: pc
+// va: 0x004707C0
+// what: Looks up an object and, if found, hands it a field address and sets a timer value.
+// tool: x86-msvc71-r001 (fine-tuned local model)
+// verify: python portal/verify.py reports/to_submit/pc_004707C0.cpp --va 0x004707C0 --bin pc --match 'sub_004707C0'
+// bin: pc
+// va: 0x004707C0
+// unit: byte twin of xb 0x00054E80 (sub_00054E80): its verified C++ with the addresses renamed (portal/scripts/port_twins.py)
+// tool: Claude Opus 5.5 (the xb match), carried over by port_twins.py
+
+// sub_004707C0 (0x00054E80, 32 bytes)
+// Starter code written from the disassembly. Names and types are guesses; rename and
+// retype them as you work it out. Calls and globals already use their real addresses.
+
+struct Object
+{
+    virtual void vfunc_00();
+    virtual void vfunc_01();
+    virtual void vfunc_02();
+    virtual void vfunc_03();
+    virtual void vfunc_04();
+    virtual void vfunc_05();
+    virtual void vfunc_06();
+    virtual void vfunc_07();
+    virtual void vfunc_08();
+    virtual void vfunc_09();
+    virtual void vfunc_10();
+    virtual void vfunc_11();
+    virtual void vfunc_12();
+    virtual void vfunc_13();
+    virtual void vfunc_14();
+    virtual void vfunc_15();
+    virtual void vfunc_16();
+    virtual void vfunc_17();
+    virtual void vfunc_18();
+    virtual void vfunc_19();
+    virtual void vfunc_20();
+    virtual void vfunc_21();
+    virtual void vfunc_22();
+    virtual void vfunc_23();
+    virtual void vfunc_24(int);
+};
+
+extern "C" int __cdecl sub_00461AC0(void);
+
+class Class_004707C0
+{
+public:
+    void sub_004707C0();
+    char m_pad00[0x28];
+    int m_Field28; // +0x28
+    char m_pad2C[0x8];
+    int m_Field34; // +0x34
+};
+
+void Class_004707C0::sub_004707C0()
+{
+    int t1;
+
+    t1 = sub_00461AC0();
+    if (t1) {
+        ((Object*)t1)->vfunc_24((int)(&m_Field28));
+        m_Field34 = 0x47C35000;
+    }
 }
 
 // ============================================================================

@@ -1,8 +1,8 @@
 // ============================================================================
-// SCARFACE: THE WORLD IS YOURS — Retail PC Scarface.exe v1.00.2, pure3d/d3dExtStaticShadowGen.cpp (3 verified)
+// SCARFACE: THE WORLD IS YOURS — Retail PC Scarface.exe v1.00.2, pure3d/d3dExtStaticShadowGen.cpp (4 verified)
 // GENERATED from reports/verified_registry.json by portal/tools/registry_outputs.py. Do not edit.
-// PROGRESS: 3 of 7 functions matched (42.86%). NOT COMPLETE YET.
-// The 4 still to do are listed in their place in Original_Binary_Order_PC_1002.cpp as "// [TODO] address name (size)"
+// PROGRESS: 4 of 7 functions matched (57.14%). NOT COMPLETE YET.
+// The 3 still to do are listed in their place in Original_Binary_Order_PC_1002.cpp as "// [TODO] address name (size)"
 // lines, so you can see what is missing and where; matched ones are the C++ itself.
 // Every [VERIFIED] block compiled byte-for-byte with Microsoft (R) 32-bit C/C++ Optimizing Compiler Version 13.10.3052 for 80x86.
 // Blocks marked 'excerpt' are cut from the named source file and are built from that file;
@@ -57,6 +57,50 @@ public:
 void Class_0065CA10::sub_0065CA10(int value)
 {
     m_FieldC8 = value;
+}
+
+// ============================================================================
+// [VERIFIED] pure3d::d3dExtStaticShadowGen::vfunc_07 (0x0065CF60, 111 B)
+// By: dnb4ever | Flags: /O2 /Ot /Oy /G6 /Gd /GR /EHsc /Zp4
+// What it does: Probably configures a graphics device through several calls using stored values.
+// ============================================================================
+// bin: pc
+// va: 0x0065CF60
+// what: Probably configures a graphics device through several calls using stored values.
+// tool: claude-haiku
+class Th {
+public:
+  virtual void a0(); virtual void a1(); virtual void a2(); virtual void a3(); virtual void a4(); virtual void a5(); virtual void a6(); virtual void a7(); virtual void a8(); virtual void a9();
+  virtual void b0(); virtual void b1(); virtual void b2(); virtual void b3(); virtual void b4(); virtual void b5(); virtual void b6(); virtual void b7(); virtual void b8(); virtual void b9();
+  virtual void c0(); virtual void c1(); virtual void c2(); virtual void c3(); virtual void c4(); virtual void c5(); virtual void c6(); virtual void c7(); virtual void c8(); virtual void c9();
+  virtual void d0(); virtual void d1(); virtual void d2(); virtual void d3(); virtual void d4(); virtual void d5(); virtual void d6(); virtual void d7(); virtual void d8(); virtual void d9();
+  virtual void e0(); virtual void e1(); virtual void e2(); virtual void e3(); virtual void e4(); virtual void e5(); virtual void e6(); virtual void e7(); virtual void e8(); virtual void e9();
+  virtual void f0(); virtual void f1(); virtual void f2(); virtual void f3();
+  virtual void h0(); virtual void h1(); virtual void h2(); virtual void h3(); virtual void h4(); virtual void h5(); virtual void h6(); virtual void h7(); virtual void h8(); virtual void h9();
+  virtual void v64(int, int, int, int);
+  virtual void g1(); virtual void g2(); virtual void g3(); virtual void g4(); virtual void g5();
+  virtual void v70(int);
+};
+
+typedef void (__stdcall *F3)(void*, int, void*);
+typedef void (__stdcall *F3b)(void*, int, int);
+typedef void (__stdcall *F7)(void*, int, int, int, int, int, int);
+
+class Obj {
+public:
+  void sub_0065CF60();
+};
+
+void Obj::sub_0065CF60() {
+  char* self = (char*)this;
+  void* eax = *(void**)(self + 0x158);
+  void* ecx = *(void**)((char*)eax + 0x21c);
+  void* esi = *(void**)((char*)ecx + 0x10);
+  ((F3)((*(void***)esi)[38]))(esi, 0, self + 0x2c);
+  ((F3b)((*(void***)esi)[37]))(esi, 0, *(int*)(self + 0x28));
+  ((Th*)*(void**)(self + 0x158))->v70(0);
+  ((Th*)*(void**)(self + 0x158))->v64(0, 0, 0, 1);
+  ((F7)((*(void***)esi)[43]))(esi, 0, 0, 1, 0, 0, 0);
 }
 
 // ============================================================================

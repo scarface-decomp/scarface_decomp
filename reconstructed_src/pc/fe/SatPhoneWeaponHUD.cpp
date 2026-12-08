@@ -1,8 +1,8 @@
 // ============================================================================
-// SCARFACE: THE WORLD IS YOURS — Retail PC Scarface.exe v1.00.2, fe/SatPhoneWeaponHUD.cpp (5 verified)
+// SCARFACE: THE WORLD IS YOURS — Retail PC Scarface.exe v1.00.2, fe/SatPhoneWeaponHUD.cpp (6 verified)
 // GENERATED from reports/verified_registry.json by portal/tools/registry_outputs.py. Do not edit.
-// PROGRESS: 5 of 7 functions matched (71.43%). NOT COMPLETE YET.
-// The 2 still to do are listed in their place in Original_Binary_Order_PC_1002.cpp as "// [TODO] address name (size)"
+// PROGRESS: 6 of 7 functions matched (85.71%). NOT COMPLETE YET.
+// The 1 still to do are listed in their place in Original_Binary_Order_PC_1002.cpp as "// [TODO] address name (size)"
 // lines, so you can see what is missing and where; matched ones are the C++ itself.
 // Every [VERIFIED] block compiled byte-for-byte with Microsoft (R) 32-bit C/C++ Optimizing Compiler Version 13.10.3052 for 80x86.
 // Blocks marked 'excerpt' are cut from the named source file and are built from that file;
@@ -350,6 +350,44 @@ public:
 void* SatPhoneWeaponHUD::vfunc_00()
 {
     return DAT_00827F00;
+}
+
+// ============================================================================
+// [VERIFIED] SatPhoneWeaponHUD::vfunc_35 (0x005BF490, 113 B)
+// By: dnb4ever | Flags: /O2 /Ot /Oy /G6 /Gd /GR /EHsc /Zp4
+// What it does: Creates a fixed-type helper object and starts or stops it depending on the flag.
+// ============================================================================
+// bin: pc
+// va: 0x005BF490
+// what: Creates a fixed-type helper object and starts or stops it depending on the flag.
+// tool: claude-haiku
+struct sub_005BF490_Node {
+    void sub_00430920();
+    void sub_004309D0();
+};
+
+extern "C" sub_005BF490_Node* __stdcall sub_00430570(int, int, int);
+
+struct sub_005BF490_Obj {
+    char pad[0x110];
+    char sub_005A3AF0(bool, int, int);
+    bool sub_005BF490(bool a1, int a2, int a3);
+};
+
+bool sub_005BF490_Obj::sub_005BF490(bool a1, int a2, int a3) {
+    if (this->sub_005A3AF0(a1, 0, 0)) {
+        return true;
+    }
+    if (a1) {
+        int p = this ? (int)this + 0x110 : 0;
+        sub_005BF490_Node* n = sub_00430570(0xdb, p, 0);
+        n->sub_00430920();
+    } else {
+        int p = this ? (int)this + 0x110 : 0;
+        sub_005BF490_Node* n = ((sub_005BF490_Node* (__stdcall*)(int, int))sub_00430570)(0xdb, p);
+        n->sub_004309D0();
+    }
+    return false;
 }
 
 // ============================================================================

@@ -1,8 +1,8 @@
 // ============================================================================
-// SCARFACE: THE WORLD IS YOURS — Retail PC Scarface.exe v1.00.2, engine/Cmd_PlayAnimation.cpp (2 verified)
+// SCARFACE: THE WORLD IS YOURS — Retail PC Scarface.exe v1.00.2, engine/Cmd_PlayAnimation.cpp (3 verified)
 // GENERATED from reports/verified_registry.json by portal/tools/registry_outputs.py. Do not edit.
-// PROGRESS: 2 of 5 functions matched (40.00%). NOT COMPLETE YET.
-// The 3 still to do are listed in their place in Original_Binary_Order_PC_1002.cpp as "// [TODO] address name (size)"
+// PROGRESS: 3 of 5 functions matched (60.00%). NOT COMPLETE YET.
+// The 2 still to do are listed in their place in Original_Binary_Order_PC_1002.cpp as "// [TODO] address name (size)"
 // lines, so you can see what is missing and where; matched ones are the C++ itself.
 // Every [VERIFIED] block compiled byte-for-byte with Microsoft (R) 32-bit C/C++ Optimizing Compiler Version 13.10.3052 for 80x86.
 // Blocks marked 'excerpt' are cut from the named source file and are built from that file;
@@ -81,5 +81,34 @@ int Cmd_PlayAnimation::vfunc_04(int a1, int a2)
     return !m_Field16;
 }
 
+}
+
+// ============================================================================
+// [VERIFIED] AICommands::Cmd_PlayAnimation::vfunc_08 (0x0053C780, 40 B)
+// By: dnb4ever | Flags: /O2 /Ot /Oy /G7 /Gd /GR /EHsc /Zp4
+// What it does: Clears a pending flag on the argument object when its ID matches this object's stored ID.
+// ============================================================================
+// bin: pc
+// va: 0x0053C780
+// what: Clears a pending flag on the argument object when its ID matches this object's stored ID.
+// tool: claude-haiku
+struct B {
+    int sub_00572250();
+    void sub_00574990(int x);
+};
+
+struct Self {
+    char pad_00[0xc];
+    int m_0c;
+    int m_10;
+    void sub_0053C780(int a1, B* a2, int a3);
+};
+
+void Self::sub_0053C780(int a1, B* a2, int a3) {
+    if (m_10) {
+        if (a2->sub_00572250() == m_0c) {
+            a2->sub_00574990(0);
+        }
+    }
 }
 

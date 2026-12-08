@@ -1,8 +1,8 @@
 // ============================================================================
-// SCARFACE: THE WORLD IS YOURS — Retail PC Scarface.exe v1.00.2, engine/AITask_SlowDownCarForCorpses.cpp (8 verified)
+// SCARFACE: THE WORLD IS YOURS — Retail PC Scarface.exe v1.00.2, engine/AITask_SlowDownCarForCorpses.cpp (9 verified)
 // GENERATED from reports/verified_registry.json by portal/tools/registry_outputs.py. Do not edit.
-// PROGRESS: 8 of 12 functions matched (66.67%). NOT COMPLETE YET.
-// The 4 still to do are listed in their place in Original_Binary_Order_PC_1002.cpp as "// [TODO] address name (size)"
+// PROGRESS: 9 of 12 functions matched (75.00%). NOT COMPLETE YET.
+// The 3 still to do are listed in their place in Original_Binary_Order_PC_1002.cpp as "// [TODO] address name (size)"
 // lines, so you can see what is missing and where; matched ones are the C++ itself.
 // Every [VERIFIED] block compiled byte-for-byte with Microsoft (R) 32-bit C/C++ Optimizing Compiler Version 13.10.3052 for 80x86.
 // Blocks marked 'excerpt' are cut from the named source file and are built from that file;
@@ -427,6 +427,92 @@ public:
 void AITask_SlowDownCarForCorpses::vfunc_41()
 {
     m_Field51 = m_Field4C->sub_00529520() != 1;
+}
+
+// ============================================================================
+// [VERIFIED] AITask_SlowDownCarForCorpses::vfunc_37 (0x00536D50, 39 B)
+// By: dnb4ever | Flags: /O2 /Ot /Oy /G6 /Gd /GR /EHsc /Zp4
+// What it does: Starts the AI task that slows the car down near corpses by running its setup steps and marking it active.
+// ============================================================================
+// bin: pc
+// va: 0x00536D50
+// what: Starts the AI task that slows the car down near corpses by running its setup steps and marking it active.
+// tool: gemini-4 (high effort)
+class Obj4C {
+public:
+    virtual void vt0();
+    virtual void vt1();
+};
+
+class AITask_SlowDownCarForCorpses {
+public:
+    char pad_04[0x48];
+    Obj4C* m_4c;
+    unsigned char m_50;
+
+    void sub_00536CE0();
+    void sub_0050EE20();
+
+    virtual void vt0();
+    virtual void vt1();
+    virtual void vt2();
+    virtual void vt3();
+    virtual void vt4();
+    virtual void vt5();
+    virtual void vt6();
+    virtual void vt7();
+    virtual void vt8();
+    virtual void vt9();
+    virtual void vt10();
+    virtual void vt11();
+    virtual void vt12();
+    virtual void vt13();
+    virtual void vt14();
+    virtual void vt15();
+    virtual void vt16();
+    virtual void vt17();
+    virtual void vt18();
+    virtual void vt19();
+    virtual void vt20();
+    virtual void vt21();
+    virtual void vt22();
+    virtual void vt23();
+    virtual void vt24();
+    virtual void vt25();
+    virtual void vt26();
+    virtual void vt27();
+    virtual void vt28();
+    virtual void vt29();
+    virtual void vt30();
+    virtual void vt31();
+    virtual void vt32();
+    virtual void vt33();
+    virtual void vt34();
+    virtual void vt35();
+    virtual void vt36();
+    virtual void vt37();
+    virtual void vt38();
+    virtual void vt39();
+    virtual void vt40();
+    virtual void vt41();
+    virtual void vt42();
+    virtual void vt43();
+    virtual void vt44();
+    virtual void vt45();
+    virtual void vt46();
+    virtual void vt47();
+    virtual void vt48();
+    virtual void vt49();
+
+    void sub_00536D50();
+};
+
+void AITask_SlowDownCarForCorpses::sub_00536D50() {
+    sub_00536CE0();
+    m_4c->vt1();
+    sub_0050EE20();
+    vt49();
+    m_50 = 1;
 }
 
 // ============================================================================

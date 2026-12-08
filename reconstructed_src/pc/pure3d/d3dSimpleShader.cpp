@@ -1,8 +1,8 @@
 // ============================================================================
-// SCARFACE: THE WORLD IS YOURS — Retail PC Scarface.exe v1.00.2, pure3d/d3dSimpleShader.cpp (6 verified)
+// SCARFACE: THE WORLD IS YOURS — Retail PC Scarface.exe v1.00.2, pure3d/d3dSimpleShader.cpp (8 verified)
 // GENERATED from reports/verified_registry.json by portal/tools/registry_outputs.py. Do not edit.
-// PROGRESS: 6 of 10 functions matched (60.00%). NOT COMPLETE YET.
-// The 4 still to do are listed in their place in Original_Binary_Order_PC_1002.cpp as "// [TODO] address name (size)"
+// PROGRESS: 8 of 10 functions matched (80.00%). NOT COMPLETE YET.
+// The 2 still to do are listed in their place in Original_Binary_Order_PC_1002.cpp as "// [TODO] address name (size)"
 // lines, so you can see what is missing and where; matched ones are the C++ itself.
 // Every [VERIFIED] block compiled byte-for-byte with Microsoft (R) 32-bit C/C++ Optimizing Compiler Version 13.10.3052 for 80x86.
 // Blocks marked 'excerpt' are cut from the named source file and are built from that file;
@@ -216,6 +216,91 @@ void* d3dSimpleShader::vfunc_04()
     return DAT_007F0900;
 }
 
+}
+
+// ============================================================================
+// [VERIFIED] pure3d::d3dSimpleShader::vfunc_24 (0x0065B610, 59 B)
+// By: dnb4ever | Flags: /O2 /Ot /Oy /G7 /Gd /GR /EHsc /Zp4
+// What it does: Returns one of several fixed tag values chosen by two state flags.
+// ============================================================================
+// bin: pc
+// va: 0x0065B610
+// what: Returns one of several fixed tag values chosen by two state flags.
+// tool: x86-msvc71-r001 (fine-tuned local model)
+// Same machine code as sub_00250930 (Proto 0x00250930), which was matched first;
+// its addresses and names were swapped for this function's.
+// sub_0065B610 (Proto 0x0065B610, 59 bytes)
+// Starter code written from the disassembly. Names and types are guesses; rename and
+// retype them as you work it out. Calls and globals already use their real addresses.
+
+extern "C" char DAT_0076813C[];
+extern "C" char DAT_0076814C[];
+extern "C" char DAT_00768160[];
+extern "C" char DAT_0076816C[];
+extern "C" char DAT_0076818C[];
+
+class Class_0065B610
+{
+public:
+    int sub_0065B610();
+    char m_pad00[0x48];
+    bool m_Field48; // +0x48
+    char m_pad49[0x34];
+    bool m_Field7D; // +0x7D
+    char m_pad7E[0x2];
+    int m_Field80; // +0x80
+};
+
+int Class_0065B610::sub_0065B610()
+{
+    int r_eax;
+
+    if (!m_Field48) {
+        if (m_Field80) {
+            r_eax = (int)DAT_0076816C;
+            return r_eax;
+        }
+        r_eax = (int)DAT_0076814C;
+        return r_eax;
+    }
+    if (m_Field7D) {
+        r_eax = (int)DAT_0076818C;
+        return r_eax;
+    }
+    r_eax = (int)DAT_00768160;
+    if (!m_Field80) {
+        r_eax = (int)DAT_0076813C;
+    }
+    return r_eax;
+}
+
+// ============================================================================
+// [VERIFIED] pure3d::d3dSimpleShader::vfunc_14 (0x0065BC10, 38 B)
+// By: dnb4ever | Flags: /O2 /Ot /Oy /G6 /Gd /GR /EHsc /Zp4
+// What it does: Runs a setup helper, then sends a fixed command with zero to a linked object's virtual slot.
+// ============================================================================
+// bin: pc
+// va: 0x0065BC10
+// what: Runs a setup helper, then sends a fixed command with zero to a linked object's virtual slot.
+// tool: gemini-4 (high effort)
+extern "C" void sub_005E1BB0(void);
+
+typedef void (__stdcall* FN3)(void*, int, int);
+
+namespace pure3d {
+class d3dSimpleShader {
+public:
+    char m_Pad04[0x0C];
+    char* m_Field10;
+    virtual void vfunc_14(void);
+};
+}
+
+void pure3d::d3dSimpleShader::vfunc_14(void) {
+    sub_005E1BB0();
+    char* obj1 = *(char**)(m_Field10 + 0x21c);
+    void* p = *(void**)(obj1 + 0x10);
+    ((FN3)((void**)*(void***)p)[0xe4 / 4])(p, 0xce, 0);
 }
 
 // ============================================================================

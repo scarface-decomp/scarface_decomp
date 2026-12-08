@@ -1,8 +1,8 @@
 // ============================================================================
-// SCARFACE: THE WORLD IS YOURS — Retail PC Scarface.exe v1.00.2, fe/TeleportHUD.cpp (5 verified)
+// SCARFACE: THE WORLD IS YOURS — Retail PC Scarface.exe v1.00.2, fe/TeleportHUD.cpp (7 verified)
 // GENERATED from reports/verified_registry.json by portal/tools/registry_outputs.py. Do not edit.
-// PROGRESS: 5 of 9 functions matched (55.56%). NOT COMPLETE YET.
-// The 4 still to do are listed in their place in Original_Binary_Order_PC_1002.cpp as "// [TODO] address name (size)"
+// PROGRESS: 7 of 9 functions matched (77.78%). NOT COMPLETE YET.
+// The 2 still to do are listed in their place in Original_Binary_Order_PC_1002.cpp as "// [TODO] address name (size)"
 // lines, so you can see what is missing and where; matched ones are the C++ itself.
 // Every [VERIFIED] block compiled byte-for-byte with Microsoft (R) 32-bit C/C++ Optimizing Compiler Version 13.10.3052 for 80x86.
 // Blocks marked 'excerpt' are cut from the named source file and are built from that file;
@@ -30,6 +30,80 @@ public:
 void* TeleportHUD::vfunc_00()
 {
     return DAT_008286BC;
+}
+
+// ============================================================================
+// [VERIFIED] TeleportHUD::vfunc_29 (0x005C1D00, 49 B)
+// By: dnb4ever | Flags: /O2 /Ot /Oy /G6 /Gd /GR /EHsc /Zp4
+// What it does: Creates a helper object from game data and runs its setup routine.
+// ============================================================================
+// bin: pc
+// va: 0x005C1D00
+// what: Creates a helper object from game data and runs its setup routine.
+// tool: x86-msvc71-r001 (fine-tuned local model)
+// Same machine code as sub_001955F0 (0x001955F0), which was matched first;
+// its addresses and names were swapped for this function's.
+// sub_005C1D00 (0x005C1D00, 49 bytes)
+// Starter code written from the disassembly. Names and types are guesses; rename and
+// retype them as you work it out. Calls and globals already use their real addresses.
+
+struct Field78
+{
+    virtual void vfunc_00();
+    virtual void vfunc_01();
+    virtual void vfunc_02();
+    virtual void vfunc_03();
+    virtual void vfunc_04();
+    virtual void vfunc_05();
+    virtual void vfunc_06();
+    virtual void vfunc_07();
+    virtual void vfunc_08();
+    virtual void vfunc_09();
+    virtual void vfunc_10();
+    virtual void vfunc_11();
+    virtual void vfunc_12();
+    virtual void vfunc_13();
+    virtual void vfunc_14();
+    virtual void vfunc_15();
+    virtual void vfunc_16();
+    virtual void vfunc_17();
+    virtual void vfunc_18();
+    virtual void vfunc_19();
+    virtual void vfunc_20();
+    virtual void vfunc_21();
+    virtual void vfunc_22();
+    virtual void vfunc_23();
+    virtual void vfunc_24();
+    virtual void vfunc_25();
+    virtual void vfunc_26();
+    virtual void vfunc_27();
+    virtual void vfunc_28();
+    virtual void vfunc_29(int);
+};
+
+extern "C" char DAT_00752B78[];
+extern "C" char DAT_00752B88[];
+extern "C" void __cdecl sub_005A3870(void);
+extern "C" int __cdecl sub_00438F20(int);
+
+class Class_005C1D00
+{
+public:
+    void sub_005C1D00();
+    char m_pad00[0x74];
+    int m_Field74; // +0x74
+    Field78* m_Field78; // +0x78
+};
+
+void Class_005C1D00::sub_005C1D00()
+{
+    Field78* t3;
+
+    sub_005A3870();
+    m_Field78 = (Field78*)sub_00438F20((int)DAT_00752B88);
+    m_Field74 = sub_00438F20((int)DAT_00752B78);
+    t3 = m_Field78;
+    m_Field78->vfunc_29(0);
 }
 
 // ============================================================================
@@ -93,6 +167,43 @@ extern "C" void __fastcall sub_005C1D40(char* value, int unused, int value2, int
         return;
     }
     return;
+}
+
+// ============================================================================
+// [VERIFIED] TeleportHUD::vfunc_35 (0x005C1D70, 107 B)
+// By: dnb4ever | Flags: /O2 /Ot /Oy /G6 /Gd /GR /EHsc /Zp4
+// What it does: Starts or stops a helper object of fixed type for this entity based on the flag, if the base check fails.
+// ============================================================================
+// bin: pc
+// va: 0x005C1D70
+// what: Starts or stops a helper object of fixed type for this entity based on the flag, if the base check fails.
+// tool: claude-haiku
+extern "C" void sub_00430570();
+
+struct Obj2 {
+  void sub_00430920();
+  void sub_004309D0();
+};
+
+struct Obj {
+  bool sub_005A3AF0(int a, int b, int c);
+  bool sub_005C1D70(int a1, int a2, int a3);
+};
+
+bool Obj::sub_005C1D70(int a1, int a2, int a3) {
+  if (this->sub_005A3AF0(a1, 0, 0)) {
+    return true;
+  }
+  if ((unsigned char)a1 != 0) {
+    char* x = (this != 0) ? ((char*)this + 0x64) : 0;
+    Obj2* r = (Obj2*)((int (__stdcall*)(int, int, int))sub_00430570)(0xdf, (int)x, 0);
+    r->sub_00430920();
+    return false;
+  }
+  char* x = (this != 0) ? ((char*)this + 0x64) : 0;
+  Obj2* r = (Obj2*)((int (__stdcall*)(int, int))sub_00430570)(0xdf, (int)x);
+  r->sub_004309D0();
+  return false;
 }
 
 // ============================================================================

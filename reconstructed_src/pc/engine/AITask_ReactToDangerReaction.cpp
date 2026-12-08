@@ -1,8 +1,8 @@
 // ============================================================================
-// SCARFACE: THE WORLD IS YOURS — Retail PC Scarface.exe v1.00.2, engine/AITask_ReactToDangerReaction.cpp (7 verified)
+// SCARFACE: THE WORLD IS YOURS — Retail PC Scarface.exe v1.00.2, engine/AITask_ReactToDangerReaction.cpp (8 verified)
 // GENERATED from reports/verified_registry.json by portal/tools/registry_outputs.py. Do not edit.
-// PROGRESS: 7 of 10 functions matched (70.00%). NOT COMPLETE YET.
-// The 3 still to do are listed in their place in Original_Binary_Order_PC_1002.cpp as "// [TODO] address name (size)"
+// PROGRESS: 8 of 10 functions matched (80.00%). NOT COMPLETE YET.
+// The 2 still to do are listed in their place in Original_Binary_Order_PC_1002.cpp as "// [TODO] address name (size)"
 // lines, so you can see what is missing and where; matched ones are the C++ itself.
 // Every [VERIFIED] block compiled byte-for-byte with Microsoft (R) 32-bit C/C++ Optimizing Compiler Version 13.10.3052 for 80x86.
 // Blocks marked 'excerpt' are cut from the named source file and are built from that file;
@@ -311,5 +311,37 @@ AITask_ReactToDangerReaction* AITask_ReactToDangerReaction::vfunc_01(int a1)
         sub_0043CE70((int)this);
     }
     return this;
+}
+
+// ============================================================================
+// [VERIFIED] AITask_ReactToDangerReaction::vfunc_50 (0x00534C50, 25 B)
+// By: dnb4ever | Flags: /O2 /Ot /Oy /G6 /Gd /GR /EHsc /Zp4
+// ============================================================================
+// Same machine code as AITask_MonitorCustomLoopState::vfunc_37 (PC 0x00534060), which was matched first;
+// its addresses and names were swapped for this function's.
+// bin: pc
+// va: 0x00534C50
+// what: Passes the address of an internal field to a routine, or zero when the object is null.
+// tool: claude-haiku
+extern "C" void __cdecl sub_00511EE0(int);
+
+class Class_00534C50
+{
+public:
+    void sub_00534C50();
+    char m_pad00[0x54];
+    int m_Field54; // +0x54
+};
+
+void Class_00534C50::sub_00534C50()
+{
+    int a;
+
+    if (this) {
+        a = (int)((char*)this + 0x54);
+    } else {
+        a = 0;
+    }
+    sub_00511EE0(a);
 }
 

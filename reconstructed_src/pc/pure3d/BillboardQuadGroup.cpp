@@ -1,8 +1,8 @@
 // ============================================================================
-// SCARFACE: THE WORLD IS YOURS — Retail PC Scarface.exe v1.00.2, pure3d/BillboardQuadGroup.cpp (4 verified)
+// SCARFACE: THE WORLD IS YOURS — Retail PC Scarface.exe v1.00.2, pure3d/BillboardQuadGroup.cpp (5 verified)
 // GENERATED from reports/verified_registry.json by portal/tools/registry_outputs.py. Do not edit.
-// PROGRESS: 4 of 7 functions matched (57.14%). NOT COMPLETE YET.
-// The 3 still to do are listed in their place in Original_Binary_Order_PC_1002.cpp as "// [TODO] address name (size)"
+// PROGRESS: 5 of 7 functions matched (71.43%). NOT COMPLETE YET.
+// The 2 still to do are listed in their place in Original_Binary_Order_PC_1002.cpp as "// [TODO] address name (size)"
 // lines, so you can see what is missing and where; matched ones are the C++ itself.
 // Every [VERIFIED] block compiled byte-for-byte with Microsoft (R) 32-bit C/C++ Optimizing Compiler Version 13.10.3052 for 80x86.
 // Blocks marked 'excerpt' are cut from the named source file and are built from that file;
@@ -93,6 +93,50 @@ extern "C" void __fastcall sub_00697170(char* value, int unused, int obj)
     }
     *(int*)((char*)(int)value + 0xc) = 0;
     return;
+}
+
+// ============================================================================
+// [VERIFIED] pure3d::BillboardQuadGroup::vfunc_14 (0x00698880, 24 B)
+// By: dnb4ever | Flags: /O2 /Ot /Oy /G6 /Gd /GR /EHsc /Zp4
+// What it does: Forwards the given value, with a fixed tag, to an interface held by a holder object.
+// ============================================================================
+// bin: pc
+// va: 0x00698880
+// what: Forwards the given value, with a fixed tag, to an interface held by a holder object.
+// tool: claude-haiku
+class IFace_00698880
+{
+public:
+    virtual void v0() {}
+    virtual void v1() {}
+    virtual void v2() {}
+    virtual void v3() {}
+    virtual void v4() {}
+    virtual void v5() {}
+    virtual void v6() {}
+    virtual void v7(int a, int b) {}
+};
+
+class Holder_00698880
+{
+public:
+    char m_pad00[0x0c];
+    IFace_00698880* m_0c;
+};
+
+class Class_00698880
+{
+public:
+    void sub_00698880(int a1);
+    char m_pad00[0x7c];
+    Holder_00698880* m_7c;
+};
+
+void Class_00698880::sub_00698880(int a1)
+{
+    Holder_00698880* h = m_7c;
+    int a2 = a1;
+    h->m_0c->v7(0x45444146, a2);
 }
 
 // ============================================================================

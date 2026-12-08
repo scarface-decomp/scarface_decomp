@@ -1,8 +1,8 @@
 // ============================================================================
-// SCARFACE: THE WORLD IS YOURS — Retail PC Scarface.exe v1.00.2, engine/MountedWeaponStateProp.cpp (3 verified)
+// SCARFACE: THE WORLD IS YOURS — Retail PC Scarface.exe v1.00.2, engine/MountedWeaponStateProp.cpp (5 verified)
 // GENERATED from reports/verified_registry.json by portal/tools/registry_outputs.py. Do not edit.
-// PROGRESS: 3 of 9 functions matched (33.33%). NOT COMPLETE YET.
-// The 6 still to do are listed in their place in Original_Binary_Order_PC_1002.cpp as "// [TODO] address name (size)"
+// PROGRESS: 5 of 9 functions matched (55.56%). NOT COMPLETE YET.
+// The 4 still to do are listed in their place in Original_Binary_Order_PC_1002.cpp as "// [TODO] address name (size)"
 // lines, so you can see what is missing and where; matched ones are the C++ itself.
 // Every [VERIFIED] block compiled byte-for-byte with Microsoft (R) 32-bit C/C++ Optimizing Compiler Version 13.10.3052 for 80x86.
 // Blocks marked 'excerpt' are cut from the named source file and are built from that file;
@@ -85,6 +85,105 @@ public:
 void* MountedWeaponStateProp::vfunc_00()
 {
     return DAT_0082C808;
+}
+
+// ============================================================================
+// [VERIFIED] MountedWeaponStateProp::vfunc_04 (0x0060E240, 130 B)
+// By: dnb4ever | Flags: /O2 /Ot /Oy /G7 /Gd /GR /EHsc /Zp4
+// What it does: Runs the base setup, creates a helper object on first use, and creates a secondary helper if one is linked.
+// ============================================================================
+// bin: pc
+// va: 0x0060E240
+// what: Runs the base setup, creates a helper object on first use, and creates a secondary helper if one is linked.
+// tool: claude-haiku
+class Base_60E240 {
+public:
+  void sub_0060DE40(int a1);
+  void sub_0061AAF0(void* p);
+};
+
+extern "C" void* sub_00444540(void* a, int b);
+extern "C" void* sub_007027CC(void* a, int b, char* c, char* d, int e);
+extern "C" char DAT_007B8C70[];
+extern "C" char DAT_007D04C4[];
+extern "C" char DAT_007DCE70[];
+
+class Self_60E240 {
+public:
+  void sub_0060E240(int a1);
+};
+
+void Self_60E240::sub_0060E240(int a1) {
+  unsigned char* self = (unsigned char*)this;
+  ((Base_60E240*)this)->sub_0060DE40(a1);
+  if (*(void**)(self + 0x150) == 0) {
+    void* t = *(void**)(self + 0xbc);
+    void* r = sub_00444540(t, 0);
+    void* obj = sub_007027CC(r, 0, DAT_007B8C70, DAT_007D04C4, 0);
+    *(void**)(self + 0x150) = obj;
+    ((Base_60E240*)obj)->sub_0061AAF0(this);
+  }
+  void* o = *(void**)(self + 0x150);
+  void* v = *(void**)((char*)o + 0xf8);
+  if (v) {
+    void* r2 = sub_00444540(v, 0);
+    void* w = sub_007027CC(r2, 0, DAT_007B8C70, DAT_007DCE70, 0);
+    *(void**)(self + 0x184) = w;
+  }
+}
+
+// ============================================================================
+// [VERIFIED] MountedWeaponStateProp::vfunc_69 (0x0060E650, 91 B)
+// By: dnb4ever | Flags: /O2 /Ot /Oy /G6 /Gd /GR /EHsc /Zp4
+// What it does: Notifies a routine with the owner's value, then forwards a nonzero result from a linked object to another routine.
+// ============================================================================
+// bin: pc
+// va: 0x0060E650
+// what: Notifies a routine with the owner's value, then forwards a nonzero result from a linked object to another routine.
+// tool: claude-haiku
+#define VV(n) virtual void v##n() {}
+
+extern "C" void sub_004627C0(int a);
+extern "C" int sub_00443A00(int a);
+extern "C" void sub_00462EF0(int a, int b);
+
+struct Ob_0060E650 {
+    VV(0) VV(1) VV(2) VV(3) VV(4) VV(5) VV(6) VV(7) VV(8) VV(9)
+    VV(10) VV(11) VV(12) VV(13) VV(14) VV(15) VV(16) VV(17) VV(18) VV(19)
+    VV(20) VV(21) VV(22) VV(23) VV(24) VV(25) VV(26) VV(27) VV(28) VV(29)
+    VV(30) VV(31) VV(32) VV(33) VV(34) VV(35) VV(36) VV(37) VV(38)
+    virtual int v39() { return 0; }
+};
+
+struct A_0060E650 {
+    char pad0[0xc8];
+    int mc8;
+};
+
+class Owner_0060E650 {
+public:
+    void sub_0060E650();
+    char pad0[0xc8];
+    A_0060E650* m0c8;
+    char pad1[0x164 - 0xcc];
+    int m164;
+};
+
+void Owner_0060E650::sub_0060E650() {
+    A_0060E650* a = m0c8;
+    if (a != 0) {
+        int b = a->mc8;
+        if (b != 0) {
+            sub_004627C0(b);
+            if (sub_00443A00(m164) != 0) {
+                Ob_0060E650* o = (Ob_0060E650*)sub_00443A00(m164);
+                int r = o->v39();
+                if (r != 0) {
+                    sub_00462EF0(r, b);
+                }
+            }
+        }
+    }
 }
 
 // ============================================================================

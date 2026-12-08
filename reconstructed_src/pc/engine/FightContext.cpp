@@ -1,8 +1,8 @@
 // ============================================================================
-// SCARFACE: THE WORLD IS YOURS — Retail PC Scarface.exe v1.00.2, engine/FightContext.cpp (6 verified)
+// SCARFACE: THE WORLD IS YOURS — Retail PC Scarface.exe v1.00.2, engine/FightContext.cpp (7 verified)
 // GENERATED from reports/verified_registry.json by portal/tools/registry_outputs.py. Do not edit.
-// PROGRESS: 6 of 9 functions matched (66.67%). NOT COMPLETE YET.
-// The 3 still to do are listed in their place in Original_Binary_Order_PC_1002.cpp as "// [TODO] address name (size)"
+// PROGRESS: 7 of 9 functions matched (77.78%). NOT COMPLETE YET.
+// The 2 still to do are listed in their place in Original_Binary_Order_PC_1002.cpp as "// [TODO] address name (size)"
 // lines, so you can see what is missing and where; matched ones are the C++ itself.
 // Every [VERIFIED] block compiled byte-for-byte with Microsoft (R) 32-bit C/C++ Optimizing Compiler Version 13.10.3052 for 80x86.
 // Blocks marked 'excerpt' are cut from the named source file and are built from that file;
@@ -94,6 +94,58 @@ void FightContext::vfunc_09(int a1)
     }
 L_24:
     ;
+}
+
+// ============================================================================
+// [VERIFIED] FightContext::vfunc_07 (0x00434B80, 89 B)
+// By: dnb4ever | Flags: /O2 /Ot /Oy /G7 /Gd /GR /EHsc /Zp4
+// What it does: Returns whether every active entry in the list reports success on its completion check.
+// ============================================================================
+// bin: pc
+// va: 0x00434B80
+// what: Returns whether every active entry in the list reports success on its completion check.
+// tool: claude-haiku
+class Obj_00434B80
+{
+public:
+    virtual void v00(); virtual void v01(); virtual void v02(); virtual void v03();
+    virtual bool v04();
+    virtual bool v05();
+};
+
+class Container_00434B80
+{
+public:
+    Obj_00434B80* sub_006450E0(int i);
+    int m_Field00; // +0x00
+};
+
+class Class_00434B80
+{
+public:
+    bool sub_00434B80();
+    char m_pad00[0x14];
+    Container_00434B80* m_Field14; // +0x14
+};
+
+bool Class_00434B80::sub_00434B80()
+{
+    bool res = true;
+    Container_00434B80* p = m_Field14;
+    if (p != 0) {
+        int n = p->m_Field00;
+        for (int i = 0; i < n; i++) {
+            Obj_00434B80* o = p->sub_006450E0(i);
+            if (o != 0) {
+                if (o->v05()) {
+                    if (!o->v04()) {
+                        res = false;
+                    }
+                }
+            }
+        }
+    }
+    return res;
 }
 
 // ============================================================================

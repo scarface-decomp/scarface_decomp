@@ -1,8 +1,8 @@
 // ============================================================================
-// SCARFACE: THE WORLD IS YOURS — Retail PC Scarface.exe v1.00.2, engine/Bank.cpp (2 verified)
+// SCARFACE: THE WORLD IS YOURS — Retail PC Scarface.exe v1.00.2, engine/Bank.cpp (3 verified)
 // GENERATED from reports/verified_registry.json by portal/tools/registry_outputs.py. Do not edit.
-// PROGRESS: 2 of 4 functions matched (50.00%). NOT COMPLETE YET.
-// The 2 still to do are listed in their place in Original_Binary_Order_PC_1002.cpp as "// [TODO] address name (size)"
+// PROGRESS: 3 of 4 functions matched (75.00%). NOT COMPLETE YET.
+// The 1 still to do are listed in their place in Original_Binary_Order_PC_1002.cpp as "// [TODO] address name (size)"
 // lines, so you can see what is missing and where; matched ones are the C++ itself.
 // Every [VERIFIED] block compiled byte-for-byte with Microsoft (R) 32-bit C/C++ Optimizing Compiler Version 13.10.3052 for 80x86.
 // Blocks marked 'excerpt' are cut from the named source file and are built from that file;
@@ -92,5 +92,55 @@ extern "C" int __fastcall sub_006482F0(char* value, int unused, int value2)
     }
     result = 0;
     return result;
+}
+
+// ============================================================================
+// [VERIFIED] fight::Bank::vfunc_12 (0x00648340, 92 B)
+// By: dnb4ever | Flags: /O2 /Ot /Oy /G6 /Gd /GR /EHsc /Zp4
+// What it does: Returns true if the condition holds and any child in the list accepts the given values.
+// ============================================================================
+// bin: pc
+// va: 0x00648340
+// what: Returns true if the condition holds and any child in the list accepts the given values.
+// tool: claude-haiku
+struct VObj
+{
+    virtual void vfunc_00();
+    virtual void vfunc_01();
+    virtual void vfunc_02();
+    virtual void vfunc_03();
+    virtual void vfunc_04();
+    virtual void vfunc_05();
+    virtual void vfunc_06();
+    virtual void vfunc_07();
+    virtual void vfunc_08();
+    virtual void vfunc_09();
+    virtual void vfunc_10();
+    virtual void vfunc_11();
+    virtual bool vfunc_12(int, int);
+};
+
+class Class_00648340
+{
+public:
+    bool sub_00648340(int a1, int a2);
+    bool sub_006454D0(int a1);
+    char m_pad00[0x20];
+    int m_Field20; // +0x20
+    VObj** m_Field24; // +0x24
+};
+
+bool Class_00648340::sub_00648340(int a1, int a2)
+{
+    if (!sub_006454D0(a1)) {
+        return false;
+    }
+    int n = m_Field20;
+    for (int i = 0; i < n; i++) {
+        if (m_Field24[i]->vfunc_12(a1, a2)) {
+            return true;
+        }
+    }
+    return false;
 }
 

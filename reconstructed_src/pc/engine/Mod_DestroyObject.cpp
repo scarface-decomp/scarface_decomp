@@ -1,8 +1,8 @@
 // ============================================================================
-// SCARFACE: THE WORLD IS YOURS — Retail PC Scarface.exe v1.00.2, engine/Mod_DestroyObject.cpp (1 verified)
+// SCARFACE: THE WORLD IS YOURS — Retail PC Scarface.exe v1.00.2, engine/Mod_DestroyObject.cpp (2 verified)
 // GENERATED from reports/verified_registry.json by portal/tools/registry_outputs.py. Do not edit.
-// PROGRESS: 1 of 3 functions matched (33.33%). NOT COMPLETE YET.
-// The 2 still to do are listed in their place in Original_Binary_Order_PC_1002.cpp as "// [TODO] address name (size)"
+// PROGRESS: 2 of 3 functions matched (66.67%). NOT COMPLETE YET.
+// The 1 still to do are listed in their place in Original_Binary_Order_PC_1002.cpp as "// [TODO] address name (size)"
 // lines, so you can see what is missing and where; matched ones are the C++ itself.
 // Every [VERIFIED] block compiled byte-for-byte with Microsoft (R) 32-bit C/C++ Optimizing Compiler Version 13.10.3052 for 80x86.
 // Blocks marked 'excerpt' are cut from the named source file and are built from that file;
@@ -53,5 +53,51 @@ void Mod_DestroyObject::vfunc_01(int a1, int a2)
     m_Field10 = 0;
 }
 
+}
+
+// ============================================================================
+// [VERIFIED] AICommandMods::Mod_DestroyObject::vfunc_02 (0x005437D0, 94 B)
+// By: dnb4ever | Flags: /O2 /Ot /Oy /G7 /Gd /GR /EHsc /Zp4
+// What it does: Looks up an entry, resets two of its values, and applies a stored state to it when a lookup succeeds; returns true.
+// ============================================================================
+// bin: pc
+// va: 0x005437D0
+// what: Looks up an entry, resets two of its values, and applies a stored state to it when a lookup succeeds; returns true.
+// tool: claude-haiku
+extern "C" char DAT_007b8c70[];
+extern "C" char DAT_007b8c8c[];
+extern "C" int sub_00443A30(int a, int b);
+extern "C" int sub_007027CC(int a, int b, int c, int d, int e);
+
+struct Ent {
+    void sub_004FB760(int a);
+    void sub_004FF480(int a);
+    void sub_004FF6C0(int a, int b, unsigned char c);
+};
+
+struct Arg {
+    Ent* sub_00574010();
+};
+
+struct Self {
+    char pad00[8];
+    int m08;
+    int m0c;
+    char pad10[4];
+    unsigned char m14;
+    bool sub_005437D0(int a1, Arg* a2);
+};
+
+bool Self::sub_005437D0(int a1, Arg* a2)
+{
+    Ent* e = a2->sub_00574010();
+    e->sub_004FB760(0);
+    e->sub_004FF480(0);
+    int x = sub_00443A30(m08, 0);
+    int r = sub_007027CC(x, 0, (int)DAT_007b8c70, (int)DAT_007b8c8c, 0);
+    if (r) {
+        e->sub_004FF6C0(r, m0c, m14);
+    }
+    return true;
 }
 

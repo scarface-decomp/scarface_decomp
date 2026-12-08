@@ -1,8 +1,8 @@
 // ============================================================================
-// SCARFACE: THE WORLD IS YOURS — Retail PC Scarface.exe v1.00.2, engine/CopSpawnObject.cpp (5 verified)
+// SCARFACE: THE WORLD IS YOURS — Retail PC Scarface.exe v1.00.2, engine/CopSpawnObject.cpp (6 verified)
 // GENERATED from reports/verified_registry.json by portal/tools/registry_outputs.py. Do not edit.
-// PROGRESS: 5 of 10 functions matched (50.00%). NOT COMPLETE YET.
-// The 5 still to do are listed in their place in Original_Binary_Order_PC_1002.cpp as "// [TODO] address name (size)"
+// PROGRESS: 6 of 10 functions matched (60.00%). NOT COMPLETE YET.
+// The 4 still to do are listed in their place in Original_Binary_Order_PC_1002.cpp as "// [TODO] address name (size)"
 // lines, so you can see what is missing and where; matched ones are the C++ itself.
 // Every [VERIFIED] block compiled byte-for-byte with Microsoft (R) 32-bit C/C++ Optimizing Compiler Version 13.10.3052 for 80x86.
 // Blocks marked 'excerpt' are cut from the named source file and are built from that file;
@@ -150,6 +150,51 @@ extern "C" void __fastcall sub_005F48D0(char* self, int edx_unused)
         *(int*)((char*)(t1004) + 332) = (int)(t1002);
     }
     return;
+}
+
+// ============================================================================
+// [VERIFIED] CopSpawnObject::vfunc_39 (0x005F5FA0, 121 B)
+// By: dnb4ever | Flags: /O2 /Ot /Oy /G6 /Gd /GR /EHsc /Zp4
+// What it does: Probably returns a speed or range threshold chosen by mode, with a fallback value when an extra check fails.
+// ============================================================================
+// bin: pc
+// va: 0x005F5FA0
+// what: Probably returns a speed or range threshold chosen by mode, with a fallback value when an extra check fails.
+// tool: claude-haiku
+extern "C" char DAT_0072fa40[];
+
+extern "C" int __cdecl sub_0063F7B0(void);
+
+class Obj
+{
+public:
+    Obj* sub_00636650(int a1);
+    Obj* sub_00637370();
+    char m_pad00[0xac];
+    int m_FieldAC; // +0xAC
+};
+
+extern "C" float __stdcall sub_005F5FA0(Obj* obj, int mode)
+{
+    float v = 120.0f;
+    if (mode == 0) {
+        if (obj->m_FieldAC >= 4) {
+            v = 100.0f;
+        }
+    } else if (mode == 1) {
+        Obj* p = obj->sub_00636650(0);
+        p = p->sub_00637370();
+        if (p && p->m_FieldAC >= 4) {
+            v = 200.0f;
+        }
+    } else if (mode == 4) {
+        v = 600.0f;
+    }
+    int r = sub_0063F7B0();
+    if (r <= 0) {
+        return *(float*)DAT_0072fa40;
+    }
+    return v;
 }
 
 // ============================================================================

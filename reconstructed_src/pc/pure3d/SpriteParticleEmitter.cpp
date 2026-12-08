@@ -1,8 +1,8 @@
 // ============================================================================
-// SCARFACE: THE WORLD IS YOURS — Retail PC Scarface.exe v1.00.2, pure3d/SpriteParticleEmitter.cpp (10 verified)
+// SCARFACE: THE WORLD IS YOURS — Retail PC Scarface.exe v1.00.2, pure3d/SpriteParticleEmitter.cpp (11 verified)
 // GENERATED from reports/verified_registry.json by portal/tools/registry_outputs.py. Do not edit.
-// PROGRESS: 10 of 17 functions matched (58.82%). NOT COMPLETE YET.
-// The 7 still to do are listed in their place in Original_Binary_Order_PC_1002.cpp as "// [TODO] address name (size)"
+// PROGRESS: 11 of 17 functions matched (64.71%). NOT COMPLETE YET.
+// The 6 still to do are listed in their place in Original_Binary_Order_PC_1002.cpp as "// [TODO] address name (size)"
 // lines, so you can see what is missing and where; matched ones are the C++ itself.
 // Every [VERIFIED] block compiled byte-for-byte with Microsoft (R) 32-bit C/C++ Optimizing Compiler Version 13.10.3052 for 80x86.
 // Blocks marked 'excerpt' are cut from the named source file and are built from that file;
@@ -136,6 +136,59 @@ void SpriteParticleEmitter::vfunc_22()
     }
 }
 
+}
+
+// ============================================================================
+// [VERIFIED] pure3d::SpriteParticleEmitter::vfunc_24 (0x00686C00, 196 B)
+// By: dnb4ever | Flags: /O2 /Ot /Oy /G7 /Gd /GR /EHsc /Zp4
+// What it does: Returns a stored value for known indexes, or asks an inner object for others, defaulting when absent.
+// ============================================================================
+// bin: pc
+// va: 0x00686C00
+// what: Returns a stored value for known indexes, or asks an inner object for others, defaulting when absent.
+// tool: claude-haiku
+extern "C" float DAT_0072F994;
+
+class Ext_00686C00 {
+public:
+    virtual void d0();
+    virtual void d1();
+    virtual void d2();
+    virtual void d3();
+    virtual void d4();
+    virtual void d5();
+    virtual void d6();
+    virtual void d7();
+    virtual void d8();
+    virtual void d9();
+    virtual float v10(int idx);
+};
+
+class Cls_00686C00 {
+public:
+    char pad0[0x80];
+    Ext_00686C00* f80;
+    float sub_00686C00(int idx);
+};
+
+float Cls_00686C00::sub_00686C00(int idx)
+{
+    switch (idx) {
+    case 15: return *(float*)((char*)this + 0x144);
+    case 0: return *(float*)((char*)this + 0x154);
+    case 7: return *(float*)((char*)this + 0x164);
+    case 8: return *(float*)((char*)this + 0x170);
+    case 9: return *(float*)((char*)this + 0x17c);
+    case 10: return *(float*)((char*)this + 0x190);
+    case 11: return *(float*)((char*)this + 0x19c);
+    case 12: return *(float*)((char*)this + 0x1a4);
+    case 13: return *(float*)((char*)this + 0x1ac);
+    default:
+        if (f80 != 0) {
+            return f80->v10(idx);
+        }
+        return DAT_0072F994;
+    }
 }
 
 // ============================================================================

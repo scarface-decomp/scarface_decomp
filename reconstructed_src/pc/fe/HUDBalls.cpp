@@ -1,8 +1,8 @@
 // ============================================================================
-// SCARFACE: THE WORLD IS YOURS — Retail PC Scarface.exe v1.00.2, fe/HUDBalls.cpp (4 verified)
+// SCARFACE: THE WORLD IS YOURS — Retail PC Scarface.exe v1.00.2, fe/HUDBalls.cpp (5 verified)
 // GENERATED from reports/verified_registry.json by portal/tools/registry_outputs.py. Do not edit.
-// PROGRESS: 4 of 6 functions matched (66.67%). NOT COMPLETE YET.
-// The 2 still to do are listed in their place in Original_Binary_Order_PC_1002.cpp as "// [TODO] address name (size)"
+// PROGRESS: 5 of 6 functions matched (83.33%). NOT COMPLETE YET.
+// The 1 still to do are listed in their place in Original_Binary_Order_PC_1002.cpp as "// [TODO] address name (size)"
 // lines, so you can see what is missing and where; matched ones are the C++ itself.
 // Every [VERIFIED] block compiled byte-for-byte with Microsoft (R) 32-bit C/C++ Optimizing Compiler Version 13.10.3052 for 80x86.
 // Blocks marked 'excerpt' are cut from the named source file and are built from that file;
@@ -447,5 +447,87 @@ HUDBalls* HUDBalls::vfunc_01(int a1)
         sub_0043CE70((int)this);
     }
     return this;
+}
+
+// ============================================================================
+// [VERIFIED] HUDBalls::vfunc_62 (0x005C8130, 119 B)
+// By: dnb4ever | Flags: /O2 /Ot /Oy /G6 /Gd /GR /EHsc /Zp4
+// What it does: Compares a stored value with a threshold, sets a flag and sends matching messages to two linked objects.
+// ============================================================================
+// bin: pc
+// va: 0x005C8130
+// what: Compares a stored value with a threshold, sets a flag and sends matching messages to two linked objects.
+// tool: claude-haiku
+extern "C" char DAT_008288F0[];
+extern "C" int DAT_008288F4;
+extern "C" void* __stdcall sub_00430570(int a, int b);
+
+class Base_430590_005C8130 {
+public:
+    float sub_00430590();
+};
+
+class Base_4BF5D0_005C8130 {
+public:
+    void* sub_004BF5D0(int a);
+};
+
+class Base_586510_005C8130 {
+public:
+    unsigned char sub_00586510();
+};
+
+class Base_005C8130 {
+public:
+    virtual void v0();
+    virtual void v1();
+    virtual void v2(int a);
+    virtual void v3();
+    virtual void v4();
+    virtual void v5();
+    virtual void v6();
+    virtual void v7();
+    virtual void v8();
+    virtual void v9();
+    virtual void v10();
+    virtual void v11();
+    virtual void v12();
+    virtual void v13();
+    virtual void v14();
+    virtual void v15();
+    virtual void v16();
+    virtual void v17(int a);
+};
+
+class Class_005C8130 {
+public:
+    char pad0[0x98];
+    Base_005C8130* m_98;
+    char pad1[0xa0 - 0x9c];
+    Base_005C8130* m_a0;
+    unsigned char m_a4;
+    char pad2[3];
+    float m_a8;
+    void sub_005C8130();
+};
+
+void Class_005C8130::sub_005C8130()
+{
+    void* r = sub_00430570(0x49, 0);
+    float f = ((Base_430590_005C8130*)r)->sub_00430590();
+    if (f > m_a8) {
+        m_a4 = 1;
+        m_a0->v2(0);
+    } else {
+        m_a4 = 0;
+        m_a0->v2(1);
+    }
+    void* o = ((Base_4BF5D0_005C8130*)DAT_008288F0)->sub_004BF5D0(DAT_008288F4);
+    unsigned char al = ((Base_586510_005C8130*)o)->sub_00586510();
+    if (al) {
+        m_98->v17(1);
+    } else {
+        m_98->v17(0);
+    }
 }
 

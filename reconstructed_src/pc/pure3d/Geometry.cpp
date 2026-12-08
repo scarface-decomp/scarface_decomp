@@ -1,8 +1,8 @@
 // ============================================================================
-// SCARFACE: THE WORLD IS YOURS — Retail PC Scarface.exe v1.00.2, pure3d/Geometry.cpp (4 verified)
+// SCARFACE: THE WORLD IS YOURS — Retail PC Scarface.exe v1.00.2, pure3d/Geometry.cpp (8 verified)
 // GENERATED from reports/verified_registry.json by portal/tools/registry_outputs.py. Do not edit.
-// PROGRESS: 4 of 11 functions matched (36.36%). NOT COMPLETE YET.
-// The 7 still to do are listed in their place in Original_Binary_Order_PC_1002.cpp as "// [TODO] address name (size)"
+// PROGRESS: 8 of 11 functions matched (72.73%). NOT COMPLETE YET.
+// The 3 still to do are listed in their place in Original_Binary_Order_PC_1002.cpp as "// [TODO] address name (size)"
 // lines, so you can see what is missing and where; matched ones are the C++ itself.
 // Every [VERIFIED] block compiled byte-for-byte with Microsoft (R) 32-bit C/C++ Optimizing Compiler Version 13.10.3052 for 80x86.
 // Blocks marked 'excerpt' are cut from the named source file and are built from that file;
@@ -83,6 +83,45 @@ void Class_0069C5D0::sub_0069C5D0(int value)
 }
 
 // ============================================================================
+// [VERIFIED] pure3d::Geometry::vfunc_10 (0x0069C610, 42 B)
+// By: dnb4ever | Flags: /O2 /Ot /Oy /G7 /Gd /GR /EHsc /Zp4
+// What it does: Notifies an attached sub-object to act, then runs the base routine with the given values.
+// ============================================================================
+// bin: pc
+// va: 0x0069C610
+// what: Notifies an attached sub-object to act, then runs the base routine with the given values.
+// tool: claude-haiku
+struct Field64
+{
+    virtual void vfunc_00();
+    virtual void vfunc_01();
+    virtual void vfunc_02();
+    virtual void vfunc_03();
+    virtual void vfunc_04();
+    virtual void vfunc_05();
+    virtual void vfunc_06();
+    virtual void vfunc_07();
+    virtual void vfunc_08(int, int);
+};
+
+class Class_0069C610
+{
+public:
+    void sub_0069C610(int a1, int a2);
+    void sub_006834C0(int a1, int a2);
+    char m_pad00[0x64];
+    Field64* m_Field64; // +0x64
+};
+
+void Class_0069C610::sub_0069C610(int a1, int a2)
+{
+    if (m_Field64) {
+        m_Field64->vfunc_08(0, 1);
+    }
+    sub_006834C0(a1, a2);
+}
+
+// ============================================================================
 // [VERIFIED] pure3d::Geometry::vfunc_27 (0x0069C640, 19 B)
 // By: RRutherrfordd (Founder) | Flags: /O2 /Ot /Oy /G7 /Gd /GR /EHsc /Zp4
 // ============================================================================
@@ -146,6 +185,123 @@ int Geometry::vfunc_27()
     return r_eax;
 }
 
+}
+
+// ============================================================================
+// [VERIFIED] pure3d::Geometry::vfunc_28 (0x0069C660, 28 B)
+// By: dnb4ever | Flags: /O2 /Ot /Oy /G6 /Gd /GR /EHsc /Zp4
+// What it does: Does nothing if the attached object already holds the given value, otherwise updates it.
+// ============================================================================
+// bin: pc
+// va: 0x0069C660
+// what: Does nothing if the attached object already holds the given value, otherwise updates it.
+// tool: claude-haiku
+struct Obj_0069C660
+{
+    char m_pad00[0x8];
+    int m_Field08; // +0x08
+};
+
+class Class_0069C660
+{
+public:
+    void sub_0069C660(int a1);
+    void sub_00683630(int a1);
+    char m_pad00[0x64];
+    Obj_0069C660* m_Field64; // +0x64
+};
+
+void Class_0069C660::sub_0069C660(int a1)
+{
+    Obj_0069C660* p = m_Field64;
+    if (p && p->m_Field08 == a1) {
+        return;
+    }
+    sub_00683630(a1);
+}
+
+// ============================================================================
+// [VERIFIED] pure3d::Geometry::vfunc_11 (0x0069C6A0, 25 B)
+// By: dnb4ever | Flags: /O2 /Ot /Oy /G7 /Gd /GR /EHsc /Zp4
+// What it does: Calls a closing hook on the attached object, then runs the base class routine.
+// ============================================================================
+// bin: pc
+// va: 0x0069C6A0
+// what: Calls a closing hook on the attached object, then runs the base class routine.
+// tool: claude-haiku
+#define VV(n) virtual void v##n() {}
+
+struct Field64_0069C6A0 {
+    VV(0) VV(1) VV(2) VV(3) VV(4) VV(5) VV(6) VV(7) VV(8) VV(9)
+    VV(10) VV(11) VV(12) VV(13) VV(14) VV(15) VV(16) VV(17) VV(18) VV(19)
+    VV(20) VV(21) VV(22) VV(23) VV(24)
+    virtual void f25();
+};
+
+struct Base_0069C6A0 {
+    void sub_00683590();
+};
+
+class Obj_0069C6A0 {
+public:
+    void sub_0069C6A0();
+    char pad0[0x64];
+    Field64_0069C6A0* m64;
+};
+
+void Obj_0069C6A0::sub_0069C6A0() {
+    if (m64 != 0) {
+        m64->f25();
+    }
+    ((Base_0069C6A0*)this)->sub_00683590();
+}
+
+// ============================================================================
+// [VERIFIED] pure3d::Geometry::vfunc_09 (0x0069C6C0, 88 B)
+// By: dnb4ever | Flags: /O2 /Ot /Oy /G7 /Gd /GR /EHsc /Zp4
+// What it does: Returns true only if every element in the list passes its check and the optional attached object agrees.
+// ============================================================================
+// bin: pc
+// va: 0x0069C6C0
+// what: Returns true only if every element in the list passes its check and the optional attached object agrees.
+// tool: claude-haiku
+class El {
+public:
+  bool sub_00683300();
+};
+
+class VB {
+public:
+  virtual void a0(); virtual void a1(); virtual void a2(); virtual void a3(); virtual void a4(); virtual void a5(); virtual void a6(); virtual void a7(); virtual void a8(); virtual void a9();
+  virtual void b0(); virtual void b1(); virtual void b2(); virtual void b3(); virtual void b4(); virtual void b5(); virtual void b6(); virtual void b7(); virtual void b8(); virtual void b9();
+  virtual void c0(); virtual void c1(); virtual void c2(); virtual void c3();
+  virtual bool v24();
+};
+
+class Obj {
+public:
+  bool sub_0069C6C0();
+};
+
+bool Obj::sub_0069C6C0() {
+  char* self = (char*)this;
+  int n = (*(int*)(self + 0x48) - *(int*)(self + 0x44)) >> 4;
+  unsigned int edi = 0;
+  if (n != 0) {
+    int ebp = 0;
+    do {
+      char* el = *(char**)(self + 0x44) + ebp;
+      if (!((El*)el)->sub_00683300()) {
+        return false;
+      }
+      edi = edi + 1;
+      ebp = ebp + 0x10;
+    } while (edi < (unsigned int)n);
+  }
+  if (*(int*)(self + 0x64) != 0) {
+    return ((VB*)*(void**)(self + 0x64))->v24();
+  }
+  return true;
 }
 
 // ============================================================================

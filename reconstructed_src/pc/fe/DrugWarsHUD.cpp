@@ -1,8 +1,8 @@
 // ============================================================================
-// SCARFACE: THE WORLD IS YOURS — Retail PC Scarface.exe v1.00.2, fe/DrugWarsHUD.cpp (6 verified)
+// SCARFACE: THE WORLD IS YOURS — Retail PC Scarface.exe v1.00.2, fe/DrugWarsHUD.cpp (7 verified)
 // GENERATED from reports/verified_registry.json by portal/tools/registry_outputs.py. Do not edit.
-// PROGRESS: 6 of 10 functions matched (60.00%). NOT COMPLETE YET.
-// The 4 still to do are listed in their place in Original_Binary_Order_PC_1002.cpp as "// [TODO] address name (size)"
+// PROGRESS: 7 of 10 functions matched (70.00%). NOT COMPLETE YET.
+// The 3 still to do are listed in their place in Original_Binary_Order_PC_1002.cpp as "// [TODO] address name (size)"
 // lines, so you can see what is missing and where; matched ones are the C++ itself.
 // Every [VERIFIED] block compiled byte-for-byte with Microsoft (R) 32-bit C/C++ Optimizing Compiler Version 13.10.3052 for 80x86.
 // Blocks marked 'excerpt' are cut from the named source file and are built from that file;
@@ -240,6 +240,47 @@ void DrugWarsHUD::vfunc_54(int a1)
     }
 L_7B:
     ;
+}
+
+// ============================================================================
+// [VERIFIED] DrugWarsHUD::vfunc_35 (0x005C3520, 107 B)
+// By: dnb4ever | Flags: /O2 /Ot /Oy /G6 /Gd /GR /EHsc /Zp4
+// What it does: Starts or stops a helper object for this entity based on the flag, returning early if the base check passes.
+// ============================================================================
+// bin: pc
+// va: 0x005C3520
+// what: Starts or stops a helper object for this entity based on the flag, returning early if the base check passes.
+// tool: claude-haiku
+extern "C" void* __stdcall sub_00430570(int, int, int);
+
+struct Obj430
+{
+    void sub_00430920();
+    void sub_004309D0();
+};
+
+class Class_005C3520
+{
+public:
+    bool sub_005C3520(int a1, int a2, int a3);
+    bool sub_005A3AF0(int a1, int a2, int a3);
+};
+
+bool Class_005C3520::sub_005C3520(int a1, int a2, int a3)
+{
+    if (sub_005A3AF0(a1, 0, 0)) {
+        return true;
+    }
+    if ((char)a1) {
+        void* p = this ? (char*)this + 0x64 : 0;
+        void* r = sub_00430570(0xcd, (int)p, 0);
+        ((Obj430*)r)->sub_00430920();
+        return false;
+    }
+    void* p = this ? (char*)this + 0x64 : 0;
+    void* r = ((void* (__stdcall*)(int, int))sub_00430570)(0xcd, (int)p);
+    ((Obj430*)r)->sub_004309D0();
+    return false;
 }
 
 // ============================================================================

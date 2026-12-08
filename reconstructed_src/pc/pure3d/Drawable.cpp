@@ -1,9 +1,7 @@
 // ============================================================================
-// SCARFACE: THE WORLD IS YOURS — Retail PC Scarface.exe v1.00.2, pure3d/Drawable.cpp (3 verified)
+// SCARFACE: THE WORLD IS YOURS — Retail PC Scarface.exe v1.00.2, pure3d/Drawable.cpp (4 verified)
 // GENERATED from reports/verified_registry.json by portal/tools/registry_outputs.py. Do not edit.
-// PROGRESS: 3 of 4 functions matched (75.00%). NOT COMPLETE YET.
-// The 1 still to do are listed in their place in Original_Binary_Order_PC_1002.cpp as "// [TODO] address name (size)"
-// lines, so you can see what is missing and where; matched ones are the C++ itself.
+// PROGRESS: COMPLETE. All 4 functions are matched.
 // Every [VERIFIED] block compiled byte-for-byte with Microsoft (R) 32-bit C/C++ Optimizing Compiler Version 13.10.3052 for 80x86.
 // Blocks marked 'excerpt' are cut from the named source file and are built from that file;
 // every other block compiles on its own. The file as a whole is not one translation unit.
@@ -132,4 +130,30 @@ Drawable* Drawable::vfunc_03(int a1)
 }
 
 } }
+
+// ============================================================================
+// [VERIFIED] pure3d::frontend::Drawable::vfunc_13 (0x006738D0, 101 B)
+// By: dnb4ever | Flags: /O2 /Ot /Oy /G7 /Gd /GR /EHsc /Zp4
+// What it does: Writes a stored position plus offsets into the caller's output values.
+// ============================================================================
+// bin: pc
+// va: 0x006738D0
+// what: Writes a stored position plus offsets into the caller's output values.
+// tool: claude-haiku
+struct Unk_006738D0 {
+    char pad_00[0x18]; /* off 0x0 */
+    float unk18;       /* off 0x18 */
+    float unk1C;       /* off 0x1c */
+    char pad_20[0x8];  /* off 0x20 */
+    short unk28;       /* off 0x28 */
+    short unk2A;       /* off 0x2a */
+};
+
+extern "C" void __fastcall sub_006738D0(void *self, int unused, int *arg0, int *arg1, int *arg2, int *arg3) {
+    struct Unk_006738D0 *obj = (struct Unk_006738D0 *)self;
+    *arg0 = (int)obj->unk18;
+    *arg1 = (int)obj->unk1C;
+    *arg2 = obj->unk28 + *arg0;
+    *arg3 = obj->unk2A + *arg1;
+}
 

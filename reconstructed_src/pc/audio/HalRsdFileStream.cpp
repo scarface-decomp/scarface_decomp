@@ -1,13 +1,65 @@
 // ============================================================================
-// SCARFACE: THE WORLD IS YOURS — Retail PC Scarface.exe v1.00.2, audio/HalRsdFileStream.cpp (7 verified)
+// SCARFACE: THE WORLD IS YOURS — Retail PC Scarface.exe v1.00.2, audio/HalRsdFileStream.cpp (9 verified)
 // GENERATED from reports/verified_registry.json by portal/tools/registry_outputs.py. Do not edit.
-// PROGRESS: 7 of 12 functions matched (58.33%). NOT COMPLETE YET.
-// The 5 still to do are listed in their place in Original_Binary_Order_PC_1002.cpp as "// [TODO] address name (size)"
+// PROGRESS: 9 of 12 functions matched (75.00%). NOT COMPLETE YET.
+// The 3 still to do are listed in their place in Original_Binary_Order_PC_1002.cpp as "// [TODO] address name (size)"
 // lines, so you can see what is missing and where; matched ones are the C++ itself.
 // Every [VERIFIED] block compiled byte-for-byte with Microsoft (R) 32-bit C/C++ Optimizing Compiler Version 13.10.3052 for 80x86.
 // Blocks marked 'excerpt' are cut from the named source file and are built from that file;
 // every other block compiles on its own. The file as a whole is not one translation unit.
 // ============================================================================
+
+// ============================================================================
+// [VERIFIED] audio::HalRsdFileStream::vfunc_05 (0x006F34B0, 61 B)
+// By: dnb4ever | Flags: /O2 /Ot /Oy /G7 /Gd /GR /EHsc /Zp4
+// What it does: Probably adjusts a counter by the argument and forwards a derived value to a method.
+// ============================================================================
+// bin: pc
+// va: 0x006F34B0
+// what: Probably adjusts a counter by the argument and forwards a derived value to a method.
+// tool: claude-haiku
+struct V {
+  virtual void v0();
+  virtual void v1();
+  virtual void v2();
+  virtual void v3();
+  virtual void v4();
+  virtual void v5();
+  virtual int v6(int x);
+  virtual void v7();
+  virtual void v8();
+  virtual void v9();
+  virtual void v10();
+  virtual void v11();
+  virtual void v12();
+  virtual void v13();
+  virtual void v14();
+  virtual void v15(int x);
+  virtual int v16();
+};
+
+struct Obj {
+  void* vt;
+  char pad[0x20 - 4];
+  V* p20;
+  char pad2[8];
+  int p2c;
+  int p30;
+  int p34;
+  int sub_006F34B0(int a1);
+};
+
+int Obj::sub_006F34B0(int a1) {
+  int A = p34;
+  if (A == 0) {
+    A = p20->v16();
+  }
+  int d = A - p2c;
+  d = d + a1;
+  p2c = A - d;
+  ((V*)this)->v15(3);
+  return p20->v6(p30 + d);
+}
 
 // ============================================================================
 // [VERIFIED] audio::HalRsdFileStream::vfunc_01 (0x006F34F0, 68 B)
@@ -154,6 +206,64 @@ void HalRsdFileStream::vfunc_10()
     ((Object*)(int)this + 16)->sub_006EB6D0();
 }
 
+}
+
+// ============================================================================
+// [VERIFIED] audio::HalRsdFileStream::vfunc_06 (0x006F3620, 79 B)
+// By: dnb4ever | Flags: /O2 /Ot /Oy /G7 /Gd /GR /EHsc /Zp4
+// What it does: Probably starts a playback step using the smaller of a stored count and the argument, or sets a finished state if the count is zero.
+// ============================================================================
+// bin: pc
+// va: 0x006F3620
+// what: Probably starts a playback step using the smaller of a stored count and the argument, or sets a finished state if the count is zero.
+// tool: claude-haiku
+struct Sub {
+  virtual void v0();
+  virtual void v1();
+  virtual void v2();
+  virtual void v3();
+  virtual void v4(int a, int b, int c);
+};
+
+struct Obj {
+  virtual void v0();
+  virtual void v1();
+  virtual void v2();
+  virtual void v3();
+  virtual void v4();
+  virtual void v5();
+  virtual void v6();
+  virtual void v7();
+  virtual void v8();
+  virtual void v9();
+  virtual void v10();
+  virtual void v11();
+  virtual void v12();
+  virtual void v13();
+  virtual void v14();
+  virtual void v15(int x);
+  int pad0[(0x20 - 4) / 4];
+  Sub* p20;
+  int pad1[(0x2c - 0x24) / 4];
+  int f2c;
+  int pad2[(0x3c - 0x30) / 4];
+  int m3c;
+  void sub_006F3620(int a1, int a2, int a3);
+};
+
+void Obj::sub_006F3620(int a1, int a2, int a3) {
+  if ((unsigned int)f2c < (unsigned int)a3) {
+    m3c = f2c;
+  } else {
+    m3c = a3;
+  }
+  if ((unsigned int)m3c > 0) {
+    v15(2);
+    p20->v4(a1, m3c, a2);
+    *(short*)((char*)this + 0x44) = 5;
+  } else {
+    *(short*)((char*)this + 0x44) = 6;
+  }
 }
 
 // ============================================================================

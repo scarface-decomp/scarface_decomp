@@ -1,8 +1,8 @@
 // ============================================================================
-// SCARFACE: THE WORLD IS YOURS — Retail PC Scarface.exe v1.00.2, fe/MissionFailHUD.cpp (7 verified)
+// SCARFACE: THE WORLD IS YOURS — Retail PC Scarface.exe v1.00.2, fe/MissionFailHUD.cpp (9 verified)
 // GENERATED from reports/verified_registry.json by portal/tools/registry_outputs.py. Do not edit.
-// PROGRESS: 7 of 11 functions matched (63.64%). NOT COMPLETE YET.
-// The 4 still to do are listed in their place in Original_Binary_Order_PC_1002.cpp as "// [TODO] address name (size)"
+// PROGRESS: 9 of 11 functions matched (81.82%). NOT COMPLETE YET.
+// The 2 still to do are listed in their place in Original_Binary_Order_PC_1002.cpp as "// [TODO] address name (size)"
 // lines, so you can see what is missing and where; matched ones are the C++ itself.
 // Every [VERIFIED] block compiled byte-for-byte with Microsoft (R) 32-bit C/C++ Optimizing Compiler Version 13.10.3052 for 80x86.
 // Blocks marked 'excerpt' are cut from the named source file and are built from that file;
@@ -115,6 +115,44 @@ extern "C" void __fastcall sub_005AF780(char* value, int unused)
     }
     ((C_005A3C00*)(int)value)->sub_005A3C00();
     return;
+}
+
+// ============================================================================
+// [VERIFIED] MissionFailHUD::vfunc_35 (0x005AF7C0, 107 B)
+// By: dnb4ever | Flags: /O2 /Ot /Oy /G6 /Gd /GR /EHsc /Zp4
+// What it does: Probably checks a condition and otherwise sends a state message to a related object, returning false.
+// ============================================================================
+// bin: pc
+// va: 0x005AF7C0
+// what: Probably checks a condition and otherwise sends a state message to a related object, returning false.
+// tool: claude-haiku
+extern "C" void sub_00430570(void);
+
+struct R {
+    void sub_00430920(void);
+    void sub_004309D0(void);
+};
+
+struct Self {
+    char pad00[0x64];
+    bool sub_005A3AF0(int a, int b, int c);
+    bool sub_005AF7C0(int a1, int a2, int a3);
+};
+
+bool Self::sub_005AF7C0(int a1, int a2, int a3) {
+    if (sub_005A3AF0(a1, 0, 0)) {
+        return true;
+    }
+    if ((unsigned char)a1 != 0) {
+        void* q = this ? (void*)((char*)this + 0x64) : 0;
+        R* r = (R*)((void* (__stdcall*)(int, int, int))sub_00430570)(0xd2, (int)q, 1);
+        r->sub_00430920();
+        return false;
+    }
+    void* q2 = this ? (void*)((char*)this + 0x64) : 0;
+    R* r2 = (R*)((void* (__stdcall*)(int, int))sub_00430570)(0xd2, (int)q2);
+    r2->sub_004309D0();
+    return false;
 }
 
 // ============================================================================
@@ -295,6 +333,64 @@ public:
 void* MissionFailHUD::vfunc_00()
 {
     return DAT_008284AC;
+}
+
+// ============================================================================
+// [VERIFIED] MissionFailHUD::vfunc_29 (0x005AFC00, 177 B)
+// By: dnb4ever | Flags: /O2 /Ot /Oy /G6 /Gd /GR /EHsc /Zp4
+// What it does: Loads eleven resource handles into this object's fields and then runs its follow-up setup.
+// ============================================================================
+// bin: pc
+// va: 0x005AFC00
+// what: Loads eleven resource handles into this object's fields and then runs its follow-up setup.
+// tool: claude-haiku
+extern "C" char DAT_0074FAF0[];
+extern "C" char DAT_0074D7A0[];
+extern "C" char DAT_0074D794[];
+extern "C" char DAT_0074D78C[];
+extern "C" char DAT_0074D77C[];
+extern "C" char DAT_0074D76C[];
+extern "C" char DAT_0074D75C[];
+extern "C" char DAT_0074D748[];
+extern "C" char DAT_0074D724[];
+extern "C" char DAT_0074D730[];
+extern "C" char DAT_0074D73C[];
+extern "C" int __cdecl sub_00438F20(char* p);
+
+class Ctx_T {
+public:
+    char pad_0[0x68];
+    int f_68;
+    int f_6c;
+    int f_70;
+    int f_74;
+    int f_78;
+    int f_7c;
+    int f_80;
+    int f_84;
+    int f_88;
+    int f_8c;
+    int f_90;
+    void sub_005A3870();
+    void sub_005AFA00();
+    void sub_005AFC00();
+};
+
+void Ctx_T::sub_005AFC00()
+{
+    this->sub_005A3870();
+    this->f_68 = sub_00438F20(DAT_0074FAF0);
+    this->f_6c = sub_00438F20(DAT_0074D7A0);
+    this->f_8c = sub_00438F20(DAT_0074D794);
+    this->f_90 = sub_00438F20(DAT_0074D78C);
+    this->f_70 = sub_00438F20(DAT_0074D77C);
+    this->f_74 = sub_00438F20(DAT_0074D76C);
+    this->f_78 = sub_00438F20(DAT_0074D75C);
+    this->f_7c = sub_00438F20(DAT_0074D748);
+    this->f_80 = sub_00438F20(DAT_0074D724);
+    this->f_84 = sub_00438F20(DAT_0074D730);
+    this->f_88 = sub_00438F20(DAT_0074D73C);
+    this->sub_005AFA00();
 }
 
 // ============================================================================

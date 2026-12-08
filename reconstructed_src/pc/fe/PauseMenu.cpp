@@ -1,13 +1,48 @@
 // ============================================================================
-// SCARFACE: THE WORLD IS YOURS — Retail PC Scarface.exe v1.00.2, fe/PauseMenu.cpp (4 verified)
+// SCARFACE: THE WORLD IS YOURS — Retail PC Scarface.exe v1.00.2, fe/PauseMenu.cpp (6 verified)
 // GENERATED from reports/verified_registry.json by portal/tools/registry_outputs.py. Do not edit.
-// PROGRESS: 4 of 8 functions matched (50.00%). NOT COMPLETE YET.
-// The 4 still to do are listed in their place in Original_Binary_Order_PC_1002.cpp as "// [TODO] address name (size)"
+// PROGRESS: 6 of 8 functions matched (75.00%). NOT COMPLETE YET.
+// The 2 still to do are listed in their place in Original_Binary_Order_PC_1002.cpp as "// [TODO] address name (size)"
 // lines, so you can see what is missing and where; matched ones are the C++ itself.
 // Every [VERIFIED] block compiled byte-for-byte with Microsoft (R) 32-bit C/C++ Optimizing Compiler Version 13.10.3052 for 80x86.
 // Blocks marked 'excerpt' are cut from the named source file and are built from that file;
 // every other block compiles on its own. The file as a whole is not one translation unit.
 // ============================================================================
+
+// ============================================================================
+// [VERIFIED] PauseMenu::vfunc_35 (0x005E1500, 107 B)
+// By: dnb4ever | Flags: /O2 /Ot /Oy /G6 /Gd /GR /EHsc /Zp4
+// What it does: Checks whether an element is active, otherwise starts or stops a helper object depending on the flag.
+// ============================================================================
+// bin: pc
+// va: 0x005E1500
+// what: Checks whether an element is active, otherwise starts or stops a helper object depending on the flag.
+// tool: claude-haiku
+extern "C" void* __stdcall sub_00430570(int a, int b, int c) throw(...);
+class Base_005A3AF0 { public: bool sub_005A3AF0(int a, int b, int c); };
+class Base_00430920 { public: void sub_00430920(); };
+class Base_004309D0 { public: void sub_004309D0(); };
+
+class Obj_005E1500 {
+public:
+    bool sub_005E1500(int a1, int a2, int a3);
+};
+
+bool Obj_005E1500::sub_005E1500(int a1, int a2, int a3) {
+    if (((Base_005A3AF0*)this)->sub_005A3AF0(a1, 0, 0))
+        return true;
+    if ((unsigned char)a1 != 0) {
+        int p = this != 0 ? (int)((char*)this + 0x64) : 0;
+        void* o = sub_00430570(0xd0, p, 0);
+        ((Base_00430920*)o)->sub_00430920();
+        return false;
+    }
+    int p = this != 0 ? (int)((char*)this + 0x64) : 0;
+    void* (__stdcall *f2)(int, int) = (void* (__stdcall*)(int, int))sub_00430570;
+    void* o = f2(0xd0, p);
+    ((Base_004309D0*)o)->sub_004309D0();
+    return false;
+}
 
 // ============================================================================
 // [VERIFIED] PauseMenu::vfunc_32 (0x005E15C0, 81 B)
@@ -253,6 +288,75 @@ extern "C" void __fastcall sub_005E17B0(char* value, int unused, int value2, int
         }
     }
     return;
+}
+
+// ============================================================================
+// [VERIFIED] PauseMenu::vfunc_45 (0x005E1810, 140 B)
+// By: dnb4ever | Flags: /O2 /Ot /Oy /G6 /Gd /GR /EHsc /Zp4
+// What it does: Deactivates the HUD element, clears a pending object, and fires a console event.
+// ============================================================================
+// bin: pc
+// va: 0x005E1810
+// what: Deactivates the HUD element, clears a pending object, and fires a console event.
+// tool: claude-haiku
+extern "C" char* DAT_00829E88;
+extern "C" char DAT_007576E8[];
+extern "C" char DAT_007576C8[];
+extern "C" void* __stdcall sub_005E1760(int a);
+extern "C" void __cdecl sub_00491A70(int a);
+
+struct HUDElement2 {
+    bool DeactivateElement(int a);
+};
+
+struct V_005E1810 {
+    virtual void v0(int a);
+    virtual void d1(); virtual void d2(); virtual void d3(); virtual void d4();
+    virtual void d5(); virtual void d6(); virtual void d7(); virtual void d8();
+    virtual void d9(); virtual void d10(); virtual void d11(); virtual void d12();
+    virtual void d13(); virtual void d14(); virtual void d15(); virtual void d16();
+    virtual void d17(); virtual void d18(); virtual void d19(); virtual void d20();
+    virtual void d21(); virtual void d22(); virtual void d23(); virtual void d24();
+    virtual void d25(); virtual void d26(); virtual void d27(); virtual void d28();
+    virtual void d29(); virtual void d30(); virtual void d31(); virtual void d32();
+    virtual void d33(); virtual void d34(); virtual void d35();
+    virtual void v36(int a, int b);
+};
+
+struct D_005D7530 {
+    void sub_005D7530(int a);
+};
+
+struct Con {
+    static void evaluate(int a, int b, int c, int d, int e);
+};
+
+struct Class_005E1810 : HUDElement2 {
+    void* sub_005E1760(int a);
+    bool sub_005E1810(int a1);
+};
+
+bool Class_005E1810::sub_005E1810(int a1)
+{
+    if (this->DeactivateElement(a1)) {
+        return true;
+    }
+    int edi = *(int*)((char*)this + 0x78);
+    if (this->sub_005E1760(edi) != 0) {
+        V_005E1810* o = (V_005E1810*)::sub_005E1760(edi);
+        o->v36(0, 1);
+    }
+    V_005E1810* c = *(V_005E1810**)((char*)this + 0x9c);
+    if (c != 0) {
+        c->v0(1);
+        *(int*)((char*)this + 0x9c) = 0;
+    }
+    if (DAT_00829E88 != 0) {
+        ((D_005D7530*)DAT_00829E88)->sub_005D7530(0);
+    }
+    sub_00491A70((int)DAT_007576E8);
+    Con::evaluate((int)DAT_007576C8, 0, 0, 0, -1);
+    return false;
 }
 
 // ============================================================================

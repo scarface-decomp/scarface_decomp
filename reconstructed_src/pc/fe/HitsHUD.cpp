@@ -1,8 +1,8 @@
 // ============================================================================
-// SCARFACE: THE WORLD IS YOURS — Retail PC Scarface.exe v1.00.2, fe/HitsHUD.cpp (4 verified)
+// SCARFACE: THE WORLD IS YOURS — Retail PC Scarface.exe v1.00.2, fe/HitsHUD.cpp (6 verified)
 // GENERATED from reports/verified_registry.json by portal/tools/registry_outputs.py. Do not edit.
-// PROGRESS: 4 of 8 functions matched (50.00%). NOT COMPLETE YET.
-// The 4 still to do are listed in their place in Original_Binary_Order_PC_1002.cpp as "// [TODO] address name (size)"
+// PROGRESS: 6 of 8 functions matched (75.00%). NOT COMPLETE YET.
+// The 2 still to do are listed in their place in Original_Binary_Order_PC_1002.cpp as "// [TODO] address name (size)"
 // lines, so you can see what is missing and where; matched ones are the C++ itself.
 // Every [VERIFIED] block compiled byte-for-byte with Microsoft (R) 32-bit C/C++ Optimizing Compiler Version 13.10.3052 for 80x86.
 // Blocks marked 'excerpt' are cut from the named source file and are built from that file;
@@ -95,6 +95,162 @@ void HitsHUD::vfunc_04(int a1)
     vfunc_29();
     vfunc_37(1, 0);
     m_Field60 |= 1;
+}
+
+// ============================================================================
+// [VERIFIED] HitsHUD::vfunc_54 (0x005C2910, 106 B)
+// By: dnb4ever | Flags: /O2 /Ot /Oy /G7 /Gd /GR /EHsc /Zp4
+// What it does: Counts down eight timed entries by a frame step and switches each one on or off as its timer runs out.
+// ============================================================================
+// bin: pc
+// va: 0x005C2910
+// what: Counts down eight timed entries by a frame step and switches each one on or off as its timer runs out.
+// tool: claude-haiku
+extern "C" float DAT_0072F994;
+
+class VObj_005C2910
+{
+public:
+    virtual void v00();
+    virtual void v01();
+    virtual void v02();
+    virtual void v03();
+    virtual void v04();
+    virtual void v05();
+    virtual void v06();
+    virtual void v07();
+    virtual void v08();
+    virtual void v09();
+    virtual void v10();
+    virtual void v11();
+    virtual void v12();
+    virtual void v13();
+    virtual void v14();
+    virtual void v15();
+    virtual void v16();
+    virtual void v17(int a);
+};
+
+struct Ent_005C2910
+{
+    float f;
+    VObj_005C2910* obj;
+};
+
+struct Ref_005C2910
+{
+    char pad00[8];
+    float m_f8;
+};
+
+class Class_005C2910
+{
+public:
+    void sub_005C2910(Ref_005C2910* a1);
+    char m_pad00[0x60];
+    unsigned char m_Field60;
+    char m_pad61[7];
+    Ent_005C2910 m_ent[8];
+};
+
+void Class_005C2910::sub_005C2910(Ref_005C2910* a1)
+{
+    if (m_Field60 & 1) {
+        unsigned char bl = 0;
+        for (int i = 0; i < 8; i++) {
+            if (m_ent[i].obj) {
+                m_ent[i].obj->v17(0);
+                float f = m_ent[i].f - a1->m_f8;
+                m_ent[i].f = f;
+                if (f <= DAT_0072F994) {
+                    m_ent[i].f = 0.0f;
+                } else {
+                    m_ent[i].obj->v17(1);
+                    bl = 1;
+                }
+            }
+        }
+        unsigned char al = (unsigned char)((m_Field60 ^ bl) & 1);
+        m_Field60 ^= al;
+    }
+}
+
+// ============================================================================
+// [VERIFIED] HitsHUD::vfunc_44 (0x005C2980, 93 B)
+// By: dnb4ever | Flags: /O2 /Ot /Oy /G7 /Gd /GR /EHsc /Zp4
+// What it does: Tries the element activation first, then starts a helper object and turns off eight linked slots.
+// ============================================================================
+// bin: pc
+// va: 0x005C2980
+// what: Tries the element activation first, then starts a helper object and turns off eight linked slots.
+// tool: claude-haiku
+extern "C" int __stdcall sub_00430570(int a1, int a2, int a3);
+
+class HUDElement2
+{
+public:
+    bool ActivateElement(int a1);
+};
+
+class Base_00430920
+{
+public:
+    void sub_00430920();
+};
+
+struct VIface_005C2980
+{
+    virtual void v0();
+    virtual void v1();
+    virtual void v2();
+    virtual void v3();
+    virtual void v4();
+    virtual void v5();
+    virtual void v6();
+    virtual void v7();
+    virtual void v8();
+    virtual void v9();
+    virtual void v10();
+    virtual void v11();
+    virtual void v12();
+    virtual void v13();
+    virtual void v14();
+    virtual void v15();
+    virtual void v16();
+    virtual void v17(int a1);
+};
+
+class Class_005C2980
+{
+public:
+    bool sub_005C2980(int a1);
+};
+
+bool Class_005C2980::sub_005C2980(int a1)
+{
+    char* p;
+    char* e;
+    int x;
+    int i;
+
+    if (((HUDElement2*)this)->ActivateElement(a1)) {
+        return true;
+    }
+    if (this) {
+        p = (char*)this + 0x64;
+    } else {
+        p = 0;
+    }
+    x = sub_00430570(0xc2, (int)p, 0);
+    ((Base_00430920*)x)->sub_00430920();
+    e = (char*)this + 0x6c;
+    for (i = 8; i != 0; i--) {
+        if (*(int volatile*)e != 0) {
+            ((VIface_005C2980*)*(int*)e)->v17(0);
+        }
+        e += 8;
+    }
+    return false;
 }
 
 // ============================================================================

@@ -1,8 +1,8 @@
 // ============================================================================
-// SCARFACE: THE WORLD IS YOURS — Retail PC Scarface.exe v1.00.2, engine/GameLoadingManager.cpp (2 verified)
+// SCARFACE: THE WORLD IS YOURS — Retail PC Scarface.exe v1.00.2, engine/GameLoadingManager.cpp (3 verified)
 // GENERATED from reports/verified_registry.json by portal/tools/registry_outputs.py. Do not edit.
-// PROGRESS: 2 of 4 functions matched (50.00%). NOT COMPLETE YET.
-// The 2 still to do are listed in their place in Original_Binary_Order_PC_1002.cpp as "// [TODO] address name (size)"
+// PROGRESS: 3 of 4 functions matched (75.00%). NOT COMPLETE YET.
+// The 1 still to do are listed in their place in Original_Binary_Order_PC_1002.cpp as "// [TODO] address name (size)"
 // lines, so you can see what is missing and where; matched ones are the C++ itself.
 // Every [VERIFIED] block compiled byte-for-byte with Microsoft (R) 32-bit C/C++ Optimizing Compiler Version 13.10.3052 for 80x86.
 // Blocks marked 'excerpt' are cut from the named source file and are built from that file;
@@ -89,5 +89,40 @@ int GameLoadingManager::vfunc_01(int a1, int a2)
     }
 L_57:
     return r_eax;
+}
+
+// ============================================================================
+// [VERIFIED] GameLoadingManager::vfunc_03 (0x004EF780, 67 B)
+// By: dnb4ever | Flags: /O2 /Ot /Oy /G7 /Gd /GR /EHsc /Zp4
+// What it does: Probably runs a stop routine, then either finishes a pending action or evaluates a script command.
+// ============================================================================
+// bin: pc
+// va: 0x004EF780
+// what: Probably runs a stop routine, then either finishes a pending action or evaluates a script command.
+// tool: claude-haiku
+extern "C" char DAT_0073D208[];
+extern "C" int DAT_00822B98;
+extern "C" bool DAT_00822C02;
+extern "C" void __cdecl sub_004F1DA0(void);
+extern "C" void __cdecl sub_005E1BB0(void);
+
+struct Obj {
+    void sub_004EF5E0();
+};
+
+struct Con {
+    static void __cdecl evaluate(int, int, int, int, int);
+};
+
+int __stdcall sub_004EF780(int a1, int a2)
+{
+    sub_005E1BB0();
+    if (DAT_00822C02) {
+        sub_004F1DA0();
+        return 1;
+    }
+    ((Obj*)DAT_00822B98)->sub_004EF5E0();
+    Con::evaluate((int)DAT_0073D208, 0, 0, 0, -1);
+    return 1;
 }
 

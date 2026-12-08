@@ -1,13 +1,41 @@
 // ============================================================================
-// SCARFACE: THE WORLD IS YOURS — Retail PC Scarface.exe v1.00.2, audio/SeqActionChannelSendVolumes.cpp (5 verified)
+// SCARFACE: THE WORLD IS YOURS — Retail PC Scarface.exe v1.00.2, audio/SeqActionChannelSendVolumes.cpp (6 verified)
 // GENERATED from reports/verified_registry.json by portal/tools/registry_outputs.py. Do not edit.
-// PROGRESS: 5 of 7 functions matched (71.43%). NOT COMPLETE YET.
-// The 2 still to do are listed in their place in Original_Binary_Order_PC_1002.cpp as "// [TODO] address name (size)"
+// PROGRESS: 6 of 7 functions matched (85.71%). NOT COMPLETE YET.
+// The 1 still to do are listed in their place in Original_Binary_Order_PC_1002.cpp as "// [TODO] address name (size)"
 // lines, so you can see what is missing and where; matched ones are the C++ itself.
 // Every [VERIFIED] block compiled byte-for-byte with Microsoft (R) 32-bit C/C++ Optimizing Compiler Version 13.10.3052 for 80x86.
 // Blocks marked 'excerpt' are cut from the named source file and are built from that file;
 // every other block compiles on its own. The file as a whole is not one translation unit.
 // ============================================================================
+
+// ============================================================================
+// [VERIFIED] audio::SeqActionChannelSendVolumes::vfunc_05 (0x006F57B0, 38 B)
+// By: dnb4ever | Flags: /O2 /Ot /Oy /G7 /Gd /GR /EHsc /Zp4
+// What it does: Advances a state value: states 1 and 4 move to 2, and state 5 resets to 0.
+// ============================================================================
+// bin: pc
+// va: 0x006F57B0
+// what: Advances a state value: states 1 and 4 move to 2, and state 5 resets to 0.
+// tool: claude-haiku
+struct Obj {
+    char pad[0xc];
+    int state;
+    void sub_006F57B0(int unused);
+};
+
+void Obj::sub_006F57B0(int unused)
+{
+    switch (state) {
+    case 1:
+    case 4:
+        state = 2;
+        break;
+    case 5:
+        state = 0;
+        break;
+    }
+}
 
 // ============================================================================
 // [VERIFIED] audio::SeqActionChannelSendVolumes::vfunc_02 (0x006F57E0, 16 B)

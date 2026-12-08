@@ -1,8 +1,8 @@
 // ============================================================================
-// SCARFACE: THE WORLD IS YOURS — Retail PC Scarface.exe v1.00.2, pure3d/d3dReflShader.cpp (6 verified)
+// SCARFACE: THE WORLD IS YOURS — Retail PC Scarface.exe v1.00.2, pure3d/d3dReflShader.cpp (7 verified)
 // GENERATED from reports/verified_registry.json by portal/tools/registry_outputs.py. Do not edit.
-// PROGRESS: 6 of 9 functions matched (66.67%). NOT COMPLETE YET.
-// The 3 still to do are listed in their place in Original_Binary_Order_PC_1002.cpp as "// [TODO] address name (size)"
+// PROGRESS: 7 of 9 functions matched (77.78%). NOT COMPLETE YET.
+// The 2 still to do are listed in their place in Original_Binary_Order_PC_1002.cpp as "// [TODO] address name (size)"
 // lines, so you can see what is missing and where; matched ones are the C++ itself.
 // Every [VERIFIED] block compiled byte-for-byte with Microsoft (R) 32-bit C/C++ Optimizing Compiler Version 13.10.3052 for 80x86.
 // Blocks marked 'excerpt' are cut from the named source file and are built from that file;
@@ -175,6 +175,52 @@ void* d3dReflShader::vfunc_04()
     return DAT_007FB6AC;
 }
 
+}
+
+// ============================================================================
+// [VERIFIED] pure3d::d3dReflShader::vfunc_13 (0x00704A90, 164 B)
+// By: dnb4ever | Flags: /O2 /Ot /Oy /G6 /Gd /GR /EHsc /Zp4
+// What it does: Sends a fixed half-scale transform matrix to an object, after setting a mode value.
+// ============================================================================
+// bin: pc
+// va: 0x00704A90
+// what: Sends a fixed half-scale transform matrix to an object, after setting a mode value.
+// tool: claude-haiku
+struct E {
+  virtual void v0();
+  virtual void v1();
+  virtual void v2();
+  virtual void v3();
+  virtual void v4();
+  virtual void v5();
+  virtual void v6();
+  virtual void v7();
+  virtual void v8();
+  virtual void v9();
+  virtual void v10();
+  virtual void v11();
+  virtual void v12();
+  virtual void v13();
+  virtual void v14();
+  virtual void v15();
+  virtual void v16(int a, void* m);
+  virtual void v17(int a);
+};
+
+struct Obj {
+  char pad[0x10];
+  E* p10;
+  void sub_00704A90();
+};
+
+void Obj::sub_00704A90() {
+  p10->v17(2);
+  float m[16];
+  m[0] = 0.5f; m[1] = 0.0f; m[2] = 0.0f; m[3] = 0.0f;
+  m[4] = 0.0f; m[5] = 0.5f; m[6] = 0.0f; m[7] = 0.0f;
+  m[8] = 0.0f; m[9] = 0.0f; m[10] = 1.0f; m[11] = 0.0f;
+  m[12] = 0.5f; m[13] = 0.5f; m[14] = 0.0f; m[15] = 1.0f;
+  p10->v16(2, m);
 }
 
 // ============================================================================

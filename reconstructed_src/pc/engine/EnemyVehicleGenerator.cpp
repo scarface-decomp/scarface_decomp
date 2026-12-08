@@ -1,8 +1,8 @@
 // ============================================================================
-// SCARFACE: THE WORLD IS YOURS — Retail PC Scarface.exe v1.00.2, engine/EnemyVehicleGenerator.cpp (3 verified)
+// SCARFACE: THE WORLD IS YOURS — Retail PC Scarface.exe v1.00.2, engine/EnemyVehicleGenerator.cpp (4 verified)
 // GENERATED from reports/verified_registry.json by portal/tools/registry_outputs.py. Do not edit.
-// PROGRESS: 3 of 6 functions matched (50.00%). NOT COMPLETE YET.
-// The 3 still to do are listed in their place in Original_Binary_Order_PC_1002.cpp as "// [TODO] address name (size)"
+// PROGRESS: 4 of 6 functions matched (66.67%). NOT COMPLETE YET.
+// The 2 still to do are listed in their place in Original_Binary_Order_PC_1002.cpp as "// [TODO] address name (size)"
 // lines, so you can see what is missing and where; matched ones are the C++ itself.
 // Every [VERIFIED] block compiled byte-for-byte with Microsoft (R) 32-bit C/C++ Optimizing Compiler Version 13.10.3052 for 80x86.
 // Blocks marked 'excerpt' are cut from the named source file and are built from that file;
@@ -164,5 +164,34 @@ EnemyVehicleGenerator* EnemyVehicleGenerator::vfunc_01(int a1)
         sub_0043CE70((int)this);
     }
     return this;
+}
+
+// ============================================================================
+// [VERIFIED] EnemyVehicleGenerator::vfunc_50 (0x005F86F0, 104 B)
+// By: dnb4ever | Flags: /O2 /Ot /Oy /G6 /Gd /GR /EHsc /Zp4
+// What it does: Spawns an enemy vehicle using one of two routines chosen by the type stored in its vehicle flags, or nothing if unknown.
+// ============================================================================
+// bin: pc
+// va: 0x005F86F0
+// what: Spawns an enemy vehicle using one of two routines chosen by the type stored in its vehicle flags, or nothing if unknown.
+// tool: claude-haiku
+class Vehicle_Obj { public: char pad[0x1f]; unsigned char m_Flags; };
+class Vehicle_Ref { public: Vehicle_Obj* m_obj; };
+class EnemyVehicleGenerator {
+public:
+    char pad[0xac];
+    Vehicle_Ref* m_ref;
+    unsigned char sub_005F86F0(int a1, int a2, int a3, int a4, int a5);
+};
+unsigned char __cdecl sub_005FA4F0(int a1, int a2, int a3, int a4, int a5, float f);
+unsigned char __cdecl sub_005FA690(int a1, int a2, int a3, int a4, int a5);
+
+unsigned char EnemyVehicleGenerator::sub_005F86F0(int a1, int a2, int a3, int a4, int a5) {
+    unsigned char k = (unsigned char)(m_ref->m_obj->m_Flags >> 4);
+    if (k == 1)
+        return sub_005FA4F0(a1, a2, a3, a4, a5, 35.0f);
+    if (k == 2)
+        return sub_005FA690(a1, a2, a3, a4, a5);
+    return 0;
 }
 

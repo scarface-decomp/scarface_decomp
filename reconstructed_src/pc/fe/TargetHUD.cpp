@@ -1,8 +1,8 @@
 // ============================================================================
-// SCARFACE: THE WORLD IS YOURS — Retail PC Scarface.exe v1.00.2, fe/TargetHUD.cpp (4 verified)
+// SCARFACE: THE WORLD IS YOURS — Retail PC Scarface.exe v1.00.2, fe/TargetHUD.cpp (5 verified)
 // GENERATED from reports/verified_registry.json by portal/tools/registry_outputs.py. Do not edit.
-// PROGRESS: 4 of 9 functions matched (44.44%). NOT COMPLETE YET.
-// The 5 still to do are listed in their place in Original_Binary_Order_PC_1002.cpp as "// [TODO] address name (size)"
+// PROGRESS: 5 of 9 functions matched (55.56%). NOT COMPLETE YET.
+// The 4 still to do are listed in their place in Original_Binary_Order_PC_1002.cpp as "// [TODO] address name (size)"
 // lines, so you can see what is missing and where; matched ones are the C++ itself.
 // Every [VERIFIED] block compiled byte-for-byte with Microsoft (R) 32-bit C/C++ Optimizing Compiler Version 13.10.3052 for 80x86.
 // Blocks marked 'excerpt' are cut from the named source file and are built from that file;
@@ -107,6 +107,73 @@ extern "C" bool __fastcall sub_005D4E90(char* value, int unused, int value2)
     ((C_004309d0*)ptr)->sub_004309D0((unsigned int)124, (unsigned int)value5);
     ((C_005d4930*)(int)value)->sub_005D4930((unsigned int)0);
     return (bool)false;
+}
+
+// ============================================================================
+// [VERIFIED] TargetHUD::vfunc_37 (0x005D4F10, 97 B)
+// By: dnb4ever | Flags: /O2 /Ot /Oy /G7 /Gd /GR /EHsc /Zp4
+// What it does: Checks a flag, updates its linked object with a state bit, and marks this object as changed.
+// ============================================================================
+// bin: pc
+// va: 0x005D4F10
+// what: Checks a flag, updates its linked object with a state bit, and marks this object as changed.
+// tool: claude-haiku
+extern "C" int __stdcall sub_00430570(int a, int b);
+
+class Obj {
+public:
+    virtual void v00();
+    virtual void v01();
+    virtual void v02();
+    virtual void v03();
+    virtual void v04();
+    virtual void v05();
+    virtual void v06();
+    virtual void v07();
+    virtual void v08();
+    virtual void v09();
+    virtual void v10();
+    virtual void v11();
+    virtual void v12();
+    virtual void v13();
+    virtual void v14();
+    virtual void v15();
+    virtual void v16();
+    virtual void v17(unsigned char a);
+};
+
+class Num {
+public:
+    int sub_00430580();
+};
+
+class Self {
+public:
+    char m_pad00[0x60];
+    unsigned char m_60;
+    char m_pad61[0x6C - 0x61];
+    Obj* m_6C;
+
+    bool sub_005A4580(int a, int b);
+    void sub_005D4930(bool a);
+    void sub_005D41E0();
+    bool sub_005D4F10(int a, int b);
+};
+
+bool Self::sub_005D4F10(int a, int b) {
+    if (sub_005A4580(a, b)) {
+        return true;
+    }
+    if (m_6C != 0) {
+        unsigned char f = (unsigned char)((m_60 >> 4) & 1);
+        m_6C->v17(f);
+        int r = sub_00430570(0x7a, 0);
+        int n = ((Num*)r)->sub_00430580();
+        sub_005D4930(n > 0);
+        sub_005D41E0();
+        m_60 |= 1;
+    }
+    return false;
 }
 
 // ============================================================================
