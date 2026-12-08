@@ -1,8 +1,8 @@
 // ============================================================================
-// SCARFACE: THE WORLD IS YOURS — Retail PC Scarface.exe v1.00.2, pure3d/CharacterAnimationLayer.cpp (6 verified)
+// SCARFACE: THE WORLD IS YOURS — Retail PC Scarface.exe v1.00.2, pure3d/CharacterAnimationLayer.cpp (7 verified)
 // GENERATED from reports/verified_registry.json by portal/tools/registry_outputs.py. Do not edit.
-// PROGRESS: 6 of 9 functions matched (66.67%). NOT COMPLETE YET.
-// The 3 still to do are listed in their place in Original_Binary_Order_PC_1002.cpp as "// [TODO] address name (size)"
+// PROGRESS: 7 of 9 functions matched (77.78%). NOT COMPLETE YET.
+// The 2 still to do are listed in their place in Original_Binary_Order_PC_1002.cpp as "// [TODO] address name (size)"
 // lines, so you can see what is missing and where; matched ones are the C++ itself.
 // Every [VERIFIED] block compiled byte-for-byte with Microsoft (R) 32-bit C/C++ Optimizing Compiler Version 13.10.3052 for 80x86.
 // Blocks marked 'excerpt' are cut from the named source file and are built from that file;
@@ -99,6 +99,78 @@ public:
 void Class_0066BE00::sub_0066BE00()
 {
     m_Field28.vfunc_14();
+}
+
+// ============================================================================
+// [VERIFIED] pure3d::CharacterAnimationLayer::vfunc_05 (0x0066BE10, 71 B)
+// By: RRutherrfordd (Founder) | Flags: /O2 /Ot /Oy /G6 /Gd /GR /EHsc /Zp4
+// ============================================================================
+// verify: python portal/verify.py reports/to_submit/pc_0066BE10.cpp --va 0x0066BE10 --bin pc --match 'vfunc_04@CharacterAnimationLayer@pure3d@@|vfunc_04@CharacterAnimationLayer@pure3d@'
+// bin: pc
+// va: 0x0066BE10
+// unit: same source as proto 0x002412C0 (pure3d::CharacterAnimationLayer::vfunc_04): its verified C++ with the addresses renamed (portal/scripts/port_twins.py)
+// tool: the portal's starter code (no AI) (the proto match), carried over by port_twins.py
+
+// pure3d::CharacterAnimationLayer::vfunc_04 (Proto 0x002412C0, 71 bytes)
+// Starter code written from the disassembly. Names and types are guesses; rename and
+// retype them as you work it out. Calls and globals already use their real addresses.
+
+struct Field0C
+{
+    void sub_0040A610(int);
+};
+
+struct Field28
+{
+    int sub_004434E0();
+    void sub_0066D550(int);
+};
+
+struct Object
+{
+    virtual void vfunc_00();
+    virtual void vfunc_01();
+    virtual void vfunc_02();
+    virtual void vfunc_03();
+    virtual void vfunc_04();
+    virtual void vfunc_05();
+    virtual void vfunc_06();
+    virtual void vfunc_07();
+    virtual void vfunc_08(int, int);
+    void sub_0066D6D0(int);
+};
+
+namespace pure3d {
+
+class CharacterAnimationLayer
+{
+public:
+    virtual void vfunc_00();
+    virtual void vfunc_01();
+    virtual void vfunc_02();
+    virtual void vfunc_03();
+    virtual void vfunc_04(int a1, int a2, int a3);
+    char m_pad04[0x8];
+    Field0C m_Field0C; // +0x0C
+    char m_pad0D[0x13];
+    int m_Field20; // +0x20
+    char m_pad24[0x4];
+    Field28 m_Field28; // +0x28
+};
+
+void CharacterAnimationLayer::vfunc_04(int a1, int a2, int a3)
+{
+    int r_esi;
+
+    m_Field0C.sub_0040A610(a1);
+    r_esi = (int)(&m_Field28);
+    if (m_Field28.sub_004434E0() != a2) {
+        m_Field28.sub_0066D550(a2);
+    }
+    ((Object*)r_esi)->sub_0066D6D0(m_Field20);
+    ((Object*)r_esi)->vfunc_08(a1, 0);
+}
+
 }
 
 // ============================================================================

@@ -1,8 +1,8 @@
 // ============================================================================
-// SCARFACE: THE WORLD IS YOURS — Retail PC Scarface.exe v1.00.2, fe/HUDColourFadeAnimation.cpp (1 verified)
+// SCARFACE: THE WORLD IS YOURS — Retail PC Scarface.exe v1.00.2, fe/HUDColourFadeAnimation.cpp (2 verified)
 // GENERATED from reports/verified_registry.json by portal/tools/registry_outputs.py. Do not edit.
-// PROGRESS: 1 of 3 functions matched (33.33%). NOT COMPLETE YET.
-// The 2 still to do are listed in their place in Original_Binary_Order_PC_1002.cpp as "// [TODO] address name (size)"
+// PROGRESS: 2 of 3 functions matched (66.67%). NOT COMPLETE YET.
+// The 1 still to do are listed in their place in Original_Binary_Order_PC_1002.cpp as "// [TODO] address name (size)"
 // lines, so you can see what is missing and where; matched ones are the C++ itself.
 // Every [VERIFIED] block compiled byte-for-byte with Microsoft (R) 32-bit C/C++ Optimizing Compiler Version 13.10.3052 for 80x86.
 // Blocks marked 'excerpt' are cut from the named source file and are built from that file;
@@ -40,5 +40,105 @@ bool HUDColourFadeAnimation::vfunc_05(bool a1, bool a2, bool a3)
     m_Field25 = a2;
     m_Field26 = a3;
     return a3;
+}
+
+// ============================================================================
+// [VERIFIED] HUDColourFadeAnimation::vfunc_02 (0x005DBD60, 123 B)
+// By: RRutherrfordd (Founder) | Flags: /O2 /Ot /Oy /G7 /Gd /GR /EHsc /Zp4
+// What it does: Restarts the colour fade, starting from the target element's current colour when asked.
+// ============================================================================
+// verify: python portal/verify.py reports/to_submit/pc_005DBD60.cpp --va 0x005DBD60 --bin pc --match 'vfunc_02@HUDColourFadeAnimation@@|vfunc_02@HUDColourFadeAnimation@' --flags '/O2 /Ot /Oy /G7 /Gd /GR /EHsc /Zp4'
+// bin: pc
+// va: 0x005DBD60
+// what: Restarts the colour fade, starting from the target element's current colour when asked.
+// how: twin
+// unit: same source as xb 0x001C5520 (HUDColourFadeAnimation::vfunc_02): its verified C++ with the addresses renamed (portal/scripts/port_twins.py)
+// tool: c2scope il2c_lift + tidy64 (programs, no AI); what line by claude-opus-5-5 (the xb match), carried over by port_twins.py
+
+struct VObject {
+    virtual void Unk_00();
+    virtual void Unk_01();
+    virtual void Unk_02();
+    virtual void Unk_03();
+    virtual void Unk_04();
+};
+struct VObject2 {
+    virtual void Unk_00();
+    virtual void Unk_01();
+    virtual void Unk_02();
+    virtual void Unk_03();
+    virtual void Unk_04();
+    virtual void Unk_05();
+    virtual void Unk_06();
+    virtual void Unk_07();
+    virtual void Unk_08();
+    virtual void Unk_09();
+    virtual void Unk_0A();
+    virtual void Unk_0B();
+    virtual void Unk_0C();
+    virtual void Unk_0D();
+    virtual void Unk_0E();
+    virtual void Unk_0F();
+    virtual void Unk_10();
+    virtual void Unk_11();
+    virtual void Unk_12();
+    virtual void Unk_13();
+    virtual void Unk_14();
+    virtual void Unk_15();
+    virtual void Unk_16();
+    virtual void Unk_17();
+    virtual void Unk_18();
+    virtual void Unk_19();
+    virtual void Unk_1A();
+    virtual void Unk_1B();
+    virtual void Unk_1C();
+    virtual void Unk_1D();
+    virtual void Unk_1E();
+    virtual void Unk_1F();
+    virtual void Unk_20(int, int, int);
+};
+struct VObject3 {
+    virtual void Unk_00();
+    virtual void Unk_01();
+    virtual void Unk_02();
+    virtual void Unk_03();
+    virtual int Unk_04();
+};
+
+extern "C" void __fastcall sub_005DBD60(char* value, int unused, int value2)
+{
+    float f;
+    int ptr;
+    int ptr2;
+    int value3;
+    int value4;
+    int ptr3;
+    *(float*)((char*)(int)value + 0x18) = (float)0;
+    if ((unsigned char)value2 != 0) {
+        f = *(float*)((char*)(int)value + 8);
+    } else {
+        f = *(float*)((char*)(int)value + 0xc);
+    }
+    *(float*)((char*)(int)value + 0xc) = f;
+    *(float*)((char*)(int)value + 8) = f;
+    ((VObject*)(int)value)->Unk_04();
+    *(unsigned char*)((char*)(int)value + 0x1c) = 1;
+    if ((unsigned char)value2 != 0) {
+        ptr = *(int*)((char*)(int)value + 4);
+        if (ptr != 0) {
+            if (*(int*)((char*)ptr + 0x10) != 0) {
+                ptr2 = *(int*)*(int*)ptr;
+                value3 = (int)value + 38;
+                value4 = (int)value + 37;
+                ptr3 = (int)value + 36;
+                ((VObject2*)ptr2)->Unk_20(ptr3, value4, value3);
+                *(float*)((char*)(int)value + 0xc) = (float)(int)*(unsigned char*)ptr3;
+            }
+        }
+    }
+    *(int*)((char*)(int)value + 8) = *(int*)((char*)(int)value + 0xc);
+    ((VObject3*)(int)value)->Unk_04();
+    *(unsigned char*)((char*)(int)value + 0x1c) = 1;
+    return;
 }
 

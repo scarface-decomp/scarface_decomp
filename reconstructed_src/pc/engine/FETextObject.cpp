@@ -1,8 +1,8 @@
 // ============================================================================
-// SCARFACE: THE WORLD IS YOURS — Retail PC Scarface.exe v1.00.2, engine/FETextObject.cpp (8 verified)
+// SCARFACE: THE WORLD IS YOURS — Retail PC Scarface.exe v1.00.2, engine/FETextObject.cpp (9 verified)
 // GENERATED from reports/verified_registry.json by portal/tools/registry_outputs.py. Do not edit.
-// PROGRESS: 8 of 12 functions matched (66.67%). NOT COMPLETE YET.
-// The 4 still to do are listed in their place in Original_Binary_Order_PC_1002.cpp as "// [TODO] address name (size)"
+// PROGRESS: 9 of 12 functions matched (75.00%). NOT COMPLETE YET.
+// The 3 still to do are listed in their place in Original_Binary_Order_PC_1002.cpp as "// [TODO] address name (size)"
 // lines, so you can see what is missing and where; matched ones are the C++ itself.
 // Every [VERIFIED] block compiled byte-for-byte with Microsoft (R) 32-bit C/C++ Optimizing Compiler Version 13.10.3052 for 80x86.
 // Blocks marked 'excerpt' are cut from the named source file and are built from that file;
@@ -447,6 +447,47 @@ void FETextObject::vfunc_47(int a1)
     if (m_Field24) {
         m_Field20->vfunc_08();
     }
+}
+
+// ============================================================================
+// [VERIFIED] FETextObject::vfunc_44 (0x00437CB0, 45 B)
+// By: RRutherrfordd (Founder) | Flags: /O2 /Ot /Oy /G7 /Gd /GR /EHsc /Zp4
+// What it does: Sets two values on the menu text object's first child element when it exists, refreshing it when the refresh flag is set.
+// ============================================================================
+// verify: python portal/verify.py reports/to_submit/pc_00437CB0.cpp --va 0x00437CB0 --bin pc --match 'vfunc_44@FETextObject@@|vfunc_44@FETextObject@' --flags '/O2 /Ot /Oy /G7 /Gd /GR /EHsc /Zp4'
+// bin: pc
+// va: 0x00437CB0
+// what: Sets two values on the menu text object's first child element when it exists, refreshing it when the refresh flag is set.
+// how: twin
+// unit: same source as xb 0x00022E20 (FETextObject::vfunc_44): its verified C++ with the addresses renamed (portal/scripts/port_twins.py)
+// tool: c2scope il2c_lift + tidy64 (programs, no AI); what line by claude-opus-5-5 (the xb match), carried over by port_twins.py
+
+struct VObject {
+    virtual void Unk_00();
+    virtual void Unk_01();
+    virtual void Unk_02();
+    virtual void Unk_03();
+    virtual void Unk_04();
+    virtual void Unk_05();
+    virtual void Unk_06();
+    virtual void Unk_07();
+    virtual int Unk_08();
+};
+
+struct C_00248b00 { int sub_00673790(unsigned int, unsigned int); };
+
+extern "C" void __fastcall sub_00437CB0(char* value, int unused, int value2, int value3)
+{
+    unsigned char flag;
+    int ptr = *(int*)((char*)(int)value + 0x20);
+    if (ptr != 0) {
+        ((C_00248b00*)ptr)->sub_00673790((unsigned int)(int)(short)value2, (unsigned int)(int)(short)value3);
+        flag = *(unsigned char*)((char*)(int)value + 0x24);
+        if (flag != 0) {
+            *(int*)&flag = ((VObject*)*(int*)((char*)(int)value + 0x20))->Unk_08();
+        }
+    }
+    return;
 }
 
 // ============================================================================

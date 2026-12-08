@@ -1,8 +1,8 @@
 // ============================================================================
-// SCARFACE: THE WORLD IS YOURS — Retail PC Scarface.exe v1.00.2, fe/HUDNPCHealthMeter.cpp (4 verified)
+// SCARFACE: THE WORLD IS YOURS — Retail PC Scarface.exe v1.00.2, fe/HUDNPCHealthMeter.cpp (6 verified)
 // GENERATED from reports/verified_registry.json by portal/tools/registry_outputs.py. Do not edit.
-// PROGRESS: 4 of 9 functions matched (44.44%). NOT COMPLETE YET.
-// The 5 still to do are listed in their place in Original_Binary_Order_PC_1002.cpp as "// [TODO] address name (size)"
+// PROGRESS: 6 of 9 functions matched (66.67%). NOT COMPLETE YET.
+// The 3 still to do are listed in their place in Original_Binary_Order_PC_1002.cpp as "// [TODO] address name (size)"
 // lines, so you can see what is missing and where; matched ones are the C++ itself.
 // Every [VERIFIED] block compiled byte-for-byte with Microsoft (R) 32-bit C/C++ Optimizing Compiler Version 13.10.3052 for 80x86.
 // Blocks marked 'excerpt' are cut from the named source file and are built from that file;
@@ -285,6 +285,64 @@ void Class_005C73B0::sub_005C73B0()
         b4->s39((int)DAT_0072FC64, 0, 0);
         (*(Obj_005C73B0**)(self + 0xb4))->s17(0);
     }
+}
+
+// ============================================================================
+// [VERIFIED] HUDNPCHealthMeter::vfunc_52 (0x005C7460, 54 B)
+// By: RRutherrfordd (Founder) | Flags: /O2 /Ot /Oy /G6 /Gd /GR /EHsc /Zp4
+// ============================================================================
+// verify: python portal/verify.py reports/to_submit/pc_005C7460.cpp --va 0x005C7460 --bin pc --match 'vfunc_52@HUDNPCHealthMeter@@|vfunc_52@HUDNPCHealthMeter@'
+// bin: pc
+// va: 0x005C7460
+// unit: same source as xb 0x00199C60 (HUDNPCHealthMeter::vfunc_52): its verified C++ with the addresses renamed (portal/scripts/port_twins.py)
+// tool: c2scope il2c_lift + tidy64 (programs, no AI); what line by claude-opus-5-5 (the xb match), carried over by port_twins.py
+
+// Same machine code as HUDNPCHealthMeter::vfunc_42 (0x00199CA0), which was matched first;
+// its addresses and names were swapped for this function's.
+
+extern "C" float DAT_0072F994;
+extern "C" int __stdcall sub_00430570(unsigned int, unsigned int);
+struct C_000eb6a0 { double sub_00430590(); };
+struct C_001934b0 { int sub_005A3BB0(); };
+
+extern "C" bool __fastcall sub_005C7460(char* value, int unused)
+{
+    if ((unsigned char)(int)((C_001934b0*)(int)value)->sub_005A3BB0() != 0) {
+        if (!(DAT_0072F994 > (float)(double)((C_000eb6a0*)(int)sub_00430570(*(int*)((char*)(int)value + 0x84), 0))->sub_00430590())) {
+            return (bool)true;
+        }
+    }
+    return (bool)false;
+}
+
+// ============================================================================
+// [VERIFIED] HUDNPCHealthMeter::vfunc_42 (0x005C74A0, 54 B)
+// By: RRutherrfordd (Founder) | Flags: /O2 /Ot /Oy /G6 /Gd /GR /EHsc /Zp4
+// ============================================================================
+// Same machine code as HUDNPCHealthMeter::vfunc_52 (PC 0x005C7460), which was matched first;
+// its addresses and names were swapped for this function's.
+// verify: python portal/verify.py reports/to_submit/pc_005C74A0.cpp --va 0x005C74A0 --bin pc --match 'vfunc_42@HUDNPCHealthMeter@@|vfunc_42@HUDNPCHealthMeter@'
+// bin: pc
+// va: 0x005C74A0
+// unit: same source as xb 0x00199C60 (HUDNPCHealthMeter::vfunc_42): its verified C++ with the addresses renamed (portal/scripts/port_twins.py)
+// tool: c2scope il2c_lift + tidy64 (programs, no AI); what line by claude-opus-5-5 (the xb match), carried over by port_twins.py
+
+// Same machine code as HUDNPCHealthMeter::vfunc_42 (0x00199CA0), which was matched first;
+// its addresses and names were swapped for this function's.
+
+extern "C" float DAT_0072F994;
+extern "C" int __stdcall sub_00430570(unsigned int, unsigned int);
+struct C_000eb6a0 { double sub_00430590(); };
+struct C_001934b0 { int sub_005A41E0(); };
+
+extern "C" bool __fastcall sub_005C74A0(char* value, int unused)
+{
+    if ((unsigned char)(int)((C_001934b0*)(int)value)->sub_005A41E0() != 0) {
+        if (!(DAT_0072F994 > (float)(double)((C_000eb6a0*)(int)sub_00430570(*(int*)((char*)(int)value + 0x84), 0))->sub_00430590())) {
+            return (bool)true;
+        }
+    }
+    return (bool)false;
 }
 
 // ============================================================================

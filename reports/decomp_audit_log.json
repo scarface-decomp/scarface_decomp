@@ -184,6 +184,966 @@
     "bytes": "same code, own addresses"
   },
   {
+    "time": "2026-12-08 00:58:45",
+    "user": "RRutherrfordd (Founder)",
+    "action": "VERIFIED",
+    "symbol": "sub_006FFC80",
+    "va": "PC 0x006FFC80",
+    "bytes": "113/113 B"
+  },
+  {
+    "time": "2026-12-08 00:58:43",
+    "user": "RRutherrfordd (Founder)",
+    "action": "VERIFIED",
+    "symbol": "sub_006FE510",
+    "va": "PC 0x006FE510",
+    "bytes": "47/47 B"
+  },
+  {
+    "time": "2026-12-08 00:58:40",
+    "user": "RRutherrfordd (Founder)",
+    "action": "VERIFIED",
+    "symbol": "sub_006F5D70",
+    "va": "PC 0x006F5D70",
+    "bytes": "291/291 B"
+  },
+  {
+    "time": "2026-12-08 00:58:39",
+    "user": "RRutherrfordd (Founder)",
+    "action": "VERIFIED",
+    "symbol": "audio::HalRsdFileStream::vfunc_07",
+    "va": "PC 0x006F35A0",
+    "bytes": "117/117 B"
+  },
+  {
+    "time": "2026-12-08 00:58:24",
+    "user": "RRutherrfordd (Founder)",
+    "action": "VERIFIED",
+    "symbol": "sub_006EB150",
+    "va": "PC 0x006EB150",
+    "bytes": "242/242 B"
+  },
+  {
+    "time": "2026-12-08 00:58:22",
+    "user": "RRutherrfordd (Founder)",
+    "action": "VERIFIED",
+    "symbol": "sub_006EA410",
+    "va": "PC 0x006EA410",
+    "bytes": "156/156 B"
+  },
+  {
+    "time": "2026-12-08 00:58:20",
+    "user": "RRutherrfordd (Founder)",
+    "action": "VERIFIED",
+    "symbol": "sub_006EA390",
+    "va": "PC 0x006EA390",
+    "bytes": "115/115 B"
+  },
+  {
+    "time": "2026-12-08 00:58:07",
+    "user": "RRutherrfordd (Founder)",
+    "action": "VERIFIED",
+    "symbol": "sub_006D0D10",
+    "va": "PC 0x006D0D10",
+    "bytes": "111/111 B"
+  },
+  {
+    "time": "2026-12-08 00:58:04",
+    "user": "RRutherrfordd (Founder)",
+    "action": "VERIFIED",
+    "symbol": "sub_006CCF40",
+    "va": "PC 0x006CCF40",
+    "bytes": "68/68 B"
+  },
+  {
+    "time": "2026-12-08 00:57:58",
+    "user": "RRutherrfordd (Founder)",
+    "action": "VERIFIED",
+    "symbol": "sub_006AD260",
+    "va": "PC 0x006AD260",
+    "bytes": "51/51 B"
+  },
+  {
+    "time": "2026-12-08 00:57:57",
+    "user": "RRutherrfordd (Founder)",
+    "action": "VERIFIED",
+    "symbol": "pure3d::ParticlePlaneGenerator::vfunc_10",
+    "va": "PC 0x006ABE00",
+    "bytes": "80/80 B"
+  },
+  {
+    "time": "2026-12-08 00:57:55",
+    "user": "RRutherrfordd (Founder)",
+    "action": "VERIFIED",
+    "symbol": "sub_006AA250",
+    "va": "PC 0x006AA250",
+    "bytes": "47/47 B"
+  },
+  {
+    "time": "2026-12-08 00:57:51",
+    "user": "RRutherrfordd (Founder)",
+    "action": "VERIFIED",
+    "symbol": "pure3d::frontend::Page::vfunc_07",
+    "va": "PC 0x006A33D0",
+    "bytes": "58/58 B"
+  },
+  {
+    "time": "2026-12-08 00:57:37",
+    "user": "RRutherrfordd (Founder)",
+    "action": "VERIFIED",
+    "symbol": "pure3d::BillboardObjectLoader::vfunc_06",
+    "va": "PC 0x006993D0",
+    "bytes": "119/119 B"
+  },
+  {
+    "time": "2026-12-08 00:57:36",
+    "user": "RRutherrfordd (Founder)",
+    "action": "VERIFIED",
+    "symbol": "sub_00695A50",
+    "va": "PC 0x00695A50",
+    "bytes": "49/49 B"
+  },
+  {
+    "time": "2026-12-08 00:57:34",
+    "user": "RRutherrfordd (Founder)",
+    "action": "VERIFIED",
+    "symbol": "pure3d::MultiController::vfunc_20",
+    "va": "PC 0x00692880",
+    "bytes": "57/57 B"
+  },
+  {
+    "time": "2026-12-08 00:57:30",
+    "user": "RRutherrfordd (Founder)",
+    "action": "VERIFIED",
+    "symbol": "sub_006917B0",
+    "va": "PC 0x006917B0",
+    "bytes": "53/53 B"
+  },
+  {
+    "time": "2026-12-08 00:57:28",
+    "user": "RRutherrfordd (Founder)",
+    "action": "VERIFIED",
+    "symbol": "sub_00691320",
+    "va": "PC 0x00691320",
+    "bytes": "78/78 B"
+  },
+  {
+    "time": "2026-12-08 00:57:27",
+    "user": "RRutherrfordd (Founder)",
+    "action": "VERIFIED",
+    "symbol": "sub_006912D0",
+    "va": "PC 0x006912D0",
+    "bytes": "78/78 B"
+  },
+  {
+    "time": "2026-12-08 00:57:25",
+    "user": "RRutherrfordd (Founder)",
+    "action": "VERIFIED",
+    "symbol": "sub_00691270",
+    "va": "PC 0x00691270",
+    "bytes": "59/59 B"
+  },
+  {
+    "time": "2026-12-08 00:57:20",
+    "user": "RRutherrfordd (Founder)",
+    "action": "VERIFIED",
+    "symbol": "sub_0068D640",
+    "va": "PC 0x0068D640",
+    "bytes": "64/64 B"
+  },
+  {
+    "time": "2026-12-08 00:57:13",
+    "user": "RRutherrfordd (Founder)",
+    "action": "VERIFIED",
+    "symbol": "pure3d::ImageBuilder::vfunc_01",
+    "va": "PC 0x0068A640",
+    "bytes": "50/50 B"
+  },
+  {
+    "time": "2026-12-08 00:57:06",
+    "user": "RRutherrfordd (Founder)",
+    "action": "VERIFIED",
+    "symbol": "sub_00685BB0",
+    "va": "PC 0x00685BB0",
+    "bytes": "56/56 B"
+  },
+  {
+    "time": "2026-12-08 00:57:05",
+    "user": "RRutherrfordd (Founder)",
+    "action": "VERIFIED",
+    "symbol": "sub_006859C0",
+    "va": "PC 0x006859C0",
+    "bytes": "60/60 B"
+  },
+  {
+    "time": "2026-12-08 00:57:03",
+    "user": "RRutherrfordd (Founder)",
+    "action": "VERIFIED",
+    "symbol": "sub_00685200",
+    "va": "PC 0x00685200",
+    "bytes": "52/52 B"
+  },
+  {
+    "time": "2026-12-08 00:57:01",
+    "user": "RRutherrfordd (Founder)",
+    "action": "VERIFIED",
+    "symbol": "sub_006851B0",
+    "va": "PC 0x006851B0",
+    "bytes": "67/67 B"
+  },
+  {
+    "time": "2026-12-08 00:56:58",
+    "user": "RRutherrfordd (Founder)",
+    "action": "VERIFIED",
+    "symbol": "sub_006836E0",
+    "va": "PC 0x006836E0",
+    "bytes": "63/63 B"
+  },
+  {
+    "time": "2026-12-08 00:56:57",
+    "user": "RRutherrfordd (Founder)",
+    "action": "VERIFIED",
+    "symbol": "sub_00683300",
+    "va": "PC 0x00683300",
+    "bytes": "59/59 B"
+  },
+  {
+    "time": "2026-12-08 00:56:52",
+    "user": "RRutherrfordd (Founder)",
+    "action": "VERIFIED",
+    "symbol": "sub_006790F0",
+    "va": "PC 0x006790F0",
+    "bytes": "73/73 B"
+  },
+  {
+    "time": "2026-12-08 00:56:50",
+    "user": "RRutherrfordd (Founder)",
+    "action": "VERIFIED",
+    "symbol": "sub_006750C0",
+    "va": "PC 0x006750C0",
+    "bytes": "122/122 B"
+  },
+  {
+    "time": "2026-12-08 00:56:48",
+    "user": "RRutherrfordd (Founder)",
+    "action": "VERIFIED",
+    "symbol": "sub_006747E0",
+    "va": "PC 0x006747E0",
+    "bytes": "75/75 B"
+  },
+  {
+    "time": "2026-12-08 00:56:45",
+    "user": "RRutherrfordd (Founder)",
+    "action": "VERIFIED",
+    "symbol": "sub_00673AE0",
+    "va": "PC 0x00673AE0",
+    "bytes": "120/120 B"
+  },
+  {
+    "time": "2026-12-08 00:56:43",
+    "user": "RRutherrfordd (Founder)",
+    "action": "VERIFIED",
+    "symbol": "sub_00673740",
+    "va": "PC 0x00673740",
+    "bytes": "75/75 B"
+  },
+  {
+    "time": "2026-12-08 00:56:39",
+    "user": "RRutherrfordd (Founder)",
+    "action": "VERIFIED",
+    "symbol": "pure3d::CompressedQuaternionChannel<math::CompressedQuaternion3>::vfunc_03",
+    "va": "PC 0x00672530",
+    "bytes": "46/46 B"
+  },
+  {
+    "time": "2026-12-08 00:56:34",
+    "user": "RRutherrfordd (Founder)",
+    "action": "VERIFIED",
+    "symbol": "sub_0066D020",
+    "va": "PC 0x0066D020",
+    "bytes": "179/179 B"
+  },
+  {
+    "time": "2026-12-08 00:56:30",
+    "user": "RRutherrfordd (Founder)",
+    "action": "VERIFIED",
+    "symbol": "pure3d::CharacterAnimationLayer::vfunc_05",
+    "va": "PC 0x0066BE10",
+    "bytes": "71/71 B"
+  },
+  {
+    "time": "2026-12-08 00:56:28",
+    "user": "RRutherrfordd (Founder)",
+    "action": "VERIFIED",
+    "symbol": "pure3d::SimpleFrameController::vfunc_20",
+    "va": "PC 0x0066A090",
+    "bytes": "85/85 B"
+  },
+  {
+    "time": "2026-12-08 00:56:27",
+    "user": "RRutherrfordd (Founder)",
+    "action": "VERIFIED",
+    "symbol": "pure3d::SimpleFrameController::vfunc_18",
+    "va": "PC 0x0066A030",
+    "bytes": "85/85 B"
+  },
+  {
+    "time": "2026-12-08 00:56:24",
+    "user": "RRutherrfordd (Founder)",
+    "action": "VERIFIED",
+    "symbol": "sub_00669760",
+    "va": "PC 0x00669760",
+    "bytes": "68/68 B"
+  },
+  {
+    "time": "2026-12-08 00:56:21",
+    "user": "RRutherrfordd (Founder)",
+    "action": "VERIFIED",
+    "symbol": "pure3d::Pose::vfunc_07",
+    "va": "PC 0x00669560",
+    "bytes": "280/280 B"
+  },
+  {
+    "time": "2026-12-08 00:56:18",
+    "user": "RRutherrfordd (Founder)",
+    "action": "VERIFIED",
+    "symbol": "sub_00668A10",
+    "va": "PC 0x00668A10",
+    "bytes": "80/80 B"
+  },
+  {
+    "time": "2026-12-08 00:56:17",
+    "user": "RRutherrfordd (Founder)",
+    "action": "VERIFIED",
+    "symbol": "sub_006689D0",
+    "va": "PC 0x006689D0",
+    "bytes": "56/56 B"
+  },
+  {
+    "time": "2026-12-08 00:56:12",
+    "user": "RRutherrfordd (Founder)",
+    "action": "VERIFIED",
+    "symbol": "pure3d::d3dContext::vfunc_122",
+    "va": "PC 0x0065AA00",
+    "bytes": "286/286 B"
+  },
+  {
+    "time": "2026-12-08 00:56:11",
+    "user": "RRutherrfordd (Founder)",
+    "action": "VERIFIED",
+    "symbol": "sub_0065A960",
+    "va": "PC 0x0065A960",
+    "bytes": "104/104 B"
+  },
+  {
+    "time": "2026-12-08 00:56:09",
+    "user": "RRutherrfordd (Founder)",
+    "action": "VERIFIED",
+    "symbol": "sub_0065A8C0",
+    "va": "PC 0x0065A8C0",
+    "bytes": "104/104 B"
+  },
+  {
+    "time": "2026-12-08 00:56:08",
+    "user": "RRutherrfordd (Founder)",
+    "action": "VERIFIED",
+    "symbol": "sub_0065A800",
+    "va": "PC 0x0065A800",
+    "bytes": "131/131 B"
+  },
+  {
+    "time": "2026-12-08 00:56:06",
+    "user": "RRutherrfordd (Founder)",
+    "action": "VERIFIED",
+    "symbol": "sub_0065A700",
+    "va": "PC 0x0065A700",
+    "bytes": "108/108 B"
+  },
+  {
+    "time": "2026-12-08 00:56:05",
+    "user": "RRutherrfordd (Founder)",
+    "action": "VERIFIED",
+    "symbol": "sub_0065A650",
+    "va": "PC 0x0065A650",
+    "bytes": "120/120 B"
+  },
+  {
+    "time": "2026-12-08 00:55:59",
+    "user": "RRutherrfordd (Founder)",
+    "action": "VERIFIED",
+    "symbol": "sub_0063F6C0",
+    "va": "PC 0x0063F6C0",
+    "bytes": "69/69 B"
+  },
+  {
+    "time": "2026-12-08 00:55:57",
+    "user": "RRutherrfordd (Founder)",
+    "action": "VERIFIED",
+    "symbol": "sub_0063D310",
+    "va": "PC 0x0063D310",
+    "bytes": "140/140 B"
+  },
+  {
+    "time": "2026-12-08 00:55:55",
+    "user": "RRutherrfordd (Founder)",
+    "action": "VERIFIED",
+    "symbol": "sub_00636DB0",
+    "va": "PC 0x00636DB0",
+    "bytes": "65/65 B"
+  },
+  {
+    "time": "2026-12-08 00:55:50",
+    "user": "RRutherrfordd (Founder)",
+    "action": "VERIFIED",
+    "symbol": "WheeledVehicleObject::vfunc_72",
+    "va": "PC 0x00633340",
+    "bytes": "120/120 B"
+  },
+  {
+    "time": "2026-12-08 00:55:48",
+    "user": "RRutherrfordd (Founder)",
+    "action": "VERIFIED",
+    "symbol": "MountedWeaponStateProp::vfunc_72",
+    "va": "PC 0x00610460",
+    "bytes": "63/63 B"
+  },
+  {
+    "time": "2026-12-08 00:55:44",
+    "user": "RRutherrfordd (Founder)",
+    "action": "VERIFIED",
+    "symbol": "sub_006088D0",
+    "va": "PC 0x006088D0",
+    "bytes": "28/28 B"
+  },
+  {
+    "time": "2026-12-08 00:55:40",
+    "user": "RRutherrfordd (Founder)",
+    "action": "VERIFIED",
+    "symbol": "sub_00603650",
+    "va": "PC 0x00603650",
+    "bytes": "238/238 B"
+  },
+  {
+    "time": "2026-12-08 00:55:37",
+    "user": "RRutherrfordd (Founder)",
+    "action": "VERIFIED",
+    "symbol": "sub_00602C50",
+    "va": "PC 0x00602C50",
+    "bytes": "64/64 B"
+  },
+  {
+    "time": "2026-12-08 00:55:36",
+    "user": "RRutherrfordd (Founder)",
+    "action": "VERIFIED",
+    "symbol": "sub_00602530",
+    "va": "PC 0x00602530",
+    "bytes": "60/60 B"
+  },
+  {
+    "time": "2026-12-08 00:55:32",
+    "user": "RRutherrfordd (Founder)",
+    "action": "VERIFIED",
+    "symbol": "sub_005FB920",
+    "va": "PC 0x005FB920",
+    "bytes": "84/84 B"
+  },
+  {
+    "time": "2026-12-08 00:55:31",
+    "user": "RRutherrfordd (Founder)",
+    "action": "VERIFIED",
+    "symbol": "sub_005FA3F0",
+    "va": "PC 0x005FA3F0",
+    "bytes": "98/98 B"
+  },
+  {
+    "time": "2026-12-08 00:55:29",
+    "user": "RRutherrfordd (Founder)",
+    "action": "VERIFIED",
+    "symbol": "GangSpawnObject::vfunc_42",
+    "va": "PC 0x005F9460",
+    "bytes": "100/100 B"
+  },
+  {
+    "time": "2026-12-08 00:55:20",
+    "user": "RRutherrfordd (Founder)",
+    "action": "VERIFIED",
+    "symbol": "sub_005EC7C0",
+    "va": "PC 0x005EC7C0",
+    "bytes": "61/61 B"
+  },
+  {
+    "time": "2026-12-08 00:55:18",
+    "user": "RRutherrfordd (Founder)",
+    "action": "VERIFIED",
+    "symbol": "InstanceObject::vfunc_04",
+    "va": "PC 0x005EAA30",
+    "bytes": "92/92 B"
+  },
+  {
+    "time": "2026-12-08 00:55:17",
+    "user": "RRutherrfordd (Founder)",
+    "action": "VERIFIED",
+    "symbol": "sub_005E49D0",
+    "va": "PC 0x005E49D0",
+    "bytes": "116/116 B"
+  },
+  {
+    "time": "2026-12-08 00:55:15",
+    "user": "RRutherrfordd (Founder)",
+    "action": "VERIFIED",
+    "symbol": "sub_005E4980",
+    "va": "PC 0x005E4980",
+    "bytes": "73/73 B"
+  },
+  {
+    "time": "2026-12-08 00:55:12",
+    "user": "RRutherrfordd (Founder)",
+    "action": "VERIFIED",
+    "symbol": "HUDColourFadeAnimation::vfunc_02",
+    "va": "PC 0x005DBD60",
+    "bytes": "123/123 B"
+  },
+  {
+    "time": "2026-12-08 00:55:06",
+    "user": "RRutherrfordd (Founder)",
+    "action": "VERIFIED",
+    "symbol": "sub_005D6C20",
+    "va": "PC 0x005D6C20",
+    "bytes": "117/117 B"
+  },
+  {
+    "time": "2026-12-08 00:55:04",
+    "user": "RRutherrfordd (Founder)",
+    "action": "VERIFIED",
+    "symbol": "sub_005D5770",
+    "va": "PC 0x005D5770",
+    "bytes": "268/268 B"
+  },
+  {
+    "time": "2026-12-08 00:55:01",
+    "user": "RRutherrfordd (Founder)",
+    "action": "VERIFIED",
+    "symbol": "sub_005D4190",
+    "va": "PC 0x005D4190",
+    "bytes": "79/79 B"
+  },
+  {
+    "time": "2026-12-08 00:55:00",
+    "user": "RRutherrfordd (Founder)",
+    "action": "VERIFIED",
+    "symbol": "sub_005D4140",
+    "va": "PC 0x005D4140",
+    "bytes": "79/79 B"
+  },
+  {
+    "time": "2026-12-08 00:54:55",
+    "user": "RRutherrfordd (Founder)",
+    "action": "VERIFIED",
+    "symbol": "sub_005C7600",
+    "va": "PC 0x005C7600",
+    "bytes": "318/318 B"
+  },
+  {
+    "time": "2026-12-08 00:54:53",
+    "user": "RRutherrfordd (Founder)",
+    "action": "VERIFIED",
+    "symbol": "1 look-alike(s) of HUDNPCHealthMeter::vfunc_52",
+    "va": "PC 0x005C7460",
+    "bytes": "same code, own addresses"
+  },
+  {
+    "time": "2026-12-08 00:54:53",
+    "user": "RRutherrfordd (Founder)",
+    "action": "VERIFIED",
+    "symbol": "HUDNPCHealthMeter::vfunc_52",
+    "va": "PC 0x005C7460",
+    "bytes": "54/54 B"
+  },
+  {
+    "time": "2026-12-08 00:54:51",
+    "user": "RRutherrfordd (Founder)",
+    "action": "VERIFIED",
+    "symbol": "GenericMenuClient::vfunc_09",
+    "va": "PC 0x005C5140",
+    "bytes": "71/71 B"
+  },
+  {
+    "time": "2026-12-08 00:54:47",
+    "user": "RRutherrfordd (Founder)",
+    "action": "VERIFIED",
+    "symbol": "HUDDebugInfo::vfunc_54",
+    "va": "PC 0x005C32E0",
+    "bytes": "82/82 B"
+  },
+  {
+    "time": "2026-12-08 00:54:40",
+    "user": "RRutherrfordd (Founder)",
+    "action": "VERIFIED",
+    "symbol": "sub_005B95F0",
+    "va": "PC 0x005B95F0",
+    "bytes": "176/176 B"
+  },
+  {
+    "time": "2026-12-08 00:54:38",
+    "user": "RRutherrfordd (Founder)",
+    "action": "VERIFIED",
+    "symbol": "sub_005B7830",
+    "va": "PC 0x005B7830",
+    "bytes": "85/85 B"
+  },
+  {
+    "time": "2026-12-08 00:54:37",
+    "user": "RRutherrfordd (Founder)",
+    "action": "VERIFIED",
+    "symbol": "sub_005B6E90",
+    "va": "PC 0x005B6E90",
+    "bytes": "82/82 B"
+  },
+  {
+    "time": "2026-12-08 00:54:35",
+    "user": "RRutherrfordd (Founder)",
+    "action": "VERIFIED",
+    "symbol": "MissionFailHUD::vfunc_00",
+    "va": "PC 0x005AF860",
+    "bytes": "114/114 B"
+  },
+  {
+    "time": "2026-12-08 00:54:34",
+    "user": "RRutherrfordd (Founder)",
+    "action": "VERIFIED",
+    "symbol": "sub_005AEF60",
+    "va": "PC 0x005AEF60",
+    "bytes": "94/94 B"
+  },
+  {
+    "time": "2026-12-08 00:54:32",
+    "user": "RRutherrfordd (Founder)",
+    "action": "VERIFIED",
+    "symbol": "sub_005ADF40",
+    "va": "PC 0x005ADF40",
+    "bytes": "52/52 B"
+  },
+  {
+    "time": "2026-12-08 00:54:30",
+    "user": "RRutherrfordd (Founder)",
+    "action": "VERIFIED",
+    "symbol": "sub_005ACE90",
+    "va": "PC 0x005ACE90",
+    "bytes": "119/119 B"
+  },
+  {
+    "time": "2026-12-08 00:54:27",
+    "user": "RRutherrfordd (Founder)",
+    "action": "VERIFIED",
+    "symbol": "sub_005A6C90",
+    "va": "PC 0x005A6C90",
+    "bytes": "66/66 B"
+  },
+  {
+    "time": "2026-12-08 00:54:24",
+    "user": "RRutherrfordd (Founder)",
+    "action": "VERIFIED",
+    "symbol": "sub_005928B0",
+    "va": "PC 0x005928B0",
+    "bytes": "123/123 B"
+  },
+  {
+    "time": "2026-12-08 00:54:21",
+    "user": "RRutherrfordd (Founder)",
+    "action": "VERIFIED",
+    "symbol": "NISVehicleAnimationAction::vfunc_00",
+    "va": "PC 0x00590F70",
+    "bytes": "137/137 B"
+  },
+  {
+    "time": "2026-12-08 00:54:18",
+    "user": "RRutherrfordd (Founder)",
+    "action": "VERIFIED",
+    "symbol": "sub_005859A0",
+    "va": "PC 0x005859A0",
+    "bytes": "128/128 B"
+  },
+  {
+    "time": "2026-12-08 00:54:17",
+    "user": "RRutherrfordd (Founder)",
+    "action": "VERIFIED",
+    "symbol": "sub_0057BE80",
+    "va": "PC 0x0057BE80",
+    "bytes": "314/314 B"
+  },
+  {
+    "time": "2026-12-08 00:54:16",
+    "user": "RRutherrfordd (Founder)",
+    "action": "VERIFIED",
+    "symbol": "sub_00577E10",
+    "va": "PC 0x00577E10",
+    "bytes": "62/62 B"
+  },
+  {
+    "time": "2026-12-08 00:54:14",
+    "user": "RRutherrfordd (Founder)",
+    "action": "VERIFIED",
+    "symbol": "sub_00577DC0",
+    "va": "PC 0x00577DC0",
+    "bytes": "69/69 B"
+  },
+  {
+    "time": "2026-12-08 00:54:11",
+    "user": "RRutherrfordd (Founder)",
+    "action": "VERIFIED",
+    "symbol": "sub_00574990",
+    "va": "PC 0x00574990",
+    "bytes": "52/52 B"
+  },
+  {
+    "time": "2026-12-08 00:54:08",
+    "user": "RRutherrfordd (Founder)",
+    "action": "VERIFIED",
+    "symbol": "sub_00571670",
+    "va": "PC 0x00571670",
+    "bytes": "156/156 B"
+  },
+  {
+    "time": "2026-12-08 00:54:05",
+    "user": "RRutherrfordd (Founder)",
+    "action": "VERIFIED",
+    "symbol": "GenericCharacterCamera::vfunc_39",
+    "va": "PC 0x005656B0",
+    "bytes": "174/174 B"
+  },
+  {
+    "time": "2026-12-08 00:54:04",
+    "user": "RRutherrfordd (Founder)",
+    "action": "VERIFIED",
+    "symbol": "sub_0055BEB0",
+    "va": "PC 0x0055BEB0",
+    "bytes": "82/82 B"
+  },
+  {
+    "time": "2026-12-08 00:54:01",
+    "user": "RRutherrfordd (Founder)",
+    "action": "VERIFIED",
+    "symbol": "sub_00559540",
+    "va": "PC 0x00559540",
+    "bytes": "31/31 B"
+  },
+  {
+    "time": "2026-12-08 00:53:59",
+    "user": "RRutherrfordd (Founder)",
+    "action": "VERIFIED",
+    "symbol": "CarAITask_Enemy::vfunc_34",
+    "va": "PC 0x00555240",
+    "bytes": "70/70 B"
+  },
+  {
+    "time": "2026-12-08 00:53:56",
+    "user": "RRutherrfordd (Founder)",
+    "action": "VERIFIED",
+    "symbol": "AICommandMods::Mod_RequestVocal::vfunc_01",
+    "va": "PC 0x00543F10",
+    "bytes": "39/39 B"
+  },
+  {
+    "time": "2026-12-08 00:53:52",
+    "user": "RRutherrfordd (Founder)",
+    "action": "VERIFIED",
+    "symbol": "AICommands::Cmd_Engage::vfunc_01",
+    "va": "PC 0x0053C8B0",
+    "bytes": "174/174 B"
+  },
+  {
+    "time": "2026-12-08 00:53:47",
+    "user": "RRutherrfordd (Founder)",
+    "action": "VERIFIED",
+    "symbol": "AITask_RunToAssistCorpse::vfunc_49",
+    "va": "PC 0x00531440",
+    "bytes": "103/103 B"
+  },
+  {
+    "time": "2026-12-08 00:53:40",
+    "user": "RRutherrfordd (Founder)",
+    "action": "VERIFIED",
+    "symbol": "sub_0051F490",
+    "va": "PC 0x0051F490",
+    "bytes": "72/72 B"
+  },
+  {
+    "time": "2026-12-08 00:53:38",
+    "user": "RRutherrfordd (Founder)",
+    "action": "VERIFIED",
+    "symbol": "sub_0051D720",
+    "va": "PC 0x0051D720",
+    "bytes": "85/85 B"
+  },
+  {
+    "time": "2026-12-08 00:53:37",
+    "user": "RRutherrfordd (Founder)",
+    "action": "VERIFIED",
+    "symbol": "sub_0051A620",
+    "va": "PC 0x0051A620",
+    "bytes": "35/35 B"
+  },
+  {
+    "time": "2026-12-08 00:53:35",
+    "user": "RRutherrfordd (Founder)",
+    "action": "VERIFIED",
+    "symbol": "sub_0051A5F0",
+    "va": "PC 0x0051A5F0",
+    "bytes": "35/35 B"
+  },
+  {
+    "time": "2026-12-08 00:53:32",
+    "user": "RRutherrfordd (Founder)",
+    "action": "VERIFIED",
+    "symbol": "sub_0050C610",
+    "va": "PC 0x0050C610",
+    "bytes": "67/67 B"
+  },
+  {
+    "time": "2026-12-08 00:53:27",
+    "user": "RRutherrfordd (Founder)",
+    "action": "VERIFIED",
+    "symbol": "sub_0050B3F0",
+    "va": "PC 0x0050B3F0",
+    "bytes": "63/63 B"
+  },
+  {
+    "time": "2026-12-08 00:53:25",
+    "user": "RRutherrfordd (Founder)",
+    "action": "VERIFIED",
+    "symbol": "sub_0050B3B0",
+    "va": "PC 0x0050B3B0",
+    "bytes": "59/59 B"
+  },
+  {
+    "time": "2026-12-08 00:53:24",
+    "user": "RRutherrfordd (Founder)",
+    "action": "VERIFIED",
+    "symbol": "sub_00509E10",
+    "va": "PC 0x00509E10",
+    "bytes": "40/40 B"
+  },
+  {
+    "time": "2026-12-08 00:53:20",
+    "user": "RRutherrfordd (Founder)",
+    "action": "VERIFIED",
+    "symbol": "sub_004F6840",
+    "va": "PC 0x004F6840",
+    "bytes": "62/62 B"
+  },
+  {
+    "time": "2026-12-08 00:53:19",
+    "user": "RRutherrfordd (Founder)",
+    "action": "VERIFIED",
+    "symbol": "sub_004F6450",
+    "va": "PC 0x004F6450",
+    "bytes": "132/132 B"
+  },
+  {
+    "time": "2026-12-08 00:53:17",
+    "user": "RRutherrfordd (Founder)",
+    "action": "VERIFIED",
+    "symbol": "sub_004F63E0",
+    "va": "PC 0x004F63E0",
+    "bytes": "106/106 B"
+  },
+  {
+    "time": "2026-12-08 00:53:15",
+    "user": "RRutherrfordd (Founder)",
+    "action": "VERIFIED",
+    "symbol": "sub_004F6320",
+    "va": "PC 0x004F6320",
+    "bytes": "82/82 B"
+  },
+  {
+    "time": "2026-12-08 00:53:10",
+    "user": "RRutherrfordd (Founder)",
+    "action": "VERIFIED",
+    "symbol": "TutorialPresentationState::vfunc_10",
+    "va": "PC 0x004F3580",
+    "bytes": "100/100 B"
+  },
+  {
+    "time": "2026-12-08 00:53:09",
+    "user": "RRutherrfordd (Founder)",
+    "action": "VERIFIED",
+    "symbol": "sub_004F1D20",
+    "va": "PC 0x004F1D20",
+    "bytes": "64/64 B"
+  },
+  {
+    "time": "2026-12-08 00:53:07",
+    "user": "RRutherrfordd (Founder)",
+    "action": "VERIFIED",
+    "symbol": "sub_004F0310",
+    "va": "PC 0x004F0310",
+    "bytes": "63/63 B"
+  },
+  {
+    "time": "2026-12-08 00:53:06",
+    "user": "RRutherrfordd (Founder)",
+    "action": "VERIFIED",
+    "symbol": "sub_004F02D0",
+    "va": "PC 0x004F02D0",
+    "bytes": "63/63 B"
+  },
+  {
+    "time": "2026-12-08 00:53:01",
+    "user": "RRutherrfordd (Founder)",
+    "action": "VERIFIED",
+    "symbol": "sub_004EAE80",
+    "va": "PC 0x004EAE80",
+    "bytes": "224/224 B"
+  },
+  {
+    "time": "2026-12-08 00:53:00",
+    "user": "RRutherrfordd (Founder)",
+    "action": "VERIFIED",
+    "symbol": "sub_004EA3C0",
+    "va": "PC 0x004EA3C0",
+    "bytes": "92/92 B"
+  },
+  {
+    "time": "2026-12-08 00:52:58",
+    "user": "RRutherrfordd (Founder)",
+    "action": "VERIFIED",
+    "symbol": "sub_004EA360",
+    "va": "PC 0x004EA360",
+    "bytes": "86/86 B"
+  },
+  {
+    "time": "2026-12-08 00:52:53",
+    "user": "RRutherrfordd (Founder)",
+    "action": "VERIFIED",
+    "symbol": "sub_004DD7D0",
+    "va": "PC 0x004DD7D0",
+    "bytes": "89/89 B"
+  },
+  {
+    "time": "2026-12-08 00:52:51",
+    "user": "RRutherrfordd (Founder)",
+    "action": "VERIFIED",
+    "symbol": "sub_004DAB60",
+    "va": "PC 0x004DAB60",
+    "bytes": "50/50 B"
+  },
+  {
+    "time": "2026-12-08 00:52:41",
+    "user": "RRutherrfordd (Founder)",
+    "action": "VERIFIED",
+    "symbol": "sub_004D0AC0",
+    "va": "PC 0x004D0AC0",
+    "bytes": "68/68 B"
+  },
+  {
+    "time": "2026-12-08 00:52:37",
+    "user": "RRutherrfordd (Founder)",
+    "action": "VERIFIED",
+    "symbol": "sub_004CD870",
+    "va": "PC 0x004CD870",
+    "bytes": "70/70 B"
+  },
+  {
     "time": "2026-12-07 02:35:47",
     "user": "RRutherrfordd (Founder)",
     "action": "VERIFIED",
@@ -1020,949 +1980,5 @@
     "symbol": "sub_0040FF34",
     "va": "PC 0x0040FF34",
     "bytes": "2/6 B"
-  },
-  {
-    "time": "2026-12-06 05:42:04",
-    "user": "RRutherrfordd (Founder)",
-    "action": "PARTIAL",
-    "symbol": "sub_00436E80",
-    "va": "PC 0x00436E80",
-    "bytes": "11/238 B"
-  },
-  {
-    "time": "2026-12-06 02:19:27",
-    "user": "RRutherrfordd (Founder)",
-    "action": "VERIFIED",
-    "symbol": "audio::HalRsdFileStream::vfunc_05",
-    "va": "0x002D6400",
-    "bytes": "65/65 B"
-  },
-  {
-    "time": "2026-12-06 02:19:25",
-    "user": "RRutherrfordd (Founder)",
-    "action": "VERIFIED",
-    "symbol": "sub_002D08D0",
-    "va": "0x002D08D0",
-    "bytes": "91/91 B"
-  },
-  {
-    "time": "2026-12-06 02:19:24",
-    "user": "RRutherrfordd (Founder)",
-    "action": "VERIFIED",
-    "symbol": "sub_002A4590",
-    "va": "0x002A4590",
-    "bytes": "20/20 B"
-  },
-  {
-    "time": "2026-12-06 02:19:23",
-    "user": "RRutherrfordd (Founder)",
-    "action": "VERIFIED",
-    "symbol": "2 look-alike(s) of sub_00245270",
-    "va": "0x00245270",
-    "bytes": "same code, own addresses"
-  },
-  {
-    "time": "2026-12-06 02:19:22",
-    "user": "RRutherrfordd (Founder)",
-    "action": "VERIFIED",
-    "symbol": "sub_00245270",
-    "va": "0x00245270",
-    "bytes": "129/129 B"
-  },
-  {
-    "time": "2026-12-06 02:19:21",
-    "user": "RRutherrfordd (Founder)",
-    "action": "VERIFIED",
-    "symbol": "sub_0022D810",
-    "va": "0x0022D810",
-    "bytes": "62/62 B"
-  },
-  {
-    "time": "2026-12-06 02:19:19",
-    "user": "RRutherrfordd (Founder)",
-    "action": "VERIFIED",
-    "symbol": "sub_002266D0",
-    "va": "0x002266D0",
-    "bytes": "223/223 B"
-  },
-  {
-    "time": "2026-12-06 02:19:18",
-    "user": "RRutherrfordd (Founder)",
-    "action": "VERIFIED",
-    "symbol": "sub_00223C20",
-    "va": "0x00223C20",
-    "bytes": "144/144 B"
-  },
-  {
-    "time": "2026-12-06 02:19:17",
-    "user": "RRutherrfordd (Founder)",
-    "action": "VERIFIED",
-    "symbol": "sub_0021FFB0",
-    "va": "0x0021FFB0",
-    "bytes": "60/60 B"
-  },
-  {
-    "time": "2026-12-06 02:19:16",
-    "user": "RRutherrfordd (Founder)",
-    "action": "VERIFIED",
-    "symbol": "1 look-alike(s) of sub_0021FB80",
-    "va": "0x0021FB80",
-    "bytes": "same code, own addresses"
-  },
-  {
-    "time": "2026-12-06 02:19:15",
-    "user": "RRutherrfordd (Founder)",
-    "action": "VERIFIED",
-    "symbol": "sub_0021FB80",
-    "va": "0x0021FB80",
-    "bytes": "65/65 B"
-  },
-  {
-    "time": "2026-12-06 02:19:14",
-    "user": "RRutherrfordd (Founder)",
-    "action": "VERIFIED",
-    "symbol": "1 look-alike(s) of sub_001C0CD0",
-    "va": "0x001C0CD0",
-    "bytes": "same code, own addresses"
-  },
-  {
-    "time": "2026-12-06 02:19:13",
-    "user": "RRutherrfordd (Founder)",
-    "action": "VERIFIED",
-    "symbol": "sub_001C0CD0",
-    "va": "0x001C0CD0",
-    "bytes": "163/163 B"
-  },
-  {
-    "time": "2026-12-06 02:19:11",
-    "user": "RRutherrfordd (Founder)",
-    "action": "VERIFIED",
-    "symbol": "EmpireHUD::vfunc_45",
-    "va": "0x001B34F0",
-    "bytes": "174/174 B"
-  },
-  {
-    "time": "2026-12-06 02:19:10",
-    "user": "RRutherrfordd (Founder)",
-    "action": "VERIFIED",
-    "symbol": "sub_00199E00",
-    "va": "0x00199E00",
-    "bytes": "320/320 B"
-  },
-  {
-    "time": "2026-12-06 02:19:09",
-    "user": "RRutherrfordd (Founder)",
-    "action": "VERIFIED",
-    "symbol": "1 look-alike(s) of HUDHeatMeter::vfunc_44",
-    "va": "0x00199700",
-    "bytes": "same code, own addresses"
-  },
-  {
-    "time": "2026-12-06 02:19:08",
-    "user": "RRutherrfordd (Founder)",
-    "action": "VERIFIED",
-    "symbol": "HUDHeatMeter::vfunc_44",
-    "va": "0x00199700",
-    "bytes": "50/50 B"
-  },
-  {
-    "time": "2026-12-06 02:19:07",
-    "user": "RRutherrfordd (Founder)",
-    "action": "VERIFIED",
-    "symbol": "FightBettingHUD::vfunc_01",
-    "va": "0x0018CA50",
-    "bytes": "259/259 B"
-  },
-  {
-    "time": "2026-12-06 02:19:06",
-    "user": "RRutherrfordd (Founder)",
-    "action": "VERIFIED",
-    "symbol": "1 look-alike(s) of AICommandMods::Mod_VehicleStateFlee::vfunc_01",
-    "va": "0x00134EB0",
-    "bytes": "same code, own addresses"
-  },
-  {
-    "time": "2026-12-06 02:19:05",
-    "user": "RRutherrfordd (Founder)",
-    "action": "VERIFIED",
-    "symbol": "GenericCharacterCamera::vfunc_39",
-    "va": "0x00155DA0",
-    "bytes": "175/175 B"
-  },
-  {
-    "time": "2026-12-06 02:19:04",
-    "user": "RRutherrfordd (Founder)",
-    "action": "VERIFIED",
-    "symbol": "1 look-alike(s) of sub_000F0D70",
-    "va": "0x000F0D70",
-    "bytes": "same code, own addresses"
-  },
-  {
-    "time": "2026-12-06 02:19:04",
-    "user": "RRutherrfordd (Founder)",
-    "action": "VERIFIED",
-    "symbol": "1 look-alike(s) of sub_00064410",
-    "va": "0x00064410",
-    "bytes": "same code, own addresses"
-  },
-  {
-    "time": "2026-12-06 02:19:03",
-    "user": "RRutherrfordd (Founder)",
-    "action": "VERIFIED",
-    "symbol": "27 look-alike(s) of sub_0071A320",
-    "va": "PC 0x0071A320",
-    "bytes": "same code, own addresses"
-  },
-  {
-    "time": "2026-12-06 02:19:03",
-    "user": "RRutherrfordd (Founder)",
-    "action": "VERIFIED",
-    "symbol": "AICommandMods::Mod_VehicleStateFlee::vfunc_01",
-    "va": "0x00134EB0",
-    "bytes": "38/38 B"
-  },
-  {
-    "time": "2026-12-06 02:19:01",
-    "user": "RRutherrfordd (Founder)",
-    "action": "VERIFIED",
-    "symbol": "sub_000F0D70",
-    "va": "0x000F0D70",
-    "bytes": "70/70 B"
-  },
-  {
-    "time": "2026-12-06 02:18:59",
-    "user": "RRutherrfordd (Founder)",
-    "action": "VERIFIED",
-    "symbol": "sub_00064410",
-    "va": "0x00064410",
-    "bytes": "36/36 B"
-  },
-  {
-    "time": "2026-12-06 02:18:57",
-    "user": "RRutherrfordd (Founder)",
-    "action": "VERIFIED",
-    "symbol": "sub_00054840",
-    "va": "0x00054840",
-    "bytes": "64/64 B"
-  },
-  {
-    "time": "2026-12-06 02:18:54",
-    "user": "RRutherrfordd (Founder)",
-    "action": "VERIFIED",
-    "symbol": "sub_0004A510",
-    "va": "0x0004A510",
-    "bytes": "97/97 B"
-  },
-  {
-    "time": "2026-12-06 02:18:50",
-    "user": "RRutherrfordd (Founder)",
-    "action": "VERIFIED",
-    "symbol": "sub_0071A320",
-    "va": "PC 0x0071A320",
-    "bytes": "32/32 B"
-  },
-  {
-    "time": "2026-12-06 02:09:12",
-    "user": "RRutherrfordd (Founder)",
-    "action": "NAMED",
-    "symbol": "ApplyDefaultDeviceStates",
-    "va": "PC 0x0067F200",
-    "bytes": "sub_0067F200"
-  },
-  {
-    "time": "2026-12-06 02:08:13",
-    "user": "RRutherrfordd (Founder)",
-    "action": "VERIFIED",
-    "symbol": "sub_0067F200",
-    "va": "PC 0x0067F200",
-    "bytes": "129/129 B"
-  },
-  {
-    "time": "2026-12-06 02:06:40",
-    "user": "RRutherrfordd (Founder)",
-    "action": "REVISED",
-    "symbol": "sub_00611130",
-    "va": "PC 0x00611130"
-  },
-  {
-    "time": "2026-12-06 02:04:26",
-    "user": "RRutherrfordd (Founder)",
-    "action": "VERIFIED",
-    "symbol": "sub_00611130",
-    "va": "PC 0x00611130",
-    "bytes": "95/95 B"
-  },
-  {
-    "time": "2026-12-06 02:01:43",
-    "user": "RRutherrfordd (Founder)",
-    "action": "VERIFIED",
-    "symbol": "sub_0060C690",
-    "va": "PC 0x0060C690",
-    "bytes": "192/192 B"
-  },
-  {
-    "time": "2026-12-06 01:58:39",
-    "user": "RRutherrfordd (Founder)",
-    "action": "NAMED",
-    "symbol": "RegisterPoiScriptClass",
-    "va": "PC 0x005F0350",
-    "bytes": "sub_005F0350"
-  },
-  {
-    "time": "2026-12-06 01:57:27",
-    "user": "RRutherrfordd (Founder)",
-    "action": "VERIFIED",
-    "symbol": "sub_005F0350",
-    "va": "PC 0x005F0350",
-    "bytes": "273/273 B"
-  },
-  {
-    "time": "2026-12-06 01:55:31",
-    "user": "RRutherrfordd (Founder)",
-    "action": "REVISED",
-    "symbol": "sub_005EAD80",
-    "va": "PC 0x005EAD80"
-  },
-  {
-    "time": "2026-12-06 01:53:22",
-    "user": "RRutherrfordd (Founder)",
-    "action": "VERIFIED",
-    "symbol": "sub_005EAD80",
-    "va": "PC 0x005EAD80",
-    "bytes": "103/103 B"
-  },
-  {
-    "time": "2026-12-06 01:49:33",
-    "user": "RRutherrfordd (Founder)",
-    "action": "NAMED",
-    "symbol": "RegisterMissionScriptMembers",
-    "va": "PC 0x005DFC60",
-    "bytes": "sub_005DFC60"
-  },
-  {
-    "time": "2026-12-06 01:48:20",
-    "user": "RRutherrfordd (Founder)",
-    "action": "VERIFIED",
-    "symbol": "sub_005DFC60",
-    "va": "PC 0x005DFC60",
-    "bytes": "309/309 B"
-  },
-  {
-    "time": "2026-12-06 01:46:33",
-    "user": "RRutherrfordd (Founder)",
-    "action": "REVISED",
-    "symbol": "HUDNPCHealthMeter::vfunc_59",
-    "va": "PC 0x005C72B0"
-  },
-  {
-    "time": "2026-12-06 01:45:05",
-    "user": "RRutherrfordd (Founder)",
-    "action": "NAMED",
-    "symbol": "HUDNPCHealthMeter::CreateMeterObject",
-    "va": "PC 0x005C72B0",
-    "bytes": "HUDNPCHealthMeter::vfunc_59"
-  },
-  {
-    "time": "2026-12-06 01:43:41",
-    "user": "RRutherrfordd (Founder)",
-    "action": "VERIFIED",
-    "symbol": "HUDNPCHealthMeter::vfunc_59",
-    "va": "PC 0x005C72B0",
-    "bytes": "249/249 B"
-  },
-  {
-    "time": "2026-12-06 01:40:01",
-    "user": "RRutherrfordd (Founder)",
-    "action": "VERIFIED",
-    "symbol": "sub_005BEC20",
-    "va": "PC 0x005BEC20",
-    "bytes": "146/146 B"
-  },
-  {
-    "time": "2026-12-06 01:38:02",
-    "user": "RRutherrfordd (Founder)",
-    "action": "REVISED",
-    "symbol": "sub_005BE640",
-    "va": "PC 0x005BE640"
-  },
-  {
-    "time": "2026-12-06 01:36:18",
-    "user": "RRutherrfordd (Founder)",
-    "action": "VERIFIED",
-    "symbol": "sub_005BE640",
-    "va": "PC 0x005BE640",
-    "bytes": "140/140 B"
-  },
-  {
-    "time": "2026-12-06 01:34:47",
-    "user": "RRutherrfordd (Founder)",
-    "action": "REVISED",
-    "symbol": "MissionFailHUD::vfunc_44",
-    "va": "PC 0x005AFCC0"
-  },
-  {
-    "time": "2026-12-06 01:31:07",
-    "user": "RRutherrfordd (Founder)",
-    "action": "VERIFIED",
-    "symbol": "MissionFailHUD::vfunc_44",
-    "va": "PC 0x005AFCC0",
-    "bytes": "252/252 B"
-  },
-  {
-    "time": "2026-12-06 01:29:22",
-    "user": "RRutherrfordd (Founder)",
-    "action": "VERIFIED",
-    "symbol": "sub_005A9000",
-    "va": "PC 0x005A9000",
-    "bytes": "123/123 B"
-  },
-  {
-    "time": "2026-12-06 01:27:01",
-    "user": "RRutherrfordd (Founder)",
-    "action": "NAMED",
-    "symbol": "CompareHandTotalsAndSetResult",
-    "va": "PC 0x0059CDD0",
-    "bytes": "sub_0059CDD0"
-  },
-  {
-    "time": "2026-12-06 01:26:09",
-    "user": "RRutherrfordd (Founder)",
-    "action": "VERIFIED",
-    "symbol": "sub_0059CDD0",
-    "va": "PC 0x0059CDD0",
-    "bytes": "95/95 B"
-  },
-  {
-    "time": "2026-12-06 01:23:17",
-    "user": "RRutherrfordd (Founder)",
-    "action": "NAMED",
-    "symbol": "CreateCallbackOnFirstCall",
-    "va": "PC 0x0059B6F0",
-    "bytes": "sub_0059B6F0"
-  },
-  {
-    "time": "2026-12-06 01:22:15",
-    "user": "RRutherrfordd (Founder)",
-    "action": "VERIFIED",
-    "symbol": "sub_0059B6F0",
-    "va": "PC 0x0059B6F0",
-    "bytes": "146/146 B"
-  },
-  {
-    "time": "2026-12-06 01:19:47",
-    "user": "RRutherrfordd (Founder)",
-    "action": "NAMED",
-    "symbol": "CreateCallbackOnZeroCount",
-    "va": "PC 0x0059A1F0",
-    "bytes": "sub_0059A1F0"
-  },
-  {
-    "time": "2026-12-06 01:18:51",
-    "user": "RRutherrfordd (Founder)",
-    "action": "VERIFIED",
-    "symbol": "sub_0059A1F0",
-    "va": "PC 0x0059A1F0",
-    "bytes": "146/146 B"
-  },
-  {
-    "time": "2026-12-06 01:15:43",
-    "user": "RRutherrfordd (Founder)",
-    "action": "VERIFIED",
-    "symbol": "sub_0058B5E0",
-    "va": "PC 0x0058B5E0",
-    "bytes": "164/164 B"
-  },
-  {
-    "time": "2026-12-06 01:12:59",
-    "user": "RRutherrfordd (Founder)",
-    "action": "NAMED",
-    "symbol": "RegisterScriptCallbacksAndFields",
-    "va": "PC 0x0058A110",
-    "bytes": "sub_0058A110"
-  },
-  {
-    "time": "2026-12-06 01:12:01",
-    "user": "RRutherrfordd (Founder)",
-    "action": "VERIFIED",
-    "symbol": "sub_0058A110",
-    "va": "PC 0x0058A110",
-    "bytes": "225/225 B"
-  },
-  {
-    "time": "2026-12-06 01:08:56",
-    "user": "RRutherrfordd (Founder)",
-    "action": "NAMED",
-    "symbol": "RegisterScriptFields",
-    "va": "PC 0x00589FB0",
-    "bytes": "sub_00589FB0"
-  },
-  {
-    "time": "2026-12-06 01:07:57",
-    "user": "RRutherrfordd (Founder)",
-    "action": "VERIFIED",
-    "symbol": "sub_00589FB0",
-    "va": "PC 0x00589FB0",
-    "bytes": "350/350 B"
-  },
-  {
-    "time": "2026-12-06 01:05:52",
-    "user": "RRutherrfordd (Founder)",
-    "action": "REVISED",
-    "symbol": "CivilianInterior::vfunc_13",
-    "va": "PC 0x0057D790"
-  },
-  {
-    "time": "2026-12-06 01:04:18",
-    "user": "RRutherrfordd (Founder)",
-    "action": "VERIFIED",
-    "symbol": "CivilianInterior::vfunc_13",
-    "va": "PC 0x0057D790",
-    "bytes": "117/117 B"
-  },
-  {
-    "time": "2026-12-06 01:00:56",
-    "user": "RRutherrfordd (Founder)",
-    "action": "VERIFIED",
-    "symbol": "sub_0056F5C0",
-    "va": "PC 0x0056F5C0",
-    "bytes": "137/137 B"
-  },
-  {
-    "time": "2026-12-06 00:59:21",
-    "user": "RRutherrfordd (Founder)",
-    "action": "REVISED",
-    "symbol": "sub_00518E90",
-    "va": "PC 0x00518E90"
-  },
-  {
-    "time": "2026-12-06 00:57:55",
-    "user": "RRutherrfordd (Founder)",
-    "action": "VERIFIED",
-    "symbol": "sub_00518E90",
-    "va": "PC 0x00518E90",
-    "bytes": "109/109 B"
-  },
-  {
-    "time": "2026-12-06 00:56:15",
-    "user": "RRutherrfordd (Founder)",
-    "action": "REVISED",
-    "symbol": "AITask_SharkInteractWithSwimmer::vfunc_49",
-    "va": "PC 0x00512E00"
-  },
-  {
-    "time": "2026-12-06 00:54:27",
-    "user": "RRutherrfordd (Founder)",
-    "action": "VERIFIED",
-    "symbol": "AITask_SharkInteractWithSwimmer::vfunc_49",
-    "va": "PC 0x00512E00",
-    "bytes": "168/168 B"
-  },
-  {
-    "time": "2026-12-06 00:52:18",
-    "user": "RRutherrfordd (Founder)",
-    "action": "NAMED",
-    "symbol": "Class_00512D50::ForwardCachedLookupPair",
-    "va": "PC 0x00512D50",
-    "bytes": "sub_00512D50"
-  },
-  {
-    "time": "2026-12-06 00:50:59",
-    "user": "RRutherrfordd (Founder)",
-    "action": "VERIFIED",
-    "symbol": "sub_00512D50",
-    "va": "PC 0x00512D50",
-    "bytes": "168/168 B"
-  },
-  {
-    "time": "2026-12-06 00:47:30",
-    "user": "RRutherrfordd (Founder)",
-    "action": "VERIFIED",
-    "symbol": "AITask_ReactToStaggeredStim::vfunc_39",
-    "va": "PC 0x00512440",
-    "bytes": "122/122 B"
-  },
-  {
-    "time": "2026-12-06 00:43:42",
-    "user": "RRutherrfordd (Founder)",
-    "action": "NAMED",
-    "symbol": "Class_sub_004F0780::Class_sub_004F0780",
-    "va": "PC 0x004F0780",
-    "bytes": "sub_004F0780"
-  },
-  {
-    "time": "2026-12-06 00:42:31",
-    "user": "RRutherrfordd (Founder)",
-    "action": "VERIFIED",
-    "symbol": "sub_004F0780",
-    "va": "PC 0x004F0780",
-    "bytes": "115/115 B"
-  },
-  {
-    "time": "2026-12-06 00:37:55",
-    "user": "RRutherrfordd (Founder)",
-    "action": "NAMED",
-    "symbol": "IsNonEmptyNonExcludedName",
-    "va": "PC 0x004C05C0",
-    "bytes": "sub_004C05C0"
-  },
-  {
-    "time": "2026-12-06 00:37:10",
-    "user": "RRutherrfordd (Founder)",
-    "action": "VERIFIED",
-    "symbol": "sub_004C05C0",
-    "va": "PC 0x004C05C0",
-    "bytes": "80/80 B"
-  },
-  {
-    "time": "2026-12-06 00:35:19",
-    "user": "RRutherrfordd (Founder)",
-    "action": "REVISED",
-    "symbol": "sub_004BBC50",
-    "va": "PC 0x004BBC50"
-  },
-  {
-    "time": "2026-12-06 00:33:03",
-    "user": "RRutherrfordd (Founder)",
-    "action": "NAMED",
-    "symbol": "SubtitleManager_LocalisedDialogueEvent",
-    "va": "PC 0x004BBC50",
-    "bytes": "sub_004BBC50"
-  },
-  {
-    "time": "2026-12-06 00:32:05",
-    "user": "RRutherrfordd (Founder)",
-    "action": "VERIFIED",
-    "symbol": "sub_004BBC50",
-    "va": "PC 0x004BBC50",
-    "bytes": "224/224 B"
-  },
-  {
-    "time": "2026-12-06 00:30:13",
-    "user": "RRutherrfordd (Founder)",
-    "action": "REVISED",
-    "symbol": "sub_004B81A0",
-    "va": "PC 0x004B81A0"
-  },
-  {
-    "time": "2026-12-06 00:28:04",
-    "user": "RRutherrfordd (Founder)",
-    "action": "NAMED",
-    "symbol": "CreateAndAppendToList",
-    "va": "PC 0x004B81A0",
-    "bytes": "sub_004B81A0"
-  },
-  {
-    "time": "2026-12-06 00:26:46",
-    "user": "RRutherrfordd (Founder)",
-    "action": "VERIFIED",
-    "symbol": "sub_004B81A0",
-    "va": "PC 0x004B81A0",
-    "bytes": "107/107 B"
-  },
-  {
-    "time": "2026-12-06 00:24:40",
-    "user": "RRutherrfordd (Founder)",
-    "action": "NAMED",
-    "symbol": "FindEntryByName",
-    "va": "PC 0x004B6EE0",
-    "bytes": "sub_004B6EE0"
-  },
-  {
-    "time": "2026-12-06 00:23:59",
-    "user": "RRutherrfordd (Founder)",
-    "action": "VERIFIED",
-    "symbol": "sub_004B6EE0",
-    "va": "PC 0x004B6EE0",
-    "bytes": "152/152 B"
-  },
-  {
-    "time": "2026-12-06 00:21:36",
-    "user": "RRutherrfordd (Founder)",
-    "action": "NAMED",
-    "symbol": "Script::SoundFadeoutMix",
-    "va": "PC 0x0049A2B0",
-    "bytes": "sub_0049A2B0"
-  },
-  {
-    "time": "2026-12-06 00:20:41",
-    "user": "RRutherrfordd (Founder)",
-    "action": "VERIFIED",
-    "symbol": "sub_0049A2B0",
-    "va": "PC 0x0049A2B0",
-    "bytes": "120/120 B"
-  },
-  {
-    "time": "2026-12-06 00:19:18",
-    "user": "RRutherrfordd (Founder)",
-    "action": "REVISED",
-    "symbol": "sub_004910E0",
-    "va": "PC 0x004910E0"
-  },
-  {
-    "time": "2026-12-06 00:17:16",
-    "user": "RRutherrfordd (Founder)",
-    "action": "VERIFIED",
-    "symbol": "sub_004910E0",
-    "va": "PC 0x004910E0",
-    "bytes": "102/102 B"
-  },
-  {
-    "time": "2026-12-06 00:14:36",
-    "user": "RRutherrfordd (Founder)",
-    "action": "NAMED",
-    "symbol": "MemorySectionLoader::ReadAndPrintSectionName",
-    "va": "PC 0x0047DA80",
-    "bytes": "MemorySectionLoader::vfunc_06"
-  },
-  {
-    "time": "2026-12-06 00:13:37",
-    "user": "RRutherrfordd (Founder)",
-    "action": "VERIFIED",
-    "symbol": "MemorySectionLoader::vfunc_06",
-    "va": "PC 0x0047DA80",
-    "bytes": "107/107 B"
-  },
-  {
-    "time": "2026-12-06 00:10:43",
-    "user": "RRutherrfordd (Founder)",
-    "action": "NAMED",
-    "symbol": "MatchesEitherStaticId",
-    "va": "PC 0x0046B4F0",
-    "bytes": "sub_0046B4F0"
-  },
-  {
-    "time": "2026-12-06 00:10:00",
-    "user": "RRutherrfordd (Founder)",
-    "action": "VERIFIED",
-    "symbol": "sub_0046B4F0",
-    "va": "PC 0x0046B4F0",
-    "bytes": "179/179 B"
-  },
-  {
-    "time": "2026-12-06 00:05:47",
-    "user": "RRutherrfordd (Founder)",
-    "action": "NAMED",
-    "symbol": "DrawRenderLists",
-    "va": "PC 0x0045B590",
-    "bytes": "sub_0045B590"
-  },
-  {
-    "time": "2026-12-06 00:03:38",
-    "user": "RRutherrfordd (Founder)",
-    "action": "VERIFIED",
-    "symbol": "sub_0045B590",
-    "va": "PC 0x0045B590",
-    "bytes": "723/723 B"
-  },
-  {
-    "time": "2026-12-05 23:59:35",
-    "user": "RRutherrfordd (Founder)",
-    "action": "NAMED",
-    "symbol": "SetIndexFromName",
-    "va": "PC 0x004481C0",
-    "bytes": "sub_004481C0"
-  },
-  {
-    "time": "2026-12-05 23:58:52",
-    "user": "RRutherrfordd (Founder)",
-    "action": "VERIFIED",
-    "symbol": "sub_004481C0",
-    "va": "PC 0x004481C0",
-    "bytes": "175/175 B"
-  },
-  {
-    "time": "2026-12-05 23:55:32",
-    "user": "RRutherrfordd (Founder)",
-    "action": "NAMED",
-    "symbol": "Initialize",
-    "va": "PC 0x00443E90",
-    "bytes": "sub_00443E90"
-  },
-  {
-    "time": "2026-12-05 23:54:28",
-    "user": "RRutherrfordd (Founder)",
-    "action": "VERIFIED",
-    "symbol": "sub_00443E90",
-    "va": "PC 0x00443E90",
-    "bytes": "139/139 B"
-  },
-  {
-    "time": "2026-12-05 23:53:00",
-    "user": "RRutherrfordd (Founder)",
-    "action": "REVISED",
-    "symbol": "ConcreteClassRep<FEObject>::vfunc_02",
-    "va": "PC 0x0043AB50"
-  },
-  {
-    "time": "2026-12-05 23:51:15",
-    "user": "RRutherrfordd (Founder)",
-    "action": "VERIFIED",
-    "symbol": "ConcreteClassRep<FEObject>::vfunc_02",
-    "va": "PC 0x0043AB50",
-    "bytes": "89/89 B"
-  },
-  {
-    "time": "2026-12-05 23:49:38",
-    "user": "RRutherrfordd (Founder)",
-    "action": "REVISED",
-    "symbol": "sub_00410410",
-    "va": "PC 0x00410410"
-  },
-  {
-    "time": "2026-12-05 23:48:10",
-    "user": "RRutherrfordd (Founder)",
-    "action": "NAMED",
-    "symbol": "InitParamValueEnumOnFirstUse",
-    "va": "PC 0x00410410",
-    "bytes": "sub_00410410"
-  },
-  {
-    "time": "2026-12-05 23:47:04",
-    "user": "RRutherrfordd (Founder)",
-    "action": "VERIFIED",
-    "symbol": "sub_00410410",
-    "va": "PC 0x00410410",
-    "bytes": "160/160 B"
-  },
-  {
-    "time": "2026-12-05 23:44:43",
-    "user": "RRutherrfordd (Founder)",
-    "action": "REVISED",
-    "symbol": "sub_0040A750",
-    "va": "PC 0x0040A750"
-  },
-  {
-    "time": "2026-12-05 23:43:15",
-    "user": "RRutherrfordd (Founder)",
-    "action": "NAMED",
-    "symbol": "MatchesAnyOfThreeCachedKeys",
-    "va": "PC 0x0040A750",
-    "bytes": "sub_0040A750"
-  },
-  {
-    "time": "2026-12-05 23:42:28",
-    "user": "RRutherrfordd (Founder)",
-    "action": "VERIFIED",
-    "symbol": "sub_0040A750",
-    "va": "PC 0x0040A750",
-    "bytes": "229/229 B"
-  },
-  {
-    "time": "2026-12-05 23:22:22",
-    "user": "RRutherrfordd (Founder)",
-    "action": "NAMED",
-    "symbol": "pure3d::VertexOffsetExpressionMixerLoader::LoadObject",
-    "va": "PC 0x00690D90",
-    "bytes": "pure3d::VertexOffsetExpressionMixerLoader::vfunc_06"
-  },
-  {
-    "time": "2026-12-05 23:21:18",
-    "user": "RRutherrfordd (Founder)",
-    "action": "VERIFIED",
-    "symbol": "pure3d::VertexOffsetExpressionMixerLoader::vfunc_06",
-    "va": "PC 0x00690D90",
-    "bytes": "446/446 B"
-  },
-  {
-    "time": "2026-12-05 22:38:30",
-    "user": "RRutherrfordd (Founder)",
-    "action": "NAMED",
-    "symbol": "Class_0067E920::Class_0067E920",
-    "va": "PC 0x0067E920",
-    "bytes": "sub_0067E920"
-  },
-  {
-    "time": "2026-12-05 22:37:15",
-    "user": "RRutherrfordd (Founder)",
-    "action": "VERIFIED",
-    "symbol": "sub_0067E920",
-    "va": "PC 0x0067E920",
-    "bytes": "501/501 B"
-  },
-  {
-    "time": "2026-12-05 22:31:09",
-    "user": "RRutherrfordd (Founder)",
-    "action": "REVISED",
-    "symbol": "sub_00482AD0",
-    "va": "PC 0x00482AD0"
-  },
-  {
-    "time": "2026-12-05 22:28:52",
-    "user": "RRutherrfordd (Founder)",
-    "action": "NAMED",
-    "symbol": "RegisterEntriesAndHandlers",
-    "va": "PC 0x00482AD0",
-    "bytes": "sub_00482AD0"
-  },
-  {
-    "time": "2026-12-05 22:27:29",
-    "user": "RRutherrfordd (Founder)",
-    "action": "VERIFIED",
-    "symbol": "sub_00482AD0",
-    "va": "PC 0x00482AD0",
-    "bytes": "1173/1173 B"
-  },
-  {
-    "time": "2026-12-05 21:44:00",
-    "user": "RRutherrfordd (Founder)",
-    "action": "VERIFIED",
-    "symbol": "3 look-alike(s) of sub_0041EAF0",
-    "va": "PC 0x0041EAF0",
-    "bytes": "same code, own addresses"
-  },
-  {
-    "time": "2026-12-05 21:43:36",
-    "user": "RRutherrfordd (Founder)",
-    "action": "VERIFIED",
-    "symbol": "sub_0041EAF0",
-    "va": "PC 0x0041EAF0",
-    "bytes": "50/50 B"
-  },
-  {
-    "time": "2026-12-05 21:42:32",
-    "user": "RRutherrfordd (Founder)",
-    "action": "REVISED",
-    "symbol": "sub_00670720",
-    "va": "PC 0x00670720"
-  },
-  {
-    "time": "2026-12-05 21:41:11",
-    "user": "RRutherrfordd (Founder)",
-    "action": "NAMED",
-    "symbol": "Destructor",
-    "va": "PC 0x00670720",
-    "bytes": "sub_00670720"
-  },
-  {
-    "time": "2026-12-05 21:40:11",
-    "user": "RRutherrfordd (Founder)",
-    "action": "VERIFIED",
-    "symbol": "4 look-alike(s) of sub_00670720",
-    "va": "PC 0x00670720",
-    "bytes": "same code, own addresses"
-  },
-  {
-    "time": "2026-12-05 21:39:46",
-    "user": "RRutherrfordd (Founder)",
-    "action": "VERIFIED",
-    "symbol": "sub_00670720",
-    "va": "PC 0x00670720",
-    "bytes": "128/128 B"
-  },
-  {
-    "time": "2026-12-05 21:36:26",
-    "user": "RRutherrfordd (Founder)",
-    "action": "NAMED",
-    "symbol": "pure3d::AnimationLoader::ScalarDeletingDestructor",
-    "va": "PC 0x0066EFF0",
-    "bytes": "pure3d::AnimationLoader::vfunc_03"
-  },
-  {
-    "time": "2026-12-05 21:35:25",
-    "user": "RRutherrfordd (Founder)",
-    "action": "VERIFIED",
-    "symbol": "4 look-alike(s) of pure3d::AnimationLoader::vfunc_03",
-    "va": "PC 0x0066EFF0",
-    "bytes": "same code, own addresses"
   }
 ]

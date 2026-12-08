@@ -1,13 +1,45 @@
 // ============================================================================
-// SCARFACE: THE WORLD IS YOURS — Retail PC Scarface.exe v1.00.2, pure3d/ParticlePlaneGenerator.cpp (3 verified)
+// SCARFACE: THE WORLD IS YOURS — Retail PC Scarface.exe v1.00.2, pure3d/ParticlePlaneGenerator.cpp (4 verified)
 // GENERATED from reports/verified_registry.json by portal/tools/registry_outputs.py. Do not edit.
-// PROGRESS: 3 of 7 functions matched (42.86%). NOT COMPLETE YET.
-// The 4 still to do are listed in their place in Original_Binary_Order_PC_1002.cpp as "// [TODO] address name (size)"
+// PROGRESS: 4 of 7 functions matched (57.14%). NOT COMPLETE YET.
+// The 3 still to do are listed in their place in Original_Binary_Order_PC_1002.cpp as "// [TODO] address name (size)"
 // lines, so you can see what is missing and where; matched ones are the C++ itself.
 // Every [VERIFIED] block compiled byte-for-byte with Microsoft (R) 32-bit C/C++ Optimizing Compiler Version 13.10.3052 for 80x86.
 // Blocks marked 'excerpt' are cut from the named source file and are built from that file;
 // every other block compiles on its own. The file as a whole is not one translation unit.
 // ============================================================================
+
+// ============================================================================
+// [VERIFIED] pure3d::ParticlePlaneGenerator::vfunc_10 (0x006ABE00, 80 B)
+// By: RRutherrfordd (Founder) | Flags: /O2 /Ot /Oy /G7 /Gd /GR /EHsc /Zp4
+// What it does: Returns one of the particle plane generator's five number settings chosen by the given ID, or a default for unknown IDs.
+// ============================================================================
+// verify: python portal/verify.py reports/to_submit/pc_006ABE00.cpp --va 0x006ABE00 --bin pc --match 'vfunc_10@ParticlePlaneGenerator@pure3d@@|vfunc_10@ParticlePlaneGenerator@pure3d@' --flags '/O2 /Ot /Oy /G7 /Gd /GR /EHsc /Zp4'
+// bin: pc
+// va: 0x006ABE00
+// what: Returns one of the particle plane generator's five number settings chosen by the given ID, or a default for unknown IDs.
+// how: twin
+// unit: same source as proto 0x00256EC0 (pure3d::ParticlePlaneGenerator::vfunc_10): its verified C++ with the addresses renamed (portal/scripts/port_twins.py)
+// tool: c2scope il2c_lift + tidy64 (programs, no AI); what line by claude-opus-5-5 (the proto match), carried over by port_twins.py
+
+extern "C" float DAT_0072F994;
+
+extern "C" float __fastcall sub_006ABE00(char* value, int unused, int value2)
+{
+    switch ((unsigned int)(value2 - 1)) {
+      case 3:
+        return *(float*)((char*)(int)value + 0x44);
+      case 4:
+        return *(float*)((char*)(int)value + 0x48);
+      case 0:
+        return *(float*)((char*)(int)value + 0x4c);
+      case 1:
+        return *(float*)((char*)(int)value + 0x50);
+      case 2:
+        return *(float*)((char*)(int)value + 0x54);
+    }
+    return DAT_0072F994;
+}
 
 // ============================================================================
 // [VERIFIED] pure3d::ParticlePlaneGenerator::vfunc_11 (0x006ABE50, 21 B)

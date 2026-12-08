@@ -1,8 +1,8 @@
 // ============================================================================
-// SCARFACE: THE WORLD IS YOURS — Retail PC Scarface.exe v1.00.2, engine/TutorialPresentationState.cpp (4 verified)
+// SCARFACE: THE WORLD IS YOURS — Retail PC Scarface.exe v1.00.2, engine/TutorialPresentationState.cpp (5 verified)
 // GENERATED from reports/verified_registry.json by portal/tools/registry_outputs.py. Do not edit.
-// PROGRESS: 4 of 8 functions matched (50.00%). NOT COMPLETE YET.
-// The 4 still to do are listed in their place in Original_Binary_Order_PC_1002.cpp as "// [TODO] address name (size)"
+// PROGRESS: 5 of 8 functions matched (62.50%). NOT COMPLETE YET.
+// The 3 still to do are listed in their place in Original_Binary_Order_PC_1002.cpp as "// [TODO] address name (size)"
 // lines, so you can see what is missing and where; matched ones are the C++ itself.
 // Every [VERIFIED] block compiled byte-for-byte with Microsoft (R) 32-bit C/C++ Optimizing Compiler Version 13.10.3052 for 80x86.
 // Blocks marked 'excerpt' are cut from the named source file and are built from that file;
@@ -190,5 +190,42 @@ int TutorialPresentationState::vfunc_08()
         m_Field08 = 6;
     }
     return r_eax;
+}
+
+// ============================================================================
+// [VERIFIED] TutorialPresentationState::vfunc_10 (0x004F3580, 100 B)
+// By: RRutherrfordd (Founder) | Flags: /O2 /Ot /Oy /G7 /Gd /GR /EHsc /Zp4
+// What it does: When the tutorial's queue is done, restores three game settings, tells the HUD manager and moves the state on to its next step.
+// ============================================================================
+// verify: python portal/verify.py reports/to_submit/pc_004F3580.cpp --va 0x004F3580 --bin pc --match 'vfunc_10@TutorialPresentationState@@|vfunc_10@TutorialPresentationState@' --flags '/O2 /Ot /Oy /G7 /Gd /GR /EHsc /Zp4'
+// bin: pc
+// va: 0x004F3580
+// what: When the tutorial's queue is done, restores three game settings, tells the HUD manager and moves the state on to its next step.
+// how: twin
+// unit: same source as xb 0x0022F0A0 (TutorialPresentationState::vfunc_10): its verified C++ with the addresses renamed (portal/scripts/port_twins.py)
+// tool: c2scope il2c_lift + tidy64 (programs, no AI); what line by claude-opus-5-5 (the xb match), carried over by port_twins.py
+
+extern "C" int DAT_0080AC04;
+extern "C" int DAT_00827508;
+extern "C" int DAT_00822C18;
+extern "C" void __cdecl sub_00461E00(...);
+extern "C" int __cdecl sub_00464E00(...);
+struct C_00195a70 { void sub_005A5540(unsigned int); };
+
+extern "C" int __fastcall sub_004F3580(char* value, int unused)
+{
+    int result = DAT_00822C18;
+    if (*(int*)((char*)result + 0x14) == *(int*)((char*)result + 0x18)) {
+        sub_00464E00((unsigned int)0, (unsigned int)1);
+        sub_00464E00((unsigned int)1, (unsigned int)1);
+        if ((*(unsigned char*)((char*)DAT_0080AC04 + 0x4c) & 8) != 0) {
+            sub_00461E00((unsigned int)-1);
+        }
+        ((C_00195a70*)DAT_00827508)->sub_005A5540((unsigned int)1);
+        result = (int)sub_00464E00((unsigned int)2, (unsigned int)1);
+        *(int*)((char*)(int)value + 8) = 8;
+        *(int*)((char*)(int)value + 4) = 4;
+    }
+    return result;
 }
 

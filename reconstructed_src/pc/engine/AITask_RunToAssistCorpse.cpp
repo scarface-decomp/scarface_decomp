@@ -1,8 +1,8 @@
 // ============================================================================
-// SCARFACE: THE WORLD IS YOURS — Retail PC Scarface.exe v1.00.2, engine/AITask_RunToAssistCorpse.cpp (5 verified)
+// SCARFACE: THE WORLD IS YOURS — Retail PC Scarface.exe v1.00.2, engine/AITask_RunToAssistCorpse.cpp (6 verified)
 // GENERATED from reports/verified_registry.json by portal/tools/registry_outputs.py. Do not edit.
-// PROGRESS: 5 of 9 functions matched (55.56%). NOT COMPLETE YET.
-// The 4 still to do are listed in their place in Original_Binary_Order_PC_1002.cpp as "// [TODO] address name (size)"
+// PROGRESS: 6 of 9 functions matched (66.67%). NOT COMPLETE YET.
+// The 3 still to do are listed in their place in Original_Binary_Order_PC_1002.cpp as "// [TODO] address name (size)"
 // lines, so you can see what is missing and where; matched ones are the C++ itself.
 // Every [VERIFIED] block compiled byte-for-byte with Microsoft (R) 32-bit C/C++ Optimizing Compiler Version 13.10.3052 for 80x86.
 // Blocks marked 'excerpt' are cut from the named source file and are built from that file;
@@ -178,6 +178,53 @@ extern "C" int __fastcall sub_00531410(char* value, int unused, int obj)
     *(int*)((char*)obj + 0xc) = *(int*)((char*)ptr + 0xc);
     *(int*)((char*)obj + 0x10) = *(int*)((char*)ptr + 0x10);
     return obj;
+}
+
+// ============================================================================
+// [VERIFIED] AITask_RunToAssistCorpse::vfunc_49 (0x00531440, 103 B)
+// By: RRutherrfordd (Founder) | Flags: /O2 /Ot /Oy /G7 /Gd /GR /EHsc /Zp4
+// ============================================================================
+// verify: python portal/verify.py reports/to_submit/pc_00531440.cpp --va 0x00531440 --bin pc --match 'vfunc_49@AITask_RunToAssistCorpse@@|vfunc_49@AITask_RunToAssistCorpse@' --flags '/O2 /Ot /Oy /G7 /Gd /GR /EHsc /Zp4'
+// bin: pc
+// va: 0x00531440
+// unit: same source as xb 0x00124600 (AITask_RunToAssistCorpse::vfunc_49): its verified C++ with the addresses renamed (portal/scripts/port_twins.py)
+// tool: c2scope il2c_lift + tidy64 (programs, no AI); what line by claude-opus-5-5 (the xb match), carried over by port_twins.py
+
+// Same machine code as AITask_RunToAssistCorpse::vfunc_46 (Proto 0x00108FB0), which was matched first;
+// its addresses and names were swapped for this function's.
+
+extern "C" int DAT_0080AC04;
+struct C_00104fc0 { int sub_0050D6B0(); };
+struct C_00104fd0 { void sub_0050D6C0(); };
+extern "C" void __cdecl sub_00511EC0(...);
+
+extern "C" int __fastcall sub_00531440(char* value, int unused)
+{
+    int value2;
+    if ((int)value != 0) {
+        value2 = (int)value + 84;
+    } else {
+        value2 = 0;
+    }
+    sub_00511EC0((unsigned int)value2);
+    ((C_00104fd0*)(int)value)->sub_0050D6C0();
+    int ptr = (int)((C_00104fc0*)(int)value)->sub_0050D6B0();
+    int ptr2 = *(int*)((char*)(int)value + 0x58);
+    int value3 = *(int*)((char*)ptr + 0x10);
+    int ptr3 = *(int*)((char*)ptr2 + 0x30);
+    if ((unsigned int)ptr3 < (unsigned int)*(int*)((char*)ptr2 + 0x34)) {
+        *(int*)((char*)ptr2 + 0x30) = ptr3 + 4;
+        if (ptr3 != 0) {
+            *(int*)ptr3 = value3;
+        }
+    }
+    if (*(unsigned char*)((char*)ptr2 + 0x28) == 0) {
+        *(unsigned char*)((char*)ptr2 + 0x28) = 1;
+        *(int*)((char*)ptr2 + 0x24) = *(int*)((char*)DAT_0080AC04 + 0x28) + 30000;
+    }
+    int result = *(int*)((char*)(int)value + 0x58);
+    *(int*)((char*)(int)value + 0x5c) = *(int*)((char*)result + 0x4c);
+    return result;
 }
 
 // ============================================================================

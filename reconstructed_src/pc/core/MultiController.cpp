@@ -1,8 +1,8 @@
 // ============================================================================
-// SCARFACE: THE WORLD IS YOURS — Retail PC Scarface.exe v1.00.2, core/MultiController.cpp (10 verified)
+// SCARFACE: THE WORLD IS YOURS — Retail PC Scarface.exe v1.00.2, core/MultiController.cpp (11 verified)
 // GENERATED from reports/verified_registry.json by portal/tools/registry_outputs.py. Do not edit.
-// PROGRESS: 10 of 15 functions matched (66.67%). NOT COMPLETE YET.
-// The 5 still to do are listed in their place in Original_Binary_Order_PC_1002.cpp as "// [TODO] address name (size)"
+// PROGRESS: 11 of 15 functions matched (73.33%). NOT COMPLETE YET.
+// The 4 still to do are listed in their place in Original_Binary_Order_PC_1002.cpp as "// [TODO] address name (size)"
 // lines, so you can see what is missing and where; matched ones are the C++ itself.
 // Every [VERIFIED] block compiled byte-for-byte with Microsoft (R) 32-bit C/C++ Optimizing Compiler Version 13.10.3052 for 80x86.
 // Blocks marked 'excerpt' are cut from the named source file and are built from that file;
@@ -165,6 +165,65 @@ int MultiController::vfunc_17(int a1, int a2)
     return a1;
 }
 
+}
+
+// ============================================================================
+// [VERIFIED] pure3d::MultiController::vfunc_20 (0x00692880, 57 B)
+// By: RRutherrfordd (Founder) | Flags: /O2 /Ot /Oy /G7 /Gd /GR /EHsc /Zp4
+// What it does: Sets the animation controller's mode and, when it changes, refreshes its frame and whether it is playing.
+// ============================================================================
+// verify: python portal/verify.py reports/to_submit/pc_00692880.cpp --va 0x00692880 --bin pc --match 'vfunc_20@MultiController@pure3d@@|vfunc_20@MultiController@pure3d@' --flags '/O2 /Ot /Oy /G7 /Gd /GR /EHsc /Zp4'
+// bin: pc
+// va: 0x00692880
+// what: Sets the animation controller's mode and, when it changes, refreshes its frame and whether it is playing.
+// how: twin
+// unit: same source as proto 0x002240C0 (pure3d::MultiController::vfunc_20): its verified C++ with the addresses renamed (portal/scripts/port_twins.py)
+// tool: c2scope il2c_lift + tidy64 (programs, no AI); what line by claude-opus-5-5 (the proto match), carried over by port_twins.py
+
+struct VObject {
+    virtual void Unk_00();
+    virtual void Unk_01();
+    virtual void Unk_02();
+    virtual void Unk_03();
+    virtual void Unk_04();
+    virtual void Unk_05();
+    virtual void Unk_06();
+    virtual void Unk_07();
+    virtual void Unk_08();
+    virtual void Unk_09();
+    virtual void Unk_0A();
+    virtual void Unk_0B();
+    virtual void Unk_0C();
+    virtual void Unk_0D();
+    virtual void Unk_0E();
+    virtual void Unk_0F();
+    virtual void Unk_10();
+    virtual void Unk_11();
+    virtual void Unk_12();
+    virtual void Unk_13();
+    virtual void Unk_14();
+    virtual void Unk_15();
+    virtual double Unk_16();
+};
+
+extern "C" int __fastcall sub_00692880(char* value, int unused, int value2)
+{
+    int value3;
+    int result = value2;
+    if (*(int*)((char*)(int)value + 0x30) != result) {
+        *(int*)((char*)(int)value + 0x30) = result;
+        *(float*)((char*)(int)value + 0x2c) = (float)((VObject*)(int)value)->Unk_16();
+        value3 = *(int*)((char*)(int)value + 0x34);
+        if (value3 != 3) {
+            if (value3 != 5) {
+                *(unsigned char*)((char*)(int)value + 0x38) = 1;
+                return 1;
+            }
+        }
+        result = 0;
+        *(unsigned char*)((char*)(int)value + 0x38) = (unsigned char)result;
+    }
+    return result;
 }
 
 // ============================================================================

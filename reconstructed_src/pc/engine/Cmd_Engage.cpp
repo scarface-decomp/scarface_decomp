@@ -1,9 +1,7 @@
 // ============================================================================
-// SCARFACE: THE WORLD IS YOURS — Retail PC Scarface.exe v1.00.2, engine/Cmd_Engage.cpp (4 verified)
+// SCARFACE: THE WORLD IS YOURS — Retail PC Scarface.exe v1.00.2, engine/Cmd_Engage.cpp (5 verified)
 // GENERATED from reports/verified_registry.json by portal/tools/registry_outputs.py. Do not edit.
-// PROGRESS: 4 of 5 functions matched (80.00%). NOT COMPLETE YET.
-// The 1 still to do are listed in their place in Original_Binary_Order_PC_1002.cpp as "// [TODO] address name (size)"
-// lines, so you can see what is missing and where; matched ones are the C++ itself.
+// PROGRESS: COMPLETE. All 5 functions are matched.
 // Every [VERIFIED] block compiled byte-for-byte with Microsoft (R) 32-bit C/C++ Optimizing Compiler Version 13.10.3052 for 80x86.
 // Blocks marked 'excerpt' are cut from the named source file and are built from that file;
 // every other block compiles on its own. The file as a whole is not one translation unit.
@@ -182,6 +180,87 @@ L878:
         return !p->vf36();
     }
     return false;
+}
+
+// ============================================================================
+// [VERIFIED] AICommands::Cmd_Engage::vfunc_01 (0x0053C8B0, 174 B)
+// By: RRutherrfordd (Founder) | Flags: /O2 /Ot /Oy /G7 /Gd /GR /EHsc /Zp4
+// What it does: AI command engage: readies the character for combat and sets its on-foot, vehicle or third task to attacking the stored target.
+// ============================================================================
+// verify: python portal/verify.py reports/to_submit/pc_0053C8B0.cpp --va 0x0053C8B0 --bin pc --match 'vfunc_01@Cmd_Engage@AICommands@@|vfunc_01@Cmd_Engage@AICommands@' --flags '/O2 /Ot /Oy /G7 /Gd /GR /EHsc /Zp4'
+// bin: pc
+// va: 0x0053C8B0
+// what: AI command engage: readies the character for combat and sets its on-foot, vehicle or third task to attacking the stored target.
+// how: twin
+// unit: same source as xb 0x0012ED50 (AICommands::Cmd_Engage::vfunc_01): its verified C++ with the addresses renamed (portal/scripts/port_twins.py)
+// tool: c2scope il2c_lift + tidy64 (programs, no AI); what line by claude-opus-5-5 (the xb match), carried over by port_twins.py
+
+struct C_000f96b0 { void sub_005021C0(); };
+struct C_0012e520 { void sub_0053C020(unsigned int, unsigned int); };
+struct C_00132f50 { int sub_00541560(unsigned int); };
+extern "C" void __cdecl sub_005424E0(...);
+extern "C" void __cdecl sub_005426B0(...);
+extern "C" int __cdecl sub_005426F0(...);
+extern "C" void __cdecl sub_00542820(...);
+extern "C" int __cdecl sub_005428C0(...);
+extern "C" int __cdecl sub_00542A50(...);
+struct C_001655c0 { int sub_00574010(); };
+struct C_00166d30 { int sub_00575620(); };
+struct C_00168c00 { void sub_00577040(unsigned int, unsigned int); };
+
+extern "C" void __fastcall sub_0053C8B0(char* self, int edx_unused, int a4, int a8)
+{
+    int t1002;
+    int t1005;
+    int t1006;
+    int t1010;
+    int t1011;
+    unsigned char t1014;
+    int t1015;
+    int t1019;
+    int t1023;
+    int t1024;
+    int t1027;
+    int t1028;
+    int t1029;
+    int t1035;
+    int t1041;
+    int t1051;
+    t1002 = (int)((int)(a8));
+    t1005 = (int)((int)(self));
+    if ((int)*(int*)((char*)(t1002) + 172) < (int)4) {
+        t1006 = (int)(t1002);
+        ((C_00168c00*)(t1006))->sub_00577040((unsigned int)((int)4), (unsigned int)((int)0));
+    }
+    t1010 = (int)(t1002);
+    t1011 = (int)((C_001655c0*)(t1010))->sub_00574010();
+    t1014 = (unsigned char)(*(unsigned char*)((char*)(t1011) + 1377));
+    if (t1014 != (unsigned char)0) {
+        t1015 = (int)(t1011);
+        ((C_000f96b0*)(t1015))->sub_005021C0();
+    }
+    t1019 = (int)(t1005);
+    ((C_0012e520*)(t1019))->sub_0053C020((unsigned int)(t1002), (unsigned int)((int)0));
+    t1023 = (int)(t1002);
+    t1024 = (int)((C_00166d30*)(t1023))->sub_00575620();
+    t1027 = (int)(t1024);
+    if (t1027 == (int)1 || (t1028 = (int)((int)(a4)), t1029 = (int)((C_00132f50*)(t1028))->sub_00541560((unsigned int)((int)3)), t1029 != (int)0)) {
+        sub_005424E0((unsigned int)(t1002), (unsigned int)((int)5));
+        t1035 = (int)(*(int*)((char*)(t1005) + 8));
+        t1029 = (int)sub_005428C0((unsigned int)(t1002), (unsigned int)(t1035));
+    }
+    if (t1027 == (int)2) {
+        sub_005426B0((unsigned int)(t1002), (unsigned int)(t1027));
+        t1041 = (int)(*(int*)((char*)(t1005) + 8));
+        sub_005426F0((unsigned int)(t1002), (unsigned int)(t1041));
+        return;
+    }
+    if (t1027 == (int)3) {
+        sub_00542820((unsigned int)(t1002), (unsigned int)(t1027));
+        t1051 = (int)(*(int*)((char*)(t1005) + 8));
+        t1029 = (int)sub_00542A50((unsigned int)(t1002), (unsigned int)(t1051));
+    }
+    return;
 }
 
 // ============================================================================

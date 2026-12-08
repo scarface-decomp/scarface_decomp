@@ -1,8 +1,8 @@
 // ============================================================================
-// SCARFACE: THE WORLD IS YOURS — Retail PC Scarface.exe v1.00.2, audio/HalRsdFileStream.cpp (9 verified)
+// SCARFACE: THE WORLD IS YOURS — Retail PC Scarface.exe v1.00.2, audio/HalRsdFileStream.cpp (10 verified)
 // GENERATED from reports/verified_registry.json by portal/tools/registry_outputs.py. Do not edit.
-// PROGRESS: 9 of 12 functions matched (75.00%). NOT COMPLETE YET.
-// The 3 still to do are listed in their place in Original_Binary_Order_PC_1002.cpp as "// [TODO] address name (size)"
+// PROGRESS: 10 of 12 functions matched (83.33%). NOT COMPLETE YET.
+// The 2 still to do are listed in their place in Original_Binary_Order_PC_1002.cpp as "// [TODO] address name (size)"
 // lines, so you can see what is missing and where; matched ones are the C++ itself.
 // Every [VERIFIED] block compiled byte-for-byte with Microsoft (R) 32-bit C/C++ Optimizing Compiler Version 13.10.3052 for 80x86.
 // Blocks marked 'excerpt' are cut from the named source file and are built from that file;
@@ -206,6 +206,91 @@ void HalRsdFileStream::vfunc_10()
     ((Object*)(int)this + 16)->sub_006EB6D0();
 }
 
+}
+
+// ============================================================================
+// [VERIFIED] audio::HalRsdFileStream::vfunc_07 (0x006F35A0, 117 B)
+// By: RRutherrfordd (Founder) | Flags: /O2 /Ot /Oy /G7 /Gd /GR /EHsc /Zp4
+// What it does: Starts reading up to the requested number of bytes from the audio file, capped by what is left, and returns the amount asked for.
+// ============================================================================
+// verify: python portal/verify.py reports/to_submit/pc_006F35A0.cpp --va 0x006F35A0 --bin pc --match 'vfunc_07@HalRsdFileStream@audio@@|vfunc_07@HalRsdFileStream@audio@' --flags '/O2 /Ot /Oy /G7 /Gd /GR /EHsc /Zp4'
+// bin: pc
+// va: 0x006F35A0
+// what: Starts reading up to the requested number of bytes from the audio file, capped by what is left, and returns the amount asked for.
+// how: twin
+// unit: same source as xb 0x002D6520 (audio::HalRsdFileStream::vfunc_07): its verified C++ with the addresses renamed (portal/scripts/port_twins.py)
+// tool: c2scope il2c_lift + tidy64 (programs, no AI); what line by claude-opus-5-5 (the xb match), carried over by port_twins.py
+
+struct VObject {
+    virtual void Unk_00();
+    virtual void Unk_01();
+    virtual void Unk_02();
+    virtual void Unk_03();
+    virtual void Unk_04();
+    virtual void Unk_05();
+    virtual void Unk_06();
+    virtual void Unk_07();
+    virtual void Unk_08();
+    virtual void Unk_09();
+    virtual void Unk_0A();
+    virtual void Unk_0B();
+    virtual void Unk_0C();
+    virtual void Unk_0D();
+    virtual void Unk_0E();
+    virtual void Unk_0F(int);
+};
+struct VObject2 {
+    virtual void Unk_00();
+    virtual void Unk_01();
+    virtual void Unk_02();
+    virtual void Unk_03();
+    virtual void Unk_04(int, int, int);
+};
+struct VObject3 {
+    virtual void Unk_00();
+    virtual void Unk_01();
+    virtual void Unk_02();
+    virtual void Unk_03();
+    virtual void Unk_04();
+    virtual void Unk_05();
+    virtual void Unk_06();
+    virtual void Unk_07();
+    virtual void Unk_08();
+    virtual void Unk_09();
+    virtual void Unk_0A();
+    virtual void Unk_0B();
+    virtual void Unk_0C();
+    virtual void Unk_0D();
+    virtual void Unk_0E();
+    virtual void Unk_0F();
+    virtual void Unk_10();
+    virtual void Unk_11();
+    virtual void Unk_12();
+    virtual void Unk_13();
+    virtual void Unk_14(int);
+};
+
+extern "C" void __cdecl sub_006DF090(...);
+extern "C" void __cdecl sub_006DF0B0(...);
+extern "C" void __cdecl sub_006DF0C0(...);
+
+extern "C" int __fastcall sub_006F35A0(char* value, int unused, int value2, int value3, int value4)
+{
+    int value5 = *(int*)((char*)(int)value + 0x2c);
+    if ((unsigned int)value5 < (unsigned int)value4) {
+        *(int*)((char*)(int)value + 0x3c) = value5;
+    } else {
+        *(int*)((char*)(int)value + 0x3c) = value4;
+    }
+    if ((unsigned int)*(int*)((char*)(int)value + 0x3c) > 0) {
+        sub_006DF090((unsigned int)(int)&value4, (unsigned int)0);
+        ((VObject*)(int)value)->Unk_0F(2);
+        ((VObject2*)*(int*)((char*)(int)value + 0x20))->Unk_04(value2, *(int*)((char*)(int)value + 0x3c), value3);
+        ((VObject3*)*(int*)((char*)(int)value + 0x20))->Unk_14((int)&value4);
+        sub_006DF0C0((unsigned int)(int)&value4);
+        sub_006DF0B0((unsigned int)(int)&value4);
+    }
+    return *(int*)((char*)(int)value + 0x3c);
 }
 
 // ============================================================================

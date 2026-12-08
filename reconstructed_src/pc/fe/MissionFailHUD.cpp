@@ -1,8 +1,8 @@
 // ============================================================================
-// SCARFACE: THE WORLD IS YOURS — Retail PC Scarface.exe v1.00.2, fe/MissionFailHUD.cpp (9 verified)
+// SCARFACE: THE WORLD IS YOURS — Retail PC Scarface.exe v1.00.2, fe/MissionFailHUD.cpp (10 verified)
 // GENERATED from reports/verified_registry.json by portal/tools/registry_outputs.py. Do not edit.
-// PROGRESS: 9 of 11 functions matched (81.82%). NOT COMPLETE YET.
-// The 2 still to do are listed in their place in Original_Binary_Order_PC_1002.cpp as "// [TODO] address name (size)"
+// PROGRESS: 10 of 11 functions matched (90.91%). NOT COMPLETE YET.
+// The 1 still to do are listed in their place in Original_Binary_Order_PC_1002.cpp as "// [TODO] address name (size)"
 // lines, so you can see what is missing and where; matched ones are the C++ itself.
 // Every [VERIFIED] block compiled byte-for-byte with Microsoft (R) 32-bit C/C++ Optimizing Compiler Version 13.10.3052 for 80x86.
 // Blocks marked 'excerpt' are cut from the named source file and are built from that file;
@@ -310,6 +310,73 @@ bool MissionFailHUD::vfunc_42()
     }
 L_16:
     return true;
+}
+
+// ============================================================================
+// [VERIFIED] MissionFailHUD::vfunc_00 (0x005AF860, 114 B)
+// By: RRutherrfordd (Founder) | Flags: /O2 /Ot /Oy /G7 /Gd /GR /EHsc /Zp4
+// What it does: On event 210, copies five flags from the event data into the mission-failed HUD and tells it to update.
+// ============================================================================
+// verify: python portal/verify.py reports/to_submit/pc_005AF860.cpp --va 0x005AF860 --bin pc --match 'vfunc_00@MissionFailHUD@@|vfunc_00@MissionFailHUD@' --flags '/O2 /Ot /Oy /G7 /Gd /GR /EHsc /Zp4'
+// bin: pc
+// va: 0x005AF860
+// what: On event 210, copies five flags from the event data into the mission-failed HUD and tells it to update.
+// how: twin
+// unit: same source as xb 0x001ACF60 (MissionFailHUD::vfunc_00): its verified C++ with the addresses renamed (portal/scripts/port_twins.py)
+// tool: c2scope il2c_lift + tidy64 (programs, no AI); what line by claude-opus-5-5 (the xb match), carried over by port_twins.py
+
+struct VObject {
+    virtual void Unk_00();
+    virtual void Unk_01();
+    virtual void Unk_02();
+    virtual void Unk_03();
+    virtual void Unk_04();
+    virtual void Unk_05();
+    virtual void Unk_06();
+    virtual void Unk_07();
+    virtual void Unk_08();
+    virtual void Unk_09();
+    virtual void Unk_0A();
+    virtual void Unk_0B();
+    virtual void Unk_0C();
+    virtual void Unk_0D();
+    virtual void Unk_0E();
+    virtual void Unk_0F();
+    virtual void Unk_10();
+    virtual void Unk_11();
+    virtual void Unk_12();
+    virtual void Unk_13();
+    virtual void Unk_14();
+    virtual void Unk_15();
+    virtual void Unk_16();
+    virtual void Unk_17();
+    virtual void Unk_18();
+    virtual void Unk_19();
+    virtual void Unk_1A();
+    virtual void Unk_1B();
+    virtual void Unk_1C();
+    virtual void Unk_1D();
+    virtual void Unk_1E();
+    virtual void Unk_1F();
+    virtual void Unk_20();
+    virtual void Unk_21();
+    virtual void Unk_22();
+    virtual void Unk_23();
+    virtual void Unk_24(int, int);
+};
+
+extern "C" void __fastcall sub_005AF860(char* value, int unused, int value2, int obj)
+{
+    int value3;
+    if (value2 == 210) {
+        value3 = *(int*)((char*)obj + 8);
+        *(unsigned char*)((char*)(int)value + 0x3c) = (unsigned char)((unsigned char)((unsigned char)((unsigned char)((unsigned char)((unsigned char)((unsigned char)((unsigned char)((unsigned char)((unsigned char)((unsigned char)((unsigned char)(int)((unsigned int)value3 >> 4) & 1) << 1) | ((unsigned char)(int)((unsigned int)value3 >> 3) & 1)) << 1) | ((unsigned char)(int)((unsigned int)value3 >> 2) & 1)) << 1) | ((unsigned char)(int)((unsigned int)value3 >> 1) & 1)) << 1) | ((unsigned char)value3 & 1)) << 1) | (*(unsigned char*)((char*)(int)value + 0x3c) & 193));
+        obj = 1;
+        value2 = 1;
+        ((VObject*)((int)value + -100))->Unk_24(value2, obj);
+        return;
+    }
+    return;
 }
 
 // ============================================================================
