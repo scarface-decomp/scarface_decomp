@@ -315,3 +315,21 @@ def test_a_member_that_hands_its_own_this_on_is_one_of_the_readings(tmp_path):
         res = MV.verify_submission(cpp, code, FLAGS, "", fn_va=FN, image=img)
         exact.append(bool(res.get("is_exact")))
     assert any(exact) and not exact[0], variants
+
+
+def test_two_returns_that_store_the_same_global_are_one_store(tmp_path):
+    """A Create() that keeps what it made in a global: `if (p) { t = p->Init(); } else { t = 0; } g = t; return t;`.
+    Written as two stores, the 0 goes in as a constant (mov [g], 0) instead of through eax."""
+    g = DATA
+    code = (bytes.fromhex("6A 02 6A 04") + call(4, OTHER) + bytes.fromhex("83 C4 08 85 C0 74 0D 8B C8")
+            + call(0x12, OTHER + 0x40) + b"\xA3" + g.to_bytes(4, "little") + b"\xC3"
+            + b"\x33\xC0\xA3" + g.to_bytes(4, "little") + b"\xC3")
+    cpp = starter(image_with(tmp_path, code), code, "sub_00011000")
+    assert "} else {" in cpp and cpp.count(" = t2;") == 1 and cpp.count("return") == 1, cpp
+
+
+def test_an_unsigned_count_above_zero_stays_a_compare(tmp_path):
+    """test eax, eax; jbe: the source had `n > 0` with n unsigned (`!= 0` compiles to je/jne)."""
+    code = bytes.fromhex("8B 44 24 04 85 C0 76 03 33 C0 C3 B8 01 00 00 00 C3")
+    cpp = starter(image_with(tmp_path, code), code, "sub_00011000")
+    assert "> (unsigned int)0" in cpp or "<= (unsigned int)0" in cpp, cpp
