@@ -1,8 +1,8 @@
 // ============================================================================
-// SCARFACE: THE WORLD IS YOURS — Retail PC Scarface.exe v1.00.2, pure3d/d3dPrimBuffer.cpp (7 verified)
+// SCARFACE: THE WORLD IS YOURS — Retail PC Scarface.exe v1.00.2, pure3d/d3dPrimBuffer.cpp (8 verified)
 // GENERATED from reports/verified_registry.json by portal/tools/registry_outputs.py. Do not edit.
-// PROGRESS: 7 of 10 functions matched (70.00%). NOT COMPLETE YET.
-// The 3 still to do are listed in their place in Original_Binary_Order_PC_1002.cpp as "// [TODO] address name (size)"
+// PROGRESS: 8 of 10 functions matched (80.00%). NOT COMPLETE YET.
+// The 2 still to do are listed in their place in Original_Binary_Order_PC_1002.cpp as "// [TODO] address name (size)"
 // lines, so you can see what is missing and where; matched ones are the C++ itself.
 // Every [VERIFIED] block compiled byte-for-byte with Microsoft (R) 32-bit C/C++ Optimizing Compiler Version 13.10.3052 for 80x86.
 // Blocks marked 'excerpt' are cut from the named source file and are built from that file;
@@ -56,6 +56,69 @@ void Obj::sub_00703A90(Arg* a) {
   p48 = 0;
   void* o = p30;
   ((void(__stdcall*)(void*))(*(void***)o)[12])(o);
+}
+
+// ============================================================================
+// [VERIFIED] pure3d::d3dPrimBuffer::vfunc_07 (0x00703AE0, 48 B)
+// By: RRutherrfordd (Founder) | Flags: /O2 /Ot /Oy /G7 /Gd /GR /EHsc /Zp4
+// ============================================================================
+// bin: pc
+// va: 0x00703AE0
+// what: 
+// tool: the portal's starter code (no AI), picked by Claude Opus 5.5
+
+// pure3d::d3dPrimBuffer::vfunc_07 (PC 0x00703AE0, 48 bytes)
+// Starter code written from the disassembly. Names and types are guesses; rename and
+// retype them as you work it out. Calls and globals already use their real addresses.
+
+struct Field2C
+{
+    virtual void vfunc_00();
+    virtual void vfunc_01();
+    virtual void vfunc_02();
+    virtual void vfunc_03();
+    virtual void vfunc_04();
+    virtual void vfunc_05();
+    virtual void vfunc_06();
+    virtual void vfunc_07();
+    virtual void vfunc_08();
+    virtual void vfunc_09();
+    virtual void vfunc_10();
+    virtual int __stdcall vfunc_11(int, int, int, int);
+};
+
+extern "C" void __cdecl sub_005E1BB0(int);
+
+namespace pure3d {
+
+class d3dPrimBuffer
+{
+public:
+    virtual void vfunc_00();
+    virtual void vfunc_01();
+    virtual void vfunc_02();
+    virtual void vfunc_03();
+    virtual void vfunc_04();
+    virtual void vfunc_05();
+    virtual void vfunc_06();
+    virtual int vfunc_07();
+    char m_pad04[0x1C];
+    int m_Field20; // +0x20
+    char m_pad24[0x8];
+    Field2C* m_Field2C; // +0x2C
+    char m_pad30[0x5];
+    bool m_Field35; // +0x35
+};
+
+int d3dPrimBuffer::vfunc_07()
+{
+    int local_4;
+
+    sub_005E1BB0(m_Field2C->vfunc_11(0, m_Field20 + m_Field20, local_4, 0));
+    m_Field35 = true;
+    return local_4;
+}
+
 }
 
 // ============================================================================
