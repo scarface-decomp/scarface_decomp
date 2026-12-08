@@ -376,10 +376,18 @@ def class_hint(b: str, va: int) -> str:
     if not r:
         return ""
     how = {"vtable": "it is in that class's virtual table", "ctor/vtref": "it writes that class's virtual table pointer",
-           "callers": "everything that calls it is a method of that class, so it may be a helper and not a member"}
+           "callers": "everything that calls it is a method of that class, so it may be a helper and not a member",
+           "virtual": "it is in that class's virtual table",
+           "constructor": "it stores that class's virtual table pointer and returns this (a constructor)",
+           "destructor": "the class's scalar deleting destructor calls it (its destructor)",
+           "vtable store": "it stores that class's virtual table pointer without returning this (a destructor, or "
+                           "code that builds the object inline)"}
     if b == "pc":
-        return (f"scarface-p3d's coverage table attributes it to {r[1]} ({r[3]}): {how.get(r[2], r[2])}. "
-                "Check it against the code.")
+        if len(r) > 4 and r[3] == "game":
+            return (f"the game's own class information puts it in {r[1]}: {how.get(r[2], r[2])} "
+                    f"(reports/class_map_pc.json; {r[4]}). Check it against the code.")
+        return (f"scarface-p3d's coverage table attributes it to {r[1]} ({r[4] if len(r) > 4 else r[3]}): "
+                f"{how.get(r[2], r[2])}. Check it against the code.")
     return (f"its PC twin ({r[3]}) is attributed to {r[1]} by scarface-p3d's coverage table: "
             f"{how.get(r[2], r[2])}. Check it against the code.")
 

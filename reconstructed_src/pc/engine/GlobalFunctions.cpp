@@ -6159,7 +6159,7 @@ Class_0040F340::Class_0040F340()
 }
 
 // ============================================================================
-// [VERIFIED] sub_0040F3C0 (0x0040F3C0, 82 B)
+// [VERIFIED] sub_0040F3C0 = UpperBodyAnimStateCondition::~UpperBodyAnimStateCondition (0x0040F3C0, 82 B)
 // By: RRutherrfordd (Founder) | Flags: /O2 /Ot /Oy /G6 /Gd /GR /EHsc /Zp4
 // What it does: Destructor of UpperBodyAnimStateCondition: runs the destructor of the member at +0x10 (0x005E1BB0), then that of its base Condition.
 // ============================================================================
@@ -6223,7 +6223,7 @@ Class_0040F460* Class_0040F460::sub_0040F460()
 }
 
 // ============================================================================
-// [VERIFIED] sub_0040F480 (0x0040F480, 11 B)
+// [VERIFIED] sub_0040F480 = AreFeetOnGround::~AreFeetOnGround (0x0040F480, 11 B)
 // By: RRutherrfordd (Founder) | Flags: /O2 /Ot /Oy /G6 /Gd /GR /EHsc /Zp4
 // ============================================================================
 // Same machine code as sub_000217F0 (0x000217F0), which was matched first;
@@ -6279,7 +6279,7 @@ Class_0040F490* Class_0040F490::sub_0040F490()
 }
 
 // ============================================================================
-// [VERIFIED] sub_0040F4B0 (0x0040F4B0, 11 B)
+// [VERIFIED] sub_0040F4B0 = DirectionalGetHitCondition::~DirectionalGetHitCondition (0x0040F4B0, 11 B)
 // By: RRutherrfordd (Founder) | Flags: /O2 /Ot /Oy /G6 /Gd /GR /EHsc /Zp4
 // ============================================================================
 // Same machine code as sub_000217F0 (0x000217F0), which was matched first;
@@ -6335,7 +6335,7 @@ Class_0040F4E0* Class_0040F4E0::sub_0040F4E0()
 }
 
 // ============================================================================
-// [VERIFIED] sub_0040F500 (0x0040F500, 11 B)
+// [VERIFIED] sub_0040F500 = MeleeAttackDirectionCondition::~MeleeAttackDirectionCondition (0x0040F500, 11 B)
 // By: RRutherrfordd (Founder) | Flags: /O2 /Ot /Oy /G6 /Gd /GR /EHsc /Zp4
 // ============================================================================
 // Same machine code as sub_000217F0 (0x000217F0), which was matched first;
@@ -6391,7 +6391,7 @@ Class_0040F530* Class_0040F530::sub_0040F530()
 }
 
 // ============================================================================
-// [VERIFIED] sub_0040F550 (0x0040F550, 11 B)
+// [VERIFIED] sub_0040F550 = MeleeGetHitDirectionCondition::~MeleeGetHitDirectionCondition (0x0040F550, 11 B)
 // By: RRutherrfordd (Founder) | Flags: /O2 /Ot /Oy /G6 /Gd /GR /EHsc /Zp4
 // ============================================================================
 // Same machine code as sub_000217F0 (0x000217F0), which was matched first;
@@ -6447,7 +6447,7 @@ Class_0040F580* Class_0040F580::sub_0040F580()
 }
 
 // ============================================================================
-// [VERIFIED] sub_0040F5A0 (0x0040F5A0, 11 B)
+// [VERIFIED] sub_0040F5A0 = MeleeGetHitTypeCondition::~MeleeGetHitTypeCondition (0x0040F5A0, 11 B)
 // By: RRutherrfordd (Founder) | Flags: /O2 /Ot /Oy /G6 /Gd /GR /EHsc /Zp4
 // ============================================================================
 // Same machine code as sub_000217F0 (0x000217F0), which was matched first;
@@ -6492,7 +6492,7 @@ void __cdecl sub_0040F5D0(void)
 }
 
 // ============================================================================
-// [VERIFIED] sub_0040F620 (0x0040F620, 11 B)
+// [VERIFIED] sub_0040F620 = SpeedCondition::~SpeedCondition (0x0040F620, 11 B)
 // By: RRutherrfordd (Founder) | Flags: /O2 /Ot /Oy /G6 /Gd /GR /EHsc /Zp4
 // ============================================================================
 // Same machine code as sub_000217F0 (0x000217F0), which was matched first;
@@ -6537,7 +6537,7 @@ void __cdecl sub_0040F630(void)
 }
 
 // ============================================================================
-// [VERIFIED] sub_0040F680 (0x0040F680, 11 B)
+// [VERIFIED] sub_0040F680 = DistanceToTargetCondition::~DistanceToTargetCondition (0x0040F680, 11 B)
 // By: RRutherrfordd (Founder) | Flags: /O2 /Ot /Oy /G6 /Gd /GR /EHsc /Zp4
 // ============================================================================
 // Same machine code as sub_000217F0 (0x000217F0), which was matched first;
@@ -6612,7 +6612,7 @@ Class_0040F6C0* Class_0040F6C0::sub_0040F6C0()
 }
 
 // ============================================================================
-// [VERIFIED] sub_0040F6E0 (0x0040F6E0, 11 B)
+// [VERIFIED] sub_0040F6E0 = WeaponGroupCondition::~WeaponGroupCondition (0x0040F6E0, 11 B)
 // By: RRutherrfordd (Founder) | Flags: /O2 /Ot /Oy /G6 /Gd /GR /EHsc /Zp4
 // ============================================================================
 // Same machine code as sub_000217F0 (0x000217F0), which was matched first;
@@ -6638,7 +6638,7 @@ void Class_0040F6E0::sub_0040F6E0()
 }
 
 // ============================================================================
-// [VERIFIED] sub_0040F740 (0x0040F740, 82 B)
+// [VERIFIED] sub_0040F740 = AnimationStateCondition::~AnimationStateCondition (0x0040F740, 82 B)
 // By: RRutherrfordd (Founder) | Flags: /O2 /Ot /Oy /G6 /Gd /GR /EHsc /Zp4
 // What it does: Destructor of AnimationStateCondition: runs the destructor of the member at +0x10 (0x005E1BB0), then that of its base Condition.
 // ============================================================================
@@ -6675,7 +6675,7 @@ AnimationStateCondition::~AnimationStateCondition()
 }
 
 // ============================================================================
-// [VERIFIED] sub_0040F840 (0x0040F840, 82 B)
+// [VERIFIED] sub_0040F840 = CharacterTypeCondition::~CharacterTypeCondition (0x0040F840, 82 B)
 // By: RRutherrfordd (Founder) | Flags: /O2 /Ot /Oy /G6 /Gd /GR /EHsc /Zp4
 // What it does: Destructor of CharacterTypeCondition: runs the destructor of the member at +0x10 (0x005E1BB0), then that of its base Condition.
 // ============================================================================
@@ -6712,7 +6712,7 @@ CharacterTypeCondition::~CharacterTypeCondition()
 }
 
 // ============================================================================
-// [VERIFIED] sub_0040F910 (0x0040F910, 82 B)
+// [VERIFIED] sub_0040F910 = LocomotionTypeCondition::~LocomotionTypeCondition (0x0040F910, 82 B)
 // By: RRutherrfordd (Founder) | Flags: /O2 /Ot /Oy /G6 /Gd /GR /EHsc /Zp4
 // What it does: Destructor of LocomotionTypeCondition: runs the destructor of the member at +0x10 (0x005E1BB0), then that of its base Condition.
 // ============================================================================
@@ -6749,7 +6749,7 @@ LocomotionTypeCondition::~LocomotionTypeCondition()
 }
 
 // ============================================================================
-// [VERIFIED] sub_0040FA10 (0x0040FA10, 82 B)
+// [VERIFIED] sub_0040FA10 = ConversationTypeCondition::~ConversationTypeCondition (0x0040FA10, 82 B)
 // By: RRutherrfordd (Founder) | Flags: /O2 /Ot /Oy /G6 /Gd /GR /EHsc /Zp4
 // What it does: Destructor of ConversationTypeCondition: runs the destructor of the member at +0x10 (0x005E1BB0), then that of its base Condition.
 // ============================================================================
@@ -6786,7 +6786,7 @@ ConversationTypeCondition::~ConversationTypeCondition()
 }
 
 // ============================================================================
-// [VERIFIED] sub_0040FAE0 (0x0040FAE0, 82 B)
+// [VERIFIED] sub_0040FAE0 = AlertStatusCondition::~AlertStatusCondition (0x0040FAE0, 82 B)
 // By: RRutherrfordd (Founder) | Flags: /O2 /Ot /Oy /G6 /Gd /GR /EHsc /Zp4
 // What it does: Destructor of AlertStatusCondition: runs the destructor of the member at +0x10 (0x005E1BB0), then that of its base Condition.
 // ============================================================================
@@ -6881,7 +6881,7 @@ Class_0040FB80* Class_0040FB80::sub_0040FB80()
 }
 
 // ============================================================================
-// [VERIFIED] sub_0040FBA0 (0x0040FBA0, 11 B)
+// [VERIFIED] sub_0040FBA0 = IsInjuredCondition::~IsInjuredCondition (0x0040FBA0, 11 B)
 // By: RRutherrfordd (Founder) | Flags: /O2 /Ot /Oy /G6 /Gd /GR /EHsc /Zp4
 // ============================================================================
 // Same machine code as sub_000217F0 (0x000217F0), which was matched first;
@@ -6934,7 +6934,7 @@ Class_0040FBB0* Class_0040FBB0::sub_0040FBB0()
 }
 
 // ============================================================================
-// [VERIFIED] sub_0040FBD0 (0x0040FBD0, 11 B)
+// [VERIFIED] sub_0040FBD0 = IsWeaponRaised::~IsWeaponRaised (0x0040FBD0, 11 B)
 // By: RRutherrfordd (Founder) | Flags: /O2 /Ot /Oy /G6 /Gd /GR /EHsc /Zp4
 // ============================================================================
 // Same machine code as sub_000217F0 (0x000217F0), which was matched first;
@@ -6987,7 +6987,7 @@ Class_0040FBE0* Class_0040FBE0::sub_0040FBE0()
 }
 
 // ============================================================================
-// [VERIFIED] sub_0040FC00 (0x0040FC00, 11 B)
+// [VERIFIED] sub_0040FC00 = IsRageMode::~IsRageMode (0x0040FC00, 11 B)
 // By: RRutherrfordd (Founder) | Flags: /O2 /Ot /Oy /G6 /Gd /GR /EHsc /Zp4
 // ============================================================================
 // Same machine code as sub_000217F0 (0x000217F0), which was matched first;
@@ -7040,7 +7040,7 @@ Class_0040FC40* Class_0040FC40::sub_0040FC40()
 }
 
 // ============================================================================
-// [VERIFIED] sub_0040FC60 (0x0040FC60, 11 B)
+// [VERIFIED] sub_0040FC60 = IsCrouchingCondition::~IsCrouchingCondition (0x0040FC60, 11 B)
 // By: RRutherrfordd (Founder) | Flags: /O2 /Ot /Oy /G6 /Gd /GR /EHsc /Zp4
 // ============================================================================
 // Same machine code as sub_000217F0 (0x000217F0), which was matched first;
@@ -7093,7 +7093,7 @@ Class_0040FC70* Class_0040FC70::sub_0040FC70()
 }
 
 // ============================================================================
-// [VERIFIED] sub_0040FC90 (0x0040FC90, 11 B)
+// [VERIFIED] sub_0040FC90 = IsCrouchRunCondition::~IsCrouchRunCondition (0x0040FC90, 11 B)
 // By: RRutherrfordd (Founder) | Flags: /O2 /Ot /Oy /G6 /Gd /GR /EHsc /Zp4
 // ============================================================================
 // Same machine code as sub_000217F0 (0x000217F0), which was matched first;
@@ -7149,7 +7149,7 @@ Class_0040FCA0* Class_0040FCA0::sub_0040FCA0()
 }
 
 // ============================================================================
-// [VERIFIED] sub_0040FCC0 (0x0040FCC0, 11 B)
+// [VERIFIED] sub_0040FCC0 = ButtonEventCondition::~ButtonEventCondition (0x0040FCC0, 11 B)
 // By: RRutherrfordd (Founder) | Flags: /O2 /Ot /Oy /G6 /Gd /GR /EHsc /Zp4
 // ============================================================================
 // Same machine code as sub_000217F0 (0x000217F0), which was matched first;
@@ -7175,7 +7175,7 @@ void Class_0040FCC0::sub_0040FCC0()
 }
 
 // ============================================================================
-// [VERIFIED] sub_0040FCF0 (0x0040FCF0, 32 B)
+// [VERIFIED] sub_0040FCF0 = fight::ParamString<UpperBodyAnimStateCondition>::ParamString (0x0040FCF0, 32 B)
 // By: RRutherrfordd (Founder) | Flags: /O2 /Ot /Oy /G6 /Gd /GR /EHsc /Zp4
 // What it does: Sets up one settable value of a UpperBodyAnimStateCondition for the fight system's data: the common part from the first value given, then its own.
 // ============================================================================
@@ -7212,7 +7212,7 @@ template <> fight::ParamString<UpperBodyAnimStateCondition >::ParamString(int a1
 }
 
 // ============================================================================
-// [VERIFIED] sub_0040FD10 (0x0040FD10, 46 B)
+// [VERIFIED] sub_0040FD10 = fight::ParamEnumConstList<DirectionalGetHitCondition>::ParamEnumConstList (0x0040FD10, 46 B)
 // By: RRutherrfordd (Founder) | Flags: /O2 /Ot /Oy /G6 /Gd /GR /EHsc /Zp4
 // What it does: Sets up one settable value of a DirectionalGetHitCondition for the fight system's data: the common part from the first value given, then its own.
 // ============================================================================
@@ -7253,7 +7253,7 @@ template <> fight::ParamEnumConstList<DirectionalGetHitCondition >::ParamEnumCon
 }
 
 // ============================================================================
-// [VERIFIED] sub_0040FD40 (0x0040FD40, 46 B)
+// [VERIFIED] sub_0040FD40 = fight::ParamEnumConstList<MeleeAttackDirectionCondition>::ParamEnumConstList (0x0040FD40, 46 B)
 // By: RRutherrfordd (Founder) | Flags: /O2 /Ot /Oy /G6 /Gd /GR /EHsc /Zp4
 // What it does: Sets up one settable value of a MeleeAttackDirectionCondition for the fight system's data: the common part from the first value given, then its own.
 // ============================================================================
@@ -7294,7 +7294,7 @@ template <> fight::ParamEnumConstList<MeleeAttackDirectionCondition >::ParamEnum
 }
 
 // ============================================================================
-// [VERIFIED] sub_0040FD70 (0x0040FD70, 46 B)
+// [VERIFIED] sub_0040FD70 = fight::ParamEnumConstList<MeleeGetHitDirectionCondition>::ParamEnumConstList (0x0040FD70, 46 B)
 // By: RRutherrfordd (Founder) | Flags: /O2 /Ot /Oy /G6 /Gd /GR /EHsc /Zp4
 // What it does: Sets up one settable value of a MeleeGetHitDirectionCondition for the fight system's data: the common part from the first value given, then its own.
 // ============================================================================
@@ -7335,7 +7335,7 @@ template <> fight::ParamEnumConstList<MeleeGetHitDirectionCondition >::ParamEnum
 }
 
 // ============================================================================
-// [VERIFIED] sub_0040FDA0 (0x0040FDA0, 46 B)
+// [VERIFIED] sub_0040FDA0 = fight::ParamEnumConstList<MeleeGetHitTypeCondition>::ParamEnumConstList (0x0040FDA0, 46 B)
 // By: RRutherrfordd (Founder) | Flags: /O2 /Ot /Oy /G6 /Gd /GR /EHsc /Zp4
 // What it does: Sets up one settable value of a MeleeGetHitTypeCondition for the fight system's data: the common part from the first value given, then its own.
 // ============================================================================
@@ -7376,7 +7376,7 @@ template <> fight::ParamEnumConstList<MeleeGetHitTypeCondition >::ParamEnumConst
 }
 
 // ============================================================================
-// [VERIFIED] sub_0040FDD0 (0x0040FDD0, 32 B)
+// [VERIFIED] sub_0040FDD0 = fight::ParamString<AnimationStateCondition>::ParamString (0x0040FDD0, 32 B)
 // By: RRutherrfordd (Founder) | Flags: /O2 /Ot /Oy /G6 /Gd /GR /EHsc /Zp4
 // What it does: Sets up one settable value of a AnimationStateCondition for the fight system's data: the common part from the first value given, then its own.
 // ============================================================================
@@ -7413,7 +7413,7 @@ template <> fight::ParamString<AnimationStateCondition >::ParamString(int a1, in
 }
 
 // ============================================================================
-// [VERIFIED] sub_0040FDF0 (0x0040FDF0, 32 B)
+// [VERIFIED] sub_0040FDF0 = fight::ParamString<CharacterTypeCondition>::ParamString (0x0040FDF0, 32 B)
 // By: RRutherrfordd (Founder) | Flags: /O2 /Ot /Oy /G6 /Gd /GR /EHsc /Zp4
 // What it does: Sets up one settable value of a CharacterTypeCondition for the fight system's data: the common part from the first value given, then its own.
 // ============================================================================
@@ -7450,7 +7450,7 @@ template <> fight::ParamString<CharacterTypeCondition >::ParamString(int a1, int
 }
 
 // ============================================================================
-// [VERIFIED] sub_0040FE10 (0x0040FE10, 32 B)
+// [VERIFIED] sub_0040FE10 = fight::ParamString<LocomotionTypeCondition>::ParamString (0x0040FE10, 32 B)
 // By: RRutherrfordd (Founder) | Flags: /O2 /Ot /Oy /G6 /Gd /GR /EHsc /Zp4
 // What it does: Sets up one settable value of a LocomotionTypeCondition for the fight system's data: the common part from the first value given, then its own.
 // ============================================================================
@@ -7487,7 +7487,7 @@ template <> fight::ParamString<LocomotionTypeCondition >::ParamString(int a1, in
 }
 
 // ============================================================================
-// [VERIFIED] sub_0040FE30 (0x0040FE30, 32 B)
+// [VERIFIED] sub_0040FE30 = fight::ParamString<AlertStatusCondition>::ParamString (0x0040FE30, 32 B)
 // By: RRutherrfordd (Founder) | Flags: /O2 /Ot /Oy /G6 /Gd /GR /EHsc /Zp4
 // What it does: Sets up one settable value of a AlertStatusCondition for the fight system's data: the common part from the first value given, then its own.
 // ============================================================================
@@ -7524,7 +7524,7 @@ template <> fight::ParamString<AlertStatusCondition >::ParamString(int a1, int a
 }
 
 // ============================================================================
-// [VERIFIED] sub_0040FE50 (0x0040FE50, 32 B)
+// [VERIFIED] sub_0040FE50 = fight::ParamString<ConversationTypeCondition>::ParamString (0x0040FE50, 32 B)
 // By: RRutherrfordd (Founder) | Flags: /O2 /Ot /Oy /G6 /Gd /GR /EHsc /Zp4
 // What it does: Sets up one settable value of a ConversationTypeCondition for the fight system's data: the common part from the first value given, then its own.
 // ============================================================================
@@ -7561,7 +7561,7 @@ template <> fight::ParamString<ConversationTypeCondition >::ParamString(int a1, 
 }
 
 // ============================================================================
-// [VERIFIED] sub_0040FE70 (0x0040FE70, 32 B)
+// [VERIFIED] sub_0040FE70 = fight::ParamString<AnimationSetLoadedCondition>::ParamString (0x0040FE70, 32 B)
 // By: RRutherrfordd (Founder) | Flags: /O2 /Ot /Oy /G6 /Gd /GR /EHsc /Zp4
 // What it does: Sets up one settable value of a AnimationSetLoadedCondition for the fight system's data: the common part from the first value given, then its own.
 // ============================================================================
@@ -7598,7 +7598,7 @@ template <> fight::ParamString<AnimationSetLoadedCondition >::ParamString(int a1
 }
 
 // ============================================================================
-// [VERIFIED] sub_0040FE90 (0x0040FE90, 46 B)
+// [VERIFIED] sub_0040FE90 = fight::ParamEnumConstList<ButtonEventCondition>::ParamEnumConstList (0x0040FE90, 46 B)
 // By: RRutherrfordd (Founder) | Flags: /O2 /Ot /Oy /G6 /Gd /GR /EHsc /Zp4
 // What it does: Sets up one settable value of a ButtonEventCondition for the fight system's data: the common part from the first value given, then its own.
 // ============================================================================
@@ -7770,7 +7770,7 @@ int __cdecl sub_00410B70(void)
 }
 
 // ============================================================================
-// [VERIFIED] sub_00410CD0 (0x00410CD0, 86 B)
+// [VERIFIED] sub_00410CD0 = fight::ConditionFactoryTemplate<AnimationStateCondition>::ConditionFactoryTemplate (0x00410CD0, 86 B)
 // By: RRutherrfordd (Founder) | Flags: /O2 /Ot /Oy /G6 /Gd /GR /EHsc /Zp4
 // What it does: Constructor of fight::ConditionFactoryTemplate<AnimationStateCondition >: builds the base entity, sets its name and calls the empty function 0x005E1BB0.
 // ============================================================================
@@ -7829,7 +7829,7 @@ template <> fight::ConditionFactoryTemplate<AnimationStateCondition >::Condition
 }
 
 // ============================================================================
-// [VERIFIED] sub_00410D50 (0x00410D50, 79 B)
+// [VERIFIED] sub_00410D50 = fight::ConditionFactoryTemplate<AnimationStateCondition>::~ConditionFactoryTemplate (0x00410D50, 79 B)
 // By: RRutherrfordd (Founder) | Flags: /O2 /Ot /Oy /G6 /Gd /GR /EHsc /Zp4
 // What it does: Destructor of fight::ConditionFactoryTemplate<AnimationStateCondition>: calls the empty function 0x005E1BB0, then its base fight::ConditionFactory's destructor.
 // ============================================================================
@@ -7868,7 +7868,7 @@ template <> fight::ConditionFactoryTemplate<AnimationStateCondition>::~Condition
 }
 
 // ============================================================================
-// [VERIFIED] sub_00410E10 (0x00410E10, 86 B)
+// [VERIFIED] sub_00410E10 = fight::ConditionFactoryTemplate<UpperBodyAnimStateCondition>::ConditionFactoryTemplate (0x00410E10, 86 B)
 // By: RRutherrfordd (Founder) | Flags: /O2 /Ot /Oy /G6 /Gd /GR /EHsc /Zp4
 // What it does: Constructor of fight::ConditionFactoryTemplate<UpperBodyAnimStateCondition >: builds the base entity, sets its name and calls the empty function 0x005E1BB0.
 // ============================================================================
@@ -7927,7 +7927,7 @@ template <> fight::ConditionFactoryTemplate<UpperBodyAnimStateCondition >::Condi
 }
 
 // ============================================================================
-// [VERIFIED] sub_00410E90 (0x00410E90, 79 B)
+// [VERIFIED] sub_00410E90 = fight::ConditionFactoryTemplate<UpperBodyAnimStateCondition>::~ConditionFactoryTemplate (0x00410E90, 79 B)
 // By: RRutherrfordd (Founder) | Flags: /O2 /Ot /Oy /G6 /Gd /GR /EHsc /Zp4
 // What it does: Destructor of fight::ConditionFactoryTemplate<UpperBodyAnimStateCondition>: calls the empty function 0x005E1BB0, then its base's destructor.
 // ============================================================================
@@ -7966,7 +7966,7 @@ template <> fight::ConditionFactoryTemplate<UpperBodyAnimStateCondition>::~Condi
 }
 
 // ============================================================================
-// [VERIFIED] sub_00410F50 (0x00410F50, 86 B)
+// [VERIFIED] sub_00410F50 = fight::ConditionFactoryTemplate<CharacterTypeCondition>::ConditionFactoryTemplate (0x00410F50, 86 B)
 // By: RRutherrfordd (Founder) | Flags: /O2 /Ot /Oy /G6 /Gd /GR /EHsc /Zp4
 // What it does: Constructor of fight::ConditionFactoryTemplate<CharacterTypeCondition >: builds the base entity, sets its name and calls the empty function 0x005E1BB0.
 // ============================================================================
@@ -8025,7 +8025,7 @@ template <> fight::ConditionFactoryTemplate<CharacterTypeCondition >::ConditionF
 }
 
 // ============================================================================
-// [VERIFIED] sub_00410FD0 (0x00410FD0, 79 B)
+// [VERIFIED] sub_00410FD0 = fight::ConditionFactoryTemplate<CharacterTypeCondition>::~ConditionFactoryTemplate (0x00410FD0, 79 B)
 // By: RRutherrfordd (Founder) | Flags: /O2 /Ot /Oy /G6 /Gd /GR /EHsc /Zp4
 // What it does: Destructor of fight::ConditionFactoryTemplate<CharacterTypeCondition>: calls the empty function 0x005E1BB0, then its base fight::ConditionFactory's destructor.
 // ============================================================================
@@ -8064,7 +8064,7 @@ template <> fight::ConditionFactoryTemplate<CharacterTypeCondition>::~ConditionF
 }
 
 // ============================================================================
-// [VERIFIED] sub_00411090 (0x00411090, 86 B)
+// [VERIFIED] sub_00411090 = fight::ConditionFactoryTemplate<LocomotionTypeCondition>::ConditionFactoryTemplate (0x00411090, 86 B)
 // By: RRutherrfordd (Founder) | Flags: /O2 /Ot /Oy /G6 /Gd /GR /EHsc /Zp4
 // What it does: Constructor of fight::ConditionFactoryTemplate<LocomotionTypeCondition >: builds the base entity, sets its name and calls the empty function 0x005E1BB0.
 // ============================================================================
@@ -8123,7 +8123,7 @@ template <> fight::ConditionFactoryTemplate<LocomotionTypeCondition >::Condition
 }
 
 // ============================================================================
-// [VERIFIED] sub_00411110 (0x00411110, 79 B)
+// [VERIFIED] sub_00411110 = fight::ConditionFactoryTemplate<LocomotionTypeCondition>::~ConditionFactoryTemplate (0x00411110, 79 B)
 // By: RRutherrfordd (Founder) | Flags: /O2 /Ot /Oy /G6 /Gd /GR /EHsc /Zp4
 // What it does: Destructor of fight::ConditionFactoryTemplate<LocomotionTypeCondition>: calls the empty function 0x005E1BB0, then its base fight::ConditionFactory's destructor.
 // ============================================================================
@@ -8162,7 +8162,7 @@ template <> fight::ConditionFactoryTemplate<LocomotionTypeCondition>::~Condition
 }
 
 // ============================================================================
-// [VERIFIED] sub_004111D0 (0x004111D0, 86 B)
+// [VERIFIED] sub_004111D0 = fight::ConditionFactoryTemplate<ConversationTypeCondition>::ConditionFactoryTemplate (0x004111D0, 86 B)
 // By: RRutherrfordd (Founder) | Flags: /O2 /Ot /Oy /G6 /Gd /GR /EHsc /Zp4
 // What it does: Constructor of fight::ConditionFactoryTemplate<ConversationTypeCondition >: builds the base entity, sets its name and calls the empty function 0x005E1BB0.
 // ============================================================================
@@ -8221,7 +8221,7 @@ template <> fight::ConditionFactoryTemplate<ConversationTypeCondition >::Conditi
 }
 
 // ============================================================================
-// [VERIFIED] sub_00411250 (0x00411250, 79 B)
+// [VERIFIED] sub_00411250 = fight::ConditionFactoryTemplate<ConversationTypeCondition>::~ConditionFactoryTemplate (0x00411250, 79 B)
 // By: RRutherrfordd (Founder) | Flags: /O2 /Ot /Oy /G6 /Gd /GR /EHsc /Zp4
 // What it does: Destructor of fight::ConditionFactoryTemplate<ConversationTypeCondition>: calls the empty function 0x005E1BB0, then its base's destructor.
 // ============================================================================
@@ -8260,7 +8260,7 @@ template <> fight::ConditionFactoryTemplate<ConversationTypeCondition>::~Conditi
 }
 
 // ============================================================================
-// [VERIFIED] sub_00411310 (0x00411310, 86 B)
+// [VERIFIED] sub_00411310 = fight::ConditionFactoryTemplate<AlertStatusCondition>::ConditionFactoryTemplate (0x00411310, 86 B)
 // By: RRutherrfordd (Founder) | Flags: /O2 /Ot /Oy /G6 /Gd /GR /EHsc /Zp4
 // What it does: Constructor of fight::ConditionFactoryTemplate<AlertStatusCondition >: builds the base entity, sets its name and calls the empty function 0x005E1BB0.
 // ============================================================================
@@ -8319,7 +8319,7 @@ template <> fight::ConditionFactoryTemplate<AlertStatusCondition >::ConditionFac
 }
 
 // ============================================================================
-// [VERIFIED] sub_00411390 (0x00411390, 79 B)
+// [VERIFIED] sub_00411390 = fight::ConditionFactoryTemplate<AlertStatusCondition>::~ConditionFactoryTemplate (0x00411390, 79 B)
 // By: RRutherrfordd (Founder) | Flags: /O2 /Ot /Oy /G6 /Gd /GR /EHsc /Zp4
 // What it does: Destructor of fight::ConditionFactoryTemplate<AlertStatusCondition>: calls the empty function 0x005E1BB0, then its base fight::ConditionFactory's destructor.
 // ============================================================================
@@ -8358,7 +8358,7 @@ template <> fight::ConditionFactoryTemplate<AlertStatusCondition>::~ConditionFac
 }
 
 // ============================================================================
-// [VERIFIED] sub_00411450 (0x00411450, 86 B)
+// [VERIFIED] sub_00411450 = fight::ConditionFactoryTemplate<IsCrouchingCondition>::ConditionFactoryTemplate (0x00411450, 86 B)
 // By: RRutherrfordd (Founder) | Flags: /O2 /Ot /Oy /G6 /Gd /GR /EHsc /Zp4
 // What it does: Constructor of fight::ConditionFactoryTemplate<IsCrouchingCondition >: builds the base entity, sets its name and calls the empty function 0x005E1BB0.
 // ============================================================================
@@ -8417,7 +8417,7 @@ template <> fight::ConditionFactoryTemplate<IsCrouchingCondition >::ConditionFac
 }
 
 // ============================================================================
-// [VERIFIED] sub_004114D0 (0x004114D0, 79 B)
+// [VERIFIED] sub_004114D0 = fight::ConditionFactoryTemplate<IsCrouchingCondition>::~ConditionFactoryTemplate (0x004114D0, 79 B)
 // By: RRutherrfordd (Founder) | Flags: /O2 /Ot /Oy /G6 /Gd /GR /EHsc /Zp4
 // What it does: Destructor of fight::ConditionFactoryTemplate<IsCrouchingCondition>: calls the empty function 0x005E1BB0, then its base fight::ConditionFactory's destructor.
 // ============================================================================
@@ -8456,7 +8456,7 @@ template <> fight::ConditionFactoryTemplate<IsCrouchingCondition>::~ConditionFac
 }
 
 // ============================================================================
-// [VERIFIED] sub_00411590 (0x00411590, 86 B)
+// [VERIFIED] sub_00411590 = fight::ConditionFactoryTemplate<IsCrouchRunCondition>::ConditionFactoryTemplate (0x00411590, 86 B)
 // By: RRutherrfordd (Founder) | Flags: /O2 /Ot /Oy /G6 /Gd /GR /EHsc /Zp4
 // What it does: Constructor of fight::ConditionFactoryTemplate<IsCrouchRunCondition >: builds the base entity, sets its name and calls the empty function 0x005E1BB0.
 // ============================================================================
@@ -8515,7 +8515,7 @@ template <> fight::ConditionFactoryTemplate<IsCrouchRunCondition >::ConditionFac
 }
 
 // ============================================================================
-// [VERIFIED] sub_00411610 (0x00411610, 79 B)
+// [VERIFIED] sub_00411610 = fight::ConditionFactoryTemplate<IsCrouchRunCondition>::~ConditionFactoryTemplate (0x00411610, 79 B)
 // By: RRutherrfordd (Founder) | Flags: /O2 /Ot /Oy /G6 /Gd /GR /EHsc /Zp4
 // What it does: Destructor of fight::ConditionFactoryTemplate<IsCrouchRunCondition>: calls the empty function 0x005E1BB0, then its base fight::ConditionFactory's destructor.
 // ============================================================================
@@ -8554,7 +8554,7 @@ template <> fight::ConditionFactoryTemplate<IsCrouchRunCondition>::~ConditionFac
 }
 
 // ============================================================================
-// [VERIFIED] sub_004116D0 (0x004116D0, 86 B)
+// [VERIFIED] sub_004116D0 = fight::ConditionFactoryTemplate<IsInjuredCondition>::ConditionFactoryTemplate (0x004116D0, 86 B)
 // By: RRutherrfordd (Founder) | Flags: /O2 /Ot /Oy /G6 /Gd /GR /EHsc /Zp4
 // What it does: Constructor of fight::ConditionFactoryTemplate<IsInjuredCondition >: builds the base entity, sets its name (0x006683C0) and calls the empty function 0x005E1BB0.
 // ============================================================================
@@ -8613,7 +8613,7 @@ template <> fight::ConditionFactoryTemplate<IsInjuredCondition >::ConditionFacto
 }
 
 // ============================================================================
-// [VERIFIED] sub_00411750 (0x00411750, 79 B)
+// [VERIFIED] sub_00411750 = fight::ConditionFactoryTemplate<IsInjuredCondition>::~ConditionFactoryTemplate (0x00411750, 79 B)
 // By: RRutherrfordd (Founder) | Flags: /O2 /Ot /Oy /G6 /Gd /GR /EHsc /Zp4
 // What it does: Destructor of fight::ConditionFactoryTemplate<IsInjuredCondition>: calls the empty function 0x005E1BB0, then the destructor of its base fight::ConditionFactory.
 // ============================================================================
@@ -8652,7 +8652,7 @@ template <> fight::ConditionFactoryTemplate<IsInjuredCondition>::~ConditionFacto
 }
 
 // ============================================================================
-// [VERIFIED] sub_00411810 (0x00411810, 86 B)
+// [VERIFIED] sub_00411810 = fight::ConditionFactoryTemplate<IsWeaponRaised>::ConditionFactoryTemplate (0x00411810, 86 B)
 // By: RRutherrfordd (Founder) | Flags: /O2 /Ot /Oy /G6 /Gd /GR /EHsc /Zp4
 // What it does: Constructor of fight::ConditionFactoryTemplate<IsWeaponRaised >: builds the base entity, sets its name (0x006683C0) and calls the empty function 0x005E1BB0.
 // ============================================================================
@@ -8711,7 +8711,7 @@ template <> fight::ConditionFactoryTemplate<IsWeaponRaised >::ConditionFactoryTe
 }
 
 // ============================================================================
-// [VERIFIED] sub_00411890 (0x00411890, 79 B)
+// [VERIFIED] sub_00411890 = fight::ConditionFactoryTemplate<IsWeaponRaised>::~ConditionFactoryTemplate (0x00411890, 79 B)
 // By: RRutherrfordd (Founder) | Flags: /O2 /Ot /Oy /G6 /Gd /GR /EHsc /Zp4
 // What it does: Destructor of fight::ConditionFactoryTemplate<IsWeaponRaised>: calls the empty function 0x005E1BB0, then the destructor of its base fight::ConditionFactory.
 // ============================================================================
@@ -8750,7 +8750,7 @@ template <> fight::ConditionFactoryTemplate<IsWeaponRaised>::~ConditionFactoryTe
 }
 
 // ============================================================================
-// [VERIFIED] sub_00411950 (0x00411950, 86 B)
+// [VERIFIED] sub_00411950 = fight::ConditionFactoryTemplate<IsRageMode>::ConditionFactoryTemplate (0x00411950, 86 B)
 // By: RRutherrfordd (Founder) | Flags: /O2 /Ot /Oy /G6 /Gd /GR /EHsc /Zp4
 // What it does: Constructor of fight::ConditionFactoryTemplate<IsRageMode >: builds the base entity, sets its name (0x006683C0) and calls the empty function 0x005E1BB0.
 // ============================================================================
@@ -8809,7 +8809,7 @@ template <> fight::ConditionFactoryTemplate<IsRageMode >::ConditionFactoryTempla
 }
 
 // ============================================================================
-// [VERIFIED] sub_004119D0 (0x004119D0, 79 B)
+// [VERIFIED] sub_004119D0 = fight::ConditionFactoryTemplate<IsRageMode>::~ConditionFactoryTemplate (0x004119D0, 79 B)
 // By: RRutherrfordd (Founder) | Flags: /O2 /Ot /Oy /G6 /Gd /GR /EHsc /Zp4
 // What it does: Destructor of fight::ConditionFactoryTemplate<IsRageMode>: calls the shared empty function 0x005E1BB0, then the destructor of its base fight::ConditionFactory.
 // ============================================================================
@@ -8848,7 +8848,7 @@ template <> fight::ConditionFactoryTemplate<IsRageMode>::~ConditionFactoryTempla
 }
 
 // ============================================================================
-// [VERIFIED] sub_00411A90 (0x00411A90, 86 B)
+// [VERIFIED] sub_00411A90 = fight::ConditionFactoryTemplate<DirectionalGetHitCondition>::ConditionFactoryTemplate (0x00411A90, 86 B)
 // By: RRutherrfordd (Founder) | Flags: /O2 /Ot /Oy /G6 /Gd /GR /EHsc /Zp4
 // What it does: Constructor of fight::ConditionFactoryTemplate<DirectionalGetHitCondition >: builds the base entity, sets its name and calls the empty function 0x005E1BB0.
 // ============================================================================
@@ -8907,7 +8907,7 @@ template <> fight::ConditionFactoryTemplate<DirectionalGetHitCondition >::Condit
 }
 
 // ============================================================================
-// [VERIFIED] sub_00411B10 (0x00411B10, 79 B)
+// [VERIFIED] sub_00411B10 = fight::ConditionFactoryTemplate<DirectionalGetHitCondition>::~ConditionFactoryTemplate (0x00411B10, 79 B)
 // By: RRutherrfordd (Founder) | Flags: /O2 /Ot /Oy /G6 /Gd /GR /EHsc /Zp4
 // What it does: Destructor of fight::ConditionFactoryTemplate<DirectionalGetHitCondition>: calls the empty function 0x005E1BB0, then its base's destructor.
 // ============================================================================
@@ -8946,7 +8946,7 @@ template <> fight::ConditionFactoryTemplate<DirectionalGetHitCondition>::~Condit
 }
 
 // ============================================================================
-// [VERIFIED] sub_00411BD0 (0x00411BD0, 86 B)
+// [VERIFIED] sub_00411BD0 = fight::ConditionFactoryTemplate<DistanceToTargetCondition>::ConditionFactoryTemplate (0x00411BD0, 86 B)
 // By: RRutherrfordd (Founder) | Flags: /O2 /Ot /Oy /G6 /Gd /GR /EHsc /Zp4
 // What it does: Constructor of fight::ConditionFactoryTemplate<DistanceToTargetCondition >: builds the base entity, sets its name and calls the function 0x004109A0.
 // ============================================================================
@@ -9005,7 +9005,7 @@ template <> fight::ConditionFactoryTemplate<DistanceToTargetCondition >::Conditi
 }
 
 // ============================================================================
-// [VERIFIED] sub_00411C50 (0x00411C50, 79 B)
+// [VERIFIED] sub_00411C50 = fight::ConditionFactoryTemplate<DistanceToTargetCondition>::~ConditionFactoryTemplate (0x00411C50, 79 B)
 // By: RRutherrfordd (Founder) | Flags: /O2 /Ot /Oy /G6 /Gd /GR /EHsc /Zp4
 // What it does: Destructor of fight::ConditionFactoryTemplate<DistanceToTargetCondition>: calls the function 0x0040F630, then its base fight::ConditionFactory's destructor.
 // ============================================================================
@@ -9044,7 +9044,7 @@ template <> fight::ConditionFactoryTemplate<DistanceToTargetCondition>::~Conditi
 }
 
 // ============================================================================
-// [VERIFIED] sub_00411D10 (0x00411D10, 86 B)
+// [VERIFIED] sub_00411D10 = fight::ConditionFactoryTemplate<WeaponGroupCondition>::ConditionFactoryTemplate (0x00411D10, 86 B)
 // By: RRutherrfordd (Founder) | Flags: /O2 /Ot /Oy /G6 /Gd /GR /EHsc /Zp4
 // What it does: Constructor of fight::ConditionFactoryTemplate<WeaponGroupCondition >: builds the base entity, sets its name (0x006683C0) and calls the function 0x00410410.
 // ============================================================================
@@ -9103,7 +9103,7 @@ template <> fight::ConditionFactoryTemplate<WeaponGroupCondition >::ConditionFac
 }
 
 // ============================================================================
-// [VERIFIED] sub_00411D90 (0x00411D90, 79 B)
+// [VERIFIED] sub_00411D90 = fight::ConditionFactoryTemplate<WeaponGroupCondition>::~ConditionFactoryTemplate (0x00411D90, 79 B)
 // By: RRutherrfordd (Founder) | Flags: /O2 /Ot /Oy /G6 /Gd /GR /EHsc /Zp4
 // What it does: Destructor of fight::ConditionFactoryTemplate<WeaponGroupCondition>: calls the function 0x0040F690, then the destructor of its base fight::ConditionFactory.
 // ============================================================================
@@ -9142,7 +9142,7 @@ template <> fight::ConditionFactoryTemplate<WeaponGroupCondition>::~ConditionFac
 }
 
 // ============================================================================
-// [VERIFIED] sub_00411E50 (0x00411E50, 86 B)
+// [VERIFIED] sub_00411E50 = fight::ConditionFactoryTemplate<ButtonEventCondition>::ConditionFactoryTemplate (0x00411E50, 86 B)
 // By: RRutherrfordd (Founder) | Flags: /O2 /Ot /Oy /G6 /Gd /GR /EHsc /Zp4
 // What it does: Constructor of fight::ConditionFactoryTemplate<ButtonEventCondition >: builds the base entity, sets its name and calls the empty function 0x005E1BB0.
 // ============================================================================
@@ -9201,7 +9201,7 @@ template <> fight::ConditionFactoryTemplate<ButtonEventCondition >::ConditionFac
 }
 
 // ============================================================================
-// [VERIFIED] sub_00411ED0 (0x00411ED0, 79 B)
+// [VERIFIED] sub_00411ED0 = fight::ConditionFactoryTemplate<ButtonEventCondition>::~ConditionFactoryTemplate (0x00411ED0, 79 B)
 // By: RRutherrfordd (Founder) | Flags: /O2 /Ot /Oy /G6 /Gd /GR /EHsc /Zp4
 // What it does: Destructor of fight::ConditionFactoryTemplate<ButtonEventCondition>: calls the empty function 0x005E1BB0, then its base fight::ConditionFactory's destructor.
 // ============================================================================
@@ -9240,7 +9240,7 @@ template <> fight::ConditionFactoryTemplate<ButtonEventCondition>::~ConditionFac
 }
 
 // ============================================================================
-// [VERIFIED] sub_00411F90 (0x00411F90, 86 B)
+// [VERIFIED] sub_00411F90 = fight::ConditionFactoryTemplate<MeleeAttackDirectionCondition>::ConditionFactoryTemplate (0x00411F90, 86 B)
 // By: RRutherrfordd (Founder) | Flags: /O2 /Ot /Oy /G6 /Gd /GR /EHsc /Zp4
 // What it does: Constructor of fight::ConditionFactoryTemplate<MeleeAttackDirectionCondition >: builds the base entity, sets its name and calls the empty function 0x005E1BB0.
 // ============================================================================
@@ -9299,7 +9299,7 @@ template <> fight::ConditionFactoryTemplate<MeleeAttackDirectionCondition >::Con
 }
 
 // ============================================================================
-// [VERIFIED] sub_00412010 (0x00412010, 79 B)
+// [VERIFIED] sub_00412010 = fight::ConditionFactoryTemplate<MeleeAttackDirectionCondition>::~ConditionFactoryTemplate (0x00412010, 79 B)
 // By: RRutherrfordd (Founder) | Flags: /O2 /Ot /Oy /G6 /Gd /GR /EHsc /Zp4
 // What it does: Destructor of fight::ConditionFactoryTemplate<MeleeAttackDirectionCondition>: calls the empty function 0x005E1BB0, then its base's destructor.
 // ============================================================================
@@ -9338,7 +9338,7 @@ template <> fight::ConditionFactoryTemplate<MeleeAttackDirectionCondition>::~Con
 }
 
 // ============================================================================
-// [VERIFIED] sub_004120D0 (0x004120D0, 86 B)
+// [VERIFIED] sub_004120D0 = fight::ConditionFactoryTemplate<MeleeGetHitTypeCondition>::ConditionFactoryTemplate (0x004120D0, 86 B)
 // By: RRutherrfordd (Founder) | Flags: /O2 /Ot /Oy /G6 /Gd /GR /EHsc /Zp4
 // What it does: Constructor of fight::ConditionFactoryTemplate<MeleeGetHitTypeCondition >: builds the base entity, sets its name and calls the empty function 0x005E1BB0.
 // ============================================================================
@@ -9397,7 +9397,7 @@ template <> fight::ConditionFactoryTemplate<MeleeGetHitTypeCondition >::Conditio
 }
 
 // ============================================================================
-// [VERIFIED] sub_00412150 (0x00412150, 79 B)
+// [VERIFIED] sub_00412150 = fight::ConditionFactoryTemplate<MeleeGetHitTypeCondition>::~ConditionFactoryTemplate (0x00412150, 79 B)
 // By: RRutherrfordd (Founder) | Flags: /O2 /Ot /Oy /G6 /Gd /GR /EHsc /Zp4
 // What it does: Destructor of fight::ConditionFactoryTemplate<MeleeGetHitTypeCondition>: calls the empty function 0x005E1BB0, then its base's destructor.
 // ============================================================================
@@ -9436,7 +9436,7 @@ template <> fight::ConditionFactoryTemplate<MeleeGetHitTypeCondition>::~Conditio
 }
 
 // ============================================================================
-// [VERIFIED] sub_00412210 (0x00412210, 86 B)
+// [VERIFIED] sub_00412210 = fight::ConditionFactoryTemplate<MeleeGetHitDirectionCondition>::ConditionFactoryTemplate (0x00412210, 86 B)
 // By: RRutherrfordd (Founder) | Flags: /O2 /Ot /Oy /G6 /Gd /GR /EHsc /Zp4
 // What it does: Constructor of fight::ConditionFactoryTemplate<MeleeGetHitDirectionCondition >: builds the base entity, sets its name and calls the empty function 0x005E1BB0.
 // ============================================================================
@@ -9495,7 +9495,7 @@ template <> fight::ConditionFactoryTemplate<MeleeGetHitDirectionCondition >::Con
 }
 
 // ============================================================================
-// [VERIFIED] sub_00412290 (0x00412290, 79 B)
+// [VERIFIED] sub_00412290 = fight::ConditionFactoryTemplate<MeleeGetHitDirectionCondition>::~ConditionFactoryTemplate (0x00412290, 79 B)
 // By: RRutherrfordd (Founder) | Flags: /O2 /Ot /Oy /G6 /Gd /GR /EHsc /Zp4
 // What it does: Destructor of fight::ConditionFactoryTemplate<MeleeGetHitDirectionCondition>: calls the empty function 0x005E1BB0, then its base's destructor.
 // ============================================================================
@@ -9534,7 +9534,7 @@ template <> fight::ConditionFactoryTemplate<MeleeGetHitDirectionCondition>::~Con
 }
 
 // ============================================================================
-// [VERIFIED] sub_00412350 (0x00412350, 86 B)
+// [VERIFIED] sub_00412350 = fight::ConditionFactoryTemplate<SpeedCondition>::ConditionFactoryTemplate (0x00412350, 86 B)
 // By: RRutherrfordd (Founder) | Flags: /O2 /Ot /Oy /G6 /Gd /GR /EHsc /Zp4
 // What it does: Constructor of fight::ConditionFactoryTemplate<SpeedCondition >: builds the base entity, sets its name (0x006683C0) and calls the function 0x004108B0.
 // ============================================================================
@@ -9593,7 +9593,7 @@ template <> fight::ConditionFactoryTemplate<SpeedCondition >::ConditionFactoryTe
 }
 
 // ============================================================================
-// [VERIFIED] sub_004123D0 (0x004123D0, 79 B)
+// [VERIFIED] sub_004123D0 = fight::ConditionFactoryTemplate<SpeedCondition>::~ConditionFactoryTemplate (0x004123D0, 79 B)
 // By: RRutherrfordd (Founder) | Flags: /O2 /Ot /Oy /G6 /Gd /GR /EHsc /Zp4
 // What it does: Destructor of fight::ConditionFactoryTemplate<SpeedCondition>: calls the function 0x0040F5D0, then the destructor of its base fight::ConditionFactory.
 // ============================================================================
@@ -9632,7 +9632,7 @@ template <> fight::ConditionFactoryTemplate<SpeedCondition>::~ConditionFactoryTe
 }
 
 // ============================================================================
-// [VERIFIED] sub_00412490 (0x00412490, 86 B)
+// [VERIFIED] sub_00412490 = fight::TrackFactoryTemplate<AnimationTrack>::TrackFactoryTemplate (0x00412490, 86 B)
 // By: RRutherrfordd (Founder) | Flags: /O2 /Ot /Oy /G6 /Gd /GR /EHsc /Zp4
 // What it does: Constructor of fight::TrackFactoryTemplate<AnimationTrack >: builds the base entity, sets its name (0x006683C0) and calls the function 0x0041BD80.
 // ============================================================================
@@ -9691,7 +9691,7 @@ template <> fight::TrackFactoryTemplate<AnimationTrack >::TrackFactoryTemplate(c
 }
 
 // ============================================================================
-// [VERIFIED] sub_00412510 (0x00412510, 79 B)
+// [VERIFIED] sub_00412510 = fight::TrackFactoryTemplate<AnimationTrack>::~TrackFactoryTemplate (0x00412510, 79 B)
 // By: RRutherrfordd (Founder) | Flags: /O2 /Ot /Oy /G6 /Gd /GR /EHsc /Zp4
 // What it does: Destructor of fight::TrackFactoryTemplate<AnimationTrack>: calls the function 0x0041BBE0, then the destructor of its base fight::TrackFactory.
 // ============================================================================
@@ -9730,7 +9730,7 @@ template <> fight::TrackFactoryTemplate<AnimationTrack>::~TrackFactoryTemplate()
 }
 
 // ============================================================================
-// [VERIFIED] sub_004125D0 (0x004125D0, 86 B)
+// [VERIFIED] sub_004125D0 = fight::TrackFactoryTemplate<Animation360Track>::TrackFactoryTemplate (0x004125D0, 86 B)
 // By: RRutherrfordd (Founder) | Flags: /O2 /Ot /Oy /G6 /Gd /GR /EHsc /Zp4
 // What it does: Constructor of fight::TrackFactoryTemplate<Animation360Track >: builds the base entity, sets its name (0x006683C0) and calls the function 0x0041BA50.
 // ============================================================================
@@ -9789,7 +9789,7 @@ template <> fight::TrackFactoryTemplate<Animation360Track >::TrackFactoryTemplat
 }
 
 // ============================================================================
-// [VERIFIED] sub_00412650 (0x00412650, 79 B)
+// [VERIFIED] sub_00412650 = fight::TrackFactoryTemplate<Animation360Track>::~TrackFactoryTemplate (0x00412650, 79 B)
 // By: RRutherrfordd (Founder) | Flags: /O2 /Ot /Oy /G6 /Gd /GR /EHsc /Zp4
 // What it does: Destructor of fight::TrackFactoryTemplate<Animation360Track>: calls the function 0x0041B970, then the destructor of its base fight::TrackFactory.
 // ============================================================================
@@ -9828,7 +9828,7 @@ template <> fight::TrackFactoryTemplate<Animation360Track>::~TrackFactoryTemplat
 }
 
 // ============================================================================
-// [VERIFIED] sub_00412710 (0x00412710, 86 B)
+// [VERIFIED] sub_00412710 = fight::TrackFactoryTemplate<AnimationRewinderTrack>::TrackFactoryTemplate (0x00412710, 86 B)
 // By: RRutherrfordd (Founder) | Flags: /O2 /Ot /Oy /G6 /Gd /GR /EHsc /Zp4
 // What it does: Constructor of fight::TrackFactoryTemplate<AnimationRewinderTrack >: builds the base entity, sets its name (0x006683C0) and calls the function 0x0041C6A0.
 // ============================================================================
@@ -9887,7 +9887,7 @@ template <> fight::TrackFactoryTemplate<AnimationRewinderTrack >::TrackFactoryTe
 }
 
 // ============================================================================
-// [VERIFIED] sub_00412790 (0x00412790, 79 B)
+// [VERIFIED] sub_00412790 = fight::TrackFactoryTemplate<AnimationRewinderTrack>::~TrackFactoryTemplate (0x00412790, 79 B)
 // By: RRutherrfordd (Founder) | Flags: /O2 /Ot /Oy /G6 /Gd /GR /EHsc /Zp4
 // What it does: Destructor of fight::TrackFactoryTemplate<AnimationRewinderTrack>: calls the function 0x0041C650, then the destructor of its base fight::TrackFactory.
 // ============================================================================
@@ -9926,7 +9926,7 @@ template <> fight::TrackFactoryTemplate<AnimationRewinderTrack>::~TrackFactoryTe
 }
 
 // ============================================================================
-// [VERIFIED] sub_00412850 (0x00412850, 86 B)
+// [VERIFIED] sub_00412850 = fight::TrackFactoryTemplate<LayeredAnimationTrack>::TrackFactoryTemplate (0x00412850, 86 B)
 // By: RRutherrfordd (Founder) | Flags: /O2 /Ot /Oy /G6 /Gd /GR /EHsc /Zp4
 // What it does: Constructor of fight::TrackFactoryTemplate<LayeredAnimationTrack >: builds the base entity, sets its name (0x006683C0) and calls the function 0x0041E560.
 // ============================================================================
@@ -9985,7 +9985,7 @@ template <> fight::TrackFactoryTemplate<LayeredAnimationTrack >::TrackFactoryTem
 }
 
 // ============================================================================
-// [VERIFIED] sub_004128D0 (0x004128D0, 79 B)
+// [VERIFIED] sub_004128D0 = fight::TrackFactoryTemplate<LayeredAnimationTrack>::~TrackFactoryTemplate (0x004128D0, 79 B)
 // By: RRutherrfordd (Founder) | Flags: /O2 /Ot /Oy /G6 /Gd /GR /EHsc /Zp4
 // What it does: Destructor of fight::TrackFactoryTemplate<LayeredAnimationTrack>: calls the function 0x0041E470, then the destructor of its base fight::TrackFactory.
 // ============================================================================
@@ -10024,7 +10024,7 @@ template <> fight::TrackFactoryTemplate<LayeredAnimationTrack>::~TrackFactoryTem
 }
 
 // ============================================================================
-// [VERIFIED] sub_00412990 (0x00412990, 86 B)
+// [VERIFIED] sub_00412990 = fight::TrackFactoryTemplate<BlendTrack>::TrackFactoryTemplate (0x00412990, 86 B)
 // By: RRutherrfordd (Founder) | Flags: /O2 /Ot /Oy /G6 /Gd /GR /EHsc /Zp4
 // What it does: Constructor of fight::TrackFactoryTemplate<BlendTrack >: builds the base entity, sets its name from the argument (0x006683C0) and calls the function 0x0041C900.
 // ============================================================================
@@ -10083,7 +10083,7 @@ template <> fight::TrackFactoryTemplate<BlendTrack >::TrackFactoryTemplate(const
 }
 
 // ============================================================================
-// [VERIFIED] sub_00412A10 (0x00412A10, 79 B)
+// [VERIFIED] sub_00412A10 = fight::TrackFactoryTemplate<BlendTrack>::~TrackFactoryTemplate (0x00412A10, 79 B)
 // By: RRutherrfordd (Founder) | Flags: /O2 /Ot /Oy /G6 /Gd /GR /EHsc /Zp4
 // What it does: Destructor of fight::TrackFactoryTemplate<BlendTrack>: calls the function 0x0041C880, then the destructor of its base fight::TrackFactory.
 // ============================================================================
@@ -10122,7 +10122,7 @@ template <> fight::TrackFactoryTemplate<BlendTrack>::~TrackFactoryTemplate()
 }
 
 // ============================================================================
-// [VERIFIED] sub_00412AD0 (0x00412AD0, 86 B)
+// [VERIFIED] sub_00412AD0 = fight::TrackFactoryTemplate<JointCollisionTrack>::TrackFactoryTemplate (0x00412AD0, 86 B)
 // By: RRutherrfordd (Founder) | Flags: /O2 /Ot /Oy /G6 /Gd /GR /EHsc /Zp4
 // What it does: Constructor of fight::TrackFactoryTemplate<JointCollisionTrack >: builds the base entity, sets its name (0x006683C0) and calls the function 0x0041CE60.
 // ============================================================================
@@ -10181,7 +10181,7 @@ template <> fight::TrackFactoryTemplate<JointCollisionTrack >::TrackFactoryTempl
 }
 
 // ============================================================================
-// [VERIFIED] sub_00412B50 (0x00412B50, 79 B)
+// [VERIFIED] sub_00412B50 = fight::TrackFactoryTemplate<JointCollisionTrack>::~TrackFactoryTemplate (0x00412B50, 79 B)
 // By: RRutherrfordd (Founder) | Flags: /O2 /Ot /Oy /G6 /Gd /GR /EHsc /Zp4
 // What it does: Destructor of fight::TrackFactoryTemplate<JointCollisionTrack>: calls the function 0x0041CD70, then the destructor of its base fight::TrackFactory.
 // ============================================================================
@@ -10220,7 +10220,7 @@ template <> fight::TrackFactoryTemplate<JointCollisionTrack>::~TrackFactoryTempl
 }
 
 // ============================================================================
-// [VERIFIED] sub_00412C10 (0x00412C10, 86 B)
+// [VERIFIED] sub_00412C10 = fight::TrackFactoryTemplate<LocomotionTrack>::TrackFactoryTemplate (0x00412C10, 86 B)
 // By: RRutherrfordd (Founder) | Flags: /O2 /Ot /Oy /G6 /Gd /GR /EHsc /Zp4
 // What it does: Constructor of fight::TrackFactoryTemplate<LocomotionTrack >: builds the base entity, sets its name (0x006683C0) and calls the empty function 0x005E1BB0.
 // ============================================================================
@@ -10279,7 +10279,7 @@ template <> fight::TrackFactoryTemplate<LocomotionTrack >::TrackFactoryTemplate(
 }
 
 // ============================================================================
-// [VERIFIED] sub_00412C90 (0x00412C90, 79 B)
+// [VERIFIED] sub_00412C90 = fight::TrackFactoryTemplate<LocomotionTrack>::~TrackFactoryTemplate (0x00412C90, 79 B)
 // By: RRutherrfordd (Founder) | Flags: /O2 /Ot /Oy /G6 /Gd /GR /EHsc /Zp4
 // What it does: Destructor of fight::TrackFactoryTemplate<LocomotionTrack>: calls the shared empty function 0x005E1BB0, then the destructor of its base fight::TrackFactory.
 // ============================================================================
@@ -10318,7 +10318,7 @@ template <> fight::TrackFactoryTemplate<LocomotionTrack>::~TrackFactoryTemplate(
 }
 
 // ============================================================================
-// [VERIFIED] sub_00412D50 (0x00412D50, 86 B)
+// [VERIFIED] sub_00412D50 = fight::TrackFactoryTemplate<LocomotionAnimDataTrack>::TrackFactoryTemplate (0x00412D50, 86 B)
 // By: RRutherrfordd (Founder) | Flags: /O2 /Ot /Oy /G6 /Gd /GR /EHsc /Zp4
 // What it does: Constructor of fight::TrackFactoryTemplate<LocomotionAnimDataTrack >: builds the base entity, sets its name and calls the empty function 0x005E1BB0.
 // ============================================================================
@@ -10377,7 +10377,7 @@ template <> fight::TrackFactoryTemplate<LocomotionAnimDataTrack >::TrackFactoryT
 }
 
 // ============================================================================
-// [VERIFIED] sub_00412DD0 (0x00412DD0, 79 B)
+// [VERIFIED] sub_00412DD0 = fight::TrackFactoryTemplate<LocomotionAnimDataTrack>::~TrackFactoryTemplate (0x00412DD0, 79 B)
 // By: RRutherrfordd (Founder) | Flags: /O2 /Ot /Oy /G6 /Gd /GR /EHsc /Zp4
 // What it does: Destructor of fight::TrackFactoryTemplate<LocomotionAnimDataTrack>: calls the empty function 0x005E1BB0, then the destructor of its base fight::TrackFactory.
 // ============================================================================
@@ -10416,7 +10416,7 @@ template <> fight::TrackFactoryTemplate<LocomotionAnimDataTrack>::~TrackFactoryT
 }
 
 // ============================================================================
-// [VERIFIED] sub_00412E90 (0x00412E90, 86 B)
+// [VERIFIED] sub_00412E90 = fight::TrackFactoryTemplate<AnimationRetargetingTrack>::TrackFactoryTemplate (0x00412E90, 86 B)
 // By: RRutherrfordd (Founder) | Flags: /O2 /Ot /Oy /G6 /Gd /GR /EHsc /Zp4
 // What it does: Constructor of fight::TrackFactoryTemplate<AnimationRetargetingTrack >: builds the base entity, sets its name (0x006683C0) and calls the function 0x0041C270.
 // ============================================================================
@@ -10475,7 +10475,7 @@ template <> fight::TrackFactoryTemplate<AnimationRetargetingTrack >::TrackFactor
 }
 
 // ============================================================================
-// [VERIFIED] sub_00412F10 (0x00412F10, 79 B)
+// [VERIFIED] sub_00412F10 = fight::TrackFactoryTemplate<AnimationRetargetingTrack>::~TrackFactoryTemplate (0x00412F10, 79 B)
 // By: RRutherrfordd (Founder) | Flags: /O2 /Ot /Oy /G6 /Gd /GR /EHsc /Zp4
 // What it does: Destructor of fight::TrackFactoryTemplate<AnimationRetargetingTrack>: calls the function 0x0041C0A0, then the destructor of its base fight::TrackFactory.
 // ============================================================================
@@ -10514,7 +10514,7 @@ template <> fight::TrackFactoryTemplate<AnimationRetargetingTrack>::~TrackFactor
 }
 
 // ============================================================================
-// [VERIFIED] sub_00412FD0 (0x00412FD0, 86 B)
+// [VERIFIED] sub_00412FD0 = fight::TrackFactoryTemplate<DismemberTrack>::TrackFactoryTemplate (0x00412FD0, 86 B)
 // By: RRutherrfordd (Founder) | Flags: /O2 /Ot /Oy /G6 /Gd /GR /EHsc /Zp4
 // What it does: Constructor of fight::TrackFactoryTemplate<DismemberTrack >: builds the base entity, sets its name (0x006683C0) and calls the function 0x0041D150.
 // ============================================================================
@@ -10573,7 +10573,7 @@ template <> fight::TrackFactoryTemplate<DismemberTrack >::TrackFactoryTemplate(c
 }
 
 // ============================================================================
-// [VERIFIED] sub_00413050 (0x00413050, 79 B)
+// [VERIFIED] sub_00413050 = fight::TrackFactoryTemplate<DismemberTrack>::~TrackFactoryTemplate (0x00413050, 79 B)
 // By: RRutherrfordd (Founder) | Flags: /O2 /Ot /Oy /G6 /Gd /GR /EHsc /Zp4
 // What it does: Destructor of fight::TrackFactoryTemplate<DismemberTrack>: calls the function 0x0041D000, then the destructor of its base fight::TrackFactory.
 // ============================================================================
@@ -10612,7 +10612,7 @@ template <> fight::TrackFactoryTemplate<DismemberTrack>::~TrackFactoryTemplate()
 }
 
 // ============================================================================
-// [VERIFIED] sub_00413110 (0x00413110, 86 B)
+// [VERIFIED] sub_00413110 = fight::TrackFactoryTemplate<ExecScriptFunctionTrack>::TrackFactoryTemplate (0x00413110, 86 B)
 // By: RRutherrfordd (Founder) | Flags: /O2 /Ot /Oy /G6 /Gd /GR /EHsc /Zp4
 // What it does: Constructor of fight::TrackFactoryTemplate<ExecScriptFunctionTrack >: builds the base entity, sets its name and calls the empty function 0x005E1BB0.
 // ============================================================================
@@ -10671,7 +10671,7 @@ template <> fight::TrackFactoryTemplate<ExecScriptFunctionTrack >::TrackFactoryT
 }
 
 // ============================================================================
-// [VERIFIED] sub_00413190 (0x00413190, 79 B)
+// [VERIFIED] sub_00413190 = fight::TrackFactoryTemplate<ExecScriptFunctionTrack>::~TrackFactoryTemplate (0x00413190, 79 B)
 // By: RRutherrfordd (Founder) | Flags: /O2 /Ot /Oy /G6 /Gd /GR /EHsc /Zp4
 // What it does: Destructor of fight::TrackFactoryTemplate<ExecScriptFunctionTrack>: calls the empty function 0x005E1BB0, then the destructor of its base fight::TrackFactory.
 // ============================================================================
@@ -10710,7 +10710,7 @@ template <> fight::TrackFactoryTemplate<ExecScriptFunctionTrack>::~TrackFactoryT
 }
 
 // ============================================================================
-// [VERIFIED] sub_00413250 (0x00413250, 86 B)
+// [VERIFIED] sub_00413250 = fight::TrackFactoryTemplate<ExitConditionTrack>::TrackFactoryTemplate (0x00413250, 86 B)
 // By: RRutherrfordd (Founder) | Flags: /O2 /Ot /Oy /G6 /Gd /GR /EHsc /Zp4
 // What it does: Constructor of fight::TrackFactoryTemplate<ExitConditionTrack >: builds the base entity, sets its name (0x006683C0) and calls the function 0x0041E0F0.
 // ============================================================================
@@ -10769,7 +10769,7 @@ template <> fight::TrackFactoryTemplate<ExitConditionTrack >::TrackFactoryTempla
 }
 
 // ============================================================================
-// [VERIFIED] sub_004132D0 (0x004132D0, 79 B)
+// [VERIFIED] sub_004132D0 = fight::TrackFactoryTemplate<ExitConditionTrack>::~TrackFactoryTemplate (0x004132D0, 79 B)
 // By: RRutherrfordd (Founder) | Flags: /O2 /Ot /Oy /G6 /Gd /GR /EHsc /Zp4
 // What it does: Destructor of fight::TrackFactoryTemplate<ExitConditionTrack>: calls the function 0x0041DF20, then the destructor of its base fight::TrackFactory.
 // ============================================================================
@@ -10808,7 +10808,7 @@ template <> fight::TrackFactoryTemplate<ExitConditionTrack>::~TrackFactoryTempla
 }
 
 // ============================================================================
-// [VERIFIED] sub_00413390 (0x00413390, 86 B)
+// [VERIFIED] sub_00413390 = fight::TrackFactoryTemplate<SoundCueTrack>::TrackFactoryTemplate (0x00413390, 86 B)
 // By: RRutherrfordd (Founder) | Flags: /O2 /Ot /Oy /G6 /Gd /GR /EHsc /Zp4
 // What it does: Constructor of fight::TrackFactoryTemplate<SoundCueTrack >: builds the base entity, sets its name (0x006683C0) and calls the function 0x0041F2E0.
 // ============================================================================
@@ -10867,7 +10867,7 @@ template <> fight::TrackFactoryTemplate<SoundCueTrack >::TrackFactoryTemplate(co
 }
 
 // ============================================================================
-// [VERIFIED] sub_00413410 (0x00413410, 79 B)
+// [VERIFIED] sub_00413410 = fight::TrackFactoryTemplate<SoundCueTrack>::~TrackFactoryTemplate (0x00413410, 79 B)
 // By: RRutherrfordd (Founder) | Flags: /O2 /Ot /Oy /G6 /Gd /GR /EHsc /Zp4
 // What it does: Destructor of fight::TrackFactoryTemplate<SoundCueTrack>: calls the function 0x0041EE50, then the destructor of its base fight::TrackFactory.
 // ============================================================================
@@ -10906,7 +10906,7 @@ template <> fight::TrackFactoryTemplate<SoundCueTrack>::~TrackFactoryTemplate()
 }
 
 // ============================================================================
-// [VERIFIED] sub_004134D0 (0x004134D0, 86 B)
+// [VERIFIED] sub_004134D0 = fight::TrackFactoryTemplate<SoundPlayTrack>::TrackFactoryTemplate (0x004134D0, 86 B)
 // By: RRutherrfordd (Founder) | Flags: /O2 /Ot /Oy /G6 /Gd /GR /EHsc /Zp4
 // What it does: Constructor of fight::TrackFactoryTemplate<SoundPlayTrack >: builds the base entity, sets its name (0x006683C0) and calls the function 0x0041F1B0.
 // ============================================================================
@@ -10965,7 +10965,7 @@ template <> fight::TrackFactoryTemplate<SoundPlayTrack >::TrackFactoryTemplate(c
 }
 
 // ============================================================================
-// [VERIFIED] sub_00413550 (0x00413550, 79 B)
+// [VERIFIED] sub_00413550 = fight::TrackFactoryTemplate<SoundPlayTrack>::~TrackFactoryTemplate (0x00413550, 79 B)
 // By: RRutherrfordd (Founder) | Flags: /O2 /Ot /Oy /G6 /Gd /GR /EHsc /Zp4
 // What it does: Destructor of fight::TrackFactoryTemplate<SoundPlayTrack>: calls the function 0x0041ED20, then the destructor of its base fight::TrackFactory.
 // ============================================================================
@@ -11004,7 +11004,7 @@ template <> fight::TrackFactoryTemplate<SoundPlayTrack>::~TrackFactoryTemplate()
 }
 
 // ============================================================================
-// [VERIFIED] sub_00413610 (0x00413610, 86 B)
+// [VERIFIED] sub_00413610 = fight::TrackFactoryTemplate<SoundFadeTrack>::TrackFactoryTemplate (0x00413610, 86 B)
 // By: RRutherrfordd (Founder) | Flags: /O2 /Ot /Oy /G6 /Gd /GR /EHsc /Zp4
 // What it does: Constructor of fight::TrackFactoryTemplate<SoundFadeTrack >: builds the base entity, sets its name (0x006683C0) and calls the function 0x0041F410.
 // ============================================================================
@@ -11063,7 +11063,7 @@ template <> fight::TrackFactoryTemplate<SoundFadeTrack >::TrackFactoryTemplate(c
 }
 
 // ============================================================================
-// [VERIFIED] sub_00413690 (0x00413690, 79 B)
+// [VERIFIED] sub_00413690 = fight::TrackFactoryTemplate<SoundFadeTrack>::~TrackFactoryTemplate (0x00413690, 79 B)
 // By: RRutherrfordd (Founder) | Flags: /O2 /Ot /Oy /G6 /Gd /GR /EHsc /Zp4
 // What it does: Destructor of fight::TrackFactoryTemplate<SoundFadeTrack>: calls the function 0x0041EF80, then the destructor of its base fight::TrackFactory.
 // ============================================================================
@@ -11102,7 +11102,7 @@ template <> fight::TrackFactoryTemplate<SoundFadeTrack>::~TrackFactoryTemplate()
 }
 
 // ============================================================================
-// [VERIFIED] sub_00413750 (0x00413750, 86 B)
+// [VERIFIED] sub_00413750 = fight::TrackFactoryTemplate<TargetAnimationTrack>::TrackFactoryTemplate (0x00413750, 86 B)
 // By: RRutherrfordd (Founder) | Flags: /O2 /Ot /Oy /G6 /Gd /GR /EHsc /Zp4
 // What it does: Constructor of fight::TrackFactoryTemplate<TargetAnimationTrack >: builds the base entity, sets its name (0x006683C0) and calls the empty function 0x005E1BB0.
 // ============================================================================
@@ -11161,7 +11161,7 @@ template <> fight::TrackFactoryTemplate<TargetAnimationTrack >::TrackFactoryTemp
 }
 
 // ============================================================================
-// [VERIFIED] sub_004137D0 (0x004137D0, 79 B)
+// [VERIFIED] sub_004137D0 = fight::TrackFactoryTemplate<TargetAnimationTrack>::~TrackFactoryTemplate (0x004137D0, 79 B)
 // By: RRutherrfordd (Founder) | Flags: /O2 /Ot /Oy /G6 /Gd /GR /EHsc /Zp4
 // What it does: Destructor of fight::TrackFactoryTemplate<TargetAnimationTrack>: calls the empty function 0x005E1BB0, then the destructor of its base fight::TrackFactory.
 // ============================================================================
@@ -11200,7 +11200,7 @@ template <> fight::TrackFactoryTemplate<TargetAnimationTrack>::~TrackFactoryTemp
 }
 
 // ============================================================================
-// [VERIFIED] sub_00413890 (0x00413890, 86 B)
+// [VERIFIED] sub_00413890 = fight::TrackFactoryTemplate<CameraShakeTrack>::TrackFactoryTemplate (0x00413890, 86 B)
 // By: RRutherrfordd (Founder) | Flags: /O2 /Ot /Oy /G6 /Gd /GR /EHsc /Zp4
 // What it does: Constructor of fight::TrackFactoryTemplate<CameraShakeTrack >: builds the base entity, sets its name (0x006683C0) and calls the function 0x0041CAA0.
 // ============================================================================
@@ -11259,7 +11259,7 @@ template <> fight::TrackFactoryTemplate<CameraShakeTrack >::TrackFactoryTemplate
 }
 
 // ============================================================================
-// [VERIFIED] sub_00413910 (0x00413910, 79 B)
+// [VERIFIED] sub_00413910 = fight::TrackFactoryTemplate<CameraShakeTrack>::~TrackFactoryTemplate (0x00413910, 79 B)
 // By: RRutherrfordd (Founder) | Flags: /O2 /Ot /Oy /G6 /Gd /GR /EHsc /Zp4
 // What it does: Destructor of fight::TrackFactoryTemplate<CameraShakeTrack>: calls the function 0x0041CA20, then the destructor of its base fight::TrackFactory.
 // ============================================================================
@@ -11298,7 +11298,7 @@ template <> fight::TrackFactoryTemplate<CameraShakeTrack>::~TrackFactoryTemplate
 }
 
 // ============================================================================
-// [VERIFIED] sub_004139D0 (0x004139D0, 86 B)
+// [VERIFIED] sub_004139D0 = fight::TrackFactoryTemplate<DramaticCameraTrack>::TrackFactoryTemplate (0x004139D0, 86 B)
 // By: RRutherrfordd (Founder) | Flags: /O2 /Ot /Oy /G6 /Gd /GR /EHsc /Zp4
 // What it does: Constructor of fight::TrackFactoryTemplate<DramaticCameraTrack >: builds the base entity, sets its name (0x006683C0) and calls the function 0x0041D720.
 // ============================================================================
@@ -11357,7 +11357,7 @@ template <> fight::TrackFactoryTemplate<DramaticCameraTrack >::TrackFactoryTempl
 }
 
 // ============================================================================
-// [VERIFIED] sub_00413A50 (0x00413A50, 79 B)
+// [VERIFIED] sub_00413A50 = fight::TrackFactoryTemplate<DramaticCameraTrack>::~TrackFactoryTemplate (0x00413A50, 79 B)
 // By: RRutherrfordd (Founder) | Flags: /O2 /Ot /Oy /G6 /Gd /GR /EHsc /Zp4
 // What it does: Destructor of fight::TrackFactoryTemplate<DramaticCameraTrack>: calls the function 0x0041D520, then the destructor of its base fight::TrackFactory.
 // ============================================================================
@@ -11699,7 +11699,7 @@ float __cdecl sub_00414B00(int a1, float a2, int a3)
 }
 
 // ============================================================================
-// [VERIFIED] sub_00415150 (0x00415150, 11 B)
+// [VERIFIED] sub_00415150 = SubAction::~SubAction (0x00415150, 11 B)
 // By: RRutherrfordd (Founder) | Flags: /O2 /Ot /Oy /G6 /Gd /GR /EHsc /Zp4
 // ============================================================================
 // Same machine code as sub_000217F0 (0x000217F0), which was matched first;
@@ -11976,7 +11976,7 @@ L_55:
 }
 
 // ============================================================================
-// [VERIFIED] sub_00417D90 (0x00417D90, 93 B)
+// [VERIFIED] sub_00417D90 = BlendAction::~BlendAction (0x00417D90, 93 B)
 // By: RRutherrfordd (Founder) | Flags: /O2 /Ot /Oy /G6 /Gd /GR /EHsc /Zp4
 // What it does: Destructor of BlendAction: lets go of the object at +0x08 (its virtual function 1) and clears the pointer, then runs the destructor of its base FightAction.
 // ============================================================================
@@ -12019,7 +12019,7 @@ BlendAction::~BlendAction()
 }
 
 // ============================================================================
-// [VERIFIED] sub_00417EF0 (0x00417EF0, 93 B)
+// [VERIFIED] sub_00417EF0 = CameraShakeAction::~CameraShakeAction (0x00417EF0, 93 B)
 // By: RRutherrfordd (Founder) | Flags: /O2 /Ot /Oy /G6 /Gd /GR /EHsc /Zp4
 // What it does: Destructor of CameraShakeAction: releases the object at +0x08 (virtual function 1), clears the pointer, then the destructor of its base FightAction.
 // ============================================================================
@@ -12080,7 +12080,7 @@ void* __cdecl sub_00418280(int a1, int a2)
 }
 
 // ============================================================================
-// [VERIFIED] sub_004183F0 (0x004183F0, 93 B)
+// [VERIFIED] sub_004183F0 = DismemberAction::~DismemberAction (0x004183F0, 93 B)
 // By: RRutherrfordd (Founder) | Flags: /O2 /Ot /Oy /G6 /Gd /GR /EHsc /Zp4
 // What it does: Destructor of DismemberAction: lets go of the object at +0x08 (its virtual function 1) and clears the pointer, then runs the destructor of its base FightAction.
 // ============================================================================
@@ -12123,7 +12123,7 @@ DismemberAction::~DismemberAction()
 }
 
 // ============================================================================
-// [VERIFIED] sub_00418CE0 (0x00418CE0, 93 B)
+// [VERIFIED] sub_00418CE0 = DramaticCameraAction::~DramaticCameraAction (0x00418CE0, 93 B)
 // By: RRutherrfordd (Founder) | Flags: /O2 /Ot /Oy /G6 /Gd /GR /EHsc /Zp4
 // What it does: Destructor of DramaticCameraAction: releases the object at +0x08 (virtual function 1), clears the pointer, then the destructor of its base FightAction.
 // ============================================================================
@@ -12204,7 +12204,7 @@ float Randomizer::Float()
 }
 
 // ============================================================================
-// [VERIFIED] sub_004194F0 (0x004194F0, 93 B)
+// [VERIFIED] sub_004194F0 = LayeredAnimationAction::~LayeredAnimationAction (0x004194F0, 93 B)
 // By: RRutherrfordd (Founder) | Flags: /O2 /Ot /Oy /G6 /Gd /GR /EHsc /Zp4
 // What it does: Destructor of LayeredAnimationAction: releases the object at +0x08 (virtual function 1), clears the pointer, then the destructor of its base FightAction.
 // ============================================================================
@@ -12298,7 +12298,7 @@ L_2E:
 }
 
 // ============================================================================
-// [VERIFIED] sub_0041A350 (0x0041A350, 93 B)
+// [VERIFIED] sub_0041A350 = ExecScriptFunctionAction::~ExecScriptFunctionAction (0x0041A350, 93 B)
 // By: RRutherrfordd (Founder) | Flags: /O2 /Ot /Oy /G6 /Gd /GR /EHsc /Zp4
 // What it does: Destructor of ExecScriptFunctionAction: releases the object at +0x08 (virtual function 1), clears the pointer, then the destructor of its base FightAction.
 // ============================================================================
@@ -12580,7 +12580,7 @@ L_45:
 }
 
 // ============================================================================
-// [VERIFIED] sub_0041B900 (0x0041B900, 82 B)
+// [VERIFIED] sub_0041B900 = Animation360Track::~Animation360Track (0x0041B900, 82 B)
 // By: RRutherrfordd (Founder) | Flags: /O2 /Ot /Oy /G6 /Gd /GR /EHsc /Zp4
 // What it does: Destructor of Animation360Track: member destructors at +0x1C (0x005E1BB0) (declared in its base TimedFightTrack), then that of its base FightTrack.
 // ============================================================================
@@ -12706,7 +12706,7 @@ void __cdecl sub_0041BA50(void)
 }
 
 // ============================================================================
-// [VERIFIED] sub_0041BB70 (0x0041BB70, 82 B)
+// [VERIFIED] sub_0041BB70 = AnimationTrack::~AnimationTrack (0x0041BB70, 82 B)
 // By: RRutherrfordd (Founder) | Flags: /O2 /Ot /Oy /G6 /Gd /GR /EHsc /Zp4
 // What it does: Destructor of AnimationTrack: runs the destructor of the member at +0x1C (0x005E1BB0) (declared in its base TimedFightTrack), then that of its base FightTrack.
 // ============================================================================
@@ -13107,7 +13107,7 @@ void Class_0041BD00::sub_0041BD00()
 }
 
 // ============================================================================
-// [VERIFIED] sub_0041C090 (0x0041C090, 11 B)
+// [VERIFIED] sub_0041C090 = AnimationRetargetingTrack::~AnimationRetargetingTrack (0x0041C090, 11 B)
 // By: RRutherrfordd (Founder) | Flags: /O2 /Ot /Oy /G6 /Gd /GR /EHsc /Zp4
 // ============================================================================
 // Same machine code as sub_000217F0 (0x000217F0), which was matched first;
@@ -13528,7 +13528,7 @@ bool Class_0041C220::sub_0041C220(int a1)
 }
 
 // ============================================================================
-// [VERIFIED] sub_0041C640 (0x0041C640, 11 B)
+// [VERIFIED] sub_0041C640 = AnimationRewinderTrack::~AnimationRewinderTrack (0x0041C640, 11 B)
 // By: RRutherrfordd (Founder) | Flags: /O2 /Ot /Oy /G6 /Gd /GR /EHsc /Zp4
 // ============================================================================
 // Same machine code as sub_000217F0 (0x000217F0), which was matched first;
@@ -13573,7 +13573,7 @@ void __cdecl sub_0041C650(void)
 }
 
 // ============================================================================
-// [VERIFIED] sub_0041C860 (0x0041C860, 11 B)
+// [VERIFIED] sub_0041C860 = BlendTrack::~BlendTrack (0x0041C860, 11 B)
 // By: RRutherrfordd (Founder) | Flags: /O2 /Ot /Oy /G6 /Gd /GR /EHsc /Zp4
 // ============================================================================
 // Same machine code as sub_000217F0 (0x000217F0), which was matched first;
@@ -13740,7 +13740,7 @@ Class_0041C9E0* Class_0041C9E0::sub_0041C9E0()
 }
 
 // ============================================================================
-// [VERIFIED] sub_0041CA00 (0x0041CA00, 11 B)
+// [VERIFIED] sub_0041CA00 = CameraShakeTrack::~CameraShakeTrack (0x0041CA00, 11 B)
 // By: RRutherrfordd (Founder) | Flags: /O2 /Ot /Oy /G6 /Gd /GR /EHsc /Zp4
 // ============================================================================
 // Same machine code as sub_000217F0 (0x000217F0), which was matched first;
@@ -13995,7 +13995,7 @@ bool Class_0041CF90::sub_0041CF90(bool a1)
 }
 
 // ============================================================================
-// [VERIFIED] sub_0041CFA0 (0x0041CFA0, 82 B)
+// [VERIFIED] sub_0041CFA0 = DismemberTrack::~DismemberTrack (0x0041CFA0, 82 B)
 // By: RRutherrfordd (Founder) | Flags: /O2 /Ot /Oy /G6 /Gd /GR /EHsc /Zp4
 // What it does: Destructor of DismemberTrack: runs the destructor of the member at +0x24 (0x005E1BB0) (declared in its base TimedFightTrack), then that of its base FightTrack.
 // ============================================================================
@@ -14942,7 +14942,7 @@ void __cdecl sub_0041DF20(void)
 }
 
 // ============================================================================
-// [VERIFIED] sub_0041E400 (0x0041E400, 82 B)
+// [VERIFIED] sub_0041E400 = LayeredAnimationTrack::~LayeredAnimationTrack (0x0041E400, 82 B)
 // By: RRutherrfordd (Founder) | Flags: /O2 /Ot /Oy /G6 /Gd /GR /EHsc /Zp4
 // What it does: Destructor of LayeredAnimationTrack: member destructors at +0x1C (0x005E1BB0) (declared in its base TimedFightTrack), then that of its base FightTrack.
 // ============================================================================
@@ -15087,7 +15087,7 @@ bool Class_0041E510::sub_0041E510(int a1)
 }
 
 // ============================================================================
-// [VERIFIED] sub_0041E770 (0x0041E770, 82 B)
+// [VERIFIED] sub_0041E770 = LocomotionAnimDataTrack::~LocomotionAnimDataTrack (0x0041E770, 82 B)
 // By: RRutherrfordd (Founder) | Flags: /O2 /Ot /Oy /G6 /Gd /GR /EHsc /Zp4
 // What it does: Destructor of LocomotionAnimDataTrack: nothing of its own; runs the destructor of the member at +0x14 (0x005E1BB0), then the destructor of its base FightTrack.
 // ============================================================================
@@ -15155,7 +15155,7 @@ bool Class_0041E800::sub_0041E800(int a1)
 }
 
 // ============================================================================
-// [VERIFIED] sub_0041E820 (0x0041E820, 32 B)
+// [VERIFIED] sub_0041E820 = fight::ParamString<LocomotionAnimDataTrack>::ParamString (0x0041E820, 32 B)
 // By: RRutherrfordd (Founder) | Flags: /O2 /Ot /Oy /G6 /Gd /GR /EHsc /Zp4
 // What it does: Sets up one settable value of a LocomotionAnimDataTrack for the fight system's data: the common part from the first value given, then its own.
 // ============================================================================
@@ -15192,7 +15192,7 @@ template <> fight::ParamString<LocomotionAnimDataTrack >::ParamString(int a1, in
 }
 
 // ============================================================================
-// [VERIFIED] sub_0041E840 (0x0041E840, 46 B)
+// [VERIFIED] sub_0041E840 = fight::ParamEnumConstList<LocomotionAnimDataTrack>::ParamEnumConstList (0x0041E840, 46 B)
 // By: RRutherrfordd (Founder) | Flags: /O2 /Ot /Oy /G6 /Gd /GR /EHsc /Zp4
 // What it does: Sets up one settable value of a LocomotionAnimDataTrack for the fight system's data: the common part from the first value given, then its own.
 // ============================================================================
@@ -15250,7 +15250,7 @@ void* __cdecl sub_0041E8E0(void)
 }
 
 // ============================================================================
-// [VERIFIED] sub_0041E920 (0x0041E920, 11 B)
+// [VERIFIED] sub_0041E920 = LocomotionTrack::~LocomotionTrack (0x0041E920, 11 B)
 // By: RRutherrfordd (Founder) | Flags: /O2 /Ot /Oy /G6 /Gd /GR /EHsc /Zp4
 // ============================================================================
 // Same machine code as sub_000217F0 (0x000217F0), which was matched first;
@@ -15384,7 +15384,7 @@ bool Class_0041E9D0::sub_0041E9D0(bool value)
 }
 
 // ============================================================================
-// [VERIFIED] sub_0041E9F0 (0x0041E9F0, 46 B)
+// [VERIFIED] sub_0041E9F0 = fight::ParamEnumConstList<LocomotionTrack>::ParamEnumConstList (0x0041E9F0, 46 B)
 // By: RRutherrfordd (Founder) | Flags: /O2 /Ot /Oy /G6 /Gd /GR /EHsc /Zp4
 // What it does: Sets up one settable value of a LocomotionTrack for the fight system's data: the common part from the first value given, then its own.
 // ============================================================================
@@ -15620,7 +15620,7 @@ Class_0041EC40* Class_0041EC40::sub_0041EC40()
 }
 
 // ============================================================================
-// [VERIFIED] sub_0041EC60 (0x0041EC60, 11 B)
+// [VERIFIED] sub_0041EC60 = ExecScriptFunctionTrack::~ExecScriptFunctionTrack (0x0041EC60, 11 B)
 // By: RRutherrfordd (Founder) | Flags: /O2 /Ot /Oy /G6 /Gd /GR /EHsc /Zp4
 // ============================================================================
 // Same machine code as sub_000217F0 (0x000217F0), which was matched first;
@@ -15646,7 +15646,7 @@ void Class_0041EC60::sub_0041EC60()
 }
 
 // ============================================================================
-// [VERIFIED] sub_0041ECE0 (0x0041ECE0, 32 B)
+// [VERIFIED] sub_0041ECE0 = fight::ParamString<ExecScriptFunctionTrack>::ParamString (0x0041ECE0, 32 B)
 // By: RRutherrfordd (Founder) | Flags: /O2 /Ot /Oy /G6 /Gd /GR /EHsc /Zp4
 // What it does: Sets up one settable value of a ExecScriptFunctionTrack for the fight system's data: the common part from the first value given, then its own.
 // ============================================================================
@@ -15759,7 +15759,7 @@ SoundPlayTrack::SoundPlayTrack()
 }
 
 // ============================================================================
-// [VERIFIED] sub_0041EDA0 (0x0041EDA0, 82 B)
+// [VERIFIED] sub_0041EDA0 = SoundPlayTrack::~SoundPlayTrack (0x0041EDA0, 82 B)
 // By: RRutherrfordd (Founder) | Flags: /O2 /Ot /Oy /G6 /Gd /GR /EHsc /Zp4
 // What it does: Destructor of SoundPlayTrack: runs the destructor of the member at +0x20 (0x006EBBD0) (declared in its base TimedFightTrack), then that of its base FightTrack.
 // ============================================================================
@@ -15863,7 +15863,7 @@ void __cdecl sub_0041EE50(void)
 }
 
 // ============================================================================
-// [VERIFIED] sub_0041EED0 (0x0041EED0, 82 B)
+// [VERIFIED] sub_0041EED0 = SoundCueTrack::~SoundCueTrack (0x0041EED0, 82 B)
 // By: RRutherrfordd (Founder) | Flags: /O2 /Ot /Oy /G6 /Gd /GR /EHsc /Zp4
 // What it does: Destructor of SoundCueTrack: runs the destructor of the member at +0x20 (0x006EBBD0) (declared in its base TimedFightTrack), then that of its base FightTrack.
 // ============================================================================
@@ -15941,7 +15941,7 @@ void __cdecl sub_0041EF80(void)
 }
 
 // ============================================================================
-// [VERIFIED] sub_0041EFE0 (0x0041EFE0, 11 B)
+// [VERIFIED] sub_0041EFE0 = SoundFadeTrack::~SoundFadeTrack (0x0041EFE0, 11 B)
 // By: RRutherrfordd (Founder) | Flags: /O2 /Ot /Oy /G6 /Gd /GR /EHsc /Zp4
 // ============================================================================
 // Same machine code as sub_000217F0 (0x000217F0), which was matched first;
@@ -16134,7 +16134,7 @@ void __cdecl sub_0041F410(void)
 }
 
 // ============================================================================
-// [VERIFIED] sub_0041F5B0 (0x0041F5B0, 11 B)
+// [VERIFIED] sub_0041F5B0 = TargetAnimationTrack::~TargetAnimationTrack (0x0041F5B0, 11 B)
 // By: RRutherrfordd (Founder) | Flags: /O2 /Ot /Oy /G6 /Gd /GR /EHsc /Zp4
 // ============================================================================
 // Same machine code as sub_000217F0 (0x000217F0), which was matched first;
@@ -16283,7 +16283,7 @@ void __cdecl sub_0041F6D0()
 }
 
 // ============================================================================
-// [VERIFIED] sub_0041F8F0 (0x0041F8F0, 115 B)
+// [VERIFIED] sub_0041F8F0 = ConcreteClassRep<CollisionBehaviourTypeGroup>::ConcreteClassRep (0x0041F8F0, 115 B)
 // By: RRutherrfordd (Founder) | Flags: /O2 /Ot /Oy /G6 /Gd /GR /EHsc /Zp4
 // What it does: Builds the script class record for CollisionBehaviourTypeGroup: stores its name, sets type byte +0x28 to 9 and adds it to the class list (0x00495680).
 // ============================================================================
@@ -16347,7 +16347,7 @@ template <> ConcreteClassRep<CollisionBehaviourTypeGroup>::ConcreteClassRep(cons
 }
 
 // ============================================================================
-// [VERIFIED] sub_0041F9C0 (0x0041F9C0, 115 B)
+// [VERIFIED] sub_0041F9C0 = ConcreteClassRep<CollisionSurfaceType>::ConcreteClassRep (0x0041F9C0, 115 B)
 // By: RRutherrfordd (Founder) | Flags: /O2 /Ot /Oy /G6 /Gd /GR /EHsc /Zp4
 // What it does: Builds the script class record for CollisionSurfaceType: stores its name, sets type byte +0x28 to 9 and adds it to the list of script classes (0x00495680).
 // ============================================================================
@@ -17299,7 +17299,7 @@ int __cdecl sub_004208D0(int a1, int a2)
 }
 
 // ============================================================================
-// [VERIFIED] sub_00420A20 (0x00420A20, 11 B)
+// [VERIFIED] sub_00420A20 = CollisionBehaviourTypeGroup::~CollisionBehaviourTypeGroup (0x00420A20, 11 B)
 // By: RRutherrfordd (Founder) | Flags: /O2 /Ot /Oy /G6 /Gd /GR /EHsc /Zp4
 // ============================================================================
 // Same machine code as sub_000217F0 (0x000217F0), which was matched first;
@@ -18118,7 +18118,7 @@ inline bool operator<(const Class_00012450 &left, const Class_00012450 &right)
 template void std::_Sort<Class_00012450 *, int>(Class_00012450 *, Class_00012450 *, int);
 
 // ============================================================================
-// [VERIFIED] sub_00425BC0 (0x00425BC0, 11 B)
+// [VERIFIED] sub_00425BC0 = CollisionSurfaceType::~CollisionSurfaceType (0x00425BC0, 11 B)
 // By: RRutherrfordd (Founder) | Flags: /O2 /Ot /Oy /G6 /Gd /GR /EHsc /Zp4
 // ============================================================================
 // Same machine code as sub_000217F0 (0x000217F0), which was matched first;
@@ -18437,7 +18437,7 @@ extern "C" bool __fastcall sub_00425EF0(char* value, int unused, int value2)
 }
 
 // ============================================================================
-// [VERIFIED] sub_00426050 (0x00426050, 11 B)
+// [VERIFIED] sub_00426050 = LOSManager::LOSManagerFlowClient::~LOSManagerFlowClient (0x00426050, 11 B)
 // By: RRutherrfordd (Founder) | Flags: /O2 /Ot /Oy /G6 /Gd /GR /EHsc /Zp4
 // ============================================================================
 // Same machine code as sub_000217F0 (0x000217F0), which was matched first;
@@ -20188,7 +20188,7 @@ bool __cdecl sub_0042F680(int a1)
 }
 
 // ============================================================================
-// [VERIFIED] sub_0042F690 (0x0042F690, 115 B)
+// [VERIFIED] sub_0042F690 = ConcreteClassRep<ActionMap>::ConcreteClassRep (0x0042F690, 115 B)
 // By: RRutherrfordd (Founder) | Flags: /O2 /Ot /Oy /G6 /Gd /GR /EHsc /Zp4
 // What it does: Builds the script class record for ActionMap: stores its name, sets type byte +0x28 to 9 and adds it to the list of script classes (0x00495680).
 // ============================================================================
@@ -22813,7 +22813,7 @@ void Class_00434970::sub_00434970()
 }
 
 // ============================================================================
-// [VERIFIED] sub_004349B0 (0x004349B0, 18 B)
+// [VERIFIED] sub_004349B0 = Condition::Condition (0x004349B0, 18 B)
 // By: RRutherrfordd (Founder) | Flags: /O2 /Ot /Oy /G6 /Gd /GR /EHsc /Zp4
 // ============================================================================
 // Same machine code as sub_000217D0 (0x000217D0), which was matched first;
@@ -23329,7 +23329,7 @@ int __cdecl sub_004358E0(int a1)
 }
 
 // ============================================================================
-// [VERIFIED] sub_004358F0 (0x004358F0, 86 B)
+// [VERIFIED] sub_004358F0 = fight::TrackFactoryTemplate<FightTree::FightActionController<fight::EnterExitScriptTrack>>::FightActionController (0x004358F0, 86 B)
 // By: RRutherrfordd (Founder) | Flags: /O2 /Ot /Oy /G6 /Gd /GR /EHsc /Zp4
 // What it does: Constructor of fight::TrackFactoryTemplate<FightTree::FightActionController<fight::EnterExitScriptTrack > >: names its entity and calls an empty function.
 // ============================================================================
@@ -23389,7 +23389,7 @@ template <> fight::TrackFactoryTemplate<FightTree::FightActionController<fight::
 }
 
 // ============================================================================
-// [VERIFIED] sub_00435970 (0x00435970, 79 B)
+// [VERIFIED] sub_00435970 = fight::TrackFactoryTemplate<FightTree::FightActionController<fight::EnterExitScriptTrack>>::~FightActionController (0x00435970, 79 B)
 // By: RRutherrfordd (Founder) | Flags: /O2 /Ot /Oy /G6 /Gd /GR /EHsc /Zp4
 // What it does: Destructor of fight::TrackFactoryTemplate<FightTree::FightActionController<fight::EnterExitScriptTrack > >: calls 0x005E1BB0, then its base's destructor.
 // ============================================================================
@@ -23429,7 +23429,7 @@ template <> fight::TrackFactoryTemplate<FightTree::FightActionController<fight::
 }
 
 // ============================================================================
-// [VERIFIED] sub_00435A40 (0x00435A40, 86 B)
+// [VERIFIED] sub_00435A40 = fight::TrackFactoryTemplate<FightTree::FightActionController<fight::SequenceTrack>>::FightActionController (0x00435A40, 86 B)
 // By: RRutherrfordd (Founder) | Flags: /O2 /Ot /Oy /G6 /Gd /GR /EHsc /Zp4
 // What it does: Constructor of fight::TrackFactoryTemplate<FightTree::FightActionController<fight::SequenceTrack > >: names its entity and calls the function 0x006492D0.
 // ============================================================================
@@ -23489,7 +23489,7 @@ template <> fight::TrackFactoryTemplate<FightTree::FightActionController<fight::
 }
 
 // ============================================================================
-// [VERIFIED] sub_00435AC0 (0x00435AC0, 79 B)
+// [VERIFIED] sub_00435AC0 = fight::TrackFactoryTemplate<FightTree::FightActionController<fight::SequenceTrack>>::~FightActionController (0x00435AC0, 79 B)
 // By: RRutherrfordd (Founder) | Flags: /O2 /Ot /Oy /G6 /Gd /GR /EHsc /Zp4
 // What it does: Destructor of fight::TrackFactoryTemplate<FightTree::FightActionController<fight::SequenceTrack > >: calls 0x00649080, then its base's destructor.
 // ============================================================================
@@ -23529,7 +23529,7 @@ template <> fight::TrackFactoryTemplate<FightTree::FightActionController<fight::
 }
 
 // ============================================================================
-// [VERIFIED] sub_00435BB0 (0x00435BB0, 5 B)
+// [VERIFIED] sub_00435BB0 = FightTree::FightActionController<fight::EnterExitScriptTrack>::~FightActionController (0x00435BB0, 5 B)
 // By: RRutherrfordd (Founder) | Flags: /O2 /Ot /Oy /G6 /Gd /GR /EHsc /Zp4
 // ============================================================================
 // Same machine code as sub_00023D40 (0x00023D40), which was matched first;
@@ -23552,7 +23552,7 @@ void Class_00435BB0::sub_00435BB0()
 }
 
 // ============================================================================
-// [VERIFIED] sub_00435BE0 (0x00435BE0, 5 B)
+// [VERIFIED] sub_00435BE0 = FightTree::FightActionController<fight::SequenceTrack>::~FightActionController (0x00435BE0, 5 B)
 // By: RRutherrfordd (Founder) | Flags: /O2 /Ot /Oy /G6 /Gd /GR /EHsc /Zp4
 // ============================================================================
 // Same machine code as sub_00023D40 (0x00023D40), which was matched first;
@@ -23664,7 +23664,7 @@ void __cdecl sub_00435D00(void)
 }
 
 // ============================================================================
-// [VERIFIED] sub_00435D50 (0x00435D50, 18 B)
+// [VERIFIED] sub_00435D50 = FightTrack::FightTrack (0x00435D50, 18 B)
 // By: RRutherrfordd (Founder) | Flags: /O2 /Ot /Oy /G6 /Gd /GR /EHsc /Zp4
 // ============================================================================
 // Same machine code as sub_000217D0 (0x000217D0), which was matched first;
@@ -23745,7 +23745,7 @@ bool Class_00435DC0::sub_00435DC0(int a1)
 }
 
 // ============================================================================
-// [VERIFIED] sub_00435E20 (0x00435E20, 32 B)
+// [VERIFIED] sub_00435E20 = fight::ParamString<TimedCharacterFightTrack>::ParamString (0x00435E20, 32 B)
 // By: RRutherrfordd (Founder) | Flags: /O2 /Ot /Oy /G6 /Gd /GR /EHsc /Zp4
 // What it does: Sets up one settable value of a TimedCharacterFightTrack for the fight system's data: the common part from the first value given, then its own.
 // ============================================================================
@@ -24091,7 +24091,7 @@ L_2A:
 }
 
 // ============================================================================
-// [VERIFIED] sub_00436590 (0x00436590, 7 B)
+// [VERIFIED] sub_00436590 = FlowClient::~FlowClient (0x00436590, 7 B)
 // By: RRutherrfordd (Founder) | Flags: /O2 /Ot /Oy /G6 /Gd /GR /EHsc /Zp4
 // ============================================================================
 // verify: python portal/verify.py reports/to_submit/pc_00436590.cpp --va 0x00436590 --bin pc --match 'sub_00436590'
@@ -24793,7 +24793,7 @@ void __cdecl CVM_SetWaitingForLoad(int a1, int argc, const char** argv)
 }
 
 // ============================================================================
-// [VERIFIED] sub_004378C0 (0x004378C0, 11 B)
+// [VERIFIED] sub_004378C0 = FEObject::~FEObject (0x004378C0, 11 B)
 // By: RRutherrfordd (Founder) | Flags: /O2 /Ot /Oy /G6 /Gd /GR /EHsc /Zp4
 // ============================================================================
 // Same machine code as sub_000217F0 (0x000217F0), which was matched first;
@@ -25385,7 +25385,7 @@ Class_004382E0* Class_004382E0::sub_004382E0(bool a1, int a2, int a3, int a4)
 }
 
 // ============================================================================
-// [VERIFIED] sub_00438AC0 (0x00438AC0, 11 B)
+// [VERIFIED] sub_00438AC0 = FEGroupObject::~FEGroupObject (0x00438AC0, 11 B)
 // By: RRutherrfordd (Founder) | Flags: /O2 /Ot /Oy /G6 /Gd /GR /EHsc /Zp4
 // ============================================================================
 // Same machine code as sub_000217F0 (0x000217F0), which was matched first;
@@ -25553,7 +25553,7 @@ Class_00438C20* Class_00438C20::sub_00438C20(int a1, int a2, int a3, int a4)
 }
 
 // ============================================================================
-// [VERIFIED] sub_00438C80 (0x00438C80, 11 B)
+// [VERIFIED] sub_00438C80 = FEProjectObject::~FEProjectObject (0x00438C80, 11 B)
 // By: RRutherrfordd (Founder) | Flags: /O2 /Ot /Oy /G6 /Gd /GR /EHsc /Zp4
 // ============================================================================
 // Same machine code as sub_000217F0 (0x000217F0), which was matched first;
@@ -26557,7 +26557,7 @@ extern "C" const void* __cdecl sub_00439F90(void)
 }
 
 // ============================================================================
-// [VERIFIED] sub_00439FA0 (0x00439FA0, 115 B)
+// [VERIFIED] sub_00439FA0 = ConcreteClassRep<FEObject>::ConcreteClassRep (0x00439FA0, 115 B)
 // By: RRutherrfordd (Founder) | Flags: /O2 /Ot /Oy /G6 /Gd /GR /EHsc /Zp4
 // What it does: Builds the script class record for FEObject: stores its name, sets type byte +0x28 to 9 and adds it to the list of script classes (0x00495680).
 // ============================================================================
@@ -26621,7 +26621,7 @@ template <> ConcreteClassRep<FEObject>::ConcreteClassRep(const char* name, int a
 }
 
 // ============================================================================
-// [VERIFIED] sub_0043A080 (0x0043A080, 115 B)
+// [VERIFIED] sub_0043A080 = ConcreteClassRep<FEGroupObject>::ConcreteClassRep (0x0043A080, 115 B)
 // By: RRutherrfordd (Founder) | Flags: /O2 /Ot /Oy /G6 /Gd /GR /EHsc /Zp4
 // What it does: Builds the script class record for FEGroupObject: stores its name, sets type byte +0x28 to 9 and adds it to the list of script classes (0x00495680).
 // ============================================================================
@@ -26685,7 +26685,7 @@ template <> ConcreteClassRep<FEGroupObject>::ConcreteClassRep(const char* name, 
 }
 
 // ============================================================================
-// [VERIFIED] sub_0043A1B0 (0x0043A1B0, 115 B)
+// [VERIFIED] sub_0043A1B0 = ConcreteClassRep<FELayerObject>::ConcreteClassRep (0x0043A1B0, 115 B)
 // By: RRutherrfordd (Founder) | Flags: /O2 /Ot /Oy /G6 /Gd /GR /EHsc /Zp4
 // What it does: Builds the script class record for FELayerObject: stores its name, sets type byte +0x28 to 9 and adds it to the list of script classes (0x00495680).
 // ============================================================================
@@ -26749,7 +26749,7 @@ template <> ConcreteClassRep<FELayerObject>::ConcreteClassRep(const char* name, 
 }
 
 // ============================================================================
-// [VERIFIED] sub_0043A260 (0x0043A260, 48 B)
+// [VERIFIED] sub_0043A260 = FELayerObject::FELayerObject (0x0043A260, 48 B)
 // By: RRutherrfordd (Founder) | Cleaned up by: RRutherrfordd (Founder) | Flags: /O2 /Ot /Oy /G7 /Gd /GR /EHsc /Zp4
 // ============================================================================
 // sub_0043A260 (PC 0x0043A260, 48 bytes)
@@ -26795,7 +26795,7 @@ Class_0043A260* Class_0043A260::sub_0043A260(int a1, int a2)
 }
 
 // ============================================================================
-// [VERIFIED] sub_0043A2B0 (0x0043A2B0, 115 B)
+// [VERIFIED] sub_0043A2B0 = ConcreteClassRep<FEPageObject>::ConcreteClassRep (0x0043A2B0, 115 B)
 // By: RRutherrfordd (Founder) | Flags: /O2 /Ot /Oy /G6 /Gd /GR /EHsc /Zp4
 // What it does: Builds the script class record for FEPageObject: stores its name, sets type byte +0x28 to 9 and adds it to the list of script classes (0x00495680).
 // ============================================================================
@@ -26890,7 +26890,7 @@ Class_0043A360* Class_0043A360::sub_0043A360(int a1, int a2)
 }
 
 // ============================================================================
-// [VERIFIED] sub_0043A3B0 (0x0043A3B0, 115 B)
+// [VERIFIED] sub_0043A3B0 = ConcreteClassRep<FEScreenObject>::ConcreteClassRep (0x0043A3B0, 115 B)
 // By: RRutherrfordd (Founder) | Flags: /O2 /Ot /Oy /G6 /Gd /GR /EHsc /Zp4
 // What it does: Builds the script class record for FEScreenObject: stores its name, sets type byte +0x28 to 9 and adds it to the list of script classes (0x00495680).
 // ============================================================================
@@ -26985,7 +26985,7 @@ Class_0043A460* Class_0043A460::sub_0043A460(int a1, int a2)
 }
 
 // ============================================================================
-// [VERIFIED] sub_0043A4B0 (0x0043A4B0, 115 B)
+// [VERIFIED] sub_0043A4B0 = ConcreteClassRep<FEProjectObject>::ConcreteClassRep (0x0043A4B0, 115 B)
 // By: RRutherrfordd (Founder) | Flags: /O2 /Ot /Oy /G6 /Gd /GR /EHsc /Zp4
 // What it does: Builds the script class record for FEProjectObject: stores its name, sets type byte +0x28 to 9 and adds it to the list of script classes (0x00495680).
 // ============================================================================
@@ -27049,7 +27049,7 @@ template <> ConcreteClassRep<FEProjectObject>::ConcreteClassRep(const char* name
 }
 
 // ============================================================================
-// [VERIFIED] sub_0043A5B0 (0x0043A5B0, 115 B)
+// [VERIFIED] sub_0043A5B0 = ConcreteClassRep<FETextObject>::ConcreteClassRep (0x0043A5B0, 115 B)
 // By: RRutherrfordd (Founder) | Flags: /O2 /Ot /Oy /G6 /Gd /GR /EHsc /Zp4
 // What it does: Builds the script class record for FETextObject: stores its name, sets type byte +0x28 to 9 and adds it to the list of script classes (0x00495680).
 // ============================================================================
@@ -27159,7 +27159,7 @@ Class_0043A660* Class_0043A660::sub_0043A660(int a1, int a2)
 }
 
 // ============================================================================
-// [VERIFIED] sub_0043A6B0 (0x0043A6B0, 115 B)
+// [VERIFIED] sub_0043A6B0 = ConcreteClassRep<FEBoxObject>::ConcreteClassRep (0x0043A6B0, 115 B)
 // By: RRutherrfordd (Founder) | Flags: /O2 /Ot /Oy /G6 /Gd /GR /EHsc /Zp4
 // What it does: Builds the script class record for FEBoxObject: stores its name, sets type byte +0x28 to 9 and adds it to the list of script classes (0x00495680).
 // ============================================================================
@@ -27255,7 +27255,7 @@ Class_0043A760* Class_0043A760::sub_0043A760(int a1, int a2)
 }
 
 // ============================================================================
-// [VERIFIED] sub_0043A7C0 (0x0043A7C0, 115 B)
+// [VERIFIED] sub_0043A7C0 = ConcreteClassRep<FESpriteObject>::ConcreteClassRep (0x0043A7C0, 115 B)
 // By: RRutherrfordd (Founder) | Flags: /O2 /Ot /Oy /G6 /Gd /GR /EHsc /Zp4
 // What it does: Builds the script class record for FESpriteObject: stores its name, sets type byte +0x28 to 9 and adds it to the list of script classes (0x00495680).
 // ============================================================================
@@ -27351,7 +27351,7 @@ Class_0043A870* Class_0043A870::sub_0043A870(int a1, int a2)
 }
 
 // ============================================================================
-// [VERIFIED] sub_0043A8C0 (0x0043A8C0, 115 B)
+// [VERIFIED] sub_0043A8C0 = ConcreteClassRep<FERoundedRectangleObject>::ConcreteClassRep (0x0043A8C0, 115 B)
 // By: RRutherrfordd (Founder) | Flags: /O2 /Ot /Oy /G6 /Gd /GR /EHsc /Zp4
 // What it does: Builds the script class record for FERoundedRectangleObject: stores its name, sets type byte +0x28 to 9 and adds it to the list of script classes (0x00495680).
 // ============================================================================
@@ -27447,7 +27447,7 @@ Class_0043A970* Class_0043A970::sub_0043A970(int a1, int a2)
 }
 
 // ============================================================================
-// [VERIFIED] sub_0043A9C0 (0x0043A9C0, 115 B)
+// [VERIFIED] sub_0043A9C0 = ConcreteClassRep<FEP3DObject>::ConcreteClassRep (0x0043A9C0, 115 B)
 // By: RRutherrfordd (Founder) | Flags: /O2 /Ot /Oy /G6 /Gd /GR /EHsc /Zp4
 // What it does: Builds the script class record for FEP3DObject: stores its name, sets type byte +0x28 to 9 and adds it to the list of script classes (0x00495680).
 // ============================================================================
@@ -27511,7 +27511,7 @@ template <> ConcreteClassRep<FEP3DObject>::ConcreteClassRep(const char* name, in
 }
 
 // ============================================================================
-// [VERIFIED] sub_0043AA70 (0x0043AA70, 35 B)
+// [VERIFIED] sub_0043AA70 = FEP3DObject::FEP3DObject (0x0043AA70, 35 B)
 // By: RRutherrfordd (Founder) | Flags: /O2 /Ot /Oy /G6 /Gd /GR /EHsc /Zp4
 // ============================================================================
 // Same machine code as sub_0043A660 (PC 0x0043A660), which was matched first;
@@ -27643,7 +27643,7 @@ unsigned char Class_0043AED0::sub_0043AED0()
 #pragma optimize("", on)
 
 // ============================================================================
-// [VERIFIED] sub_0043BE90 (0x0043BE90, 33 B)
+// [VERIFIED] sub_0043BE90 = Graph::~Graph (0x0043BE90, 33 B)
 // By: NoahBPeterson | Flags: /O2 /Ot /Oy /G6 /Gd /GR /EHsc /Zp4
 // ============================================================================
 // Same machine code as sub_0029B2C0 (Proto 0x0029B2C0), which was matched first;
@@ -27773,7 +27773,7 @@ void __cdecl sub_0043BFD0(Class_0043BFD0* object, int argc, const char** argv)
 }
 
 // ============================================================================
-// [VERIFIED] sub_0043BFF0 (0x0043BFF0, 115 B)
+// [VERIFIED] sub_0043BFF0 = ConcreteClassRep<Graph>::ConcreteClassRep (0x0043BFF0, 115 B)
 // By: RRutherrfordd (Founder) | Flags: /O2 /Ot /Oy /G6 /Gd /GR /EHsc /Zp4
 // What it does: Builds the script class record for Graph: stores its name, sets type byte +0x28 to 9 and adds it to the list of script classes (0x00495680).
 // ============================================================================
@@ -27899,7 +27899,7 @@ int Class_0043C1C0::sub_0043C1C0(int a1, int a2)
 }
 
 // ============================================================================
-// [VERIFIED] sub_0043C1E0 (0x0043C1E0, 9 B)
+// [VERIFIED] sub_0043C1E0 = core::IMemoryAllocator::IMemoryAllocator (0x0043C1E0, 9 B)
 // By: RRutherrfordd (Founder) | Flags: /O2 /Ot /Oy /G6 /Gd /GR /EHsc /Zp4
 // ============================================================================
 // Same machine code as sub_00087E60 (0x00087E60), which was matched first;
@@ -28401,7 +28401,7 @@ void Class_0043CEC0::sub_0043CEC0()
 }
 
 // ============================================================================
-// [VERIFIED] sub_0043CED0 (0x0043CED0, 18 B)
+// [VERIFIED] sub_0043CED0 = MemoryManager::Allocator::Allocator (0x0043CED0, 18 B)
 // By: RRutherrfordd (Founder) | Flags: /O2 /Ot /Oy /G6 /Gd /GR /EHsc /Zp4
 // ============================================================================
 // Same machine code as sub_000217D0 (0x000217D0), which was matched first;
@@ -28483,7 +28483,7 @@ Class_0043CF20* Class_0043CF20::sub_0043CF20(int a1)
 }
 
 // ============================================================================
-// [VERIFIED] sub_0043D6E0 (0x0043D6E0, 7 B)
+// [VERIFIED] sub_0043D6E0 = pure3d::ParticleGenerator::~ParticleGenerator (0x0043D6E0, 7 B)
 // By: RRutherrfordd (Founder) | Flags: /O2 /Ot /Oy /G6 /Gd /GR /EHsc /Zp4
 // ============================================================================
 // Same machine code as sub_000732F0 (0x000732F0), which was matched first;
@@ -29614,7 +29614,7 @@ void Class_004410E0::sub_004410E0()
 }
 
 // ============================================================================
-// [VERIFIED] sub_00441130 (0x00441130, 73 B)
+// [VERIFIED] sub_00441130 = NISStreamData::~NISStreamData (0x00441130, 73 B)
 // By: RRutherrfordd (Founder) | Flags: /O2 /Ot /Oy /G6 /Gd /GR /EHsc /Zp4
 // What it does: Destructor of NISStreamData: runs the destructor of the member at +0x04 (0x005E1BB0), then that of its base core::IRefCount.
 // ============================================================================
@@ -30040,7 +30040,7 @@ void Class_00441B60::sub_00441B60()
 }
 
 // ============================================================================
-// [VERIFIED] sub_00441B90 (0x00441B90, 79 B)
+// [VERIFIED] sub_00441B90 = GameGroup::~GameGroup (0x00441B90, 79 B)
 // By: RRutherrfordd (Founder) | Flags: /O2 /Ot /Oy /G6 /Gd /GR /EHsc /Zp4
 // What it does: Destructor of GameGroup: calls its own function 0x00441B60, then the destructor of its base GameSet.
 // ============================================================================
@@ -30646,7 +30646,7 @@ int Class_004431F0::sub_004431F0()
 }
 
 // ============================================================================
-// [VERIFIED] sub_00443230 (0x00443230, 11 B)
+// [VERIFIED] sub_00443230 = PositionObject::~PositionObject (0x00443230, 11 B)
 // By: RRutherrfordd (Founder) | Flags: /O2 /Ot /Oy /G6 /Gd /GR /EHsc /Zp4
 // ============================================================================
 // Same machine code as sub_000217F0 (0x000217F0), which was matched first;
@@ -30672,7 +30672,7 @@ void Class_00443230::sub_00443230()
 }
 
 // ============================================================================
-// [VERIFIED] sub_00443340 (0x00443340, 32 B)
+// [VERIFIED] sub_00443340 = PositionObject::PositionObject (0x00443340, 32 B)
 // By: RRutherrfordd (Founder) | Flags: /O2 /Ot /Oy /G6 /Gd /GR /EHsc /Zp4
 // ============================================================================
 // Same machine code as sub_0002A6D0 (0x0002A6D0), which was matched first;
@@ -30699,7 +30699,7 @@ Class_00443340* Class_00443340::sub_00443340(int a1, int a2)
 }
 
 // ============================================================================
-// [VERIFIED] sub_004436F0 (0x004436F0, 11 B)
+// [VERIFIED] sub_004436F0 = ScriptDeclarationGroup::~ScriptDeclarationGroup (0x004436F0, 11 B)
 // By: RRutherrfordd (Founder) | Flags: /O2 /Ot /Oy /G6 /Gd /GR /EHsc /Zp4
 // ============================================================================
 // Same machine code as sub_000217F0 (0x000217F0), which was matched first;
@@ -30742,7 +30742,7 @@ int __cdecl sub_00443700(void)
 }
 
 // ============================================================================
-// [VERIFIED] sub_00443760 (0x00443760, 11 B)
+// [VERIFIED] sub_00443760 = SetDeclaration::~SetDeclaration (0x00443760, 11 B)
 // By: RRutherrfordd (Founder) | Flags: /O2 /Ot /Oy /G6 /Gd /GR /EHsc /Zp4
 // ============================================================================
 // Same machine code as sub_000217F0 (0x000217F0), which was matched first;
@@ -30768,7 +30768,7 @@ void Class_00443760::sub_00443760()
 }
 
 // ============================================================================
-// [VERIFIED] sub_00443780 (0x00443780, 32 B)
+// [VERIFIED] sub_00443780 = ScriptDeclaration::ScriptDeclaration (0x00443780, 32 B)
 // By: RRutherrfordd (Founder) | Flags: /O2 /Ot /Oy /G6 /Gd /GR /EHsc /Zp4
 // ============================================================================
 // Same machine code as sub_0002A6D0 (0x0002A6D0), which was matched first;
@@ -30795,7 +30795,7 @@ Class_00443780* Class_00443780::sub_00443780(int a1, int a2)
 }
 
 // ============================================================================
-// [VERIFIED] sub_004437B0 (0x004437B0, 11 B)
+// [VERIFIED] sub_004437B0 = ScriptDeclaration::~ScriptDeclaration (0x004437B0, 11 B)
 // By: RRutherrfordd (Founder) | Flags: /O2 /Ot /Oy /G6 /Gd /GR /EHsc /Zp4
 // ============================================================================
 // Same machine code as sub_000217F0 (0x000217F0), which was matched first;
@@ -31603,7 +31603,7 @@ int __cdecl sub_00445960(void)
 }
 
 // ============================================================================
-// [VERIFIED] sub_00445D60 (0x00445D60, 115 B)
+// [VERIFIED] sub_00445D60 = ConcreteClassRep<GameGroup>::ConcreteClassRep (0x00445D60, 115 B)
 // By: RRutherrfordd (Founder) | Flags: /O2 /Ot /Oy /G6 /Gd /GR /EHsc /Zp4
 // What it does: Builds the script class record for GameGroup: stores its name, sets type byte +0x28 to 9 and adds it to the list of script classes (0x00495680).
 // ============================================================================
@@ -31667,7 +31667,7 @@ template <> ConcreteClassRep<GameGroup>::ConcreteClassRep(const char* name, int 
 }
 
 // ============================================================================
-// [VERIFIED] sub_00446280 (0x00446280, 103 B)
+// [VERIFIED] sub_00446280 = CScript::Method0<void>::Method0 (0x00446280, 103 B)
 // By: RRutherrfordd (Founder) | Flags: /O2 /Ot /Oy /G6 /Gd /GR /EHsc /Zp4
 // What it does: Constructor of CScript::Method0<void >: base set up for 0 arguments, keeps the function at +0x0C and the return type's code (from 0x00488230) at +0x09.
 // ============================================================================
@@ -31975,7 +31975,7 @@ void __cdecl sub_00446430(void)
 }
 
 // ============================================================================
-// [VERIFIED] sub_004464A0 (0x004464A0, 115 B)
+// [VERIFIED] sub_004464A0 = ConcreteClassRep<GameObject>::ConcreteClassRep (0x004464A0, 115 B)
 // By: RRutherrfordd (Founder) | Flags: /O2 /Ot /Oy /G6 /Gd /GR /EHsc /Zp4
 // What it does: Builds the script class record for GameObject: stores its name, sets type byte +0x28 to 9 and adds it to the list of script classes (0x00495680).
 // ============================================================================
@@ -32355,7 +32355,7 @@ int __cdecl sub_004466A0(int a1)
 }
 
 // ============================================================================
-// [VERIFIED] sub_004466B0 (0x004466B0, 115 B)
+// [VERIFIED] sub_004466B0 = ConcreteClassRep<GameSet>::ConcreteClassRep (0x004466B0, 115 B)
 // By: RRutherrfordd (Founder) | Flags: /O2 /Ot /Oy /G6 /Gd /GR /EHsc /Zp4
 // What it does: Builds the script class record for GameSet: stores its name, sets type byte +0x28 to 9 and adds it to the list of script classes (0x00495680).
 // ============================================================================
@@ -32503,7 +32503,7 @@ int __cdecl GameSet_GetMemberUsingIndex(Class_004467B0* object, int argc, const 
 }
 
 // ============================================================================
-// [VERIFIED] sub_004467F0 (0x004467F0, 103 B)
+// [VERIFIED] sub_004467F0 = CScript::Method0<int>::Method0 (0x004467F0, 103 B)
 // By: RRutherrfordd (Founder) | Flags: /O2 /Ot /Oy /G6 /Gd /GR /EHsc /Zp4
 // What it does: Constructor of CScript::Method0<int >: base set up for 0 arguments, keeps the function at +0x0C and the return type's code (from 0x00488230) at +0x09.
 // ============================================================================
@@ -32594,7 +32594,7 @@ template <> void ConcreteClassRep<GameSet>::vfunc_02()
 }
 
 // ============================================================================
-// [VERIFIED] sub_004468D0 (0x004468D0, 115 B)
+// [VERIFIED] sub_004468D0 = ConcreteClassRep<GameSetObject>::ConcreteClassRep (0x004468D0, 115 B)
 // By: RRutherrfordd (Founder) | Flags: /O2 /Ot /Oy /G6 /Gd /GR /EHsc /Zp4
 // What it does: Builds the script class record for GameSetObject: stores its name, sets type byte +0x28 to 9 and adds it to the list of script classes (0x00495680).
 // ============================================================================
@@ -32670,7 +32670,7 @@ extern "C" const void* __cdecl sub_004469F0(void)
 }
 
 // ============================================================================
-// [VERIFIED] sub_00446A00 (0x00446A00, 115 B)
+// [VERIFIED] sub_00446A00 = ConcreteClassRep<GameSimObject>::ConcreteClassRep (0x00446A00, 115 B)
 // By: RRutherrfordd (Founder) | Flags: /O2 /Ot /Oy /G6 /Gd /GR /EHsc /Zp4
 // What it does: Builds the script class record for GameSimObject: stores its name, sets type byte +0x28 to 9 and adds it to the list of script classes (0x00495680).
 // ============================================================================
@@ -33052,7 +33052,7 @@ void __cdecl GameObject_SetPosition(Object_00446E90* object, int argc, const cha
 }
 
 // ============================================================================
-// [VERIFIED] sub_00446EC0 (0x00446EC0, 115 B)
+// [VERIFIED] sub_00446EC0 = ConcreteClassRep<PositionObject>::ConcreteClassRep (0x00446EC0, 115 B)
 // By: RRutherrfordd (Founder) | Flags: /O2 /Ot /Oy /G6 /Gd /GR /EHsc /Zp4
 // What it does: Builds the script class record for PositionObject: stores its name, sets type byte +0x28 to 9 and adds it to the list of script classes (0x00495680).
 // ============================================================================
@@ -33116,7 +33116,7 @@ template <> ConcreteClassRep<PositionObject>::ConcreteClassRep(const char* name,
 }
 
 // ============================================================================
-// [VERIFIED] sub_00446FB0 (0x00446FB0, 115 B)
+// [VERIFIED] sub_00446FB0 = ConcreteClassRep<PositionSetObject>::ConcreteClassRep (0x00446FB0, 115 B)
 // By: RRutherrfordd (Founder) | Flags: /O2 /Ot /Oy /G6 /Gd /GR /EHsc /Zp4
 // What it does: Builds the script class record for PositionSetObject: stores its name, sets type byte +0x28 to 9 and adds it to the list of script classes (0x00495680).
 // ============================================================================
@@ -33180,7 +33180,7 @@ template <> ConcreteClassRep<PositionSetObject>::ConcreteClassRep(const char* na
 }
 
 // ============================================================================
-// [VERIFIED] sub_00447080 (0x00447080, 115 B)
+// [VERIFIED] sub_00447080 = ConcreteClassRep<RCObject>::ConcreteClassRep (0x00447080, 115 B)
 // By: RRutherrfordd (Founder) | Flags: /O2 /Ot /Oy /G6 /Gd /GR /EHsc /Zp4
 // What it does: Builds the script class record for RCObject: stores its name, sets type byte +0x28 to 9 and adds it to the list of script classes (0x00495680).
 // ============================================================================
@@ -33244,7 +33244,7 @@ template <> ConcreteClassRep<RCObject>::ConcreteClassRep(const char* name, int a
 }
 
 // ============================================================================
-// [VERIFIED] sub_00447150 (0x00447150, 115 B)
+// [VERIFIED] sub_00447150 = ConcreteClassRep<ScriptDeclarationGroup>::ConcreteClassRep (0x00447150, 115 B)
 // By: RRutherrfordd (Founder) | Flags: /O2 /Ot /Oy /G6 /Gd /GR /EHsc /Zp4
 // What it does: Builds the script class record for ScriptDeclarationGroup: stores its name, sets type byte +0x28 to 9 and adds it to the list of script classes (0x00495680).
 // ============================================================================
@@ -33308,7 +33308,7 @@ template <> ConcreteClassRep<ScriptDeclarationGroup>::ConcreteClassRep(const cha
 }
 
 // ============================================================================
-// [VERIFIED] sub_00447220 (0x00447220, 115 B)
+// [VERIFIED] sub_00447220 = ConcreteClassRep<SetDeclaration>::ConcreteClassRep (0x00447220, 115 B)
 // By: RRutherrfordd (Founder) | Flags: /O2 /Ot /Oy /G6 /Gd /GR /EHsc /Zp4
 // What it does: Builds the script class record for SetDeclaration: stores its name, sets type byte +0x28 to 9 and adds it to the list of script classes (0x00495680).
 // ============================================================================
@@ -33372,7 +33372,7 @@ template <> ConcreteClassRep<SetDeclaration>::ConcreteClassRep(const char* name,
 }
 
 // ============================================================================
-// [VERIFIED] sub_004472F0 (0x004472F0, 115 B)
+// [VERIFIED] sub_004472F0 = ConcreteClassRep<ScriptDeclaration>::ConcreteClassRep (0x004472F0, 115 B)
 // By: RRutherrfordd (Founder) | Flags: /O2 /Ot /Oy /G6 /Gd /GR /EHsc /Zp4
 // What it does: Builds the script class record for ScriptDeclaration: stores its name, sets type byte +0x28 to 9 and adds it to the list of script classes (0x00495680).
 // ============================================================================
@@ -33841,7 +33841,7 @@ int __cdecl sub_004477E0(int a1)
 }
 
 // ============================================================================
-// [VERIFIED] sub_00447800 (0x00447800, 115 B)
+// [VERIFIED] sub_00447800 = ConcreteClassRep<ScriptObject>::ConcreteClassRep (0x00447800, 115 B)
 // By: RRutherrfordd (Founder) | Flags: /O2 /Ot /Oy /G6 /Gd /GR /EHsc /Zp4
 // What it does: Builds the script class record for ScriptObject: stores its name, sets type byte +0x28 to 9 and adds it to the list of script classes (0x00495680).
 // ============================================================================
@@ -34140,7 +34140,7 @@ void __cdecl sub_00447B10(void)
 }
 
 // ============================================================================
-// [VERIFIED] sub_00447D20 (0x00447D20, 115 B)
+// [VERIFIED] sub_00447D20 = ConcreteClassRep<StreamedTemplate>::ConcreteClassRep (0x00447D20, 115 B)
 // By: RRutherrfordd (Founder) | Flags: /O2 /Ot /Oy /G6 /Gd /GR /EHsc /Zp4
 // What it does: Builds the script class record for StreamedTemplate: stores its name, sets type byte +0x28 to 9 and adds it to the list of script classes (0x00495680).
 // ============================================================================
@@ -34204,7 +34204,7 @@ template <> ConcreteClassRep<StreamedTemplate>::ConcreteClassRep(const char* nam
 }
 
 // ============================================================================
-// [VERIFIED] sub_00447E10 (0x00447E10, 115 B)
+// [VERIFIED] sub_00447E10 = ConcreteClassRep<Template>::ConcreteClassRep (0x00447E10, 115 B)
 // By: RRutherrfordd (Founder) | Flags: /O2 /Ot /Oy /G6 /Gd /GR /EHsc /Zp4
 // What it does: Builds the script class record for Template: stores its name, sets type byte +0x28 to 9 and adds it to the list of script classes (0x00495680).
 // ============================================================================
@@ -34268,7 +34268,7 @@ template <> ConcreteClassRep<Template>::ConcreteClassRep(const char* name, int a
 }
 
 // ============================================================================
-// [VERIFIED] sub_00447FB0 (0x00447FB0, 11 B)
+// [VERIFIED] sub_00447FB0 = StreamedTemplate::~StreamedTemplate (0x00447FB0, 11 B)
 // By: RRutherrfordd (Founder) | Flags: /O2 /Ot /Oy /G6 /Gd /GR /EHsc /Zp4
 // ============================================================================
 // Same machine code as sub_000217F0 (0x000217F0), which was matched first;
@@ -37957,7 +37957,7 @@ L_1D:
 }
 
 // ============================================================================
-// [VERIFIED] sub_00458F80 (0x00458F80, 67 B)
+// [VERIFIED] sub_00458F80 = pure3d::ShadowGenerator::~ShadowGenerator (0x00458F80, 67 B)
 // By: RRutherrfordd (Founder) | Flags: /O2 /Ot /Oy /G6 /Gd /GR /EHsc /Zp4
 // ============================================================================
 // sub_00458F80 (PC 0x00458F80, 67 bytes)
@@ -39296,7 +39296,7 @@ Class_00461860* Class_00461860::sub_00461860()
 }
 
 // ============================================================================
-// [VERIFIED] sub_00461A90 (0x00461A90, 11 B)
+// [VERIFIED] sub_00461A90 = renderer::RenderFlowClient::~RenderFlowClient (0x00461A90, 11 B)
 // By: RRutherrfordd (Founder) | Flags: /O2 /Ot /Oy /G6 /Gd /GR /EHsc /Zp4
 // ============================================================================
 // Same machine code as sub_000217F0 (0x000217F0), which was matched first;
@@ -42454,7 +42454,7 @@ void Class_0046CFF0::sub_0046CFF0()
 }
 
 // ============================================================================
-// [VERIFIED] sub_0046D120 (0x0046D120, 11 B)
+// [VERIFIED] sub_0046D120 = renderer::DecalContainer::~DecalContainer (0x0046D120, 11 B)
 // By: RRutherrfordd (Founder) | Flags: /O2 /Ot /Oy /G6 /Gd /GR /EHsc /Zp4
 // ============================================================================
 // Same machine code as sub_000217F0 (0x000217F0), which was matched first;
@@ -42558,7 +42558,7 @@ Class_0046D160* Class_0046D160::sub_0046D160(int a1)
 }
 
 // ============================================================================
-// [VERIFIED] sub_0046D3A0 (0x0046D3A0, 30 B)
+// [VERIFIED] sub_0046D3A0 = renderer::DecalPrimitive::COceanDecalDrawable::~COceanDecalDrawable (0x0046D3A0, 30 B)
 // By: RRutherrfordd (Founder) | Flags: /O2 /Ot /Oy /G6 /Gd /GR /EHsc /Zp4
 // What it does: Decal drawable destructor: puts back its own vtable, then the member at +0x04 (a reference holder) releases the object it holds and clears itself.
 // ============================================================================
@@ -42612,7 +42612,7 @@ CDecalDrawable::~CDecalDrawable()
 }
 
 // ============================================================================
-// [VERIFIED] sub_0046DC10 (0x0046DC10, 99 B)
+// [VERIFIED] sub_0046DC10 = renderer::DecalRenderable::~DecalRenderable (0x0046DC10, 99 B)
 // By: RRutherrfordd (Founder) | Cleaned up by: RRutherrfordd (Founder) | Flags: /O2 /Ot /Oy /G6 /Gd /GR /EHsc /Zp4 | 2 external relocation(s) unchecked
 // ============================================================================
 // sub_0046DC10 (PC 0x0046DC10, 99 bytes)
@@ -42802,7 +42802,7 @@ int __cdecl sub_0046ED00(int a1)
 }
 
 // ============================================================================
-// [VERIFIED] sub_0046ED20 (0x0046ED20, 11 B)
+// [VERIFIED] sub_0046ED20 = renderer::InstanceContainer::~InstanceContainer (0x0046ED20, 11 B)
 // By: RRutherrfordd (Founder) | Flags: /O2 /Ot /Oy /G6 /Gd /GR /EHsc /Zp4
 // ============================================================================
 // Same machine code as sub_000217F0 (0x000217F0), which was matched first;
@@ -43118,7 +43118,7 @@ Class_00470260* Class_00470260::sub_00470260()
 }
 
 // ============================================================================
-// [VERIFIED] sub_00470490 (0x00470490, 11 B)
+// [VERIFIED] sub_00470490 = renderer::MaskRenderable::~MaskRenderable (0x00470490, 11 B)
 // By: RRutherrfordd (Founder) | Flags: /O2 /Ot /Oy /G6 /Gd /GR /EHsc /Zp4
 // ============================================================================
 // Same machine code as sub_000217F0 (0x000217F0), which was matched first;
@@ -43144,7 +43144,7 @@ void Class_00470490::sub_00470490()
 }
 
 // ============================================================================
-// [VERIFIED] sub_00470580 (0x00470580, 11 B)
+// [VERIFIED] sub_00470580 = renderer::NISRenderable::~NISRenderable (0x00470580, 11 B)
 // By: RRutherrfordd (Founder) | Flags: /O2 /Ot /Oy /G6 /Gd /GR /EHsc /Zp4
 // ============================================================================
 // Same machine code as sub_000217F0 (0x000217F0), which was matched first;
@@ -43247,7 +43247,7 @@ void __cdecl sub_004705A0(void)
 }
 
 // ============================================================================
-// [VERIFIED] sub_004707E0 (0x004707E0, 11 B)
+// [VERIFIED] sub_004707E0 = renderer::OceanContainer::~OceanContainer (0x004707E0, 11 B)
 // By: RRutherrfordd (Founder) | Flags: /O2 /Ot /Oy /G6 /Gd /GR /EHsc /Zp4
 // ============================================================================
 // Same machine code as sub_000217F0 (0x000217F0), which was matched first;
@@ -43345,7 +43345,7 @@ void Class_00470CB0::sub_00470CB0()
 }
 
 // ============================================================================
-// [VERIFIED] sub_004712D0 (0x004712D0, 39 B)
+// [VERIFIED] sub_004712D0 = renderer::PlugInRenderable::PlugInRenderable (0x004712D0, 39 B)
 // By: RRutherrfordd (Founder) | Flags: /O2 /Ot /Oy /G6 /Gd /GR /EHsc /Zp4
 // ============================================================================
 // verify: python portal/verify.py reports/to_submit/pc_004712D0.cpp --va 0x004712D0 --bin pc --match 'sub_004712D0'
@@ -43383,7 +43383,7 @@ Class_004712D0* Class_004712D0::sub_004712D0(int a1)
 }
 
 // ============================================================================
-// [VERIFIED] sub_00471300 (0x00471300, 11 B)
+// [VERIFIED] sub_00471300 = renderer::PlugInRenderable::~PlugInRenderable (0x00471300, 11 B)
 // By: RRutherrfordd (Founder) | Flags: /O2 /Ot /Oy /G6 /Gd /GR /EHsc /Zp4
 // ============================================================================
 // Same machine code as sub_000217F0 (0x000217F0), which was matched first;
@@ -43409,7 +43409,7 @@ void Class_00471300::sub_00471300()
 }
 
 // ============================================================================
-// [VERIFIED] sub_00471480 (0x00471480, 11 B)
+// [VERIFIED] sub_00471480 = renderer::PropRenderable::~PropRenderable (0x00471480, 11 B)
 // By: RRutherrfordd (Founder) | Flags: /O2 /Ot /Oy /G6 /Gd /GR /EHsc /Zp4
 // ============================================================================
 // Same machine code as sub_000217F0 (0x000217F0), which was matched first;
@@ -43995,7 +43995,7 @@ void __cdecl sub_00475900(Target* target, int a2)
 }
 
 // ============================================================================
-// [VERIFIED] sub_00475F60 (0x00475F60, 11 B)
+// [VERIFIED] sub_00475F60 = renderer::SkidmarkPrimitive::~SkidmarkPrimitive (0x00475F60, 11 B)
 // By: RRutherrfordd (Founder) | Flags: /O2 /Ot /Oy /G6 /Gd /GR /EHsc /Zp4
 // ============================================================================
 // Same machine code as sub_000217F0 (0x000217F0), which was matched first;
@@ -44021,7 +44021,7 @@ void Class_00475F60::sub_00475F60()
 }
 
 // ============================================================================
-// [VERIFIED] sub_004760E0 (0x004760E0, 11 B)
+// [VERIFIED] sub_004760E0 = renderer::SkidmarkContainer::~SkidmarkContainer (0x004760E0, 11 B)
 // By: RRutherrfordd (Founder) | Flags: /O2 /Ot /Oy /G6 /Gd /GR /EHsc /Zp4
 // ============================================================================
 // Same machine code as sub_000217F0 (0x000217F0), which was matched first;
@@ -44877,7 +44877,7 @@ Class_00479CF0* Class_00479CF0::sub_00479CF0()
 }
 
 // ============================================================================
-// [VERIFIED] sub_0047AAB0 (0x0047AAB0, 11 B)
+// [VERIFIED] sub_0047AAB0 = renderer::WakeContainer::~WakeContainer (0x0047AAB0, 11 B)
 // By: RRutherrfordd (Founder) | Flags: /O2 /Ot /Oy /G6 /Gd /GR /EHsc /Zp4
 // ============================================================================
 // Same machine code as sub_000217F0 (0x000217F0), which was matched first;
@@ -47003,7 +47003,7 @@ void Class_00480510::sub_00480510()
 }
 
 // ============================================================================
-// [VERIFIED] sub_00480840 (0x00480840, 11 B)
+// [VERIFIED] sub_00480840 = om::MetaType<GlobalVehicleSound>::~MetaType (0x00480840, 11 B)
 // By: RRutherrfordd (Founder) | Flags: /O2 /Ot /Oy /G6 /Gd /GR /EHsc /Zp4
 // ============================================================================
 // Same machine code as sub_000217F0 (0x000217F0), which was matched first;
@@ -47029,7 +47029,7 @@ void Class_00480840::sub_00480840()
 }
 
 // ============================================================================
-// [VERIFIED] sub_00480870 (0x00480870, 11 B)
+// [VERIFIED] sub_00480870 = om::MetaType<CarSound>::~MetaType (0x00480870, 11 B)
 // By: RRutherrfordd (Founder) | Flags: /O2 /Ot /Oy /G6 /Gd /GR /EHsc /Zp4
 // ============================================================================
 // Same machine code as sub_000217F0 (0x000217F0), which was matched first;
@@ -47055,7 +47055,7 @@ void Class_00480870::sub_00480870()
 }
 
 // ============================================================================
-// [VERIFIED] sub_004808A0 (0x004808A0, 11 B)
+// [VERIFIED] sub_004808A0 = om::MetaType<BoatSound>::~MetaType (0x004808A0, 11 B)
 // By: RRutherrfordd (Founder) | Flags: /O2 /Ot /Oy /G6 /Gd /GR /EHsc /Zp4
 // ============================================================================
 // Same machine code as sub_000217F0 (0x000217F0), which was matched first;
@@ -47081,7 +47081,7 @@ void Class_004808A0::sub_004808A0()
 }
 
 // ============================================================================
-// [VERIFIED] sub_004808D0 (0x004808D0, 11 B)
+// [VERIFIED] sub_004808D0 = om::MetaType<PlaneSound>::~MetaType (0x004808D0, 11 B)
 // By: RRutherrfordd (Founder) | Flags: /O2 /Ot /Oy /G6 /Gd /GR /EHsc /Zp4
 // ============================================================================
 // Same machine code as sub_000217F0 (0x000217F0), which was matched first;
@@ -47107,7 +47107,7 @@ void Class_004808D0::sub_004808D0()
 }
 
 // ============================================================================
-// [VERIFIED] sub_00480900 (0x00480900, 11 B)
+// [VERIFIED] sub_00480900 = om::MetaType<CollisionSound>::~MetaType (0x00480900, 11 B)
 // By: RRutherrfordd (Founder) | Flags: /O2 /Ot /Oy /G6 /Gd /GR /EHsc /Zp4
 // ============================================================================
 // Same machine code as sub_000217F0 (0x000217F0), which was matched first;
@@ -47133,7 +47133,7 @@ void Class_00480900::sub_00480900()
 }
 
 // ============================================================================
-// [VERIFIED] sub_00480930 (0x00480930, 11 B)
+// [VERIFIED] sub_00480930 = om::MetaType<FeHudSound>::~MetaType (0x00480930, 11 B)
 // By: RRutherrfordd (Founder) | Flags: /O2 /Ot /Oy /G6 /Gd /GR /EHsc /Zp4
 // ============================================================================
 // Same machine code as sub_000217F0 (0x000217F0), which was matched first;
@@ -47159,7 +47159,7 @@ void Class_00480930::sub_00480930()
 }
 
 // ============================================================================
-// [VERIFIED] sub_00480960 (0x00480960, 11 B)
+// [VERIFIED] sub_00480960 = om::MetaType<StatePropSound>::~MetaType (0x00480960, 11 B)
 // By: RRutherrfordd (Founder) | Flags: /O2 /Ot /Oy /G6 /Gd /GR /EHsc /Zp4
 // ============================================================================
 // Same machine code as sub_000217F0 (0x000217F0), which was matched first;
@@ -47185,7 +47185,7 @@ void Class_00480960::sub_00480960()
 }
 
 // ============================================================================
-// [VERIFIED] sub_00480990 (0x00480990, 11 B)
+// [VERIFIED] sub_00480990 = om::MetaType<FirearmSound>::~MetaType (0x00480990, 11 B)
 // By: RRutherrfordd (Founder) | Flags: /O2 /Ot /Oy /G6 /Gd /GR /EHsc /Zp4
 // ============================================================================
 // Same machine code as sub_000217F0 (0x000217F0), which was matched first;
@@ -47211,7 +47211,7 @@ void Class_00480990::sub_00480990()
 }
 
 // ============================================================================
-// [VERIFIED] sub_004809C0 (0x004809C0, 11 B)
+// [VERIFIED] sub_004809C0 = om::MetaType<SoundBank>::~MetaType (0x004809C0, 11 B)
 // By: RRutherrfordd (Founder) | Flags: /O2 /Ot /Oy /G6 /Gd /GR /EHsc /Zp4
 // ============================================================================
 // Same machine code as sub_000217F0 (0x000217F0), which was matched first;
@@ -47237,7 +47237,7 @@ void Class_004809C0::sub_004809C0()
 }
 
 // ============================================================================
-// [VERIFIED] sub_004809F0 (0x004809F0, 11 B)
+// [VERIFIED] sub_004809F0 = om::MetaType<SoundDialogueText>::~MetaType (0x004809F0, 11 B)
 // By: RRutherrfordd (Founder) | Flags: /O2 /Ot /Oy /G6 /Gd /GR /EHsc /Zp4
 // ============================================================================
 // Same machine code as sub_000217F0 (0x000217F0), which was matched first;
@@ -47750,7 +47750,7 @@ L_50:
 }
 
 // ============================================================================
-// [VERIFIED] sub_00481610 (0x00481610, 103 B)
+// [VERIFIED] sub_00481610 = om::EntityType<GlobalVehicleSound>::EntityType (0x00481610, 103 B)
 // By: RRutherrfordd (Founder) | Flags: /O2 /Ot /Oy /G6 /Gd /GR /EHsc /Zp4
 // What it does: Sets up the entity type for GlobalVehicleSound objects: the common type part from the four values given, then creates their type record.
 // ============================================================================
@@ -47832,7 +47832,7 @@ void __cdecl sub_00481760(void* block)
 }
 
 // ============================================================================
-// [VERIFIED] sub_004817D0 (0x004817D0, 5 B)
+// [VERIFIED] sub_004817D0 = GlobalVehicleSound::~GlobalVehicleSound (0x004817D0, 5 B)
 // By: RRutherrfordd (Founder) | Flags: /O2 /Ot /Oy /G6 /Gd /GR /EHsc /Zp4
 // ============================================================================
 // Same machine code as sub_00023D40 (0x00023D40), which was matched first;
@@ -47855,7 +47855,7 @@ void Class_004817D0::sub_004817D0()
 }
 
 // ============================================================================
-// [VERIFIED] sub_004817E0 (0x004817E0, 103 B)
+// [VERIFIED] sub_004817E0 = om::EntityType<CarSound>::EntityType (0x004817E0, 103 B)
 // By: RRutherrfordd (Founder) | Flags: /O2 /Ot /Oy /G6 /Gd /GR /EHsc /Zp4
 // What it does: Sets up the entity type for CarSound objects: the common type part from the four values given, then creates their type record.
 // ============================================================================
@@ -47915,7 +47915,7 @@ void __cdecl sub_00481960(void* block)
 }
 
 // ============================================================================
-// [VERIFIED] sub_004819D0 (0x004819D0, 102 B)
+// [VERIFIED] sub_004819D0 = CarSound::~CarSound (0x004819D0, 102 B)
 // By: RRutherrfordd (Founder) | Flags: /O2 /Ot /Oy /G6 /Gd /GR /EHsc /Zp4
 // What it does: Compiler-written destructor of CarSound: member destructors at +0x40 (0x006EBBD0), +0x34 (0x006EBBD0), +0x28 (0x006EBBD0), then that of its base om::Entity.
 // ============================================================================
@@ -47961,7 +47961,7 @@ CarSound::CarSound()
 }
 
 // ============================================================================
-// [VERIFIED] sub_00481A40 (0x00481A40, 103 B)
+// [VERIFIED] sub_00481A40 = om::EntityType<BoatSound>::EntityType (0x00481A40, 103 B)
 // By: RRutherrfordd (Founder) | Flags: /O2 /Ot /Oy /G6 /Gd /GR /EHsc /Zp4
 // What it does: Sets up the entity type for BoatSound objects: the common type part from the four values given, then creates their type record.
 // ============================================================================
@@ -48021,7 +48021,7 @@ void __cdecl sub_00481B70(void* block)
 }
 
 // ============================================================================
-// [VERIFIED] sub_00481BE0 (0x00481BE0, 103 B)
+// [VERIFIED] sub_00481BE0 = om::EntityType<PlaneSound>::EntityType (0x00481BE0, 103 B)
 // By: RRutherrfordd (Founder) | Flags: /O2 /Ot /Oy /G6 /Gd /GR /EHsc /Zp4
 // What it does: Sets up the entity type for PlaneSound objects: the common type part from the four values given, then creates their type record.
 // ============================================================================
@@ -48081,7 +48081,7 @@ void __cdecl sub_00481D10(void* block)
 }
 
 // ============================================================================
-// [VERIFIED] sub_00481D80 (0x00481D80, 76 B)
+// [VERIFIED] sub_00481D80 = PlaneSound::~PlaneSound (0x00481D80, 76 B)
 // By: RRutherrfordd (Founder) | Flags: /O2 /Ot /Oy /G6 /Gd /GR /EHsc /Zp4
 // What it does: The destructor the compiler wrote for BoatSound: runs the destructor of the member at +0x28 (0x006EBBD0), then that of its base om::Entity.
 // ============================================================================
@@ -48126,7 +48126,7 @@ BoatSound::BoatSound()
 }
 
 // ============================================================================
-// [VERIFIED] sub_00481DD0 (0x00481DD0, 103 B)
+// [VERIFIED] sub_00481DD0 = om::EntityType<CollisionSound>::EntityType (0x00481DD0, 103 B)
 // By: RRutherrfordd (Founder) | Flags: /O2 /Ot /Oy /G6 /Gd /GR /EHsc /Zp4
 // What it does: Sets up the entity type for CollisionSound objects: the common type part from the four values given, then creates their type record.
 // ============================================================================
@@ -48163,7 +48163,7 @@ template <> om::EntityType<CollisionSound >::EntityType(int a1, int a2, int a3, 
 }
 
 // ============================================================================
-// [VERIFIED] sub_00481E60 (0x00481E60, 103 B)
+// [VERIFIED] sub_00481E60 = om::EntityType<FeHudSound>::EntityType (0x00481E60, 103 B)
 // By: RRutherrfordd (Founder) | Flags: /O2 /Ot /Oy /G6 /Gd /GR /EHsc /Zp4
 // What it does: Sets up the entity type for FeHudSound objects: the common type part from the four values given, then creates their type record.
 // ============================================================================
@@ -48223,7 +48223,7 @@ void __cdecl sub_00481FA0(void* block)
 }
 
 // ============================================================================
-// [VERIFIED] sub_00482010 (0x00482010, 89 B)
+// [VERIFIED] sub_00482010 = FeHudSound::~FeHudSound (0x00482010, 89 B)
 // By: RRutherrfordd (Founder) | Flags: /O2 /Ot /Oy /G6 /Gd /GR /EHsc /Zp4
 // What it does: Compiler-written destructor of FeHudSound: runs the destructors of the members at +0x34 (0x006EBBD0), +0x28 (0x006EBBD0), then that of its base om::Entity.
 // ============================================================================
@@ -48267,7 +48267,7 @@ FeHudSound::FeHudSound()
 }
 
 // ============================================================================
-// [VERIFIED] sub_00482070 (0x00482070, 103 B)
+// [VERIFIED] sub_00482070 = om::EntityType<StatePropSound>::EntityType (0x00482070, 103 B)
 // By: RRutherrfordd (Founder) | Flags: /O2 /Ot /Oy /G6 /Gd /GR /EHsc /Zp4
 // What it does: Sets up the entity type for StatePropSound objects: the common type part from the four values given, then creates their type record.
 // ============================================================================
@@ -48327,7 +48327,7 @@ void __cdecl sub_004821F0(void* block)
 }
 
 // ============================================================================
-// [VERIFIED] sub_00482260 (0x00482260, 108 B)
+// [VERIFIED] sub_00482260 = StatePropSound::~StatePropSound (0x00482260, 108 B)
 // By: RRutherrfordd (Founder) | Flags: /O2 /Ot /Oy /G6 /Gd /GR /EHsc /Zp4
 // What it does: Destructor of StatePropSound: member destructors at +0x40 (0x006EBBD0), +0x34 (0x006EBBD0), +0x28 (0x006EBBD0), then that of its base om::Entity.
 // ============================================================================
@@ -48371,7 +48371,7 @@ StatePropSound::~StatePropSound()
 }
 
 // ============================================================================
-// [VERIFIED] sub_004822D0 (0x004822D0, 103 B)
+// [VERIFIED] sub_004822D0 = om::EntityType<FirearmSound>::EntityType (0x004822D0, 103 B)
 // By: RRutherrfordd (Founder) | Flags: /O2 /Ot /Oy /G6 /Gd /GR /EHsc /Zp4
 // What it does: Sets up the entity type for FirearmSound objects: the common type part from the four values given, then creates their type record.
 // ============================================================================
@@ -48431,7 +48431,7 @@ void __cdecl sub_00482450(void* block)
 }
 
 // ============================================================================
-// [VERIFIED] sub_004824C0 (0x004824C0, 108 B)
+// [VERIFIED] sub_004824C0 = FirearmSound::~FirearmSound (0x004824C0, 108 B)
 // By: RRutherrfordd (Founder) | Flags: /O2 /Ot /Oy /G6 /Gd /GR /EHsc /Zp4
 // What it does: Destructor of FirearmSound: runs the destructors of the members at +0x40 (0x006EBBD0), +0x34 (0x006EBBD0), +0x28 (0x006EBBD0), then that of its base om::Entity.
 // ============================================================================
@@ -48475,7 +48475,7 @@ FirearmSound::~FirearmSound()
 }
 
 // ============================================================================
-// [VERIFIED] sub_00482530 (0x00482530, 103 B)
+// [VERIFIED] sub_00482530 = om::EntityType<SoundBank>::EntityType (0x00482530, 103 B)
 // By: RRutherrfordd (Founder) | Flags: /O2 /Ot /Oy /G6 /Gd /GR /EHsc /Zp4
 // What it does: Sets up the entity type for SoundBank objects: the common type part from the four values given, then creates their type record.
 // ============================================================================
@@ -48512,7 +48512,7 @@ template <> om::EntityType<SoundBank >::EntityType(int a1, int a2, int a3, int a
 }
 
 // ============================================================================
-// [VERIFIED] sub_004825C0 (0x004825C0, 103 B)
+// [VERIFIED] sub_004825C0 = om::EntityType<SoundDialogueText>::EntityType (0x004825C0, 103 B)
 // By: RRutherrfordd (Founder) | Flags: /O2 /Ot /Oy /G6 /Gd /GR /EHsc /Zp4
 // What it does: Sets up the entity type for SoundDialogueText objects: the common type part from the four values given, then creates their type record.
 // ============================================================================
@@ -48754,7 +48754,7 @@ void __cdecl sub_00483010(void* block)
 }
 
 // ============================================================================
-// [VERIFIED] sub_00483080 (0x00483080, 76 B)
+// [VERIFIED] sub_00483080 = SoundDialogueText::~SoundDialogueText (0x00483080, 76 B)
 // By: RRutherrfordd (Founder) | Flags: /O2 /Ot /Oy /G6 /Gd /GR /EHsc /Zp4
 // What it does: The destructor the compiler wrote for SoundDialogueText: runs the destructor of the member at +0x28 (0x0055C110), then that of its base om::Entity.
 // ============================================================================
@@ -49849,7 +49849,7 @@ L_1D:
 }
 
 // ============================================================================
-// [VERIFIED] sub_00484580 (0x00484580, 11 B)
+// [VERIFIED] sub_00484580 = SaveGameManagerFlowClient::~SaveGameManagerFlowClient (0x00484580, 11 B)
 // By: RRutherrfordd (Founder) | Flags: /O2 /Ot /Oy /G6 /Gd /GR /EHsc /Zp4
 // ============================================================================
 // Same machine code as sub_000217F0 (0x000217F0), which was matched first;
@@ -50360,7 +50360,7 @@ bool Class_00484D50::sub_00484D50()
 }
 
 // ============================================================================
-// [VERIFIED] sub_00484E30 (0x00484E30, 85 B)
+// [VERIFIED] sub_00484E30 = SaveGameController::~SaveGameController (0x00484E30, 85 B)
 // By: RRutherrfordd (Founder) | Flags: /O2 /Ot /Oy /G6 /Gd /GR /EHsc /Zp4
 // What it does: Destructor of SaveGameController: runs the destructor of the member at +0x84 (0x005E1BB0), then that of its base ScriptObject.
 // ============================================================================
@@ -51432,7 +51432,7 @@ void __cdecl sub_00487CE0(Object* target, int unused, char** args)
 }
 
 // ============================================================================
-// [VERIFIED] sub_00487D10 (0x00487D10, 115 B)
+// [VERIFIED] sub_00487D10 = ConcreteClassRep<SaveGameObject>::ConcreteClassRep (0x00487D10, 115 B)
 // By: RRutherrfordd (Founder) | Flags: /O2 /Ot /Oy /G6 /Gd /GR /EHsc /Zp4
 // What it does: Builds the script class record for SaveGameObject: stores its name, sets type byte +0x28 to 9 and adds it to the list of script classes (0x00495680).
 // ============================================================================
@@ -51496,7 +51496,7 @@ template <> ConcreteClassRep<SaveGameObject>::ConcreteClassRep(const char* name,
 }
 
 // ============================================================================
-// [VERIFIED] sub_00487DF0 (0x00487DF0, 115 B)
+// [VERIFIED] sub_00487DF0 = ConcreteClassRep<SaveGameController>::ConcreteClassRep (0x00487DF0, 115 B)
 // By: RRutherrfordd (Founder) | Flags: /O2 /Ot /Oy /G6 /Gd /GR /EHsc /Zp4
 // What it does: Builds the script class record for SaveGameController: stores its name, sets type byte +0x28 to 9 and adds it to the list of script classes (0x00495680).
 // ============================================================================
@@ -52288,7 +52288,7 @@ int Class_00489720::sub_00489720(int a1, int a2)
 }
 
 // ============================================================================
-// [VERIFIED] sub_004897C0 (0x004897C0, 20 B)
+// [VERIFIED] sub_004897C0 = ScriptFileObject::ScriptFileObject (0x004897C0, 20 B)
 // By: RRutherrfordd (Founder) | Flags: /O2 /Ot /Oy /G6 /Gd /GR /EHsc /Zp4
 // ============================================================================
 // verify: python portal/verify.py reports/to_submit/pc_004897C0.cpp --va 0x004897C0 --bin pc --match 'sub_004897C0'
@@ -54935,7 +54935,7 @@ void __cdecl sub_004925F0(int a1)
 }
 
 // ============================================================================
-// [VERIFIED] sub_00492850 (0x00492850, 103 B)
+// [VERIFIED] sub_00492850 = CScript::Function0<void>::Function0 (0x00492850, 103 B)
 // By: RRutherrfordd (Founder) | Flags: /O2 /Ot /Oy /G6 /Gd /GR /EHsc /Zp4
 // What it does: Constructor of CScript::Function0<void >: base set up for 0 arguments, keeps the function at +0x0C and the return type's code (from 0x00488230) at +0x09.
 // ============================================================================
@@ -54980,7 +54980,7 @@ template <> CScript::Function0<void >::Function0(void* function) : RegisteredFun
 }
 
 // ============================================================================
-// [VERIFIED] sub_004928D0 (0x004928D0, 103 B)
+// [VERIFIED] sub_004928D0 = CScript::Function0<int>::Function0 (0x004928D0, 103 B)
 // By: RRutherrfordd (Founder) | Flags: /O2 /Ot /Oy /G6 /Gd /GR /EHsc /Zp4
 // What it does: Constructor of CScript::Function0<int >: base set up for 0 arguments, keeps the function at +0x0C and the return type's code (from 0x00488230) at +0x09.
 // ============================================================================
@@ -55913,7 +55913,7 @@ void __cdecl sub_00495150(int a1)
 }
 
 // ============================================================================
-// [VERIFIED] sub_00495560 (0x00495560, 7 B)
+// [VERIFIED] sub_00495560 = ConsoleObject::~ConsoleObject (0x00495560, 7 B)
 // By: RRutherrfordd (Founder) | Flags: /O2 /Ot /Oy /G6 /Gd /GR /EHsc /Zp4
 // ============================================================================
 // Same machine code as sub_000732F0 (0x000732F0), which was matched first;
@@ -56789,7 +56789,7 @@ int __cdecl sub_00497D50(void)
 }
 
 // ============================================================================
-// [VERIFIED] sub_00498900 (0x00498900, 16 B)
+// [VERIFIED] sub_00498900 = Stream::Stream (0x00498900, 16 B)
 // By: RRutherrfordd (Founder) | Flags: /O2 /Ot /Oy /G6 /Gd /GR /EHsc /Zp4
 // ============================================================================
 // verify: python portal/verify.py reports/to_submit/pc_00498900.cpp --va 0x00498900 --bin pc --match 'sub_00498900'
@@ -57290,7 +57290,7 @@ void Class_004995B0::sub_004995B0(int a1)
 }
 
 // ============================================================================
-// [VERIFIED] sub_004995F0 (0x004995F0, 32 B)
+// [VERIFIED] sub_004995F0 = WeaponPickupContextProperties::WeaponPickupContextProperties (0x004995F0, 32 B)
 // By: RRutherrfordd (Founder) | Flags: /O2 /Ot /Oy /G6 /Gd /GR /EHsc /Zp4
 // ============================================================================
 // Same machine code as sub_0002A6D0 (0x0002A6D0), which was matched first;
@@ -57377,7 +57377,7 @@ void __cdecl sub_00499DF0()
 }
 
 // ============================================================================
-// [VERIFIED] sub_00499ED0 (0x00499ED0, 115 B)
+// [VERIFIED] sub_00499ED0 = ConcreteClassRep<ScriptContextProperties>::ConcreteClassRep (0x00499ED0, 115 B)
 // By: RRutherrfordd (Founder) | Flags: /O2 /Ot /Oy /G6 /Gd /GR /EHsc /Zp4
 // What it does: Builds the script class record for ScriptContextProperties: stores its name, sets type byte +0x28 to 9 and adds it to the list of script classes (0x00495680).
 // ============================================================================
@@ -57441,7 +57441,7 @@ template <> ConcreteClassRep<ScriptContextProperties>::ConcreteClassRep(const ch
 }
 
 // ============================================================================
-// [VERIFIED] sub_00499FB0 (0x00499FB0, 115 B)
+// [VERIFIED] sub_00499FB0 = ConcreteClassRep<WeaponPickupContextProperties>::ConcreteClassRep (0x00499FB0, 115 B)
 // By: RRutherrfordd (Founder) | Flags: /O2 /Ot /Oy /G6 /Gd /GR /EHsc /Zp4
 // What it does: Builds the script class record for WeaponPickupContextProperties: stores its name, sets type byte +0x28 to 9 and adds it to the class list (0x00495680).
 // ============================================================================
@@ -58982,7 +58982,7 @@ bool __cdecl sub_0049B2A0(void)
 }
 
 // ============================================================================
-// [VERIFIED] sub_0049BA30 (0x0049BA30, 79 B)
+// [VERIFIED] sub_0049BA30 = SoundManager::SoundFlowClient::~SoundFlowClient (0x0049BA30, 79 B)
 // By: RRutherrfordd (Founder) | Flags: /O2 /Ot /Oy /G6 /Gd /GR /EHsc /Zp4
 // What it does: Destructor of SoundManager::SoundFlowClient: calls the function 0x0049B610, then the destructor of its base FlowClient.
 // ============================================================================
@@ -61084,7 +61084,7 @@ void Class_004A6F50::sub_004A6F50()
 }
 
 // ============================================================================
-// [VERIFIED] sub_004A7960 (0x004A7960, 7 B)
+// [VERIFIED] sub_004A7960 = om::MetaAttribScalar<bool>::~MetaAttribScalar (0x004A7960, 7 B)
 // By: RRutherrfordd (Founder) | Flags: /O2 /Ot /Oy /G6 /Gd /GR /EHsc /Zp4
 // ============================================================================
 // Same machine code as sub_000732F0 (0x000732F0), which was matched first;
@@ -61580,7 +61580,7 @@ L_00:
 }
 
 // ============================================================================
-// [VERIFIED] sub_004ABE10 (0x004ABE10, 20 B)
+// [VERIFIED] sub_004ABE10 = StateMachine::StateMachine (0x004ABE10, 20 B)
 // By: RRutherrfordd (Founder) | Flags: /O2 /Ot /Oy /G6 /Gd /GR /EHsc /Zp4
 // ============================================================================
 // verify: python portal/verify.py reports/to_submit/pc_004ABE10.cpp --va 0x004ABE10 --bin pc --match 'sub_004ABE10'
@@ -62138,7 +62138,7 @@ void Class_004AC990::sub_004AC990(int a1)
 }
 
 // ============================================================================
-// [VERIFIED] sub_004AC9F0 (0x004AC9F0, 9 B)
+// [VERIFIED] sub_004AC9F0 = StatePropBehaviour::StatePropBehaviour (0x004AC9F0, 9 B)
 // By: RRutherrfordd (Founder) | Flags: /O2 /Ot /Oy /G6 /Gd /GR /EHsc /Zp4
 // ============================================================================
 // Same machine code as sub_00087E60 (0x00087E60), which was matched first;
@@ -64031,7 +64031,7 @@ L_3C:
 }
 
 // ============================================================================
-// [VERIFIED] sub_004B0660 (0x004B0660, 9 B)
+// [VERIFIED] sub_004B0660 = StatePropManagerFlowClient::StatePropManagerFlowClient (0x004B0660, 9 B)
 // By: RRutherrfordd (Founder) | Flags: /O2 /Ot /Oy /G6 /Gd /GR /EHsc /Zp4
 // ============================================================================
 // Same machine code as sub_00087E60 (0x00087E60), which was matched first;
@@ -64125,7 +64125,7 @@ void __cdecl sub_004B1DC0(void)
 }
 
 // ============================================================================
-// [VERIFIED] sub_004B3F70 (0x004B3F70, 11 B)
+// [VERIFIED] sub_004B3F70 = PropAttachToObjectBehaviour::~PropAttachToObjectBehaviour (0x004B3F70, 11 B)
 // By: RRutherrfordd (Founder) | Flags: /O2 /Ot /Oy /G6 /Gd /GR /EHsc /Zp4
 // ============================================================================
 // Same machine code as sub_000217F0 (0x000217F0), which was matched first;
@@ -65556,7 +65556,7 @@ Class_004B9440* Class_004B9440::sub_004B9440()
 }
 
 // ============================================================================
-// [VERIFIED] sub_004B98C0 (0x004B98C0, 42 B)
+// [VERIFIED] sub_004B98C0 = VarietySystem::VarietySystem (0x004B98C0, 42 B)
 // By: RRutherrfordd (Founder) | Flags: /O2 /Ot /Oy /G6 /Gd /GR /EHsc /Zp4
 // ============================================================================
 // Same machine code as sub_000893B0 (Proto 0x000893B0), which was matched first;
@@ -65634,7 +65634,7 @@ int __cdecl sub_004B9900(void)
 }
 
 // ============================================================================
-// [VERIFIED] sub_004B9970 (0x004B9970, 11 B)
+// [VERIFIED] sub_004B9970 = VarietyFileBank::~VarietyFileBank (0x004B9970, 11 B)
 // By: RRutherrfordd (Founder) | Flags: /O2 /Ot /Oy /G6 /Gd /GR /EHsc /Zp4
 // ============================================================================
 // Same machine code as sub_000217F0 (0x000217F0), which was matched first;
@@ -65660,7 +65660,7 @@ void Class_004B9970::sub_004B9970()
 }
 
 // ============================================================================
-// [VERIFIED] sub_004B99B0 (0x004B99B0, 32 B)
+// [VERIFIED] sub_004B99B0 = VarietyFile::VarietyFile (0x004B99B0, 32 B)
 // By: RRutherrfordd (Founder) | Flags: /O2 /Ot /Oy /G6 /Gd /GR /EHsc /Zp4
 // ============================================================================
 // Same machine code as sub_0002A6D0 (0x0002A6D0), which was matched first;
@@ -65687,7 +65687,7 @@ Class_004B99B0* Class_004B99B0::sub_004B99B0(int a1, int a2)
 }
 
 // ============================================================================
-// [VERIFIED] sub_004B99E0 (0x004B99E0, 11 B)
+// [VERIFIED] sub_004B99E0 = VarietyFile::~VarietyFile (0x004B99E0, 11 B)
 // By: RRutherrfordd (Founder) | Flags: /O2 /Ot /Oy /G6 /Gd /GR /EHsc /Zp4
 // ============================================================================
 // Same machine code as sub_000217F0 (0x000217F0), which was matched first;
@@ -65741,7 +65741,7 @@ extern "C" int __fastcall sub_004BA050(char* value, int unused, int obj)
 }
 
 // ============================================================================
-// [VERIFIED] sub_004BA3D0 (0x004BA3D0, 115 B)
+// [VERIFIED] sub_004BA3D0 = ConcreteClassRep<VarietyFileBank>::ConcreteClassRep (0x004BA3D0, 115 B)
 // By: RRutherrfordd (Founder) | Flags: /O2 /Ot /Oy /G6 /Gd /GR /EHsc /Zp4
 // What it does: Builds the script class record for VarietyFileBank: stores its name, sets type byte +0x28 to 9 and adds it to the list of script classes (0x00495680).
 // ============================================================================
@@ -65805,7 +65805,7 @@ template <> ConcreteClassRep<VarietyFileBank>::ConcreteClassRep(const char* name
 }
 
 // ============================================================================
-// [VERIFIED] sub_004BA4A0 (0x004BA4A0, 115 B)
+// [VERIFIED] sub_004BA4A0 = ConcreteClassRep<VarietyFile>::ConcreteClassRep (0x004BA4A0, 115 B)
 // By: RRutherrfordd (Founder) | Flags: /O2 /Ot /Oy /G6 /Gd /GR /EHsc /Zp4
 // What it does: Builds the script class record for VarietyFile: stores its name, sets type byte +0x28 to 9 and adds it to the list of script classes (0x00495680).
 // ============================================================================
@@ -65869,7 +65869,7 @@ template <> ConcreteClassRep<VarietyFile>::ConcreteClassRep(const char* name, in
 }
 
 // ============================================================================
-// [VERIFIED] sub_004BB6C0 (0x004BB6C0, 32 B)
+// [VERIFIED] sub_004BB6C0 = VarietyDeclarationGroup::VarietyDeclarationGroup (0x004BB6C0, 32 B)
 // By: RRutherrfordd (Founder) | Flags: /O2 /Ot /Oy /G6 /Gd /GR /EHsc /Zp4
 // ============================================================================
 // Same machine code as sub_0002A6D0 (0x0002A6D0), which was matched first;
@@ -65896,7 +65896,7 @@ Class_004BB6C0* Class_004BB6C0::sub_004BB6C0(int a1, int a2)
 }
 
 // ============================================================================
-// [VERIFIED] sub_004BB6F0 (0x004BB6F0, 11 B)
+// [VERIFIED] sub_004BB6F0 = VarietyDeclarationGroup::~VarietyDeclarationGroup (0x004BB6F0, 11 B)
 // By: RRutherrfordd (Founder) | Flags: /O2 /Ot /Oy /G6 /Gd /GR /EHsc /Zp4
 // ============================================================================
 // Same machine code as sub_000217F0 (0x000217F0), which was matched first;
@@ -65922,7 +65922,7 @@ void Class_004BB6F0::sub_004BB6F0()
 }
 
 // ============================================================================
-// [VERIFIED] sub_004BB720 (0x004BB720, 32 B)
+// [VERIFIED] sub_004BB720 = VarietyObject::VarietyObject (0x004BB720, 32 B)
 // By: RRutherrfordd (Founder) | Flags: /O2 /Ot /Oy /G6 /Gd /GR /EHsc /Zp4
 // ============================================================================
 // Same machine code as sub_0002A6D0 (0x0002A6D0), which was matched first;
@@ -65949,7 +65949,7 @@ Class_004BB720* Class_004BB720::sub_004BB720(int a1, int a2)
 }
 
 // ============================================================================
-// [VERIFIED] sub_004BB750 (0x004BB750, 11 B)
+// [VERIFIED] sub_004BB750 = VarietyObject::~VarietyObject (0x004BB750, 11 B)
 // By: RRutherrfordd (Founder) | Flags: /O2 /Ot /Oy /G6 /Gd /GR /EHsc /Zp4
 // ============================================================================
 // Same machine code as sub_000217F0 (0x000217F0), which was matched first;
@@ -65975,7 +65975,7 @@ void Class_004BB750::sub_004BB750()
 }
 
 // ============================================================================
-// [VERIFIED] sub_004BB7B0 (0x004BB7B0, 32 B)
+// [VERIFIED] sub_004BB7B0 = VarietySlot::VarietySlot (0x004BB7B0, 32 B)
 // By: RRutherrfordd (Founder) | Flags: /O2 /Ot /Oy /G6 /Gd /GR /EHsc /Zp4
 // ============================================================================
 // Same machine code as sub_0002A6D0 (0x0002A6D0), which was matched first;
@@ -66002,7 +66002,7 @@ Class_004BB7B0* Class_004BB7B0::sub_004BB7B0(int a1, int a2)
 }
 
 // ============================================================================
-// [VERIFIED] sub_004BB7E0 (0x004BB7E0, 11 B)
+// [VERIFIED] sub_004BB7E0 = VarietySlot::~VarietySlot (0x004BB7E0, 11 B)
 // By: RRutherrfordd (Founder) | Flags: /O2 /Ot /Oy /G6 /Gd /GR /EHsc /Zp4
 // ============================================================================
 // Same machine code as sub_000217F0 (0x000217F0), which was matched first;
@@ -66028,7 +66028,7 @@ void Class_004BB7E0::sub_004BB7E0()
 }
 
 // ============================================================================
-// [VERIFIED] sub_004BB900 (0x004BB900, 115 B)
+// [VERIFIED] sub_004BB900 = ConcreteClassRep<VarietyDeclarationGroup>::ConcreteClassRep (0x004BB900, 115 B)
 // By: RRutherrfordd (Founder) | Flags: /O2 /Ot /Oy /G6 /Gd /GR /EHsc /Zp4
 // What it does: Builds the script class record for VarietyDeclarationGroup: stores its name, sets type byte +0x28 to 9 and adds it to the list of script classes (0x00495680).
 // ============================================================================
@@ -66092,7 +66092,7 @@ template <> ConcreteClassRep<VarietyDeclarationGroup>::ConcreteClassRep(const ch
 }
 
 // ============================================================================
-// [VERIFIED] sub_004BB9D0 (0x004BB9D0, 115 B)
+// [VERIFIED] sub_004BB9D0 = ConcreteClassRep<VarietyObject>::ConcreteClassRep (0x004BB9D0, 115 B)
 // By: RRutherrfordd (Founder) | Flags: /O2 /Ot /Oy /G6 /Gd /GR /EHsc /Zp4
 // What it does: Builds the script class record for VarietyObject: stores its name, sets type byte +0x28 to 9 and adds it to the list of script classes (0x00495680).
 // ============================================================================
@@ -66156,7 +66156,7 @@ template <> ConcreteClassRep<VarietyObject>::ConcreteClassRep(const char* name, 
 }
 
 // ============================================================================
-// [VERIFIED] sub_004BBAA0 (0x004BBAA0, 115 B)
+// [VERIFIED] sub_004BBAA0 = ConcreteClassRep<VarietySlot>::ConcreteClassRep (0x004BBAA0, 115 B)
 // By: RRutherrfordd (Founder) | Flags: /O2 /Ot /Oy /G6 /Gd /GR /EHsc /Zp4
 // What it does: Builds the script class record for VarietySlot: stores its name, sets type byte +0x28 to 9 and adds it to the list of script classes (0x00495680).
 // ============================================================================
@@ -66550,7 +66550,7 @@ int __cdecl sub_004BC1A0(void)
 }
 
 // ============================================================================
-// [VERIFIED] sub_004BC740 (0x004BC740, 79 B)
+// [VERIFIED] sub_004BC740 = SubtitleManager::SubtitleFlowClient::~SubtitleFlowClient (0x004BC740, 79 B)
 // By: RRutherrfordd (Founder) | Flags: /O2 /Ot /Oy /G6 /Gd /GR /EHsc /Zp4
 // What it does: Destructor of SubtitleManager::SubtitleFlowClient: calls the function 0x004BC010, then the destructor of its base FlowClient.
 // ============================================================================
@@ -70610,7 +70610,7 @@ void Class_004C7070::sub_004C7070(int a1)
 }
 
 // ============================================================================
-// [VERIFIED] sub_004C70F0 (0x004C70F0, 82 B)
+// [VERIFIED] sub_004C70F0 = BoatLocomotion::~BoatLocomotion (0x004C70F0, 82 B)
 // By: RRutherrfordd (Founder) | Flags: /O2 /Ot /Oy /G6 /Gd /GR /EHsc /Zp4
 // What it does: Destructor of BoatLocomotion: runs the destructor of the member at +0x0C (0x004DF510), then that of its base VehicleLocomotion.
 // ============================================================================
@@ -71137,7 +71137,7 @@ L_2B:
 }
 
 // ============================================================================
-// [VERIFIED] sub_004CA710 (0x004CA710, 11 B)
+// [VERIFIED] sub_004CA710 = HelicopterLocomotion::~HelicopterLocomotion (0x004CA710, 11 B)
 // By: RRutherrfordd (Founder) | Flags: /O2 /Ot /Oy /G6 /Gd /GR /EHsc /Zp4
 // ============================================================================
 // Same machine code as sub_000217F0 (0x000217F0), which was matched first;
@@ -71256,7 +71256,7 @@ int Class_004CB170::sub_004CB170(int a1, int a2)
 }
 
 // ============================================================================
-// [VERIFIED] sub_004CB1C0 (0x004CB1C0, 20 B)
+// [VERIFIED] sub_004CB1C0 = PlayerHelicopterIntentionCalculator::PlayerHelicopterIntentionCalculator (0x004CB1C0, 20 B)
 // By: RRutherrfordd (Founder) | Flags: /O2 /Ot /Oy /G6 /Gd /GR /EHsc /Zp4
 // ============================================================================
 // Same machine code as sub_000A5910 (0x000A5910), which was matched first;
@@ -72436,7 +72436,7 @@ extern "C" void __fastcall sub_004D0300(char* value, int unused, int value2, int
 }
 
 // ============================================================================
-// [VERIFIED] sub_004D0350 (0x004D0350, 9 B)
+// [VERIFIED] sub_004D0350 = VehicleBehaviour::VehicleBehaviour (0x004D0350, 9 B)
 // By: RRutherrfordd (Founder) | Flags: /O2 /Ot /Oy /G6 /Gd /GR /EHsc /Zp4
 // ============================================================================
 // Same machine code as sub_00087E60 (0x00087E60), which was matched first;
@@ -75071,7 +75071,7 @@ void Class_004D61E0::sub_004D61E0()
 }
 
 // ============================================================================
-// [VERIFIED] sub_004D6A50 (0x004D6A50, 18 B)
+// [VERIFIED] sub_004D6A50 = VehicleLocomotion::VehicleLocomotion (0x004D6A50, 18 B)
 // By: RRutherrfordd (Founder) | Flags: /O2 /Ot /Oy /G6 /Gd /GR /EHsc /Zp4
 // ============================================================================
 // Same machine code as sub_000B1C80 (0x000B1C80), which was matched first;
@@ -75146,7 +75146,7 @@ void Class_004D6DD0::sub_004D6DD0()
 }
 
 // ============================================================================
-// [VERIFIED] sub_004D6E60 (0x004D6E60, 16 B)
+// [VERIFIED] sub_004D6E60 = WheelControlCalculator::WheelControlCalculator (0x004D6E60, 16 B)
 // By: RRutherrfordd (Founder) | Flags: /O2 /Ot /Oy /G6 /Gd /GR /EHsc /Zp4
 // ============================================================================
 // Same machine code as sub_00047D00 (0x00047D00), which was matched first;
@@ -75220,7 +75220,7 @@ Class_004D6ED0* Class_004D6ED0::sub_004D6ED0(int a1, int a2, int a3)
 }
 
 // ============================================================================
-// [VERIFIED] sub_004D6EF0 (0x004D6EF0, 17 B)
+// [VERIFIED] sub_004D6EF0 = PlaneCollisionCalculator::PlaneCollisionCalculator (0x004D6EF0, 17 B)
 // By: RRutherrfordd (Founder) | Flags: /O2 /Ot /Oy /G6 /Gd /GR /EHsc /Zp4
 // ============================================================================
 // Same machine code as sub_000B2180 (0x000B2180), which was matched first;
@@ -75331,7 +75331,7 @@ L_11:
 }
 
 // ============================================================================
-// [VERIFIED] sub_004DA1C0 (0x004DA1C0, 11 B)
+// [VERIFIED] sub_004DA1C0 = VehiclePropAttachmentBehaviour::~VehiclePropAttachmentBehaviour (0x004DA1C0, 11 B)
 // By: RRutherrfordd (Founder) | Flags: /O2 /Ot /Oy /G6 /Gd /GR /EHsc /Zp4
 // ============================================================================
 // Same machine code as sub_000217F0 (0x000217F0), which was matched first;
@@ -75800,7 +75800,7 @@ Class_004DC870* Class_004DC870::sub_004DC870()
 }
 
 // ============================================================================
-// [VERIFIED] sub_004DC880 (0x004DC880, 25 B)
+// [VERIFIED] sub_004DC880 = GenericColliderTracker::GenericColliderTracker (0x004DC880, 25 B)
 // By: RRutherrfordd (Founder) | Flags: /O2 /Ot /Oy /G6 /Gd /GR /EHsc /Zp4
 // ============================================================================
 // Same machine code as sub_000B7EE0 (0x000B7EE0), which was matched first;
@@ -79274,7 +79274,7 @@ void* Class_004E7D90::sub_004E7D90()
 }
 
 // ============================================================================
-// [VERIFIED] sub_004E8370 (0x004E8370, 11 B)
+// [VERIFIED] sub_004E8370 = AIManager::~AIManager (0x004E8370, 11 B)
 // By: RRutherrfordd (Founder) | Flags: /O2 /Ot /Oy /G6 /Gd /GR /EHsc /Zp4
 // ============================================================================
 // Same machine code as sub_000217F0 (0x000217F0), which was matched first;
@@ -80822,7 +80822,7 @@ extern "C" bool __fastcall sub_004ED1E0(char* self, int edx_unused, int a4, int 
 }
 
 // ============================================================================
-// [VERIFIED] sub_004EF320 (0x004EF320, 21 B)
+// [VERIFIED] sub_004EF320 = GameLoadingManager::~GameLoadingManager (0x004EF320, 21 B)
 // By: RRutherrfordd (Founder) | Flags: /O2 /Ot /Oy /G6 /Gd /GR /EHsc /Zp4
 // What it does: GameLoadingManager destructor: puts back its vtable, marks its single-instance pointer (0x00822B98) dead, then the base destructor (0x00436590) runs.
 // ============================================================================
@@ -80937,7 +80937,7 @@ bool __cdecl sub_004F06B0(void)
 }
 
 // ============================================================================
-// [VERIFIED] sub_004F06C0 (0x004F06C0, 21 B)
+// [VERIFIED] sub_004F06C0 = PauseManager::~PauseManager (0x004F06C0, 21 B)
 // By: RRutherrfordd (Founder) | Flags: /O2 /Ot /Oy /G6 /Gd /GR /EHsc /Zp4
 // What it does: PauseManager destructor: puts back its vtable, marks its single-instance pointer (0x00822BE0) dead, then the base destructor (0x00436590) runs.
 // ============================================================================
@@ -83163,7 +83163,7 @@ template <> CScript::Function2<void, const char*, bool >::Function2(void* functi
 }
 
 // ============================================================================
-// [VERIFIED] sub_004F51D0 (0x004F51D0, 103 B)
+// [VERIFIED] sub_004F51D0 = CScript::Function0<bool>::Function0 (0x004F51D0, 103 B)
 // By: RRutherrfordd (Founder) | Flags: /O2 /Ot /Oy /G6 /Gd /GR /EHsc /Zp4
 // What it does: Constructor of CScript::Function0<bool >: base set up for 0 arguments, keeps the function at +0x0C and the return type's code (from 0x00488230) at +0x09.
 // ============================================================================
@@ -83446,7 +83446,7 @@ L_2B:
 }
 
 // ============================================================================
-// [VERIFIED] sub_004F5B60 (0x004F5B60, 21 B)
+// [VERIFIED] sub_004F5B60 = StartupManager::~StartupManager (0x004F5B60, 21 B)
 // By: RRutherrfordd (Founder) | Flags: /O2 /Ot /Oy /G6 /Gd /GR /EHsc /Zp4
 // What it does: StartupManager destructor: puts back its vtable, marks its single-instance pointer (0x008234C8) dead, then the base destructor (0x00436590) runs.
 // ============================================================================
@@ -83479,7 +83479,7 @@ StartupManager::~StartupManager()
 }
 
 // ============================================================================
-// [VERIFIED] sub_004F62F0 (0x004F62F0, 21 B)
+// [VERIFIED] sub_004F62F0 = StateManager::~StateManager (0x004F62F0, 21 B)
 // By: RRutherrfordd (Founder) | Flags: /O2 /Ot /Oy /G6 /Gd /GR /EHsc /Zp4
 // What it does: StateManager destructor: puts back its vtable, marks its single-instance pointer (0x008234E4) dead, then the base destructor (0x00436590) runs.
 // ============================================================================
@@ -84266,7 +84266,7 @@ Class_004F7D90* Class_004F7D90::sub_004F7D90(int a1)
 }
 
 // ============================================================================
-// [VERIFIED] sub_004F7F00 (0x004F7F00, 67 B)
+// [VERIFIED] sub_004F7F00 = AIActionSendStimulus::~AIActionSendStimulus (0x004F7F00, 67 B)
 // By: RRutherrfordd (Founder) | Flags: /O2 /Ot /Oy /G6 /Gd /GR /EHsc /Zp4 | 1 external relocation(s) unchecked
 // ============================================================================
 // sub_004F7F00 (PC 0x004F7F00, 67 bytes)
@@ -84416,7 +84416,7 @@ void Class_004F8550::sub_004F8550(int a1, int a2)
 }
 
 // ============================================================================
-// [VERIFIED] sub_004F85F0 (0x004F85F0, 76 B)
+// [VERIFIED] sub_004F85F0 = AITask_CodeAbstract::~AITask_CodeAbstract (0x004F85F0, 76 B)
 // By: RRutherrfordd (Founder) | Flags: /O2 /Ot /Oy /G6 /Gd /GR /EHsc /Zp4
 // What it does: Compiler-written destructor of AITask_CodeAbstract: member destructors at +0x38 (0x004F8590), then its base's destructor (ScriptObject).
 // ============================================================================
@@ -88315,7 +88315,7 @@ int Class_0050D6C0::sub_0050D6C0()
 }
 
 // ============================================================================
-// [VERIFIED] sub_0050E4A0 (0x0050E4A0, 40 B)
+// [VERIFIED] sub_0050E4A0 = AITask_ChallengeTony::AITask_ChallengeTony (0x0050E4A0, 40 B)
 // By: NoahBPeterson | Flags: /O2 /Ot /Oy /G6 /Gd /GR /EHsc /Zp4
 // ============================================================================
 // Same machine code as sub_000EF590 (Proto 0x000EF590), which was matched first;
@@ -88347,7 +88347,7 @@ Class_0050E4A0* Class_0050E4A0::sub_0050E4A0(int a1, int a2)
 }
 
 // ============================================================================
-// [VERIFIED] sub_0050E4E0 (0x0050E4E0, 82 B)
+// [VERIFIED] sub_0050E4E0 = AITask_ChallengeTony::~AITask_ChallengeTony (0x0050E4E0, 82 B)
 // By: RRutherrfordd (Founder) | Flags: /O2 /Ot /Oy /G6 /Gd /GR /EHsc /Zp4
 // What it does: Destructor of AITask_ChallengeTony: member destructors at +0x38 (0x004F8590) (declared in its base AITask_CodeAbstract), then that of its base ScriptObject.
 // ============================================================================
@@ -88395,7 +88395,7 @@ AITask_ChallengeTony::~AITask_ChallengeTony()
 }
 
 // ============================================================================
-// [VERIFIED] sub_0050ED60 (0x0050ED60, 76 B)
+// [VERIFIED] sub_0050ED60 = AITask_Chicken::~AITask_Chicken (0x0050ED60, 76 B)
 // By: RRutherrfordd (Founder) | Flags: /O2 /Ot /Oy /G6 /Gd /GR /EHsc /Zp4
 // What it does: Compiler-written destructor of AITask_Chicken: member destructor 0x004F8590 at +0x38 (declared in its base AITask_CodeAbstract), then its base's destructor.
 // ============================================================================
@@ -88679,7 +88679,7 @@ L_18:
 }
 
 // ============================================================================
-// [VERIFIED] sub_0050FDD0 (0x0050FDD0, 76 B)
+// [VERIFIED] sub_0050FDD0 = AITask_FleeFromPosition::~AITask_FleeFromPosition (0x0050FDD0, 76 B)
 // By: RRutherrfordd (Founder) | Flags: /O2 /Ot /Oy /G6 /Gd /GR /EHsc /Zp4
 // What it does: Compiler-written destructor of AITask_FleeFromPosition: member destructor 0x004F8590 at +0x38 (in base AITask_CodeAbstract), then its base's destructor.
 // ============================================================================
@@ -88926,7 +88926,7 @@ void Class_00512050::sub_00512050()
 }
 
 // ============================================================================
-// [VERIFIED] sub_00512170 (0x00512170, 32 B)
+// [VERIFIED] sub_00512170 = AITask_PedTraffic::AITask_PedTraffic (0x00512170, 32 B)
 // By: RRutherrfordd (Founder) | Flags: /O2 /Ot /Oy /G6 /Gd /GR /EHsc /Zp4
 // ============================================================================
 // Same machine code as sub_0002A6D0 (0x0002A6D0), which was matched first;
@@ -88953,7 +88953,7 @@ Class_00512170* Class_00512170::sub_00512170(int a1, int a2)
 }
 
 // ============================================================================
-// [VERIFIED] sub_005121C0 (0x005121C0, 76 B)
+// [VERIFIED] sub_005121C0 = AITask_PedTraffic::~AITask_PedTraffic (0x005121C0, 76 B)
 // By: RRutherrfordd (Founder) | Flags: /O2 /Ot /Oy /G6 /Gd /GR /EHsc /Zp4
 // What it does: Compiler-written destructor of AITask_PedTraffic: member destructor 0x004F8590 at +0x38 (declared in its base AITask_CodeAbstract), then its base's destructor.
 // ============================================================================
@@ -89004,7 +89004,7 @@ AITask_PedTraffic::AITask_PedTraffic()
 }
 
 // ============================================================================
-// [VERIFIED] sub_00512810 (0x00512810, 36 B)
+// [VERIFIED] sub_00512810 = AITask_ReactToStaggeredStim::AITask_ReactToStaggeredStim (0x00512810, 36 B)
 // By: NoahBPeterson | Flags: /O2 /Ot /Oy /G6 /Gd /GR /EHsc /Zp4
 // ============================================================================
 // Same machine code as sub_000F2E90 (Proto 0x000F2E90), which was matched first;
@@ -89034,7 +89034,7 @@ Class_00512810* Class_00512810::sub_00512810(int a1, int a2)
 }
 
 // ============================================================================
-// [VERIFIED] sub_00512870 (0x00512870, 76 B)
+// [VERIFIED] sub_00512870 = AITask_ReactToStaggeredStim::~AITask_ReactToStaggeredStim (0x00512870, 76 B)
 // By: RRutherrfordd (Founder) | Flags: /O2 /Ot /Oy /G6 /Gd /GR /EHsc /Zp4
 // What it does: Compiler-written destructor of AITask_ReactToStaggeredStim: member destructor 0x004F8590 at +0x38 (in base AITask_CodeAbstract), then its base's destructor.
 // ============================================================================
@@ -89085,7 +89085,7 @@ AITask_ReactToStaggeredStim::AITask_ReactToStaggeredStim()
 }
 
 // ============================================================================
-// [VERIFIED] sub_005129F0 (0x005129F0, 36 B)
+// [VERIFIED] sub_005129F0 = AITask_ReactToStaggeredStimInStationaryVehicle::AITask_ReactToStaggeredStimInStationaryVehicle (0x005129F0, 36 B)
 // By: NoahBPeterson | Flags: /O2 /Ot /Oy /G6 /Gd /GR /EHsc /Zp4
 // ============================================================================
 // Same machine code as sub_000F2FC0 (Proto 0x000F2FC0), which was matched first;
@@ -89115,7 +89115,7 @@ Class_005129F0* Class_005129F0::sub_005129F0(int a1, int a2)
 }
 
 // ============================================================================
-// [VERIFIED] sub_00512A50 (0x00512A50, 76 B)
+// [VERIFIED] sub_00512A50 = AITask_ReactToStaggeredStimInStationaryVehicle::~AITask_ReactToStaggeredStimInStationaryVehicle (0x00512A50, 76 B)
 // By: RRutherrfordd (Founder) | Flags: /O2 /Ot /Oy /G6 /Gd /GR /EHsc /Zp4
 // What it does: Compiler-written destructor of AITask_ReactToStaggeredStimInStationaryVehicle: member destructor 0x004F8590 at +0x38, then its base's destructor.
 // ============================================================================
@@ -89306,7 +89306,7 @@ AITask_SharkInteractWithBoat::AITask_SharkInteractWithBoat()
 }
 
 // ============================================================================
-// [VERIFIED] sub_00513480 (0x00513480, 32 B)
+// [VERIFIED] sub_00513480 = AITask_SharkWander::AITask_SharkWander (0x00513480, 32 B)
 // By: RRutherrfordd (Founder) | Flags: /O2 /Ot /Oy /G6 /Gd /GR /EHsc /Zp4
 // ============================================================================
 // Same machine code as sub_0002A6D0 (0x0002A6D0), which was matched first;
@@ -89356,7 +89356,7 @@ bool Class_005137E0::sub_005137E0()
 }
 
 // ============================================================================
-// [VERIFIED] sub_00514AC0 (0x00514AC0, 82 B)
+// [VERIFIED] sub_00514AC0 = AITask_Dummy::~AITask_Dummy (0x00514AC0, 82 B)
 // By: RRutherrfordd (Founder) | Flags: /O2 /Ot /Oy /G6 /Gd /GR /EHsc /Zp4
 // What it does: Destructor of AITask_Dummy: member destructors at +0x38 (0x004F8590) (declared in its base AITask_CodeAbstract), then that of its base ScriptObject.
 // ============================================================================
@@ -89404,7 +89404,7 @@ AITask_Dummy::~AITask_Dummy()
 }
 
 // ============================================================================
-// [VERIFIED] sub_00514C60 (0x00514C60, 82 B)
+// [VERIFIED] sub_00514C60 = AITask_Engage::~AITask_Engage (0x00514C60, 82 B)
 // By: RRutherrfordd (Founder) | Flags: /O2 /Ot /Oy /G6 /Gd /GR /EHsc /Zp4
 // What it does: Destructor of AITask_Engage: member destructors at +0x38 (0x004F8590) (declared in its base AITask_CodeAbstract), then that of its base ScriptObject.
 // ============================================================================
@@ -89452,7 +89452,7 @@ AITask_Engage::~AITask_Engage()
 }
 
 // ============================================================================
-// [VERIFIED] sub_00514CC0 (0x00514CC0, 32 B)
+// [VERIFIED] sub_00514CC0 = AITask_DestroyObject::AITask_DestroyObject (0x00514CC0, 32 B)
 // By: RRutherrfordd (Founder) | Flags: /O2 /Ot /Oy /G6 /Gd /GR /EHsc /Zp4
 // ============================================================================
 // Same machine code as sub_0002A6D0 (0x0002A6D0), which was matched first;
@@ -89479,7 +89479,7 @@ Class_00514CC0* Class_00514CC0::sub_00514CC0(int a1, int a2)
 }
 
 // ============================================================================
-// [VERIFIED] sub_00514CF0 (0x00514CF0, 82 B)
+// [VERIFIED] sub_00514CF0 = AITask_DestroyObject::~AITask_DestroyObject (0x00514CF0, 82 B)
 // By: RRutherrfordd (Founder) | Flags: /O2 /Ot /Oy /G6 /Gd /GR /EHsc /Zp4
 // What it does: Destructor of AITask_DestroyObject: member destructors at +0x38 (0x004F8590) (declared in its base AITask_CodeAbstract), then that of its base ScriptObject.
 // ============================================================================
@@ -89527,7 +89527,7 @@ AITask_DestroyObject::~AITask_DestroyObject()
 }
 
 // ============================================================================
-// [VERIFIED] sub_00514E70 (0x00514E70, 32 B)
+// [VERIFIED] sub_00514E70 = AITask_Dummy::AITask_Dummy (0x00514E70, 32 B)
 // By: RRutherrfordd (Founder) | Flags: /O2 /Ot /Oy /G6 /Gd /GR /EHsc /Zp4
 // ============================================================================
 // Same machine code as sub_0002A6D0 (0x0002A6D0), which was matched first;
@@ -89596,7 +89596,7 @@ struct Class_00515040
 template void std::_Rotate<Class_00515040 *, int, Class_00515040>(Class_00515040 *, Class_00515040 *, Class_00515040 *, int *, Class_00515040 *);
 
 // ============================================================================
-// [VERIFIED] sub_00516170 (0x00516170, 48 B)
+// [VERIFIED] sub_00516170 = AITask_InVehicle::AITask_InVehicle (0x00516170, 48 B)
 // By: RRutherrfordd (Founder) | Flags: /O2 /Ot /Oy /G7 /Gd /GR /EHsc /Zp4
 // ============================================================================
 // verify: python portal/verify.py reports/to_submit/pc_00516170.cpp --va 0x00516170 --bin pc --match 'sub_00516170' --flags '/O2 /Ot /Oy /G7 /Gd /GR /EHsc /Zp4'
@@ -89754,7 +89754,7 @@ void* __cdecl sub_00516390(int a1, int a2)
 }
 
 // ============================================================================
-// [VERIFIED] sub_005170B0 (0x005170B0, 82 B)
+// [VERIFIED] sub_005170B0 = AITask_VehicleGetIn::~AITask_VehicleGetIn (0x005170B0, 82 B)
 // By: RRutherrfordd (Founder) | Flags: /O2 /Ot /Oy /G6 /Gd /GR /EHsc /Zp4
 // What it does: Destructor of AITask_VehicleGetIn: member destructors at +0x38 (0x004F8590) (declared in its base AITask_CodeAbstract), then that of its base ScriptObject.
 // ============================================================================
@@ -89802,7 +89802,7 @@ AITask_VehicleGetIn::~AITask_VehicleGetIn()
 }
 
 // ============================================================================
-// [VERIFIED] sub_005172E0 (0x005172E0, 52 B)
+// [VERIFIED] sub_005172E0 = AITask_VehicleGetIn::AITask_VehicleGetIn (0x005172E0, 52 B)
 // By: RRutherrfordd (Founder) | Flags: /O2 /Ot /Oy /G6 /Gd /GR /EHsc /Zp4
 // ============================================================================
 // Same machine code as sub_0010E380 (0x0010E380), which was matched first;
@@ -89843,7 +89843,7 @@ Class_005172E0* Class_005172E0::sub_005172E0(int a1, int a2)
 }
 
 // ============================================================================
-// [VERIFIED] sub_005177E0 (0x005177E0, 82 B)
+// [VERIFIED] sub_005177E0 = AITask_WaitWhenTonyIsNear::~AITask_WaitWhenTonyIsNear (0x005177E0, 82 B)
 // By: RRutherrfordd (Founder) | Flags: /O2 /Ot /Oy /G6 /Gd /GR /EHsc /Zp4
 // What it does: Destructor of AITask_WaitWhenTonyIsNear: member destructors at +0x38 (0x004F8590) (declared in its base AITask_CodeAbstract), then its base's destructor.
 // ============================================================================
@@ -89891,7 +89891,7 @@ AITask_WaitWhenTonyIsNear::~AITask_WaitWhenTonyIsNear()
 }
 
 // ============================================================================
-// [VERIFIED] sub_00517850 (0x00517850, 43 B)
+// [VERIFIED] sub_00517850 = AITask_WaitWhenTonyIsNear::AITask_WaitWhenTonyIsNear (0x00517850, 43 B)
 // By: NoahBPeterson | Flags: /O2 /Ot /Oy /G6 /Gd /GR /EHsc /Zp4
 // ============================================================================
 // Same machine code as sub_000F7450 (Proto 0x000F7450), which was matched first;
@@ -90624,7 +90624,7 @@ Class_00518020* Class_00518020::sub_00518020(int a1)
 }
 
 // ============================================================================
-// [VERIFIED] sub_005180F0 (0x005180F0, 89 B)
+// [VERIFIED] sub_005180F0 = ActivityTemplate::~ActivityTemplate (0x005180F0, 89 B)
 // By: RRutherrfordd (Founder) | Flags: /O2 /Ot /Oy /G6 /Gd /GR /EHsc /Zp4
 // What it does: Compiler-written destructor of ActivityTemplate: member destructors at +0x34 (0x005E1BB0), +0x30 (0x005E1BB0), then that of its base GameSetObject.
 // ============================================================================
@@ -90714,7 +90714,7 @@ bool Class_00518150::sub_00518150(int a1)
 }
 
 // ============================================================================
-// [VERIFIED] sub_00518180 (0x00518180, 57 B)
+// [VERIFIED] sub_00518180 = AttractPointTemplateGroup::AttractPointTemplateGroup (0x00518180, 57 B)
 // By: RRutherrfordd (Founder) | Flags: /O2 /Ot /Oy /G6 /Gd /GR /EHsc /Zp4
 // ============================================================================
 // verify: python portal/verify.py reports/to_submit/pc_00518180.cpp --va 0x00518180 --bin pc --match 'sub_00518180'
@@ -91495,7 +91495,7 @@ void Class_0051ACB0::sub_0051ACB0(int a1)
 }
 
 // ============================================================================
-// [VERIFIED] sub_0051AD60 (0x0051AD60, 11 B)
+// [VERIFIED] sub_0051AD60 = CopManager::~CopManager (0x0051AD60, 11 B)
 // By: RRutherrfordd (Founder) | Flags: /O2 /Ot /Oy /G6 /Gd /GR /EHsc /Zp4
 // ============================================================================
 // Same machine code as sub_000217F0 (0x000217F0), which was matched first;
@@ -92591,7 +92591,7 @@ void __cdecl sub_0051E2A0(void)
 }
 
 // ============================================================================
-// [VERIFIED] sub_0051E390 (0x0051E390, 11 B)
+// [VERIFIED] sub_0051E390 = HenchmanManager::~HenchmanManager (0x0051E390, 11 B)
 // By: RRutherrfordd (Founder) | Flags: /O2 /Ot /Oy /G6 /Gd /GR /EHsc /Zp4
 // ============================================================================
 // Same machine code as sub_000217F0 (0x000217F0), which was matched first;
@@ -92764,7 +92764,7 @@ extern "C" int __fastcall sub_0051ECA0(char* value, int unused, int value2)
 }
 
 // ============================================================================
-// [VERIFIED] sub_0051ECC0 (0x0051ECC0, 115 B)
+// [VERIFIED] sub_0051ECC0 = ConcreteClassRep<PathGroup>::ConcreteClassRep (0x0051ECC0, 115 B)
 // By: RRutherrfordd (Founder) | Flags: /O2 /Ot /Oy /G6 /Gd /GR /EHsc /Zp4
 // What it does: Builds the script class record for PathGroup: stores its name, sets type byte +0x28 to 9 and adds it to the list of script classes (0x00495680).
 // ============================================================================
@@ -93405,7 +93405,7 @@ void __cdecl sub_00522B50(Object* target, int unused, char** args)
 }
 
 // ============================================================================
-// [VERIFIED] sub_00522CC0 (0x00522CC0, 115 B)
+// [VERIFIED] sub_00522CC0 = ConcreteClassRep<AIStimulusTable>::ConcreteClassRep (0x00522CC0, 115 B)
 // By: RRutherrfordd (Founder) | Flags: /O2 /Ot /Oy /G6 /Gd /GR /EHsc /Zp4
 // What it does: Builds the script class record for AIStimulusTable: stores its name, sets type byte +0x28 to 9 and adds it to the list of script classes (0x00495680).
 // ============================================================================
@@ -93469,7 +93469,7 @@ template <> ConcreteClassRep<AIStimulusTable>::ConcreteClassRep(const char* name
 }
 
 // ============================================================================
-// [VERIFIED] sub_00522DA0 (0x00522DA0, 115 B)
+// [VERIFIED] sub_00522DA0 = ConcreteClassRep<AIBehavior>::ConcreteClassRep (0x00522DA0, 115 B)
 // By: RRutherrfordd (Founder) | Flags: /O2 /Ot /Oy /G6 /Gd /GR /EHsc /Zp4
 // What it does: Builds the script class record for AIBehavior: stores its name, sets type byte +0x28 to 9 and adds it to the list of script classes (0x00495680).
 // ============================================================================
@@ -94086,7 +94086,7 @@ bool __cdecl sub_00523BC0(bool a1)
 }
 
 // ============================================================================
-// [VERIFIED] sub_00523CD0 (0x00523CD0, 115 B)
+// [VERIFIED] sub_00523CD0 = ConcreteClassRep<AITask>::ConcreteClassRep (0x00523CD0, 115 B)
 // By: RRutherrfordd (Founder) | Flags: /O2 /Ot /Oy /G6 /Gd /GR /EHsc /Zp4
 // What it does: Builds the script class record for AITask: stores its name, sets type byte +0x28 to 9 and adds it to the list of script classes (0x00495680).
 // ============================================================================
@@ -94150,7 +94150,7 @@ template <> ConcreteClassRep<AITask>::ConcreteClassRep(const char* name, int a2,
 }
 
 // ============================================================================
-// [VERIFIED] sub_00523D80 (0x00523D80, 115 B)
+// [VERIFIED] sub_00523D80 = SemiConcreteClassRep<AITask_CodeAbstract>::SemiConcreteClassRep (0x00523D80, 115 B)
 // By: RRutherrfordd (Founder) | Flags: /O2 /Ot /Oy /G6 /Gd /GR /EHsc /Zp4
 // What it does: Builds the script class record for AITask_CodeAbstract: stores its name, sets type byte +0x28 to 9 and adds it to the list of script classes (0x00495680).
 // ============================================================================
@@ -94214,7 +94214,7 @@ template <> SemiConcreteClassRep<AITask_CodeAbstract>::SemiConcreteClassRep(cons
 }
 
 // ============================================================================
-// [VERIFIED] sub_00523E00 (0x00523E00, 115 B)
+// [VERIFIED] sub_00523E00 = ConcreteClassRep<AITask_BegForLife>::ConcreteClassRep (0x00523E00, 115 B)
 // By: RRutherrfordd (Founder) | Flags: /O2 /Ot /Oy /G6 /Gd /GR /EHsc /Zp4
 // What it does: Builds the script class record for AITask_BegForLife: stores its name, sets type byte +0x28 to 9 and adds it to the list of script classes (0x00495680).
 // ============================================================================
@@ -94278,7 +94278,7 @@ template <> ConcreteClassRep<AITask_BegForLife>::ConcreteClassRep(const char* na
 }
 
 // ============================================================================
-// [VERIFIED] sub_00523ED0 (0x00523ED0, 115 B)
+// [VERIFIED] sub_00523ED0 = ConcreteClassRep<AITask_ChallengeTony>::ConcreteClassRep (0x00523ED0, 115 B)
 // By: RRutherrfordd (Founder) | Flags: /O2 /Ot /Oy /G6 /Gd /GR /EHsc /Zp4
 // What it does: Builds the script class record for AITask_ChallengeTony: stores its name, sets type byte +0x28 to 9 and adds it to the list of script classes (0x00495680).
 // ============================================================================
@@ -94342,7 +94342,7 @@ template <> ConcreteClassRep<AITask_ChallengeTony>::ConcreteClassRep(const char*
 }
 
 // ============================================================================
-// [VERIFIED] sub_00523FA0 (0x00523FA0, 115 B)
+// [VERIFIED] sub_00523FA0 = ConcreteClassRep<AITask_FleeFromExplodingCar>::ConcreteClassRep (0x00523FA0, 115 B)
 // By: RRutherrfordd (Founder) | Flags: /O2 /Ot /Oy /G6 /Gd /GR /EHsc /Zp4
 // What it does: Builds the script class record for AITask_FleeFromExplodingCar: stores its name, sets type byte +0x28 to 9 and adds it to the class list (0x00495680).
 // ============================================================================
@@ -94406,7 +94406,7 @@ template <> ConcreteClassRep<AITask_FleeFromExplodingCar>::ConcreteClassRep(cons
 }
 
 // ============================================================================
-// [VERIFIED] sub_00524070 (0x00524070, 115 B)
+// [VERIFIED] sub_00524070 = ConcreteClassRep<AITask_FleeFromPosition>::ConcreteClassRep (0x00524070, 115 B)
 // By: RRutherrfordd (Founder) | Flags: /O2 /Ot /Oy /G6 /Gd /GR /EHsc /Zp4
 // What it does: Builds the script class record for AITask_FleeFromPosition: stores its name, sets type byte +0x28 to 9 and adds it to the list of script classes (0x00495680).
 // ============================================================================
@@ -94470,7 +94470,7 @@ template <> ConcreteClassRep<AITask_FleeFromPosition>::ConcreteClassRep(const ch
 }
 
 // ============================================================================
-// [VERIFIED] sub_00524140 (0x00524140, 115 B)
+// [VERIFIED] sub_00524140 = ConcreteClassRep<AITask_FleeWhenOutGunned>::ConcreteClassRep (0x00524140, 115 B)
 // By: RRutherrfordd (Founder) | Flags: /O2 /Ot /Oy /G6 /Gd /GR /EHsc /Zp4
 // What it does: Builds the script class record for AITask_FleeWhenOutGunned: stores its name, sets type byte +0x28 to 9 and adds it to the list of script classes (0x00495680).
 // ============================================================================
@@ -94534,7 +94534,7 @@ template <> ConcreteClassRep<AITask_FleeWhenOutGunned>::ConcreteClassRep(const c
 }
 
 // ============================================================================
-// [VERIFIED] sub_00524210 (0x00524210, 115 B)
+// [VERIFIED] sub_00524210 = ConcreteClassRep<AITask_PedTraffic>::ConcreteClassRep (0x00524210, 115 B)
 // By: RRutherrfordd (Founder) | Flags: /O2 /Ot /Oy /G6 /Gd /GR /EHsc /Zp4
 // What it does: Builds the script class record for AITask_PedTraffic: stores its name, sets type byte +0x28 to 9 and adds it to the list of script classes (0x00495680).
 // ============================================================================
@@ -94598,7 +94598,7 @@ template <> ConcreteClassRep<AITask_PedTraffic>::ConcreteClassRep(const char* na
 }
 
 // ============================================================================
-// [VERIFIED] sub_005242E0 (0x005242E0, 115 B)
+// [VERIFIED] sub_005242E0 = ConcreteClassRep<AITask_PedFlee>::ConcreteClassRep (0x005242E0, 115 B)
 // By: RRutherrfordd (Founder) | Flags: /O2 /Ot /Oy /G6 /Gd /GR /EHsc /Zp4
 // What it does: Builds the script class record for AITask_PedFlee: stores its name, sets type byte +0x28 to 9 and adds it to the list of script classes (0x00495680).
 // ============================================================================
@@ -94662,7 +94662,7 @@ template <> ConcreteClassRep<AITask_PedFlee>::ConcreteClassRep(const char* name,
 }
 
 // ============================================================================
-// [VERIFIED] sub_005243B0 (0x005243B0, 115 B)
+// [VERIFIED] sub_005243B0 = SemiConcreteClassRep<AIActionTreeCreatingTask>::SemiConcreteClassRep (0x005243B0, 115 B)
 // By: RRutherrfordd (Founder) | Flags: /O2 /Ot /Oy /G6 /Gd /GR /EHsc /Zp4
 // What it does: Builds the script class record for AIActionTreeCreatingTask: stores its name, sets type byte +0x28 to 9 and adds it to the list of script classes (0x00495680).
 // ============================================================================
@@ -94726,7 +94726,7 @@ template <> SemiConcreteClassRep<AIActionTreeCreatingTask>::SemiConcreteClassRep
 }
 
 // ============================================================================
-// [VERIFIED] sub_00524450 (0x00524450, 115 B)
+// [VERIFIED] sub_00524450 = ConcreteClassRep<ActivityTemplate>::ConcreteClassRep (0x00524450, 115 B)
 // By: RRutherrfordd (Founder) | Flags: /O2 /Ot /Oy /G6 /Gd /GR /EHsc /Zp4
 // What it does: Builds the script class record for ActivityTemplate: stores its name, sets type byte +0x28 to 9 and adds it to the list of script classes (0x00495680).
 // ============================================================================
@@ -94790,7 +94790,7 @@ template <> ConcreteClassRep<ActivityTemplate>::ConcreteClassRep(const char* nam
 }
 
 // ============================================================================
-// [VERIFIED] sub_00524500 (0x00524500, 115 B)
+// [VERIFIED] sub_00524500 = ConcreteClassRep<AttractPointTemplateGroup>::ConcreteClassRep (0x00524500, 115 B)
 // By: RRutherrfordd (Founder) | Flags: /O2 /Ot /Oy /G6 /Gd /GR /EHsc /Zp4
 // What it does: Builds the script class record for AttractPointTemplateGroup: stores its name, sets type byte +0x28 to 9 and adds it to the list of script classes (0x00495680).
 // ============================================================================
@@ -94854,7 +94854,7 @@ template <> ConcreteClassRep<AttractPointTemplateGroup>::ConcreteClassRep(const 
 }
 
 // ============================================================================
-// [VERIFIED] sub_005245B0 (0x005245B0, 115 B)
+// [VERIFIED] sub_005245B0 = ConcreteClassRep<AttractPointTemplate>::ConcreteClassRep (0x005245B0, 115 B)
 // By: RRutherrfordd (Founder) | Flags: /O2 /Ot /Oy /G6 /Gd /GR /EHsc /Zp4
 // What it does: Builds the script class record for AttractPointTemplate: stores its name, sets type byte +0x28 to 9 and adds it to the list of script classes (0x00495680).
 // ============================================================================
@@ -94918,7 +94918,7 @@ template <> ConcreteClassRep<AttractPointTemplate>::ConcreteClassRep(const char*
 }
 
 // ============================================================================
-// [VERIFIED] sub_00524660 (0x00524660, 115 B)
+// [VERIFIED] sub_00524660 = ConcreteClassRep<AttractPoint>::ConcreteClassRep (0x00524660, 115 B)
 // By: RRutherrfordd (Founder) | Flags: /O2 /Ot /Oy /G6 /Gd /GR /EHsc /Zp4
 // What it does: Builds the script class record for AttractPoint: stores its name, sets type byte +0x28 to 9 and adds it to the list of script classes (0x00495680).
 // ============================================================================
@@ -94982,7 +94982,7 @@ template <> ConcreteClassRep<AttractPoint>::ConcreteClassRep(const char* name, i
 }
 
 // ============================================================================
-// [VERIFIED] sub_00524730 (0x00524730, 115 B)
+// [VERIFIED] sub_00524730 = ConcreteClassRep<AITask_IdleAction>::ConcreteClassRep (0x00524730, 115 B)
 // By: RRutherrfordd (Founder) | Flags: /O2 /Ot /Oy /G6 /Gd /GR /EHsc /Zp4
 // What it does: Builds the script class record for AITask_IdleAction: stores its name, sets type byte +0x28 to 9 and adds it to the list of script classes (0x00495680).
 // ============================================================================
@@ -95046,7 +95046,7 @@ template <> ConcreteClassRep<AITask_IdleAction>::ConcreteClassRep(const char* na
 }
 
 // ============================================================================
-// [VERIFIED] sub_00524800 (0x00524800, 115 B)
+// [VERIFIED] sub_00524800 = ConcreteClassRep<AITask_ReactToStaggeredStim>::ConcreteClassRep (0x00524800, 115 B)
 // By: RRutherrfordd (Founder) | Flags: /O2 /Ot /Oy /G6 /Gd /GR /EHsc /Zp4
 // What it does: Builds the script class record for AITask_ReactToStaggeredStim: stores its name, sets type byte +0x28 to 9 and adds it to the class list (0x00495680).
 // ============================================================================
@@ -95110,7 +95110,7 @@ template <> ConcreteClassRep<AITask_ReactToStaggeredStim>::ConcreteClassRep(cons
 }
 
 // ============================================================================
-// [VERIFIED] sub_005248D0 (0x005248D0, 115 B)
+// [VERIFIED] sub_005248D0 = ConcreteClassRep<AITask_ReactToStaggeredStimInStationaryVehicle>::ConcreteClassRep (0x005248D0, 115 B)
 // By: RRutherrfordd (Founder) | Flags: /O2 /Ot /Oy /G6 /Gd /GR /EHsc /Zp4
 // What it does: Builds the script class record for AITask_ReactToStaggeredStimInStationaryVehicle: name, type byte 9, added to the class list (0x00495680).
 // ============================================================================
@@ -95174,7 +95174,7 @@ template <> ConcreteClassRep<AITask_ReactToStaggeredStimInStationaryVehicle>::Co
 }
 
 // ============================================================================
-// [VERIFIED] sub_005249A0 (0x005249A0, 115 B)
+// [VERIFIED] sub_005249A0 = ConcreteClassRep<AITask_SharkWander>::ConcreteClassRep (0x005249A0, 115 B)
 // By: RRutherrfordd (Founder) | Flags: /O2 /Ot /Oy /G6 /Gd /GR /EHsc /Zp4
 // What it does: Builds the script class record for AITask_SharkWander: stores its name, sets type byte +0x28 to 9 and adds it to the list of script classes (0x00495680).
 // ============================================================================
@@ -95238,7 +95238,7 @@ template <> ConcreteClassRep<AITask_SharkWander>::ConcreteClassRep(const char* n
 }
 
 // ============================================================================
-// [VERIFIED] sub_00524A70 (0x00524A70, 115 B)
+// [VERIFIED] sub_00524A70 = SemiConcreteClassRep<AITask_SharkAbstractWithTarget>::SemiConcreteClassRep (0x00524A70, 115 B)
 // By: RRutherrfordd (Founder) | Flags: /O2 /Ot /Oy /G6 /Gd /GR /EHsc /Zp4
 // What it does: Builds the script class record for AITask_SharkAbstractWithTarget: stores its name, sets type byte +0x28 to 9 and adds it to the class list (0x00495680).
 // ============================================================================
@@ -95302,7 +95302,7 @@ template <> SemiConcreteClassRep<AITask_SharkAbstractWithTarget>::SemiConcreteCl
 }
 
 // ============================================================================
-// [VERIFIED] sub_00524B10 (0x00524B10, 115 B)
+// [VERIFIED] sub_00524B10 = ConcreteClassRep<AITask_SharkInteractWithSwimmer>::ConcreteClassRep (0x00524B10, 115 B)
 // By: RRutherrfordd (Founder) | Flags: /O2 /Ot /Oy /G6 /Gd /GR /EHsc /Zp4
 // What it does: Builds the script class record for AITask_SharkInteractWithSwimmer: stores its name, sets type byte +0x28 to 9 and adds it to the class list (0x00495680).
 // ============================================================================
@@ -95366,7 +95366,7 @@ template <> ConcreteClassRep<AITask_SharkInteractWithSwimmer>::ConcreteClassRep(
 }
 
 // ============================================================================
-// [VERIFIED] sub_00524BE0 (0x00524BE0, 115 B)
+// [VERIFIED] sub_00524BE0 = ConcreteClassRep<AITask_SharkInteractWithBoat>::ConcreteClassRep (0x00524BE0, 115 B)
 // By: RRutherrfordd (Founder) | Flags: /O2 /Ot /Oy /G6 /Gd /GR /EHsc /Zp4
 // What it does: Builds the script class record for AITask_SharkInteractWithBoat: stores its name, sets type byte +0x28 to 9 and adds it to the class list (0x00495680).
 // ============================================================================
@@ -95430,7 +95430,7 @@ template <> ConcreteClassRep<AITask_SharkInteractWithBoat>::ConcreteClassRep(con
 }
 
 // ============================================================================
-// [VERIFIED] sub_00524CB0 (0x00524CB0, 115 B)
+// [VERIFIED] sub_00524CB0 = ConcreteClassRep<AITask_Chicken>::ConcreteClassRep (0x00524CB0, 115 B)
 // By: RRutherrfordd (Founder) | Flags: /O2 /Ot /Oy /G6 /Gd /GR /EHsc /Zp4
 // What it does: Builds the script class record for AITask_Chicken: stores its name, sets type byte +0x28 to 9 and adds it to the list of script classes (0x00495680).
 // ============================================================================
@@ -95494,7 +95494,7 @@ template <> ConcreteClassRep<AITask_Chicken>::ConcreteClassRep(const char* name,
 }
 
 // ============================================================================
-// [VERIFIED] sub_00524D80 (0x00524D80, 115 B)
+// [VERIFIED] sub_00524D80 = ConcreteClassRep<AITask_Dummy>::ConcreteClassRep (0x00524D80, 115 B)
 // By: RRutherrfordd (Founder) | Flags: /O2 /Ot /Oy /G6 /Gd /GR /EHsc /Zp4
 // What it does: Builds the script class record for AITask_Dummy: stores its name, sets type byte +0x28 to 9 and adds it to the list of script classes (0x00495680).
 // ============================================================================
@@ -95558,7 +95558,7 @@ template <> ConcreteClassRep<AITask_Dummy>::ConcreteClassRep(const char* name, i
 }
 
 // ============================================================================
-// [VERIFIED] sub_00524E50 (0x00524E50, 115 B)
+// [VERIFIED] sub_00524E50 = ConcreteClassRep<AITask_DummyInVehicle>::ConcreteClassRep (0x00524E50, 115 B)
 // By: RRutherrfordd (Founder) | Flags: /O2 /Ot /Oy /G6 /Gd /GR /EHsc /Zp4
 // What it does: Builds the script class record for AITask_DummyInVehicle: stores its name, sets type byte +0x28 to 9 and adds it to the list of script classes (0x00495680).
 // ============================================================================
@@ -95622,7 +95622,7 @@ template <> ConcreteClassRep<AITask_DummyInVehicle>::ConcreteClassRep(const char
 }
 
 // ============================================================================
-// [VERIFIED] sub_00524F20 (0x00524F20, 115 B)
+// [VERIFIED] sub_00524F20 = ConcreteClassRep<AITask_Engage>::ConcreteClassRep (0x00524F20, 115 B)
 // By: RRutherrfordd (Founder) | Flags: /O2 /Ot /Oy /G6 /Gd /GR /EHsc /Zp4
 // What it does: Builds the script class record for AITask_Engage: stores its name, sets type byte +0x28 to 9 and adds it to the list of script classes (0x00495680).
 // ============================================================================
@@ -95686,7 +95686,7 @@ template <> ConcreteClassRep<AITask_Engage>::ConcreteClassRep(const char* name, 
 }
 
 // ============================================================================
-// [VERIFIED] sub_00524FD0 (0x00524FD0, 115 B)
+// [VERIFIED] sub_00524FD0 = ConcreteClassRep<AITask_DestroyObject>::ConcreteClassRep (0x00524FD0, 115 B)
 // By: RRutherrfordd (Founder) | Flags: /O2 /Ot /Oy /G6 /Gd /GR /EHsc /Zp4
 // What it does: Builds the script class record for AITask_DestroyObject: stores its name, sets type byte +0x28 to 9 and adds it to the list of script classes (0x00495680).
 // ============================================================================
@@ -95750,7 +95750,7 @@ template <> ConcreteClassRep<AITask_DestroyObject>::ConcreteClassRep(const char*
 }
 
 // ============================================================================
-// [VERIFIED] sub_005250A0 (0x005250A0, 115 B)
+// [VERIFIED] sub_005250A0 = ConcreteClassRep<AITask_Patrol>::ConcreteClassRep (0x005250A0, 115 B)
 // By: RRutherrfordd (Founder) | Flags: /O2 /Ot /Oy /G6 /Gd /GR /EHsc /Zp4
 // What it does: Builds the script class record for AITask_Patrol: stores its name, sets type byte +0x28 to 9 and adds it to the list of script classes (0x00495680).
 // ============================================================================
@@ -95814,7 +95814,7 @@ template <> ConcreteClassRep<AITask_Patrol>::ConcreteClassRep(const char* name, 
 }
 
 // ============================================================================
-// [VERIFIED] sub_00525180 (0x00525180, 115 B)
+// [VERIFIED] sub_00525180 = ConcreteClassRep<AITask_GawkAtCorpse>::ConcreteClassRep (0x00525180, 115 B)
 // By: RRutherrfordd (Founder) | Flags: /O2 /Ot /Oy /G6 /Gd /GR /EHsc /Zp4
 // What it does: Builds the script class record for AITask_GawkAtCorpse: stores its name, sets type byte +0x28 to 9 and adds it to the list of script classes (0x00495680).
 // ============================================================================
@@ -95878,7 +95878,7 @@ template <> ConcreteClassRep<AITask_GawkAtCorpse>::ConcreteClassRep(const char* 
 }
 
 // ============================================================================
-// [VERIFIED] sub_00525250 (0x00525250, 115 B)
+// [VERIFIED] sub_00525250 = ConcreteClassRep<AITask_RunToAssistCorpse>::ConcreteClassRep (0x00525250, 115 B)
 // By: RRutherrfordd (Founder) | Flags: /O2 /Ot /Oy /G6 /Gd /GR /EHsc /Zp4
 // What it does: Builds the script class record for AITask_RunToAssistCorpse: stores its name, sets type byte +0x28 to 9 and adds it to the list of script classes (0x00495680).
 // ============================================================================
@@ -95942,7 +95942,7 @@ template <> ConcreteClassRep<AITask_RunToAssistCorpse>::ConcreteClassRep(const c
 }
 
 // ============================================================================
-// [VERIFIED] sub_00525320 (0x00525320, 115 B)
+// [VERIFIED] sub_00525320 = ConcreteClassRep<AITask_InVehicle>::ConcreteClassRep (0x00525320, 115 B)
 // By: RRutherrfordd (Founder) | Flags: /O2 /Ot /Oy /G6 /Gd /GR /EHsc /Zp4
 // What it does: Builds the script class record for AITask_InVehicle: stores its name, sets type byte +0x28 to 9 and adds it to the list of script classes (0x00495680).
 // ============================================================================
@@ -96006,7 +96006,7 @@ template <> ConcreteClassRep<AITask_InVehicle>::ConcreteClassRep(const char* nam
 }
 
 // ============================================================================
-// [VERIFIED] sub_005253F0 (0x005253F0, 115 B)
+// [VERIFIED] sub_005253F0 = ConcreteClassRep<AITask_BasicInVehicle>::ConcreteClassRep (0x005253F0, 115 B)
 // By: RRutherrfordd (Founder) | Flags: /O2 /Ot /Oy /G6 /Gd /GR /EHsc /Zp4
 // What it does: Builds the script class record for AITask_BasicInVehicle: stores its name, sets type byte +0x28 to 9 and adds it to the list of script classes (0x00495680).
 // ============================================================================
@@ -96070,7 +96070,7 @@ template <> ConcreteClassRep<AITask_BasicInVehicle>::ConcreteClassRep(const char
 }
 
 // ============================================================================
-// [VERIFIED] sub_005254C0 (0x005254C0, 115 B)
+// [VERIFIED] sub_005254C0 = ConcreteClassRep<AITask_SlowDownCarForCorpses>::ConcreteClassRep (0x005254C0, 115 B)
 // By: RRutherrfordd (Founder) | Flags: /O2 /Ot /Oy /G6 /Gd /GR /EHsc /Zp4
 // What it does: Builds the script class record for AITask_SlowDownCarForCorpses: stores its name, sets type byte +0x28 to 9 and adds it to the class list (0x00495680).
 // ============================================================================
@@ -96134,7 +96134,7 @@ template <> ConcreteClassRep<AITask_SlowDownCarForCorpses>::ConcreteClassRep(con
 }
 
 // ============================================================================
-// [VERIFIED] sub_00525590 (0x00525590, 115 B)
+// [VERIFIED] sub_00525590 = ConcreteClassRep<AITask_VehicleGetIn>::ConcreteClassRep (0x00525590, 115 B)
 // By: RRutherrfordd (Founder) | Flags: /O2 /Ot /Oy /G6 /Gd /GR /EHsc /Zp4
 // What it does: Builds the script class record for AITask_VehicleGetIn: stores its name, sets type byte +0x28 to 9 and adds it to the list of script classes (0x00495680).
 // ============================================================================
@@ -96198,7 +96198,7 @@ template <> ConcreteClassRep<AITask_VehicleGetIn>::ConcreteClassRep(const char* 
 }
 
 // ============================================================================
-// [VERIFIED] sub_00525660 (0x00525660, 115 B)
+// [VERIFIED] sub_00525660 = ConcreteClassRep<AITask_WaitWhenTonyIsNear>::ConcreteClassRep (0x00525660, 115 B)
 // By: RRutherrfordd (Founder) | Flags: /O2 /Ot /Oy /G6 /Gd /GR /EHsc /Zp4
 // What it does: Builds the script class record for AITask_WaitWhenTonyIsNear: stores its name, sets type byte +0x28 to 9 and adds it to the list of script classes (0x00495680).
 // ============================================================================
@@ -96262,7 +96262,7 @@ template <> ConcreteClassRep<AITask_WaitWhenTonyIsNear>::ConcreteClassRep(const 
 }
 
 // ============================================================================
-// [VERIFIED] sub_00525730 (0x00525730, 115 B)
+// [VERIFIED] sub_00525730 = ConcreteClassRep<AITask_AvoidIncomingCar>::ConcreteClassRep (0x00525730, 115 B)
 // By: RRutherrfordd (Founder) | Flags: /O2 /Ot /Oy /G6 /Gd /GR /EHsc /Zp4
 // What it does: Builds the script class record for AITask_AvoidIncomingCar: stores its name, sets type byte +0x28 to 9 and adds it to the list of script classes (0x00495680).
 // ============================================================================
@@ -96326,7 +96326,7 @@ template <> ConcreteClassRep<AITask_AvoidIncomingCar>::ConcreteClassRep(const ch
 }
 
 // ============================================================================
-// [VERIFIED] sub_00525800 (0x00525800, 115 B)
+// [VERIFIED] sub_00525800 = ConcreteClassRep<AITask_NearlyHitByCar>::ConcreteClassRep (0x00525800, 115 B)
 // By: RRutherrfordd (Founder) | Flags: /O2 /Ot /Oy /G6 /Gd /GR /EHsc /Zp4
 // What it does: Builds the script class record for AITask_NearlyHitByCar: stores its name, sets type byte +0x28 to 9 and adds it to the list of script classes (0x00495680).
 // ============================================================================
@@ -96390,7 +96390,7 @@ template <> ConcreteClassRep<AITask_NearlyHitByCar>::ConcreteClassRep(const char
 }
 
 // ============================================================================
-// [VERIFIED] sub_005258D0 (0x005258D0, 115 B)
+// [VERIFIED] sub_005258D0 = ConcreteClassRep<AITask_BumpReflex>::ConcreteClassRep (0x005258D0, 115 B)
 // By: RRutherrfordd (Founder) | Flags: /O2 /Ot /Oy /G6 /Gd /GR /EHsc /Zp4
 // What it does: Builds the script class record for AITask_BumpReflex: stores its name, sets type byte +0x28 to 9 and adds it to the list of script classes (0x00495680).
 // ============================================================================
@@ -96454,7 +96454,7 @@ template <> ConcreteClassRep<AITask_BumpReflex>::ConcreteClassRep(const char* na
 }
 
 // ============================================================================
-// [VERIFIED] sub_005259A0 (0x005259A0, 115 B)
+// [VERIFIED] sub_005259A0 = ConcreteClassRep<AITask_CopChallenge>::ConcreteClassRep (0x005259A0, 115 B)
 // By: RRutherrfordd (Founder) | Flags: /O2 /Ot /Oy /G6 /Gd /GR /EHsc /Zp4
 // What it does: Builds the script class record for AITask_CopChallenge: stores its name, sets type byte +0x28 to 9 and adds it to the list of script classes (0x00495680).
 // ============================================================================
@@ -96518,7 +96518,7 @@ template <> ConcreteClassRep<AITask_CopChallenge>::ConcreteClassRep(const char* 
 }
 
 // ============================================================================
-// [VERIFIED] sub_00525A90 (0x00525A90, 115 B)
+// [VERIFIED] sub_00525A90 = ConcreteClassRep<AITask_DealerAttractTony>::ConcreteClassRep (0x00525A90, 115 B)
 // By: RRutherrfordd (Founder) | Flags: /O2 /Ot /Oy /G6 /Gd /GR /EHsc /Zp4
 // What it does: Builds the script class record for AITask_DealerAttractTony: stores its name, sets type byte +0x28 to 9 and adds it to the list of script classes (0x00495680).
 // ============================================================================
@@ -96582,7 +96582,7 @@ template <> ConcreteClassRep<AITask_DealerAttractTony>::ConcreteClassRep(const c
 }
 
 // ============================================================================
-// [VERIFIED] sub_00525B60 (0x00525B60, 115 B)
+// [VERIFIED] sub_00525B60 = ConcreteClassRep<AITask_DealerWarnTony>::ConcreteClassRep (0x00525B60, 115 B)
 // By: RRutherrfordd (Founder) | Flags: /O2 /Ot /Oy /G6 /Gd /GR /EHsc /Zp4
 // What it does: Builds the script class record for AITask_DealerWarnTony: stores its name, sets type byte +0x28 to 9 and adds it to the list of script classes (0x00495680).
 // ============================================================================
@@ -96646,7 +96646,7 @@ template <> ConcreteClassRep<AITask_DealerWarnTony>::ConcreteClassRep(const char
 }
 
 // ============================================================================
-// [VERIFIED] sub_00525C30 (0x00525C30, 115 B)
+// [VERIFIED] sub_00525C30 = ConcreteClassRep<AITask_FollowActor>::ConcreteClassRep (0x00525C30, 115 B)
 // By: RRutherrfordd (Founder) | Flags: /O2 /Ot /Oy /G6 /Gd /GR /EHsc /Zp4
 // What it does: Builds the script class record for AITask_FollowActor: stores its name, sets type byte +0x28 to 9 and adds it to the list of script classes (0x00495680).
 // ============================================================================
@@ -96710,7 +96710,7 @@ template <> ConcreteClassRep<AITask_FollowActor>::ConcreteClassRep(const char* n
 }
 
 // ============================================================================
-// [VERIFIED] sub_00525D10 (0x00525D10, 115 B)
+// [VERIFIED] sub_00525D10 = ConcreteClassRep<AITask_ForcedIntimidation>::ConcreteClassRep (0x00525D10, 115 B)
 // By: RRutherrfordd (Founder) | Flags: /O2 /Ot /Oy /G6 /Gd /GR /EHsc /Zp4
 // What it does: Builds the script class record for AITask_ForcedIntimidation: stores its name, sets type byte +0x28 to 9 and adds it to the list of script classes (0x00495680).
 // ============================================================================
@@ -96774,7 +96774,7 @@ template <> ConcreteClassRep<AITask_ForcedIntimidation>::ConcreteClassRep(const 
 }
 
 // ============================================================================
-// [VERIFIED] sub_00525DC0 (0x00525DC0, 115 B)
+// [VERIFIED] sub_00525DC0 = ConcreteClassRep<AITask_IdleChatInitiate>::ConcreteClassRep (0x00525DC0, 115 B)
 // By: RRutherrfordd (Founder) | Flags: /O2 /Ot /Oy /G6 /Gd /GR /EHsc /Zp4
 // What it does: Builds the script class record for AITask_IdleChatInitiate: stores its name, sets type byte +0x28 to 9 and adds it to the list of script classes (0x00495680).
 // ============================================================================
@@ -96838,7 +96838,7 @@ template <> ConcreteClassRep<AITask_IdleChatInitiate>::ConcreteClassRep(const ch
 }
 
 // ============================================================================
-// [VERIFIED] sub_00525E60 (0x00525E60, 115 B)
+// [VERIFIED] sub_00525E60 = ConcreteClassRep<AITask_ProvokeAnotherPed>::ConcreteClassRep (0x00525E60, 115 B)
 // By: RRutherrfordd (Founder) | Flags: /O2 /Ot /Oy /G6 /Gd /GR /EHsc /Zp4
 // What it does: Builds the script class record for AITask_ProvokeAnotherPed: stores its name, sets type byte +0x28 to 9 and adds it to the list of script classes (0x00495680).
 // ============================================================================
@@ -96902,7 +96902,7 @@ template <> ConcreteClassRep<AITask_ProvokeAnotherPed>::ConcreteClassRep(const c
 }
 
 // ============================================================================
-// [VERIFIED] sub_00525F00 (0x00525F00, 115 B)
+// [VERIFIED] sub_00525F00 = ConcreteClassRep<AITask_IdleChatResponse>::ConcreteClassRep (0x00525F00, 115 B)
 // By: RRutherrfordd (Founder) | Flags: /O2 /Ot /Oy /G6 /Gd /GR /EHsc /Zp4
 // What it does: Builds the script class record for AITask_IdleChatResponse: stores its name, sets type byte +0x28 to 9 and adds it to the list of script classes (0x00495680).
 // ============================================================================
@@ -96966,7 +96966,7 @@ template <> ConcreteClassRep<AITask_IdleChatResponse>::ConcreteClassRep(const ch
 }
 
 // ============================================================================
-// [VERIFIED] sub_00525FA0 (0x00525FA0, 115 B)
+// [VERIFIED] sub_00525FA0 = ConcreteClassRep<AITask_MonitorCustomLoopState>::ConcreteClassRep (0x00525FA0, 115 B)
 // By: RRutherrfordd (Founder) | Flags: /O2 /Ot /Oy /G6 /Gd /GR /EHsc /Zp4
 // What it does: Builds the script class record for AITask_MonitorCustomLoopState: stores its name, sets type byte +0x28 to 9 and adds it to the class list (0x00495680).
 // ============================================================================
@@ -97030,7 +97030,7 @@ template <> ConcreteClassRep<AITask_MonitorCustomLoopState>::ConcreteClassRep(co
 }
 
 // ============================================================================
-// [VERIFIED] sub_00526070 (0x00526070, 115 B)
+// [VERIFIED] sub_00526070 = ConcreteClassRep<AITask_ReactToVisibleGun>::ConcreteClassRep (0x00526070, 115 B)
 // By: RRutherrfordd (Founder) | Flags: /O2 /Ot /Oy /G6 /Gd /GR /EHsc /Zp4
 // What it does: Builds the script class record for AITask_ReactToVisibleGun: stores its name, sets type byte +0x28 to 9 and adds it to the list of script classes (0x00495680).
 // ============================================================================
@@ -97094,7 +97094,7 @@ template <> ConcreteClassRep<AITask_ReactToVisibleGun>::ConcreteClassRep(const c
 }
 
 // ============================================================================
-// [VERIFIED] sub_00526140 (0x00526140, 115 B)
+// [VERIFIED] sub_00526140 = ConcreteClassRep<AITask_WatchDangerSource>::ConcreteClassRep (0x00526140, 115 B)
 // By: RRutherrfordd (Founder) | Flags: /O2 /Ot /Oy /G6 /Gd /GR /EHsc /Zp4
 // What it does: Builds the script class record for AITask_WatchDangerSource: stores its name, sets type byte +0x28 to 9 and adds it to the list of script classes (0x00495680).
 // ============================================================================
@@ -97158,7 +97158,7 @@ template <> ConcreteClassRep<AITask_WatchDangerSource>::ConcreteClassRep(const c
 }
 
 // ============================================================================
-// [VERIFIED] sub_00526210 (0x00526210, 115 B)
+// [VERIFIED] sub_00526210 = ConcreteClassRep<AITask_Cower>::ConcreteClassRep (0x00526210, 115 B)
 // By: RRutherrfordd (Founder) | Flags: /O2 /Ot /Oy /G6 /Gd /GR /EHsc /Zp4
 // What it does: Builds the script class record for AITask_Cower: stores its name, sets type byte +0x28 to 9 and adds it to the list of script classes (0x00495680).
 // ============================================================================
@@ -97222,7 +97222,7 @@ template <> ConcreteClassRep<AITask_Cower>::ConcreteClassRep(const char* name, i
 }
 
 // ============================================================================
-// [VERIFIED] sub_005262E0 (0x005262E0, 115 B)
+// [VERIFIED] sub_005262E0 = ConcreteClassRep<AITask_PossibleMildInterest>::ConcreteClassRep (0x005262E0, 115 B)
 // By: RRutherrfordd (Founder) | Flags: /O2 /Ot /Oy /G6 /Gd /GR /EHsc /Zp4
 // What it does: Builds the script class record for AITask_PossibleMildInterest: stores its name, sets type byte +0x28 to 9 and adds it to the class list (0x00495680).
 // ============================================================================
@@ -97286,7 +97286,7 @@ template <> ConcreteClassRep<AITask_PossibleMildInterest>::ConcreteClassRep(cons
 }
 
 // ============================================================================
-// [VERIFIED] sub_005263B0 (0x005263B0, 115 B)
+// [VERIFIED] sub_005263B0 = ConcreteClassRep<AITask_RecognizeTony>::ConcreteClassRep (0x005263B0, 115 B)
 // By: RRutherrfordd (Founder) | Flags: /O2 /Ot /Oy /G6 /Gd /GR /EHsc /Zp4
 // What it does: Builds the script class record for AITask_RecognizeTony: stores its name, sets type byte +0x28 to 9 and adds it to the list of script classes (0x00495680).
 // ============================================================================
@@ -97350,7 +97350,7 @@ template <> ConcreteClassRep<AITask_RecognizeTony>::ConcreteClassRep(const char*
 }
 
 // ============================================================================
-// [VERIFIED] sub_00526480 (0x00526480, 115 B)
+// [VERIFIED] sub_00526480 = ConcreteClassRep<AITask_TauntResponse>::ConcreteClassRep (0x00526480, 115 B)
 // By: RRutherrfordd (Founder) | Flags: /O2 /Ot /Oy /G6 /Gd /GR /EHsc /Zp4
 // What it does: Builds the script class record for AITask_TauntResponse: stores its name, sets type byte +0x28 to 9 and adds it to the list of script classes (0x00495680).
 // ============================================================================
@@ -97414,7 +97414,7 @@ template <> ConcreteClassRep<AITask_TauntResponse>::ConcreteClassRep(const char*
 }
 
 // ============================================================================
-// [VERIFIED] sub_00526530 (0x00526530, 115 B)
+// [VERIFIED] sub_00526530 = ConcreteClassRep<AITask_BumpApology>::ConcreteClassRep (0x00526530, 115 B)
 // By: RRutherrfordd (Founder) | Flags: /O2 /Ot /Oy /G6 /Gd /GR /EHsc /Zp4
 // What it does: Builds the script class record for AITask_BumpApology: stores its name, sets type byte +0x28 to 9 and adds it to the list of script classes (0x00495680).
 // ============================================================================
@@ -97478,7 +97478,7 @@ template <> ConcreteClassRep<AITask_BumpApology>::ConcreteClassRep(const char* n
 }
 
 // ============================================================================
-// [VERIFIED] sub_00526600 (0x00526600, 115 B)
+// [VERIFIED] sub_00526600 = ConcreteClassRep<AITask_ProvokeResponse>::ConcreteClassRep (0x00526600, 115 B)
 // By: RRutherrfordd (Founder) | Flags: /O2 /Ot /Oy /G6 /Gd /GR /EHsc /Zp4
 // What it does: Builds the script class record for AITask_ProvokeResponse: stores its name, sets type byte +0x28 to 9 and adds it to the list of script classes (0x00495680).
 // ============================================================================
@@ -97542,7 +97542,7 @@ template <> ConcreteClassRep<AITask_ProvokeResponse>::ConcreteClassRep(const cha
 }
 
 // ============================================================================
-// [VERIFIED] sub_005266D0 (0x005266D0, 115 B)
+// [VERIFIED] sub_005266D0 = ConcreteClassRep<AITask_ReactToDangerReaction>::ConcreteClassRep (0x005266D0, 115 B)
 // By: RRutherrfordd (Founder) | Flags: /O2 /Ot /Oy /G6 /Gd /GR /EHsc /Zp4
 // What it does: Builds the script class record for AITask_ReactToDangerReaction: stores its name, sets type byte +0x28 to 9 and adds it to the class list (0x00495680).
 // ============================================================================
@@ -97606,7 +97606,7 @@ template <> ConcreteClassRep<AITask_ReactToDangerReaction>::ConcreteClassRep(con
 }
 
 // ============================================================================
-// [VERIFIED] sub_005267A0 (0x005267A0, 115 B)
+// [VERIFIED] sub_005267A0 = ConcreteClassRep<AITask_CarjackingResponse>::ConcreteClassRep (0x005267A0, 115 B)
 // By: RRutherrfordd (Founder) | Flags: /O2 /Ot /Oy /G6 /Gd /GR /EHsc /Zp4
 // What it does: Builds the script class record for AITask_CarjackingResponse: stores its name, sets type byte +0x28 to 9 and adds it to the list of script classes (0x00495680).
 // ============================================================================
@@ -97670,7 +97670,7 @@ template <> ConcreteClassRep<AITask_CarjackingResponse>::ConcreteClassRep(const 
 }
 
 // ============================================================================
-// [VERIFIED] sub_00526870 (0x00526870, 115 B)
+// [VERIFIED] sub_00526870 = ConcreteClassRep<AITask_TauntTony>::ConcreteClassRep (0x00526870, 115 B)
 // By: RRutherrfordd (Founder) | Flags: /O2 /Ot /Oy /G6 /Gd /GR /EHsc /Zp4
 // What it does: Builds the script class record for AITask_TauntTony: stores its name, sets type byte +0x28 to 9 and adds it to the list of script classes (0x00495680).
 // ============================================================================
@@ -98404,7 +98404,7 @@ void __cdecl sub_00528000()
 }
 
 // ============================================================================
-// [VERIFIED] sub_005280D0 (0x005280D0, 115 B)
+// [VERIFIED] sub_005280D0 = ConcreteClassRep<CoverObject>::ConcreteClassRep (0x005280D0, 115 B)
 // By: RRutherrfordd (Founder) | Flags: /O2 /Ot /Oy /G6 /Gd /GR /EHsc /Zp4
 // What it does: Builds the script class record for CoverObject: stores its name, sets type byte +0x28 to 9 and adds it to the list of script classes (0x00495680).
 // ============================================================================
@@ -99087,7 +99087,7 @@ Class_00529130* Class_00529130::sub_00529130(int a1, int a2)
 }
 
 // ============================================================================
-// [VERIFIED] sub_00529150 (0x00529150, 75 B)
+// [VERIFIED] sub_00529150 = AIStimulusDetectorScriptEvent::AIStimulusDetectorScriptEvent (0x00529150, 75 B)
 // By: RRutherrfordd (Founder) | Flags: /O2 /Ot /Oy /G7 /Gd /GR /EHsc /Zp4
 // ============================================================================
 // verify: python portal/verify.py reports/to_submit/pc_00529150.cpp --va 0x00529150 --bin pc --match 'sub_00529150' --flags '/O2 /Ot /Oy /G7 /Gd /GR /EHsc /Zp4'
@@ -99148,7 +99148,7 @@ Class_00529150* Class_00529150::sub_00529150(int a1, int a2, int a3)
 }
 
 // ============================================================================
-// [VERIFIED] sub_005291D0 (0x005291D0, 52 B)
+// [VERIFIED] sub_005291D0 = AIStimulusDetectorReactType::AIStimulusDetectorReactType (0x005291D0, 52 B)
 // By: RRutherrfordd (Founder) | Flags: /O2 /Ot /Oy /G6 /Gd /GR /EHsc /Zp4
 // ============================================================================
 // Same machine code as sub_0011DDA0 (0x0011DDA0), which was matched first;
@@ -99268,7 +99268,7 @@ L_20:
 }
 
 // ============================================================================
-// [VERIFIED] sub_00529500 (0x00529500, 13 B)
+// [VERIFIED] sub_00529500 = AIAction::AIAction (0x00529500, 13 B)
 // By: RRutherrfordd (Founder) | Flags: /O2 /Ot /Oy /G6 /Gd /GR /EHsc /Zp4
 // ============================================================================
 // verify: python portal/verify.py reports/to_submit/pc_00529500.cpp --va 0x00529500 --bin pc --match 'sub_00529500'
@@ -99450,7 +99450,7 @@ void Class_0052B340::sub_0052B340()
 }
 
 // ============================================================================
-// [VERIFIED] sub_0052B9B0 (0x0052B9B0, 27 B)
+// [VERIFIED] sub_0052B9B0 = AIActionSkipIfFail::AIActionSkipIfFail (0x0052B9B0, 27 B)
 // By: RRutherrfordd (Founder) | Flags: /O2 /Ot /Oy /G6 /Gd /GR /EHsc /Zp4
 // ============================================================================
 // Same machine code as sub_0011FD50 (0x0011FD50), which was matched first;
@@ -99480,7 +99480,7 @@ Class_0052B9B0* Class_0052B9B0::sub_0052B9B0(int a1)
 }
 
 // ============================================================================
-// [VERIFIED] sub_0052BA90 (0x0052BA90, 38 B)
+// [VERIFIED] sub_0052BA90 = AIActionThenIfComplete::AIActionThenIfComplete (0x0052BA90, 38 B)
 // By: RRutherrfordd (Founder) | Flags: /O2 /Ot /Oy /G7 /Gd /GR /EHsc /Zp4
 // ============================================================================
 // verify: python portal/verify.py reports/to_submit/pc_0052BA90.cpp --va 0x0052BA90 --bin pc --match 'sub_0052BA90' --flags '/O2 /Ot /Oy /G7 /Gd /GR /EHsc /Zp4'
@@ -99518,7 +99518,7 @@ Class_0052BA90* Class_0052BA90::sub_0052BA90(int a1, int a2)
 }
 
 // ============================================================================
-// [VERIFIED] sub_0052BB50 (0x0052BB50, 45 B)
+// [VERIFIED] sub_0052BB50 = AIActionDoBoth::AIActionDoBoth (0x0052BB50, 45 B)
 // By: RRutherrfordd (Founder) | Flags: /O2 /Ot /Oy /G6 /Gd /GR /EHsc /Zp4
 // ============================================================================
 // verify: python portal/verify.py reports/to_submit/pc_0052BB50.cpp --va 0x0052BB50 --bin pc --match 'sub_0052BB50'
@@ -99682,7 +99682,7 @@ void Class_0052C550::sub_0052C550()
 }
 
 // ============================================================================
-// [VERIFIED] sub_0052C560 (0x0052C560, 34 B)
+// [VERIFIED] sub_0052C560 = AIActionCustomLogicalEffect::AIActionCustomLogicalEffect (0x0052C560, 34 B)
 // By: RRutherrfordd (Founder) | Flags: /O2 /Ot /Oy /G6 /Gd /GR /EHsc /Zp4
 // What it does: Constructor: runs the base constructor (0x11E180), then stores its bool at +0x08, the vtable and its value at +0x0C.
 // ============================================================================
@@ -99717,7 +99717,7 @@ Class_0052C560* Class_0052C560::sub_0052C560(int a1, bool a2)
 }
 
 // ============================================================================
-// [VERIFIED] sub_0052C950 (0x0052C950, 27 B)
+// [VERIFIED] sub_0052C950 = AIActionWaitForInterval::AIActionWaitForInterval (0x0052C950, 27 B)
 // By: RRutherrfordd (Founder) | Flags: /O2 /Ot /Oy /G6 /Gd /GR /EHsc /Zp4
 // ============================================================================
 // verify: python portal/verify.py reports/to_submit/pc_0052C950.cpp --va 0x0052C950 --bin pc --match 'sub_0052C950'
@@ -99753,7 +99753,7 @@ Class_0052C950* Class_0052C950::sub_0052C950(int a1)
 }
 
 // ============================================================================
-// [VERIFIED] sub_0052CDE0 (0x0052CDE0, 25 B)
+// [VERIFIED] sub_0052CDE0 = AIActionSkip::AIActionSkip (0x0052CDE0, 25 B)
 // By: NoahBPeterson | Flags: /O2 /Ot /Oy /G6 /Gd /GR /EHsc /Zp4
 // ============================================================================
 // Same machine code as sub_001059C0 (Proto 0x001059C0), which was matched first;
@@ -99783,7 +99783,7 @@ Class_0052CDE0* Class_0052CDE0::sub_0052CDE0()
 }
 
 // ============================================================================
-// [VERIFIED] sub_0052D1A0 (0x0052D1A0, 67 B)
+// [VERIFIED] sub_0052D1A0 = AIActionPlayAnimUsingUID::~AIActionPlayAnimUsingUID (0x0052D1A0, 67 B)
 // By: RRutherrfordd (Founder) | Flags: /O2 /Ot /Oy /G6 /Gd /GR /EHsc /Zp4
 // ============================================================================
 // Same machine code as sub_004F7F00 (PC 0x004F7F00), which was matched first;
@@ -99873,7 +99873,7 @@ sub_0052D5A0::~sub_0052D5A0()
 }
 
 // ============================================================================
-// [VERIFIED] sub_0052D6C0 (0x0052D6C0, 27 B)
+// [VERIFIED] sub_0052D6C0 = AIActionRequestRepeatTaskProcess::AIActionRequestRepeatTaskProcess (0x0052D6C0, 27 B)
 // By: RRutherrfordd (Founder) | Flags: /O2 /Ot /Oy /G6 /Gd /GR /EHsc /Zp4
 // ============================================================================
 // Same machine code as sub_0011FD50 (0x0011FD50), which was matched first;
@@ -99903,7 +99903,7 @@ Class_0052D6C0* Class_0052D6C0::sub_0052D6C0(int a1)
 }
 
 // ============================================================================
-// [VERIFIED] sub_0052D6E0 (0x0052D6E0, 27 B)
+// [VERIFIED] sub_0052D6E0 = AIActionExitVehicle::AIActionExitVehicle (0x0052D6E0, 27 B)
 // By: RRutherrfordd (Founder) | Flags: /O2 /Ot /Oy /G6 /Gd /GR /EHsc /Zp4
 // ============================================================================
 // Same machine code as sub_0011FD50 (0x0011FD50), which was matched first;
@@ -99933,7 +99933,7 @@ Class_0052D6E0* Class_0052D6E0::sub_0052D6E0(int a1)
 }
 
 // ============================================================================
-// [VERIFIED] sub_0052D700 (0x0052D700, 34 B)
+// [VERIFIED] sub_0052D700 = AIActionSetVehicleSpeedCap::AIActionSetVehicleSpeedCap (0x0052D700, 34 B)
 // By: RRutherrfordd (Founder) | Flags: /O2 /Ot /Oy /G6 /Gd /GR /EHsc /Zp4
 // ============================================================================
 // verify: python portal/verify.py reports/to_submit/pc_0052D700.cpp --va 0x0052D700 --bin pc --match 'sub_0052D700'
@@ -99972,7 +99972,7 @@ Class_0052D700* Class_0052D700::sub_0052D700(int a1, float a2)
 }
 
 // ============================================================================
-// [VERIFIED] sub_0052D7D0 (0x0052D7D0, 27 B)
+// [VERIFIED] sub_0052D7D0 = AIActionCancelPhysicalState::AIActionCancelPhysicalState (0x0052D7D0, 27 B)
 // By: RRutherrfordd (Founder) | Flags: /O2 /Ot /Oy /G6 /Gd /GR /EHsc /Zp4
 // ============================================================================
 // Same machine code as sub_0011FD50 (0x0011FD50), which was matched first;
@@ -100002,7 +100002,7 @@ Class_0052D7D0* Class_0052D7D0::sub_0052D7D0(int a1)
 }
 
 // ============================================================================
-// [VERIFIED] sub_0052D850 (0x0052D850, 67 B)
+// [VERIFIED] sub_0052D850 = AIActionAimAt::AIActionAimAt (0x0052D850, 67 B)
 // By: RRutherrfordd (Founder) | Cleaned up by: RRutherrfordd (Founder) | Flags: /O2 /Ot /Oy /G6 /Gd /GR /EHsc /Zp4
 // ============================================================================
 // sub_0052D850 (PC 0x0052D850, 67 bytes)
@@ -100061,7 +100061,7 @@ Class_0052D850* Class_0052D850::sub_0052D850(int a1, const Block_0052D850* sourc
 }
 
 // ============================================================================
-// [VERIFIED] sub_0052D8A0 (0x0052D8A0, 67 B)
+// [VERIFIED] sub_0052D8A0 = AIActionLookAt::AIActionLookAt (0x0052D8A0, 67 B)
 // By: RRutherrfordd (Founder) | Flags: /O2 /Ot /Oy /G6 /Gd /GR /EHsc /Zp4
 // ============================================================================
 // Same machine code as sub_0052D850 (PC 0x0052D850), which was matched first;
@@ -100144,7 +100144,7 @@ RefHolder_sub_0052DA50::~RefHolder_sub_0052DA50()
 }
 
 // ============================================================================
-// [VERIFIED] sub_0052DE90 (0x0052DE90, 78 B)
+// [VERIFIED] sub_0052DE90 = AIConditionUnary::~AIConditionUnary (0x0052DE90, 78 B)
 // By: RRutherrfordd (Founder) | Flags: /O2 /Ot /Oy /G6 /Gd /GR /EHsc /Zp4
 // ============================================================================
 // Same machine code as sub_0052DA50 (PC 0x0052DA50), which was matched first;
@@ -100187,7 +100187,7 @@ RefHolder_sub_0052DE90::~RefHolder_sub_0052DE90()
 }
 
 // ============================================================================
-// [VERIFIED] sub_0052E320 (0x0052E320, 67 B)
+// [VERIFIED] sub_0052E320 = AIConditionGameTimeIsAtLeast::~AIConditionGameTimeIsAtLeast (0x0052E320, 67 B)
 // By: RRutherrfordd (Founder) | Flags: /O2 /Ot /Oy /G6 /Gd /GR /EHsc /Zp4
 // ============================================================================
 // Same machine code as sub_00458F80 (PC 0x00458F80), which was matched first;
@@ -100258,7 +100258,7 @@ void Class_0052EBE0::sub_0052EBE0()
 }
 
 // ============================================================================
-// [VERIFIED] sub_0052EC50 (0x0052EC50, 5 B)
+// [VERIFIED] sub_0052EC50 = AIConditionAnd::~AIConditionAnd (0x0052EC50, 5 B)
 // By: RRutherrfordd (Founder) | Flags: /O2 /Ot /Oy /G6 /Gd /GR /EHsc /Zp4
 // ============================================================================
 // Same machine code as sub_00023D40 (0x00023D40), which was matched first;
@@ -100281,7 +100281,7 @@ void Class_0052EC50::sub_0052EC50()
 }
 
 // ============================================================================
-// [VERIFIED] sub_0052F960 (0x0052F960, 76 B)
+// [VERIFIED] sub_0052F960 = AITask_CarDangerTask::~AITask_CarDangerTask (0x0052F960, 76 B)
 // By: RRutherrfordd (Founder) | Flags: /O2 /Ot /Oy /G6 /Gd /GR /EHsc /Zp4
 // What it does: Compiler-written destructor of AITask_CarDangerTask: member destructor 0x004F8590 at +0x38 (declared in its base AITask_CodeAbstract), then base ScriptObject.
 // ============================================================================
@@ -100661,7 +100661,7 @@ AITask_DealerAttractTony::AITask_DealerAttractTony()
 }
 
 // ============================================================================
-// [VERIFIED] sub_00532AA0 (0x00532AA0, 76 B)
+// [VERIFIED] sub_00532AA0 = AITask_FollowActor::~AITask_FollowActor (0x00532AA0, 76 B)
 // By: RRutherrfordd (Founder) | Flags: /O2 /Ot /Oy /G6 /Gd /GR /EHsc /Zp4
 // What it does: Compiler-written destructor of AITask_FollowActor: member destructor 0x004F8590 at +0x38 (declared in its base AITask_CodeAbstract), then its base's destructor.
 // ============================================================================
@@ -100756,7 +100756,7 @@ L_4F:
 }
 
 // ============================================================================
-// [VERIFIED] sub_00532DF0 (0x00532DF0, 76 B)
+// [VERIFIED] sub_00532DF0 = AITask_ForcedIntimidation::~AITask_ForcedIntimidation (0x00532DF0, 76 B)
 // By: RRutherrfordd (Founder) | Flags: /O2 /Ot /Oy /G6 /Gd /GR /EHsc /Zp4
 // What it does: Compiler-written destructor of AITask_ForcedIntimidation: member destructor 0x004F8590 at +0x38 (in base AITask_CodeAbstract), then its base's destructor.
 // ============================================================================
@@ -100989,7 +100989,7 @@ int __cdecl sub_00533460(void)
 }
 
 // ============================================================================
-// [VERIFIED] sub_00534010 (0x00534010, 76 B)
+// [VERIFIED] sub_00534010 = AITask_IdleChatInitiateAbstract::~AITask_IdleChatInitiateAbstract (0x00534010, 76 B)
 // By: RRutherrfordd (Founder) | Flags: /O2 /Ot /Oy /G6 /Gd /GR /EHsc /Zp4
 // What it does: Compiler-written destructor of AITask_IdleChatInitiateAbstract: member destructor 0x004F8590 at +0x38 (in base AITask_CodeAbstract), then its base's destructor.
 // ============================================================================
@@ -101069,7 +101069,7 @@ void* __cdecl sub_005344B0(void)
 }
 
 // ============================================================================
-// [VERIFIED] sub_005347B0 (0x005347B0, 76 B)
+// [VERIFIED] sub_005347B0 = AITask_ReactToDangerReaction::~AITask_ReactToDangerReaction (0x005347B0, 76 B)
 // By: RRutherrfordd (Founder) | Flags: /O2 /Ot /Oy /G6 /Gd /GR /EHsc /Zp4
 // What it does: Compiler-written destructor of AITask_ReactToDangerReaction: member destructor 0x004F8590 at +0x38 (in base AITask_CodeAbstract), then its base's destructor.
 // ============================================================================
@@ -101249,7 +101249,7 @@ int __cdecl sub_00535B50(int a1)
 }
 
 // ============================================================================
-// [VERIFIED] sub_00535CA0 (0x00535CA0, 32 B)
+// [VERIFIED] sub_00535CA0 = AITask_RecognizeTony::AITask_RecognizeTony (0x00535CA0, 32 B)
 // By: RRutherrfordd (Founder) | Flags: /O2 /Ot /Oy /G6 /Gd /GR /EHsc /Zp4
 // ============================================================================
 // Same machine code as sub_0002A6D0 (0x0002A6D0), which was matched first;
@@ -101276,7 +101276,7 @@ Class_00535CA0* Class_00535CA0::sub_00535CA0(int a1, int a2)
 }
 
 // ============================================================================
-// [VERIFIED] sub_00535CF0 (0x00535CF0, 76 B)
+// [VERIFIED] sub_00535CF0 = AITask_RecognizeTony::~AITask_RecognizeTony (0x00535CF0, 76 B)
 // By: RRutherrfordd (Founder) | Flags: /O2 /Ot /Oy /G6 /Gd /GR /EHsc /Zp4
 // What it does: Compiler-written destructor of AITask_RecognizeTony: member destructor 0x004F8590 at +0x38 (declared in its base AITask_CodeAbstract), then base ScriptObject.
 // ============================================================================
@@ -101530,7 +101530,7 @@ int AITask_ProvokeResponse::vfunc_47()
 }
 
 // ============================================================================
-// [VERIFIED] sub_00536E80 (0x00536E80, 43 B)
+// [VERIFIED] sub_00536E80 = AIStructuredActionTask::AIStructuredActionTask (0x00536E80, 43 B)
 // By: NoahBPeterson | Flags: /O2 /Ot /Oy /G6 /Gd /GR /EHsc /Zp4
 // ============================================================================
 // Same machine code as sub_0010DC20 (Proto 0x0010DC20), which was matched first;
@@ -101975,7 +101975,7 @@ float __stdcall sub_0053BB50(int a1)
 }
 
 // ============================================================================
-// [VERIFIED] sub_0053BF60 (0x0053BF60, 25 B)
+// [VERIFIED] sub_0053BF60 = AICommands::Cmd_Engage::Cmd_Engage (0x0053BF60, 25 B)
 // By: NoahBPeterson | Flags: /O2 /Ot /Oy /G6 /Gd /GR /EHsc /Zp4
 // ============================================================================
 // Same machine code as sub_001125F0 (Proto 0x001125F0), which was matched first;
@@ -102004,7 +102004,7 @@ Class_0053BF60* Class_0053BF60::sub_0053BF60(int a1)
 }
 
 // ============================================================================
-// [VERIFIED] sub_0053C0E0 (0x0053C0E0, 32 B)
+// [VERIFIED] sub_0053C0E0 = AICommands::Cmd_EnterVehicle::Cmd_EnterVehicle (0x0053C0E0, 32 B)
 // By: NoahBPeterson | Flags: /O2 /Ot /Oy /G6 /Gd /GR /EHsc /Zp4
 // ============================================================================
 // Same machine code as sub_001126F0 (Proto 0x001126F0), which was matched first;
@@ -102035,7 +102035,7 @@ Class_0053C0E0* Class_0053C0E0::sub_0053C0E0(int a1, bool a2)
 }
 
 // ============================================================================
-// [VERIFIED] sub_0053C180 (0x0053C180, 25 B)
+// [VERIFIED] sub_0053C180 = AICommands::Cmd_ExitVehicle::Cmd_ExitVehicle (0x0053C180, 25 B)
 // By: NoahBPeterson | Flags: /O2 /Ot /Oy /G6 /Gd /GR /EHsc /Zp4
 // ============================================================================
 // Same machine code as sub_00112790 (Proto 0x00112790), which was matched first;
@@ -102111,7 +102111,7 @@ Class_0053C560* Class_0053C560::sub_0053C560(int a1, float a2, float a3, bool a4
 }
 
 // ============================================================================
-// [VERIFIED] sub_0053C5B0 (0x0053C5B0, 16 B)
+// [VERIFIED] sub_0053C5B0 = AICommands::Cmd_Nil::Cmd_Nil (0x0053C5B0, 16 B)
 // By: NoahBPeterson | Flags: /O2 /Ot /Oy /G6 /Gd /GR /EHsc /Zp4
 // ============================================================================
 // Same machine code as sub_00112B70 (Proto 0x00112B70), which was matched first;
@@ -102138,7 +102138,7 @@ Class_0053C5B0* Class_0053C5B0::sub_0053C5B0()
 }
 
 // ============================================================================
-// [VERIFIED] sub_0053C5C0 (0x0053C5C0, 16 B)
+// [VERIFIED] sub_0053C5C0 = AICommands::Cmd_PedTraffic::Cmd_PedTraffic (0x0053C5C0, 16 B)
 // By: NoahBPeterson | Flags: /O2 /Ot /Oy /G6 /Gd /GR /EHsc /Zp4
 // ============================================================================
 // Same machine code as sub_00112B80 (Proto 0x00112B80), which was matched first;
@@ -102165,7 +102165,7 @@ Class_0053C5C0* Class_0053C5C0::sub_0053C5C0()
 }
 
 // ============================================================================
-// [VERIFIED] sub_0053CF50 (0x0053CF50, 7 B)
+// [VERIFIED] sub_0053CF50 = AICommands::Cmd_CarFleeToDestination::~Cmd_CarFleeToDestination (0x0053CF50, 7 B)
 // By: RRutherrfordd (Founder) | Flags: /O2 /Ot /Oy /G6 /Gd /GR /EHsc /Zp4
 // ============================================================================
 // Same machine code as sub_000732F0 (0x000732F0), which was matched first;
@@ -103176,7 +103176,7 @@ int Class_00542AD0::sub_00542AD0(int a1)
 }
 
 // ============================================================================
-// [VERIFIED] sub_00542AE0 (0x00542AE0, 16 B)
+// [VERIFIED] sub_00542AE0 = AICommandMods::Mod_CanUse50Cal::Mod_CanUse50Cal (0x00542AE0, 16 B)
 // By: NoahBPeterson | Flags: /O2 /Ot /Oy /G6 /Gd /GR /EHsc /Zp4
 // ============================================================================
 // Same machine code as sub_00118EB0 (Proto 0x00118EB0), which was matched first;
@@ -103203,7 +103203,7 @@ Class_00542AE0* Class_00542AE0::sub_00542AE0()
 }
 
 // ============================================================================
-// [VERIFIED] sub_00542B30 (0x00542B30, 29 B)
+// [VERIFIED] sub_00542B30 = AICommandMods::Mod_CanUseCover::Mod_CanUseCover (0x00542B30, 29 B)
 // By: NoahBPeterson | Flags: /O2 /Ot /Oy /G6 /Gd /GR /EHsc /Zp4
 // ============================================================================
 // Same machine code as sub_00118F00 (Proto 0x00118F00), which was matched first;
@@ -103234,7 +103234,7 @@ Class_00542B30* Class_00542B30::sub_00542B30(bool a1)
 }
 
 // ============================================================================
-// [VERIFIED] sub_00542BA0 (0x00542BA0, 16 B)
+// [VERIFIED] sub_00542BA0 = AICommandMods::Mod_CanUseVehicle::Mod_CanUseVehicle (0x00542BA0, 16 B)
 // By: NoahBPeterson | Flags: /O2 /Ot /Oy /G6 /Gd /GR /EHsc /Zp4
 // ============================================================================
 // Same machine code as sub_00118F70 (Proto 0x00118F70), which was matched first;
@@ -103261,7 +103261,7 @@ Class_00542BA0* Class_00542BA0::sub_00542BA0()
 }
 
 // ============================================================================
-// [VERIFIED] sub_00542BB0 (0x00542BB0, 16 B)
+// [VERIFIED] sub_00542BB0 = AICommandMods::Mod_CarApplyWeeble::Mod_CarApplyWeeble (0x00542BB0, 16 B)
 // By: NoahBPeterson | Flags: /O2 /Ot /Oy /G6 /Gd /GR /EHsc /Zp4
 // ============================================================================
 // Same machine code as sub_00118F80 (Proto 0x00118F80), which was matched first;
@@ -103420,7 +103420,7 @@ Class_00542D90* Class_00542D90::sub_00542D90(int a1)
 }
 
 // ============================================================================
-// [VERIFIED] sub_00542ED0 (0x00542ED0, 32 B)
+// [VERIFIED] sub_00542ED0 = AICommandMods::Mod_GunUp::Mod_GunUp (0x00542ED0, 32 B)
 // By: NoahBPeterson | Flags: /O2 /Ot /Oy /G6 /Gd /GR /EHsc /Zp4
 // ============================================================================
 // Same machine code as sub_00119270 (Proto 0x00119270), which was matched first;
@@ -103451,7 +103451,7 @@ Class_00542ED0* Class_00542ED0::sub_00542ED0(bool a1, bool a2)
 }
 
 // ============================================================================
-// [VERIFIED] sub_00542F90 (0x00542F90, 25 B)
+// [VERIFIED] sub_00542F90 = AICommandMods::Mod_NextCommand::Mod_NextCommand (0x00542F90, 25 B)
 // By: NoahBPeterson | Flags: /O2 /Ot /Oy /G6 /Gd /GR /EHsc /Zp4
 // ============================================================================
 // Same machine code as sub_00119380 (Proto 0x00119380), which was matched first;
@@ -103480,7 +103480,7 @@ Class_00542F90* Class_00542F90::sub_00542F90(int a1)
 }
 
 // ============================================================================
-// [VERIFIED] sub_00542FC0 (0x00542FC0, 16 B)
+// [VERIFIED] sub_00542FC0 = AICommandMods::Mod_PedAmbient::Mod_PedAmbient (0x00542FC0, 16 B)
 // By: NoahBPeterson | Flags: /O2 /Ot /Oy /G6 /Gd /GR /EHsc /Zp4
 // ============================================================================
 // Same machine code as sub_001193B0 (Proto 0x001193B0), which was matched first;
@@ -103507,7 +103507,7 @@ Class_00542FC0* Class_00542FC0::sub_00542FC0()
 }
 
 // ============================================================================
-// [VERIFIED] sub_005430E0 (0x005430E0, 32 B)
+// [VERIFIED] sub_005430E0 = AICommandMods::Mod_Shoot::Mod_Shoot (0x005430E0, 32 B)
 // By: NoahBPeterson | Flags: /O2 /Ot /Oy /G6 /Gd /GR /EHsc /Zp4
 // ============================================================================
 // Same machine code as sub_00119400 (Proto 0x00119400), which was matched first;
@@ -103539,7 +103539,7 @@ Class_005430E0* Class_005430E0::sub_005430E0(bool a1, bool a2)
 }
 
 // ============================================================================
-// [VERIFIED] sub_00543170 (0x00543170, 23 B)
+// [VERIFIED] sub_00543170 = AICommandMods::Mod_StayInVehicle::Mod_StayInVehicle (0x00543170, 23 B)
 // By: RRutherrfordd (Founder) | Flags: /O2 /Ot /Oy /G6 /Gd /GR /EHsc /Zp4
 // ============================================================================
 // Same machine code as sub_00134980 (0x00134980), which was matched first;
@@ -103568,7 +103568,7 @@ Class_00543170* Class_00543170::sub_00543170()
 }
 
 // ============================================================================
-// [VERIFIED] sub_005431C0 (0x005431C0, 16 B)
+// [VERIFIED] sub_005431C0 = AICommandMods::Mod_Stop::Mod_Stop (0x005431C0, 16 B)
 // By: NoahBPeterson | Flags: /O2 /Ot /Oy /G6 /Gd /GR /EHsc /Zp4
 // ============================================================================
 // Same machine code as sub_001194C0 (Proto 0x001194C0), which was matched first;
@@ -103595,7 +103595,7 @@ Class_005431C0* Class_005431C0::sub_005431C0()
 }
 
 // ============================================================================
-// [VERIFIED] sub_005432F0 (0x005432F0, 25 B)
+// [VERIFIED] sub_005432F0 = AICommandMods::Mod_UseCoverObject::Mod_UseCoverObject (0x005432F0, 25 B)
 // By: NoahBPeterson | Flags: /O2 /Ot /Oy /G6 /Gd /GR /EHsc /Zp4
 // ============================================================================
 // Same machine code as sub_001195B0 (Proto 0x001195B0), which was matched first;
@@ -103624,7 +103624,7 @@ Class_005432F0* Class_005432F0::sub_005432F0(int a1)
 }
 
 // ============================================================================
-// [VERIFIED] sub_00543340 (0x00543340, 25 B)
+// [VERIFIED] sub_00543340 = AICommandMods::Mod_UseVehicleExtentsForAccuracy::Mod_UseVehicleExtentsForAccuracy (0x00543340, 25 B)
 // By: NoahBPeterson | Flags: /O2 /Ot /Oy /G6 /Gd /GR /EHsc /Zp4
 // ============================================================================
 // Same machine code as sub_00119600 (Proto 0x00119600), which was matched first;
@@ -103653,7 +103653,7 @@ Class_00543340* Class_00543340::sub_00543340(bool a1)
 }
 
 // ============================================================================
-// [VERIFIED] sub_00543420 (0x00543420, 25 B)
+// [VERIFIED] sub_00543420 = AICommandMods::Mod_VehicleContinueAtEndOfPath::Mod_VehicleContinueAtEndOfPath (0x00543420, 25 B)
 // By: NoahBPeterson | Flags: /O2 /Ot /Oy /G6 /Gd /GR /EHsc /Zp4
 // ============================================================================
 // Same machine code as sub_00119700 (Proto 0x00119700), which was matched first;
@@ -103682,7 +103682,7 @@ Class_00543420* Class_00543420::sub_00543420(bool a1)
 }
 
 // ============================================================================
-// [VERIFIED] sub_00543470 (0x00543470, 25 B)
+// [VERIFIED] sub_00543470 = AICommandMods::Mod_VehicleMaxSpeed::Mod_VehicleMaxSpeed (0x00543470, 25 B)
 // By: RRutherrfordd (Founder) | Flags: /O2 /Ot /Oy /G6 /Gd /GR /EHsc /Zp4
 // ============================================================================
 // verify: python portal/verify.py reports/to_submit/pc_00543470.cpp --va 0x00543470 --bin pc --match 'sub_00543470'
@@ -103718,7 +103718,7 @@ Class_00543470* Class_00543470::sub_00543470(float a1)
 }
 
 // ============================================================================
-// [VERIFIED] sub_005434C0 (0x005434C0, 25 B)
+// [VERIFIED] sub_005434C0 = AICommandMods::Mod_VehicleNumLaps::Mod_VehicleNumLaps (0x005434C0, 25 B)
 // By: NoahBPeterson | Flags: /O2 /Ot /Oy /G6 /Gd /GR /EHsc /Zp4
 // ============================================================================
 // Same machine code as sub_001197A0 (Proto 0x001197A0), which was matched first;
@@ -103747,7 +103747,7 @@ Class_005434C0* Class_005434C0::sub_005434C0(int a1)
 }
 
 // ============================================================================
-// [VERIFIED] sub_00543510 (0x00543510, 25 B)
+// [VERIFIED] sub_00543510 = AICommandMods::Mod_VehiclePathSetInitialWaypoint::Mod_VehiclePathSetInitialWaypoint (0x00543510, 25 B)
 // By: NoahBPeterson | Flags: /O2 /Ot /Oy /G6 /Gd /GR /EHsc /Zp4
 // ============================================================================
 // Same machine code as sub_00119840 (Proto 0x00119840), which was matched first;
@@ -103776,7 +103776,7 @@ Class_00543510* Class_00543510::sub_00543510(int a1)
 }
 
 // ============================================================================
-// [VERIFIED] sub_00543630 (0x00543630, 16 B)
+// [VERIFIED] sub_00543630 = AICommandMods::Mod_VehicleStateChase::Mod_VehicleStateChase (0x00543630, 16 B)
 // By: NoahBPeterson | Flags: /O2 /Ot /Oy /G6 /Gd /GR /EHsc /Zp4
 // ============================================================================
 // Same machine code as sub_001198F0 (Proto 0x001198F0), which was matched first;
@@ -103803,7 +103803,7 @@ Class_00543630* Class_00543630::sub_00543630()
 }
 
 // ============================================================================
-// [VERIFIED] sub_00543660 (0x00543660, 16 B)
+// [VERIFIED] sub_00543660 = AICommandMods::Mod_VehicleStateFlee::Mod_VehicleStateFlee (0x00543660, 16 B)
 // By: NoahBPeterson | Flags: /O2 /Ot /Oy /G6 /Gd /GR /EHsc /Zp4
 // ============================================================================
 // Same machine code as sub_00119920 (Proto 0x00119920), which was matched first;
@@ -103830,7 +103830,7 @@ Class_00543660* Class_00543660::sub_00543660()
 }
 
 // ============================================================================
-// [VERIFIED] sub_00543EE0 (0x00543EE0, 7 B)
+// [VERIFIED] sub_00543EE0 = AICommandMods::Mod_CanUse50Cal::~Mod_CanUse50Cal (0x00543EE0, 7 B)
 // By: RRutherrfordd (Founder) | Flags: /O2 /Ot /Oy /G6 /Gd /GR /EHsc /Zp4
 // ============================================================================
 // Same machine code as sub_000732F0 (0x000732F0), which was matched first;
@@ -103854,7 +103854,7 @@ void Class_00543EE0::sub_00543EE0()
 }
 
 // ============================================================================
-// [VERIFIED] sub_005447E0 (0x005447E0, 115 B)
+// [VERIFIED] sub_005447E0 = ConcreteClassRep<AICommandSequencer>::ConcreteClassRep (0x005447E0, 115 B)
 // By: RRutherrfordd (Founder) | Flags: /O2 /Ot /Oy /G6 /Gd /GR /EHsc /Zp4
 // What it does: Builds the script class record for AICommandSequencer: stores its name, sets type byte +0x28 to 9 and adds it to the list of script classes (0x00495680).
 // ============================================================================
@@ -105051,7 +105051,7 @@ template <> CScript::Method2<void, unsigned int, float >::Method2(void* function
 }
 
 // ============================================================================
-// [VERIFIED] sub_00546FE0 (0x00546FE0, 23 B)
+// [VERIFIED] sub_00546FE0 = AICommandWaits::Wait_And::Wait_And (0x00546FE0, 23 B)
 // By: RRutherrfordd (Founder) | Flags: /O2 /Ot /Oy /G6 /Gd /GR /EHsc /Zp4
 // ============================================================================
 // verify: python portal/verify.py reports/to_submit/pc_00546FE0.cpp --va 0x00546FE0 --bin pc --match 'sub_00546FE0'
@@ -105086,7 +105086,7 @@ Class_00546FE0* Class_00546FE0::sub_00546FE0()
 }
 
 // ============================================================================
-// [VERIFIED] sub_00547000 (0x00547000, 32 B)
+// [VERIFIED] sub_00547000 = AICommandWaits::Wait_AnimationPriority::Wait_AnimationPriority (0x00547000, 32 B)
 // By: RRutherrfordd (Founder) | Flags: /O2 /Ot /Oy /G6 /Gd /GR /EHsc /Zp4
 // ============================================================================
 // verify: python portal/verify.py reports/to_submit/pc_00547000.cpp --va 0x00547000 --bin pc --match 'sub_00547000'
@@ -105164,7 +105164,7 @@ Class_00547040* Class_00547040::sub_00547040(int a1, int a2)
 }
 
 // ============================================================================
-// [VERIFIED] sub_00547170 (0x00547170, 25 B)
+// [VERIFIED] sub_00547170 = AICommandWaits::Wait_Completion::Wait_Completion (0x00547170, 25 B)
 // By: RRutherrfordd (Founder) | Flags: /O2 /Ot /Oy /G6 /Gd /GR /EHsc /Zp4
 // ============================================================================
 // verify: python portal/verify.py reports/to_submit/pc_00547170.cpp --va 0x00547170 --bin pc --match 'sub_00547170'
@@ -105314,7 +105314,7 @@ Class_00547240* Class_00547240::sub_00547240(int a1)
 }
 
 // ============================================================================
-// [VERIFIED] sub_005473D0 (0x005473D0, 23 B)
+// [VERIFIED] sub_005473D0 = AICommandWaits::Wait_Indefinite::Wait_Indefinite (0x005473D0, 23 B)
 // By: NoahBPeterson | Flags: /O2 /Ot /Oy /G6 /Gd /GR /EHsc /Zp4
 // ============================================================================
 // Same machine code as sub_0011D820 (Proto 0x0011D820), which was matched first;
@@ -105343,7 +105343,7 @@ Class_005473D0* Class_005473D0::sub_005473D0()
 }
 
 // ============================================================================
-// [VERIFIED] sub_005473F0 (0x005473F0, 23 B)
+// [VERIFIED] sub_005473F0 = AICommandWaits::Wait_Not::Wait_Not (0x005473F0, 23 B)
 // By: NoahBPeterson | Flags: /O2 /Ot /Oy /G6 /Gd /GR /EHsc /Zp4
 // ============================================================================
 // Same machine code as sub_0011D840 (Proto 0x0011D840), which was matched first;
@@ -105473,7 +105473,7 @@ Class_00547470* Class_00547470::sub_00547470(int a1, int a2, int a3)
 }
 
 // ============================================================================
-// [VERIFIED] sub_005474F0 (0x005474F0, 32 B)
+// [VERIFIED] sub_005474F0 = AICommandWaits::Wait_SeeCharacter::Wait_SeeCharacter (0x005474F0, 32 B)
 // By: NoahBPeterson | Flags: /O2 /Ot /Oy /G6 /Gd /GR /EHsc /Zp4
 // ============================================================================
 // Same machine code as sub_0011D910 (Proto 0x0011D910), which was matched first;
@@ -105539,7 +105539,7 @@ Class_00547540* Class_00547540::sub_00547540(int a1, int a2)
 }
 
 // ============================================================================
-// [VERIFIED] sub_00547780 (0x00547780, 32 B)
+// [VERIFIED] sub_00547780 = AICommandWaits::Wait_Time::Wait_Time (0x00547780, 32 B)
 // By: RRutherrfordd (Founder) | Flags: /O2 /Ot /Oy /G6 /Gd /GR /EHsc /Zp4
 // ============================================================================
 // verify: python portal/verify.py reports/to_submit/pc_00547780.cpp --va 0x00547780 --bin pc --match 'sub_00547780'
@@ -105577,7 +105577,7 @@ Class_00547780* Class_00547780::sub_00547780(int a1, float a2)
 }
 
 // ============================================================================
-// [VERIFIED] sub_005477D0 (0x005477D0, 25 B)
+// [VERIFIED] sub_005477D0 = AICommandWaits::Wait_WantToAttack::Wait_WantToAttack (0x005477D0, 25 B)
 // By: NoahBPeterson | Flags: /O2 /Ot /Oy /G6 /Gd /GR /EHsc /Zp4
 // ============================================================================
 // Same machine code as sub_0011DB50 (Proto 0x0011DB50), which was matched first;
@@ -105606,7 +105606,7 @@ Class_005477D0* Class_005477D0::sub_005477D0(int a1)
 }
 
 // ============================================================================
-// [VERIFIED] sub_00547B90 (0x00547B90, 11 B)
+// [VERIFIED] sub_00547B90 = RageModeGraphAnim::~RageModeGraphAnim (0x00547B90, 11 B)
 // By: RRutherrfordd (Founder) | Flags: /O2 /Ot /Oy /G6 /Gd /GR /EHsc /Zp4
 // ============================================================================
 // Same machine code as sub_000217F0 (0x000217F0), which was matched first;
@@ -105632,7 +105632,7 @@ void Class_00547B90::sub_00547B90()
 }
 
 // ============================================================================
-// [VERIFIED] sub_00548200 (0x00548200, 11 B)
+// [VERIFIED] sub_00548200 = BoatAIBehaviour::~BoatAIBehaviour (0x00548200, 11 B)
 // By: RRutherrfordd (Founder) | Flags: /O2 /Ot /Oy /G6 /Gd /GR /EHsc /Zp4
 // ============================================================================
 // Same machine code as sub_000217F0 (0x000217F0), which was matched first;
@@ -106100,7 +106100,7 @@ void Class_0054CD50::sub_0054CD50()
 }
 
 // ============================================================================
-// [VERIFIED] sub_005546D0 (0x005546D0, 11 B)
+// [VERIFIED] sub_005546D0 = CarAITask::~CarAITask (0x005546D0, 11 B)
 // By: RRutherrfordd (Founder) | Flags: /O2 /Ot /Oy /G6 /Gd /GR /EHsc /Zp4
 // ============================================================================
 // Same machine code as sub_000217F0 (0x000217F0), which was matched first;
@@ -106126,7 +106126,7 @@ void Class_005546D0::sub_005546D0()
 }
 
 // ============================================================================
-// [VERIFIED] sub_005547C0 (0x005547C0, 40 B)
+// [VERIFIED] sub_005547C0 = CarAITask_CallForCar::CarAITask_CallForCar (0x005547C0, 40 B)
 // By: NoahBPeterson | Flags: /O2 /Ot /Oy /G6 /Gd /GR /EHsc /Zp4
 // ============================================================================
 // Same machine code as sub_00129EC0 (Proto 0x00129EC0), which was matched first;
@@ -106433,7 +106433,7 @@ L_4C:
 }
 
 // ============================================================================
-// [VERIFIED] sub_00555380 (0x00555380, 39 B)
+// [VERIFIED] sub_00555380 = CarAITask_Traffic::CarAITask_Traffic (0x00555380, 39 B)
 // By: RRutherrfordd (Founder) | Flags: /O2 /Ot /Oy /G6 /Gd /GR /EHsc /Zp4
 // ============================================================================
 // verify: python portal/verify.py reports/to_submit/pc_00555380.cpp --va 0x00555380 --bin pc --match 'sub_00555380'
@@ -106470,7 +106470,7 @@ Class_00555380* Class_00555380::sub_00555380(int a1, int a2)
 }
 
 // ============================================================================
-// [VERIFIED] sub_005553C0 (0x005553C0, 11 B)
+// [VERIFIED] sub_005553C0 = CarAITask_Traffic::~CarAITask_Traffic (0x005553C0, 11 B)
 // By: RRutherrfordd (Founder) | Flags: /O2 /Ot /Oy /G6 /Gd /GR /EHsc /Zp4
 // ============================================================================
 // Same machine code as sub_000217F0 (0x000217F0), which was matched first;
@@ -106496,7 +106496,7 @@ void Class_005553C0::sub_005553C0()
 }
 
 // ============================================================================
-// [VERIFIED] sub_00555520 (0x00555520, 53 B)
+// [VERIFIED] sub_00555520 = CarAITask_TrafficCop::CarAITask_TrafficCop (0x00555520, 53 B)
 // By: RRutherrfordd (Founder) | Flags: /O2 /Ot /Oy /G6 /Gd /GR /EHsc /Zp4
 // ============================================================================
 // verify: python portal/verify.py reports/to_submit/pc_00555520.cpp --va 0x00555520 --bin pc --match 'sub_00555520'
@@ -106542,7 +106542,7 @@ Class_00555520* Class_00555520::sub_00555520(int a1, int a2)
 }
 
 // ============================================================================
-// [VERIFIED] sub_00555DF0 (0x00555DF0, 5 B)
+// [VERIFIED] sub_00555DF0 = HelicopterAIBehavior::~HelicopterAIBehavior (0x00555DF0, 5 B)
 // By: RRutherrfordd (Founder) | Flags: /O2 /Ot /Oy /G6 /Gd /GR /EHsc /Zp4
 // ============================================================================
 // Same machine code as sub_00023D40 (0x00023D40), which was matched first;
@@ -106701,7 +106701,7 @@ void Class_00558090::sub_00558090(float a1)
 }
 
 // ============================================================================
-// [VERIFIED] sub_005581C0 (0x005581C0, 115 B)
+// [VERIFIED] sub_005581C0 = ConcreteClassRep<BoatAIBehaviour>::ConcreteClassRep (0x005581C0, 115 B)
 // By: RRutherrfordd (Founder) | Flags: /O2 /Ot /Oy /G6 /Gd /GR /EHsc /Zp4
 // What it does: Builds the script class record for BoatAIBehaviour: stores its name, sets type byte +0x28 to 9 and adds it to the list of script classes (0x00495680).
 // ============================================================================
@@ -106818,7 +106818,7 @@ bool __cdecl sub_00558300(bool a1)
 }
 
 // ============================================================================
-// [VERIFIED] sub_00558320 (0x00558320, 115 B)
+// [VERIFIED] sub_00558320 = ConcreteClassRep<BoatAITask>::ConcreteClassRep (0x00558320, 115 B)
 // By: RRutherrfordd (Founder) | Flags: /O2 /Ot /Oy /G6 /Gd /GR /EHsc /Zp4
 // What it does: Builds the script class record for BoatAITask: stores its name, sets type byte +0x28 to 9 and adds it to the list of script classes (0x00495680).
 // ============================================================================
@@ -106882,7 +106882,7 @@ template <> ConcreteClassRep<BoatAITask>::ConcreteClassRep(const char* name, int
 }
 
 // ============================================================================
-// [VERIFIED] sub_005583F0 (0x005583F0, 115 B)
+// [VERIFIED] sub_005583F0 = ConcreteClassRep<BoatAITask_CallForBoat>::ConcreteClassRep (0x005583F0, 115 B)
 // By: RRutherrfordd (Founder) | Flags: /O2 /Ot /Oy /G6 /Gd /GR /EHsc /Zp4
 // What it does: Builds the script class record for BoatAITask_CallForBoat: stores its name, sets type byte +0x28 to 9 and adds it to the list of script classes (0x00495680).
 // ============================================================================
@@ -106946,7 +106946,7 @@ template <> ConcreteClassRep<BoatAITask_CallForBoat>::ConcreteClassRep(const cha
 }
 
 // ============================================================================
-// [VERIFIED] sub_005584C0 (0x005584C0, 115 B)
+// [VERIFIED] sub_005584C0 = ConcreteClassRep<BoatAITask_Enemy>::ConcreteClassRep (0x005584C0, 115 B)
 // By: RRutherrfordd (Founder) | Flags: /O2 /Ot /Oy /G6 /Gd /GR /EHsc /Zp4
 // What it does: Builds the script class record for BoatAITask_Enemy: stores its name, sets type byte +0x28 to 9 and adds it to the list of script classes (0x00495680).
 // ============================================================================
@@ -107010,7 +107010,7 @@ template <> ConcreteClassRep<BoatAITask_Enemy>::ConcreteClassRep(const char* nam
 }
 
 // ============================================================================
-// [VERIFIED] sub_00558590 (0x00558590, 115 B)
+// [VERIFIED] sub_00558590 = ConcreteClassRep<CarAIBehavior>::ConcreteClassRep (0x00558590, 115 B)
 // By: RRutherrfordd (Founder) | Flags: /O2 /Ot /Oy /G6 /Gd /GR /EHsc /Zp4
 // What it does: Builds the script class record for CarAIBehavior: stores its name, sets type byte +0x28 to 9 and adds it to the list of script classes (0x00495680).
 // ============================================================================
@@ -107125,7 +107125,7 @@ bool __cdecl sub_005586C0(bool a1)
 }
 
 // ============================================================================
-// [VERIFIED] sub_005586E0 (0x005586E0, 115 B)
+// [VERIFIED] sub_005586E0 = ConcreteClassRep<CarAITask>::ConcreteClassRep (0x005586E0, 115 B)
 // By: RRutherrfordd (Founder) | Flags: /O2 /Ot /Oy /G6 /Gd /GR /EHsc /Zp4
 // What it does: Builds the script class record for CarAITask: stores its name, sets type byte +0x28 to 9 and adds it to the list of script classes (0x00495680).
 // ============================================================================
@@ -107189,7 +107189,7 @@ template <> ConcreteClassRep<CarAITask>::ConcreteClassRep(const char* name, int 
 }
 
 // ============================================================================
-// [VERIFIED] sub_005587B0 (0x005587B0, 115 B)
+// [VERIFIED] sub_005587B0 = ConcreteClassRep<CarAITask_Traffic>::ConcreteClassRep (0x005587B0, 115 B)
 // By: RRutherrfordd (Founder) | Flags: /O2 /Ot /Oy /G6 /Gd /GR /EHsc /Zp4
 // What it does: Builds the script class record for CarAITask_Traffic: stores its name, sets type byte +0x28 to 9 and adds it to the list of script classes (0x00495680).
 // ============================================================================
@@ -107253,7 +107253,7 @@ template <> ConcreteClassRep<CarAITask_Traffic>::ConcreteClassRep(const char* na
 }
 
 // ============================================================================
-// [VERIFIED] sub_00558880 (0x00558880, 115 B)
+// [VERIFIED] sub_00558880 = ConcreteClassRep<CarAITask_TrafficCop>::ConcreteClassRep (0x00558880, 115 B)
 // By: RRutherrfordd (Founder) | Flags: /O2 /Ot /Oy /G6 /Gd /GR /EHsc /Zp4
 // What it does: Builds the script class record for CarAITask_TrafficCop: stores its name, sets type byte +0x28 to 9 and adds it to the list of script classes (0x00495680).
 // ============================================================================
@@ -107317,7 +107317,7 @@ template <> ConcreteClassRep<CarAITask_TrafficCop>::ConcreteClassRep(const char*
 }
 
 // ============================================================================
-// [VERIFIED] sub_00558960 (0x00558960, 115 B)
+// [VERIFIED] sub_00558960 = ConcreteClassRep<CarAITask_CallForCar>::ConcreteClassRep (0x00558960, 115 B)
 // By: RRutherrfordd (Founder) | Flags: /O2 /Ot /Oy /G6 /Gd /GR /EHsc /Zp4
 // What it does: Builds the script class record for CarAITask_CallForCar: stores its name, sets type byte +0x28 to 9 and adds it to the list of script classes (0x00495680).
 // ============================================================================
@@ -107381,7 +107381,7 @@ template <> ConcreteClassRep<CarAITask_CallForCar>::ConcreteClassRep(const char*
 }
 
 // ============================================================================
-// [VERIFIED] sub_00558A50 (0x00558A50, 115 B)
+// [VERIFIED] sub_00558A50 = ConcreteClassRep<CarAITask_Enemy>::ConcreteClassRep (0x00558A50, 115 B)
 // By: RRutherrfordd (Founder) | Flags: /O2 /Ot /Oy /G6 /Gd /GR /EHsc /Zp4
 // What it does: Builds the script class record for CarAITask_Enemy: stores its name, sets type byte +0x28 to 9 and adds it to the list of script classes (0x00495680).
 // ============================================================================
@@ -107445,7 +107445,7 @@ template <> ConcreteClassRep<CarAITask_Enemy>::ConcreteClassRep(const char* name
 }
 
 // ============================================================================
-// [VERIFIED] sub_00558B20 (0x00558B20, 115 B)
+// [VERIFIED] sub_00558B20 = ConcreteClassRep<HelicopterAIBehavior>::ConcreteClassRep (0x00558B20, 115 B)
 // By: RRutherrfordd (Founder) | Flags: /O2 /Ot /Oy /G6 /Gd /GR /EHsc /Zp4
 // What it does: Builds the script class record for HelicopterAIBehavior: stores its name, sets type byte +0x28 to 9 and adds it to the list of script classes (0x00495680).
 // ============================================================================
@@ -107527,7 +107527,7 @@ bool __cdecl sub_00558BF0(bool a1)
 }
 
 // ============================================================================
-// [VERIFIED] sub_00558C00 (0x00558C00, 115 B)
+// [VERIFIED] sub_00558C00 = ConcreteClassRep<HelicopterAITask>::ConcreteClassRep (0x00558C00, 115 B)
 // By: RRutherrfordd (Founder) | Flags: /O2 /Ot /Oy /G6 /Gd /GR /EHsc /Zp4
 // What it does: Builds the script class record for HelicopterAITask: stores its name, sets type byte +0x28 to 9 and adds it to the list of script classes (0x00495680).
 // ============================================================================
@@ -107591,7 +107591,7 @@ template <> ConcreteClassRep<HelicopterAITask>::ConcreteClassRep(const char* nam
 }
 
 // ============================================================================
-// [VERIFIED] sub_00558CD0 (0x00558CD0, 115 B)
+// [VERIFIED] sub_00558CD0 = ConcreteClassRep<VehicleAI>::ConcreteClassRep (0x00558CD0, 115 B)
 // By: RRutherrfordd (Founder) | Flags: /O2 /Ot /Oy /G6 /Gd /GR /EHsc /Zp4
 // What it does: Builds the script class record for VehicleAI: stores its name, sets type byte +0x28 to 9 and adds it to the list of script classes (0x00495680).
 // ============================================================================
@@ -107754,7 +107754,7 @@ void Class_00558E30::sub_00558E30()
 }
 
 // ============================================================================
-// [VERIFIED] sub_00558E40 (0x00558E40, 115 B)
+// [VERIFIED] sub_00558E40 = ConcreteClassRep<VehicleAITask>::ConcreteClassRep (0x00558E40, 115 B)
 // By: RRutherrfordd (Founder) | Flags: /O2 /Ot /Oy /G6 /Gd /GR /EHsc /Zp4
 // What it does: Builds the script class record for VehicleAITask: stores its name, sets type byte +0x28 to 9 and adds it to the list of script classes (0x00495680).
 // ============================================================================
@@ -107856,7 +107856,7 @@ void __cdecl sub_00558EF0(void)
 }
 
 // ============================================================================
-// [VERIFIED] sub_00558FF0 (0x00558FF0, 11 B)
+// [VERIFIED] sub_00558FF0 = VehicleAI::~VehicleAI (0x00558FF0, 11 B)
 // By: RRutherrfordd (Founder) | Flags: /O2 /Ot /Oy /G6 /Gd /GR /EHsc /Zp4
 // ============================================================================
 // Same machine code as sub_000217F0 (0x000217F0), which was matched first;
@@ -107882,7 +107882,7 @@ void Class_00558FF0::sub_00558FF0()
 }
 
 // ============================================================================
-// [VERIFIED] sub_00559310 (0x00559310, 40 B)
+// [VERIFIED] sub_00559310 = VehicleAITask::VehicleAITask (0x00559310, 40 B)
 // By: RRutherrfordd (Founder) | Flags: /O2 /Ot /Oy /G6 /Gd /GR /EHsc /Zp4
 // ============================================================================
 // Same machine code as sub_0014A5B0 (0x0014A5B0), which was matched first;
@@ -107914,7 +107914,7 @@ Class_00559310* Class_00559310::sub_00559310(int a1, int a2)
 }
 
 // ============================================================================
-// [VERIFIED] sub_00559350 (0x00559350, 11 B)
+// [VERIFIED] sub_00559350 = VehicleAITask::~VehicleAITask (0x00559350, 11 B)
 // By: RRutherrfordd (Founder) | Flags: /O2 /Ot /Oy /G6 /Gd /GR /EHsc /Zp4
 // ============================================================================
 // Same machine code as sub_000217F0 (0x000217F0), which was matched first;
@@ -107975,7 +107975,7 @@ L_25:
 }
 
 // ============================================================================
-// [VERIFIED] sub_005593D0 (0x005593D0, 11 B)
+// [VERIFIED] sub_005593D0 = BoundarySphere::~BoundarySphere (0x005593D0, 11 B)
 // By: RRutherrfordd (Founder) | Flags: /O2 /Ot /Oy /G6 /Gd /GR /EHsc /Zp4
 // ============================================================================
 // Same machine code as sub_000217F0 (0x000217F0), which was matched first;
@@ -108001,7 +108001,7 @@ void Class_005593D0::sub_005593D0()
 }
 
 // ============================================================================
-// [VERIFIED] sub_00559440 (0x00559440, 115 B)
+// [VERIFIED] sub_00559440 = ConcreteClassRep<BoundarySphere>::ConcreteClassRep (0x00559440, 115 B)
 // By: RRutherrfordd (Founder) | Flags: /O2 /Ot /Oy /G6 /Gd /GR /EHsc /Zp4
 // What it does: Builds the script class record for BoundarySphere: stores its name, sets type byte +0x28 to 9 and adds it to the list of script classes (0x00495680).
 // ============================================================================
@@ -108122,7 +108122,7 @@ void __cdecl sub_0055A620()
 }
 
 // ============================================================================
-// [VERIFIED] sub_0055A6B0 (0x0055A6B0, 115 B)
+// [VERIFIED] sub_0055A6B0 = ConcreteClassRep<IntersectionObject>::ConcreteClassRep (0x0055A6B0, 115 B)
 // By: RRutherrfordd (Founder) | Flags: /O2 /Ot /Oy /G6 /Gd /GR /EHsc /Zp4
 // What it does: Builds the script class record for IntersectionObject: stores its name, sets type byte +0x28 to 9 and adds it to the list of script classes (0x00495680).
 // ============================================================================
@@ -108536,7 +108536,7 @@ L_18:
 }
 
 // ============================================================================
-// [VERIFIED] sub_0055C110 (0x0055C110, 17 B)
+// [VERIFIED] sub_0055C110 = ravenphysics::SimulationContext::~SimulationContext (0x0055C110, 17 B)
 // By: RRutherrfordd (Founder) | Flags: /O2 /Ot /Oy /G6 /Gd /GR /EHsc /Zp4
 // ============================================================================
 // Same machine code as sub_002B6680 (Proto 0x002B6680), which was matched first;
@@ -109108,7 +109108,7 @@ int __cdecl sub_005601F0(void)
 }
 
 // ============================================================================
-// [VERIFIED] sub_005611D0 (0x005611D0, 24 B)
+// [VERIFIED] sub_005611D0 = CameraTransition::CameraTransition (0x005611D0, 24 B)
 // By: RRutherrfordd (Founder) | Flags: /O2 /Ot /Oy /G6 /Gd /GR /EHsc /Zp4
 // What it does: Builds a camera transition: two values cleared and a third set to one.
 // ============================================================================
@@ -109256,7 +109256,7 @@ float CameraObject_00561720::sub_00561720()
 }
 
 // ============================================================================
-// [VERIFIED] sub_00563280 (0x00563280, 11 B)
+// [VERIFIED] sub_00563280 = GenericCharacterCamera::~GenericCharacterCamera (0x00563280, 11 B)
 // By: RRutherrfordd (Founder) | Flags: /O2 /Ot /Oy /G6 /Gd /GR /EHsc /Zp4
 // ============================================================================
 // Same machine code as sub_000217F0 (0x000217F0), which was matched first;
@@ -109508,7 +109508,7 @@ void __cdecl sub_00564F80(void)
 }
 
 // ============================================================================
-// [VERIFIED] sub_005668A0 (0x005668A0, 11 B)
+// [VERIFIED] sub_005668A0 = GenericVehicleCamera::~GenericVehicleCamera (0x005668A0, 11 B)
 // By: RRutherrfordd (Founder) | Flags: /O2 /Ot /Oy /G6 /Gd /GR /EHsc /Zp4
 // ============================================================================
 // Same machine code as sub_000217F0 (0x000217F0), which was matched first;
@@ -109760,7 +109760,7 @@ int __cdecl sub_0056A550(int a1, int a2, int a3)
 }
 
 // ============================================================================
-// [VERIFIED] sub_0056A5D0 (0x0056A5D0, 115 B)
+// [VERIFIED] sub_0056A5D0 = ConcreteClassRep<CameraManager>::ConcreteClassRep (0x0056A5D0, 115 B)
 // By: RRutherrfordd (Founder) | Flags: /O2 /Ot /Oy /G6 /Gd /GR /EHsc /Zp4
 // What it does: Builds the script class record for CameraManager: stores its name, sets type byte +0x28 to 9 and adds it to the list of script classes (0x00495680).
 // ============================================================================
@@ -110038,7 +110038,7 @@ L_37:
 }
 
 // ============================================================================
-// [VERIFIED] sub_0056A840 (0x0056A840, 115 B)
+// [VERIFIED] sub_0056A840 = SemiConcreteClassRep<CameraObject>::SemiConcreteClassRep (0x0056A840, 115 B)
 // By: RRutherrfordd (Founder) | Flags: /O2 /Ot /Oy /G6 /Gd /GR /EHsc /Zp4
 // What it does: Builds the script class record for CameraObject: stores its name, sets type byte +0x28 to 9 and adds it to the list of script classes (0x00495680).
 // ============================================================================
@@ -110422,7 +110422,7 @@ L_32:
 }
 
 // ============================================================================
-// [VERIFIED] sub_0056B060 (0x0056B060, 115 B)
+// [VERIFIED] sub_0056B060 = ConcreteClassRep<GenericCharacterCamera>::ConcreteClassRep (0x0056B060, 115 B)
 // By: RRutherrfordd (Founder) | Flags: /O2 /Ot /Oy /G6 /Gd /GR /EHsc /Zp4
 // What it does: Builds the script class record for GenericCharacterCamera: stores its name, sets type byte +0x28 to 9 and adds it to the list of script classes (0x00495680).
 // ============================================================================
@@ -110515,7 +110515,7 @@ void __cdecl sub_0056B140()
 }
 
 // ============================================================================
-// [VERIFIED] sub_0056B1E0 (0x0056B1E0, 115 B)
+// [VERIFIED] sub_0056B1E0 = ConcreteClassRep<GenericVehicleCamera>::ConcreteClassRep (0x0056B1E0, 115 B)
 // By: RRutherrfordd (Founder) | Flags: /O2 /Ot /Oy /G6 /Gd /GR /EHsc /Zp4
 // What it does: Builds the script class record for GenericVehicleCamera: stores its name, sets type byte +0x28 to 9 and adds it to the list of script classes (0x00495680).
 // ============================================================================
@@ -110901,7 +110901,7 @@ void __cdecl sub_0056B660(Object* object)
 }
 
 // ============================================================================
-// [VERIFIED] sub_0056B670 (0x0056B670, 115 B)
+// [VERIFIED] sub_0056B670 = ConcreteClassRep<NISCamera>::ConcreteClassRep (0x0056B670, 115 B)
 // By: RRutherrfordd (Founder) | Flags: /O2 /Ot /Oy /G6 /Gd /GR /EHsc /Zp4
 // What it does: Builds the script class record for NISCamera: stores its name, sets type byte +0x28 to 9 and adds it to the list of script classes (0x00495680).
 // ============================================================================
@@ -110965,7 +110965,7 @@ template <> ConcreteClassRep<NISCamera>::ConcreteClassRep(const char* name, int 
 }
 
 // ============================================================================
-// [VERIFIED] sub_0056B740 (0x0056B740, 49 B)
+// [VERIFIED] sub_0056B740 = ActionState::ActionState (0x0056B740, 49 B)
 // By: NoahBPeterson | Flags: /O2 /Ot /Oy /G6 /Gd /GR /EHsc /Zp4
 // ============================================================================
 // Same machine code as sub_00142C90 (Proto 0x00142C90), which was matched first;
@@ -111003,7 +111003,7 @@ Class_0056B740* Class_0056B740::sub_0056B740(int a1, int a2)
 }
 
 // ============================================================================
-// [VERIFIED] sub_0056B780 (0x0056B780, 11 B)
+// [VERIFIED] sub_0056B780 = ActionState::~ActionState (0x0056B780, 11 B)
 // By: RRutherrfordd (Founder) | Flags: /O2 /Ot /Oy /G6 /Gd /GR /EHsc /Zp4
 // ============================================================================
 // Same machine code as sub_000217F0 (0x000217F0), which was matched first;
@@ -111079,7 +111079,7 @@ bool Class_0056B7B0::sub_0056B7B0()
 }
 
 // ============================================================================
-// [VERIFIED] sub_0056B7C0 (0x0056B7C0, 11 B)
+// [VERIFIED] sub_0056B7C0 = WallCover::~WallCover (0x0056B7C0, 11 B)
 // By: RRutherrfordd (Founder) | Flags: /O2 /Ot /Oy /G6 /Gd /GR /EHsc /Zp4
 // ============================================================================
 // Same machine code as sub_000217F0 (0x000217F0), which was matched first;
@@ -111673,7 +111673,7 @@ void Class_0056C970::sub_0056C970()
 }
 
 // ============================================================================
-// [VERIFIED] sub_0056DA10 (0x0056DA10, 11 B)
+// [VERIFIED] sub_0056DA10 = AnimationLoaderObject::~AnimationLoaderObject (0x0056DA10, 11 B)
 // By: RRutherrfordd (Founder) | Flags: /O2 /Ot /Oy /G6 /Gd /GR /EHsc /Zp4
 // ============================================================================
 // Same machine code as sub_000217F0 (0x000217F0), which was matched first;
@@ -111761,7 +111761,7 @@ bool __cdecl PEG_AnimationResourceLoading(void* object, int argc, const char** a
 }
 
 // ============================================================================
-// [VERIFIED] sub_0056DBD0 (0x0056DBD0, 115 B)
+// [VERIFIED] sub_0056DBD0 = ConcreteClassRep<AnimationLoaderObject>::ConcreteClassRep (0x0056DBD0, 115 B)
 // By: RRutherrfordd (Founder) | Flags: /O2 /Ot /Oy /G6 /Gd /GR /EHsc /Zp4
 // What it does: Builds the script class record for AnimationLoaderObject: stores its name, sets type byte +0x28 to 9 and adds it to the list of script classes (0x00495680).
 // ============================================================================
@@ -111870,7 +111870,7 @@ void __cdecl sub_0056DD40(void)
 }
 
 // ============================================================================
-// [VERIFIED] sub_0056DDF0 (0x0056DDF0, 40 B)
+// [VERIFIED] sub_0056DDF0 = DanceState::DanceState (0x0056DDF0, 40 B)
 // By: NoahBPeterson | Flags: /O2 /Ot /Oy /G6 /Gd /GR /EHsc /Zp4
 // ============================================================================
 // Same machine code as sub_00144D30 (Proto 0x00144D30), which was matched first;
@@ -111902,7 +111902,7 @@ Class_0056DDF0* Class_0056DDF0::sub_0056DDF0(int a1, int a2)
 }
 
 // ============================================================================
-// [VERIFIED] sub_0056DE30 (0x0056DE30, 11 B)
+// [VERIFIED] sub_0056DE30 = DanceState::~DanceState (0x0056DE30, 11 B)
 // By: RRutherrfordd (Founder) | Flags: /O2 /Ot /Oy /G6 /Gd /GR /EHsc /Zp4
 // ============================================================================
 // Same machine code as sub_000217F0 (0x000217F0), which was matched first;
@@ -112068,7 +112068,7 @@ Class_0056DF90* Class_0056DF90::sub_0056DF90(int a1)
 }
 
 // ============================================================================
-// [VERIFIED] sub_0056DFB0 (0x0056DFB0, 40 B)
+// [VERIFIED] sub_0056DFB0 = PlayerHeadTracking::PlayerHeadTracking (0x0056DFB0, 40 B)
 // By: NoahBPeterson | Flags: /O2 /Ot /Oy /G6 /Gd /GR /EHsc /Zp4
 // ============================================================================
 // Same machine code as sub_00144E00 (Proto 0x00144E00), which was matched first;
@@ -112146,7 +112146,7 @@ void __cdecl sub_0056E730(void)
 }
 
 // ============================================================================
-// [VERIFIED] sub_0056EF80 (0x0056EF80, 40 B)
+// [VERIFIED] sub_0056EF80 = CameraState::CameraState (0x0056EF80, 40 B)
 // By: NoahBPeterson | Flags: /O2 /Ot /Oy /G6 /Gd /GR /EHsc /Zp4
 // ============================================================================
 // Same machine code as sub_001459E0 (Proto 0x001459E0), which was matched first;
@@ -112178,7 +112178,7 @@ Class_0056EF80* Class_0056EF80::sub_0056EF80(int a1, int a2)
 }
 
 // ============================================================================
-// [VERIFIED] sub_0056EFB0 (0x0056EFB0, 11 B)
+// [VERIFIED] sub_0056EFB0 = CameraState::~CameraState (0x0056EFB0, 11 B)
 // By: RRutherrfordd (Founder) | Flags: /O2 /Ot /Oy /G6 /Gd /GR /EHsc /Zp4
 // ============================================================================
 // Same machine code as sub_000217F0 (0x000217F0), which was matched first;
@@ -112296,7 +112296,7 @@ void __cdecl sub_0056F250(void)
 }
 
 // ============================================================================
-// [VERIFIED] sub_0056F3B0 (0x0056F3B0, 43 B)
+// [VERIFIED] sub_0056F3B0 = CellPhoneState::CellPhoneState (0x0056F3B0, 43 B)
 // By: RRutherrfordd (Founder) | Flags: /O2 /Ot /Oy /G6 /Gd /GR /EHsc /Zp4
 // ============================================================================
 // Same machine code as sub_00160FC0 (0x00160FC0), which was matched first;
@@ -112328,7 +112328,7 @@ Class_0056F3B0* Class_0056F3B0::sub_0056F3B0(int a1, int a2)
 }
 
 // ============================================================================
-// [VERIFIED] sub_0056F3E0 (0x0056F3E0, 11 B)
+// [VERIFIED] sub_0056F3E0 = CellPhoneState::~CellPhoneState (0x0056F3E0, 11 B)
 // By: RRutherrfordd (Founder) | Flags: /O2 /Ot /Oy /G6 /Gd /GR /EHsc /Zp4
 // ============================================================================
 // Same machine code as sub_000217F0 (0x000217F0), which was matched first;
@@ -113286,7 +113286,7 @@ L_23:
 }
 
 // ============================================================================
-// [VERIFIED] sub_00571570 (0x00571570, 5 B)
+// [VERIFIED] sub_00571570 = InventoryOwner::~InventoryOwner (0x00571570, 5 B)
 // By: RRutherrfordd (Founder) | Flags: /O2 /Ot /Oy /G6 /Gd /GR /EHsc /Zp4
 // ============================================================================
 // Same machine code as sub_00023D40 (0x00023D40), which was matched first;
@@ -117550,7 +117550,7 @@ extern "C" void __fastcall sub_00573770(char* value, int unused, int obj, int va
 }
 
 // ============================================================================
-// [VERIFIED] sub_00574010 (0x00574010, 16 B)
+// [VERIFIED] sub_00574010 = AICommandMods::Mod_GroupAttack::~Mod_GroupAttack (0x00574010, 16 B)
 // By: RRutherrfordd (Founder) | Flags: /O2 /Ot /Oy /G6 /Gd /GR /EHsc /Zp4
 // What it does: Passes the value at +0xE8 to sub_0002AC90 and returns its result.
 // ============================================================================
@@ -119009,7 +119009,7 @@ void Class_0057C4B0::sub_0057C4B0(int a1, int a2)
 }
 
 // ============================================================================
-// [VERIFIED] sub_0057C550 (0x0057C550, 32 B)
+// [VERIFIED] sub_0057C550 = CivilianBase::CivilianBase (0x0057C550, 32 B)
 // By: RRutherrfordd (Founder) | Flags: /O2 /Ot /Oy /G6 /Gd /GR /EHsc /Zp4
 // ============================================================================
 // Same machine code as sub_0002A6D0 (0x0002A6D0), which was matched first;
@@ -119036,7 +119036,7 @@ Class_0057C550* Class_0057C550::sub_0057C550(int a1, int a2)
 }
 
 // ============================================================================
-// [VERIFIED] sub_0057C590 (0x0057C590, 32 B)
+// [VERIFIED] sub_0057C590 = Civilian::Civilian (0x0057C590, 32 B)
 // By: RRutherrfordd (Founder) | Flags: /O2 /Ot /Oy /G6 /Gd /GR /EHsc /Zp4
 // ============================================================================
 // Same machine code as sub_0002A6D0 (0x0002A6D0), which was matched first;
@@ -119063,7 +119063,7 @@ Class_0057C590* Class_0057C590::sub_0057C590(int a1, int a2)
 }
 
 // ============================================================================
-// [VERIFIED] sub_0057C5C0 (0x0057C5C0, 32 B)
+// [VERIFIED] sub_0057C5C0 = CivilianInterior::CivilianInterior (0x0057C5C0, 32 B)
 // By: RRutherrfordd (Founder) | Flags: /O2 /Ot /Oy /G6 /Gd /GR /EHsc /Zp4
 // ============================================================================
 // Same machine code as sub_0002A6D0 (0x0002A6D0), which was matched first;
@@ -119090,7 +119090,7 @@ Class_0057C5C0* Class_0057C5C0::sub_0057C5C0(int a1, int a2)
 }
 
 // ============================================================================
-// [VERIFIED] sub_0057C5F0 (0x0057C5F0, 32 B)
+// [VERIFIED] sub_0057C5F0 = DeadBody::DeadBody (0x0057C5F0, 32 B)
 // By: RRutherrfordd (Founder) | Flags: /O2 /Ot /Oy /G6 /Gd /GR /EHsc /Zp4
 // ============================================================================
 // Same machine code as sub_0002A6D0 (0x0002A6D0), which was matched first;
@@ -119117,7 +119117,7 @@ Class_0057C5F0* Class_0057C5F0::sub_0057C5F0(int a1, int a2)
 }
 
 // ============================================================================
-// [VERIFIED] sub_0057C640 (0x0057C640, 39 B)
+// [VERIFIED] sub_0057C640 = ScriptCharacter::ScriptCharacter (0x0057C640, 39 B)
 // By: RRutherrfordd (Founder) | Flags: /O2 /Ot /Oy /G6 /Gd /GR /EHsc /Zp4
 // ============================================================================
 // verify: python portal/verify.py reports/to_submit/pc_0057C640.cpp --va 0x0057C640 --bin pc --match 'sub_0057C640'
@@ -119252,7 +119252,7 @@ float Class_0057C830::sub_0057C830()
 }
 
 // ============================================================================
-// [VERIFIED] sub_0057C840 (0x0057C840, 39 B)
+// [VERIFIED] sub_0057C840 = DWStreetDealer::DWStreetDealer (0x0057C840, 39 B)
 // By: RRutherrfordd (Founder) | Flags: /O2 /Ot /Oy /G6 /Gd /GR /EHsc /Zp4
 // ============================================================================
 // verify: python portal/verify.py reports/to_submit/pc_0057C840.cpp --va 0x0057C840 --bin pc --match 'sub_0057C840'
@@ -119579,7 +119579,7 @@ Class_0057F900* Class_0057F900::sub_0057F900(int a1)
 }
 
 // ============================================================================
-// [VERIFIED] sub_0057FE60 (0x0057FE60, 53 B)
+// [VERIFIED] sub_0057FE60 = InventoryObject::InventoryObject (0x0057FE60, 53 B)
 // By: RRutherrfordd (Founder) | Flags: /O2 /Ot /Oy /G6 /Gd /GR /EHsc /Zp4
 // ============================================================================
 // verify: python portal/verify.py reports/to_submit/pc_0057FE60.cpp --va 0x0057FE60 --bin pc --match 'sub_0057FE60'
@@ -119703,7 +119703,7 @@ L_37:
 }
 
 // ============================================================================
-// [VERIFIED] sub_005803E0 (0x005803E0, 42 B)
+// [VERIFIED] sub_005803E0 = InventoryOwner::InventoryOwner (0x005803E0, 42 B)
 // By: RRutherrfordd (Founder) | Flags: /O2 /Ot /Oy /G6 /Gd /GR /EHsc /Zp4
 // ============================================================================
 // verify: python portal/verify.py reports/to_submit/pc_005803E0.cpp --va 0x005803E0 --bin pc --match 'sub_005803E0'
@@ -120994,7 +120994,7 @@ void __cdecl sub_005868E0(void)
 }
 
 // ============================================================================
-// [VERIFIED] sub_00586A10 (0x00586A10, 79 B)
+// [VERIFIED] sub_00586A10 = RageState::~RageState (0x00586A10, 79 B)
 // By: RRutherrfordd (Founder) | Flags: /O2 /Ot /Oy /G6 /Gd /GR /EHsc /Zp4
 // What it does: Destructor of RageState: calls its own function 0x005867F0, then the destructor of its base GameSetObject.
 // ============================================================================
@@ -121239,7 +121239,7 @@ void Class_00586F90::sub_00586F90()
 }
 
 // ============================================================================
-// [VERIFIED] sub_00586FA0 (0x00586FA0, 115 B)
+// [VERIFIED] sub_00586FA0 = ConcreteClassRep<DanceState>::ConcreteClassRep (0x00586FA0, 115 B)
 // By: RRutherrfordd (Founder) | Flags: /O2 /Ot /Oy /G6 /Gd /GR /EHsc /Zp4
 // What it does: Builds the script class record for DanceState: stores its name, sets type byte +0x28 to 9 and adds it to the list of script classes (0x00495680).
 // ============================================================================
@@ -121303,7 +121303,7 @@ template <> ConcreteClassRep<DanceState>::ConcreteClassRep(const char* name, int
 }
 
 // ============================================================================
-// [VERIFIED] sub_00587070 (0x00587070, 115 B)
+// [VERIFIED] sub_00587070 = ConcreteClassRep<Stamina>::ConcreteClassRep (0x00587070, 115 B)
 // By: RRutherrfordd (Founder) | Flags: /O2 /Ot /Oy /G6 /Gd /GR /EHsc /Zp4
 // What it does: Builds the script class record for Stamina: stores its name, sets type byte +0x28 to 9 and adds it to the list of script classes (0x00495680).
 // ============================================================================
@@ -124025,7 +124025,7 @@ void __cdecl CharacterObject_SyncWeaponToInventory(Class_00573560* object, int a
 }
 
 // ============================================================================
-// [VERIFIED] sub_00588540 (0x00588540, 115 B)
+// [VERIFIED] sub_00588540 = ConcreteClassRep<CharacterObject>::ConcreteClassRep (0x00588540, 115 B)
 // By: RRutherrfordd (Founder) | Flags: /O2 /Ot /Oy /G6 /Gd /GR /EHsc /Zp4
 // What it does: Builds the script class record for CharacterObject: stores its name, sets type byte +0x28 to 9 and adds it to the list of script classes (0x00495680).
 // ============================================================================
@@ -124089,7 +124089,7 @@ template <> ConcreteClassRep<CharacterObject>::ConcreteClassRep(const char* name
 }
 
 // ============================================================================
-// [VERIFIED] sub_005885F0 (0x005885F0, 103 B)
+// [VERIFIED] sub_005885F0 = CScript::Method0<bool>::Method0 (0x005885F0, 103 B)
 // By: RRutherrfordd (Founder) | Flags: /O2 /Ot /Oy /G6 /Gd /GR /EHsc /Zp4
 // What it does: Constructor of CScript::Method0<bool >: base set up for 0 arguments, keeps the function at +0x0C and the return type's code (from 0x00488230) at +0x09.
 // ============================================================================
@@ -124366,7 +124366,7 @@ template <> CScript::Method3<void, const char*, const char*, float >::Method3(vo
 }
 
 // ============================================================================
-// [VERIFIED] sub_005889B0 (0x005889B0, 103 B)
+// [VERIFIED] sub_005889B0 = CScript::Method0<ScriptObject*>::Method0 (0x005889B0, 103 B)
 // By: RRutherrfordd (Founder) | Flags: /O2 /Ot /Oy /G6 /Gd /GR /EHsc /Zp4
 // What it does: Constructor of CScript::Method0<ScriptObject* >: base set up for 0 arguments, keeps the function at +0x0C and the return type's code (from 0x00488230) at +0x09.
 // ============================================================================
@@ -124516,7 +124516,7 @@ bool __cdecl sub_005895E0(int a1)
 }
 
 // ============================================================================
-// [VERIFIED] sub_005895F0 (0x005895F0, 115 B)
+// [VERIFIED] sub_005895F0 = ConcreteClassRep<CivilianBase>::ConcreteClassRep (0x005895F0, 115 B)
 // By: RRutherrfordd (Founder) | Flags: /O2 /Ot /Oy /G6 /Gd /GR /EHsc /Zp4
 // What it does: Builds the script class record for CivilianBase: stores its name, sets type byte +0x28 to 9 and adds it to the list of script classes (0x00495680).
 // ============================================================================
@@ -124580,7 +124580,7 @@ template <> ConcreteClassRep<CivilianBase>::ConcreteClassRep(const char* name, i
 }
 
 // ============================================================================
-// [VERIFIED] sub_005896A0 (0x005896A0, 115 B)
+// [VERIFIED] sub_005896A0 = ConcreteClassRep<Civilian>::ConcreteClassRep (0x005896A0, 115 B)
 // By: RRutherrfordd (Founder) | Flags: /O2 /Ot /Oy /G6 /Gd /GR /EHsc /Zp4
 // What it does: Builds the script class record for Civilian: stores its name, sets type byte +0x28 to 9 and adds it to the list of script classes (0x00495680).
 // ============================================================================
@@ -124644,7 +124644,7 @@ template <> ConcreteClassRep<Civilian>::ConcreteClassRep(const char* name, int a
 }
 
 // ============================================================================
-// [VERIFIED] sub_00589780 (0x00589780, 115 B)
+// [VERIFIED] sub_00589780 = ConcreteClassRep<CivilianInterior>::ConcreteClassRep (0x00589780, 115 B)
 // By: RRutherrfordd (Founder) | Flags: /O2 /Ot /Oy /G6 /Gd /GR /EHsc /Zp4
 // What it does: Builds the script class record for CivilianInterior: stores its name, sets type byte +0x28 to 9 and adds it to the list of script classes (0x00495680).
 // ============================================================================
@@ -124708,7 +124708,7 @@ template <> ConcreteClassRep<CivilianInterior>::ConcreteClassRep(const char* nam
 }
 
 // ============================================================================
-// [VERIFIED] sub_00589830 (0x00589830, 115 B)
+// [VERIFIED] sub_00589830 = ConcreteClassRep<DeadBody>::ConcreteClassRep (0x00589830, 115 B)
 // By: RRutherrfordd (Founder) | Flags: /O2 /Ot /Oy /G6 /Gd /GR /EHsc /Zp4
 // What it does: Builds the script class record for DeadBody: stores its name, sets type byte +0x28 to 9 and adds it to the list of script classes (0x00495680).
 // ============================================================================
@@ -124772,7 +124772,7 @@ template <> ConcreteClassRep<DeadBody>::ConcreteClassRep(const char* name, int a
 }
 
 // ============================================================================
-// [VERIFIED] sub_005898E0 (0x005898E0, 115 B)
+// [VERIFIED] sub_005898E0 = ConcreteClassRep<ScriptCharacter>::ConcreteClassRep (0x005898E0, 115 B)
 // By: RRutherrfordd (Founder) | Flags: /O2 /Ot /Oy /G6 /Gd /GR /EHsc /Zp4
 // What it does: Builds the script class record for ScriptCharacter: stores its name, sets type byte +0x28 to 9 and adds it to the list of script classes (0x00495680).
 // ============================================================================
@@ -124836,7 +124836,7 @@ template <> ConcreteClassRep<ScriptCharacter>::ConcreteClassRep(const char* name
 }
 
 // ============================================================================
-// [VERIFIED] sub_00589990 (0x00589990, 115 B)
+// [VERIFIED] sub_00589990 = ConcreteClassRep<DWHenchman>::ConcreteClassRep (0x00589990, 115 B)
 // By: RRutherrfordd (Founder) | Flags: /O2 /Ot /Oy /G6 /Gd /GR /EHsc /Zp4
 // What it does: Builds the script class record for DWHenchman: stores its name, sets type byte +0x28 to 9 and adds it to the list of script classes (0x00495680).
 // ============================================================================
@@ -124900,7 +124900,7 @@ template <> ConcreteClassRep<DWHenchman>::ConcreteClassRep(const char* name, int
 }
 
 // ============================================================================
-// [VERIFIED] sub_00589A40 (0x00589A40, 115 B)
+// [VERIFIED] sub_00589A40 = ConcreteClassRep<GangMember>::ConcreteClassRep (0x00589A40, 115 B)
 // By: RRutherrfordd (Founder) | Flags: /O2 /Ot /Oy /G6 /Gd /GR /EHsc /Zp4
 // What it does: Builds the script class record for GangMember: stores its name, sets type byte +0x28 to 9 and adds it to the list of script classes (0x00495680).
 // ============================================================================
@@ -124964,7 +124964,7 @@ template <> ConcreteClassRep<GangMember>::ConcreteClassRep(const char* name, int
 }
 
 // ============================================================================
-// [VERIFIED] sub_00589AF0 (0x00589AF0, 115 B)
+// [VERIFIED] sub_00589AF0 = ConcreteClassRep<DWStreetDealer>::ConcreteClassRep (0x00589AF0, 115 B)
 // By: RRutherrfordd (Founder) | Flags: /O2 /Ot /Oy /G6 /Gd /GR /EHsc /Zp4
 // What it does: Builds the script class record for DWStreetDealer: stores its name, sets type byte +0x28 to 9 and adds it to the list of script classes (0x00495680).
 // ============================================================================
@@ -125490,7 +125490,7 @@ int __cdecl sub_0058A510(int a1, int a2, int a3)
 }
 
 // ============================================================================
-// [VERIFIED] sub_0058A540 (0x0058A540, 115 B)
+// [VERIFIED] sub_0058A540 = ConcreteClassRep<InventoryObject>::ConcreteClassRep (0x0058A540, 115 B)
 // By: RRutherrfordd (Founder) | Flags: /O2 /Ot /Oy /G6 /Gd /GR /EHsc /Zp4
 // What it does: Builds the script class record for InventoryObject: stores its name, sets type byte +0x28 to 9 and adds it to the list of script classes (0x00495680).
 // ============================================================================
@@ -125554,7 +125554,7 @@ template <> ConcreteClassRep<InventoryObject>::ConcreteClassRep(const char* name
 }
 
 // ============================================================================
-// [VERIFIED] sub_0058A620 (0x0058A620, 115 B)
+// [VERIFIED] sub_0058A620 = ConcreteClassRep<InventoryType>::ConcreteClassRep (0x0058A620, 115 B)
 // By: RRutherrfordd (Founder) | Flags: /O2 /Ot /Oy /G6 /Gd /GR /EHsc /Zp4
 // What it does: Builds the script class record for InventoryType: stores its name, sets type byte +0x28 to 9 and adds it to the list of script classes (0x00495680).
 // ============================================================================
@@ -125618,7 +125618,7 @@ template <> ConcreteClassRep<InventoryType>::ConcreteClassRep(const char* name, 
 }
 
 // ============================================================================
-// [VERIFIED] sub_0058A730 (0x0058A730, 115 B)
+// [VERIFIED] sub_0058A730 = ConcreteClassRep<InventoryBox>::ConcreteClassRep (0x0058A730, 115 B)
 // By: RRutherrfordd (Founder) | Flags: /O2 /Ot /Oy /G6 /Gd /GR /EHsc /Zp4
 // What it does: Builds the script class record for InventoryBox: stores its name, sets type byte +0x28 to 9 and adds it to the list of script classes (0x00495680).
 // ============================================================================
@@ -125702,7 +125702,7 @@ void __cdecl sub_0058A950(int a1, int a2, int a3)
 }
 
 // ============================================================================
-// [VERIFIED] sub_0058A970 (0x0058A970, 115 B)
+// [VERIFIED] sub_0058A970 = ConcreteClassRep<InventoryOwner>::ConcreteClassRep (0x0058A970, 115 B)
 // By: RRutherrfordd (Founder) | Flags: /O2 /Ot /Oy /G6 /Gd /GR /EHsc /Zp4
 // What it does: Builds the script class record for InventoryOwner: stores its name, sets type byte +0x28 to 9 and adds it to the list of script classes (0x00495680).
 // ============================================================================
@@ -125886,7 +125886,7 @@ bool __cdecl sub_0058ABD0(Class_00586BD0 *object)
 }
 
 // ============================================================================
-// [VERIFIED] sub_0058ABE0 (0x0058ABE0, 115 B)
+// [VERIFIED] sub_0058ABE0 = ConcreteClassRep<RageState>::ConcreteClassRep (0x0058ABE0, 115 B)
 // By: RRutherrfordd (Founder) | Flags: /O2 /Ot /Oy /G6 /Gd /GR /EHsc /Zp4
 // What it does: Builds the script class record for RageState: stores its name, sets type byte +0x28 to 9 and adds it to the list of script classes (0x00495680).
 // ============================================================================
@@ -126100,7 +126100,7 @@ void __cdecl sub_0058AEF0(void)
 }
 
 // ============================================================================
-// [VERIFIED] sub_0058AFF0 (0x0058AFF0, 79 B)
+// [VERIFIED] sub_0058AFF0 = SniperState::~SniperState (0x0058AFF0, 79 B)
 // By: RRutherrfordd (Founder) | Flags: /O2 /Ot /Oy /G6 /Gd /GR /EHsc /Zp4
 // What it does: Destructor of SniperState: calls its own function 0x0058AD50, then the destructor of its base GameSetObject.
 // ============================================================================
@@ -127014,7 +127014,7 @@ void* Class_0058E820::sub_0058E820()
 }
 
 // ============================================================================
-// [VERIFIED] sub_0058E900 (0x0058E900, 84 B)
+// [VERIFIED] sub_0058E900 = NISCharacterDamageAction::NISCharacterDamageAction (0x0058E900, 84 B)
 // By: RRutherrfordd (Founder) | Flags: /O2 /Ot /Oy /G6 /Gd /GR /EHsc /Zp4
 // What it does: Constructor of NISCharacterDamageAction: base fight action, then keeps and takes hold of the object given at +0x08.
 // ============================================================================
@@ -127058,7 +127058,7 @@ NISCharacterDamageAction::NISCharacterDamageAction(::Class_0058E900_Held* object
 }
 
 // ============================================================================
-// [VERIFIED] sub_0058E960 (0x0058E960, 93 B)
+// [VERIFIED] sub_0058E960 = NISCharacterDamageAction::~NISCharacterDamageAction (0x0058E960, 93 B)
 // By: RRutherrfordd (Founder) | Flags: /O2 /Ot /Oy /G6 /Gd /GR /EHsc /Zp4
 // What it does: Destructor of NISCharacterDamageAction: releases the object at +0x08 (virtual function 1), clears the pointer, then the destructor of its base FightAction.
 // ============================================================================
@@ -127101,7 +127101,7 @@ NISCharacterDamageAction::~NISCharacterDamageAction()
 }
 
 // ============================================================================
-// [VERIFIED] sub_0058E9C0 (0x0058E9C0, 84 B)
+// [VERIFIED] sub_0058E9C0 = NISVehiclePropertyAction::NISVehiclePropertyAction (0x0058E9C0, 84 B)
 // By: RRutherrfordd (Founder) | Flags: /O2 /Ot /Oy /G6 /Gd /GR /EHsc /Zp4
 // What it does: Constructor of NISVehiclePropertyAction: base fight action, then keeps and takes hold of the object given at +0x08.
 // ============================================================================
@@ -127145,7 +127145,7 @@ NISVehiclePropertyAction::NISVehiclePropertyAction(::Class_0058E9C0_Held* object
 }
 
 // ============================================================================
-// [VERIFIED] sub_0058EA20 (0x0058EA20, 93 B)
+// [VERIFIED] sub_0058EA20 = NISVehiclePropertyAction::~NISVehiclePropertyAction (0x0058EA20, 93 B)
 // By: RRutherrfordd (Founder) | Flags: /O2 /Ot /Oy /G6 /Gd /GR /EHsc /Zp4
 // What it does: Destructor of NISVehiclePropertyAction: releases the object at +0x08 (virtual function 1), clears the pointer, then the destructor of its base FightAction.
 // ============================================================================
@@ -127188,7 +127188,7 @@ NISVehiclePropertyAction::~NISVehiclePropertyAction()
 }
 
 // ============================================================================
-// [VERIFIED] sub_0058EB70 (0x0058EB70, 93 B)
+// [VERIFIED] sub_0058EB70 = NISFadeAction::~NISFadeAction (0x0058EB70, 93 B)
 // By: RRutherrfordd (Founder) | Flags: /O2 /Ot /Oy /G6 /Gd /GR /EHsc /Zp4
 // What it does: Destructor of NISFadeAction: lets go of the object at +0x08 (its virtual function 1) and clears the pointer, then runs the destructor of its base FightAction.
 // ============================================================================
@@ -127231,7 +127231,7 @@ NISFadeAction::~NISFadeAction()
 }
 
 // ============================================================================
-// [VERIFIED] sub_0058ED30 (0x0058ED30, 84 B)
+// [VERIFIED] sub_0058ED30 = NISCharacterEffectAction::NISCharacterEffectAction (0x0058ED30, 84 B)
 // By: RRutherrfordd (Founder) | Flags: /O2 /Ot /Oy /G6 /Gd /GR /EHsc /Zp4
 // What it does: Constructor of NISCharacterEffectAction: base fight action, then keeps and takes hold of the object given at +0x08.
 // ============================================================================
@@ -127275,7 +127275,7 @@ NISCharacterEffectAction::NISCharacterEffectAction(::Class_0058ED30_Held* object
 }
 
 // ============================================================================
-// [VERIFIED] sub_0058ED90 (0x0058ED90, 93 B)
+// [VERIFIED] sub_0058ED90 = NISCharacterEffectAction::~NISCharacterEffectAction (0x0058ED90, 93 B)
 // By: RRutherrfordd (Founder) | Flags: /O2 /Ot /Oy /G6 /Gd /GR /EHsc /Zp4
 // What it does: Destructor of NISCharacterEffectAction: releases the object at +0x08 (virtual function 1), clears the pointer, then the destructor of its base FightAction.
 // ============================================================================
@@ -127318,7 +127318,7 @@ NISCharacterEffectAction::~NISCharacterEffectAction()
 }
 
 // ============================================================================
-// [VERIFIED] sub_0058EDF0 (0x0058EDF0, 84 B)
+// [VERIFIED] sub_0058EDF0 = NISCharacterAttachAction::NISCharacterAttachAction (0x0058EDF0, 84 B)
 // By: RRutherrfordd (Founder) | Flags: /O2 /Ot /Oy /G6 /Gd /GR /EHsc /Zp4
 // What it does: Constructor of NISCharacterAttachAction: base fight action, then keeps and takes hold of the object given at +0x08.
 // ============================================================================
@@ -127362,7 +127362,7 @@ NISCharacterAttachAction::NISCharacterAttachAction(::Class_0058EDF0_Held* object
 }
 
 // ============================================================================
-// [VERIFIED] sub_0058EE50 (0x0058EE50, 93 B)
+// [VERIFIED] sub_0058EE50 = NISCharacterAttachAction::~NISCharacterAttachAction (0x0058EE50, 93 B)
 // By: RRutherrfordd (Founder) | Flags: /O2 /Ot /Oy /G6 /Gd /GR /EHsc /Zp4
 // What it does: Destructor of NISCharacterAttachAction: releases the object at +0x08 (virtual function 1), clears the pointer, then the destructor of its base FightAction.
 // ============================================================================
@@ -127405,7 +127405,7 @@ NISCharacterAttachAction::~NISCharacterAttachAction()
 }
 
 // ============================================================================
-// [VERIFIED] sub_0058EEB0 (0x0058EEB0, 84 B)
+// [VERIFIED] sub_0058EEB0 = NISStatePropSpawnAction::NISStatePropSpawnAction (0x0058EEB0, 84 B)
 // By: RRutherrfordd (Founder) | Flags: /O2 /Ot /Oy /G6 /Gd /GR /EHsc /Zp4
 // What it does: Constructor of NISStatePropSpawnAction: base fight action, then keeps and takes hold of the object given at +0x08.
 // ============================================================================
@@ -127449,7 +127449,7 @@ NISStatePropSpawnAction::NISStatePropSpawnAction(::Class_0058EEB0_Held* object, 
 }
 
 // ============================================================================
-// [VERIFIED] sub_0058EF10 (0x0058EF10, 93 B)
+// [VERIFIED] sub_0058EF10 = NISStatePropSpawnAction::~NISStatePropSpawnAction (0x0058EF10, 93 B)
 // By: RRutherrfordd (Founder) | Flags: /O2 /Ot /Oy /G6 /Gd /GR /EHsc /Zp4
 // What it does: Destructor of NISStatePropSpawnAction: releases the object at +0x08 (virtual function 1), clears the pointer, then the destructor of its base FightAction.
 // ============================================================================
@@ -127492,7 +127492,7 @@ NISStatePropSpawnAction::~NISStatePropSpawnAction()
 }
 
 // ============================================================================
-// [VERIFIED] sub_0058F0E0 (0x0058F0E0, 84 B)
+// [VERIFIED] sub_0058F0E0 = NISStatePropStateAction::NISStatePropStateAction (0x0058F0E0, 84 B)
 // By: RRutherrfordd (Founder) | Flags: /O2 /Ot /Oy /G6 /Gd /GR /EHsc /Zp4
 // What it does: Constructor of NISStatePropStateAction: base fight action, then keeps and takes hold of the object given at +0x08.
 // ============================================================================
@@ -127536,7 +127536,7 @@ NISStatePropStateAction::NISStatePropStateAction(::Class_0058F0E0_Held* object, 
 }
 
 // ============================================================================
-// [VERIFIED] sub_0058F140 (0x0058F140, 93 B)
+// [VERIFIED] sub_0058F140 = NISStatePropStateAction::~NISStatePropStateAction (0x0058F140, 93 B)
 // By: RRutherrfordd (Founder) | Flags: /O2 /Ot /Oy /G6 /Gd /GR /EHsc /Zp4
 // What it does: Destructor of NISStatePropStateAction: releases the object at +0x08 (virtual function 1), clears the pointer, then the destructor of its base FightAction.
 // ============================================================================
@@ -127579,7 +127579,7 @@ NISStatePropStateAction::~NISStatePropStateAction()
 }
 
 // ============================================================================
-// [VERIFIED] sub_0058F220 (0x0058F220, 84 B)
+// [VERIFIED] sub_0058F220 = NISCharacterVisibilityAction::NISCharacterVisibilityAction (0x0058F220, 84 B)
 // By: RRutherrfordd (Founder) | Flags: /O2 /Ot /Oy /G6 /Gd /GR /EHsc /Zp4
 // What it does: Constructor of NISCharacterVisibilityAction: base fight action, then keeps and takes hold of the object given at +0x08.
 // ============================================================================
@@ -127623,7 +127623,7 @@ NISCharacterVisibilityAction::NISCharacterVisibilityAction(::Class_0058F220_Held
 }
 
 // ============================================================================
-// [VERIFIED] sub_0058F280 (0x0058F280, 93 B)
+// [VERIFIED] sub_0058F280 = NISCharacterVisibilityAction::~NISCharacterVisibilityAction (0x0058F280, 93 B)
 // By: RRutherrfordd (Founder) | Flags: /O2 /Ot /Oy /G6 /Gd /GR /EHsc /Zp4
 // What it does: Destructor of NISCharacterVisibilityAction: releases the object at +0x08 (virtual function 1), clears the pointer, then the destructor of its base FightAction.
 // ============================================================================
@@ -127666,7 +127666,7 @@ NISCharacterVisibilityAction::~NISCharacterVisibilityAction()
 }
 
 // ============================================================================
-// [VERIFIED] sub_0058F370 (0x0058F370, 84 B)
+// [VERIFIED] sub_0058F370 = NISWeaponAttachAction::NISWeaponAttachAction (0x0058F370, 84 B)
 // By: RRutherrfordd (Founder) | Flags: /O2 /Ot /Oy /G6 /Gd /GR /EHsc /Zp4
 // What it does: Constructor of NISWeaponAttachAction: base fight action, then keeps and takes hold of the object given at +0x08.
 // ============================================================================
@@ -127710,7 +127710,7 @@ NISWeaponAttachAction::NISWeaponAttachAction(::Class_0058F370_Held* object, int 
 }
 
 // ============================================================================
-// [VERIFIED] sub_0058F5D0 (0x0058F5D0, 93 B)
+// [VERIFIED] sub_0058F5D0 = NISWeaponFireAction::~NISWeaponFireAction (0x0058F5D0, 93 B)
 // By: RRutherrfordd (Founder) | Flags: /O2 /Ot /Oy /G6 /Gd /GR /EHsc /Zp4
 // What it does: Destructor of NISWeaponFireAction: releases the object at +0x08 (virtual function 1), clears the pointer, then the destructor of its base FightAction.
 // ============================================================================
@@ -127753,7 +127753,7 @@ NISWeaponFireAction::~NISWeaponFireAction()
 }
 
 // ============================================================================
-// [VERIFIED] sub_0058F740 (0x0058F740, 84 B)
+// [VERIFIED] sub_0058F740 = NISRenderableAction::NISRenderableAction (0x0058F740, 84 B)
 // By: RRutherrfordd (Founder) | Flags: /O2 /Ot /Oy /G6 /Gd /GR /EHsc /Zp4
 // What it does: Constructor of NISRenderableAction: base fight action, then keeps and takes hold of the object given at +0x08.
 // ============================================================================
@@ -127797,7 +127797,7 @@ NISRenderableAction::NISRenderableAction(::Class_0058F740_Held* object, int a2)
 }
 
 // ============================================================================
-// [VERIFIED] sub_0058F7A0 (0x0058F7A0, 93 B)
+// [VERIFIED] sub_0058F7A0 = NISRenderableAction::~NISRenderableAction (0x0058F7A0, 93 B)
 // By: RRutherrfordd (Founder) | Flags: /O2 /Ot /Oy /G6 /Gd /GR /EHsc /Zp4
 // What it does: Destructor of NISRenderableAction: releases the object at +0x08 (virtual function 1), clears the pointer, then the destructor of its base FightAction.
 // ============================================================================
@@ -127840,7 +127840,7 @@ NISRenderableAction::~NISRenderableAction()
 }
 
 // ============================================================================
-// [VERIFIED] sub_0058F930 (0x0058F930, 84 B)
+// [VERIFIED] sub_0058F930 = NISActivateVehicleAction::NISActivateVehicleAction (0x0058F930, 84 B)
 // By: RRutherrfordd (Founder) | Flags: /O2 /Ot /Oy /G6 /Gd /GR /EHsc /Zp4
 // What it does: Constructor of NISActivateVehicleAction: base fight action, then keeps and takes hold of the object given at +0x08.
 // ============================================================================
@@ -127884,7 +127884,7 @@ NISActivateVehicleAction::NISActivateVehicleAction(::Class_0058F930_Held* object
 }
 
 // ============================================================================
-// [VERIFIED] sub_0058F990 (0x0058F990, 93 B)
+// [VERIFIED] sub_0058F990 = NISActivateVehicleAction::~NISActivateVehicleAction (0x0058F990, 93 B)
 // By: RRutherrfordd (Founder) | Flags: /O2 /Ot /Oy /G6 /Gd /GR /EHsc /Zp4
 // What it does: Destructor of NISActivateVehicleAction: releases the object at +0x08 (virtual function 1), clears the pointer, then the destructor of its base FightAction.
 // ============================================================================
@@ -127954,7 +127954,7 @@ extern "C" int __fastcall sub_0058F9F0(char* value, int unused)
 }
 
 // ============================================================================
-// [VERIFIED] sub_0058FA30 (0x0058FA30, 84 B)
+// [VERIFIED] sub_0058FA30 = NISObjectPositionAction::NISObjectPositionAction (0x0058FA30, 84 B)
 // By: RRutherrfordd (Founder) | Flags: /O2 /Ot /Oy /G6 /Gd /GR /EHsc /Zp4
 // What it does: Constructor of NISObjectPositionAction: base fight action, then keeps and takes hold of the object given at +0x08.
 // ============================================================================
@@ -127998,7 +127998,7 @@ NISObjectPositionAction::NISObjectPositionAction(::Class_0058FA30_Held* object, 
 }
 
 // ============================================================================
-// [VERIFIED] sub_0058FA90 (0x0058FA90, 93 B)
+// [VERIFIED] sub_0058FA90 = NISObjectPositionAction::~NISObjectPositionAction (0x0058FA90, 93 B)
 // By: RRutherrfordd (Founder) | Flags: /O2 /Ot /Oy /G6 /Gd /GR /EHsc /Zp4
 // What it does: Destructor of NISObjectPositionAction: releases the object at +0x08 (virtual function 1), clears the pointer, then the destructor of its base FightAction.
 // ============================================================================
@@ -128096,7 +128096,7 @@ void __cdecl sub_0058FD80(void)
 }
 
 // ============================================================================
-// [VERIFIED] sub_005901D0 (0x005901D0, 93 B)
+// [VERIFIED] sub_005901D0 = NISDriveWorldStreamerAction::~NISDriveWorldStreamerAction (0x005901D0, 93 B)
 // By: RRutherrfordd (Founder) | Flags: /O2 /Ot /Oy /G6 /Gd /GR /EHsc /Zp4
 // What it does: Destructor of NISDriveWorldStreamerAction: releases the object at +0x08 (virtual function 1), clears the pointer, then the destructor of its base FightAction.
 // ============================================================================
@@ -128139,7 +128139,7 @@ NISDriveWorldStreamerAction::~NISDriveWorldStreamerAction()
 }
 
 // ============================================================================
-// [VERIFIED] sub_005913D0 (0x005913D0, 93 B)
+// [VERIFIED] sub_005913D0 = NISScriptFunctionCallAction::~NISScriptFunctionCallAction (0x005913D0, 93 B)
 // By: RRutherrfordd (Founder) | Flags: /O2 /Ot /Oy /G6 /Gd /GR /EHsc /Zp4
 // What it does: Destructor of NISScriptFunctionCallAction: releases the object at +0x08 (virtual function 1), clears the pointer, then the destructor of its base FightAction.
 // ============================================================================
@@ -128182,7 +128182,7 @@ NISScriptFunctionCallAction::~NISScriptFunctionCallAction()
 }
 
 // ============================================================================
-// [VERIFIED] sub_005915C0 (0x005915C0, 93 B)
+// [VERIFIED] sub_005915C0 = NISSwapModelAction::~NISSwapModelAction (0x005915C0, 93 B)
 // By: RRutherrfordd (Founder) | Flags: /O2 /Ot /Oy /G6 /Gd /GR /EHsc /Zp4
 // What it does: Destructor of NISSwapModelAction: releases the object at +0x08 (virtual function 1), clears the pointer, then the destructor of its base FightAction.
 // ============================================================================
@@ -128255,7 +128255,7 @@ Class_00593340* Class_00593340::sub_00593340()
 }
 
 // ============================================================================
-// [VERIFIED] sub_00593360 (0x00593360, 11 B)
+// [VERIFIED] sub_00593360 = DamageJointCondition::~DamageJointCondition (0x00593360, 11 B)
 // By: RRutherrfordd (Founder) | Flags: /O2 /Ot /Oy /G6 /Gd /GR /EHsc /Zp4
 // ============================================================================
 // Same machine code as sub_000217F0 (0x000217F0), which was matched first;
@@ -128308,7 +128308,7 @@ Class_00593390* Class_00593390::sub_00593390()
 }
 
 // ============================================================================
-// [VERIFIED] sub_005933B0 (0x005933B0, 11 B)
+// [VERIFIED] sub_005933B0 = IsMainCharacterCondition::~IsMainCharacterCondition (0x005933B0, 11 B)
 // By: RRutherrfordd (Founder) | Flags: /O2 /Ot /Oy /G6 /Gd /GR /EHsc /Zp4
 // ============================================================================
 // Same machine code as sub_000217F0 (0x000217F0), which was matched first;
@@ -128361,7 +128361,7 @@ Class_005933C0* Class_005933C0::sub_005933C0()
 }
 
 // ============================================================================
-// [VERIFIED] sub_005933E0 (0x005933E0, 11 B)
+// [VERIFIED] sub_005933E0 = IsFemaleCharacterCondition::~IsFemaleCharacterCondition (0x005933E0, 11 B)
 // By: RRutherrfordd (Founder) | Flags: /O2 /Ot /Oy /G6 /Gd /GR /EHsc /Zp4
 // ============================================================================
 // Same machine code as sub_000217F0 (0x000217F0), which was matched first;
@@ -128417,7 +128417,7 @@ Class_005933F0* Class_005933F0::sub_005933F0()
 }
 
 // ============================================================================
-// [VERIFIED] sub_00593410 (0x00593410, 11 B)
+// [VERIFIED] sub_00593410 = WeaponCondition::~WeaponCondition (0x00593410, 11 B)
 // By: RRutherrfordd (Founder) | Flags: /O2 /Ot /Oy /G6 /Gd /GR /EHsc /Zp4
 // ============================================================================
 // Same machine code as sub_000217F0 (0x000217F0), which was matched first;
@@ -128473,7 +128473,7 @@ Class_00593440* Class_00593440::sub_00593440()
 }
 
 // ============================================================================
-// [VERIFIED] sub_00593460 (0x00593460, 11 B)
+// [VERIFIED] sub_00593460 = DamageWeaponCondition::~DamageWeaponCondition (0x00593460, 11 B)
 // By: RRutherrfordd (Founder) | Flags: /O2 /Ot /Oy /G6 /Gd /GR /EHsc /Zp4
 // ============================================================================
 // Same machine code as sub_000217F0 (0x000217F0), which was matched first;
@@ -128499,7 +128499,7 @@ void Class_00593460::sub_00593460()
 }
 
 // ============================================================================
-// [VERIFIED] sub_005934F0 (0x005934F0, 82 B)
+// [VERIFIED] sub_005934F0 = CheckCameraCondition::~CheckCameraCondition (0x005934F0, 82 B)
 // By: RRutherrfordd (Founder) | Flags: /O2 /Ot /Oy /G6 /Gd /GR /EHsc /Zp4
 // What it does: Destructor of CheckCameraCondition: runs the destructor of the member at +0x10 (0x005E1BB0), then that of its base Condition.
 // ============================================================================
@@ -128536,7 +128536,7 @@ CheckCameraCondition::~CheckCameraCondition()
 }
 
 // ============================================================================
-// [VERIFIED] sub_00593570 (0x00593570, 46 B)
+// [VERIFIED] sub_00593570 = fight::ParamEnumConstList<DamageJointCondition>::ParamEnumConstList (0x00593570, 46 B)
 // By: RRutherrfordd (Founder) | Flags: /O2 /Ot /Oy /G6 /Gd /GR /EHsc /Zp4
 // What it does: Sets up one settable value of a DamageJointCondition for the fight system's data: the common part from the first value given, then its own.
 // ============================================================================
@@ -128577,7 +128577,7 @@ template <> fight::ParamEnumConstList<DamageJointCondition >::ParamEnumConstList
 }
 
 // ============================================================================
-// [VERIFIED] sub_005935A0 (0x005935A0, 46 B)
+// [VERIFIED] sub_005935A0 = fight::ParamEnumConstList<WeaponCondition>::ParamEnumConstList (0x005935A0, 46 B)
 // By: RRutherrfordd (Founder) | Flags: /O2 /Ot /Oy /G6 /Gd /GR /EHsc /Zp4
 // What it does: Sets up one settable value of a WeaponCondition for the fight system's data: the common part from the first value given, then its own.
 // ============================================================================
@@ -128618,7 +128618,7 @@ template <> fight::ParamEnumConstList<WeaponCondition >::ParamEnumConstList(int 
 }
 
 // ============================================================================
-// [VERIFIED] sub_005935D0 (0x005935D0, 46 B)
+// [VERIFIED] sub_005935D0 = fight::ParamEnumConstList<DamageWeaponCondition>::ParamEnumConstList (0x005935D0, 46 B)
 // By: RRutherrfordd (Founder) | Flags: /O2 /Ot /Oy /G6 /Gd /GR /EHsc /Zp4
 // What it does: Sets up one settable value of a DamageWeaponCondition for the fight system's data: the common part from the first value given, then its own.
 // ============================================================================
@@ -128659,7 +128659,7 @@ template <> fight::ParamEnumConstList<DamageWeaponCondition >::ParamEnumConstLis
 }
 
 // ============================================================================
-// [VERIFIED] sub_00593620 (0x00593620, 32 B)
+// [VERIFIED] sub_00593620 = fight::ParamString<CheckCameraCondition>::ParamString (0x00593620, 32 B)
 // By: RRutherrfordd (Founder) | Flags: /O2 /Ot /Oy /G6 /Gd /GR /EHsc /Zp4
 // What it does: Sets up one settable value of a CheckCameraCondition for the fight system's data: the common part from the first value given, then its own.
 // ============================================================================
@@ -128696,7 +128696,7 @@ template <> fight::ParamString<CheckCameraCondition >::ParamString(int a1, int a
 }
 
 // ============================================================================
-// [VERIFIED] sub_00593C90 (0x00593C90, 11 B)
+// [VERIFIED] sub_00593C90 = GameFightContext::~GameFightContext (0x00593C90, 11 B)
 // By: RRutherrfordd (Founder) | Flags: /O2 /Ot /Oy /G6 /Gd /GR /EHsc /Zp4
 // ============================================================================
 // Same machine code as sub_000217F0 (0x000217F0), which was matched first;
@@ -128748,7 +128748,7 @@ void Class_00593CC0::sub_00593CC0()
 }
 
 // ============================================================================
-// [VERIFIED] sub_00593DA0 (0x00593DA0, 86 B)
+// [VERIFIED] sub_00593DA0 = fight::ConditionFactoryTemplate<DamageJointCondition>::ConditionFactoryTemplate (0x00593DA0, 86 B)
 // By: RRutherrfordd (Founder) | Flags: /O2 /Ot /Oy /G6 /Gd /GR /EHsc /Zp4
 // What it does: Constructor of fight::ConditionFactoryTemplate<DamageJointCondition >: builds the base entity, sets its name and calls the empty function 0x005E1BB0.
 // ============================================================================
@@ -128807,7 +128807,7 @@ template <> fight::ConditionFactoryTemplate<DamageJointCondition >::ConditionFac
 }
 
 // ============================================================================
-// [VERIFIED] sub_00593E20 (0x00593E20, 79 B)
+// [VERIFIED] sub_00593E20 = fight::ConditionFactoryTemplate<DamageJointCondition>::~ConditionFactoryTemplate (0x00593E20, 79 B)
 // By: RRutherrfordd (Founder) | Flags: /O2 /Ot /Oy /G6 /Gd /GR /EHsc /Zp4
 // What it does: Destructor of fight::ConditionFactoryTemplate<DamageJointCondition>: calls the empty function 0x005E1BB0, then its base fight::ConditionFactory's destructor.
 // ============================================================================
@@ -128846,7 +128846,7 @@ template <> fight::ConditionFactoryTemplate<DamageJointCondition>::~ConditionFac
 }
 
 // ============================================================================
-// [VERIFIED] sub_00593EE0 (0x00593EE0, 86 B)
+// [VERIFIED] sub_00593EE0 = fight::ConditionFactoryTemplate<AreFeetOnGround>::ConditionFactoryTemplate (0x00593EE0, 86 B)
 // By: RRutherrfordd (Founder) | Flags: /O2 /Ot /Oy /G6 /Gd /GR /EHsc /Zp4
 // What it does: Constructor of fight::ConditionFactoryTemplate<AreFeetOnGround >: builds the base entity, sets its name (0x006683C0) and calls the empty function 0x005E1BB0.
 // ============================================================================
@@ -128905,7 +128905,7 @@ template <> fight::ConditionFactoryTemplate<AreFeetOnGround >::ConditionFactoryT
 }
 
 // ============================================================================
-// [VERIFIED] sub_00593F60 (0x00593F60, 79 B)
+// [VERIFIED] sub_00593F60 = fight::ConditionFactoryTemplate<AreFeetOnGround>::~ConditionFactoryTemplate (0x00593F60, 79 B)
 // By: RRutherrfordd (Founder) | Flags: /O2 /Ot /Oy /G6 /Gd /GR /EHsc /Zp4
 // What it does: Destructor of fight::ConditionFactoryTemplate<AreFeetOnGround>: calls the empty function 0x005E1BB0, then the destructor of its base fight::ConditionFactory.
 // ============================================================================
@@ -128944,7 +128944,7 @@ template <> fight::ConditionFactoryTemplate<AreFeetOnGround>::~ConditionFactoryT
 }
 
 // ============================================================================
-// [VERIFIED] sub_00594020 (0x00594020, 86 B)
+// [VERIFIED] sub_00594020 = fight::ConditionFactoryTemplate<IsMainCharacterCondition>::ConditionFactoryTemplate (0x00594020, 86 B)
 // By: RRutherrfordd (Founder) | Flags: /O2 /Ot /Oy /G6 /Gd /GR /EHsc /Zp4
 // What it does: Constructor of fight::ConditionFactoryTemplate<IsMainCharacterCondition >: builds the base entity, sets its name and calls the empty function 0x005E1BB0.
 // ============================================================================
@@ -129003,7 +129003,7 @@ template <> fight::ConditionFactoryTemplate<IsMainCharacterCondition >::Conditio
 }
 
 // ============================================================================
-// [VERIFIED] sub_005940A0 (0x005940A0, 79 B)
+// [VERIFIED] sub_005940A0 = fight::ConditionFactoryTemplate<IsMainCharacterCondition>::~ConditionFactoryTemplate (0x005940A0, 79 B)
 // By: RRutherrfordd (Founder) | Flags: /O2 /Ot /Oy /G6 /Gd /GR /EHsc /Zp4
 // What it does: Destructor of fight::ConditionFactoryTemplate<IsMainCharacterCondition>: calls the empty function 0x005E1BB0, then its base's destructor.
 // ============================================================================
@@ -129042,7 +129042,7 @@ template <> fight::ConditionFactoryTemplate<IsMainCharacterCondition>::~Conditio
 }
 
 // ============================================================================
-// [VERIFIED] sub_00594160 (0x00594160, 86 B)
+// [VERIFIED] sub_00594160 = fight::ConditionFactoryTemplate<IsFemaleCharacterCondition>::ConditionFactoryTemplate (0x00594160, 86 B)
 // By: RRutherrfordd (Founder) | Flags: /O2 /Ot /Oy /G6 /Gd /GR /EHsc /Zp4
 // What it does: Constructor of fight::ConditionFactoryTemplate<IsFemaleCharacterCondition >: builds the base entity, sets its name and calls the empty function 0x005E1BB0.
 // ============================================================================
@@ -129101,7 +129101,7 @@ template <> fight::ConditionFactoryTemplate<IsFemaleCharacterCondition >::Condit
 }
 
 // ============================================================================
-// [VERIFIED] sub_005941E0 (0x005941E0, 79 B)
+// [VERIFIED] sub_005941E0 = fight::ConditionFactoryTemplate<IsFemaleCharacterCondition>::~ConditionFactoryTemplate (0x005941E0, 79 B)
 // By: RRutherrfordd (Founder) | Flags: /O2 /Ot /Oy /G6 /Gd /GR /EHsc /Zp4
 // What it does: Destructor of fight::ConditionFactoryTemplate<IsFemaleCharacterCondition>: calls the empty function 0x005E1BB0, then its base's destructor.
 // ============================================================================
@@ -129140,7 +129140,7 @@ template <> fight::ConditionFactoryTemplate<IsFemaleCharacterCondition>::~Condit
 }
 
 // ============================================================================
-// [VERIFIED] sub_005942A0 (0x005942A0, 86 B)
+// [VERIFIED] sub_005942A0 = fight::ConditionFactoryTemplate<WeaponCondition>::ConditionFactoryTemplate (0x005942A0, 86 B)
 // By: RRutherrfordd (Founder) | Flags: /O2 /Ot /Oy /G6 /Gd /GR /EHsc /Zp4
 // What it does: Constructor of fight::ConditionFactoryTemplate<WeaponCondition >: builds the base entity, sets its name (0x006683C0) and calls the empty function 0x005E1BB0.
 // ============================================================================
@@ -129199,7 +129199,7 @@ template <> fight::ConditionFactoryTemplate<WeaponCondition >::ConditionFactoryT
 }
 
 // ============================================================================
-// [VERIFIED] sub_00594320 (0x00594320, 79 B)
+// [VERIFIED] sub_00594320 = fight::ConditionFactoryTemplate<WeaponCondition>::~ConditionFactoryTemplate (0x00594320, 79 B)
 // By: RRutherrfordd (Founder) | Flags: /O2 /Ot /Oy /G6 /Gd /GR /EHsc /Zp4
 // What it does: Destructor of fight::ConditionFactoryTemplate<WeaponCondition>: calls the empty function 0x005E1BB0, then the destructor of its base fight::ConditionFactory.
 // ============================================================================
@@ -129238,7 +129238,7 @@ template <> fight::ConditionFactoryTemplate<WeaponCondition>::~ConditionFactoryT
 }
 
 // ============================================================================
-// [VERIFIED] sub_005943E0 (0x005943E0, 86 B)
+// [VERIFIED] sub_005943E0 = fight::ConditionFactoryTemplate<DamageWeaponCondition>::ConditionFactoryTemplate (0x005943E0, 86 B)
 // By: RRutherrfordd (Founder) | Flags: /O2 /Ot /Oy /G6 /Gd /GR /EHsc /Zp4
 // What it does: Constructor of fight::ConditionFactoryTemplate<DamageWeaponCondition >: builds the base entity, sets its name and calls the empty function 0x005E1BB0.
 // ============================================================================
@@ -129297,7 +129297,7 @@ template <> fight::ConditionFactoryTemplate<DamageWeaponCondition >::ConditionFa
 }
 
 // ============================================================================
-// [VERIFIED] sub_00594460 (0x00594460, 79 B)
+// [VERIFIED] sub_00594460 = fight::ConditionFactoryTemplate<DamageWeaponCondition>::~ConditionFactoryTemplate (0x00594460, 79 B)
 // By: RRutherrfordd (Founder) | Flags: /O2 /Ot /Oy /G6 /Gd /GR /EHsc /Zp4
 // What it does: Destructor of fight::ConditionFactoryTemplate<DamageWeaponCondition>: calls the empty function 0x005E1BB0, then its base fight::ConditionFactory's destructor.
 // ============================================================================
@@ -129336,7 +129336,7 @@ template <> fight::ConditionFactoryTemplate<DamageWeaponCondition>::~ConditionFa
 }
 
 // ============================================================================
-// [VERIFIED] sub_00594520 (0x00594520, 86 B)
+// [VERIFIED] sub_00594520 = fight::ConditionFactoryTemplate<CheckCameraCondition>::ConditionFactoryTemplate (0x00594520, 86 B)
 // By: RRutherrfordd (Founder) | Flags: /O2 /Ot /Oy /G6 /Gd /GR /EHsc /Zp4
 // What it does: Constructor of fight::ConditionFactoryTemplate<CheckCameraCondition >: builds the base entity, sets its name and calls the empty function 0x005E1BB0.
 // ============================================================================
@@ -129395,7 +129395,7 @@ template <> fight::ConditionFactoryTemplate<CheckCameraCondition >::ConditionFac
 }
 
 // ============================================================================
-// [VERIFIED] sub_005945A0 (0x005945A0, 79 B)
+// [VERIFIED] sub_005945A0 = fight::ConditionFactoryTemplate<CheckCameraCondition>::~ConditionFactoryTemplate (0x005945A0, 79 B)
 // By: RRutherrfordd (Founder) | Flags: /O2 /Ot /Oy /G6 /Gd /GR /EHsc /Zp4
 // What it does: Destructor of fight::ConditionFactoryTemplate<CheckCameraCondition>: calls the empty function 0x005E1BB0, then its base fight::ConditionFactory's destructor.
 // ============================================================================
@@ -129434,7 +129434,7 @@ template <> fight::ConditionFactoryTemplate<CheckCameraCondition>::~ConditionFac
 }
 
 // ============================================================================
-// [VERIFIED] sub_00594660 (0x00594660, 86 B)
+// [VERIFIED] sub_00594660 = fight::TrackFactoryTemplate<NISActivateVehicleTrack>::TrackFactoryTemplate (0x00594660, 86 B)
 // By: RRutherrfordd (Founder) | Flags: /O2 /Ot /Oy /G6 /Gd /GR /EHsc /Zp4
 // What it does: Constructor of fight::TrackFactoryTemplate<NISActivateVehicleTrack >: builds the base entity, sets its name (0x006683C0) and calls the function 0x0059B040.
 // ============================================================================
@@ -129493,7 +129493,7 @@ template <> fight::TrackFactoryTemplate<NISActivateVehicleTrack >::TrackFactoryT
 }
 
 // ============================================================================
-// [VERIFIED] sub_005946E0 (0x005946E0, 79 B)
+// [VERIFIED] sub_005946E0 = fight::TrackFactoryTemplate<NISActivateVehicleTrack>::~TrackFactoryTemplate (0x005946E0, 79 B)
 // By: RRutherrfordd (Founder) | Flags: /O2 /Ot /Oy /G6 /Gd /GR /EHsc /Zp4
 // What it does: Destructor of fight::TrackFactoryTemplate<NISActivateVehicleTrack>: calls the function 0x00598580, then the destructor of its base fight::TrackFactory.
 // ============================================================================
@@ -129532,7 +129532,7 @@ template <> fight::TrackFactoryTemplate<NISActivateVehicleTrack>::~TrackFactoryT
 }
 
 // ============================================================================
-// [VERIFIED] sub_005947A0 (0x005947A0, 86 B)
+// [VERIFIED] sub_005947A0 = fight::TrackFactoryTemplate<NISCameraAnimationTrack>::TrackFactoryTemplate (0x005947A0, 86 B)
 // By: RRutherrfordd (Founder) | Flags: /O2 /Ot /Oy /G6 /Gd /GR /EHsc /Zp4
 // What it does: Constructor of fight::TrackFactoryTemplate<NISCameraAnimationTrack >: builds the base entity, sets its name (0x006683C0) and calls the function 0x0059B5B0.
 // ============================================================================
@@ -129591,7 +129591,7 @@ template <> fight::TrackFactoryTemplate<NISCameraAnimationTrack >::TrackFactoryT
 }
 
 // ============================================================================
-// [VERIFIED] sub_00594820 (0x00594820, 79 B)
+// [VERIFIED] sub_00594820 = fight::TrackFactoryTemplate<NISCameraAnimationTrack>::~TrackFactoryTemplate (0x00594820, 79 B)
 // By: RRutherrfordd (Founder) | Flags: /O2 /Ot /Oy /G6 /Gd /GR /EHsc /Zp4
 // What it does: Destructor of fight::TrackFactoryTemplate<NISCameraAnimationTrack>: calls the function 0x00598C80, then the destructor of its base fight::TrackFactory.
 // ============================================================================
@@ -129630,7 +129630,7 @@ template <> fight::TrackFactoryTemplate<NISCameraAnimationTrack>::~TrackFactoryT
 }
 
 // ============================================================================
-// [VERIFIED] sub_005948E0 (0x005948E0, 86 B)
+// [VERIFIED] sub_005948E0 = fight::TrackFactoryTemplate<NISCharacterAttachTrack>::TrackFactoryTemplate (0x005948E0, 86 B)
 // By: RRutherrfordd (Founder) | Flags: /O2 /Ot /Oy /G6 /Gd /GR /EHsc /Zp4
 // What it does: Constructor of fight::TrackFactoryTemplate<NISCharacterAttachTrack >: builds the base entity, sets its name (0x006683C0) and calls the function 0x0059A6C0.
 // ============================================================================
@@ -129689,7 +129689,7 @@ template <> fight::TrackFactoryTemplate<NISCharacterAttachTrack >::TrackFactoryT
 }
 
 // ============================================================================
-// [VERIFIED] sub_00594960 (0x00594960, 79 B)
+// [VERIFIED] sub_00594960 = fight::TrackFactoryTemplate<NISCharacterAttachTrack>::~TrackFactoryTemplate (0x00594960, 79 B)
 // By: RRutherrfordd (Founder) | Flags: /O2 /Ot /Oy /G6 /Gd /GR /EHsc /Zp4
 // What it does: Destructor of fight::TrackFactoryTemplate<NISCharacterAttachTrack>: calls the function 0x00597B00, then the destructor of its base fight::TrackFactory.
 // ============================================================================
@@ -129728,7 +129728,7 @@ template <> fight::TrackFactoryTemplate<NISCharacterAttachTrack>::~TrackFactoryT
 }
 
 // ============================================================================
-// [VERIFIED] sub_00594A20 (0x00594A20, 86 B)
+// [VERIFIED] sub_00594A20 = fight::TrackFactoryTemplate<NISCharacterAnimationTrack>::TrackFactoryTemplate (0x00594A20, 86 B)
 // By: RRutherrfordd (Founder) | Flags: /O2 /Ot /Oy /G6 /Gd /GR /EHsc /Zp4
 // What it does: Constructor of fight::TrackFactoryTemplate<NISCharacterAnimationTrack >: builds the base entity, sets its name (0x006683C0) and calls the function 0x0059B2D0.
 // ============================================================================
@@ -129787,7 +129787,7 @@ template <> fight::TrackFactoryTemplate<NISCharacterAnimationTrack >::TrackFacto
 }
 
 // ============================================================================
-// [VERIFIED] sub_00594AA0 (0x00594AA0, 79 B)
+// [VERIFIED] sub_00594AA0 = fight::TrackFactoryTemplate<NISCharacterAnimationTrack>::~TrackFactoryTemplate (0x00594AA0, 79 B)
 // By: RRutherrfordd (Founder) | Flags: /O2 /Ot /Oy /G6 /Gd /GR /EHsc /Zp4
 // What it does: Destructor of fight::TrackFactoryTemplate<NISCharacterAnimationTrack>: calls the function 0x005987C0, then the destructor of its base fight::TrackFactory.
 // ============================================================================
@@ -129826,7 +129826,7 @@ template <> fight::TrackFactoryTemplate<NISCharacterAnimationTrack>::~TrackFacto
 }
 
 // ============================================================================
-// [VERIFIED] sub_00594B60 (0x00594B60, 86 B)
+// [VERIFIED] sub_00594B60 = fight::TrackFactoryTemplate<NISCharacterDamageTrack>::TrackFactoryTemplate (0x00594B60, 86 B)
 // By: RRutherrfordd (Founder) | Flags: /O2 /Ot /Oy /G6 /Gd /GR /EHsc /Zp4
 // What it does: Constructor of fight::TrackFactoryTemplate<NISCharacterDamageTrack >: builds the base entity, sets its name (0x006683C0) and calls the function 0x0059A290.
 // ============================================================================
@@ -129885,7 +129885,7 @@ template <> fight::TrackFactoryTemplate<NISCharacterDamageTrack >::TrackFactoryT
 }
 
 // ============================================================================
-// [VERIFIED] sub_00594BE0 (0x00594BE0, 79 B)
+// [VERIFIED] sub_00594BE0 = fight::TrackFactoryTemplate<NISCharacterDamageTrack>::~TrackFactoryTemplate (0x00594BE0, 79 B)
 // By: RRutherrfordd (Founder) | Flags: /O2 /Ot /Oy /G6 /Gd /GR /EHsc /Zp4
 // What it does: Destructor of fight::TrackFactoryTemplate<NISCharacterDamageTrack>: calls the function 0x005976C0, then the destructor of its base fight::TrackFactory.
 // ============================================================================
@@ -129924,7 +129924,7 @@ template <> fight::TrackFactoryTemplate<NISCharacterDamageTrack>::~TrackFactoryT
 }
 
 // ============================================================================
-// [VERIFIED] sub_00594CA0 (0x00594CA0, 86 B)
+// [VERIFIED] sub_00594CA0 = fight::TrackFactoryTemplate<NISCharacterEffectTrack>::TrackFactoryTemplate (0x00594CA0, 86 B)
 // By: RRutherrfordd (Founder) | Flags: /O2 /Ot /Oy /G6 /Gd /GR /EHsc /Zp4
 // What it does: Constructor of fight::TrackFactoryTemplate<NISCharacterEffectTrack >: builds the base entity, sets its name (0x006683C0) and calls the function 0x0059A510.
 // ============================================================================
@@ -129983,7 +129983,7 @@ template <> fight::TrackFactoryTemplate<NISCharacterEffectTrack >::TrackFactoryT
 }
 
 // ============================================================================
-// [VERIFIED] sub_00594D20 (0x00594D20, 79 B)
+// [VERIFIED] sub_00594D20 = fight::TrackFactoryTemplate<NISCharacterEffectTrack>::~TrackFactoryTemplate (0x00594D20, 79 B)
 // By: RRutherrfordd (Founder) | Flags: /O2 /Ot /Oy /G6 /Gd /GR /EHsc /Zp4
 // What it does: Destructor of fight::TrackFactoryTemplate<NISCharacterEffectTrack>: calls the function 0x005979B0, then the destructor of its base fight::TrackFactory.
 // ============================================================================
@@ -130022,7 +130022,7 @@ template <> fight::TrackFactoryTemplate<NISCharacterEffectTrack>::~TrackFactoryT
 }
 
 // ============================================================================
-// [VERIFIED] sub_00594DE0 (0x00594DE0, 86 B)
+// [VERIFIED] sub_00594DE0 = fight::TrackFactoryTemplate<NISCharacterPositionTrack>::TrackFactoryTemplate (0x00594DE0, 86 B)
 // By: RRutherrfordd (Founder) | Flags: /O2 /Ot /Oy /G6 /Gd /GR /EHsc /Zp4
 // What it does: Constructor of fight::TrackFactoryTemplate<NISCharacterPositionTrack >: builds the base entity, sets its name (0x006683C0) and calls the function 0x0059B790.
 // ============================================================================
@@ -130081,7 +130081,7 @@ template <> fight::TrackFactoryTemplate<NISCharacterPositionTrack >::TrackFactor
 }
 
 // ============================================================================
-// [VERIFIED] sub_00594E60 (0x00594E60, 79 B)
+// [VERIFIED] sub_00594E60 = fight::TrackFactoryTemplate<NISCharacterPositionTrack>::~TrackFactoryTemplate (0x00594E60, 79 B)
 // By: RRutherrfordd (Founder) | Flags: /O2 /Ot /Oy /G6 /Gd /GR /EHsc /Zp4
 // What it does: Destructor of fight::TrackFactoryTemplate<NISCharacterPositionTrack>: calls the function 0x00598F40, then the destructor of its base fight::TrackFactory.
 // ============================================================================
@@ -130120,7 +130120,7 @@ template <> fight::TrackFactoryTemplate<NISCharacterPositionTrack>::~TrackFactor
 }
 
 // ============================================================================
-// [VERIFIED] sub_00594F20 (0x00594F20, 86 B)
+// [VERIFIED] sub_00594F20 = fight::TrackFactoryTemplate<NISHoldCameraPositionTrack>::TrackFactoryTemplate (0x00594F20, 86 B)
 // By: RRutherrfordd (Founder) | Flags: /O2 /Ot /Oy /G6 /Gd /GR /EHsc /Zp4
 // What it does: Constructor of fight::TrackFactoryTemplate<NISHoldCameraPositionTrack >: builds the base entity, sets its name (0x006683C0) and calls the function 0x00599F10.
 // ============================================================================
@@ -130179,7 +130179,7 @@ template <> fight::TrackFactoryTemplate<NISHoldCameraPositionTrack >::TrackFacto
 }
 
 // ============================================================================
-// [VERIFIED] sub_00594FA0 (0x00594FA0, 79 B)
+// [VERIFIED] sub_00594FA0 = fight::TrackFactoryTemplate<NISHoldCameraPositionTrack>::~TrackFactoryTemplate (0x00594FA0, 79 B)
 // By: RRutherrfordd (Founder) | Flags: /O2 /Ot /Oy /G6 /Gd /GR /EHsc /Zp4
 // What it does: Destructor of fight::TrackFactoryTemplate<NISHoldCameraPositionTrack>: calls the function 0x005990A0, then the destructor of its base fight::TrackFactory.
 // ============================================================================
@@ -130218,7 +130218,7 @@ template <> fight::TrackFactoryTemplate<NISHoldCameraPositionTrack>::~TrackFacto
 }
 
 // ============================================================================
-// [VERIFIED] sub_00595060 (0x00595060, 86 B)
+// [VERIFIED] sub_00595060 = fight::TrackFactoryTemplate<NISCharacterVisibilityTrack>::TrackFactoryTemplate (0x00595060, 86 B)
 // By: RRutherrfordd (Founder) | Flags: /O2 /Ot /Oy /G6 /Gd /GR /EHsc /Zp4
 // What it does: Constructor of fight::TrackFactoryTemplate<NISCharacterVisibilityTrack >: builds the base entity, sets its name (0x006683C0) and calls the function 0x0059AA00.
 // ============================================================================
@@ -130277,7 +130277,7 @@ template <> fight::TrackFactoryTemplate<NISCharacterVisibilityTrack >::TrackFact
 }
 
 // ============================================================================
-// [VERIFIED] sub_005950E0 (0x005950E0, 79 B)
+// [VERIFIED] sub_005950E0 = fight::TrackFactoryTemplate<NISCharacterVisibilityTrack>::~TrackFactoryTemplate (0x005950E0, 79 B)
 // By: RRutherrfordd (Founder) | Flags: /O2 /Ot /Oy /G6 /Gd /GR /EHsc /Zp4
 // What it does: Destructor of fight::TrackFactoryTemplate<NISCharacterVisibilityTrack>: calls the function 0x00597E70, then the destructor of its base fight::TrackFactory.
 // ============================================================================
@@ -130316,7 +130316,7 @@ template <> fight::TrackFactoryTemplate<NISCharacterVisibilityTrack>::~TrackFact
 }
 
 // ============================================================================
-// [VERIFIED] sub_005951A0 (0x005951A0, 86 B)
+// [VERIFIED] sub_005951A0 = fight::TrackFactoryTemplate<NISDeleteCharacterTrack>::TrackFactoryTemplate (0x005951A0, 86 B)
 // By: RRutherrfordd (Founder) | Flags: /O2 /Ot /Oy /G6 /Gd /GR /EHsc /Zp4
 // What it does: Constructor of fight::TrackFactoryTemplate<NISDeleteCharacterTrack >: builds the base entity, sets its name (0x006683C0) and calls the function 0x0059B650.
 // ============================================================================
@@ -130375,7 +130375,7 @@ template <> fight::TrackFactoryTemplate<NISDeleteCharacterTrack >::TrackFactoryT
 }
 
 // ============================================================================
-// [VERIFIED] sub_00595220 (0x00595220, 79 B)
+// [VERIFIED] sub_00595220 = fight::TrackFactoryTemplate<NISDeleteCharacterTrack>::~TrackFactoryTemplate (0x00595220, 79 B)
 // By: RRutherrfordd (Founder) | Flags: /O2 /Ot /Oy /G6 /Gd /GR /EHsc /Zp4
 // What it does: Destructor of fight::TrackFactoryTemplate<NISDeleteCharacterTrack>: calls the function 0x00598D60, then the destructor of its base fight::TrackFactory.
 // ============================================================================
@@ -130414,7 +130414,7 @@ template <> fight::TrackFactoryTemplate<NISDeleteCharacterTrack>::~TrackFactoryT
 }
 
 // ============================================================================
-// [VERIFIED] sub_005952E0 (0x005952E0, 86 B)
+// [VERIFIED] sub_005952E0 = fight::TrackFactoryTemplate<NISDeleteScriptObjectTrack>::TrackFactoryTemplate (0x005952E0, 86 B)
 // By: RRutherrfordd (Founder) | Flags: /O2 /Ot /Oy /G6 /Gd /GR /EHsc /Zp4
 // What it does: Constructor of fight::TrackFactoryTemplate<NISDeleteScriptObjectTrack >: builds the base entity, sets its name (0x006683C0) and calls the function 0x0059B6F0.
 // ============================================================================
@@ -130473,7 +130473,7 @@ template <> fight::TrackFactoryTemplate<NISDeleteScriptObjectTrack >::TrackFacto
 }
 
 // ============================================================================
-// [VERIFIED] sub_00595360 (0x00595360, 79 B)
+// [VERIFIED] sub_00595360 = fight::TrackFactoryTemplate<NISDeleteScriptObjectTrack>::~TrackFactoryTemplate (0x00595360, 79 B)
 // By: RRutherrfordd (Founder) | Flags: /O2 /Ot /Oy /G6 /Gd /GR /EHsc /Zp4
 // What it does: Destructor of fight::TrackFactoryTemplate<NISDeleteScriptObjectTrack>: calls the function 0x00598E60, then the destructor of its base fight::TrackFactory.
 // ============================================================================
@@ -130512,7 +130512,7 @@ template <> fight::TrackFactoryTemplate<NISDeleteScriptObjectTrack>::~TrackFacto
 }
 
 // ============================================================================
-// [VERIFIED] sub_00595420 (0x00595420, 86 B)
+// [VERIFIED] sub_00595420 = fight::TrackFactoryTemplate<NISDriveWorldStreamerTrack>::TrackFactoryTemplate (0x00595420, 86 B)
 // By: RRutherrfordd (Founder) | Flags: /O2 /Ot /Oy /G6 /Gd /GR /EHsc /Zp4
 // What it does: Constructor of fight::TrackFactoryTemplate<NISDriveWorldStreamerTrack >: builds the base entity, sets its name (0x006683C0) and calls the function 0x0059A1F0.
 // ============================================================================
@@ -130571,7 +130571,7 @@ template <> fight::TrackFactoryTemplate<NISDriveWorldStreamerTrack >::TrackFacto
 }
 
 // ============================================================================
-// [VERIFIED] sub_005954A0 (0x005954A0, 79 B)
+// [VERIFIED] sub_005954A0 = fight::TrackFactoryTemplate<NISDriveWorldStreamerTrack>::~TrackFactoryTemplate (0x005954A0, 79 B)
 // By: RRutherrfordd (Founder) | Flags: /O2 /Ot /Oy /G6 /Gd /GR /EHsc /Zp4
 // What it does: Destructor of fight::TrackFactoryTemplate<NISDriveWorldStreamerTrack>: calls the function 0x005993A0, then the destructor of its base fight::TrackFactory.
 // ============================================================================
@@ -130610,7 +130610,7 @@ template <> fight::TrackFactoryTemplate<NISDriveWorldStreamerTrack>::~TrackFacto
 }
 
 // ============================================================================
-// [VERIFIED] sub_00595560 (0x00595560, 86 B)
+// [VERIFIED] sub_00595560 = fight::TrackFactoryTemplate<NISExpAnimationTrack>::TrackFactoryTemplate (0x00595560, 86 B)
 // By: RRutherrfordd (Founder) | Flags: /O2 /Ot /Oy /G6 /Gd /GR /EHsc /Zp4
 // What it does: Constructor of fight::TrackFactoryTemplate<NISExpAnimationTrack >: builds the base entity, sets its name (0x006683C0) and calls the function 0x0059B490.
 // ============================================================================
@@ -130669,7 +130669,7 @@ template <> fight::TrackFactoryTemplate<NISExpAnimationTrack >::TrackFactoryTemp
 }
 
 // ============================================================================
-// [VERIFIED] sub_005955E0 (0x005955E0, 79 B)
+// [VERIFIED] sub_005955E0 = fight::TrackFactoryTemplate<NISExpAnimationTrack>::~TrackFactoryTemplate (0x005955E0, 79 B)
 // By: RRutherrfordd (Founder) | Flags: /O2 /Ot /Oy /G6 /Gd /GR /EHsc /Zp4
 // What it does: Destructor of fight::TrackFactoryTemplate<NISExpAnimationTrack>: calls the function 0x00598A30, then the destructor of its base fight::TrackFactory.
 // ============================================================================
@@ -130708,7 +130708,7 @@ template <> fight::TrackFactoryTemplate<NISExpAnimationTrack>::~TrackFactoryTemp
 }
 
 // ============================================================================
-// [VERIFIED] sub_005956A0 (0x005956A0, 86 B)
+// [VERIFIED] sub_005956A0 = fight::TrackFactoryTemplate<NISFadeTrack>::TrackFactoryTemplate (0x005956A0, 86 B)
 // By: RRutherrfordd (Founder) | Flags: /O2 /Ot /Oy /G6 /Gd /GR /EHsc /Zp4
 // What it does: Constructor of fight::TrackFactoryTemplate<NISFadeTrack >: builds the base entity, sets its name (0x006683C0) and calls the function 0x00599A70.
 // ============================================================================
@@ -130767,7 +130767,7 @@ template <> fight::TrackFactoryTemplate<NISFadeTrack >::TrackFactoryTemplate(con
 }
 
 // ============================================================================
-// [VERIFIED] sub_00595720 (0x00595720, 79 B)
+// [VERIFIED] sub_00595720 = fight::TrackFactoryTemplate<NISFadeTrack>::~TrackFactoryTemplate (0x00595720, 79 B)
 // By: RRutherrfordd (Founder) | Flags: /O2 /Ot /Oy /G6 /Gd /GR /EHsc /Zp4
 // What it does: Destructor of fight::TrackFactoryTemplate<NISFadeTrack>: calls the function 0x00597910, then the destructor of its base fight::TrackFactory.
 // ============================================================================
@@ -130806,7 +130806,7 @@ template <> fight::TrackFactoryTemplate<NISFadeTrack>::~TrackFactoryTemplate()
 }
 
 // ============================================================================
-// [VERIFIED] sub_005957E0 (0x005957E0, 86 B)
+// [VERIFIED] sub_005957E0 = fight::TrackFactoryTemplate<NISObjectPositionTrack>::TrackFactoryTemplate (0x005957E0, 86 B)
 // By: RRutherrfordd (Founder) | Flags: /O2 /Ot /Oy /G6 /Gd /GR /EHsc /Zp4
 // What it does: Constructor of fight::TrackFactoryTemplate<NISObjectPositionTrack >: builds the base entity, sets its name (0x006683C0) and calls the function 0x0059B170.
 // ============================================================================
@@ -130865,7 +130865,7 @@ template <> fight::TrackFactoryTemplate<NISObjectPositionTrack >::TrackFactoryTe
 }
 
 // ============================================================================
-// [VERIFIED] sub_00595860 (0x00595860, 79 B)
+// [VERIFIED] sub_00595860 = fight::TrackFactoryTemplate<NISObjectPositionTrack>::~TrackFactoryTemplate (0x00595860, 79 B)
 // By: RRutherrfordd (Founder) | Flags: /O2 /Ot /Oy /G6 /Gd /GR /EHsc /Zp4
 // What it does: Destructor of fight::TrackFactoryTemplate<NISObjectPositionTrack>: calls the function 0x005986A0, then the destructor of its base fight::TrackFactory.
 // ============================================================================
@@ -130904,7 +130904,7 @@ template <> fight::TrackFactoryTemplate<NISObjectPositionTrack>::~TrackFactoryTe
 }
 
 // ============================================================================
-// [VERIFIED] sub_00595920 (0x00595920, 86 B)
+// [VERIFIED] sub_00595920 = fight::TrackFactoryTemplate<NISRenderableAnimationTrack>::TrackFactoryTemplate (0x00595920, 86 B)
 // By: RRutherrfordd (Founder) | Flags: /O2 /Ot /Oy /G6 /Gd /GR /EHsc /Zp4
 // What it does: Constructor of fight::TrackFactoryTemplate<NISRenderableAnimationTrack >: builds the base entity, sets its name (0x006683C0) and calls the function 0x0059AE80.
 // ============================================================================
@@ -130963,7 +130963,7 @@ template <> fight::TrackFactoryTemplate<NISRenderableAnimationTrack >::TrackFact
 }
 
 // ============================================================================
-// [VERIFIED] sub_005959A0 (0x005959A0, 79 B)
+// [VERIFIED] sub_005959A0 = fight::TrackFactoryTemplate<NISRenderableAnimationTrack>::~TrackFactoryTemplate (0x005959A0, 79 B)
 // By: RRutherrfordd (Founder) | Flags: /O2 /Ot /Oy /G6 /Gd /GR /EHsc /Zp4
 // What it does: Destructor of fight::TrackFactoryTemplate<NISRenderableAnimationTrack>: calls the function 0x00598320, then the destructor of its base fight::TrackFactory.
 // ============================================================================
@@ -131002,7 +131002,7 @@ template <> fight::TrackFactoryTemplate<NISRenderableAnimationTrack>::~TrackFact
 }
 
 // ============================================================================
-// [VERIFIED] sub_00595A60 (0x00595A60, 86 B)
+// [VERIFIED] sub_00595A60 = fight::TrackFactoryTemplate<NISRenderableTrack>::TrackFactoryTemplate (0x00595A60, 86 B)
 // By: RRutherrfordd (Founder) | Flags: /O2 /Ot /Oy /G6 /Gd /GR /EHsc /Zp4
 // What it does: Constructor of fight::TrackFactoryTemplate<NISRenderableTrack >: builds the base entity, sets its name (0x006683C0) and calls the function 0x0059ADA0.
 // ============================================================================
@@ -131061,7 +131061,7 @@ template <> fight::TrackFactoryTemplate<NISRenderableTrack >::TrackFactoryTempla
 }
 
 // ============================================================================
-// [VERIFIED] sub_00595AE0 (0x00595AE0, 79 B)
+// [VERIFIED] sub_00595AE0 = fight::TrackFactoryTemplate<NISRenderableTrack>::~TrackFactoryTemplate (0x00595AE0, 79 B)
 // By: RRutherrfordd (Founder) | Flags: /O2 /Ot /Oy /G6 /Gd /GR /EHsc /Zp4
 // What it does: Destructor of fight::TrackFactoryTemplate<NISRenderableTrack>: calls the function 0x005981E0, then the destructor of its base fight::TrackFactory.
 // ============================================================================
@@ -131100,7 +131100,7 @@ template <> fight::TrackFactoryTemplate<NISRenderableTrack>::~TrackFactoryTempla
 }
 
 // ============================================================================
-// [VERIFIED] sub_00595BA0 (0x00595BA0, 86 B)
+// [VERIFIED] sub_00595BA0 = fight::TrackFactoryTemplate<NISResourceLoaderTrack>::TrackFactoryTemplate (0x00595BA0, 86 B)
 // By: RRutherrfordd (Founder) | Flags: /O2 /Ot /Oy /G6 /Gd /GR /EHsc /Zp4
 // What it does: Constructor of fight::TrackFactoryTemplate<NISResourceLoaderTrack >: builds the base entity, sets its name (0x006683C0) and calls the function 0x00599E30.
 // ============================================================================
@@ -131159,7 +131159,7 @@ template <> fight::TrackFactoryTemplate<NISResourceLoaderTrack >::TrackFactoryTe
 }
 
 // ============================================================================
-// [VERIFIED] sub_00595C20 (0x00595C20, 79 B)
+// [VERIFIED] sub_00595C20 = fight::TrackFactoryTemplate<NISResourceLoaderTrack>::~TrackFactoryTemplate (0x00595C20, 79 B)
 // By: RRutherrfordd (Founder) | Flags: /O2 /Ot /Oy /G6 /Gd /GR /EHsc /Zp4
 // What it does: Destructor of fight::TrackFactoryTemplate<NISResourceLoaderTrack>: calls the function 0x00598B80, then the destructor of its base fight::TrackFactory.
 // ============================================================================
@@ -131198,7 +131198,7 @@ template <> fight::TrackFactoryTemplate<NISResourceLoaderTrack>::~TrackFactoryTe
 }
 
 // ============================================================================
-// [VERIFIED] sub_00595CE0 (0x00595CE0, 86 B)
+// [VERIFIED] sub_00595CE0 = fight::TrackFactoryTemplate<NISScriptFunctionCallTrack>::TrackFactoryTemplate (0x00595CE0, 86 B)
 // By: RRutherrfordd (Founder) | Flags: /O2 /Ot /Oy /G6 /Gd /GR /EHsc /Zp4
 // What it does: Constructor of fight::TrackFactoryTemplate<NISScriptFunctionCallTrack >: builds the base entity, sets its name (0x006683C0) and calls the function 0x0059A030.
 // ============================================================================
@@ -131257,7 +131257,7 @@ template <> fight::TrackFactoryTemplate<NISScriptFunctionCallTrack >::TrackFacto
 }
 
 // ============================================================================
-// [VERIFIED] sub_00595D60 (0x00595D60, 79 B)
+// [VERIFIED] sub_00595D60 = fight::TrackFactoryTemplate<NISScriptFunctionCallTrack>::~TrackFactoryTemplate (0x00595D60, 79 B)
 // By: RRutherrfordd (Founder) | Flags: /O2 /Ot /Oy /G6 /Gd /GR /EHsc /Zp4
 // What it does: Destructor of fight::TrackFactoryTemplate<NISScriptFunctionCallTrack>: calls the function 0x00599110, then the destructor of its base fight::TrackFactory.
 // ============================================================================
@@ -131296,7 +131296,7 @@ template <> fight::TrackFactoryTemplate<NISScriptFunctionCallTrack>::~TrackFacto
 }
 
 // ============================================================================
-// [VERIFIED] sub_00595E20 (0x00595E20, 86 B)
+// [VERIFIED] sub_00595E20 = fight::TrackFactoryTemplate<NISSequenceBranchTrack>::TrackFactoryTemplate (0x00595E20, 86 B)
 // By: RRutherrfordd (Founder) | Flags: /O2 /Ot /Oy /G6 /Gd /GR /EHsc /Zp4
 // What it does: Constructor of fight::TrackFactoryTemplate<NISSequenceBranchTrack >: builds the base entity, sets its name (0x006683C0) and calls the function 0x0059A110.
 // ============================================================================
@@ -131355,7 +131355,7 @@ template <> fight::TrackFactoryTemplate<NISSequenceBranchTrack >::TrackFactoryTe
 }
 
 // ============================================================================
-// [VERIFIED] sub_00595EA0 (0x00595EA0, 79 B)
+// [VERIFIED] sub_00595EA0 = fight::TrackFactoryTemplate<NISSequenceBranchTrack>::~TrackFactoryTemplate (0x00595EA0, 79 B)
 // By: RRutherrfordd (Founder) | Flags: /O2 /Ot /Oy /G6 /Gd /GR /EHsc /Zp4
 // What it does: Destructor of fight::TrackFactoryTemplate<NISSequenceBranchTrack>: calls the function 0x005992E0, then the destructor of its base fight::TrackFactory.
 // ============================================================================
@@ -131394,7 +131394,7 @@ template <> fight::TrackFactoryTemplate<NISSequenceBranchTrack>::~TrackFactoryTe
 }
 
 // ============================================================================
-// [VERIFIED] sub_00595F60 (0x00595F60, 86 B)
+// [VERIFIED] sub_00595F60 = fight::TrackFactoryTemplate<NISStatePropStateTrack>::TrackFactoryTemplate (0x00595F60, 86 B)
 // By: RRutherrfordd (Founder) | Flags: /O2 /Ot /Oy /G6 /Gd /GR /EHsc /Zp4
 // What it does: Constructor of fight::TrackFactoryTemplate<NISStatePropStateTrack >: builds the base entity, sets its name (0x006683C0) and calls the function 0x0059A8E0.
 // ============================================================================
@@ -131453,7 +131453,7 @@ template <> fight::TrackFactoryTemplate<NISStatePropStateTrack >::TrackFactoryTe
 }
 
 // ============================================================================
-// [VERIFIED] sub_00595FE0 (0x00595FE0, 79 B)
+// [VERIFIED] sub_00595FE0 = fight::TrackFactoryTemplate<NISStatePropStateTrack>::~TrackFactoryTemplate (0x00595FE0, 79 B)
 // By: RRutherrfordd (Founder) | Flags: /O2 /Ot /Oy /G6 /Gd /GR /EHsc /Zp4
 // What it does: Destructor of fight::TrackFactoryTemplate<NISStatePropStateTrack>: calls the function 0x00597D40, then the destructor of its base fight::TrackFactory.
 // ============================================================================
@@ -131492,7 +131492,7 @@ template <> fight::TrackFactoryTemplate<NISStatePropStateTrack>::~TrackFactoryTe
 }
 
 // ============================================================================
-// [VERIFIED] sub_005960A0 (0x005960A0, 86 B)
+// [VERIFIED] sub_005960A0 = fight::TrackFactoryTemplate<NISSequenceCueTrack>::TrackFactoryTemplate (0x005960A0, 86 B)
 // By: RRutherrfordd (Founder) | Flags: /O2 /Ot /Oy /G6 /Gd /GR /EHsc /Zp4
 // What it does: Constructor of fight::TrackFactoryTemplate<NISSequenceCueTrack >: builds the base entity, sets its name (0x006683C0) and calls the function 0x0059B8F0.
 // ============================================================================
@@ -131551,7 +131551,7 @@ template <> fight::TrackFactoryTemplate<NISSequenceCueTrack >::TrackFactoryTempl
 }
 
 // ============================================================================
-// [VERIFIED] sub_00596120 (0x00596120, 79 B)
+// [VERIFIED] sub_00596120 = fight::TrackFactoryTemplate<NISSequenceCueTrack>::~TrackFactoryTemplate (0x00596120, 79 B)
 // By: RRutherrfordd (Founder) | Flags: /O2 /Ot /Oy /G6 /Gd /GR /EHsc /Zp4
 // What it does: Destructor of fight::TrackFactoryTemplate<NISSequenceCueTrack>: calls the function 0x005991C0, then the destructor of its base fight::TrackFactory.
 // ============================================================================
@@ -131590,7 +131590,7 @@ template <> fight::TrackFactoryTemplate<NISSequenceCueTrack>::~TrackFactoryTempl
 }
 
 // ============================================================================
-// [VERIFIED] sub_005961E0 (0x005961E0, 86 B)
+// [VERIFIED] sub_005961E0 = fight::TrackFactoryTemplate<NISSequencePlayTrack>::TrackFactoryTemplate (0x005961E0, 86 B)
 // By: RRutherrfordd (Founder) | Flags: /O2 /Ot /Oy /G6 /Gd /GR /EHsc /Zp4
 // What it does: Constructor of fight::TrackFactoryTemplate<NISSequencePlayTrack >: builds the base entity, sets its name (0x006683C0) and calls the empty function 0x005E1BB0.
 // ============================================================================
@@ -131649,7 +131649,7 @@ template <> fight::TrackFactoryTemplate<NISSequencePlayTrack >::TrackFactoryTemp
 }
 
 // ============================================================================
-// [VERIFIED] sub_00596260 (0x00596260, 79 B)
+// [VERIFIED] sub_00596260 = fight::TrackFactoryTemplate<NISSequencePlayTrack>::~TrackFactoryTemplate (0x00596260, 79 B)
 // By: RRutherrfordd (Founder) | Flags: /O2 /Ot /Oy /G6 /Gd /GR /EHsc /Zp4
 // What it does: Destructor of fight::TrackFactoryTemplate<NISSequencePlayTrack>: calls the empty function 0x005E1BB0, then the destructor of its base fight::TrackFactory.
 // ============================================================================
@@ -131688,7 +131688,7 @@ template <> fight::TrackFactoryTemplate<NISSequencePlayTrack>::~TrackFactoryTemp
 }
 
 // ============================================================================
-// [VERIFIED] sub_00596320 (0x00596320, 86 B)
+// [VERIFIED] sub_00596320 = fight::TrackFactoryTemplate<NISStatePropSpawnTrack>::TrackFactoryTemplate (0x00596320, 86 B)
 // By: RRutherrfordd (Founder) | Flags: /O2 /Ot /Oy /G6 /Gd /GR /EHsc /Zp4
 // What it does: Constructor of fight::TrackFactoryTemplate<NISStatePropSpawnTrack >: builds the base entity, sets its name (0x006683C0) and calls the function 0x00599C90.
 // ============================================================================
@@ -131747,7 +131747,7 @@ template <> fight::TrackFactoryTemplate<NISStatePropSpawnTrack >::TrackFactoryTe
 }
 
 // ============================================================================
-// [VERIFIED] sub_005963A0 (0x005963A0, 79 B)
+// [VERIFIED] sub_005963A0 = fight::TrackFactoryTemplate<NISStatePropSpawnTrack>::~TrackFactoryTemplate (0x005963A0, 79 B)
 // By: RRutherrfordd (Founder) | Flags: /O2 /Ot /Oy /G6 /Gd /GR /EHsc /Zp4
 // What it does: Destructor of fight::TrackFactoryTemplate<NISStatePropSpawnTrack>: calls the function 0x00597C60, then the destructor of its base fight::TrackFactory.
 // ============================================================================
@@ -131786,7 +131786,7 @@ template <> fight::TrackFactoryTemplate<NISStatePropSpawnTrack>::~TrackFactoryTe
 }
 
 // ============================================================================
-// [VERIFIED] sub_00596460 (0x00596460, 86 B)
+// [VERIFIED] sub_00596460 = fight::TrackFactoryTemplate<NISSwapModelTrack>::TrackFactoryTemplate (0x00596460, 86 B)
 // By: RRutherrfordd (Founder) | Flags: /O2 /Ot /Oy /G6 /Gd /GR /EHsc /Zp4
 // What it does: Constructor of fight::TrackFactoryTemplate<NISSwapModelTrack >: builds the base entity, sets its name (0x006683C0) and calls the function 0x0059B3B0.
 // ============================================================================
@@ -131845,7 +131845,7 @@ template <> fight::TrackFactoryTemplate<NISSwapModelTrack >::TrackFactoryTemplat
 }
 
 // ============================================================================
-// [VERIFIED] sub_005964E0 (0x005964E0, 79 B)
+// [VERIFIED] sub_005964E0 = fight::TrackFactoryTemplate<NISSwapModelTrack>::~TrackFactoryTemplate (0x005964E0, 79 B)
 // By: RRutherrfordd (Founder) | Flags: /O2 /Ot /Oy /G6 /Gd /GR /EHsc /Zp4
 // What it does: Destructor of fight::TrackFactoryTemplate<NISSwapModelTrack>: calls the function 0x005988F0, then the destructor of its base fight::TrackFactory.
 // ============================================================================
@@ -131884,7 +131884,7 @@ template <> fight::TrackFactoryTemplate<NISSwapModelTrack>::~TrackFactoryTemplat
 }
 
 // ============================================================================
-// [VERIFIED] sub_005965A0 (0x005965A0, 86 B)
+// [VERIFIED] sub_005965A0 = fight::TrackFactoryTemplate<NISVehicleAnimationTrack>::TrackFactoryTemplate (0x005965A0, 86 B)
 // By: RRutherrfordd (Founder) | Flags: /O2 /Ot /Oy /G6 /Gd /GR /EHsc /Zp4
 // What it does: Constructor of fight::TrackFactoryTemplate<NISVehicleAnimationTrack >: builds the base entity, sets its name (0x006683C0) and calls the function 0x0059AF60.
 // ============================================================================
@@ -131943,7 +131943,7 @@ template <> fight::TrackFactoryTemplate<NISVehicleAnimationTrack >::TrackFactory
 }
 
 // ============================================================================
-// [VERIFIED] sub_00596620 (0x00596620, 79 B)
+// [VERIFIED] sub_00596620 = fight::TrackFactoryTemplate<NISVehicleAnimationTrack>::~TrackFactoryTemplate (0x00596620, 79 B)
 // By: RRutherrfordd (Founder) | Flags: /O2 /Ot /Oy /G6 /Gd /GR /EHsc /Zp4
 // What it does: Destructor of fight::TrackFactoryTemplate<NISVehicleAnimationTrack>: calls the function 0x00598450, then the destructor of its base fight::TrackFactory.
 // ============================================================================
@@ -131982,7 +131982,7 @@ template <> fight::TrackFactoryTemplate<NISVehicleAnimationTrack>::~TrackFactory
 }
 
 // ============================================================================
-// [VERIFIED] sub_005966E0 (0x005966E0, 86 B)
+// [VERIFIED] sub_005966E0 = fight::TrackFactoryTemplate<NISVehiclePropertyTrack>::TrackFactoryTemplate (0x005966E0, 86 B)
 // By: RRutherrfordd (Founder) | Flags: /O2 /Ot /Oy /G6 /Gd /GR /EHsc /Zp4
 // What it does: Constructor of fight::TrackFactoryTemplate<NISVehiclePropertyTrack >: builds the base entity, sets its name (0x006683C0) and calls the function 0x0059A3F0.
 // ============================================================================
@@ -132041,7 +132041,7 @@ template <> fight::TrackFactoryTemplate<NISVehiclePropertyTrack >::TrackFactoryT
 }
 
 // ============================================================================
-// [VERIFIED] sub_00596760 (0x00596760, 79 B)
+// [VERIFIED] sub_00596760 = fight::TrackFactoryTemplate<NISVehiclePropertyTrack>::~TrackFactoryTemplate (0x00596760, 79 B)
 // By: RRutherrfordd (Founder) | Flags: /O2 /Ot /Oy /G6 /Gd /GR /EHsc /Zp4
 // What it does: Destructor of fight::TrackFactoryTemplate<NISVehiclePropertyTrack>: calls the function 0x005977F0, then the destructor of its base fight::TrackFactory.
 // ============================================================================
@@ -132080,7 +132080,7 @@ template <> fight::TrackFactoryTemplate<NISVehiclePropertyTrack>::~TrackFactoryT
 }
 
 // ============================================================================
-// [VERIFIED] sub_00596820 (0x00596820, 86 B)
+// [VERIFIED] sub_00596820 = fight::TrackFactoryTemplate<NISWeaponAttachTrack>::TrackFactoryTemplate (0x00596820, 86 B)
 // By: RRutherrfordd (Founder) | Flags: /O2 /Ot /Oy /G6 /Gd /GR /EHsc /Zp4
 // What it does: Constructor of fight::TrackFactoryTemplate<NISWeaponAttachTrack >: builds the base entity, sets its name (0x006683C0) and calls the function 0x0059AB20.
 // ============================================================================
@@ -132139,7 +132139,7 @@ template <> fight::TrackFactoryTemplate<NISWeaponAttachTrack >::TrackFactoryTemp
 }
 
 // ============================================================================
-// [VERIFIED] sub_005968A0 (0x005968A0, 79 B)
+// [VERIFIED] sub_005968A0 = fight::TrackFactoryTemplate<NISWeaponAttachTrack>::~TrackFactoryTemplate (0x005968A0, 79 B)
 // By: RRutherrfordd (Founder) | Flags: /O2 /Ot /Oy /G6 /Gd /GR /EHsc /Zp4
 // What it does: Destructor of fight::TrackFactoryTemplate<NISWeaponAttachTrack>: calls the function 0x00597F90, then the destructor of its base fight::TrackFactory.
 // ============================================================================
@@ -132178,7 +132178,7 @@ template <> fight::TrackFactoryTemplate<NISWeaponAttachTrack>::~TrackFactoryTemp
 }
 
 // ============================================================================
-// [VERIFIED] sub_00596960 (0x00596960, 86 B)
+// [VERIFIED] sub_00596960 = fight::TrackFactoryTemplate<NISWeaponFireTrack>::TrackFactoryTemplate (0x00596960, 86 B)
 // By: RRutherrfordd (Founder) | Flags: /O2 /Ot /Oy /G6 /Gd /GR /EHsc /Zp4
 // What it does: Constructor of fight::TrackFactoryTemplate<NISWeaponFireTrack >: builds the base entity, sets its name (0x006683C0) and calls the function 0x0059AC40.
 // ============================================================================
@@ -132237,7 +132237,7 @@ template <> fight::TrackFactoryTemplate<NISWeaponFireTrack >::TrackFactoryTempla
 }
 
 // ============================================================================
-// [VERIFIED] sub_005969E0 (0x005969E0, 79 B)
+// [VERIFIED] sub_005969E0 = fight::TrackFactoryTemplate<NISWeaponFireTrack>::~TrackFactoryTemplate (0x005969E0, 79 B)
 // By: RRutherrfordd (Founder) | Flags: /O2 /Ot /Oy /G6 /Gd /GR /EHsc /Zp4
 // What it does: Destructor of fight::TrackFactoryTemplate<NISWeaponFireTrack>: calls the function 0x005980C0, then the destructor of its base fight::TrackFactory.
 // ============================================================================
@@ -132353,7 +132353,7 @@ void __cdecl sub_005976C0(void)
 }
 
 // ============================================================================
-// [VERIFIED] sub_00597760 (0x00597760, 95 B)
+// [VERIFIED] sub_00597760 = NISCharacterDamageTrack::~NISCharacterDamageTrack (0x00597760, 95 B)
 // By: RRutherrfordd (Founder) | Flags: /O2 /Ot /Oy /G6 /Gd /GR /EHsc /Zp4
 // What it does: Destructor of NISCharacterDamageTrack: runs the destructors of the members at +0x18 (0x005E1BB0), +0x14 (0x005E1BB0), then that of its base FightTrack.
 // ============================================================================
@@ -132418,7 +132418,7 @@ void __cdecl sub_005977F0(void)
 }
 
 // ============================================================================
-// [VERIFIED] sub_00597880 (0x00597880, 82 B)
+// [VERIFIED] sub_00597880 = NISVehiclePropertyTrack::~NISVehiclePropertyTrack (0x00597880, 82 B)
 // By: RRutherrfordd (Founder) | Flags: /O2 /Ot /Oy /G6 /Gd /GR /EHsc /Zp4
 // What it does: Destructor of NISVehiclePropertyTrack: nothing of its own; runs the destructor of the member at +0x14 (0x005E1BB0), then the destructor of its base FightTrack.
 // ============================================================================
@@ -132474,7 +132474,7 @@ void __cdecl sub_00597910(void)
 }
 
 // ============================================================================
-// [VERIFIED] sub_00597970 (0x00597970, 11 B)
+// [VERIFIED] sub_00597970 = NISFadeTrack::~NISFadeTrack (0x00597970, 11 B)
 // By: RRutherrfordd (Founder) | Flags: /O2 /Ot /Oy /G6 /Gd /GR /EHsc /Zp4
 // ============================================================================
 // Same machine code as sub_000217F0 (0x000217F0), which was matched first;
@@ -132519,7 +132519,7 @@ void __cdecl sub_005979B0(void)
 }
 
 // ============================================================================
-// [VERIFIED] sub_00597A60 (0x00597A60, 108 B)
+// [VERIFIED] sub_00597A60 = NISCharacterEffectTrack::~NISCharacterEffectTrack (0x00597A60, 108 B)
 // By: RRutherrfordd (Founder) | Flags: /O2 /Ot /Oy /G6 /Gd /GR /EHsc /Zp4
 // What it does: Destructor of NISCharacterEffectTrack: member destructors at +0x20 (0x005E1BB0), +0x1C (0x005E1BB0), +0x14 (0x005E1BB0), then that of its base FightTrack.
 // ============================================================================
@@ -132593,7 +132593,7 @@ void __cdecl sub_00597B00(void)
 }
 
 // ============================================================================
-// [VERIFIED] sub_00597BC0 (0x00597BC0, 108 B)
+// [VERIFIED] sub_00597BC0 = NISCharacterAttachTrack::~NISCharacterAttachTrack (0x00597BC0, 108 B)
 // By: RRutherrfordd (Founder) | Flags: /O2 /Ot /Oy /G6 /Gd /GR /EHsc /Zp4
 // What it does: Destructor of NISCharacterAttachTrack: member destructors at +0x1C (0x005E1BB0), +0x18 (0x005E1BB0), +0x14 (0x005E1BB0), then that of its base FightTrack.
 // ============================================================================
@@ -132667,7 +132667,7 @@ void __cdecl sub_00597C60(void)
 }
 
 // ============================================================================
-// [VERIFIED] sub_00597CE0 (0x00597CE0, 11 B)
+// [VERIFIED] sub_00597CE0 = NISStatePropSpawnTrack::~NISStatePropSpawnTrack (0x00597CE0, 11 B)
 // By: RRutherrfordd (Founder) | Flags: /O2 /Ot /Oy /G6 /Gd /GR /EHsc /Zp4
 // ============================================================================
 // Same machine code as sub_000217F0 (0x000217F0), which was matched first;
@@ -132760,7 +132760,7 @@ sub_00597D70_Class::sub_00597D70_Class()
 }
 
 // ============================================================================
-// [VERIFIED] sub_00597DE0 (0x00597DE0, 95 B)
+// [VERIFIED] sub_00597DE0 = NISStatePropStateTrack::~NISStatePropStateTrack (0x00597DE0, 95 B)
 // By: RRutherrfordd (Founder) | Flags: /O2 /Ot /Oy /G6 /Gd /GR /EHsc /Zp4
 // What it does: Destructor of NISStatePropStateTrack: runs the destructors of the members at +0x18 (0x005E1BB0), +0x14 (0x005E1BB0), then that of its base FightTrack.
 // ============================================================================
@@ -132825,7 +132825,7 @@ void __cdecl sub_00597E70(void)
 }
 
 // ============================================================================
-// [VERIFIED] sub_00597F00 (0x00597F00, 82 B)
+// [VERIFIED] sub_00597F00 = NISCharacterVisibilityTrack::~NISCharacterVisibilityTrack (0x00597F00, 82 B)
 // By: RRutherrfordd (Founder) | Flags: /O2 /Ot /Oy /G6 /Gd /GR /EHsc /Zp4
 // What it does: Destructor of NISCharacterVisibilityTrack: nothing of its own; runs the destructor of the member at +0x14 (0x005E1BB0), then its base FightTrack's destructor.
 // ============================================================================
@@ -132881,7 +132881,7 @@ void __cdecl sub_00597F90(void)
 }
 
 // ============================================================================
-// [VERIFIED] sub_00598030 (0x00598030, 95 B)
+// [VERIFIED] sub_00598030 = NISWeaponAttachTrack::~NISWeaponAttachTrack (0x00598030, 95 B)
 // By: RRutherrfordd (Founder) | Flags: /O2 /Ot /Oy /G6 /Gd /GR /EHsc /Zp4
 // What it does: Destructor of NISWeaponAttachTrack: runs the destructors of the members at +0x18 (0x005E1BB0), +0x14 (0x005E1BB0), then that of its base FightTrack.
 // ============================================================================
@@ -132946,7 +132946,7 @@ void __cdecl sub_005980C0(void)
 }
 
 // ============================================================================
-// [VERIFIED] sub_00598150 (0x00598150, 82 B)
+// [VERIFIED] sub_00598150 = NISWeaponFireTrack::~NISWeaponFireTrack (0x00598150, 82 B)
 // By: RRutherrfordd (Founder) | Flags: /O2 /Ot /Oy /G6 /Gd /GR /EHsc /Zp4
 // What it does: Destructor of NISWeaponFireTrack: nothing of its own; runs the destructor of the member at +0x14 (0x005E1BB0), then the destructor of its base FightTrack.
 // ============================================================================
@@ -133002,7 +133002,7 @@ void __cdecl sub_005981E0(void)
 }
 
 // ============================================================================
-// [VERIFIED] sub_00598270 (0x00598270, 85 B)
+// [VERIFIED] sub_00598270 = NISRenderableTrack::~NISRenderableTrack (0x00598270, 85 B)
 // By: RRutherrfordd (Founder) | Flags: /O2 /Ot /Oy /G6 /Gd /GR /EHsc /Zp4
 // What it does: Destructor of NISRenderableTrack: runs the destructor of the member at +0x94 (0x005E1BB0), then that of its base FightTrack.
 // ============================================================================
@@ -133058,7 +133058,7 @@ void __cdecl sub_00598320(void)
 }
 
 // ============================================================================
-// [VERIFIED] sub_005983C0 (0x005983C0, 95 B)
+// [VERIFIED] sub_005983C0 = NISRenderableAnimationTrack::~NISRenderableAnimationTrack (0x005983C0, 95 B)
 // By: RRutherrfordd (Founder) | Flags: /O2 /Ot /Oy /G6 /Gd /GR /EHsc /Zp4
 // What it does: Destructor of NISRenderableAnimationTrack: runs the destructors of the members at +0x18 (0x005E1BB0), +0x14 (0x005E1BB0), then that of its base FightTrack.
 // ============================================================================
@@ -133123,7 +133123,7 @@ void __cdecl sub_00598450(void)
 }
 
 // ============================================================================
-// [VERIFIED] sub_005984F0 (0x005984F0, 95 B)
+// [VERIFIED] sub_005984F0 = NISVehicleAnimationTrack::~NISVehicleAnimationTrack (0x005984F0, 95 B)
 // By: RRutherrfordd (Founder) | Flags: /O2 /Ot /Oy /G6 /Gd /GR /EHsc /Zp4
 // What it does: Destructor of NISVehicleAnimationTrack: runs the destructors of the members at +0x18 (0x005E1BB0), +0x14 (0x005E1BB0), then that of its base FightTrack.
 // ============================================================================
@@ -133188,7 +133188,7 @@ void __cdecl sub_00598580(void)
 }
 
 // ============================================================================
-// [VERIFIED] sub_00598610 (0x00598610, 82 B)
+// [VERIFIED] sub_00598610 = NISActivateVehicleTrack::~NISActivateVehicleTrack (0x00598610, 82 B)
 // By: RRutherrfordd (Founder) | Flags: /O2 /Ot /Oy /G6 /Gd /GR /EHsc /Zp4
 // What it does: Destructor of NISActivateVehicleTrack: nothing of its own; runs the destructor of the member at +0x14 (0x005E1BB0), then the destructor of its base FightTrack.
 // ============================================================================
@@ -133244,7 +133244,7 @@ void __cdecl sub_005986A0(void)
 }
 
 // ============================================================================
-// [VERIFIED] sub_00598730 (0x00598730, 82 B)
+// [VERIFIED] sub_00598730 = NISObjectPositionTrack::~NISObjectPositionTrack (0x00598730, 82 B)
 // By: RRutherrfordd (Founder) | Flags: /O2 /Ot /Oy /G6 /Gd /GR /EHsc /Zp4
 // What it does: Destructor of NISObjectPositionTrack: nothing of its own; runs the destructor of the member at +0x14 (0x005E1BB0), then the destructor of its base FightTrack.
 // ============================================================================
@@ -133300,7 +133300,7 @@ void __cdecl sub_005987C0(void)
 }
 
 // ============================================================================
-// [VERIFIED] sub_00598860 (0x00598860, 95 B)
+// [VERIFIED] sub_00598860 = NISCharacterAnimationTrack::~NISCharacterAnimationTrack (0x00598860, 95 B)
 // By: RRutherrfordd (Founder) | Flags: /O2 /Ot /Oy /G6 /Gd /GR /EHsc /Zp4
 // What it does: Destructor of NISCharacterAnimationTrack: runs the destructors of the members at +0x18 (0x005E1BB0), +0x14 (0x005E1BB0), then that of its base FightTrack.
 // ============================================================================
@@ -133365,7 +133365,7 @@ void __cdecl sub_005988F0(void)
 }
 
 // ============================================================================
-// [VERIFIED] sub_00598980 (0x00598980, 82 B)
+// [VERIFIED] sub_00598980 = NISSwapModelTrack::~NISSwapModelTrack (0x00598980, 82 B)
 // By: RRutherrfordd (Founder) | Flags: /O2 /Ot /Oy /G6 /Gd /GR /EHsc /Zp4
 // What it does: Destructor of NISSwapModelTrack: runs the destructor of the member at +0x54 (0x005E1BB0), then that of its base FightTrack.
 // ============================================================================
@@ -133421,7 +133421,7 @@ void __cdecl sub_00598A30(void)
 }
 
 // ============================================================================
-// [VERIFIED] sub_00598AE0 (0x00598AE0, 108 B)
+// [VERIFIED] sub_00598AE0 = NISExpAnimationTrack::~NISExpAnimationTrack (0x00598AE0, 108 B)
 // By: RRutherrfordd (Founder) | Flags: /O2 /Ot /Oy /G6 /Gd /GR /EHsc /Zp4
 // What it does: Destructor of NISExpAnimationTrack: member destructors at +0x1C (0x005E1BB0), +0x18 (0x005E1BB0), +0x14 (0x005E1BB0), then that of its base FightTrack.
 // ============================================================================
@@ -133495,7 +133495,7 @@ void __cdecl sub_00598B80(void)
 }
 
 // ============================================================================
-// [VERIFIED] sub_00598BB0 (0x00598BB0, 26 B)
+// [VERIFIED] sub_00598BB0 = NISResourceLoaderTrack::NISResourceLoaderTrack (0x00598BB0, 26 B)
 // By: RRutherrfordd (Founder) | Flags: /O2 /Ot /Oy /G6 /Gd /GR /EHsc /Zp4
 // ============================================================================
 // Same machine code as sub_00185980 (0x00185980), which was matched first;
@@ -133528,7 +133528,7 @@ Class_00598BB0* Class_00598BB0::sub_00598BB0()
 }
 
 // ============================================================================
-// [VERIFIED] sub_00598BD0 (0x00598BD0, 11 B)
+// [VERIFIED] sub_00598BD0 = NISResourceLoaderTrack::~NISResourceLoaderTrack (0x00598BD0, 11 B)
 // By: RRutherrfordd (Founder) | Flags: /O2 /Ot /Oy /G6 /Gd /GR /EHsc /Zp4
 // ============================================================================
 // Same machine code as sub_000217F0 (0x000217F0), which was matched first;
@@ -133622,7 +133622,7 @@ NISCameraAnimationTrack::NISCameraAnimationTrack()
 }
 
 // ============================================================================
-// [VERIFIED] sub_00598D00 (0x00598D00, 82 B)
+// [VERIFIED] sub_00598D00 = NISCameraAnimationTrack::~NISCameraAnimationTrack (0x00598D00, 82 B)
 // By: RRutherrfordd (Founder) | Flags: /O2 /Ot /Oy /G6 /Gd /GR /EHsc /Zp4
 // What it does: Destructor of NISCameraAnimationTrack: nothing of its own; runs the destructor of the member at +0x14 (0x005E1BB0), then the destructor of its base FightTrack.
 // ============================================================================
@@ -133678,7 +133678,7 @@ void __cdecl sub_00598D60(void)
 }
 
 // ============================================================================
-// [VERIFIED] sub_00598DE0 (0x00598DE0, 82 B)
+// [VERIFIED] sub_00598DE0 = NISDeleteCharacterTrack::~NISDeleteCharacterTrack (0x00598DE0, 82 B)
 // By: RRutherrfordd (Founder) | Flags: /O2 /Ot /Oy /G6 /Gd /GR /EHsc /Zp4
 // What it does: Destructor of NISDeleteCharacterTrack: nothing of its own; runs the destructor of the member at +0x14 (0x005E1BB0), then the destructor of its base FightTrack.
 // ============================================================================
@@ -133734,7 +133734,7 @@ void __cdecl sub_00598E60(void)
 }
 
 // ============================================================================
-// [VERIFIED] sub_00598EE0 (0x00598EE0, 82 B)
+// [VERIFIED] sub_00598EE0 = NISDeleteScriptObjectTrack::~NISDeleteScriptObjectTrack (0x00598EE0, 82 B)
 // By: RRutherrfordd (Founder) | Flags: /O2 /Ot /Oy /G6 /Gd /GR /EHsc /Zp4
 // What it does: Destructor of NISDeleteScriptObjectTrack: nothing of its own; runs the destructor of the member at +0x14 (0x005E1BB0), then its base FightTrack's destructor.
 // ============================================================================
@@ -133790,7 +133790,7 @@ void __cdecl sub_00598F40(void)
 }
 
 // ============================================================================
-// [VERIFIED] sub_00598FD0 (0x00598FD0, 82 B)
+// [VERIFIED] sub_00598FD0 = NISCharacterPositionTrack::~NISCharacterPositionTrack (0x00598FD0, 82 B)
 // By: RRutherrfordd (Founder) | Flags: /O2 /Ot /Oy /G6 /Gd /GR /EHsc /Zp4
 // What it does: Destructor of NISCharacterPositionTrack: nothing of its own; runs the destructor of the member at +0x14 (0x005E1BB0), then its base FightTrack's destructor.
 // ============================================================================
@@ -133846,7 +133846,7 @@ void __cdecl sub_005990A0(void)
 }
 
 // ============================================================================
-// [VERIFIED] sub_00599100 (0x00599100, 11 B)
+// [VERIFIED] sub_00599100 = NISHoldCameraPositionTrack::~NISHoldCameraPositionTrack (0x00599100, 11 B)
 // By: RRutherrfordd (Founder) | Flags: /O2 /Ot /Oy /G6 /Gd /GR /EHsc /Zp4
 // ============================================================================
 // Same machine code as sub_000217F0 (0x000217F0), which was matched first;
@@ -133891,7 +133891,7 @@ void __cdecl sub_00599110(void)
 }
 
 // ============================================================================
-// [VERIFIED] sub_00599140 (0x00599140, 22 B)
+// [VERIFIED] sub_00599140 = NISScriptFunctionCallTrack::NISScriptFunctionCallTrack (0x00599140, 22 B)
 // By: RRutherrfordd (Founder) | Flags: /O2 /Ot /Oy /G6 /Gd /GR /EHsc /Zp4
 // ============================================================================
 // Same machine code as sub_00185BE0 (0x00185BE0), which was matched first;
@@ -133921,7 +133921,7 @@ Class_00599140* Class_00599140::sub_00599140()
 }
 
 // ============================================================================
-// [VERIFIED] sub_00599160 (0x00599160, 11 B)
+// [VERIFIED] sub_00599160 = NISScriptFunctionCallTrack::~NISScriptFunctionCallTrack (0x00599160, 11 B)
 // By: RRutherrfordd (Founder) | Flags: /O2 /Ot /Oy /G6 /Gd /GR /EHsc /Zp4
 // ============================================================================
 // Same machine code as sub_000217F0 (0x000217F0), which was matched first;
@@ -133966,7 +133966,7 @@ void __cdecl sub_005991C0(void)
 }
 
 // ============================================================================
-// [VERIFIED] sub_005991F0 (0x005991F0, 95 B)
+// [VERIFIED] sub_005991F0 = NISSequenceCueTrack::~NISSequenceCueTrack (0x005991F0, 95 B)
 // By: RRutherrfordd (Founder) | Flags: /O2 /Ot /Oy /G6 /Gd /GR /EHsc /Zp4
 // What it does: Destructor of NISSequenceCueTrack: runs the destructors of the members at +0x18 (0x005E1BB0), +0x14 (0x005E1BB0), then that of its base FightTrack.
 // ============================================================================
@@ -134039,7 +134039,7 @@ Class_00599280* Class_00599280::sub_00599280()
 }
 
 // ============================================================================
-// [VERIFIED] sub_005992A0 (0x005992A0, 11 B)
+// [VERIFIED] sub_005992A0 = NISSequencePlayTrack::~NISSequencePlayTrack (0x005992A0, 11 B)
 // By: RRutherrfordd (Founder) | Flags: /O2 /Ot /Oy /G6 /Gd /GR /EHsc /Zp4
 // ============================================================================
 // Same machine code as sub_000217F0 (0x000217F0), which was matched first;
@@ -134084,7 +134084,7 @@ void __cdecl sub_005992E0(void)
 }
 
 // ============================================================================
-// [VERIFIED] sub_00599310 (0x00599310, 82 B)
+// [VERIFIED] sub_00599310 = NISSequenceBranchTrack::~NISSequenceBranchTrack (0x00599310, 82 B)
 // By: RRutherrfordd (Founder) | Flags: /O2 /Ot /Oy /G6 /Gd /GR /EHsc /Zp4
 // What it does: Destructor of NISSequenceBranchTrack: nothing of its own; runs the destructor of the member at +0x14 (0x00644980), then the destructor of its base FightTrack.
 // ============================================================================
@@ -134170,7 +134170,7 @@ Class_005993D0* Class_005993D0::sub_005993D0()
 }
 
 // ============================================================================
-// [VERIFIED] sub_005993F0 (0x005993F0, 11 B)
+// [VERIFIED] sub_005993F0 = NISDriveWorldStreamerTrack::~NISDriveWorldStreamerTrack (0x005993F0, 11 B)
 // By: RRutherrfordd (Founder) | Flags: /O2 /Ot /Oy /G6 /Gd /GR /EHsc /Zp4
 // ============================================================================
 // Same machine code as sub_000217F0 (0x000217F0), which was matched first;
@@ -134196,7 +134196,7 @@ void Class_005993F0::sub_005993F0()
 }
 
 // ============================================================================
-// [VERIFIED] sub_00599430 (0x00599430, 5 B)
+// [VERIFIED] sub_00599430 = fight::ParamValueBool::~ParamValueBool (0x00599430, 5 B)
 // By: RRutherrfordd (Founder) | Flags: /O2 /Ot /Oy /G6 /Gd /GR /EHsc /Zp4
 // ============================================================================
 // Same machine code as sub_00023D40 (0x00023D40), which was matched first;
@@ -134789,7 +134789,7 @@ Class_sub_0059C400::Class_sub_0059C400(int baseArg0, int baseArg1)
 }
 
 // ============================================================================
-// [VERIFIED] sub_0059C470 (0x0059C470, 88 B)
+// [VERIFIED] sub_0059C470 = FireTemplate::~FireTemplate (0x0059C470, 88 B)
 // By: RRutherrfordd (Founder) | Flags: /O2 /Ot /Oy /G6 /Gd /GR /EHsc /Zp4
 // What it does: Destructor of FireTemplate: runs the destructor of the member at +0x24 (0x004362B0), then that of its base Template.
 // ============================================================================
@@ -134832,7 +134832,7 @@ FireTemplate::~FireTemplate()
 }
 
 // ============================================================================
-// [VERIFIED] sub_0059C530 (0x0059C530, 115 B)
+// [VERIFIED] sub_0059C530 = ConcreteClassRep<FireObject>::ConcreteClassRep (0x0059C530, 115 B)
 // By: RRutherrfordd (Founder) | Flags: /O2 /Ot /Oy /G6 /Gd /GR /EHsc /Zp4
 // What it does: Builds the script class record for FireObject: stores its name, sets type byte +0x28 to 9 and adds it to the list of script classes (0x00495680).
 // ============================================================================
@@ -135021,7 +135021,7 @@ void __cdecl sub_0059C8B0()
 }
 
 // ============================================================================
-// [VERIFIED] sub_0059C980 (0x0059C980, 115 B)
+// [VERIFIED] sub_0059C980 = ConcreteClassRep<FireTemplate>::ConcreteClassRep (0x0059C980, 115 B)
 // By: RRutherrfordd (Founder) | Flags: /O2 /Ot /Oy /G6 /Gd /GR /EHsc /Zp4
 // What it does: Builds the script class record for FireTemplate: stores its name, sets type byte +0x28 to 9 and adds it to the list of script classes (0x00495680).
 // ============================================================================
@@ -135380,7 +135380,7 @@ void Class_0059EE70::sub_0059EE70()
 }
 
 // ============================================================================
-// [VERIFIED] sub_0059F120 (0x0059F120, 106 B)
+// [VERIFIED] sub_0059F120 = ExoticsHUD2::ExoticsHUDMenuItem::~ExoticsHUDMenuItem (0x0059F120, 106 B)
 // By: RRutherrfordd (Founder) | Cleaned up by: RRutherrfordd (Founder) | Flags: /O2 /Ot /Oy /G6 /Gd /GR /EHsc /Zp4 | 2 external relocation(s) unchecked
 // ============================================================================
 // sub_0059F120 (PC 0x0059F120, 106 bytes)
@@ -136186,7 +136186,7 @@ Class_005A2390* Class_005A2390::sub_005A2390()
 }
 
 // ============================================================================
-// [VERIFIED] sub_005A23C0 (0x005A23C0, 15 B)
+// [VERIFIED] sub_005A23C0 = GenericP3DMeter::~GenericP3DMeter (0x005A23C0, 15 B)
 // By: NoahBPeterson | Flags: /O2 /Ot /Oy /G6 /Gd /GR /EHsc /Zp4
 // ============================================================================
 // Same machine code as sub_0016B560 (Proto 0x0016B560), which was matched first;
@@ -136425,7 +136425,7 @@ void Class_005A37B0::sub_005A37B0()
 }
 
 // ============================================================================
-// [VERIFIED] sub_005A37D0 (0x005A37D0, 13 B)
+// [VERIFIED] sub_005A37D0 = HUDElementRestoreData::HUDElementRestoreData (0x005A37D0, 13 B)
 // By: RRutherrfordd (Founder) | Flags: /O2 /Ot /Oy /G7 /Gd /GR /EHsc /Zp4
 // ============================================================================
 // verify: python portal/verify.py reports/to_submit/pc_005A37D0.cpp --va 0x005A37D0 --bin pc --match 'sub_005A37D0' --flags '/O2 /Ot /Oy /G7 /Gd /GR /EHsc /Zp4'
@@ -137130,7 +137130,7 @@ Class_005A6CE0* Class_005A6CE0::sub_005A6CE0()
 }
 
 // ============================================================================
-// [VERIFIED] sub_005A72D0 (0x005A72D0, 11 B)
+// [VERIFIED] sub_005A72D0 = IntimidationHUD::~IntimidationHUD (0x005A72D0, 11 B)
 // By: RRutherrfordd (Founder) | Flags: /O2 /Ot /Oy /G6 /Gd /GR /EHsc /Zp4
 // ============================================================================
 // Same machine code as sub_000217F0 (0x000217F0), which was matched first;
@@ -137413,7 +137413,7 @@ void Class_005A8AA0::sub_005A8AA0()
 }
 
 // ============================================================================
-// [VERIFIED] sub_005A8AB0 (0x005A8AB0, 28 B)
+// [VERIFIED] sub_005A8AB0 = LockerWeaponHUD::~LockerWeaponHUD (0x005A8AB0, 28 B)
 // By: RRutherrfordd (Founder) | Flags: /O2 /Ot /Oy /G6 /Gd /GR /EHsc /Zp4
 // What it does: LockerWeaponHUD destructor: puts back its three vtables, then the generic weapon HUD base destructor runs.
 // ============================================================================
@@ -137463,7 +137463,7 @@ LockerWeaponHUD::~LockerWeaponHUD()
 }
 
 // ============================================================================
-// [VERIFIED] sub_005A8C20 (0x005A8C20, 18 B)
+// [VERIFIED] sub_005A8C20 = HUDMap2RestoreData::HUDMap2RestoreData (0x005A8C20, 18 B)
 // By: RRutherrfordd (Founder) | Flags: /O2 /Ot /Oy /G6 /Gd /GR /EHsc /Zp4
 // ============================================================================
 // Same machine code as sub_000217D0 (0x000217D0), which was matched first;
@@ -137490,7 +137490,7 @@ Class_005A8C20* Class_005A8C20::sub_005A8C20()
 }
 
 // ============================================================================
-// [VERIFIED] sub_005A8C60 (0x005A8C60, 11 B)
+// [VERIFIED] sub_005A8C60 = HUDMap2RestoreData::~HUDMap2RestoreData (0x005A8C60, 11 B)
 // By: RRutherrfordd (Founder) | Flags: /O2 /Ot /Oy /G6 /Gd /GR /EHsc /Zp4
 // ============================================================================
 // Same machine code as sub_000217F0 (0x000217F0), which was matched first;
@@ -138147,7 +138147,7 @@ Class_005AEAE0* Class_005AEAE0::sub_005AEAE0(int a1, int a2)
 }
 
 // ============================================================================
-// [VERIFIED] sub_005AF6D0 (0x005AF6D0, 40 B)
+// [VERIFIED] sub_005AF6D0 = MiniHUDElement::MiniHUDElement (0x005AF6D0, 40 B)
 // By: RRutherrfordd (Founder) | Flags: /O2 /Ot /Oy /G6 /Gd /GR /EHsc /Zp4
 // ============================================================================
 // Same machine code as sub_0014A5B0 (0x0014A5B0), which was matched first;
@@ -138179,7 +138179,7 @@ Class_005AF6D0* Class_005AF6D0::sub_005AF6D0(int a1, int a2)
 }
 
 // ============================================================================
-// [VERIFIED] sub_005AF710 (0x005AF710, 11 B)
+// [VERIFIED] sub_005AF710 = MiniHUDElement::~MiniHUDElement (0x005AF710, 11 B)
 // By: RRutherrfordd (Founder) | Flags: /O2 /Ot /Oy /G6 /Gd /GR /EHsc /Zp4
 // ============================================================================
 // Same machine code as sub_000217F0 (0x000217F0), which was matched first;
@@ -138341,7 +138341,7 @@ void Class_005B07D0::sub_005B07D0()
 }
 
 // ============================================================================
-// [VERIFIED] sub_005B1210 (0x005B1210, 34 B)
+// [VERIFIED] sub_005B1210 = DrugWarsHUD::DrugWarsHUDMenuItemData::DrugWarsHUDMenuItemData (0x005B1210, 34 B)
 // By: RRutherrfordd (Founder) | Flags: /O2 /Ot /Oy /G6 /Gd /GR /EHsc /Zp4
 // ============================================================================
 // Same machine code as sub_0052D700 (PC 0x0052D700), which was matched first;
@@ -138382,7 +138382,7 @@ Class_005B1210* Class_005B1210::sub_005B1210(int a1, float a2)
 }
 
 // ============================================================================
-// [VERIFIED] sub_005B1DC0 (0x005B1DC0, 34 B)
+// [VERIFIED] sub_005B1DC0 = VehicleSelectionHUD::VehicleSelectionHUDMenuItemData::VehicleSelectionHUDMenuItemData (0x005B1DC0, 34 B)
 // By: RRutherrfordd (Founder) | Flags: /O2 /Ot /Oy /G6 /Gd /GR /EHsc /Zp4
 // ============================================================================
 // Same machine code as sub_0052D700 (PC 0x0052D700), which was matched first;
@@ -138515,7 +138515,7 @@ int Class_005B2690::sub_005B2690()
 }
 
 // ============================================================================
-// [VERIFIED] sub_005B3340 (0x005B3340, 76 B)
+// [VERIFIED] sub_005B3340 = DrugWarsHUD::DrugWarsHUDTurfMenuItem::~DrugWarsHUDTurfMenuItem (0x005B3340, 76 B)
 // By: RRutherrfordd (Founder) | Flags: /O2 /Ot /Oy /G6 /Gd /GR /EHsc /Zp4
 // What it does: Compiler-written destructor of DrugWarsHUD::DrugWarsHUDTurfMenuItem: member destructors at +0x38 (0x005A2A10), then the destructor of its base GenericMenuItem.
 // ============================================================================
@@ -138709,7 +138709,7 @@ L_1F:
 }
 
 // ============================================================================
-// [VERIFIED] sub_005B6260 (0x005B6260, 11 B)
+// [VERIFIED] sub_005B6260 = LookTutorialRestoreData::~LookTutorialRestoreData (0x005B6260, 11 B)
 // By: RRutherrfordd (Founder) | Flags: /O2 /Ot /Oy /G6 /Gd /GR /EHsc /Zp4
 // ============================================================================
 // Same machine code as sub_000217F0 (0x000217F0), which was matched first;
@@ -138735,7 +138735,7 @@ void Class_005B6260::sub_005B6260()
 }
 
 // ============================================================================
-// [VERIFIED] sub_005B6270 (0x005B6270, 11 B)
+// [VERIFIED] sub_005B6270 = LookTutorialHUD::~LookTutorialHUD (0x005B6270, 11 B)
 // By: RRutherrfordd (Founder) | Flags: /O2 /Ot /Oy /G6 /Gd /GR /EHsc /Zp4
 // ============================================================================
 // Same machine code as sub_000217F0 (0x000217F0), which was matched first;
@@ -138844,7 +138844,7 @@ void Class_005B62E0::sub_005B62E0()
 }
 
 // ============================================================================
-// [VERIFIED] sub_005B9D70 (0x005B9D70, 90 B)
+// [VERIFIED] sub_005B9D70 = GenericWeaponHUD::TonyPanelMenuItemData::TonyPanelMenuItemData (0x005B9D70, 90 B)
 // By: NoahBPeterson | Flags: /O2 /Ot /Oy /G6 /Gd /GR /EHsc /Zp4
 // ============================================================================
 // Same machine code as sub_001B7100 (0x001B7100), which was matched first;
@@ -138892,7 +138892,7 @@ Class_005B9D70* Class_005B9D70::sub_005B9D70(int a1, int a2, int a3, int a4, int
 }
 
 // ============================================================================
-// [VERIFIED] sub_005B9DD0 (0x005B9DD0, 90 B)
+// [VERIFIED] sub_005B9DD0 = GenericWeaponHUD::StreetPanelMenuItemData::StreetPanelMenuItemData (0x005B9DD0, 90 B)
 // By: NoahBPeterson | Flags: /O2 /Ot /Oy /G6 /Gd /GR /EHsc /Zp4
 // ============================================================================
 // Same machine code as sub_001B7160 (0x001B7160), which was matched first;
@@ -138940,7 +138940,7 @@ Class_005B9DD0* Class_005B9DD0::sub_005B9DD0(int a1, int a2, int a3, int a4, int
 }
 
 // ============================================================================
-// [VERIFIED] sub_005B9E30 (0x005B9E30, 90 B)
+// [VERIFIED] sub_005B9E30 = GenericWeaponHUD::SatPhonePanelMenuItemData::SatPhonePanelMenuItemData (0x005B9E30, 90 B)
 // By: NoahBPeterson | Flags: /O2 /Ot /Oy /G6 /Gd /GR /EHsc /Zp4
 // ============================================================================
 // Same machine code as sub_001B71C0 (0x001B71C0), which was matched first;
@@ -138988,7 +138988,7 @@ Class_005B9E30* Class_005B9E30::sub_005B9E30(int a1, int a2, int a3, int a4, int
 }
 
 // ============================================================================
-// [VERIFIED] sub_005B9E90 (0x005B9E90, 90 B)
+// [VERIFIED] sub_005B9E90 = GenericWeaponHUD::LockerPanelMenuItemData::LockerPanelMenuItemData (0x005B9E90, 90 B)
 // By: NoahBPeterson | Flags: /O2 /Ot /Oy /G6 /Gd /GR /EHsc /Zp4
 // ============================================================================
 // Same machine code as sub_001B7220 (0x001B7220), which was matched first;
@@ -139413,7 +139413,7 @@ void Class_005BE640::sub_005BE640()
 }   // scopedHandle released here via sub_0043C730
 
 // ============================================================================
-// [VERIFIED] sub_005BEC20 (0x005BEC20, 146 B)
+// [VERIFIED] sub_005BEC20 = PokerHUD::~PokerHUD (0x005BEC20, 146 B)
 // By: RRutherrfordd (Founder) | Flags: /O2 /Ot /Oy /G6 /Gd /GR /EHsc /Zp4
 // ============================================================================
 // sub_005BEC20 is the destructor of the class: it stores its vtable, runs the body,
@@ -139457,7 +139457,7 @@ Class_sub_005BEC20::~Class_sub_005BEC20()
 }
 
 // ============================================================================
-// [VERIFIED] sub_005BF460 (0x005BF460, 28 B)
+// [VERIFIED] sub_005BF460 = SatPhoneWeaponHUD::~SatPhoneWeaponHUD (0x005BF460, 28 B)
 // By: RRutherrfordd (Founder) | Flags: /O2 /Ot /Oy /G6 /Gd /GR /EHsc /Zp4
 // What it does: SatPhoneWeaponHUD destructor: puts back its three vtables, then the generic weapon HUD base destructor runs.
 // ============================================================================
@@ -139532,7 +139532,7 @@ void __cdecl sub_005BF5B0(Class_005BF5B0* object, int argc, const char** argv)
 }
 
 // ============================================================================
-// [VERIFIED] sub_005BF5D0 (0x005BF5D0, 115 B)
+// [VERIFIED] sub_005BF5D0 = ConcreteClassRep<BlackjackHUD>::ConcreteClassRep (0x005BF5D0, 115 B)
 // By: RRutherrfordd (Founder) | Flags: /O2 /Ot /Oy /G6 /Gd /GR /EHsc /Zp4
 // What it does: Builds the script class record for BlackjackHUD: stores its name, sets type byte +0x28 to 9 and adds it to the list of script classes (0x00495680).
 // ============================================================================
@@ -139612,7 +139612,7 @@ void __cdecl sub_005BF6B0(Object* object)
 }
 
 // ============================================================================
-// [VERIFIED] sub_005BF7D0 (0x005BF7D0, 115 B)
+// [VERIFIED] sub_005BF7D0 = ConcreteClassRep<ExoticsHUD2>::ConcreteClassRep (0x005BF7D0, 115 B)
 // By: RRutherrfordd (Founder) | Flags: /O2 /Ot /Oy /G6 /Gd /GR /EHsc /Zp4
 // What it does: Builds the script class record for ExoticsHUD2: stores its name, sets type byte +0x28 to 9 and adds it to the list of script classes (0x00495680).
 // ============================================================================
@@ -139751,7 +139751,7 @@ void __cdecl sub_005BF8F0(Class_005BF8F0* object, int argc, const char** argv)
 }
 
 // ============================================================================
-// [VERIFIED] sub_005BF910 (0x005BF910, 115 B)
+// [VERIFIED] sub_005BF910 = ConcreteClassRep<FightBettingHUD>::ConcreteClassRep (0x005BF910, 115 B)
 // By: RRutherrfordd (Founder) | Flags: /O2 /Ot /Oy /G6 /Gd /GR /EHsc /Zp4
 // What it does: Builds the script class record for FightBettingHUD: stores its name, sets type byte +0x28 to 9 and adds it to the list of script classes (0x00495680).
 // ============================================================================
@@ -139840,7 +139840,7 @@ void __cdecl sub_005BF9F0(Class_005BF9F0* object, int argc, const char** argv)
 }
 
 // ============================================================================
-// [VERIFIED] sub_005BFA10 (0x005BFA10, 115 B)
+// [VERIFIED] sub_005BFA10 = ConcreteClassRep<GameOverHUD>::ConcreteClassRep (0x005BFA10, 115 B)
 // By: RRutherrfordd (Founder) | Flags: /O2 /Ot /Oy /G6 /Gd /GR /EHsc /Zp4
 // What it does: Builds the script class record for GameOverHUD: stores its name, sets type byte +0x28 to 9 and adds it to the list of script classes (0x00495680).
 // ============================================================================
@@ -139996,7 +139996,7 @@ void __cdecl sub_005BFAF0(int a1, int a2, int a3)
 }
 
 // ============================================================================
-// [VERIFIED] sub_005BFB20 (0x005BFB20, 115 B)
+// [VERIFIED] sub_005BFB20 = ConcreteClassRep<GenericWeaponHUD>::ConcreteClassRep (0x005BFB20, 115 B)
 // By: RRutherrfordd (Founder) | Flags: /O2 /Ot /Oy /G6 /Gd /GR /EHsc /Zp4
 // What it does: Builds the script class record for GenericWeaponHUD: stores its name, sets type byte +0x28 to 9 and adds it to the list of script classes (0x00495680).
 // ============================================================================
@@ -140060,7 +140060,7 @@ template <> ConcreteClassRep<GenericWeaponHUD>::ConcreteClassRep(const char* nam
 }
 
 // ============================================================================
-// [VERIFIED] sub_005BFC00 (0x005BFC00, 115 B)
+// [VERIFIED] sub_005BFC00 = ConcreteClassRep<StreetWeaponHUD>::ConcreteClassRep (0x005BFC00, 115 B)
 // By: RRutherrfordd (Founder) | Flags: /O2 /Ot /Oy /G6 /Gd /GR /EHsc /Zp4
 // What it does: Builds the script class record for StreetWeaponHUD: stores its name, sets type byte +0x28 to 9 and adds it to the list of script classes (0x00495680).
 // ============================================================================
@@ -140124,7 +140124,7 @@ template <> ConcreteClassRep<StreetWeaponHUD>::ConcreteClassRep(const char* name
 }
 
 // ============================================================================
-// [VERIFIED] sub_005BFCE0 (0x005BFCE0, 115 B)
+// [VERIFIED] sub_005BFCE0 = ConcreteClassRep<LockerWeaponHUD>::ConcreteClassRep (0x005BFCE0, 115 B)
 // By: RRutherrfordd (Founder) | Flags: /O2 /Ot /Oy /G6 /Gd /GR /EHsc /Zp4
 // What it does: Builds the script class record for LockerWeaponHUD: stores its name, sets type byte +0x28 to 9 and adds it to the list of script classes (0x00495680).
 // ============================================================================
@@ -140188,7 +140188,7 @@ template <> ConcreteClassRep<LockerWeaponHUD>::ConcreteClassRep(const char* name
 }
 
 // ============================================================================
-// [VERIFIED] sub_005BFDC0 (0x005BFDC0, 115 B)
+// [VERIFIED] sub_005BFDC0 = ConcreteClassRep<SatPhoneWeaponHUD>::ConcreteClassRep (0x005BFDC0, 115 B)
 // By: RRutherrfordd (Founder) | Flags: /O2 /Ot /Oy /G6 /Gd /GR /EHsc /Zp4
 // What it does: Builds the script class record for SatPhoneWeaponHUD: stores its name, sets type byte +0x28 to 9 and adds it to the list of script classes (0x00495680).
 // ============================================================================
@@ -140351,7 +140351,7 @@ bool __cdecl HUDElement2_SetActivated(Class_005BFEB0* object, int argc, const ch
 }
 
 // ============================================================================
-// [VERIFIED] sub_005BFF10 (0x005BFF10, 115 B)
+// [VERIFIED] sub_005BFF10 = ConcreteClassRep<HUDElement2>::ConcreteClassRep (0x005BFF10, 115 B)
 // By: RRutherrfordd (Founder) | Flags: /O2 /Ot /Oy /G6 /Gd /GR /EHsc /Zp4
 // What it does: Builds the script class record for HUDElement2: stores its name, sets type byte +0x28 to 9 and adds it to the list of script classes (0x00495680).
 // ============================================================================
@@ -141056,7 +141056,7 @@ void __cdecl SetIntimidationSequenceParams(void* object, int argc, const char** 
 }
 
 // ============================================================================
-// [VERIFIED] sub_005C04F0 (0x005C04F0, 115 B)
+// [VERIFIED] sub_005C04F0 = ConcreteClassRep<IntimidationHUD>::ConcreteClassRep (0x005C04F0, 115 B)
 // By: RRutherrfordd (Founder) | Flags: /O2 /Ot /Oy /G6 /Gd /GR /EHsc /Zp4
 // What it does: Builds the script class record for IntimidationHUD: stores its name, sets type byte +0x28 to 9 and adds it to the list of script classes (0x00495680).
 // ============================================================================
@@ -141120,7 +141120,7 @@ template <> ConcreteClassRep<IntimidationHUD>::ConcreteClassRep(const char* name
 }
 
 // ============================================================================
-// [VERIFIED] sub_005C05F0 (0x005C05F0, 115 B)
+// [VERIFIED] sub_005C05F0 = ConcreteClassRep<MiniHUDElement>::ConcreteClassRep (0x005C05F0, 115 B)
 // By: RRutherrfordd (Founder) | Flags: /O2 /Ot /Oy /G6 /Gd /GR /EHsc /Zp4
 // What it does: Builds the script class record for MiniHUDElement: stores its name, sets type byte +0x28 to 9 and adds it to the list of script classes (0x00495680).
 // ============================================================================
@@ -141209,7 +141209,7 @@ void __cdecl sub_005C06F0(Class_005C06F0* object, int argc, const char** argv)
 }
 
 // ============================================================================
-// [VERIFIED] sub_005C0710 (0x005C0710, 115 B)
+// [VERIFIED] sub_005C0710 = ConcreteClassRep<MissionFailHUD>::ConcreteClassRep (0x005C0710, 115 B)
 // By: RRutherrfordd (Founder) | Flags: /O2 /Ot /Oy /G6 /Gd /GR /EHsc /Zp4
 // What it does: Builds the script class record for MissionFailHUD: stores its name, sets type byte +0x28 to 9 and adds it to the list of script classes (0x00495680).
 // ============================================================================
@@ -141321,7 +141321,7 @@ void __cdecl sub_005C0820(Object* object)
 }
 
 // ============================================================================
-// [VERIFIED] sub_005C08A0 (0x005C08A0, 115 B)
+// [VERIFIED] sub_005C08A0 = ConcreteClassRep<MissionHUD>::ConcreteClassRep (0x005C08A0, 115 B)
 // By: RRutherrfordd (Founder) | Flags: /O2 /Ot /Oy /G6 /Gd /GR /EHsc /Zp4
 // What it does: Builds the script class record for MissionHUD: stores its name, sets type byte +0x28 to 9 and adds it to the list of script classes (0x00495680).
 // ============================================================================
@@ -141410,7 +141410,7 @@ void __cdecl sub_005C0980(Class_005C0980* object, int argc, const char** argv)
 }
 
 // ============================================================================
-// [VERIFIED] sub_005C09A0 (0x005C09A0, 115 B)
+// [VERIFIED] sub_005C09A0 = ConcreteClassRep<PimpYourMansionHUD>::ConcreteClassRep (0x005C09A0, 115 B)
 // By: RRutherrfordd (Founder) | Flags: /O2 /Ot /Oy /G6 /Gd /GR /EHsc /Zp4
 // What it does: Builds the script class record for PimpYourMansionHUD: stores its name, sets type byte +0x28 to 9 and adds it to the list of script classes (0x00495680).
 // ============================================================================
@@ -141499,7 +141499,7 @@ void __cdecl sub_005C0A80(Class_005C0A80* object, int argc, const char** argv)
 }
 
 // ============================================================================
-// [VERIFIED] sub_005C0AA0 (0x005C0AA0, 115 B)
+// [VERIFIED] sub_005C0AA0 = ConcreteClassRep<PokerHUD>::ConcreteClassRep (0x005C0AA0, 115 B)
 // By: RRutherrfordd (Founder) | Flags: /O2 /Ot /Oy /G6 /Gd /GR /EHsc /Zp4
 // What it does: Builds the script class record for PokerHUD: stores its name, sets type byte +0x28 to 9 and adds it to the list of script classes (0x00495680).
 // ============================================================================
@@ -141588,7 +141588,7 @@ void __cdecl sub_005C0B80(Class_005C0B80* object, int argc, const char** argv)
 }
 
 // ============================================================================
-// [VERIFIED] sub_005C0BA0 (0x005C0BA0, 115 B)
+// [VERIFIED] sub_005C0BA0 = ConcreteClassRep<SlotMachineHUD>::ConcreteClassRep (0x005C0BA0, 115 B)
 // By: RRutherrfordd (Founder) | Flags: /O2 /Ot /Oy /G6 /Gd /GR /EHsc /Zp4
 // What it does: Builds the script class record for SlotMachineHUD: stores its name, sets type byte +0x28 to 9 and adds it to the list of script classes (0x00495680).
 // ============================================================================
@@ -141773,7 +141773,7 @@ void __cdecl TeleportHUD_PushSelection(Class_005B50D0* object, int argc, const c
 }
 
 // ============================================================================
-// [VERIFIED] sub_005C0F10 (0x005C0F10, 115 B)
+// [VERIFIED] sub_005C0F10 = ConcreteClassRep<TeleportHUD>::ConcreteClassRep (0x005C0F10, 115 B)
 // By: RRutherrfordd (Founder) | Flags: /O2 /Ot /Oy /G6 /Gd /GR /EHsc /Zp4
 // What it does: Builds the script class record for TeleportHUD: stores its name, sets type byte +0x28 to 9 and adds it to the list of script classes (0x00495680).
 // ============================================================================
@@ -141837,7 +141837,7 @@ template <> ConcreteClassRep<TeleportHUD>::ConcreteClassRep(const char* name, in
 }
 
 // ============================================================================
-// [VERIFIED] sub_005C0FF0 (0x005C0FF0, 115 B)
+// [VERIFIED] sub_005C0FF0 = ConcreteClassRep<VisibilityHUD>::ConcreteClassRep (0x005C0FF0, 115 B)
 // By: RRutherrfordd (Founder) | Flags: /O2 /Ot /Oy /G6 /Gd /GR /EHsc /Zp4
 // What it does: Builds the script class record for VisibilityHUD: stores its name, sets type byte +0x28 to 9 and adds it to the list of script classes (0x00495680).
 // ============================================================================
@@ -141901,7 +141901,7 @@ template <> ConcreteClassRep<VisibilityHUD>::ConcreteClassRep(const char* name, 
 }
 
 // ============================================================================
-// [VERIFIED] sub_005C10D0 (0x005C10D0, 115 B)
+// [VERIFIED] sub_005C10D0 = ConcreteClassRep<DistanceBubble>::ConcreteClassRep (0x005C10D0, 115 B)
 // By: RRutherrfordd (Founder) | Flags: /O2 /Ot /Oy /G6 /Gd /GR /EHsc /Zp4
 // What it does: Builds the script class record for DistanceBubble: stores its name, sets type byte +0x28 to 9 and adds it to the list of script classes (0x00495680).
 // ============================================================================
@@ -141965,7 +141965,7 @@ template <> ConcreteClassRep<DistanceBubble>::ConcreteClassRep(const char* name,
 }
 
 // ============================================================================
-// [VERIFIED] sub_005C1A90 (0x005C1A90, 28 B)
+// [VERIFIED] sub_005C1A90 = StreetWeaponHUD::~StreetWeaponHUD (0x005C1A90, 28 B)
 // By: RRutherrfordd (Founder) | Flags: /O2 /Ot /Oy /G6 /Gd /GR /EHsc /Zp4
 // What it does: StreetWeaponHUD destructor: puts back its three vtables, then the generic weapon HUD base destructor runs.
 // ============================================================================
@@ -142015,7 +142015,7 @@ StreetWeaponHUD::~StreetWeaponHUD()
 }
 
 // ============================================================================
-// [VERIFIED] sub_005C2220 (0x005C2220, 11 B)
+// [VERIFIED] sub_005C2220 = HUDVisibilityRestoreData::~HUDVisibilityRestoreData (0x005C2220, 11 B)
 // By: RRutherrfordd (Founder) | Flags: /O2 /Ot /Oy /G6 /Gd /GR /EHsc /Zp4
 // ============================================================================
 // Same machine code as sub_000217F0 (0x000217F0), which was matched first;
@@ -142041,7 +142041,7 @@ void Class_005C2220::sub_005C2220()
 }
 
 // ============================================================================
-// [VERIFIED] sub_005C2230 (0x005C2230, 52 B)
+// [VERIFIED] sub_005C2230 = VisibilityHUD::VisibilityHUD (0x005C2230, 52 B)
 // By: RRutherrfordd (Founder) | Flags: /O2 /Ot /Oy /G6 /Gd /GR /EHsc /Zp4
 // ============================================================================
 // Same machine code as sub_001C23D0 (0x001C23D0), which was matched first;
@@ -142187,7 +142187,7 @@ void Class_005C2610::sub_005C2610(float value)
 }
 
 // ============================================================================
-// [VERIFIED] sub_005C2820 (0x005C2820, 18 B)
+// [VERIFIED] sub_005C2820 = HitsHUD::~HitsHUD (0x005C2820, 18 B)
 // By: RRutherrfordd (Founder) | Flags: /O2 /Ot /Oy /G6 /Gd /GR /EHsc /Zp4
 // What it does: HitsHUD destructor: puts back its two vtables (main part, and the subscriber part at +0x64), then the HUD element base destructor (0x005A4720) runs.
 // ============================================================================
@@ -142224,7 +142224,7 @@ HitsHUD::~HitsHUD()
 }
 
 // ============================================================================
-// [VERIFIED] sub_005C2E50 (0x005C2E50, 85 B)
+// [VERIFIED] sub_005C2E50 = HUDDebugInfo::HUDDebugInfo (0x005C2E50, 85 B)
 // By: NoahBPeterson | Flags: /O2 /Ot /Oy /G6 /Gd /GR /EHsc /Zp4
 // ============================================================================
 // Same machine code as sub_001928B0 (0x001928B0), which was matched first;
@@ -142276,7 +142276,7 @@ Class_005C2E50* Class_005C2E50::sub_005C2E50(int a1, int a2)
 }
 
 // ============================================================================
-// [VERIFIED] sub_005C3820 (0x005C3820, 18 B)
+// [VERIFIED] sub_005C3820 = ErrorHandlerHUD::~ErrorHandlerHUD (0x005C3820, 18 B)
 // By: RRutherrfordd (Founder) | Flags: /O2 /Ot /Oy /G6 /Gd /GR /EHsc /Zp4
 // What it does: ErrorHandlerHUD destructor: puts back its two vtables (main part, and the subscriber part at +0x64), then the HUD element base destructor (0x005A4720) runs.
 // ============================================================================
@@ -142416,7 +142416,7 @@ void __cdecl sub_005C44E0(void)
 }
 
 // ============================================================================
-// [VERIFIED] sub_005C4500 (0x005C4500, 13 B)
+// [VERIFIED] sub_005C4500 = GenericMenuItemData::GenericMenuItemData (0x005C4500, 13 B)
 // By: NoahBPeterson | Flags: /O2 /Ot /Oy /G6 /Gd /GR /EHsc /Zp4
 // ============================================================================
 // Same machine code as sub_0016F9D0 (Proto 0x0016F9D0), which was matched first;
@@ -142467,7 +142467,7 @@ bool Class_005C4510::sub_005C4510(bool a1)
 }
 
 // ============================================================================
-// [VERIFIED] sub_005C4520 (0x005C4520, 45 B)
+// [VERIFIED] sub_005C4520 = GenericMenuItem::GenericMenuItem (0x005C4520, 45 B)
 // By: RRutherrfordd (Founder) | Flags: /O2 /Ot /Oy /G6 /Gd /GR /EHsc /Zp4
 // ============================================================================
 // Same machine code as sub_00197030 (0x00197030), which was matched first;
@@ -142832,7 +142832,7 @@ void Class_005C6D70::sub_005C6D70()
 }
 
 // ============================================================================
-// [VERIFIED] sub_005C6EC0 (0x005C6EC0, 18 B)
+// [VERIFIED] sub_005C6EC0 = HUDFrontMeter::~HUDFrontMeter (0x005C6EC0, 18 B)
 // By: RRutherrfordd (Founder) | Flags: /O2 /Ot /Oy /G6 /Gd /GR /EHsc /Zp4
 // What it does: HUDFrontMeter destructor: puts back its two vtables (main part, and the subscriber part at +0x64), then the meter-with-icon base destructor (0x005C61E0) runs.
 // ============================================================================
@@ -142875,7 +142875,7 @@ HUDFrontMeter::~HUDFrontMeter()
 }
 
 // ============================================================================
-// [VERIFIED] sub_005C7270 (0x005C7270, 11 B)
+// [VERIFIED] sub_005C7270 = HUDNPCHealthRestoreData::~HUDNPCHealthRestoreData (0x005C7270, 11 B)
 // By: RRutherrfordd (Founder) | Flags: /O2 /Ot /Oy /G6 /Gd /GR /EHsc /Zp4
 // ============================================================================
 // Same machine code as sub_000217F0 (0x000217F0), which was matched first;
@@ -142901,7 +142901,7 @@ void Class_005C7270::sub_005C7270()
 }
 
 // ============================================================================
-// [VERIFIED] sub_005C7280 (0x005C7280, 18 B)
+// [VERIFIED] sub_005C7280 = HUDNPCHealthMeter::~HUDNPCHealthMeter (0x005C7280, 18 B)
 // By: RRutherrfordd (Founder) | Flags: /O2 /Ot /Oy /G6 /Gd /GR /EHsc /Zp4
 // What it does: HUDNPCHealthMeter destructor: puts back its two vtables (main part, and the subscriber part at +0x64), then the meter-with-icon base destructor runs.
 // ============================================================================
@@ -142997,7 +142997,7 @@ L_57:
 }
 
 // ============================================================================
-// [VERIFIED] sub_005C81B0 (0x005C81B0, 39 B)
+// [VERIFIED] sub_005C81B0 = HUDVisibilityRate::HUDVisibilityRate (0x005C81B0, 39 B)
 // By: RRutherrfordd (Founder) | Flags: /O2 /Ot /Oy /G6 /Gd /GR /EHsc /Zp4
 // ============================================================================
 // Same machine code as sub_0019A600 (0x0019A600), which was matched first;
@@ -143028,7 +143028,7 @@ Class_005C81B0* Class_005C81B0::sub_005C81B0(int a1, int a2)
 }
 
 // ============================================================================
-// [VERIFIED] sub_005C8280 (0x005C8280, 39 B)
+// [VERIFIED] sub_005C8280 = HUDFrontMeter::HUDFrontMeter (0x005C8280, 39 B)
 // By: RRutherrfordd (Founder) | Flags: /O2 /Ot /Oy /G6 /Gd /GR /EHsc /Zp4
 // ============================================================================
 // Same machine code as sub_0019A600 (0x0019A600), which was matched first;
@@ -143129,7 +143129,7 @@ void Class_005CA170::sub_005CA170()
 }
 
 // ============================================================================
-// [VERIFIED] sub_005CACF0 (0x005CACF0, 11 B)
+// [VERIFIED] sub_005CACF0 = RepGainHUD::~RepGainHUD (0x005CACF0, 11 B)
 // By: RRutherrfordd (Founder) | Flags: /O2 /Ot /Oy /G6 /Gd /GR /EHsc /Zp4
 // ============================================================================
 // Same machine code as sub_000217F0 (0x000217F0), which was matched first;
@@ -143390,7 +143390,7 @@ void __cdecl sub_005CD9E0(int a1)
 }
 
 // ============================================================================
-// [VERIFIED] sub_005CE9F0 (0x005CE9F0, 25 B)
+// [VERIFIED] sub_005CE9F0 = HUDTimerRestoreData::HUDTimerRestoreData (0x005CE9F0, 25 B)
 // By: RRutherrfordd (Founder) | Flags: /O2 /Ot /Oy /G6 /Gd /GR /EHsc /Zp4
 // What it does: HUD timer restore data constructor: base part (0x005A37D0), its vtable, and the member at +0x08 zeroed.
 // ============================================================================
@@ -143425,7 +143425,7 @@ HUDTimerRestoreData::HUDTimerRestoreData()
 }
 
 // ============================================================================
-// [VERIFIED] sub_005CEA10 (0x005CEA10, 11 B)
+// [VERIFIED] sub_005CEA10 = HUDTimerRestoreData::~HUDTimerRestoreData (0x005CEA10, 11 B)
 // By: RRutherrfordd (Founder) | Flags: /O2 /Ot /Oy /G6 /Gd /GR /EHsc /Zp4
 // ============================================================================
 // Same machine code as sub_000217F0 (0x000217F0), which was matched first;
@@ -143521,7 +143521,7 @@ void Class_005CEDE0::sub_005CEDE0()
 }
 
 // ============================================================================
-// [VERIFIED] sub_005CF7C0 (0x005CF7C0, 11 B)
+// [VERIFIED] sub_005CF7C0 = HUDMissionReadoutRestoreData::~HUDMissionReadoutRestoreData (0x005CF7C0, 11 B)
 // By: RRutherrfordd (Founder) | Flags: /O2 /Ot /Oy /G6 /Gd /GR /EHsc /Zp4
 // ============================================================================
 // Same machine code as sub_000217F0 (0x000217F0), which was matched first;
@@ -143654,7 +143654,7 @@ L_2D:
 }
 
 // ============================================================================
-// [VERIFIED] sub_005CFCD0 (0x005CFCD0, 39 B)
+// [VERIFIED] sub_005CFCD0 = HUDCashReadout::HUDCashReadout (0x005CFCD0, 39 B)
 // By: RRutherrfordd (Founder) | Flags: /O2 /Ot /Oy /G6 /Gd /GR /EHsc /Zp4
 // ============================================================================
 // Same machine code as sub_0019A600 (0x0019A600), which was matched first;
@@ -143685,7 +143685,7 @@ Class_005CFCD0* Class_005CFCD0::sub_005CFCD0(int a1, int a2)
 }
 
 // ============================================================================
-// [VERIFIED] sub_005CFD30 (0x005CFD30, 39 B)
+// [VERIFIED] sub_005CFD30 = HUDDrugsReadout::HUDDrugsReadout (0x005CFD30, 39 B)
 // By: RRutherrfordd (Founder) | Flags: /O2 /Ot /Oy /G6 /Gd /GR /EHsc /Zp4
 // ============================================================================
 // Same machine code as sub_0019A600 (0x0019A600), which was matched first;
@@ -143739,7 +143739,7 @@ void Class_005CFE20::sub_005CFE20()
 }
 
 // ============================================================================
-// [VERIFIED] sub_005D0270 (0x005D0270, 76 B)
+// [VERIFIED] sub_005D0270 = VehicleSelectionHUD::~VehicleSelectionHUD (0x005D0270, 76 B)
 // By: RRutherrfordd (Founder) | Flags: /O2 /Ot /Oy /G6 /Gd /GR /EHsc /Zp4
 // What it does: The destructor the compiler wrote for VehicleSelectionHUD: runs the destructor of the member at +0x70 (0x005E1BB0), then that of its base HUDElement2.
 // ============================================================================
@@ -144081,7 +144081,7 @@ extern "C" void __stdcall sub_005D07B0(int value)
 }
 
 // ============================================================================
-// [VERIFIED] sub_005D0D80 (0x005D0D80, 115 B)
+// [VERIFIED] sub_005D0D80 = ConcreteClassRep<HitsHUD>::ConcreteClassRep (0x005D0D80, 115 B)
 // By: RRutherrfordd (Founder) | Flags: /O2 /Ot /Oy /G6 /Gd /GR /EHsc /Zp4
 // What it does: Builds the script class record for HitsHUD: stores its name, sets type byte +0x28 to 9 and adds it to the list of script classes (0x00495680).
 // ============================================================================
@@ -144242,7 +144242,7 @@ void __cdecl sub_005D0EF0(Object* object, int unused, Request* request)
 }
 
 // ============================================================================
-// [VERIFIED] sub_005D0F30 (0x005D0F30, 115 B)
+// [VERIFIED] sub_005D0F30 = ConcreteClassRep<BusinessHUD>::ConcreteClassRep (0x005D0F30, 115 B)
 // By: RRutherrfordd (Founder) | Flags: /O2 /Ot /Oy /G6 /Gd /GR /EHsc /Zp4
 // What it does: Builds the script class record for BusinessHUD: stores its name, sets type byte +0x28 to 9 and adds it to the list of script classes (0x00495680).
 // ============================================================================
@@ -144306,7 +144306,7 @@ template <> ConcreteClassRep<BusinessHUD>::ConcreteClassRep(const char* name, in
 }
 
 // ============================================================================
-// [VERIFIED] sub_005D1010 (0x005D1010, 115 B)
+// [VERIFIED] sub_005D1010 = ConcreteClassRep<BusinessDetailHUD>::ConcreteClassRep (0x005D1010, 115 B)
 // By: RRutherrfordd (Founder) | Flags: /O2 /Ot /Oy /G6 /Gd /GR /EHsc /Zp4
 // What it does: Builds the script class record for BusinessDetailHUD: stores its name, sets type byte +0x28 to 9 and adds it to the list of script classes (0x00495680).
 // ============================================================================
@@ -144370,7 +144370,7 @@ template <> ConcreteClassRep<BusinessDetailHUD>::ConcreteClassRep(const char* na
 }
 
 // ============================================================================
-// [VERIFIED] sub_005D10F0 (0x005D10F0, 115 B)
+// [VERIFIED] sub_005D10F0 = ConcreteClassRep<HUDDebugInfo>::ConcreteClassRep (0x005D10F0, 115 B)
 // By: RRutherrfordd (Founder) | Flags: /O2 /Ot /Oy /G6 /Gd /GR /EHsc /Zp4
 // What it does: Builds the script class record for HUDDebugInfo: stores its name, sets type byte +0x28 to 9 and adds it to the list of script classes (0x00495680).
 // ============================================================================
@@ -144434,7 +144434,7 @@ template <> ConcreteClassRep<HUDDebugInfo>::ConcreteClassRep(const char* name, i
 }
 
 // ============================================================================
-// [VERIFIED] sub_005D1220 (0x005D1220, 115 B)
+// [VERIFIED] sub_005D1220 = ConcreteClassRep<DrugWarsHUD>::ConcreteClassRep (0x005D1220, 115 B)
 // By: RRutherrfordd (Founder) | Flags: /O2 /Ot /Oy /G6 /Gd /GR /EHsc /Zp4
 // What it does: Builds the script class record for DrugWarsHUD: stores its name, sets type byte +0x28 to 9 and adds it to the list of script classes (0x00495680).
 // ============================================================================
@@ -144542,7 +144542,7 @@ void __cdecl sub_005D1300(Object* object, int unused, Request* request)
 }
 
 // ============================================================================
-// [VERIFIED] sub_005D1340 (0x005D1340, 115 B)
+// [VERIFIED] sub_005D1340 = ConcreteClassRep<EmpireHUD>::ConcreteClassRep (0x005D1340, 115 B)
 // By: RRutherrfordd (Founder) | Flags: /O2 /Ot /Oy /G6 /Gd /GR /EHsc /Zp4
 // What it does: Builds the script class record for EmpireHUD: stores its name, sets type byte +0x28 to 9 and adds it to the list of script classes (0x00495680).
 // ============================================================================
@@ -144606,7 +144606,7 @@ template <> ConcreteClassRep<EmpireHUD>::ConcreteClassRep(const char* name, int 
 }
 
 // ============================================================================
-// [VERIFIED] sub_005D1420 (0x005D1420, 115 B)
+// [VERIFIED] sub_005D1420 = ConcreteClassRep<ErrorHandlerHUD>::ConcreteClassRep (0x005D1420, 115 B)
 // By: RRutherrfordd (Founder) | Flags: /O2 /Ot /Oy /G6 /Gd /GR /EHsc /Zp4
 // What it does: Builds the script class record for ErrorHandlerHUD: stores its name, sets type byte +0x28 to 9 and adds it to the list of script classes (0x00495680).
 // ============================================================================
@@ -144670,7 +144670,7 @@ template <> ConcreteClassRep<ErrorHandlerHUD>::ConcreteClassRep(const char* name
 }
 
 // ============================================================================
-// [VERIFIED] sub_005D1500 (0x005D1500, 115 B)
+// [VERIFIED] sub_005D1500 = ConcreteClassRep<HUDImageDisplay>::ConcreteClassRep (0x005D1500, 115 B)
 // By: RRutherrfordd (Founder) | Flags: /O2 /Ot /Oy /G6 /Gd /GR /EHsc /Zp4
 // What it does: Builds the script class record for HUDImageDisplay: stores its name, sets type byte +0x28 to 9 and adds it to the list of script classes (0x00495680).
 // ============================================================================
@@ -144759,7 +144759,7 @@ void __cdecl sub_005D15E0(Class_005D15E0* object, int argc, const char** argv)
 }
 
 // ============================================================================
-// [VERIFIED] sub_005D1600 (0x005D1600, 115 B)
+// [VERIFIED] sub_005D1600 = ConcreteClassRep<LookTutorialHUD>::ConcreteClassRep (0x005D1600, 115 B)
 // By: RRutherrfordd (Founder) | Flags: /O2 /Ot /Oy /G6 /Gd /GR /EHsc /Zp4
 // What it does: Builds the script class record for LookTutorialHUD: stores its name, sets type byte +0x28 to 9 and adds it to the list of script classes (0x00495680).
 // ============================================================================
@@ -144996,7 +144996,7 @@ void __cdecl sub_005D1F90()
 }
 
 // ============================================================================
-// [VERIFIED] sub_005D1FF0 (0x005D1FF0, 115 B)
+// [VERIFIED] sub_005D1FF0 = ConcreteClassRep<HUDMeterWithIcon>::ConcreteClassRep (0x005D1FF0, 115 B)
 // By: RRutherrfordd (Founder) | Flags: /O2 /Ot /Oy /G6 /Gd /GR /EHsc /Zp4
 // What it does: Builds the script class record for HUDMeterWithIcon: stores its name, sets type byte +0x28 to 9 and adds it to the list of script classes (0x00495680).
 // ============================================================================
@@ -145060,7 +145060,7 @@ template <> ConcreteClassRep<HUDMeterWithIcon>::ConcreteClassRep(const char* nam
 }
 
 // ============================================================================
-// [VERIFIED] sub_005D20D0 (0x005D20D0, 115 B)
+// [VERIFIED] sub_005D20D0 = ConcreteClassRep<HUDHealth>::ConcreteClassRep (0x005D20D0, 115 B)
 // By: RRutherrfordd (Founder) | Flags: /O2 /Ot /Oy /G6 /Gd /GR /EHsc /Zp4
 // What it does: Builds the script class record for HUDHealth: stores its name, sets type byte +0x28 to 9 and adds it to the list of script classes (0x00495680).
 // ============================================================================
@@ -145124,7 +145124,7 @@ template <> ConcreteClassRep<HUDHealth>::ConcreteClassRep(const char* name, int 
 }
 
 // ============================================================================
-// [VERIFIED] sub_005D21B0 (0x005D21B0, 115 B)
+// [VERIFIED] sub_005D21B0 = ConcreteClassRep<HUDBalls>::ConcreteClassRep (0x005D21B0, 115 B)
 // By: RRutherrfordd (Founder) | Flags: /O2 /Ot /Oy /G6 /Gd /GR /EHsc /Zp4
 // What it does: Builds the script class record for HUDBalls: stores its name, sets type byte +0x28 to 9 and adds it to the list of script classes (0x00495680).
 // ============================================================================
@@ -145188,7 +145188,7 @@ template <> ConcreteClassRep<HUDBalls>::ConcreteClassRep(const char* name, int a
 }
 
 // ============================================================================
-// [VERIFIED] sub_005D2290 (0x005D2290, 115 B)
+// [VERIFIED] sub_005D2290 = ConcreteClassRep<HUDVisibilityRate>::ConcreteClassRep (0x005D2290, 115 B)
 // By: RRutherrfordd (Founder) | Flags: /O2 /Ot /Oy /G6 /Gd /GR /EHsc /Zp4
 // What it does: Builds the script class record for HUDVisibilityRate: stores its name, sets type byte +0x28 to 9 and adds it to the list of script classes (0x00495680).
 // ============================================================================
@@ -145252,7 +145252,7 @@ template <> ConcreteClassRep<HUDVisibilityRate>::ConcreteClassRep(const char* na
 }
 
 // ============================================================================
-// [VERIFIED] sub_005D2370 (0x005D2370, 115 B)
+// [VERIFIED] sub_005D2370 = ConcreteClassRep<HUDHeatMeter>::ConcreteClassRep (0x005D2370, 115 B)
 // By: RRutherrfordd (Founder) | Flags: /O2 /Ot /Oy /G6 /Gd /GR /EHsc /Zp4
 // What it does: Builds the script class record for HUDHeatMeter: stores its name, sets type byte +0x28 to 9 and adds it to the list of script classes (0x00495680).
 // ============================================================================
@@ -145316,7 +145316,7 @@ template <> ConcreteClassRep<HUDHeatMeter>::ConcreteClassRep(const char* name, i
 }
 
 // ============================================================================
-// [VERIFIED] sub_005D2440 (0x005D2440, 115 B)
+// [VERIFIED] sub_005D2440 = ConcreteClassRep<HUDFrontMeter>::ConcreteClassRep (0x005D2440, 115 B)
 // By: RRutherrfordd (Founder) | Flags: /O2 /Ot /Oy /G6 /Gd /GR /EHsc /Zp4
 // What it does: Builds the script class record for HUDFrontMeter: stores its name, sets type byte +0x28 to 9 and adds it to the list of script classes (0x00495680).
 // ============================================================================
@@ -145380,7 +145380,7 @@ template <> ConcreteClassRep<HUDFrontMeter>::ConcreteClassRep(const char* name, 
 }
 
 // ============================================================================
-// [VERIFIED] sub_005D2520 (0x005D2520, 115 B)
+// [VERIFIED] sub_005D2520 = ConcreteClassRep<HUDNPCHealthMeter>::ConcreteClassRep (0x005D2520, 115 B)
 // By: RRutherrfordd (Founder) | Flags: /O2 /Ot /Oy /G6 /Gd /GR /EHsc /Zp4
 // What it does: Builds the script class record for HUDNPCHealthMeter: stores its name, sets type byte +0x28 to 9 and adds it to the list of script classes (0x00495680).
 // ============================================================================
@@ -145467,7 +145467,7 @@ void __cdecl sub_005D2600(GenericCharacterCamera* camera)
 }
 
 // ============================================================================
-// [VERIFIED] sub_005D2610 (0x005D2610, 115 B)
+// [VERIFIED] sub_005D2610 = ConcreteClassRep<MissionCompleteHUD>::ConcreteClassRep (0x005D2610, 115 B)
 // By: RRutherrfordd (Founder) | Flags: /O2 /Ot /Oy /G6 /Gd /GR /EHsc /Zp4
 // What it does: Builds the script class record for MissionCompleteHUD: stores its name, sets type byte +0x28 to 9 and adds it to the list of script classes (0x00495680).
 // ============================================================================
@@ -145547,7 +145547,7 @@ void __cdecl sub_005D26F0(Object* object)
 }
 
 // ============================================================================
-// [VERIFIED] sub_005D2700 (0x005D2700, 115 B)
+// [VERIFIED] sub_005D2700 = ConcreteClassRep<RepGainHUD>::ConcreteClassRep (0x005D2700, 115 B)
 // By: RRutherrfordd (Founder) | Flags: /O2 /Ot /Oy /G6 /Gd /GR /EHsc /Zp4
 // What it does: Builds the script class record for RepGainHUD: stores its name, sets type byte +0x28 to 9 and adds it to the list of script classes (0x00495680).
 // ============================================================================
@@ -145649,7 +145649,7 @@ L_26:
 }
 
 // ============================================================================
-// [VERIFIED] sub_005D2890 (0x005D2890, 115 B)
+// [VERIFIED] sub_005D2890 = ConcreteClassRep<HUDScreenFX>::ConcreteClassRep (0x005D2890, 115 B)
 // By: RRutherrfordd (Founder) | Flags: /O2 /Ot /Oy /G6 /Gd /GR /EHsc /Zp4
 // What it does: Builds the script class record for HUDScreenFX: stores its name, sets type byte +0x28 to 9 and adds it to the list of script classes (0x00495680).
 // ============================================================================
@@ -146095,7 +146095,7 @@ void Class_005D2B10::sub_005D2B10()
 }
 
 // ============================================================================
-// [VERIFIED] sub_005D2C10 (0x005D2C10, 115 B)
+// [VERIFIED] sub_005D2C10 = ConcreteClassRep<HUDTapePlayer>::ConcreteClassRep (0x005D2C10, 115 B)
 // By: RRutherrfordd (Founder) | Flags: /O2 /Ot /Oy /G6 /Gd /GR /EHsc /Zp4
 // What it does: Builds the script class record for HUDTapePlayer: stores its name, sets type byte +0x28 to 9 and adds it to the list of script classes (0x00495680).
 // ============================================================================
@@ -146159,7 +146159,7 @@ template <> ConcreteClassRep<HUDTapePlayer>::ConcreteClassRep(const char* name, 
 }
 
 // ============================================================================
-// [VERIFIED] sub_005D2CF0 (0x005D2CF0, 115 B)
+// [VERIFIED] sub_005D2CF0 = ConcreteClassRep<HUDTimer>::ConcreteClassRep (0x005D2CF0, 115 B)
 // By: RRutherrfordd (Founder) | Flags: /O2 /Ot /Oy /G6 /Gd /GR /EHsc /Zp4
 // What it does: Builds the script class record for HUDTimer: stores its name, sets type byte +0x28 to 9 and adds it to the list of script classes (0x00495680).
 // ============================================================================
@@ -146258,7 +146258,7 @@ void __cdecl sub_005D2E40()
 }
 
 // ============================================================================
-// [VERIFIED] sub_005D2F00 (0x005D2F00, 115 B)
+// [VERIFIED] sub_005D2F00 = ConcreteClassRep<HUDTrackable>::ConcreteClassRep (0x005D2F00, 115 B)
 // By: RRutherrfordd (Founder) | Flags: /O2 /Ot /Oy /G6 /Gd /GR /EHsc /Zp4
 // What it does: Builds the script class record for HUDTrackable: stores its name, sets type byte +0x28 to 9 and adds it to the list of script classes (0x00495680).
 // ============================================================================
@@ -146322,7 +146322,7 @@ template <> ConcreteClassRep<HUDTrackable>::ConcreteClassRep(const char* name, i
 }
 
 // ============================================================================
-// [VERIFIED] sub_005D2FE0 (0x005D2FE0, 115 B)
+// [VERIFIED] sub_005D2FE0 = ConcreteClassRep<HUDCashReadout>::ConcreteClassRep (0x005D2FE0, 115 B)
 // By: RRutherrfordd (Founder) | Flags: /O2 /Ot /Oy /G6 /Gd /GR /EHsc /Zp4
 // What it does: Builds the script class record for HUDCashReadout: stores its name, sets type byte +0x28 to 9 and adds it to the list of script classes (0x00495680).
 // ============================================================================
@@ -146386,7 +146386,7 @@ template <> ConcreteClassRep<HUDCashReadout>::ConcreteClassRep(const char* name,
 }
 
 // ============================================================================
-// [VERIFIED] sub_005D30C0 (0x005D30C0, 115 B)
+// [VERIFIED] sub_005D30C0 = ConcreteClassRep<HUDDrugsReadout>::ConcreteClassRep (0x005D30C0, 115 B)
 // By: RRutherrfordd (Founder) | Flags: /O2 /Ot /Oy /G6 /Gd /GR /EHsc /Zp4
 // What it does: Builds the script class record for HUDDrugsReadout: stores its name, sets type byte +0x28 to 9 and adds it to the list of script classes (0x00495680).
 // ============================================================================
@@ -146450,7 +146450,7 @@ template <> ConcreteClassRep<HUDDrugsReadout>::ConcreteClassRep(const char* name
 }
 
 // ============================================================================
-// [VERIFIED] sub_005D31A0 (0x005D31A0, 115 B)
+// [VERIFIED] sub_005D31A0 = ConcreteClassRep<HUDMissionReadout>::ConcreteClassRep (0x005D31A0, 115 B)
 // By: RRutherrfordd (Founder) | Flags: /O2 /Ot /Oy /G6 /Gd /GR /EHsc /Zp4
 // What it does: Builds the script class record for HUDMissionReadout: stores its name, sets type byte +0x28 to 9 and adds it to the list of script classes (0x00495680).
 // ============================================================================
@@ -146558,7 +146558,7 @@ void __cdecl sub_005D3280(Object* object, int unused, Request* request)
 }
 
 // ============================================================================
-// [VERIFIED] sub_005D32C0 (0x005D32C0, 115 B)
+// [VERIFIED] sub_005D32C0 = ConcreteClassRep<VehicleSelectionHUD>::ConcreteClassRep (0x005D32C0, 115 B)
 // By: RRutherrfordd (Founder) | Flags: /O2 /Ot /Oy /G6 /Gd /GR /EHsc /Zp4
 // What it does: Builds the script class record for VehicleSelectionHUD: stores its name, sets type byte +0x28 to 9 and adds it to the list of script classes (0x00495680).
 // ============================================================================
@@ -146806,7 +146806,7 @@ void __cdecl sub_005D3480(int a1, int a2, int a3)
 }
 
 // ============================================================================
-// [VERIFIED] sub_005D34A0 (0x005D34A0, 115 B)
+// [VERIFIED] sub_005D34A0 = ConcreteClassRep<InvSelectionHUD>::ConcreteClassRep (0x005D34A0, 115 B)
 // By: RRutherrfordd (Founder) | Flags: /O2 /Ot /Oy /G6 /Gd /GR /EHsc /Zp4
 // What it does: Builds the script class record for InvSelectionHUD: stores its name, sets type byte +0x28 to 9 and adds it to the list of script classes (0x00495680).
 // ============================================================================
@@ -147348,7 +147348,7 @@ void __cdecl sub_005D3950()
 }
 
 // ============================================================================
-// [VERIFIED] sub_005D3A60 (0x005D3A60, 115 B)
+// [VERIFIED] sub_005D3A60 = ConcreteClassRep<GOPoint>::ConcreteClassRep (0x005D3A60, 115 B)
 // By: RRutherrfordd (Founder) | Flags: /O2 /Ot /Oy /G6 /Gd /GR /EHsc /Zp4
 // What it does: Builds the script class record for GOPoint: stores its name, sets type byte +0x28 to 9 and adds it to the list of script classes (0x00495680).
 // ============================================================================
@@ -147412,7 +147412,7 @@ template <> ConcreteClassRep<GOPoint>::ConcreteClassRep(const char* name, int a2
 }
 
 // ============================================================================
-// [VERIFIED] sub_005D3B40 (0x005D3B40, 115 B)
+// [VERIFIED] sub_005D3B40 = ConcreteClassRep<MapHUD2>::ConcreteClassRep (0x005D3B40, 115 B)
 // By: RRutherrfordd (Founder) | Flags: /O2 /Ot /Oy /G6 /Gd /GR /EHsc /Zp4
 // What it does: Builds the script class record for MapHUD2: stores its name, sets type byte +0x28 to 9 and adds it to the list of script classes (0x00495680).
 // ============================================================================
@@ -147476,7 +147476,7 @@ template <> ConcreteClassRep<MapHUD2>::ConcreteClassRep(const char* name, int a2
 }
 
 // ============================================================================
-// [VERIFIED] sub_005D3C20 (0x005D3C20, 115 B)
+// [VERIFIED] sub_005D3C20 = ConcreteClassRep<TargetHUD>::ConcreteClassRep (0x005D3C20, 115 B)
 // By: RRutherrfordd (Founder) | Flags: /O2 /Ot /Oy /G6 /Gd /GR /EHsc /Zp4
 // What it does: Builds the script class record for TargetHUD: stores its name, sets type byte +0x28 to 9 and adds it to the list of script classes (0x00495680).
 // ============================================================================
@@ -147584,7 +147584,7 @@ void __cdecl sub_005D3D00(Object* object, int unused, Request* request)
 }
 
 // ============================================================================
-// [VERIFIED] sub_005D3D40 (0x005D3D40, 115 B)
+// [VERIFIED] sub_005D3D40 = ConcreteClassRep<ViceCopHUD>::ConcreteClassRep (0x005D3D40, 115 B)
 // By: RRutherrfordd (Founder) | Flags: /O2 /Ot /Oy /G6 /Gd /GR /EHsc /Zp4
 // What it does: Builds the script class record for ViceCopHUD: stores its name, sets type byte +0x28 to 9 and adds it to the list of script classes (0x00495680).
 // ============================================================================
@@ -147648,7 +147648,7 @@ template <> ConcreteClassRep<ViceCopHUD>::ConcreteClassRep(const char* name, int
 }
 
 // ============================================================================
-// [VERIFIED] sub_005D3E40 (0x005D3E40, 115 B)
+// [VERIFIED] sub_005D3E40 = ConcreteClassRep<WeaponHUD>::ConcreteClassRep (0x005D3E40, 115 B)
 // By: RRutherrfordd (Founder) | Flags: /O2 /Ot /Oy /G6 /Gd /GR /EHsc /Zp4
 // What it does: Builds the script class record for WeaponHUD: stores its name, sets type byte +0x28 to 9 and adds it to the list of script classes (0x00495680).
 // ============================================================================
@@ -148003,7 +148003,7 @@ void Class_005D4890::sub_005D4890()
 }
 
 // ============================================================================
-// [VERIFIED] sub_005D5560 (0x005D5560, 18 B)
+// [VERIFIED] sub_005D5560 = WeaponHUD::~WeaponHUD (0x005D5560, 18 B)
 // By: RRutherrfordd (Founder) | Flags: /O2 /Ot /Oy /G6 /Gd /GR /EHsc /Zp4
 // What it does: WeaponHUD destructor: puts back its two vtables (main part, and the subscriber part at +0x64), then the HUD element base destructor (0x005A4720) runs.
 // ============================================================================
@@ -148103,7 +148103,7 @@ void Class_005D60C0::sub_005D60C0()
 }
 
 // ============================================================================
-// [VERIFIED] sub_005D6760 (0x005D6760, 115 B)
+// [VERIFIED] sub_005D6760 = ConcreteClassRep<HUDLoadingScreen>::ConcreteClassRep (0x005D6760, 115 B)
 // By: RRutherrfordd (Founder) | Flags: /O2 /Ot /Oy /G6 /Gd /GR /EHsc /Zp4
 // What it does: Builds the script class record for HUDLoadingScreen: stores its name, sets type byte +0x28 to 9 and adds it to the list of script classes (0x00495680).
 // ============================================================================
@@ -148583,7 +148583,7 @@ void __cdecl InvSelectionHUD_StopInventorySelect(Class_005D6FB0* object, int arg
 }
 
 // ============================================================================
-// [VERIFIED] sub_005D9570 (0x005D9570, 115 B)
+// [VERIFIED] sub_005D9570 = ConcreteClassRep<HUDCallout2>::ConcreteClassRep (0x005D9570, 115 B)
 // By: RRutherrfordd (Founder) | Flags: /O2 /Ot /Oy /G6 /Gd /GR /EHsc /Zp4
 // What it does: Builds the script class record for HUDCallout2: stores its name, sets type byte +0x28 to 9 and adds it to the list of script classes (0x00495680).
 // ============================================================================
@@ -148647,7 +148647,7 @@ template <> ConcreteClassRep<HUDCallout2>::ConcreteClassRep(const char* name, in
 }
 
 // ============================================================================
-// [VERIFIED] sub_005D9650 (0x005D9650, 115 B)
+// [VERIFIED] sub_005D9650 = ConcreteClassRep<HUDSubtitle>::ConcreteClassRep (0x005D9650, 115 B)
 // By: RRutherrfordd (Founder) | Flags: /O2 /Ot /Oy /G6 /Gd /GR /EHsc /Zp4
 // What it does: Builds the script class record for HUDSubtitle: stores its name, sets type byte +0x28 to 9 and adds it to the list of script classes (0x00495680).
 // ============================================================================
@@ -148737,7 +148737,7 @@ void __cdecl ContextualActionDialog_Exit(int a1, int argc, const char** argv)
 }
 
 // ============================================================================
-// [VERIFIED] sub_005D9840 (0x005D9840, 115 B)
+// [VERIFIED] sub_005D9840 = ConcreteClassRep<PromptHUD>::ConcreteClassRep (0x005D9840, 115 B)
 // By: RRutherrfordd (Founder) | Flags: /O2 /Ot /Oy /G6 /Gd /GR /EHsc /Zp4
 // What it does: Builds the script class record for PromptHUD: stores its name, sets type byte +0x28 to 9 and adds it to the list of script classes (0x00495680).
 // ============================================================================
@@ -148859,7 +148859,7 @@ void __cdecl sub_005D9950(int a1, int a2, int a3)
 }
 
 // ============================================================================
-// [VERIFIED] sub_005D9970 (0x005D9970, 115 B)
+// [VERIFIED] sub_005D9970 = ConcreteClassRep<SystemDialogBox>::ConcreteClassRep (0x005D9970, 115 B)
 // By: RRutherrfordd (Founder) | Flags: /O2 /Ot /Oy /G6 /Gd /GR /EHsc /Zp4
 // What it does: Builds the script class record for SystemDialogBox: stores its name, sets type byte +0x28 to 9 and adds it to the list of script classes (0x00495680).
 // ============================================================================
@@ -149434,7 +149434,7 @@ Class_005DC680* Class_005DC680::sub_005DC680(int a1, int a2, int a3)
 }
 
 // ============================================================================
-// [VERIFIED] sub_005DC6D0 (0x005DC6D0, 46 B)
+// [VERIFIED] sub_005DC6D0 = LoadObject::LoadObject (0x005DC6D0, 46 B)
 // By: NoahBPeterson | Flags: /O2 /Ot /Oy /G6 /Gd /GR /EHsc /Zp4
 // ============================================================================
 // Same machine code as sub_00190300 (Proto 0x00190300), which was matched first;
@@ -149468,7 +149468,7 @@ Class_005DC6D0* Class_005DC6D0::sub_005DC6D0(int a1, int a2)
 }
 
 // ============================================================================
-// [VERIFIED] sub_005DC710 (0x005DC710, 11 B)
+// [VERIFIED] sub_005DC710 = LoadObject::~LoadObject (0x005DC710, 11 B)
 // By: RRutherrfordd (Founder) | Flags: /O2 /Ot /Oy /G6 /Gd /GR /EHsc /Zp4
 // ============================================================================
 // Same machine code as sub_000217F0 (0x000217F0), which was matched first;
@@ -150166,7 +150166,7 @@ int Class_005DE090::sub_005DE090()
 }
 
 // ============================================================================
-// [VERIFIED] sub_005DE110 (0x005DE110, 115 B)
+// [VERIFIED] sub_005DE110 = ConcreteClassRep<LoadObject>::ConcreteClassRep (0x005DE110, 115 B)
 // By: RRutherrfordd (Founder) | Flags: /O2 /Ot /Oy /G6 /Gd /GR /EHsc /Zp4
 // What it does: Builds the script class record for LoadObject: stores its name, sets type byte +0x28 to 9 and adds it to the list of script classes (0x00495680).
 // ============================================================================
@@ -150298,7 +150298,7 @@ void __cdecl sub_005DE250(Object* object)
 }
 
 // ============================================================================
-// [VERIFIED] sub_005DE260 (0x005DE260, 115 B)
+// [VERIFIED] sub_005DE260 = ConcreteClassRep<LoadPackage>::ConcreteClassRep (0x005DE260, 115 B)
 // By: RRutherrfordd (Founder) | Flags: /O2 /Ot /Oy /G6 /Gd /GR /EHsc /Zp4
 // What it does: Builds the script class record for LoadPackage: stores its name, sets type byte +0x28 to 9 and adds it to the list of script classes (0x00495680).
 // ============================================================================
@@ -150574,7 +150574,7 @@ L_39:
 }
 
 // ============================================================================
-// [VERIFIED] sub_005DF380 (0x005DF380, 11 B)
+// [VERIFIED] sub_005DF380 = MissionGroup::~MissionGroup (0x005DF380, 11 B)
 // By: RRutherrfordd (Founder) | Flags: /O2 /Ot /Oy /G6 /Gd /GR /EHsc /Zp4
 // ============================================================================
 // Same machine code as sub_000217F0 (0x000217F0), which was matched first;
@@ -151241,7 +151241,7 @@ void __cdecl sub_005DFA70(Class_005DFA70* object, int argc, const char** argv)
 }
 
 // ============================================================================
-// [VERIFIED] sub_005DFA90 (0x005DFA90, 115 B)
+// [VERIFIED] sub_005DFA90 = ConcreteClassRep<MissionGroup>::ConcreteClassRep (0x005DFA90, 115 B)
 // By: RRutherrfordd (Founder) | Flags: /O2 /Ot /Oy /G6 /Gd /GR /EHsc /Zp4
 // What it does: Builds the script class record for MissionGroup: stores its name, sets type byte +0x28 to 9 and adds it to the list of script classes (0x00495680).
 // ============================================================================
@@ -151305,7 +151305,7 @@ template <> ConcreteClassRep<MissionGroup>::ConcreteClassRep(const char* name, i
 }
 
 // ============================================================================
-// [VERIFIED] sub_005DFB40 (0x005DFB40, 115 B)
+// [VERIFIED] sub_005DFB40 = ConcreteClassRep<MissionStage>::ConcreteClassRep (0x005DFB40, 115 B)
 // By: RRutherrfordd (Founder) | Flags: /O2 /Ot /Oy /G6 /Gd /GR /EHsc /Zp4
 // What it does: Builds the script class record for MissionStage: stores its name, sets type byte +0x28 to 9 and adds it to the list of script classes (0x00495680).
 // ============================================================================
@@ -151369,7 +151369,7 @@ template <> ConcreteClassRep<MissionStage>::ConcreteClassRep(const char* name, i
 }
 
 // ============================================================================
-// [VERIFIED] sub_005DFBF0 (0x005DFBF0, 103 B)
+// [VERIFIED] sub_005DFBF0 = CScript::Method0<char*>::Method0 (0x005DFBF0, 103 B)
 // By: RRutherrfordd (Founder) | Flags: /O2 /Ot /Oy /G6 /Gd /GR /EHsc /Zp4
 // What it does: Constructor of CScript::Method0<char* >: base set up for 0 arguments, keeps the function at +0x0C and the return type's code (from 0x00488230) at +0x09.
 // ============================================================================
@@ -151528,7 +151528,7 @@ void __cdecl sub_005DFDA0(void)
 }
 
 // ============================================================================
-// [VERIFIED] sub_005DFF30 (0x005DFF30, 11 B)
+// [VERIFIED] sub_005DFF30 = EnvironmentObject::~EnvironmentObject (0x005DFF30, 11 B)
 // By: RRutherrfordd (Founder) | Flags: /O2 /Ot /Oy /G6 /Gd /GR /EHsc /Zp4
 // ============================================================================
 // Same machine code as sub_000217F0 (0x000217F0), which was matched first;
@@ -151716,7 +151716,7 @@ void* __cdecl sub_005E0180(int a1, int a2)
 }
 
 // ============================================================================
-// [VERIFIED] sub_005E06A0 (0x005E06A0, 115 B)
+// [VERIFIED] sub_005E06A0 = ConcreteClassRep<EnvironmentObject>::ConcreteClassRep (0x005E06A0, 115 B)
 // By: RRutherrfordd (Founder) | Flags: /O2 /Ot /Oy /G6 /Gd /GR /EHsc /Zp4
 // What it does: Builds the script class record for EnvironmentObject: stores its name, sets type byte +0x28 to 9 and adds it to the list of script classes (0x00495680).
 // ============================================================================
@@ -152140,7 +152140,7 @@ void __cdecl OceanObject_SetTuningTemplate(Class_005E0270* object, int argc, con
 }
 
 // ============================================================================
-// [VERIFIED] sub_005E13D0 (0x005E13D0, 115 B)
+// [VERIFIED] sub_005E13D0 = ConcreteClassRep<OceanObject>::ConcreteClassRep (0x005E13D0, 115 B)
 // By: RRutherrfordd (Founder) | Flags: /O2 /Ot /Oy /G6 /Gd /GR /EHsc /Zp4
 // What it does: Builds the script class record for OceanObject: stores its name, sets type byte +0x28 to 9 and adds it to the list of script classes (0x00495680).
 // ============================================================================
@@ -152221,7 +152221,7 @@ int __cdecl sub_005E14B0(void)
 }
 
 // ============================================================================
-// [VERIFIED] sub_005E1ED0 (0x005E1ED0, 27 B)
+// [VERIFIED] sub_005E1ED0 = PauseMenuPage::PauseMenuPageItemData::PauseMenuPageItemData (0x005E1ED0, 27 B)
 // By: RRutherrfordd (Founder) | Flags: /O2 /Ot /Oy /G6 /Gd /GR /EHsc /Zp4
 // ============================================================================
 // Same machine code as sub_0011FD50 (0x0011FD50), which was matched first;
@@ -152251,7 +152251,7 @@ Class_005E1ED0* Class_005E1ED0::sub_005E1ED0(int a1)
 }
 
 // ============================================================================
-// [VERIFIED] sub_005E2100 (0x005E2100, 7 B)
+// [VERIFIED] sub_005E2100 = ExoticsHUD2::ExoticsHUDMenuItemData::~ExoticsHUDMenuItemData (0x005E2100, 7 B)
 // By: RRutherrfordd (Founder) | Flags: /O2 /Ot /Oy /G6 /Gd /GR /EHsc /Zp4
 // ============================================================================
 // Same machine code as sub_000732F0 (0x000732F0), which was matched first;
@@ -152275,7 +152275,7 @@ void Class_005E2100::sub_005E2100()
 }
 
 // ============================================================================
-// [VERIFIED] sub_005E2130 (0x005E2130, 39 B)
+// [VERIFIED] sub_005E2130 = PauseMenuPageController::PauseMenuPageController (0x005E2130, 39 B)
 // By: RRutherrfordd (Founder) | Flags: /O2 /Ot /Oy /G6 /Gd /GR /EHsc /Zp4
 // ============================================================================
 // Same machine code as sub_0019A600 (0x0019A600), which was matched first;
@@ -152306,7 +152306,7 @@ Class_005E2130* Class_005E2130::sub_005E2130(int a1, int a2)
 }
 
 // ============================================================================
-// [VERIFIED] sub_005E25E0 (0x005E25E0, 39 B)
+// [VERIFIED] sub_005E25E0 = PauseMenuPageControllerConfig::PauseMenuPageControllerConfig (0x005E25E0, 39 B)
 // By: RRutherrfordd (Founder) | Flags: /O2 /Ot /Oy /G6 /Gd /GR /EHsc /Zp4
 // ============================================================================
 // Same machine code as sub_0019A600 (0x0019A600), which was matched first;
@@ -152337,7 +152337,7 @@ Class_005E25E0* Class_005E25E0::sub_005E25E0(int a1, int a2)
 }
 
 // ============================================================================
-// [VERIFIED] sub_005E26C0 (0x005E26C0, 47 B)
+// [VERIFIED] sub_005E26C0 = PauseMenuPageControllerConfig::PauseMenuPageControllerConfigItem::PauseMenuPageControllerConfigItem (0x005E26C0, 47 B)
 // By: RRutherrfordd (Founder) | Cleaned up by: RRutherrfordd (Founder) | Flags: /O2 /Ot /Oy /G6 /Gd /GR /EHsc /Zp4
 // ============================================================================
 // sub_005E26C0 (PC 0x005E26C0, 47 bytes)
@@ -152375,7 +152375,7 @@ Class_005E26C0* Class_005E26C0::sub_005E26C0(int a1, int a2, int a3, int a4, int
 }
 
 // ============================================================================
-// [VERIFIED] sub_005E2C20 (0x005E2C20, 79 B)
+// [VERIFIED] sub_005E2C20 = PauseMenuPageCredits::~PauseMenuPageCredits (0x005E2C20, 79 B)
 // By: RRutherrfordd (Founder) | Flags: /O2 /Ot /Oy /G6 /Gd /GR /EHsc /Zp4
 // What it does: The destructor the compiler wrote for PauseMenuPageCredits: runs the destructor of the member at +0xA8 (0x005A2ED0), then that of its base PauseMenuPage.
 // ============================================================================
@@ -152414,7 +152414,7 @@ PauseMenuPageCredits::PauseMenuPageCredits()
 }
 
 // ============================================================================
-// [VERIFIED] sub_005E2ED0 (0x005E2ED0, 39 B)
+// [VERIFIED] sub_005E2ED0 = PauseMenuPageDebug::PauseMenuPageDebug (0x005E2ED0, 39 B)
 // By: RRutherrfordd (Founder) | Flags: /O2 /Ot /Oy /G6 /Gd /GR /EHsc /Zp4
 // ============================================================================
 // Same machine code as sub_0019A600 (0x0019A600), which was matched first;
@@ -152485,7 +152485,7 @@ Class_005E2FD0* Class_005E2FD0::sub_005E2FD0(int a1, int a2, int a3)
 }
 
 // ============================================================================
-// [VERIFIED] sub_005E3240 (0x005E3240, 83 B)
+// [VERIFIED] sub_005E3240 = PauseMenuPageHome::PauseMenuPageHome (0x005E3240, 83 B)
 // By: RRutherrfordd (Founder) | Flags: /O2 /Ot /Oy /G6 /Gd /GR /EHsc /Zp4
 // ============================================================================
 // Same machine code as sub_001CB780 (0x001CB780), which was matched first;
@@ -152720,7 +152720,7 @@ L_6C:
 }
 
 // ============================================================================
-// [VERIFIED] sub_005E3430 (0x005E3430, 27 B)
+// [VERIFIED] sub_005E3430 = PauseMenuPageHome::PauseMenuPageHomeItemData::PauseMenuPageHomeItemData (0x005E3430, 27 B)
 // By: RRutherrfordd (Founder) | Flags: /O2 /Ot /Oy /G6 /Gd /GR /EHsc /Zp4
 // ============================================================================
 // Same machine code as sub_0011FD50 (0x0011FD50), which was matched first;
@@ -152750,7 +152750,7 @@ Class_005E3430* Class_005E3430::sub_005E3430(int a1)
 }
 
 // ============================================================================
-// [VERIFIED] sub_005E3920 (0x005E3920, 39 B)
+// [VERIFIED] sub_005E3920 = PauseMenuPageKeyboardConfig::PauseMenuPageKeyboardConfig (0x005E3920, 39 B)
 // By: RRutherrfordd (Founder) | Flags: /O2 /Ot /Oy /G6 /Gd /GR /EHsc /Zp4
 // ============================================================================
 // Same machine code as sub_0019A600 (0x0019A600), which was matched first;
@@ -152781,7 +152781,7 @@ Class_005E3920* Class_005E3920::sub_005E3920(int a1, int a2)
 }
 
 // ============================================================================
-// [VERIFIED] sub_005E3990 (0x005E3990, 47 B)
+// [VERIFIED] sub_005E3990 = PauseMenuPageKeyboardConfig::PauseMenuPageKeyboardConfigItem::PauseMenuPageKeyboardConfigItem (0x005E3990, 47 B)
 // By: RRutherrfordd (Founder) | Flags: /O2 /Ot /Oy /G6 /Gd /GR /EHsc /Zp4
 // ============================================================================
 // Same machine code as sub_005E26C0 (PC 0x005E26C0), which was matched first;
@@ -152808,7 +152808,7 @@ Class_005E3990* Class_005E3990::sub_005E3990(int a1, int a2, int a3, int a4, int
 }
 
 // ============================================================================
-// [VERIFIED] sub_005E3D10 (0x005E3D10, 25 B)
+// [VERIFIED] sub_005E3D10 = PauseMenuPageMain::~PauseMenuPageMain (0x005E3D10, 25 B)
 // By: RRutherrfordd (Founder) | Flags: /O2 /Ot /Oy /G6 /Gd /GR /EHsc /Zp4
 // What it does: PauseMenuPageMain destructor: puts back its 3 vtables, then the PauseMenuPage base destructor runs.
 // ============================================================================
@@ -152854,7 +152854,7 @@ PauseMenuPageMain::~PauseMenuPageMain()
 }
 
 // ============================================================================
-// [VERIFIED] sub_005E4190 (0x005E4190, 50 B)
+// [VERIFIED] sub_005E4190 = PauseMenuPageOptions::PauseMenuPageOptions (0x005E4190, 50 B)
 // By: RRutherrfordd (Founder) | Flags: /O2 /Ot /Oy /G6 /Gd /GR /EHsc /Zp4
 // ============================================================================
 // verify: python portal/verify.py reports/to_submit/pc_005E4190.cpp --va 0x005E4190 --bin pc --match 'sub_005E4190'
@@ -152926,7 +152926,7 @@ bool Class_005E4310::sub_005E4310(bool a1)
 }
 
 // ============================================================================
-// [VERIFIED] sub_005E4330 (0x005E4330, 47 B)
+// [VERIFIED] sub_005E4330 = PauseMenuPageOptions::PauseMenuPageOptionsItem::PauseMenuPageOptionsItem (0x005E4330, 47 B)
 // By: RRutherrfordd (Founder) | Flags: /O2 /Ot /Oy /G6 /Gd /GR /EHsc /Zp4
 // ============================================================================
 // Same machine code as sub_005E26C0 (PC 0x005E26C0), which was matched first;
@@ -152953,7 +152953,7 @@ Class_005E4330* Class_005E4330::sub_005E4330(int a1, int a2, int a3, int a4, int
 }
 
 // ============================================================================
-// [VERIFIED] sub_005E46C0 (0x005E46C0, 25 B)
+// [VERIFIED] sub_005E46C0 = PauseMenuPageQuitPC::~PauseMenuPageQuitPC (0x005E46C0, 25 B)
 // By: RRutherrfordd (Founder) | Flags: /O2 /Ot /Oy /G6 /Gd /GR /EHsc /Zp4
 // What it does: PauseMenuPageQuitPC destructor: puts back its 3 vtables, then the PauseMenuPage base destructor runs.
 // ============================================================================
@@ -152999,7 +152999,7 @@ PauseMenuPageQuitPC::~PauseMenuPageQuitPC()
 }
 
 // ============================================================================
-// [VERIFIED] sub_005E47D0 (0x005E47D0, 62 B)
+// [VERIFIED] sub_005E47D0 = PauseMenuPageRewards::PauseMenuPageRewards (0x005E47D0, 62 B)
 // By: RRutherrfordd (Founder) | Flags: /O2 /Ot /Oy /G6 /Gd /GR /EHsc /Zp4
 // ============================================================================
 // Same machine code as sub_001CC730 (0x001CC730), which was matched first;
@@ -153098,7 +153098,7 @@ L_44:
 }
 
 // ============================================================================
-// [VERIFIED] sub_005E5040 (0x005E5040, 41 B)
+// [VERIFIED] sub_005E5040 = PauseMenuPageRewards::PauseMenuPageRewardsItem::PauseMenuPageRewardsItem (0x005E5040, 41 B)
 // By: RRutherrfordd (Founder) | Flags: /O2 /Ot /Oy /G6 /Gd /GR /EHsc /Zp4
 // ============================================================================
 // Same machine code as sub_005E2FD0 (PC 0x005E2FD0), which was matched first;
@@ -153150,7 +153150,7 @@ void __cdecl sub_005E5930(void)
 }
 
 // ============================================================================
-// [VERIFIED] sub_005E5960 (0x005E5960, 41 B)
+// [VERIFIED] sub_005E5960 = PauseMenuPageSerialize::PauseMenuPageSerializeItem::PauseMenuPageSerializeItem (0x005E5960, 41 B)
 // By: RRutherrfordd (Founder) | Flags: /O2 /Ot /Oy /G6 /Gd /GR /EHsc /Zp4
 // ============================================================================
 // Same machine code as sub_005E2FD0 (PC 0x005E2FD0), which was matched first;
@@ -153177,7 +153177,7 @@ Class_005E5960* Class_005E5960::sub_005E5960(int a1, int a2, int a3)
 }
 
 // ============================================================================
-// [VERIFIED] sub_005E5F40 (0x005E5F40, 39 B)
+// [VERIFIED] sub_005E5F40 = PauseMenuPageStats::PauseMenuPageStats (0x005E5F40, 39 B)
 // By: RRutherrfordd (Founder) | Flags: /O2 /Ot /Oy /G6 /Gd /GR /EHsc /Zp4
 // ============================================================================
 // Same machine code as sub_0019A600 (0x0019A600), which was matched first;
@@ -153208,7 +153208,7 @@ Class_005E5F40* Class_005E5F40::sub_005E5F40(int a1, int a2)
 }
 
 // ============================================================================
-// [VERIFIED] sub_005E5F80 (0x005E5F80, 41 B)
+// [VERIFIED] sub_005E5F80 = PauseMenuPageStats::PauseMenuPageStatsItem::PauseMenuPageStatsItem (0x005E5F80, 41 B)
 // By: RRutherrfordd (Founder) | Flags: /O2 /Ot /Oy /G6 /Gd /GR /EHsc /Zp4
 // ============================================================================
 // Same machine code as sub_005E2FD0 (PC 0x005E2FD0), which was matched first;
@@ -153258,7 +153258,7 @@ void Class_005E6130::sub_005E6130()
 }
 
 // ============================================================================
-// [VERIFIED] sub_005E6300 (0x005E6300, 5 B)
+// [VERIFIED] sub_005E6300 = PimpYourMansionHUD::PimpHUDMenuItem::~PimpHUDMenuItem (0x005E6300, 5 B)
 // By: RRutherrfordd (Founder) | Flags: /O2 /Ot /Oy /G6 /Gd /GR /EHsc /Zp4
 // ============================================================================
 // Same machine code as sub_00023D40 (0x00023D40), which was matched first;
@@ -153651,7 +153651,7 @@ void __cdecl sub_005E6420(Class_005E6420* object, int argc, const char** argv)
 }
 
 // ============================================================================
-// [VERIFIED] sub_005E6440 (0x005E6440, 115 B)
+// [VERIFIED] sub_005E6440 = ConcreteClassRep<PauseMenuPage>::ConcreteClassRep (0x005E6440, 115 B)
 // By: RRutherrfordd (Founder) | Flags: /O2 /Ot /Oy /G6 /Gd /GR /EHsc /Zp4
 // What it does: Builds the script class record for PauseMenuPage: stores its name, sets type byte +0x28 to 9 and adds it to the list of script classes (0x00495680).
 // ============================================================================
@@ -153715,7 +153715,7 @@ template <> ConcreteClassRep<PauseMenuPage>::ConcreteClassRep(const char* name, 
 }
 
 // ============================================================================
-// [VERIFIED] sub_005E6550 (0x005E6550, 115 B)
+// [VERIFIED] sub_005E6550 = ConcreteClassRep<PauseMenu>::ConcreteClassRep (0x005E6550, 115 B)
 // By: RRutherrfordd (Founder) | Flags: /O2 /Ot /Oy /G6 /Gd /GR /EHsc /Zp4
 // What it does: Builds the script class record for PauseMenu: stores its name, sets type byte +0x28 to 9 and adds it to the list of script classes (0x00495680).
 // ============================================================================
@@ -153779,7 +153779,7 @@ template <> ConcreteClassRep<PauseMenu>::ConcreteClassRep(const char* name, int 
 }
 
 // ============================================================================
-// [VERIFIED] sub_005E6630 (0x005E6630, 115 B)
+// [VERIFIED] sub_005E6630 = ConcreteClassRep<PauseMenuPageDebug>::ConcreteClassRep (0x005E6630, 115 B)
 // By: RRutherrfordd (Founder) | Flags: /O2 /Ot /Oy /G6 /Gd /GR /EHsc /Zp4
 // What it does: Builds the script class record for PauseMenuPageDebug: stores its name, sets type byte +0x28 to 9 and adds it to the list of script classes (0x00495680).
 // ============================================================================
@@ -153843,7 +153843,7 @@ template <> ConcreteClassRep<PauseMenuPageDebug>::ConcreteClassRep(const char* n
 }
 
 // ============================================================================
-// [VERIFIED] sub_005E6710 (0x005E6710, 115 B)
+// [VERIFIED] sub_005E6710 = ConcreteClassRep<PauseMenuPageRewards>::ConcreteClassRep (0x005E6710, 115 B)
 // By: RRutherrfordd (Founder) | Flags: /O2 /Ot /Oy /G6 /Gd /GR /EHsc /Zp4
 // What it does: Builds the script class record for PauseMenuPageRewards: stores its name, sets type byte +0x28 to 9 and adds it to the list of script classes (0x00495680).
 // ============================================================================
@@ -153907,7 +153907,7 @@ template <> ConcreteClassRep<PauseMenuPageRewards>::ConcreteClassRep(const char*
 }
 
 // ============================================================================
-// [VERIFIED] sub_005E67F0 (0x005E67F0, 115 B)
+// [VERIFIED] sub_005E67F0 = ConcreteClassRep<PauseMenuPageSerialize>::ConcreteClassRep (0x005E67F0, 115 B)
 // By: RRutherrfordd (Founder) | Flags: /O2 /Ot /Oy /G6 /Gd /GR /EHsc /Zp4
 // What it does: Builds the script class record for PauseMenuPageSerialize: stores its name, sets type byte +0x28 to 9 and adds it to the list of script classes (0x00495680).
 // ============================================================================
@@ -153971,7 +153971,7 @@ template <> ConcreteClassRep<PauseMenuPageSerialize>::ConcreteClassRep(const cha
 }
 
 // ============================================================================
-// [VERIFIED] sub_005E68D0 (0x005E68D0, 115 B)
+// [VERIFIED] sub_005E68D0 = ConcreteClassRep<PauseMenuPageOptions>::ConcreteClassRep (0x005E68D0, 115 B)
 // By: RRutherrfordd (Founder) | Flags: /O2 /Ot /Oy /G6 /Gd /GR /EHsc /Zp4
 // What it does: Builds the script class record for PauseMenuPageOptions: stores its name, sets type byte +0x28 to 9 and adds it to the list of script classes (0x00495680).
 // ============================================================================
@@ -154035,7 +154035,7 @@ template <> ConcreteClassRep<PauseMenuPageOptions>::ConcreteClassRep(const char*
 }
 
 // ============================================================================
-// [VERIFIED] sub_005E69B0 (0x005E69B0, 115 B)
+// [VERIFIED] sub_005E69B0 = ConcreteClassRep<PauseMenuPageController>::ConcreteClassRep (0x005E69B0, 115 B)
 // By: RRutherrfordd (Founder) | Flags: /O2 /Ot /Oy /G6 /Gd /GR /EHsc /Zp4
 // What it does: Builds the script class record for PauseMenuPageController: stores its name, sets type byte +0x28 to 9 and adds it to the list of script classes (0x00495680).
 // ============================================================================
@@ -154099,7 +154099,7 @@ template <> ConcreteClassRep<PauseMenuPageController>::ConcreteClassRep(const ch
 }
 
 // ============================================================================
-// [VERIFIED] sub_005E6A90 (0x005E6A90, 115 B)
+// [VERIFIED] sub_005E6A90 = ConcreteClassRep<PauseMenuPageCredits>::ConcreteClassRep (0x005E6A90, 115 B)
 // By: RRutherrfordd (Founder) | Flags: /O2 /Ot /Oy /G6 /Gd /GR /EHsc /Zp4
 // What it does: Builds the script class record for PauseMenuPageCredits: stores its name, sets type byte +0x28 to 9 and adds it to the list of script classes (0x00495680).
 // ============================================================================
@@ -154163,7 +154163,7 @@ template <> ConcreteClassRep<PauseMenuPageCredits>::ConcreteClassRep(const char*
 }
 
 // ============================================================================
-// [VERIFIED] sub_005E6B70 (0x005E6B70, 115 B)
+// [VERIFIED] sub_005E6B70 = ConcreteClassRep<PauseMenuPageStats>::ConcreteClassRep (0x005E6B70, 115 B)
 // By: RRutherrfordd (Founder) | Flags: /O2 /Ot /Oy /G6 /Gd /GR /EHsc /Zp4
 // What it does: Builds the script class record for PauseMenuPageStats: stores its name, sets type byte +0x28 to 9 and adds it to the list of script classes (0x00495680).
 // ============================================================================
@@ -154227,7 +154227,7 @@ template <> ConcreteClassRep<PauseMenuPageStats>::ConcreteClassRep(const char* n
 }
 
 // ============================================================================
-// [VERIFIED] sub_005E6C50 (0x005E6C50, 115 B)
+// [VERIFIED] sub_005E6C50 = ConcreteClassRep<PauseMenuPageMain>::ConcreteClassRep (0x005E6C50, 115 B)
 // By: RRutherrfordd (Founder) | Flags: /O2 /Ot /Oy /G6 /Gd /GR /EHsc /Zp4
 // What it does: Builds the script class record for PauseMenuPageMain: stores its name, sets type byte +0x28 to 9 and adds it to the list of script classes (0x00495680).
 // ============================================================================
@@ -154291,7 +154291,7 @@ template <> ConcreteClassRep<PauseMenuPageMain>::ConcreteClassRep(const char* na
 }
 
 // ============================================================================
-// [VERIFIED] sub_005E6D30 (0x005E6D30, 115 B)
+// [VERIFIED] sub_005E6D30 = ConcreteClassRep<PauseMenuPageHome>::ConcreteClassRep (0x005E6D30, 115 B)
 // By: RRutherrfordd (Founder) | Flags: /O2 /Ot /Oy /G6 /Gd /GR /EHsc /Zp4
 // What it does: Builds the script class record for PauseMenuPageHome: stores its name, sets type byte +0x28 to 9 and adds it to the list of script classes (0x00495680).
 // ============================================================================
@@ -154355,7 +154355,7 @@ template <> ConcreteClassRep<PauseMenuPageHome>::ConcreteClassRep(const char* na
 }
 
 // ============================================================================
-// [VERIFIED] sub_005E6E10 (0x005E6E10, 115 B)
+// [VERIFIED] sub_005E6E10 = ConcreteClassRep<PauseMenuPageQuitPC>::ConcreteClassRep (0x005E6E10, 115 B)
 // By: RRutherrfordd (Founder) | Flags: /O2 /Ot /Oy /G6 /Gd /GR /EHsc /Zp4
 // What it does: Builds the script class record for PauseMenuPageQuitPC: stores its name, sets type byte +0x28 to 9 and adds it to the list of script classes (0x00495680).
 // ============================================================================
@@ -154419,7 +154419,7 @@ template <> ConcreteClassRep<PauseMenuPageQuitPC>::ConcreteClassRep(const char* 
 }
 
 // ============================================================================
-// [VERIFIED] sub_005E6EF0 (0x005E6EF0, 115 B)
+// [VERIFIED] sub_005E6EF0 = ConcreteClassRep<PauseMenuPageControllerConfig>::ConcreteClassRep (0x005E6EF0, 115 B)
 // By: RRutherrfordd (Founder) | Flags: /O2 /Ot /Oy /G6 /Gd /GR /EHsc /Zp4
 // What it does: Builds the script class record for PauseMenuPageControllerConfig: stores its name, sets type byte +0x28 to 9 and adds it to the class list (0x00495680).
 // ============================================================================
@@ -154483,7 +154483,7 @@ template <> ConcreteClassRep<PauseMenuPageControllerConfig>::ConcreteClassRep(co
 }
 
 // ============================================================================
-// [VERIFIED] sub_005E6FD0 (0x005E6FD0, 115 B)
+// [VERIFIED] sub_005E6FD0 = ConcreteClassRep<PauseMenuPageKeyboardConfig>::ConcreteClassRep (0x005E6FD0, 115 B)
 // By: RRutherrfordd (Founder) | Flags: /O2 /Ot /Oy /G6 /Gd /GR /EHsc /Zp4
 // What it does: Builds the script class record for PauseMenuPageKeyboardConfig: stores its name, sets type byte +0x28 to 9 and adds it to the class list (0x00495680).
 // ============================================================================
@@ -154579,7 +154579,7 @@ void Class_005E70C0::sub_005E70C0(int a1)
 }
 
 // ============================================================================
-// [VERIFIED] sub_005E7B80 (0x005E7B80, 62 B)
+// [VERIFIED] sub_005E7B80 = ShaftAndDiscMarker::ShaftAndDiscMarker (0x005E7B80, 62 B)
 // By: RRutherrfordd (Founder) | Flags: /O2 /Ot /Oy /G6 /Gd /GR /EHsc /Zp4
 // ============================================================================
 // Same machine code as sub_001CEE80 (0x001CEE80), which was matched first;
@@ -154615,7 +154615,7 @@ Class_005E7B80* Class_005E7B80::sub_005E7B80(int a1, int a2)
 }
 
 // ============================================================================
-// [VERIFIED] sub_005E7BF0 (0x005E7BF0, 5 B)
+// [VERIFIED] sub_005E7BF0 = ShaftAndDiscMarker::~ShaftAndDiscMarker (0x005E7BF0, 5 B)
 // By: RRutherrfordd (Founder) | Flags: /O2 /Ot /Oy /G6 /Gd /GR /EHsc /Zp4
 // ============================================================================
 // Same machine code as sub_00023D40 (0x00023D40), which was matched first;
@@ -154694,7 +154694,7 @@ void __cdecl sub_005E7CF0(int a1, int a2, int a3)
 }
 
 // ============================================================================
-// [VERIFIED] sub_005E7D10 (0x005E7D10, 115 B)
+// [VERIFIED] sub_005E7D10 = ConcreteClassRep<PoiMarkerObject>::ConcreteClassRep (0x005E7D10, 115 B)
 // By: RRutherrfordd (Founder) | Flags: /O2 /Ot /Oy /G6 /Gd /GR /EHsc /Zp4
 // What it does: Builds the script class record for PoiMarkerObject: stores its name, sets type byte +0x28 to 9 and adds it to the list of script classes (0x00495680).
 // ============================================================================
@@ -154758,7 +154758,7 @@ template <> ConcreteClassRep<PoiMarkerObject>::ConcreteClassRep(const char* name
 }
 
 // ============================================================================
-// [VERIFIED] sub_005E7DF0 (0x005E7DF0, 115 B)
+// [VERIFIED] sub_005E7DF0 = ConcreteClassRep<ShaftAndDiscMarker>::ConcreteClassRep (0x005E7DF0, 115 B)
 // By: RRutherrfordd (Founder) | Flags: /O2 /Ot /Oy /G6 /Gd /GR /EHsc /Zp4
 // What it does: Builds the script class record for ShaftAndDiscMarker: stores its name, sets type byte +0x28 to 9 and adds it to the list of script classes (0x00495680).
 // ============================================================================
@@ -155123,7 +155123,7 @@ L_28:
 }
 
 // ============================================================================
-// [VERIFIED] sub_005EAA90 (0x005EAA90, 42 B)
+// [VERIFIED] sub_005EAA90 = LightingObject::LightingObject (0x005EAA90, 42 B)
 // By: RRutherrfordd (Founder) | Flags: /O2 /Ot /Oy /G6 /Gd /GR /EHsc /Zp4
 // ============================================================================
 // Same machine code as sub_001D1FB0 (0x001D1FB0), which was matched first;
@@ -155153,7 +155153,7 @@ Class_005EAA90* Class_005EAA90::sub_005EAA90(int a1, int a2)
 }
 
 // ============================================================================
-// [VERIFIED] sub_005EAAD0 (0x005EAAD0, 11 B)
+// [VERIFIED] sub_005EAAD0 = LightingObject::~LightingObject (0x005EAAD0, 11 B)
 // By: RRutherrfordd (Founder) | Flags: /O2 /Ot /Oy /G6 /Gd /GR /EHsc /Zp4
 // ============================================================================
 // Same machine code as sub_000217F0 (0x000217F0), which was matched first;
@@ -155179,7 +155179,7 @@ void Class_005EAAD0::sub_005EAAD0()
 }
 
 // ============================================================================
-// [VERIFIED] sub_005EABC0 (0x005EABC0, 11 B)
+// [VERIFIED] sub_005EABC0 = ParticleEffectObject::~ParticleEffectObject (0x005EABC0, 11 B)
 // By: RRutherrfordd (Founder) | Flags: /O2 /Ot /Oy /G6 /Gd /GR /EHsc /Zp4
 // ============================================================================
 // Same machine code as sub_000217F0 (0x000217F0), which was matched first;
@@ -155239,7 +155239,7 @@ void Class_005EAC70::sub_005EAC70()
 }
 
 // ============================================================================
-// [VERIFIED] sub_005EAD80 (0x005EAD80, 103 B)
+// [VERIFIED] sub_005EAD80 = RainObject::~RainObject (0x005EAD80, 103 B)
 // By: RRutherrfordd (Founder) | Cleaned up by: RRutherrfordd (Founder) | Flags: /O2 /Ot /Oy /G6 /Gd /GR /EHsc /Zp4 | 3 external relocation(s) unchecked
 // ============================================================================
 // RainObject::~RainObject (PC 0x005EAD80)
@@ -155298,7 +155298,7 @@ RainObject::~RainObject()
 }
 
 // ============================================================================
-// [VERIFIED] sub_005EB040 (0x005EB040, 11 B)
+// [VERIFIED] sub_005EB040 = ShadowObject::~ShadowObject (0x005EB040, 11 B)
 // By: RRutherrfordd (Founder) | Flags: /O2 /Ot /Oy /G6 /Gd /GR /EHsc /Zp4
 // ============================================================================
 // Same machine code as sub_000217F0 (0x000217F0), which was matched first;
@@ -155387,7 +155387,7 @@ void __cdecl sub_005EB330(Object* object)
 }
 
 // ============================================================================
-// [VERIFIED] sub_005EB340 (0x005EB340, 115 B)
+// [VERIFIED] sub_005EB340 = ConcreteClassRep<EffectsObject>::ConcreteClassRep (0x005EB340, 115 B)
 // By: RRutherrfordd (Founder) | Flags: /O2 /Ot /Oy /G6 /Gd /GR /EHsc /Zp4
 // What it does: Builds the script class record for EffectsObject: stores its name, sets type byte +0x28 to 9 and adds it to the list of script classes (0x00495680).
 // ============================================================================
@@ -155505,7 +155505,7 @@ int __cdecl sub_005EB450(int a1)
 }
 
 // ============================================================================
-// [VERIFIED] sub_005EB5E0 (0x005EB5E0, 115 B)
+// [VERIFIED] sub_005EB5E0 = ConcreteClassRep<InstanceObject>::ConcreteClassRep (0x005EB5E0, 115 B)
 // By: RRutherrfordd (Founder) | Flags: /O2 /Ot /Oy /G6 /Gd /GR /EHsc /Zp4
 // What it does: Builds the script class record for InstanceObject: stores its name, sets type byte +0x28 to 9 and adds it to the list of script classes (0x00495680).
 // ============================================================================
@@ -155569,7 +155569,7 @@ template <> ConcreteClassRep<InstanceObject>::ConcreteClassRep(const char* name,
 }
 
 // ============================================================================
-// [VERIFIED] sub_005EB6C0 (0x005EB6C0, 115 B)
+// [VERIFIED] sub_005EB6C0 = ConcreteClassRep<LightingObject>::ConcreteClassRep (0x005EB6C0, 115 B)
 // By: RRutherrfordd (Founder) | Flags: /O2 /Ot /Oy /G6 /Gd /GR /EHsc /Zp4
 // What it does: Builds the script class record for LightingObject: stores its name, sets type byte +0x28 to 9 and adds it to the list of script classes (0x00495680).
 // ============================================================================
@@ -155665,7 +155665,7 @@ void __cdecl sub_005EB7C0(Object* object)
 }
 
 // ============================================================================
-// [VERIFIED] sub_005EB7D0 (0x005EB7D0, 115 B)
+// [VERIFIED] sub_005EB7D0 = ConcreteClassRep<ParticleEffectObject>::ConcreteClassRep (0x005EB7D0, 115 B)
 // By: RRutherrfordd (Founder) | Flags: /O2 /Ot /Oy /G6 /Gd /GR /EHsc /Zp4
 // What it does: Builds the script class record for ParticleEffectObject: stores its name, sets type byte +0x28 to 9 and adds it to the list of script classes (0x00495680).
 // ============================================================================
@@ -155825,7 +155825,7 @@ void __cdecl sub_005EB8F0()
 }
 
 // ============================================================================
-// [VERIFIED] sub_005EBBA0 (0x005EBBA0, 115 B)
+// [VERIFIED] sub_005EBBA0 = ConcreteClassRep<RainObject>::ConcreteClassRep (0x005EBBA0, 115 B)
 // By: RRutherrfordd (Founder) | Flags: /O2 /Ot /Oy /G6 /Gd /GR /EHsc /Zp4
 // What it does: Builds the script class record for RainObject: stores its name, sets type byte +0x28 to 9 and adds it to the list of script classes (0x00495680).
 // ============================================================================
@@ -155889,7 +155889,7 @@ template <> ConcreteClassRep<RainObject>::ConcreteClassRep(const char* name, int
 }
 
 // ============================================================================
-// [VERIFIED] sub_005EBC80 (0x005EBC80, 115 B)
+// [VERIFIED] sub_005EBC80 = ConcreteClassRep<ShadowObject>::ConcreteClassRep (0x005EBC80, 115 B)
 // By: RRutherrfordd (Founder) | Flags: /O2 /Ot /Oy /G6 /Gd /GR /EHsc /Zp4
 // What it does: Builds the script class record for ShadowObject: stores its name, sets type byte +0x28 to 9 and adds it to the list of script classes (0x00495680).
 // ============================================================================
@@ -156233,7 +156233,7 @@ void __cdecl sub_005EC300(int unused1, int unused2, Entry* entry)
 }
 
 // ============================================================================
-// [VERIFIED] sub_005EC370 (0x005EC370, 115 B)
+// [VERIFIED] sub_005EC370 = ConcreteClassRep<TODObject>::ConcreteClassRep (0x005EC370, 115 B)
 // By: RRutherrfordd (Founder) | Flags: /O2 /Ot /Oy /G6 /Gd /GR /EHsc /Zp4
 // What it does: Builds the script class record for TODObject: stores its name, sets type byte +0x28 to 9 and adds it to the list of script classes (0x00495680).
 // ============================================================================
@@ -156297,7 +156297,7 @@ template <> ConcreteClassRep<TODObject>::ConcreteClassRep(const char* name, int 
 }
 
 // ============================================================================
-// [VERIFIED] sub_005EC470 (0x005EC470, 115 B)
+// [VERIFIED] sub_005EC470 = ConcreteClassRep<TraceFireObject>::ConcreteClassRep (0x005EC470, 115 B)
 // By: RRutherrfordd (Founder) | Flags: /O2 /Ot /Oy /G6 /Gd /GR /EHsc /Zp4
 // What it does: Builds the script class record for TraceFireObject: stores its name, sets type byte +0x28 to 9 and adds it to the list of script classes (0x00495680).
 // ============================================================================
@@ -156361,7 +156361,7 @@ template <> ConcreteClassRep<TraceFireObject>::ConcreteClassRep(const char* name
 }
 
 // ============================================================================
-// [VERIFIED] sub_005EC6D0 (0x005EC6D0, 115 B)
+// [VERIFIED] sub_005EC6D0 = ConcreteClassRep<VehicleRenderableObject>::ConcreteClassRep (0x005EC6D0, 115 B)
 // By: RRutherrfordd (Founder) | Flags: /O2 /Ot /Oy /G6 /Gd /GR /EHsc /Zp4
 // What it does: Builds the script class record for VehicleRenderableObject: stores its name, sets type byte +0x28 to 9 and adds it to the list of script classes (0x00495680).
 // ============================================================================
@@ -156641,7 +156641,7 @@ extern "C" bool __cdecl sub_005EC970(int a4, int a8, int a12)
 }
 
 // ============================================================================
-// [VERIFIED] sub_005ECD00 (0x005ECD00, 11 B)
+// [VERIFIED] sub_005ECD00 = TraceFireObject::~TraceFireObject (0x005ECD00, 11 B)
 // By: RRutherrfordd (Founder) | Flags: /O2 /Ot /Oy /G6 /Gd /GR /EHsc /Zp4
 // ============================================================================
 // Same machine code as sub_000217F0 (0x000217F0), which was matched first;
@@ -156898,7 +156898,7 @@ void Class_005ED1F0::sub_005ED1F0()
 }
 
 // ============================================================================
-// [VERIFIED] sub_005EDF60 (0x005EDF60, 11 B)
+// [VERIFIED] sub_005EDF60 = VehicleRenderableObject::~VehicleRenderableObject (0x005EDF60, 11 B)
 // By: RRutherrfordd (Founder) | Flags: /O2 /Ot /Oy /G6 /Gd /GR /EHsc /Zp4
 // ============================================================================
 // Same machine code as sub_000217F0 (0x000217F0), which was matched first;
@@ -156924,7 +156924,7 @@ void Class_005EDF60::sub_005EDF60()
 }
 
 // ============================================================================
-// [VERIFIED] sub_005EE200 (0x005EE200, 115 B)
+// [VERIFIED] sub_005EE200 = ConcreteClassRep<SkyObject>::ConcreteClassRep (0x005EE200, 115 B)
 // By: RRutherrfordd (Founder) | Flags: /O2 /Ot /Oy /G6 /Gd /GR /EHsc /Zp4
 // What it does: Builds the script class record for SkyObject: stores its name, sets type byte +0x28 to 9 and adds it to the list of script classes (0x00495680).
 // ============================================================================
@@ -156988,7 +156988,7 @@ template <> ConcreteClassRep<SkyObject>::ConcreteClassRep(const char* name, int 
 }
 
 // ============================================================================
-// [VERIFIED] sub_005EE2F0 (0x005EE2F0, 42 B)
+// [VERIFIED] sub_005EE2F0 = SkyObject::SkyObject (0x005EE2F0, 42 B)
 // By: RRutherrfordd (Founder) | Flags: /O2 /Ot /Oy /G6 /Gd /GR /EHsc /Zp4
 // ============================================================================
 // Same machine code as sub_001D1FB0 (0x001D1FB0), which was matched first;
@@ -157018,7 +157018,7 @@ Class_005EE2F0* Class_005EE2F0::sub_005EE2F0(int a1, int a2)
 }
 
 // ============================================================================
-// [VERIFIED] sub_005EE330 (0x005EE330, 11 B)
+// [VERIFIED] sub_005EE330 = SkyObject::~SkyObject (0x005EE330, 11 B)
 // By: RRutherrfordd (Founder) | Flags: /O2 /Ot /Oy /G6 /Gd /GR /EHsc /Zp4
 // ============================================================================
 // Same machine code as sub_000217F0 (0x000217F0), which was matched first;
@@ -157309,7 +157309,7 @@ int __cdecl sub_005EF450(void)
 }
 
 // ============================================================================
-// [VERIFIED] sub_005EFAD0 (0x005EFAD0, 59 B)
+// [VERIFIED] sub_005EFAD0 = LocatableSoundTemplate::LocatableSoundTemplate (0x005EFAD0, 59 B)
 // By: NoahBPeterson | Flags: /O2 /Ot /Oy /G6 /Gd /GR /EHsc /Zp4
 // ============================================================================
 // Same machine code as sub_0019EC00 (Proto 0x0019EC00), which was matched first;
@@ -157429,7 +157429,7 @@ void __cdecl sub_005EFB90(void)
 }
 
 // ============================================================================
-// [VERIFIED] sub_005EFBD0 (0x005EFBD0, 115 B)
+// [VERIFIED] sub_005EFBD0 = ConcreteClassRep<LocatableSoundObject>::ConcreteClassRep (0x005EFBD0, 115 B)
 // By: RRutherrfordd (Founder) | Flags: /O2 /Ot /Oy /G6 /Gd /GR /EHsc /Zp4
 // What it does: Builds the script class record for LocatableSoundObject: stores its name, sets type byte +0x28 to 9 and adds it to the list of script classes (0x00495680).
 // ============================================================================
@@ -157563,7 +157563,7 @@ void __cdecl sub_005EFD70()
 }
 
 // ============================================================================
-// [VERIFIED] sub_005EFDE0 (0x005EFDE0, 115 B)
+// [VERIFIED] sub_005EFDE0 = ConcreteClassRep<LocatableSoundTemplate>::ConcreteClassRep (0x005EFDE0, 115 B)
 // By: RRutherrfordd (Founder) | Flags: /O2 /Ot /Oy /G6 /Gd /GR /EHsc /Zp4
 // What it does: Builds the script class record for LocatableSoundTemplate: stores its name, sets type byte +0x28 to 9 and adds it to the list of script classes (0x00495680).
 // ============================================================================
@@ -157650,7 +157650,7 @@ int __cdecl sub_005EFEC0(void)
 }
 
 // ============================================================================
-// [VERIFIED] sub_005EFED0 (0x005EFED0, 115 B)
+// [VERIFIED] sub_005EFED0 = ConcreteClassRep<SoundLocationObject>::ConcreteClassRep (0x005EFED0, 115 B)
 // By: RRutherrfordd (Founder) | Flags: /O2 /Ot /Oy /G6 /Gd /GR /EHsc /Zp4
 // What it does: Builds the script class record for SoundLocationObject: stores its name, sets type byte +0x28 to 9 and adds it to the list of script classes (0x00495680).
 // ============================================================================
@@ -157783,7 +157783,7 @@ int __cdecl sub_005F0070(int a1)
 }
 
 // ============================================================================
-// [VERIFIED] sub_005F0090 (0x005F0090, 115 B)
+// [VERIFIED] sub_005F0090 = ConcreteClassRep<SoundPoiObject>::ConcreteClassRep (0x005F0090, 115 B)
 // By: RRutherrfordd (Founder) | Flags: /O2 /Ot /Oy /G6 /Gd /GR /EHsc /Zp4
 // What it does: Builds the script class record for SoundPoiObject: stores its name, sets type byte +0x28 to 9 and adds it to the list of script classes (0x00495680).
 // ============================================================================
@@ -157937,7 +157937,7 @@ template <> void ConcreteClassRep<SoundPoiObject>::vfunc_02()
 }
 
 // ============================================================================
-// [VERIFIED] sub_005F02A0 (0x005F02A0, 115 B)
+// [VERIFIED] sub_005F02A0 = ConcreteClassRep<SoundPoiTemplate>::ConcreteClassRep (0x005F02A0, 115 B)
 // By: RRutherrfordd (Founder) | Flags: /O2 /Ot /Oy /G6 /Gd /GR /EHsc /Zp4
 // What it does: Builds the script class record for SoundPoiTemplate: stores its name, sets type byte +0x28 to 9 and adds it to the list of script classes (0x00495680).
 // ============================================================================
@@ -158630,7 +158630,7 @@ int __cdecl sub_005F08E0(int a1)
 }
 
 // ============================================================================
-// [VERIFIED] sub_005F0900 (0x005F0900, 115 B)
+// [VERIFIED] sub_005F0900 = ConcreteClassRep<TapeTrack>::ConcreteClassRep (0x005F0900, 115 B)
 // By: RRutherrfordd (Founder) | Flags: /O2 /Ot /Oy /G6 /Gd /GR /EHsc /Zp4
 // What it does: Builds the script class record for TapeTrack: stores its name, sets type byte +0x28 to 9 and adds it to the list of script classes (0x00495680).
 // ============================================================================
@@ -158694,7 +158694,7 @@ template <> ConcreteClassRep<TapeTrack>::ConcreteClassRep(const char* name, int 
 }
 
 // ============================================================================
-// [VERIFIED] sub_005F09E0 (0x005F09E0, 115 B)
+// [VERIFIED] sub_005F09E0 = ConcreteClassRep<TapeMixTape>::ConcreteClassRep (0x005F09E0, 115 B)
 // By: RRutherrfordd (Founder) | Flags: /O2 /Ot /Oy /G6 /Gd /GR /EHsc /Zp4
 // What it does: Builds the script class record for TapeMixTape: stores its name, sets type byte +0x28 to 9 and adds it to the list of script classes (0x00495680).
 // ============================================================================
@@ -158758,7 +158758,7 @@ template <> ConcreteClassRep<TapeMixTape>::ConcreteClassRep(const char* name, in
 }
 
 // ============================================================================
-// [VERIFIED] sub_005F0AC0 (0x005F0AC0, 115 B)
+// [VERIFIED] sub_005F0AC0 = ConcreteClassRep<TapeTrackLibrary>::ConcreteClassRep (0x005F0AC0, 115 B)
 // By: RRutherrfordd (Founder) | Flags: /O2 /Ot /Oy /G6 /Gd /GR /EHsc /Zp4
 // What it does: Builds the script class record for TapeTrackLibrary: stores its name, sets type byte +0x28 to 9 and adds it to the list of script classes (0x00495680).
 // ============================================================================
@@ -158822,7 +158822,7 @@ template <> ConcreteClassRep<TapeTrackLibrary>::ConcreteClassRep(const char* nam
 }
 
 // ============================================================================
-// [VERIFIED] sub_005F0C00 (0x005F0C00, 18 B)
+// [VERIFIED] sub_005F0C00 = TapeTrackLibrary::~TapeTrackLibrary (0x005F0C00, 18 B)
 // By: RRutherrfordd (Founder) | Flags: /O2 /Ot /Oy /G6 /Gd /GR /EHsc /Zp4
 // What it does: TapeTrackLibrary destructor: puts back its 2 vtables (main part, the TapePlaylist part at +0x40), then the GameGroup base destructor (0x00441B90) runs.
 // ============================================================================
@@ -158857,7 +158857,7 @@ TapeTrackLibrary::~TapeTrackLibrary()
 }
 
 // ============================================================================
-// [VERIFIED] sub_005F0C40 (0x005F0C40, 115 B)
+// [VERIFIED] sub_005F0C40 = ConcreteClassRep<TapePlayer>::ConcreteClassRep (0x005F0C40, 115 B)
 // By: RRutherrfordd (Founder) | Flags: /O2 /Ot /Oy /G6 /Gd /GR /EHsc /Zp4
 // What it does: Builds the script class record for TapePlayer: stores its name, sets type byte +0x28 to 9 and adds it to the list of script classes (0x00495680).
 // ============================================================================
@@ -158921,7 +158921,7 @@ template <> ConcreteClassRep<TapePlayer>::ConcreteClassRep(const char* name, int
 }
 
 // ============================================================================
-// [VERIFIED] sub_005F0D20 (0x005F0D20, 115 B)
+// [VERIFIED] sub_005F0D20 = ConcreteClassRep<ZoneSoundObject>::ConcreteClassRep (0x005F0D20, 115 B)
 // By: RRutherrfordd (Founder) | Flags: /O2 /Ot /Oy /G6 /Gd /GR /EHsc /Zp4
 // What it does: Builds the script class record for ZoneSoundObject: stores its name, sets type byte +0x28 to 9 and adds it to the list of script classes (0x00495680).
 // ============================================================================
@@ -159099,7 +159099,7 @@ int Class_005F11A0::sub_005F11A0()
 }
 
 // ============================================================================
-// [VERIFIED] sub_005F14A0 (0x005F14A0, 52 B)
+// [VERIFIED] sub_005F14A0 = TapeTrack::TapeTrack (0x005F14A0, 52 B)
 // By: NoahBPeterson | Flags: /O2 /Ot /Oy /G6 /Gd /GR /EHsc /Zp4
 // ============================================================================
 // Same machine code as sub_001A0050 (Proto 0x001A0050), which was matched first;
@@ -159137,7 +159137,7 @@ Class_005F14A0* Class_005F14A0::sub_005F14A0(int a1, int a2)
 }
 
 // ============================================================================
-// [VERIFIED] sub_005F14F0 (0x005F14F0, 11 B)
+// [VERIFIED] sub_005F14F0 = TapeTrack::~TapeTrack (0x005F14F0, 11 B)
 // By: RRutherrfordd (Founder) | Flags: /O2 /Ot /Oy /G6 /Gd /GR /EHsc /Zp4
 // ============================================================================
 // Same machine code as sub_000217F0 (0x000217F0), which was matched first;
@@ -159163,7 +159163,7 @@ void Class_005F14F0::sub_005F14F0()
 }
 
 // ============================================================================
-// [VERIFIED] sub_005F1560 (0x005F1560, 18 B)
+// [VERIFIED] sub_005F1560 = TapeMixTape::~TapeMixTape (0x005F1560, 18 B)
 // By: RRutherrfordd (Founder) | Flags: /O2 /Ot /Oy /G6 /Gd /GR /EHsc /Zp4
 // What it does: TapeMixTape destructor: puts back its 2 vtables (main part, the TapePlaylist part at +0x20), then the ScriptObject base destructor (0x00445550) runs.
 // ============================================================================
@@ -159306,7 +159306,7 @@ int Class_005F17B0::sub_005F17B0(int a1)
 }
 
 // ============================================================================
-// [VERIFIED] sub_005F1B50 (0x005F1B50, 40 B)
+// [VERIFIED] sub_005F1B50 = ZoneSoundObject::ZoneSoundObject (0x005F1B50, 40 B)
 // By: RRutherrfordd (Founder) | Flags: /O2 /Ot /Oy /G6 /Gd /GR /EHsc /Zp4
 // ============================================================================
 // Same machine code as sub_0014A5B0 (0x0014A5B0), which was matched first;
@@ -159338,7 +159338,7 @@ Class_005F1B50* Class_005F1B50::sub_005F1B50(int a1, int a2)
 }
 
 // ============================================================================
-// [VERIFIED] sub_005F1CF0 (0x005F1CF0, 11 B)
+// [VERIFIED] sub_005F1CF0 = AddressSpawnObject::~AddressSpawnObject (0x005F1CF0, 11 B)
 // By: RRutherrfordd (Founder) | Flags: /O2 /Ot /Oy /G6 /Gd /GR /EHsc /Zp4
 // ============================================================================
 // Same machine code as sub_000217F0 (0x000217F0), which was matched first;
@@ -159364,7 +159364,7 @@ void Class_005F1CF0::sub_005F1CF0()
 }
 
 // ============================================================================
-// [VERIFIED] sub_005F2120 (0x005F2120, 11 B)
+// [VERIFIED] sub_005F2120 = AmbientSpawnObject::~AmbientSpawnObject (0x005F2120, 11 B)
 // By: RRutherrfordd (Founder) | Flags: /O2 /Ot /Oy /G6 /Gd /GR /EHsc /Zp4
 // ============================================================================
 // Same machine code as sub_000217F0 (0x000217F0), which was matched first;
@@ -159514,7 +159514,7 @@ L_1C:
 }
 
 // ============================================================================
-// [VERIFIED] sub_005F3060 (0x005F3060, 79 B)
+// [VERIFIED] sub_005F3060 = CharacterInVehicleSpawnObject::~CharacterInVehicleSpawnObject (0x005F3060, 79 B)
 // By: RRutherrfordd (Founder) | Flags: /O2 /Ot /Oy /G6 /Gd /GR /EHsc /Zp4
 // What it does: Destructor of CharacterInVehicleSpawnObject: calls its own function 0x005F2E10, then the destructor of its base SpawnObject.
 // ============================================================================
@@ -159756,7 +159756,7 @@ extern "C" int __fastcall sub_005F3F40(char* value, int unused, int value2, int 
 }
 
 // ============================================================================
-// [VERIFIED] sub_005F6090 (0x005F6090, 79 B)
+// [VERIFIED] sub_005F6090 = CopSpawnObject::~CopSpawnObject (0x005F6090, 79 B)
 // By: RRutherrfordd (Founder) | Flags: /O2 /Ot /Oy /G6 /Gd /GR /EHsc /Zp4
 // What it does: Destructor of CopSpawnObject: calls its own function 0x005F48D0, then the destructor of its base SpawnObject.
 // ============================================================================
@@ -160134,7 +160134,7 @@ bool __cdecl sub_005F7D40(void)
 }
 
 // ============================================================================
-// [VERIFIED] sub_005F7E00 (0x005F7E00, 79 B)
+// [VERIFIED] sub_005F7E00 = DealerSpawnObject::~DealerSpawnObject (0x005F7E00, 79 B)
 // By: RRutherrfordd (Founder) | Flags: /O2 /Ot /Oy /G6 /Gd /GR /EHsc /Zp4
 // What it does: Destructor of DealerSpawnObject: calls its own function 0x005F7BE0, then the destructor of its base SpawnObject.
 // ============================================================================
@@ -160218,7 +160218,7 @@ L_55:
 }
 
 // ============================================================================
-// [VERIFIED] sub_005F8450 (0x005F8450, 54 B)
+// [VERIFIED] sub_005F8450 = EnemyCharacterGeneratorSpawnObject::EnemyCharacterGeneratorSpawnObject (0x005F8450, 54 B)
 // By: RRutherrfordd (Founder) | Flags: /O2 /Ot /Oy /G6 /Gd /GR /EHsc /Zp4
 // ============================================================================
 // Same machine code as sub_001DF150 (0x001DF150), which was matched first;
@@ -160250,7 +160250,7 @@ Class_005F8450* Class_005F8450::sub_005F8450(int a1, int a2)
 }
 
 // ============================================================================
-// [VERIFIED] sub_005F84A0 (0x005F84A0, 11 B)
+// [VERIFIED] sub_005F84A0 = EnemyCharacterGeneratorSpawnObject::~EnemyCharacterGeneratorSpawnObject (0x005F84A0, 11 B)
 // By: RRutherrfordd (Founder) | Flags: /O2 /Ot /Oy /G6 /Gd /GR /EHsc /Zp4
 // ============================================================================
 // Same machine code as sub_000217F0 (0x000217F0), which was matched first;
@@ -160276,7 +160276,7 @@ void Class_005F84A0::sub_005F84A0()
 }
 
 // ============================================================================
-// [VERIFIED] sub_005F8680 (0x005F8680, 11 B)
+// [VERIFIED] sub_005F8680 = EnemyVehicleGenerator::~EnemyVehicleGenerator (0x005F8680, 11 B)
 // By: RRutherrfordd (Founder) | Flags: /O2 /Ot /Oy /G6 /Gd /GR /EHsc /Zp4
 // ============================================================================
 // Same machine code as sub_000217F0 (0x000217F0), which was matched first;
@@ -160302,7 +160302,7 @@ void Class_005F8680::sub_005F8680()
 }
 
 // ============================================================================
-// [VERIFIED] sub_005F8E70 (0x005F8E70, 64 B)
+// [VERIFIED] sub_005F8E70 = GangNestSpawnObject::GangNestSpawnObject (0x005F8E70, 64 B)
 // By: RRutherrfordd (Founder) | Flags: /O2 /Ot /Oy /G7 /Gd /GR /EHsc /Zp4
 // ============================================================================
 // verify: python portal/verify.py reports/to_submit/pc_005F8E70.cpp --va 0x005F8E70 --bin pc --match 'sub_005F8E70' --flags '/O2 /Ot /Oy /G7 /Gd /GR /EHsc /Zp4'
@@ -160464,7 +160464,7 @@ void Class_005F8F30::sub_005F8F30(bool value)
 }
 
 // ============================================================================
-// [VERIFIED] sub_005F92A0 (0x005F92A0, 150 B)
+// [VERIFIED] sub_005F92A0 = GangSpawnObject::GangSpawnObject (0x005F92A0, 150 B)
 // By: RRutherrfordd (Founder) | Flags: /O2 /Ot /Oy /G7 /Gd /GR /EHsc /Zp4
 // ============================================================================
 // verify: python portal/verify.py reports/to_submit/pc_005F92A0.cpp --va 0x005F92A0 --bin pc --match 'sub_005F92A0' --flags '/O2 /Ot /Oy /G7 /Gd /GR /EHsc /Zp4'
@@ -160547,7 +160547,7 @@ int Class_005F92A0::sub_005F92A0(int a1, int a2)
 }
 
 // ============================================================================
-// [VERIFIED] sub_005F94D0 (0x005F94D0, 79 B)
+// [VERIFIED] sub_005F94D0 = GangSpawnObject::~GangSpawnObject (0x005F94D0, 79 B)
 // By: RRutherrfordd (Founder) | Flags: /O2 /Ot /Oy /G6 /Gd /GR /EHsc /Zp4
 // What it does: Destructor of GangSpawnObject: calls its own function 0x005F9350, then the destructor of its base SpawnObject.
 // ============================================================================
@@ -161015,7 +161015,7 @@ float Class_005FC810::sub_005FC810()
 }
 
 // ============================================================================
-// [VERIFIED] sub_005FC8F0 (0x005FC8F0, 5 B)
+// [VERIFIED] sub_005FC8F0 = PersistentSpawnObject::~PersistentSpawnObject (0x005FC8F0, 5 B)
 // By: RRutherrfordd (Founder) | Flags: /O2 /Ot /Oy /G6 /Gd /GR /EHsc /Zp4
 // ============================================================================
 // Same machine code as sub_00023D40 (0x00023D40), which was matched first;
@@ -161038,7 +161038,7 @@ void Class_005FC8F0::sub_005FC8F0()
 }
 
 // ============================================================================
-// [VERIFIED] sub_005FC980 (0x005FC980, 11 B)
+// [VERIFIED] sub_005FC980 = PersistentVehicleSpawnObject::~PersistentVehicleSpawnObject (0x005FC980, 11 B)
 // By: RRutherrfordd (Founder) | Flags: /O2 /Ot /Oy /G6 /Gd /GR /EHsc /Zp4
 // ============================================================================
 // Same machine code as sub_000217F0 (0x000217F0), which was matched first;
@@ -161298,7 +161298,7 @@ int __cdecl sub_005FDCB0(void)
 }
 
 // ============================================================================
-// [VERIFIED] sub_005FDFC0 (0x005FDFC0, 11 B)
+// [VERIFIED] sub_005FDFC0 = RaceSpawner::~RaceSpawner (0x005FDFC0, 11 B)
 // By: RRutherrfordd (Founder) | Flags: /O2 /Ot /Oy /G6 /Gd /GR /EHsc /Zp4
 // ============================================================================
 // Same machine code as sub_000217F0 (0x000217F0), which was matched first;
@@ -161324,7 +161324,7 @@ void Class_005FDFC0::sub_005FDFC0()
 }
 
 // ============================================================================
-// [VERIFIED] sub_005FE510 (0x005FE510, 43 B)
+// [VERIFIED] sub_005FE510 = ResourceLoader::ResourceLoader (0x005FE510, 43 B)
 // By: RRutherrfordd (Founder) | Flags: /O2 /Ot /Oy /G6 /Gd /GR /EHsc /Zp4
 // ============================================================================
 // Same machine code as sub_001E50A0 (0x001E50A0), which was matched first;
@@ -161607,7 +161607,7 @@ void __cdecl sub_005FEE60(Object_005FEE60* obj)
 }
 
 // ============================================================================
-// [VERIFIED] sub_005FEEF0 (0x005FEEF0, 115 B)
+// [VERIFIED] sub_005FEEF0 = ConcreteClassRep<PropSpawnObject>::ConcreteClassRep (0x005FEEF0, 115 B)
 // By: RRutherrfordd (Founder) | Flags: /O2 /Ot /Oy /G6 /Gd /GR /EHsc /Zp4
 // What it does: Builds the script class record for PropSpawnObject: stores its name, sets type byte +0x28 to 9 and adds it to the list of script classes (0x00495680).
 // ============================================================================
@@ -162288,7 +162288,7 @@ void __cdecl sub_006007B0(void)
 }
 
 // ============================================================================
-// [VERIFIED] sub_00600810 (0x00600810, 115 B)
+// [VERIFIED] sub_00600810 = ConcreteClassRep<SpawnObject>::ConcreteClassRep (0x00600810, 115 B)
 // By: RRutherrfordd (Founder) | Flags: /O2 /Ot /Oy /G6 /Gd /GR /EHsc /Zp4
 // What it does: Builds the script class record for SpawnObject: stores its name, sets type byte +0x28 to 9 and adds it to the list of script classes (0x00495680).
 // ============================================================================
@@ -162352,7 +162352,7 @@ template <> ConcreteClassRep<SpawnObject>::ConcreteClassRep(const char* name, in
 }
 
 // ============================================================================
-// [VERIFIED] sub_006008C0 (0x006008C0, 115 B)
+// [VERIFIED] sub_006008C0 = ConcreteClassRep<NestSpawnObject>::ConcreteClassRep (0x006008C0, 115 B)
 // By: RRutherrfordd (Founder) | Flags: /O2 /Ot /Oy /G6 /Gd /GR /EHsc /Zp4
 // What it does: Builds the script class record for NestSpawnObject: stores its name, sets type byte +0x28 to 9 and adds it to the list of script classes (0x00495680).
 // ============================================================================
@@ -162416,7 +162416,7 @@ template <> ConcreteClassRep<NestSpawnObject>::ConcreteClassRep(const char* name
 }
 
 // ============================================================================
-// [VERIFIED] sub_006009D0 (0x006009D0, 115 B)
+// [VERIFIED] sub_006009D0 = ConcreteClassRep<GangNestSpawnObject>::ConcreteClassRep (0x006009D0, 115 B)
 // By: RRutherrfordd (Founder) | Flags: /O2 /Ot /Oy /G6 /Gd /GR /EHsc /Zp4
 // What it does: Builds the script class record for GangNestSpawnObject: stores its name, sets type byte +0x28 to 9 and adds it to the list of script classes (0x00495680).
 // ============================================================================
@@ -162480,7 +162480,7 @@ template <> ConcreteClassRep<GangNestSpawnObject>::ConcreteClassRep(const char* 
 }
 
 // ============================================================================
-// [VERIFIED] sub_00600A80 (0x00600A80, 115 B)
+// [VERIFIED] sub_00600A80 = ConcreteClassRep<GenericSpawnObject>::ConcreteClassRep (0x00600A80, 115 B)
 // By: RRutherrfordd (Founder) | Flags: /O2 /Ot /Oy /G6 /Gd /GR /EHsc /Zp4
 // What it does: Builds the script class record for GenericSpawnObject: stores its name, sets type byte +0x28 to 9 and adds it to the list of script classes (0x00495680).
 // ============================================================================
@@ -162544,7 +162544,7 @@ template <> ConcreteClassRep<GenericSpawnObject>::ConcreteClassRep(const char* n
 }
 
 // ============================================================================
-// [VERIFIED] sub_00600B60 (0x00600B60, 115 B)
+// [VERIFIED] sub_00600B60 = ConcreteClassRep<WorldAmbienceSpawnObject>::ConcreteClassRep (0x00600B60, 115 B)
 // By: RRutherrfordd (Founder) | Flags: /O2 /Ot /Oy /G6 /Gd /GR /EHsc /Zp4
 // What it does: Builds the script class record for WorldAmbienceSpawnObject: stores its name, sets type byte +0x28 to 9 and adds it to the list of script classes (0x00495680).
 // ============================================================================
@@ -162608,7 +162608,7 @@ template <> ConcreteClassRep<WorldAmbienceSpawnObject>::ConcreteClassRep(const c
 }
 
 // ============================================================================
-// [VERIFIED] sub_00600C40 (0x00600C40, 115 B)
+// [VERIFIED] sub_00600C40 = ConcreteClassRep<EnemyCharacterGeneratorSpawnObject>::ConcreteClassRep (0x00600C40, 115 B)
 // By: RRutherrfordd (Founder) | Flags: /O2 /Ot /Oy /G6 /Gd /GR /EHsc /Zp4
 // What it does: Builds the script class record for EnemyCharacterGeneratorSpawnObject: stores its name, sets type byte +0x28 to 9 and adds it to the class list (0x00495680).
 // ============================================================================
@@ -162672,7 +162672,7 @@ template <> ConcreteClassRep<EnemyCharacterGeneratorSpawnObject>::ConcreteClassR
 }
 
 // ============================================================================
-// [VERIFIED] sub_00600D30 (0x00600D30, 115 B)
+// [VERIFIED] sub_00600D30 = ConcreteClassRep<EnemyVehicleGenerator>::ConcreteClassRep (0x00600D30, 115 B)
 // By: RRutherrfordd (Founder) | Flags: /O2 /Ot /Oy /G6 /Gd /GR /EHsc /Zp4
 // What it does: Builds the script class record for EnemyVehicleGenerator: stores its name, sets type byte +0x28 to 9 and adds it to the list of script classes (0x00495680).
 // ============================================================================
@@ -162736,7 +162736,7 @@ template <> ConcreteClassRep<EnemyVehicleGenerator>::ConcreteClassRep(const char
 }
 
 // ============================================================================
-// [VERIFIED] sub_00600E20 (0x00600E20, 115 B)
+// [VERIFIED] sub_00600E20 = ConcreteClassRep<RaceSpawner>::ConcreteClassRep (0x00600E20, 115 B)
 // By: RRutherrfordd (Founder) | Flags: /O2 /Ot /Oy /G6 /Gd /GR /EHsc /Zp4
 // What it does: Builds the script class record for RaceSpawner: stores its name, sets type byte +0x28 to 9 and adds it to the list of script classes (0x00495680).
 // ============================================================================
@@ -162800,7 +162800,7 @@ template <> ConcreteClassRep<RaceSpawner>::ConcreteClassRep(const char* name, in
 }
 
 // ============================================================================
-// [VERIFIED] sub_00600F00 (0x00600F00, 115 B)
+// [VERIFIED] sub_00600F00 = ConcreteClassRep<AddressSpawnObject>::ConcreteClassRep (0x00600F00, 115 B)
 // By: RRutherrfordd (Founder) | Flags: /O2 /Ot /Oy /G6 /Gd /GR /EHsc /Zp4
 // What it does: Builds the script class record for AddressSpawnObject: stores its name, sets type byte +0x28 to 9 and adds it to the list of script classes (0x00495680).
 // ============================================================================
@@ -162864,7 +162864,7 @@ template <> ConcreteClassRep<AddressSpawnObject>::ConcreteClassRep(const char* n
 }
 
 // ============================================================================
-// [VERIFIED] sub_00601010 (0x00601010, 115 B)
+// [VERIFIED] sub_00601010 = ConcreteClassRep<CharacterInVehicleSpawnObject>::ConcreteClassRep (0x00601010, 115 B)
 // By: RRutherrfordd (Founder) | Flags: /O2 /Ot /Oy /G6 /Gd /GR /EHsc /Zp4
 // What it does: Builds the script class record for CharacterInVehicleSpawnObject: stores its name, sets type byte +0x28 to 9 and adds it to the class list (0x00495680).
 // ============================================================================
@@ -162928,7 +162928,7 @@ template <> ConcreteClassRep<CharacterInVehicleSpawnObject>::ConcreteClassRep(co
 }
 
 // ============================================================================
-// [VERIFIED] sub_006010F0 (0x006010F0, 115 B)
+// [VERIFIED] sub_006010F0 = ConcreteClassRep<TriggeredSpawnObject>::ConcreteClassRep (0x006010F0, 115 B)
 // By: RRutherrfordd (Founder) | Flags: /O2 /Ot /Oy /G6 /Gd /GR /EHsc /Zp4
 // What it does: Builds the script class record for TriggeredSpawnObject: stores its name, sets type byte +0x28 to 9 and adds it to the list of script classes (0x00495680).
 // ============================================================================
@@ -162992,7 +162992,7 @@ template <> ConcreteClassRep<TriggeredSpawnObject>::ConcreteClassRep(const char*
 }
 
 // ============================================================================
-// [VERIFIED] sub_006011A0 (0x006011A0, 115 B)
+// [VERIFIED] sub_006011A0 = ConcreteClassRep<AmbientSpawnObject>::ConcreteClassRep (0x006011A0, 115 B)
 // By: RRutherrfordd (Founder) | Flags: /O2 /Ot /Oy /G6 /Gd /GR /EHsc /Zp4
 // What it does: Builds the script class record for AmbientSpawnObject: stores its name, sets type byte +0x28 to 9 and adds it to the list of script classes (0x00495680).
 // ============================================================================
@@ -163056,7 +163056,7 @@ template <> ConcreteClassRep<AmbientSpawnObject>::ConcreteClassRep(const char* n
 }
 
 // ============================================================================
-// [VERIFIED] sub_006012B0 (0x006012B0, 115 B)
+// [VERIFIED] sub_006012B0 = ConcreteClassRep<ScatteredEnemyCharacterGeneratorSpawnObject>::ConcreteClassRep (0x006012B0, 115 B)
 // By: RRutherrfordd (Founder) | Flags: /O2 /Ot /Oy /G6 /Gd /GR /EHsc /Zp4
 // What it does: Builds the script class record for ScatteredEnemyCharacterGeneratorSpawnObject: name, type byte 9, added to the class list (0x00495680).
 // ============================================================================
@@ -163120,7 +163120,7 @@ template <> ConcreteClassRep<ScatteredEnemyCharacterGeneratorSpawnObject>::Concr
 }
 
 // ============================================================================
-// [VERIFIED] sub_00601360 (0x00601360, 115 B)
+// [VERIFIED] sub_00601360 = ConcreteClassRep<PersistentSpawnObject>::ConcreteClassRep (0x00601360, 115 B)
 // By: RRutherrfordd (Founder) | Flags: /O2 /Ot /Oy /G6 /Gd /GR /EHsc /Zp4
 // What it does: Builds the script class record for PersistentSpawnObject: stores its name, sets type byte +0x28 to 9 and adds it to the list of script classes (0x00495680).
 // ============================================================================
@@ -163184,7 +163184,7 @@ template <> ConcreteClassRep<PersistentSpawnObject>::ConcreteClassRep(const char
 }
 
 // ============================================================================
-// [VERIFIED] sub_00601440 (0x00601440, 115 B)
+// [VERIFIED] sub_00601440 = ConcreteClassRep<PersistentVehicleSpawnObject>::ConcreteClassRep (0x00601440, 115 B)
 // By: RRutherrfordd (Founder) | Flags: /O2 /Ot /Oy /G6 /Gd /GR /EHsc /Zp4
 // What it does: Builds the script class record for PersistentVehicleSpawnObject: stores its name, sets type byte +0x28 to 9 and adds it to the class list (0x00495680).
 // ============================================================================
@@ -163248,7 +163248,7 @@ template <> ConcreteClassRep<PersistentVehicleSpawnObject>::ConcreteClassRep(con
 }
 
 // ============================================================================
-// [VERIFIED] sub_00601510 (0x00601510, 115 B)
+// [VERIFIED] sub_00601510 = ConcreteClassRep<CallForVehicleSpawnObject>::ConcreteClassRep (0x00601510, 115 B)
 // By: RRutherrfordd (Founder) | Flags: /O2 /Ot /Oy /G6 /Gd /GR /EHsc /Zp4
 // What it does: Builds the script class record for CallForVehicleSpawnObject: stores its name, sets type byte +0x28 to 9 and adds it to the list of script classes (0x00495680).
 // ============================================================================
@@ -163312,7 +163312,7 @@ template <> ConcreteClassRep<CallForVehicleSpawnObject>::ConcreteClassRep(const 
 }
 
 // ============================================================================
-// [VERIFIED] sub_006015F0 (0x006015F0, 115 B)
+// [VERIFIED] sub_006015F0 = ConcreteClassRep<CopSpawnObject>::ConcreteClassRep (0x006015F0, 115 B)
 // By: RRutherrfordd (Founder) | Flags: /O2 /Ot /Oy /G6 /Gd /GR /EHsc /Zp4
 // What it does: Builds the script class record for CopSpawnObject: stores its name, sets type byte +0x28 to 9 and adds it to the list of script classes (0x00495680).
 // ============================================================================
@@ -163376,7 +163376,7 @@ template <> ConcreteClassRep<CopSpawnObject>::ConcreteClassRep(const char* name,
 }
 
 // ============================================================================
-// [VERIFIED] sub_006016A0 (0x006016A0, 115 B)
+// [VERIFIED] sub_006016A0 = ConcreteClassRep<GangSpawnObject>::ConcreteClassRep (0x006016A0, 115 B)
 // By: RRutherrfordd (Founder) | Flags: /O2 /Ot /Oy /G6 /Gd /GR /EHsc /Zp4
 // What it does: Builds the script class record for GangSpawnObject: stores its name, sets type byte +0x28 to 9 and adds it to the list of script classes (0x00495680).
 // ============================================================================
@@ -163440,7 +163440,7 @@ template <> ConcreteClassRep<GangSpawnObject>::ConcreteClassRep(const char* name
 }
 
 // ============================================================================
-// [VERIFIED] sub_00601770 (0x00601770, 115 B)
+// [VERIFIED] sub_00601770 = ConcreteClassRep<DealerSpawnObject>::ConcreteClassRep (0x00601770, 115 B)
 // By: RRutherrfordd (Founder) | Flags: /O2 /Ot /Oy /G6 /Gd /GR /EHsc /Zp4
 // What it does: Builds the script class record for DealerSpawnObject: stores its name, sets type byte +0x28 to 9 and adds it to the list of script classes (0x00495680).
 // ============================================================================
@@ -163504,7 +163504,7 @@ template <> ConcreteClassRep<DealerSpawnObject>::ConcreteClassRep(const char* na
 }
 
 // ============================================================================
-// [VERIFIED] sub_00601820 (0x00601820, 115 B)
+// [VERIFIED] sub_00601820 = ConcreteClassRep<ResourceLoader>::ConcreteClassRep (0x00601820, 115 B)
 // By: RRutherrfordd (Founder) | Flags: /O2 /Ot /Oy /G6 /Gd /GR /EHsc /Zp4
 // What it does: Builds the script class record for ResourceLoader: stores its name, sets type byte +0x28 to 9 and adds it to the list of script classes (0x00495680).
 // ============================================================================
@@ -163568,7 +163568,7 @@ template <> ConcreteClassRep<ResourceLoader>::ConcreteClassRep(const char* name,
 }
 
 // ============================================================================
-// [VERIFIED] sub_00601910 (0x00601910, 115 B)
+// [VERIFIED] sub_00601910 = ConcreteClassRep<SpawnTemplateGroup>::ConcreteClassRep (0x00601910, 115 B)
 // By: RRutherrfordd (Founder) | Flags: /O2 /Ot /Oy /G6 /Gd /GR /EHsc /Zp4
 // What it does: Builds the script class record for SpawnTemplateGroup: stores its name, sets type byte +0x28 to 9 and adds it to the list of script classes (0x00495680).
 // ============================================================================
@@ -163632,7 +163632,7 @@ template <> ConcreteClassRep<SpawnTemplateGroup>::ConcreteClassRep(const char* n
 }
 
 // ============================================================================
-// [VERIFIED] sub_00601A20 (0x00601A20, 115 B)
+// [VERIFIED] sub_00601A20 = ConcreteClassRep<VehicleSpawnObject>::ConcreteClassRep (0x00601A20, 115 B)
 // By: RRutherrfordd (Founder) | Flags: /O2 /Ot /Oy /G6 /Gd /GR /EHsc /Zp4
 // What it does: Builds the script class record for VehicleSpawnObject: stores its name, sets type byte +0x28 to 9 and adds it to the list of script classes (0x00495680).
 // ============================================================================
@@ -163696,7 +163696,7 @@ template <> ConcreteClassRep<VehicleSpawnObject>::ConcreteClassRep(const char* n
 }
 
 // ============================================================================
-// [VERIFIED] sub_00601B00 (0x00601B00, 115 B)
+// [VERIFIED] sub_00601B00 = ConcreteClassRep<SpawnTriggerObject>::ConcreteClassRep (0x00601B00, 115 B)
 // By: RRutherrfordd (Founder) | Flags: /O2 /Ot /Oy /G6 /Gd /GR /EHsc /Zp4
 // What it does: Builds the script class record for SpawnTriggerObject: stores its name, sets type byte +0x28 to 9 and adds it to the list of script classes (0x00495680).
 // ============================================================================
@@ -164628,7 +164628,7 @@ int __cdecl sub_00604510(int a1)
 }
 
 // ============================================================================
-// [VERIFIED] sub_00604520 (0x00604520, 53 B)
+// [VERIFIED] sub_00604520 = SpawnObject::SpawnObject (0x00604520, 53 B)
 // By: RRutherrfordd (Founder) | Flags: /O2 /Ot /Oy /G6 /Gd /GR /EHsc /Zp4
 // ============================================================================
 // Same machine code as sub_001EA1B0 (0x001EA1B0), which was matched first;
@@ -164708,7 +164708,7 @@ L_39:
 }
 
 // ============================================================================
-// [VERIFIED] sub_006048C0 (0x006048C0, 39 B)
+// [VERIFIED] sub_006048C0 = SpawnTriggerObject::SpawnTriggerObject (0x006048C0, 39 B)
 // By: RRutherrfordd (Founder) | Flags: /O2 /Ot /Oy /G6 /Gd /GR /EHsc /Zp4
 // ============================================================================
 // Same machine code as sub_001EA570 (0x001EA570), which was matched first;
@@ -164738,7 +164738,7 @@ Class_006048C0* Class_006048C0::sub_006048C0(int a1, int a2)
 }
 
 // ============================================================================
-// [VERIFIED] sub_00604BB0 (0x00604BB0, 11 B)
+// [VERIFIED] sub_00604BB0 = TriggeredSpawnObject::~TriggeredSpawnObject (0x00604BB0, 11 B)
 // By: RRutherrfordd (Founder) | Flags: /O2 /Ot /Oy /G6 /Gd /GR /EHsc /Zp4
 // ============================================================================
 // Same machine code as sub_000217F0 (0x000217F0), which was matched first;
@@ -165153,7 +165153,7 @@ void Class_00606240::sub_00606240()
 }
 
 // ============================================================================
-// [VERIFIED] sub_00606A80 (0x00606A80, 42 B)
+// [VERIFIED] sub_00606A80 = MeleeWeaponStateProp::MeleeWeaponStateProp (0x00606A80, 42 B)
 // By: RRutherrfordd (Founder) | Flags: /O2 /Ot /Oy /G6 /Gd /GR /EHsc /Zp4
 // ============================================================================
 // Same machine code as sub_001EC600 (0x001EC600), which was matched first;
@@ -165184,7 +165184,7 @@ Class_00606A80* Class_00606A80::sub_00606A80(int a1, int a2)
 }
 
 // ============================================================================
-// [VERIFIED] sub_00606AC0 (0x00606AC0, 21 B)
+// [VERIFIED] sub_00606AC0 = MeleeWeaponStateProp::~MeleeWeaponStateProp (0x00606AC0, 21 B)
 // By: RRutherrfordd (Founder) | Flags: /O2 /Ot /Oy /G6 /Gd /GR /EHsc /Zp4
 // ============================================================================
 // Same machine code as sub_001F2990 (0x001F2990), which was matched first;
@@ -165240,7 +165240,7 @@ void Class_00606E70::sub_00606E70()
 }
 
 // ============================================================================
-// [VERIFIED] sub_00607700 (0x00607700, 56 B)
+// [VERIFIED] sub_00607700 = MortarWeaponStateProp::MortarWeaponStateProp (0x00607700, 56 B)
 // By: RRutherrfordd (Founder) | Flags: /O2 /Ot /Oy /G6 /Gd /GR /EHsc /Zp4
 // ============================================================================
 // Same machine code as sub_001ED240 (0x001ED240), which was matched first;
@@ -165276,7 +165276,7 @@ Class_00607700* Class_00607700::sub_00607700(int a1, int a2)
 }
 
 // ============================================================================
-// [VERIFIED] sub_00607870 (0x00607870, 56 B)
+// [VERIFIED] sub_00607870 = M16MortarWeaponStateProp::M16MortarWeaponStateProp (0x00607870, 56 B)
 // By: RRutherrfordd (Founder) | Flags: /O2 /Ot /Oy /G6 /Gd /GR /EHsc /Zp4
 // ============================================================================
 // Same machine code as sub_001ED240 (0x001ED240), which was matched first;
@@ -165312,7 +165312,7 @@ Class_00607870* Class_00607870::sub_00607870(int a1, int a2)
 }
 
 // ============================================================================
-// [VERIFIED] sub_006078B0 (0x006078B0, 21 B)
+// [VERIFIED] sub_006078B0 = MortarWeaponStateProp::~MortarWeaponStateProp (0x006078B0, 21 B)
 // By: RRutherrfordd (Founder) | Flags: /O2 /Ot /Oy /G6 /Gd /GR /EHsc /Zp4
 // ============================================================================
 // Same machine code as sub_001F2990 (0x001F2990), which was matched first;
@@ -165342,7 +165342,7 @@ void Class_006078B0::sub_006078B0()
 }
 
 // ============================================================================
-// [VERIFIED] sub_00607A70 (0x00607A70, 70 B)
+// [VERIFIED] sub_00607A70 = ShotgunWeaponStateProp::ShotgunWeaponStateProp (0x00607A70, 70 B)
 // By: RRutherrfordd (Founder) | Flags: /O2 /Ot /Oy /G6 /Gd /GR /EHsc /Zp4
 // ============================================================================
 // Same machine code as sub_001ED5A0 (0x001ED5A0), which was matched first;
@@ -165382,7 +165382,7 @@ Class_00607A70* Class_00607A70::sub_00607A70(int a1, int a2)
 }
 
 // ============================================================================
-// [VERIFIED] sub_00607AC0 (0x00607AC0, 21 B)
+// [VERIFIED] sub_00607AC0 = ShotgunWeaponStateProp::~ShotgunWeaponStateProp (0x00607AC0, 21 B)
 // By: RRutherrfordd (Founder) | Flags: /O2 /Ot /Oy /G6 /Gd /GR /EHsc /Zp4
 // ============================================================================
 // Same machine code as sub_001F2990 (0x001F2990), which was matched first;
@@ -165412,7 +165412,7 @@ void Class_00607AC0::sub_00607AC0()
 }
 
 // ============================================================================
-// [VERIFIED] sub_00607AE0 (0x00607AE0, 70 B)
+// [VERIFIED] sub_00607AE0 = AK47ShotgunWeaponStateProp::AK47ShotgunWeaponStateProp (0x00607AE0, 70 B)
 // By: RRutherrfordd (Founder) | Flags: /O2 /Ot /Oy /G6 /Gd /GR /EHsc /Zp4
 // ============================================================================
 // Same machine code as sub_001ED5A0 (0x001ED5A0), which was matched first;
@@ -165452,7 +165452,7 @@ Class_00607AE0* Class_00607AE0::sub_00607AE0(int a1, int a2)
 }
 
 // ============================================================================
-// [VERIFIED] sub_00608160 (0x00608160, 115 B)
+// [VERIFIED] sub_00608160 = ConcreteClassRep<ExplosionObject>::ConcreteClassRep (0x00608160, 115 B)
 // By: RRutherrfordd (Founder) | Flags: /O2 /Ot /Oy /G6 /Gd /GR /EHsc /Zp4
 // What it does: Builds the script class record for ExplosionObject: stores its name, sets type byte +0x28 to 9 and adds it to the list of script classes (0x00495680).
 // ============================================================================
@@ -165516,7 +165516,7 @@ template <> ConcreteClassRep<ExplosionObject>::ConcreteClassRep(const char* name
 }
 
 // ============================================================================
-// [VERIFIED] sub_00608230 (0x00608230, 115 B)
+// [VERIFIED] sub_00608230 = ConcreteClassRep<GameObjectMover>::ConcreteClassRep (0x00608230, 115 B)
 // By: RRutherrfordd (Founder) | Flags: /O2 /Ot /Oy /G6 /Gd /GR /EHsc /Zp4
 // What it does: Builds the script class record for GameObjectMover: stores its name, sets type byte +0x28 to 9 and adds it to the list of script classes (0x00495680).
 // ============================================================================
@@ -165774,7 +165774,7 @@ void __cdecl sub_006084B0(void)
 }
 
 // ============================================================================
-// [VERIFIED] sub_006086D0 (0x006086D0, 115 B)
+// [VERIFIED] sub_006086D0 = ConcreteClassRep<StatePropBehaviourTemplate>::ConcreteClassRep (0x006086D0, 115 B)
 // By: RRutherrfordd (Founder) | Flags: /O2 /Ot /Oy /G6 /Gd /GR /EHsc /Zp4
 // What it does: Builds the script class record for StatePropBehaviourTemplate: stores its name, sets type byte +0x28 to 9 and adds it to the class list (0x00495680).
 // ============================================================================
@@ -166400,7 +166400,7 @@ const char* __cdecl StatePropObject_GetWorldLocatorPosition(Class_00608C00* obje
 }
 
 // ============================================================================
-// [VERIFIED] sub_00608C70 (0x00608C70, 115 B)
+// [VERIFIED] sub_00608C70 = ConcreteClassRep<StatePropAttachmentObject>::ConcreteClassRep (0x00608C70, 115 B)
 // By: RRutherrfordd (Founder) | Flags: /O2 /Ot /Oy /G6 /Gd /GR /EHsc /Zp4
 // What it does: Builds the script class record for StatePropAttachmentObject: stores its name, sets type byte +0x28 to 9 and adds it to the list of script classes (0x00495680).
 // ============================================================================
@@ -166464,7 +166464,7 @@ template <> ConcreteClassRep<StatePropAttachmentObject>::ConcreteClassRep(const 
 }
 
 // ============================================================================
-// [VERIFIED] sub_00608D40 (0x00608D40, 115 B)
+// [VERIFIED] sub_00608D40 = ConcreteClassRep<StatePropObject>::ConcreteClassRep (0x00608D40, 115 B)
 // By: RRutherrfordd (Founder) | Flags: /O2 /Ot /Oy /G6 /Gd /GR /EHsc /Zp4
 // What it does: Builds the script class record for StatePropObject: stores its name, sets type byte +0x28 to 9 and adds it to the list of script classes (0x00495680).
 // ============================================================================
@@ -166555,7 +166555,7 @@ void __cdecl sub_00608E20()
 }
 
 // ============================================================================
-// [VERIFIED] sub_00608E90 (0x00608E90, 115 B)
+// [VERIFIED] sub_00608E90 = ConcreteClassRep<StatePropWaterCollisionTemplate>::ConcreteClassRep (0x00608E90, 115 B)
 // By: RRutherrfordd (Founder) | Flags: /O2 /Ot /Oy /G6 /Gd /GR /EHsc /Zp4
 // What it does: Builds the script class record for StatePropWaterCollisionTemplate: stores its name, sets type byte +0x28 to 9 and adds it to the class list (0x00495680).
 // ============================================================================
@@ -166619,7 +166619,7 @@ template <> ConcreteClassRep<StatePropWaterCollisionTemplate>::ConcreteClassRep(
 }
 
 // ============================================================================
-// [VERIFIED] sub_00608F70 (0x00608F70, 115 B)
+// [VERIFIED] sub_00608F70 = ConcreteClassRep<StatePropDragTemplate>::ConcreteClassRep (0x00608F70, 115 B)
 // By: RRutherrfordd (Founder) | Flags: /O2 /Ot /Oy /G6 /Gd /GR /EHsc /Zp4
 // What it does: Builds the script class record for StatePropDragTemplate: stores its name, sets type byte +0x28 to 9 and adds it to the list of script classes (0x00495680).
 // ============================================================================
@@ -166683,7 +166683,7 @@ template <> ConcreteClassRep<StatePropDragTemplate>::ConcreteClassRep(const char
 }
 
 // ============================================================================
-// [VERIFIED] sub_00609080 (0x00609080, 115 B)
+// [VERIFIED] sub_00609080 = ConcreteClassRep<StatePropSnapToWaterTemplate>::ConcreteClassRep (0x00609080, 115 B)
 // By: RRutherrfordd (Founder) | Flags: /O2 /Ot /Oy /G6 /Gd /GR /EHsc /Zp4
 // What it does: Builds the script class record for StatePropSnapToWaterTemplate: stores its name, sets type byte +0x28 to 9 and adds it to the class list (0x00495680).
 // ============================================================================
@@ -166747,7 +166747,7 @@ template <> ConcreteClassRep<StatePropSnapToWaterTemplate>::ConcreteClassRep(con
 }
 
 // ============================================================================
-// [VERIFIED] sub_00609170 (0x00609170, 115 B)
+// [VERIFIED] sub_00609170 = ConcreteClassRep<VehicleWeaponStateProp>::ConcreteClassRep (0x00609170, 115 B)
 // By: RRutherrfordd (Founder) | Flags: /O2 /Ot /Oy /G6 /Gd /GR /EHsc /Zp4
 // What it does: Builds the script class record for VehicleWeaponStateProp: stores its name, sets type byte +0x28 to 9 and adds it to the list of script classes (0x00495680).
 // ============================================================================
@@ -166847,7 +166847,7 @@ void __cdecl WeaponPickup_Pickup(Class_0060D3C0* object, int argc, const char** 
 }
 
 // ============================================================================
-// [VERIFIED] sub_00609270 (0x00609270, 115 B)
+// [VERIFIED] sub_00609270 = ConcreteClassRep<WeaponPickup>::ConcreteClassRep (0x00609270, 115 B)
 // By: RRutherrfordd (Founder) | Flags: /O2 /Ot /Oy /G6 /Gd /GR /EHsc /Zp4
 // What it does: Builds the script class record for WeaponPickup: stores its name, sets type byte +0x28 to 9 and adds it to the list of script classes (0x00495680).
 // ============================================================================
@@ -167281,7 +167281,7 @@ int __cdecl MountedWeaponStateProp_GetVehicleID(Class_0060E630* object, int argc
 }
 
 // ============================================================================
-// [VERIFIED] sub_00609610 (0x00609610, 115 B)
+// [VERIFIED] sub_00609610 = ConcreteClassRep<WeaponStateProp>::ConcreteClassRep (0x00609610, 115 B)
 // By: RRutherrfordd (Founder) | Flags: /O2 /Ot /Oy /G6 /Gd /GR /EHsc /Zp4
 // What it does: Builds the script class record for WeaponStateProp: stores its name, sets type byte +0x28 to 9 and adds it to the list of script classes (0x00495680).
 // ============================================================================
@@ -167345,7 +167345,7 @@ template <> ConcreteClassRep<WeaponStateProp>::ConcreteClassRep(const char* name
 }
 
 // ============================================================================
-// [VERIFIED] sub_006096F0 (0x006096F0, 115 B)
+// [VERIFIED] sub_006096F0 = ConcreteClassRep<MountedWeaponStateProp>::ConcreteClassRep (0x006096F0, 115 B)
 // By: RRutherrfordd (Founder) | Flags: /O2 /Ot /Oy /G6 /Gd /GR /EHsc /Zp4
 // What it does: Builds the script class record for MountedWeaponStateProp: stores its name, sets type byte +0x28 to 9 and adds it to the list of script classes (0x00495680).
 // ============================================================================
@@ -167409,7 +167409,7 @@ template <> ConcreteClassRep<MountedWeaponStateProp>::ConcreteClassRep(const cha
 }
 
 // ============================================================================
-// [VERIFIED] sub_006097C0 (0x006097C0, 42 B)
+// [VERIFIED] sub_006097C0 = StatePropBehaviourTemplate::StatePropBehaviourTemplate (0x006097C0, 42 B)
 // By: RRutherrfordd (Founder) | Flags: /O2 /Ot /Oy /G6 /Gd /GR /EHsc /Zp4
 // ============================================================================
 // Same machine code as sub_001EEC80 (0x001EEC80), which was matched first;
@@ -168393,7 +168393,7 @@ void __cdecl sub_0060C690(void)
 }
 
 // ============================================================================
-// [VERIFIED] sub_0060CAE0 (0x0060CAE0, 11 B)
+// [VERIFIED] sub_0060CAE0 = StatePropDragBehaviour::~StatePropDragBehaviour (0x0060CAE0, 11 B)
 // By: RRutherrfordd (Founder) | Flags: /O2 /Ot /Oy /G6 /Gd /GR /EHsc /Zp4
 // ============================================================================
 // Same machine code as sub_000217F0 (0x000217F0), which was matched first;
@@ -168419,7 +168419,7 @@ void Class_0060CAE0::sub_0060CAE0()
 }
 
 // ============================================================================
-// [VERIFIED] sub_0060CB00 (0x0060CB00, 11 B)
+// [VERIFIED] sub_0060CB00 = StatePropWaterCollisionTemplate::~StatePropWaterCollisionTemplate (0x0060CB00, 11 B)
 // By: RRutherrfordd (Founder) | Flags: /O2 /Ot /Oy /G6 /Gd /GR /EHsc /Zp4
 // ============================================================================
 // Same machine code as sub_000217F0 (0x000217F0), which was matched first;
@@ -168445,7 +168445,7 @@ void Class_0060CB00::sub_0060CB00()
 }
 
 // ============================================================================
-// [VERIFIED] sub_0060CB90 (0x0060CB90, 11 B)
+// [VERIFIED] sub_0060CB90 = StatePropDragTemplate::~StatePropDragTemplate (0x0060CB90, 11 B)
 // By: RRutherrfordd (Founder) | Flags: /O2 /Ot /Oy /G6 /Gd /GR /EHsc /Zp4
 // ============================================================================
 // Same machine code as sub_000217F0 (0x000217F0), which was matched first;
@@ -168471,7 +168471,7 @@ void Class_0060CB90::sub_0060CB90()
 }
 
 // ============================================================================
-// [VERIFIED] sub_0060CC50 (0x0060CC50, 11 B)
+// [VERIFIED] sub_0060CC50 = StatePropSnapToWaterBehaviour::~StatePropSnapToWaterBehaviour (0x0060CC50, 11 B)
 // By: RRutherrfordd (Founder) | Flags: /O2 /Ot /Oy /G6 /Gd /GR /EHsc /Zp4
 // ============================================================================
 // Same machine code as sub_000217F0 (0x000217F0), which was matched first;
@@ -168497,7 +168497,7 @@ void Class_0060CC50::sub_0060CC50()
 }
 
 // ============================================================================
-// [VERIFIED] sub_0060CC60 (0x0060CC60, 39 B)
+// [VERIFIED] sub_0060CC60 = StatePropSnapToWaterTemplate::StatePropSnapToWaterTemplate (0x0060CC60, 39 B)
 // By: RRutherrfordd (Founder) | Flags: /O2 /Ot /Oy /G6 /Gd /GR /EHsc /Zp4
 // ============================================================================
 // verify: python portal/verify.py reports/to_submit/pc_0060CC60.cpp --va 0x0060CC60 --bin pc --match 'sub_0060CC60'
@@ -168534,7 +168534,7 @@ Class_0060CC60* Class_0060CC60::sub_0060CC60(int a1, int a2)
 }
 
 // ============================================================================
-// [VERIFIED] sub_0060CCA0 (0x0060CCA0, 11 B)
+// [VERIFIED] sub_0060CCA0 = StatePropSnapToWaterTemplate::~StatePropSnapToWaterTemplate (0x0060CCA0, 11 B)
 // By: RRutherrfordd (Founder) | Flags: /O2 /Ot /Oy /G6 /Gd /GR /EHsc /Zp4
 // ============================================================================
 // Same machine code as sub_000217F0 (0x000217F0), which was matched first;
@@ -168560,7 +168560,7 @@ void Class_0060CCA0::sub_0060CCA0()
 }
 
 // ============================================================================
-// [VERIFIED] sub_0060CDD0 (0x0060CDD0, 11 B)
+// [VERIFIED] sub_0060CDD0 = StatePropWaterCollisionBehaviour::~StatePropWaterCollisionBehaviour (0x0060CDD0, 11 B)
 // By: RRutherrfordd (Founder) | Flags: /O2 /Ot /Oy /G6 /Gd /GR /EHsc /Zp4
 // ============================================================================
 // Same machine code as sub_000217F0 (0x000217F0), which was matched first;
@@ -168586,7 +168586,7 @@ void Class_0060CDD0::sub_0060CDD0()
 }
 
 // ============================================================================
-// [VERIFIED] sub_0060D310 (0x0060D310, 42 B)
+// [VERIFIED] sub_0060D310 = VehicleWeaponStateProp::VehicleWeaponStateProp (0x0060D310, 42 B)
 // By: RRutherrfordd (Founder) | Flags: /O2 /Ot /Oy /G6 /Gd /GR /EHsc /Zp4
 // ============================================================================
 // Same machine code as sub_001EC600 (0x001EC600), which was matched first;
@@ -168617,7 +168617,7 @@ Class_0060D310* Class_0060D310::sub_0060D310(int a1, int a2)
 }
 
 // ============================================================================
-// [VERIFIED] sub_0060D350 (0x0060D350, 21 B)
+// [VERIFIED] sub_0060D350 = VehicleWeaponStateProp::~VehicleWeaponStateProp (0x0060D350, 21 B)
 // By: RRutherrfordd (Founder) | Flags: /O2 /Ot /Oy /G6 /Gd /GR /EHsc /Zp4
 // ============================================================================
 // Same machine code as sub_001F2990 (0x001F2990), which was matched first;
@@ -168647,7 +168647,7 @@ void Class_0060D350::sub_0060D350()
 }
 
 // ============================================================================
-// [VERIFIED] sub_0060D4D0 (0x0060D4D0, 5 B)
+// [VERIFIED] sub_0060D4D0 = WeaponPickup::~WeaponPickup (0x0060D4D0, 5 B)
 // By: RRutherrfordd (Founder) | Flags: /O2 /Ot /Oy /G6 /Gd /GR /EHsc /Zp4
 // ============================================================================
 // Same machine code as sub_00023D40 (0x00023D40), which was matched first;
@@ -168721,7 +168721,7 @@ int Class_0060D560::sub_0060D560()
 }
 
 // ============================================================================
-// [VERIFIED] sub_0060D570 (0x0060D570, 21 B)
+// [VERIFIED] sub_0060D570 = WeaponStateProp::~WeaponStateProp (0x0060D570, 21 B)
 // By: RRutherrfordd (Founder) | Flags: /O2 /Ot /Oy /G6 /Gd /GR /EHsc /Zp4
 // ============================================================================
 // Same machine code as sub_001F2990 (0x001F2990), which was matched first;
@@ -169913,7 +169913,7 @@ void __cdecl sub_006108E0()
 }
 
 // ============================================================================
-// [VERIFIED] sub_006109A0 (0x006109A0, 115 B)
+// [VERIFIED] sub_006109A0 = ConcreteClassRep<TargetingHUDUpdater>::ConcreteClassRep (0x006109A0, 115 B)
 // By: RRutherrfordd (Founder) | Flags: /O2 /Ot /Oy /G6 /Gd /GR /EHsc /Zp4
 // What it does: Builds the script class record for TargetingHUDUpdater: stores its name, sets type byte +0x28 to 9 and adds it to the list of script classes (0x00495680).
 // ============================================================================
@@ -169977,7 +169977,7 @@ template <> ConcreteClassRep<TargetingHUDUpdater>::ConcreteClassRep(const char* 
 }
 
 // ============================================================================
-// [VERIFIED] sub_00610A80 (0x00610A80, 115 B)
+// [VERIFIED] sub_00610A80 = ConcreteClassRep<Targeting>::ConcreteClassRep (0x00610A80, 115 B)
 // By: RRutherrfordd (Founder) | Flags: /O2 /Ot /Oy /G6 /Gd /GR /EHsc /Zp4
 // What it does: Builds the script class record for Targeting: stores its name, sets type byte +0x28 to 9 and adds it to the list of script classes (0x00495680).
 // ============================================================================
@@ -170041,7 +170041,7 @@ template <> ConcreteClassRep<Targeting>::ConcreteClassRep(const char* name, int 
 }
 
 // ============================================================================
-// [VERIFIED] sub_00610B60 (0x00610B60, 11 B)
+// [VERIFIED] sub_00610B60 = Targeting::~Targeting (0x00610B60, 11 B)
 // By: RRutherrfordd (Founder) | Flags: /O2 /Ot /Oy /G6 /Gd /GR /EHsc /Zp4
 // ============================================================================
 // Same machine code as sub_000217F0 (0x000217F0), which was matched first;
@@ -170920,7 +170920,7 @@ L_24:
 }
 
 // ============================================================================
-// [VERIFIED] sub_00612D00 (0x00612D00, 11 B)
+// [VERIFIED] sub_00612D00 = TargetingHUDUpdater::~TargetingHUDUpdater (0x00612D00, 11 B)
 // By: RRutherrfordd (Founder) | Flags: /O2 /Ot /Oy /G6 /Gd /GR /EHsc /Zp4
 // ============================================================================
 // Same machine code as sub_000217F0 (0x000217F0), which was matched first;
@@ -171248,7 +171248,7 @@ void Class_00614C20::sub_00614C20(int a1, int a2)
 }
 
 // ============================================================================
-// [VERIFIED] sub_00615360 (0x00615360, 82 B)
+// [VERIFIED] sub_00615360 = CharacterTemplate::~CharacterTemplate (0x00615360, 82 B)
 // By: RRutherrfordd (Founder) | Flags: /O2 /Ot /Oy /G6 /Gd /GR /EHsc /Zp4
 // What it does: Destructor of CharacterTemplate: runs the destructor of the member at +0x40 (0x005E1BB0), then that of its base StreamedTemplate.
 // ============================================================================
@@ -171285,7 +171285,7 @@ CharacterTemplate::~CharacterTemplate()
 }
 
 // ============================================================================
-// [VERIFIED] sub_00615420 (0x00615420, 11 B)
+// [VERIFIED] sub_00615420 = MainCharacterTemplate::~MainCharacterTemplate (0x00615420, 11 B)
 // By: RRutherrfordd (Founder) | Flags: /O2 /Ot /Oy /G6 /Gd /GR /EHsc /Zp4
 // ============================================================================
 // Same machine code as sub_000217F0 (0x000217F0), which was matched first;
@@ -171311,7 +171311,7 @@ void Class_00615420::sub_00615420()
 }
 
 // ============================================================================
-// [VERIFIED] sub_00615440 (0x00615440, 88 B)
+// [VERIFIED] sub_00615440 = CharacterTunablesObject::CharacterTunablesObject (0x00615440, 88 B)
 // By: RRutherrfordd (Founder) | Flags: /O2 /Ot /Oy /G6 /Gd /GR /EHsc /Zp4
 // What it does: Sets up a new CharacterTunablesObject for the script system: the script object part from the two values given, then its block of settings at +0x20.
 // ============================================================================
@@ -171349,7 +171349,7 @@ CharacterTunablesObject::CharacterTunablesObject(int a1, int a2) : ScriptObject(
 }
 
 // ============================================================================
-// [VERIFIED] sub_006154B0 (0x006154B0, 82 B)
+// [VERIFIED] sub_006154B0 = CharacterTunablesObject::~CharacterTunablesObject (0x006154B0, 82 B)
 // By: RRutherrfordd (Founder) | Flags: /O2 /Ot /Oy /G6 /Gd /GR /EHsc /Zp4
 // What it does: Destructor of CharacterTunablesObject: runs the destructor of the member at +0x20 (0x005E1BB0), then that of its base ScriptObject.
 // ============================================================================
@@ -171386,7 +171386,7 @@ CharacterTunablesObject::~CharacterTunablesObject()
 }
 
 // ============================================================================
-// [VERIFIED] sub_006157B0 (0x006157B0, 46 B)
+// [VERIFIED] sub_006157B0 = MainCharacterTemplate::MainCharacterTemplate (0x006157B0, 46 B)
 // By: RRutherrfordd (Founder) | Flags: /O2 /Ot /Oy /G6 /Gd /GR /EHsc /Zp4
 // ============================================================================
 // Same machine code as sub_001FB130 (0x001FB130), which was matched first;
@@ -171418,7 +171418,7 @@ Class_006157B0* Class_006157B0::sub_006157B0(int a1, int a2)
 }
 
 // ============================================================================
-// [VERIFIED] sub_00615800 (0x00615800, 62 B)
+// [VERIFIED] sub_00615800 = CharacterFightTreeTemplate::CharacterFightTreeTemplate (0x00615800, 62 B)
 // By: RRutherrfordd (Founder) | Flags: /O2 /Ot /Oy /G7 /Gd /GR /EHsc /Zp4
 // ============================================================================
 // verify: python portal/verify.py reports/to_submit/pc_00615800.cpp --va 0x00615800 --bin pc --match 'sub_00615800' --flags '/O2 /Ot /Oy /G7 /Gd /GR /EHsc /Zp4'
@@ -171467,7 +171467,7 @@ Class_00615800* Class_00615800::sub_00615800(int a1, int a2)
 }
 
 // ============================================================================
-// [VERIFIED] sub_00615880 (0x00615880, 46 B)
+// [VERIFIED] sub_00615880 = CharacterDynamicAnimationTemplate::CharacterDynamicAnimationTemplate (0x00615880, 46 B)
 // By: RRutherrfordd (Founder) | Flags: /O2 /Ot /Oy /G6 /Gd /GR /EHsc /Zp4
 // ============================================================================
 // Same machine code as sub_001FB200 (0x001FB200), which was matched first;
@@ -171502,7 +171502,7 @@ Class_00615880* Class_00615880::sub_00615880(int a1, int a2)
 }
 
 // ============================================================================
-// [VERIFIED] sub_00615C70 (0x00615C70, 118 B)
+// [VERIFIED] sub_00615C70 = EffectsTemplate::EffectsTemplate (0x00615C70, 118 B)
 // By: RRutherrfordd (Founder) | Flags: /O2 /Ot /Oy /G6 /Gd /GR /EHsc /Zp4
 // ============================================================================
 // verify: python portal/verify.py reports/to_submit/pc_00615C70.cpp --va 0x00615C70 --bin pc --match 'sub_00615C70'
@@ -171589,7 +171589,7 @@ Class_00615C70* Class_00615C70::sub_00615C70(int a1, int a2)
 }
 
 // ============================================================================
-// [VERIFIED] sub_006160A0 (0x006160A0, 88 B)
+// [VERIFIED] sub_006160A0 = ExplosionTemplate::~ExplosionTemplate (0x006160A0, 88 B)
 // By: RRutherrfordd (Founder) | Flags: /O2 /Ot /Oy /G6 /Gd /GR /EHsc /Zp4
 // What it does: Destructor of ExplosionTemplate: runs the destructor of the member at +0x28 (0x004347A0), then that of its base Template.
 // ============================================================================
@@ -171632,7 +171632,7 @@ ExplosionTemplate::~ExplosionTemplate()
 }
 
 // ============================================================================
-// [VERIFIED] sub_006164F0 (0x006164F0, 52 B)
+// [VERIFIED] sub_006164F0 = LightingTemplate::LightingTemplate (0x006164F0, 52 B)
 // By: NoahBPeterson | Flags: /O2 /Ot /Oy /G6 /Gd /GR /EHsc /Zp4
 // ============================================================================
 // Same machine code as sub_001C09B0 (Proto 0x001C09B0), which was matched first;
@@ -171671,7 +171671,7 @@ Class_006164F0* Class_006164F0::sub_006164F0(int a1, int a2)
 }
 
 // ============================================================================
-// [VERIFIED] sub_006166E0 (0x006166E0, 11 B)
+// [VERIFIED] sub_006166E0 = MortarTemplate::~MortarTemplate (0x006166E0, 11 B)
 // By: RRutherrfordd (Founder) | Flags: /O2 /Ot /Oy /G6 /Gd /GR /EHsc /Zp4
 // ============================================================================
 // Same machine code as sub_000217F0 (0x000217F0), which was matched first;
@@ -171697,7 +171697,7 @@ void Class_006166E0::sub_006166E0()
 }
 
 // ============================================================================
-// [VERIFIED] sub_00616780 (0x00616780, 88 B)
+// [VERIFIED] sub_00616780 = ParticleEffectTemplate::~ParticleEffectTemplate (0x00616780, 88 B)
 // By: RRutherrfordd (Founder) | Flags: /O2 /Ot /Oy /G6 /Gd /GR /EHsc /Zp4
 // What it does: Destructor of ParticleEffectTemplate: runs the destructor of the member at +0x24 (0x005E1BB0), then that of its base Template.
 // ============================================================================
@@ -171740,7 +171740,7 @@ ParticleEffectTemplate::~ParticleEffectTemplate()
 }
 
 // ============================================================================
-// [VERIFIED] sub_00616890 (0x00616890, 88 B)
+// [VERIFIED] sub_00616890 = SkidmarkTemplate::~SkidmarkTemplate (0x00616890, 88 B)
 // By: RRutherrfordd (Founder) | Flags: /O2 /Ot /Oy /G6 /Gd /GR /EHsc /Zp4
 // What it does: Destructor of SkidmarkTemplate: runs the destructor of the member at +0x24 (0x004AC000), then that of its base Template.
 // ============================================================================
@@ -171783,7 +171783,7 @@ SkidmarkTemplate::~SkidmarkTemplate()
 }
 
 // ============================================================================
-// [VERIFIED] sub_00616970 (0x00616970, 55 B)
+// [VERIFIED] sub_00616970 = RainTemplate::RainTemplate (0x00616970, 55 B)
 // By: RRutherrfordd (Founder) | Flags: /O2 /Ot /Oy /G6 /Gd /GR /EHsc /Zp4
 // ============================================================================
 // Same machine code as sub_001FC260 (0x001FC260), which was matched first;
@@ -171979,7 +171979,7 @@ void __cdecl sub_00616D50()
 }
 
 // ============================================================================
-// [VERIFIED] sub_00617390 (0x00617390, 115 B)
+// [VERIFIED] sub_00617390 = ConcreteClassRep<CharacterTemplate>::ConcreteClassRep (0x00617390, 115 B)
 // By: RRutherrfordd (Founder) | Flags: /O2 /Ot /Oy /G6 /Gd /GR /EHsc /Zp4
 // What it does: Builds the script class record for CharacterTemplate: stores its name, sets type byte +0x28 to 9 and adds it to the list of script classes (0x00495680).
 // ============================================================================
@@ -172043,7 +172043,7 @@ template <> ConcreteClassRep<CharacterTemplate>::ConcreteClassRep(const char* na
 }
 
 // ============================================================================
-// [VERIFIED] sub_00617470 (0x00617470, 115 B)
+// [VERIFIED] sub_00617470 = ConcreteClassRep<MainCharacterTemplate>::ConcreteClassRep (0x00617470, 115 B)
 // By: RRutherrfordd (Founder) | Flags: /O2 /Ot /Oy /G6 /Gd /GR /EHsc /Zp4
 // What it does: Builds the script class record for MainCharacterTemplate: stores its name, sets type byte +0x28 to 9 and adds it to the list of script classes (0x00495680).
 // ============================================================================
@@ -172107,7 +172107,7 @@ template <> ConcreteClassRep<MainCharacterTemplate>::ConcreteClassRep(const char
 }
 
 // ============================================================================
-// [VERIFIED] sub_00617580 (0x00617580, 115 B)
+// [VERIFIED] sub_00617580 = ConcreteClassRep<CharacterFightTreeTemplate>::ConcreteClassRep (0x00617580, 115 B)
 // By: RRutherrfordd (Founder) | Flags: /O2 /Ot /Oy /G6 /Gd /GR /EHsc /Zp4
 // What it does: Builds the script class record for CharacterFightTreeTemplate: stores its name, sets type byte +0x28 to 9 and adds it to the class list (0x00495680).
 // ============================================================================
@@ -172171,7 +172171,7 @@ template <> ConcreteClassRep<CharacterFightTreeTemplate>::ConcreteClassRep(const
 }
 
 // ============================================================================
-// [VERIFIED] sub_00617660 (0x00617660, 115 B)
+// [VERIFIED] sub_00617660 = ConcreteClassRep<CharacterDynamicAnimationTemplate>::ConcreteClassRep (0x00617660, 115 B)
 // By: RRutherrfordd (Founder) | Flags: /O2 /Ot /Oy /G6 /Gd /GR /EHsc /Zp4
 // What it does: Builds the script class record for CharacterDynamicAnimationTemplate: stores its name, sets type byte +0x28 to 9 and adds it to the class list (0x00495680).
 // ============================================================================
@@ -172235,7 +172235,7 @@ template <> ConcreteClassRep<CharacterDynamicAnimationTemplate>::ConcreteClassRe
 }
 
 // ============================================================================
-// [VERIFIED] sub_00617750 (0x00617750, 115 B)
+// [VERIFIED] sub_00617750 = ConcreteClassRep<CharacterTunablesObject>::ConcreteClassRep (0x00617750, 115 B)
 // By: RRutherrfordd (Founder) | Flags: /O2 /Ot /Oy /G6 /Gd /GR /EHsc /Zp4
 // What it does: Builds the script class record for CharacterTunablesObject: stores its name, sets type byte +0x28 to 9 and adds it to the list of script classes (0x00495680).
 // ============================================================================
@@ -172299,7 +172299,7 @@ template <> ConcreteClassRep<CharacterTunablesObject>::ConcreteClassRep(const ch
 }
 
 // ============================================================================
-// [VERIFIED] sub_00617830 (0x00617830, 115 B)
+// [VERIFIED] sub_00617830 = ConcreteClassRep<CharacterSpeedsObject>::ConcreteClassRep (0x00617830, 115 B)
 // By: RRutherrfordd (Founder) | Flags: /O2 /Ot /Oy /G6 /Gd /GR /EHsc /Zp4
 // What it does: Builds the script class record for CharacterSpeedsObject: stores its name, sets type byte +0x28 to 9 and adds it to the list of script classes (0x00495680).
 // ============================================================================
@@ -172412,7 +172412,7 @@ void __cdecl sub_00617910()
 }
 
 // ============================================================================
-// [VERIFIED] sub_00617AB0 (0x00617AB0, 115 B)
+// [VERIFIED] sub_00617AB0 = ConcreteClassRep<EffectsTemplate>::ConcreteClassRep (0x00617AB0, 115 B)
 // By: RRutherrfordd (Founder) | Flags: /O2 /Ot /Oy /G6 /Gd /GR /EHsc /Zp4
 // What it does: Builds the script class record for EffectsTemplate: stores its name, sets type byte +0x28 to 9 and adds it to the list of script classes (0x00495680).
 // ============================================================================
@@ -172672,7 +172672,7 @@ void __cdecl ExplosionTemplate_StartScaledExplosionAt(Class_00616100* object, in
 }
 
 // ============================================================================
-// [VERIFIED] sub_00617E90 (0x00617E90, 115 B)
+// [VERIFIED] sub_00617E90 = ConcreteClassRep<ExplosionTemplate>::ConcreteClassRep (0x00617E90, 115 B)
 // By: RRutherrfordd (Founder) | Flags: /O2 /Ot /Oy /G6 /Gd /GR /EHsc /Zp4
 // What it does: Builds the script class record for ExplosionTemplate: stores its name, sets type byte +0x28 to 9 and adds it to the list of script classes (0x00495680).
 // ============================================================================
@@ -172761,7 +172761,7 @@ void __cdecl sub_00617F70(void)
 }
 
 // ============================================================================
-// [VERIFIED] sub_00617FD0 (0x00617FD0, 115 B)
+// [VERIFIED] sub_00617FD0 = ConcreteClassRep<LightingTemplate>::ConcreteClassRep (0x00617FD0, 115 B)
 // By: RRutherrfordd (Founder) | Flags: /O2 /Ot /Oy /G6 /Gd /GR /EHsc /Zp4
 // What it does: Builds the script class record for LightingTemplate: stores its name, sets type byte +0x28 to 9 and adds it to the list of script classes (0x00495680).
 // ============================================================================
@@ -172864,7 +172864,7 @@ void __cdecl sub_006180B0()
 }
 
 // ============================================================================
-// [VERIFIED] sub_006181F0 (0x006181F0, 115 B)
+// [VERIFIED] sub_006181F0 = ConcreteClassRep<MortarTemplate>::ConcreteClassRep (0x006181F0, 115 B)
 // By: RRutherrfordd (Founder) | Flags: /O2 /Ot /Oy /G6 /Gd /GR /EHsc /Zp4
 // What it does: Builds the script class record for MortarTemplate: stores its name, sets type byte +0x28 to 9 and adds it to the list of script classes (0x00495680).
 // ============================================================================
@@ -172953,7 +172953,7 @@ void __cdecl sub_006182D0(void)
 }
 
 // ============================================================================
-// [VERIFIED] sub_00618330 (0x00618330, 115 B)
+// [VERIFIED] sub_00618330 = ConcreteClassRep<ParticleEffectTemplate>::ConcreteClassRep (0x00618330, 115 B)
 // By: RRutherrfordd (Founder) | Flags: /O2 /Ot /Oy /G6 /Gd /GR /EHsc /Zp4
 // What it does: Builds the script class record for ParticleEffectTemplate: stores its name, sets type byte +0x28 to 9 and adds it to the list of script classes (0x00495680).
 // ============================================================================
@@ -173017,7 +173017,7 @@ template <> ConcreteClassRep<ParticleEffectTemplate>::ConcreteClassRep(const cha
 }
 
 // ============================================================================
-// [VERIFIED] sub_00618410 (0x00618410, 115 B)
+// [VERIFIED] sub_00618410 = ConcreteClassRep<SkidmarkTemplate>::ConcreteClassRep (0x00618410, 115 B)
 // By: RRutherrfordd (Founder) | Flags: /O2 /Ot /Oy /G6 /Gd /GR /EHsc /Zp4
 // What it does: Builds the script class record for SkidmarkTemplate: stores its name, sets type byte +0x28 to 9 and adds it to the list of script classes (0x00495680).
 // ============================================================================
@@ -173108,7 +173108,7 @@ void __cdecl sub_00618500()
 }
 
 // ============================================================================
-// [VERIFIED] sub_00618570 (0x00618570, 115 B)
+// [VERIFIED] sub_00618570 = ConcreteClassRep<RainTemplate>::ConcreteClassRep (0x00618570, 115 B)
 // By: RRutherrfordd (Founder) | Flags: /O2 /Ot /Oy /G6 /Gd /GR /EHsc /Zp4
 // What it does: Builds the script class record for RainTemplate: stores its name, sets type byte +0x28 to 9 and adds it to the list of script classes (0x00495680).
 // ============================================================================
@@ -173172,7 +173172,7 @@ template <> ConcreteClassRep<RainTemplate>::ConcreteClassRep(const char* name, i
 }
 
 // ============================================================================
-// [VERIFIED] sub_00618650 (0x00618650, 115 B)
+// [VERIFIED] sub_00618650 = ConcreteClassRep<SkyTemplate>::ConcreteClassRep (0x00618650, 115 B)
 // By: RRutherrfordd (Founder) | Flags: /O2 /Ot /Oy /G6 /Gd /GR /EHsc /Zp4
 // What it does: Builds the script class record for SkyTemplate: stores its name, sets type byte +0x28 to 9 and adds it to the list of script classes (0x00495680).
 // ============================================================================
@@ -173277,7 +173277,7 @@ void __cdecl sub_00618760()
 }
 
 // ============================================================================
-// [VERIFIED] sub_006188A0 (0x006188A0, 115 B)
+// [VERIFIED] sub_006188A0 = ConcreteClassRep<SpeedDataTemplate>::ConcreteClassRep (0x006188A0, 115 B)
 // By: RRutherrfordd (Founder) | Flags: /O2 /Ot /Oy /G6 /Gd /GR /EHsc /Zp4
 // What it does: Builds the script class record for SpeedDataTemplate: stores its name, sets type byte +0x28 to 9 and adds it to the list of script classes (0x00495680).
 // ============================================================================
@@ -173366,7 +173366,7 @@ void __cdecl sub_00618980(void)
 }
 
 // ============================================================================
-// [VERIFIED] sub_006189E0 (0x006189E0, 115 B)
+// [VERIFIED] sub_006189E0 = ConcreteClassRep<TraceFireTemplate>::ConcreteClassRep (0x006189E0, 115 B)
 // By: RRutherrfordd (Founder) | Flags: /O2 /Ot /Oy /G6 /Gd /GR /EHsc /Zp4
 // What it does: Builds the script class record for TraceFireTemplate: stores its name, sets type byte +0x28 to 9 and adds it to the list of script classes (0x00495680).
 // ============================================================================
@@ -173457,7 +173457,7 @@ void __cdecl sub_00618AC0()
 }
 
 // ============================================================================
-// [VERIFIED] sub_00618B30 (0x00618B30, 115 B)
+// [VERIFIED] sub_00618B30 = ConcreteClassRep<TrapezoidTemplate>::ConcreteClassRep (0x00618B30, 115 B)
 // By: RRutherrfordd (Founder) | Flags: /O2 /Ot /Oy /G6 /Gd /GR /EHsc /Zp4
 // What it does: Builds the script class record for TrapezoidTemplate: stores its name, sets type byte +0x28 to 9 and adds it to the list of script classes (0x00495680).
 // ============================================================================
@@ -173556,7 +173556,7 @@ void __cdecl sub_00618C10()
 }
 
 // ============================================================================
-// [VERIFIED] sub_00618CF0 (0x00618CF0, 115 B)
+// [VERIFIED] sub_00618CF0 = ConcreteClassRep<VibeTemplate>::ConcreteClassRep (0x00618CF0, 115 B)
 // By: RRutherrfordd (Founder) | Flags: /O2 /Ot /Oy /G6 /Gd /GR /EHsc /Zp4
 // What it does: Builds the script class record for VibeTemplate: stores its name, sets type byte +0x28 to 9 and adds it to the list of script classes (0x00495680).
 // ============================================================================
@@ -173620,7 +173620,7 @@ template <> ConcreteClassRep<VibeTemplate>::ConcreteClassRep(const char* name, i
 }
 
 // ============================================================================
-// [VERIFIED] sub_00618DD0 (0x00618DD0, 115 B)
+// [VERIFIED] sub_00618DD0 = ConcreteClassRep<WakeTemplate>::ConcreteClassRep (0x00618DD0, 115 B)
 // By: RRutherrfordd (Founder) | Flags: /O2 /Ot /Oy /G6 /Gd /GR /EHsc /Zp4
 // What it does: Builds the script class record for WakeTemplate: stores its name, sets type byte +0x28 to 9 and adds it to the list of script classes (0x00495680).
 // ============================================================================
@@ -173826,7 +173826,7 @@ void __cdecl sub_00618EC0()
 }
 
 // ============================================================================
-// [VERIFIED] sub_00619570 (0x00619570, 115 B)
+// [VERIFIED] sub_00619570 = ConcreteClassRep<WeaponDecalTemplate>::ConcreteClassRep (0x00619570, 115 B)
 // By: RRutherrfordd (Founder) | Flags: /O2 /Ot /Oy /G6 /Gd /GR /EHsc /Zp4
 // What it does: Builds the script class record for WeaponDecalTemplate: stores its name, sets type byte +0x28 to 9 and adds it to the list of script classes (0x00495680).
 // ============================================================================
@@ -174057,7 +174057,7 @@ int __cdecl sub_00619D50(int a1)
 }
 
 // ============================================================================
-// [VERIFIED] sub_00619D60 (0x00619D60, 115 B)
+// [VERIFIED] sub_00619D60 = ConcreteClassRep<WeaponTemplate>::ConcreteClassRep (0x00619D60, 115 B)
 // By: RRutherrfordd (Founder) | Flags: /O2 /Ot /Oy /G6 /Gd /GR /EHsc /Zp4
 // What it does: Builds the script class record for WeaponTemplate: stores its name, sets type byte +0x28 to 9 and adds it to the list of script classes (0x00495680).
 // ============================================================================
@@ -174121,7 +174121,7 @@ template <> ConcreteClassRep<WeaponTemplate>::ConcreteClassRep(const char* name,
 }
 
 // ============================================================================
-// [VERIFIED] sub_00619E40 (0x00619E40, 49 B)
+// [VERIFIED] sub_00619E40 = SkyTemplate::SkyTemplate (0x00619E40, 49 B)
 // By: NoahBPeterson | Flags: /O2 /Ot /Oy /G6 /Gd /GR /EHsc /Zp4
 // ============================================================================
 // Same machine code as sub_001C38D0 (Proto 0x001C38D0), which was matched first;
@@ -174158,7 +174158,7 @@ Class_00619E40* Class_00619E40::sub_00619E40(int a1, int a2)
 }
 
 // ============================================================================
-// [VERIFIED] sub_00619F10 (0x00619F10, 55 B)
+// [VERIFIED] sub_00619F10 = TraceFireTemplate::TraceFireTemplate (0x00619F10, 55 B)
 // By: RRutherrfordd (Founder) | Flags: /O2 /Ot /Oy /G6 /Gd /GR /EHsc /Zp4
 // ============================================================================
 // Same machine code as sub_001FC260 (0x001FC260), which was matched first;
@@ -174199,7 +174199,7 @@ Class_00619F10* Class_00619F10::sub_00619F10(int a1, int a2)
 }
 
 // ============================================================================
-// [VERIFIED] sub_00619F60 (0x00619F60, 11 B)
+// [VERIFIED] sub_00619F60 = Template::~Template (0x00619F60, 11 B)
 // By: RRutherrfordd (Founder) | Flags: /O2 /Ot /Oy /G6 /Gd /GR /EHsc /Zp4
 // ============================================================================
 // Same machine code as sub_000217F0 (0x000217F0), which was matched first;
@@ -174369,7 +174369,7 @@ void Class_0061AB60::sub_0061AB60(int a1)
 }
 
 // ============================================================================
-// [VERIFIED] sub_0061B0C0 (0x0061B0C0, 58 B)
+// [VERIFIED] sub_0061B0C0 = OceanTemplate::OceanTemplate (0x0061B0C0, 58 B)
 // By: NoahBPeterson | Flags: /O2 /Ot /Oy /G6 /Gd /GR /EHsc /Zp4
 // ============================================================================
 // Same machine code as sub_001C49F0 (Proto 0x001C49F0), which was matched first;
@@ -174412,7 +174412,7 @@ Class_0061B0C0* Class_0061B0C0::sub_0061B0C0(int a1, int a2)
 }
 
 // ============================================================================
-// [VERIFIED] sub_0061B110 (0x0061B110, 42 B)
+// [VERIFIED] sub_0061B110 = OceanTuningTemplate::OceanTuningTemplate (0x0061B110, 42 B)
 // By: RRutherrfordd (Founder) | Flags: /O2 /Ot /Oy /G6 /Gd /GR /EHsc /Zp4
 // ============================================================================
 // Same machine code as sub_00200020 (0x00200020), which was matched first;
@@ -174473,7 +174473,7 @@ void __cdecl sub_0061B190()
 }
 
 // ============================================================================
-// [VERIFIED] sub_0061B220 (0x0061B220, 115 B)
+// [VERIFIED] sub_0061B220 = ConcreteClassRep<OceanTemplate>::ConcreteClassRep (0x0061B220, 115 B)
 // By: RRutherrfordd (Founder) | Flags: /O2 /Ot /Oy /G6 /Gd /GR /EHsc /Zp4
 // What it does: Builds the script class record for OceanTemplate: stores its name, sets type byte +0x28 to 9 and adds it to the list of script classes (0x00495680).
 // ============================================================================
@@ -174580,7 +174580,7 @@ void __cdecl sub_0061B300()
 }
 
 // ============================================================================
-// [VERIFIED] sub_0061B450 (0x0061B450, 115 B)
+// [VERIFIED] sub_0061B450 = ConcreteClassRep<OceanTuningTemplate>::ConcreteClassRep (0x0061B450, 115 B)
 // By: RRutherrfordd (Founder) | Flags: /O2 /Ot /Oy /G6 /Gd /GR /EHsc /Zp4
 // What it does: Builds the script class record for OceanTuningTemplate: stores its name, sets type byte +0x28 to 9 and adds it to the list of script classes (0x00495680).
 // ============================================================================
@@ -174644,7 +174644,7 @@ template <> ConcreteClassRep<OceanTuningTemplate>::ConcreteClassRep(const char* 
 }
 
 // ============================================================================
-// [VERIFIED] sub_0061B530 (0x0061B530, 11 B)
+// [VERIFIED] sub_0061B530 = AirplaneArtTemplate::~AirplaneArtTemplate (0x0061B530, 11 B)
 // By: RRutherrfordd (Founder) | Flags: /O2 /Ot /Oy /G6 /Gd /GR /EHsc /Zp4
 // ============================================================================
 // Same machine code as sub_000217F0 (0x000217F0), which was matched first;
@@ -174670,7 +174670,7 @@ void Class_0061B530::sub_0061B530()
 }
 
 // ============================================================================
-// [VERIFIED] sub_0061B980 (0x0061B980, 11 B)
+// [VERIFIED] sub_0061B980 = AirplaneTemplate::~AirplaneTemplate (0x0061B980, 11 B)
 // By: RRutherrfordd (Founder) | Flags: /O2 /Ot /Oy /G6 /Gd /GR /EHsc /Zp4
 // ============================================================================
 // Same machine code as sub_000217F0 (0x000217F0), which was matched first;
@@ -174696,7 +174696,7 @@ void Class_0061B980::sub_0061B980()
 }
 
 // ============================================================================
-// [VERIFIED] sub_0061BD60 (0x0061BD60, 11 B)
+// [VERIFIED] sub_0061BD60 = BoatAITuneablesTemplate::~BoatAITuneablesTemplate (0x0061BD60, 11 B)
 // By: RRutherrfordd (Founder) | Flags: /O2 /Ot /Oy /G6 /Gd /GR /EHsc /Zp4
 // ============================================================================
 // Same machine code as sub_000217F0 (0x000217F0), which was matched first;
@@ -174722,7 +174722,7 @@ void Class_0061BD60::sub_0061BD60()
 }
 
 // ============================================================================
-// [VERIFIED] sub_0061BE00 (0x0061BE00, 11 B)
+// [VERIFIED] sub_0061BE00 = BoatArtTemplate::~BoatArtTemplate (0x0061BE00, 11 B)
 // By: RRutherrfordd (Founder) | Flags: /O2 /Ot /Oy /G6 /Gd /GR /EHsc /Zp4
 // ============================================================================
 // Same machine code as sub_000217F0 (0x000217F0), which was matched first;
@@ -174748,7 +174748,7 @@ void Class_0061BE00::sub_0061BE00()
 }
 
 // ============================================================================
-// [VERIFIED] sub_0061BF40 (0x0061BF40, 88 B)
+// [VERIFIED] sub_0061BF40 = RandomWaterObjectTemplate::~RandomWaterObjectTemplate (0x0061BF40, 88 B)
 // By: RRutherrfordd (Founder) | Flags: /O2 /Ot /Oy /G6 /Gd /GR /EHsc /Zp4
 // What it does: Destructor of RandomWaterObjectTemplate: runs the destructor of the member at +0x24 (0x004CFCF0), then that of its base Template.
 // ============================================================================
@@ -174791,7 +174791,7 @@ RandomWaterObjectTemplate::~RandomWaterObjectTemplate()
 }
 
 // ============================================================================
-// [VERIFIED] sub_0061C0A0 (0x0061C0A0, 11 B)
+// [VERIFIED] sub_0061C0A0 = BoatPhysicsTemplate::~BoatPhysicsTemplate (0x0061C0A0, 11 B)
 // By: RRutherrfordd (Founder) | Flags: /O2 /Ot /Oy /G6 /Gd /GR /EHsc /Zp4
 // ============================================================================
 // Same machine code as sub_000217F0 (0x000217F0), which was matched first;
@@ -174817,7 +174817,7 @@ void Class_0061C0A0::sub_0061C0A0()
 }
 
 // ============================================================================
-// [VERIFIED] sub_0061C0C0 (0x0061C0C0, 88 B)
+// [VERIFIED] sub_0061C0C0 = BoatPitchClampProperties::BoatPitchClampProperties (0x0061C0C0, 88 B)
 // By: RRutherrfordd (Founder) | Flags: /O2 /Ot /Oy /G6 /Gd /GR /EHsc /Zp4
 // What it does: Sets up a new BoatPitchClampProperties for the script system: the script object part from the two values given, then its block of settings at +0x20.
 // ============================================================================
@@ -174986,7 +174986,7 @@ bool __cdecl sub_0061C270(const char* name, Holder* holder, void** out)
 }
 
 // ============================================================================
-// [VERIFIED] sub_0061C5F0 (0x0061C5F0, 11 B)
+// [VERIFIED] sub_0061C5F0 = BoatTemplate::~BoatTemplate (0x0061C5F0, 11 B)
 // By: RRutherrfordd (Founder) | Flags: /O2 /Ot /Oy /G6 /Gd /GR /EHsc /Zp4
 // ============================================================================
 // Same machine code as sub_000217F0 (0x000217F0), which was matched first;
@@ -175012,7 +175012,7 @@ void Class_0061C5F0::sub_0061C5F0()
 }
 
 // ============================================================================
-// [VERIFIED] sub_0061CA60 (0x0061CA60, 5 B)
+// [VERIFIED] sub_0061CA60 = BoatDamageProperties::~BoatDamageProperties (0x0061CA60, 5 B)
 // By: RRutherrfordd (Founder) | Flags: /O2 /Ot /Oy /G6 /Gd /GR /EHsc /Zp4
 // ============================================================================
 // Same machine code as sub_00023D40 (0x00023D40), which was matched first;
@@ -175035,7 +175035,7 @@ void Class_0061CA60::sub_0061CA60()
 }
 
 // ============================================================================
-// [VERIFIED] sub_0061CAE0 (0x0061CAE0, 32 B)
+// [VERIFIED] sub_0061CAE0 = HelicopterArtTemplate::HelicopterArtTemplate (0x0061CAE0, 32 B)
 // By: RRutherrfordd (Founder) | Flags: /O2 /Ot /Oy /G6 /Gd /GR /EHsc /Zp4
 // ============================================================================
 // Same machine code as sub_0002A6D0 (0x0002A6D0), which was matched first;
@@ -175062,7 +175062,7 @@ Class_0061CAE0* Class_0061CAE0::sub_0061CAE0(int a1, int a2)
 }
 
 // ============================================================================
-// [VERIFIED] sub_0061CB10 (0x0061CB10, 11 B)
+// [VERIFIED] sub_0061CB10 = HelicopterArtTemplate::~HelicopterArtTemplate (0x0061CB10, 11 B)
 // By: RRutherrfordd (Founder) | Flags: /O2 /Ot /Oy /G6 /Gd /GR /EHsc /Zp4
 // ============================================================================
 // Same machine code as sub_000217F0 (0x000217F0), which was matched first;
@@ -175088,7 +175088,7 @@ void Class_0061CB10::sub_0061CB10()
 }
 
 // ============================================================================
-// [VERIFIED] sub_0061CBE0 (0x0061CBE0, 11 B)
+// [VERIFIED] sub_0061CBE0 = HelicopterPhysicsTemplate::~HelicopterPhysicsTemplate (0x0061CBE0, 11 B)
 // By: RRutherrfordd (Founder) | Flags: /O2 /Ot /Oy /G6 /Gd /GR /EHsc /Zp4
 // ============================================================================
 // Same machine code as sub_000217F0 (0x000217F0), which was matched first;
@@ -175114,7 +175114,7 @@ void Class_0061CBE0::sub_0061CBE0()
 }
 
 // ============================================================================
-// [VERIFIED] sub_0061CCB0 (0x0061CCB0, 11 B)
+// [VERIFIED] sub_0061CCB0 = HelicopterTemplate::~HelicopterTemplate (0x0061CCB0, 11 B)
 // By: RRutherrfordd (Founder) | Flags: /O2 /Ot /Oy /G6 /Gd /GR /EHsc /Zp4
 // ============================================================================
 // Same machine code as sub_000217F0 (0x000217F0), which was matched first;
@@ -175140,7 +175140,7 @@ void Class_0061CCB0::sub_0061CCB0()
 }
 
 // ============================================================================
-// [VERIFIED] sub_0061CD40 (0x0061CD40, 115 B)
+// [VERIFIED] sub_0061CD40 = ConcreteClassRep<AirplaneArtTemplate>::ConcreteClassRep (0x0061CD40, 115 B)
 // By: RRutherrfordd (Founder) | Flags: /O2 /Ot /Oy /G6 /Gd /GR /EHsc /Zp4
 // What it does: Builds the script class record for AirplaneArtTemplate: stores its name, sets type byte +0x28 to 9 and adds it to the list of script classes (0x00495680).
 // ============================================================================
@@ -175349,7 +175349,7 @@ void __cdecl sub_0061CE30()
 }
 
 // ============================================================================
-// [VERIFIED] sub_0061D5C0 (0x0061D5C0, 115 B)
+// [VERIFIED] sub_0061D5C0 = ConcreteClassRep<AirplanePhysicsTemplate>::ConcreteClassRep (0x0061D5C0, 115 B)
 // By: RRutherrfordd (Founder) | Flags: /O2 /Ot /Oy /G6 /Gd /GR /EHsc /Zp4
 // What it does: Builds the script class record for AirplanePhysicsTemplate: stores its name, sets type byte +0x28 to 9 and adds it to the list of script classes (0x00495680).
 // ============================================================================
@@ -175440,7 +175440,7 @@ void __cdecl sub_0061D6A0()
 }
 
 // ============================================================================
-// [VERIFIED] sub_0061D710 (0x0061D710, 115 B)
+// [VERIFIED] sub_0061D710 = ConcreteClassRep<AirplaneTemplate>::ConcreteClassRep (0x0061D710, 115 B)
 // By: RRutherrfordd (Founder) | Flags: /O2 /Ot /Oy /G6 /Gd /GR /EHsc /Zp4
 // What it does: Builds the script class record for AirplaneTemplate: stores its name, sets type byte +0x28 to 9 and adds it to the list of script classes (0x00495680).
 // ============================================================================
@@ -175504,7 +175504,7 @@ template <> ConcreteClassRep<AirplaneTemplate>::ConcreteClassRep(const char* nam
 }
 
 // ============================================================================
-// [VERIFIED] sub_0061D800 (0x0061D800, 115 B)
+// [VERIFIED] sub_0061D800 = ConcreteClassRep<VehicleDropObjectProperties>::ConcreteClassRep (0x0061D800, 115 B)
 // By: RRutherrfordd (Founder) | Flags: /O2 /Ot /Oy /G6 /Gd /GR /EHsc /Zp4
 // What it does: Builds the script class record for VehicleDropObjectProperties: stores its name, sets type byte +0x28 to 9 and adds it to the class list (0x00495680).
 // ============================================================================
@@ -175603,7 +175603,7 @@ void __cdecl sub_0061D8E0()
 }
 
 // ============================================================================
-// [VERIFIED] sub_0061D9C0 (0x0061D9C0, 115 B)
+// [VERIFIED] sub_0061D9C0 = ConcreteClassRep<BoatAITuneablesTemplate>::ConcreteClassRep (0x0061D9C0, 115 B)
 // By: RRutherrfordd (Founder) | Flags: /O2 /Ot /Oy /G6 /Gd /GR /EHsc /Zp4
 // What it does: Builds the script class record for BoatAITuneablesTemplate: stores its name, sets type byte +0x28 to 9 and adds it to the list of script classes (0x00495680).
 // ============================================================================
@@ -175722,7 +175722,7 @@ void __cdecl sub_0061DAA0()
 }
 
 // ============================================================================
-// [VERIFIED] sub_0061DCA0 (0x0061DCA0, 115 B)
+// [VERIFIED] sub_0061DCA0 = ConcreteClassRep<BoatArtTemplate>::ConcreteClassRep (0x0061DCA0, 115 B)
 // By: RRutherrfordd (Founder) | Flags: /O2 /Ot /Oy /G6 /Gd /GR /EHsc /Zp4
 // What it does: Builds the script class record for BoatArtTemplate: stores its name, sets type byte +0x28 to 9 and adds it to the list of script classes (0x00495680).
 // ============================================================================
@@ -175786,7 +175786,7 @@ template <> ConcreteClassRep<BoatArtTemplate>::ConcreteClassRep(const char* name
 }
 
 // ============================================================================
-// [VERIFIED] sub_0061DD90 (0x0061DD90, 115 B)
+// [VERIFIED] sub_0061DD90 = ConcreteClassRep<RandomWaterObjectTemplate>::ConcreteClassRep (0x0061DD90, 115 B)
 // By: RRutherrfordd (Founder) | Flags: /O2 /Ot /Oy /G6 /Gd /GR /EHsc /Zp4
 // What it does: Builds the script class record for RandomWaterObjectTemplate: stores its name, sets type byte +0x28 to 9 and adds it to the list of script classes (0x00495680).
 // ============================================================================
@@ -175930,7 +175930,7 @@ void __cdecl BoatPhysicsTemplate_DoBuoyancyVibration(Class_0061F420* object, int
 }
 
 // ============================================================================
-// [VERIFIED] sub_0061F460 (0x0061F460, 115 B)
+// [VERIFIED] sub_0061F460 = ConcreteClassRep<BoatPhysicsTemplate>::ConcreteClassRep (0x0061F460, 115 B)
 // By: RRutherrfordd (Founder) | Flags: /O2 /Ot /Oy /G6 /Gd /GR /EHsc /Zp4
 // What it does: Builds the script class record for BoatPhysicsTemplate: stores its name, sets type byte +0x28 to 9 and adds it to the list of script classes (0x00495680).
 // ============================================================================
@@ -175994,7 +175994,7 @@ template <> ConcreteClassRep<BoatPhysicsTemplate>::ConcreteClassRep(const char* 
 }
 
 // ============================================================================
-// [VERIFIED] sub_0061F540 (0x0061F540, 115 B)
+// [VERIFIED] sub_0061F540 = ConcreteClassRep<BoatPitchClampProperties>::ConcreteClassRep (0x0061F540, 115 B)
 // By: RRutherrfordd (Founder) | Flags: /O2 /Ot /Oy /G6 /Gd /GR /EHsc /Zp4
 // What it does: Builds the script class record for BoatPitchClampProperties: stores its name, sets type byte +0x28 to 9 and adds it to the list of script classes (0x00495680).
 // ============================================================================
@@ -176097,7 +176097,7 @@ void __cdecl sub_0061F620()
 }
 
 // ============================================================================
-// [VERIFIED] sub_0061F740 (0x0061F740, 115 B)
+// [VERIFIED] sub_0061F740 = ConcreteClassRep<BoatEnginePivotProperties>::ConcreteClassRep (0x0061F740, 115 B)
 // By: RRutherrfordd (Founder) | Flags: /O2 /Ot /Oy /G6 /Gd /GR /EHsc /Zp4
 // What it does: Builds the script class record for BoatEnginePivotProperties: stores its name, sets type byte +0x28 to 9 and adds it to the list of script classes (0x00495680).
 // ============================================================================
@@ -176161,7 +176161,7 @@ template <> ConcreteClassRep<BoatEnginePivotProperties>::ConcreteClassRep(const 
 }
 
 // ============================================================================
-// [VERIFIED] sub_0061F820 (0x0061F820, 115 B)
+// [VERIFIED] sub_0061F820 = ConcreteClassRep<BoatDamageProperties>::ConcreteClassRep (0x0061F820, 115 B)
 // By: RRutherrfordd (Founder) | Flags: /O2 /Ot /Oy /G6 /Gd /GR /EHsc /Zp4
 // What it does: Builds the script class record for BoatDamageProperties: stores its name, sets type byte +0x28 to 9 and adds it to the list of script classes (0x00495680).
 // ============================================================================
@@ -176225,7 +176225,7 @@ template <> ConcreteClassRep<BoatDamageProperties>::ConcreteClassRep(const char*
 }
 
 // ============================================================================
-// [VERIFIED] sub_0061F910 (0x0061F910, 115 B)
+// [VERIFIED] sub_0061F910 = ConcreteClassRep<BoatTemplate>::ConcreteClassRep (0x0061F910, 115 B)
 // By: RRutherrfordd (Founder) | Flags: /O2 /Ot /Oy /G6 /Gd /GR /EHsc /Zp4
 // What it does: Builds the script class record for BoatTemplate: stores its name, sets type byte +0x28 to 9 and adds it to the list of script classes (0x00495680).
 // ============================================================================
@@ -176289,7 +176289,7 @@ template <> ConcreteClassRep<BoatTemplate>::ConcreteClassRep(const char* name, i
 }
 
 // ============================================================================
-// [VERIFIED] sub_0061FA00 (0x0061FA00, 115 B)
+// [VERIFIED] sub_0061FA00 = ConcreteClassRep<HelicopterArtTemplate>::ConcreteClassRep (0x0061FA00, 115 B)
 // By: RRutherrfordd (Founder) | Flags: /O2 /Ot /Oy /G6 /Gd /GR /EHsc /Zp4
 // What it does: Builds the script class record for HelicopterArtTemplate: stores its name, sets type byte +0x28 to 9 and adds it to the list of script classes (0x00495680).
 // ============================================================================
@@ -176353,7 +176353,7 @@ template <> ConcreteClassRep<HelicopterArtTemplate>::ConcreteClassRep(const char
 }
 
 // ============================================================================
-// [VERIFIED] sub_0061FE30 (0x0061FE30, 115 B)
+// [VERIFIED] sub_0061FE30 = ConcreteClassRep<HelicopterPhysicsTemplate>::ConcreteClassRep (0x0061FE30, 115 B)
 // By: RRutherrfordd (Founder) | Flags: /O2 /Ot /Oy /G6 /Gd /GR /EHsc /Zp4
 // What it does: Builds the script class record for HelicopterPhysicsTemplate: stores its name, sets type byte +0x28 to 9 and adds it to the list of script classes (0x00495680).
 // ============================================================================
@@ -176417,7 +176417,7 @@ template <> ConcreteClassRep<HelicopterPhysicsTemplate>::ConcreteClassRep(const 
 }
 
 // ============================================================================
-// [VERIFIED] sub_0061FF10 (0x0061FF10, 115 B)
+// [VERIFIED] sub_0061FF10 = ConcreteClassRep<HelicopterTemplate>::ConcreteClassRep (0x0061FF10, 115 B)
 // By: RRutherrfordd (Founder) | Flags: /O2 /Ot /Oy /G6 /Gd /GR /EHsc /Zp4
 // What it does: Builds the script class record for HelicopterTemplate: stores its name, sets type byte +0x28 to 9 and adds it to the list of script classes (0x00495680).
 // ============================================================================
@@ -176481,7 +176481,7 @@ template <> ConcreteClassRep<HelicopterTemplate>::ConcreteClassRep(const char* n
 }
 
 // ============================================================================
-// [VERIFIED] sub_0061FFE0 (0x0061FFE0, 115 B)
+// [VERIFIED] sub_0061FFE0 = ConcreteClassRep<VehicleAITuneablesTemplate>::ConcreteClassRep (0x0061FFE0, 115 B)
 // By: RRutherrfordd (Founder) | Flags: /O2 /Ot /Oy /G6 /Gd /GR /EHsc /Zp4
 // What it does: Builds the script class record for VehicleAITuneablesTemplate: stores its name, sets type byte +0x28 to 9 and adds it to the class list (0x00495680).
 // ============================================================================
@@ -176629,7 +176629,7 @@ void __cdecl sub_00620530()
 }
 
 // ============================================================================
-// [VERIFIED] sub_00620610 (0x00620610, 115 B)
+// [VERIFIED] sub_00620610 = ConcreteClassRep<VehicleShaderProperties>::ConcreteClassRep (0x00620610, 115 B)
 // By: RRutherrfordd (Founder) | Flags: /O2 /Ot /Oy /G6 /Gd /GR /EHsc /Zp4
 // What it does: Builds the script class record for VehicleShaderProperties: stores its name, sets type byte +0x28 to 9 and adds it to the list of script classes (0x00495680).
 // ============================================================================
@@ -176693,7 +176693,7 @@ template <> ConcreteClassRep<VehicleShaderProperties>::ConcreteClassRep(const ch
 }
 
 // ============================================================================
-// [VERIFIED] sub_006206F0 (0x006206F0, 115 B)
+// [VERIFIED] sub_006206F0 = ConcreteClassRep<VehicleArtTemplate>::ConcreteClassRep (0x006206F0, 115 B)
 // By: RRutherrfordd (Founder) | Flags: /O2 /Ot /Oy /G6 /Gd /GR /EHsc /Zp4
 // What it does: Builds the script class record for VehicleArtTemplate: stores its name, sets type byte +0x28 to 9 and adds it to the list of script classes (0x00495680).
 // ============================================================================
@@ -176757,7 +176757,7 @@ template <> ConcreteClassRep<VehicleArtTemplate>::ConcreteClassRep(const char* n
 }
 
 // ============================================================================
-// [VERIFIED] sub_006207D0 (0x006207D0, 115 B)
+// [VERIFIED] sub_006207D0 = ConcreteClassRep<VehicleTargetingLocatorProperties>::ConcreteClassRep (0x006207D0, 115 B)
 // By: RRutherrfordd (Founder) | Flags: /O2 /Ot /Oy /G6 /Gd /GR /EHsc /Zp4
 // What it does: Builds the script class record for VehicleTargetingLocatorProperties: stores its name, sets type byte +0x28 to 9 and adds it to the class list (0x00495680).
 // ============================================================================
@@ -177172,7 +177172,7 @@ void __cdecl sub_006216A0()
 }
 
 // ============================================================================
-// [VERIFIED] sub_00621980 (0x00621980, 115 B)
+// [VERIFIED] sub_00621980 = ConcreteClassRep<VehicleBehaviourTemplate>::ConcreteClassRep (0x00621980, 115 B)
 // By: RRutherrfordd (Founder) | Flags: /O2 /Ot /Oy /G6 /Gd /GR /EHsc /Zp4
 // What it does: Builds the script class record for VehicleBehaviourTemplate: stores its name, sets type byte +0x28 to 9 and adds it to the list of script classes (0x00495680).
 // ============================================================================
@@ -177236,7 +177236,7 @@ template <> ConcreteClassRep<VehicleBehaviourTemplate>::ConcreteClassRep(const c
 }
 
 // ============================================================================
-// [VERIFIED] sub_00621A50 (0x00621A50, 115 B)
+// [VERIFIED] sub_00621A50 = ConcreteClassRep<VehicleCharacterEntryTemplate>::ConcreteClassRep (0x00621A50, 115 B)
 // By: RRutherrfordd (Founder) | Flags: /O2 /Ot /Oy /G6 /Gd /GR /EHsc /Zp4
 // What it does: Builds the script class record for VehicleCharacterEntryTemplate: stores its name, sets type byte +0x28 to 9 and adds it to the class list (0x00495680).
 // ============================================================================
@@ -177300,7 +177300,7 @@ template <> ConcreteClassRep<VehicleCharacterEntryTemplate>::ConcreteClassRep(co
 }
 
 // ============================================================================
-// [VERIFIED] sub_00621B30 (0x00621B30, 115 B)
+// [VERIFIED] sub_00621B30 = ConcreteClassRep<VehicleDamageTransmitProperties>::ConcreteClassRep (0x00621B30, 115 B)
 // By: RRutherrfordd (Founder) | Flags: /O2 /Ot /Oy /G6 /Gd /GR /EHsc /Zp4
 // What it does: Builds the script class record for VehicleDamageTransmitProperties: stores its name, sets type byte +0x28 to 9 and adds it to the class list (0x00495680).
 // ============================================================================
@@ -177364,7 +177364,7 @@ template <> ConcreteClassRep<VehicleDamageTransmitProperties>::ConcreteClassRep(
 }
 
 // ============================================================================
-// [VERIFIED] sub_00621C10 (0x00621C10, 115 B)
+// [VERIFIED] sub_00621C10 = ConcreteClassRep<VehicleDamagePropagationProperties>::ConcreteClassRep (0x00621C10, 115 B)
 // By: RRutherrfordd (Founder) | Flags: /O2 /Ot /Oy /G6 /Gd /GR /EHsc /Zp4
 // What it does: Builds the script class record for VehicleDamagePropagationProperties: stores its name, sets type byte +0x28 to 9 and adds it to the class list (0x00495680).
 // ============================================================================
@@ -177665,7 +177665,7 @@ void __cdecl sub_00622250()
 }
 
 // ============================================================================
-// [VERIFIED] sub_006222C0 (0x006222C0, 115 B)
+// [VERIFIED] sub_006222C0 = ConcreteClassRep<VehiclePhysicsTemplate>::ConcreteClassRep (0x006222C0, 115 B)
 // By: RRutherrfordd (Founder) | Flags: /O2 /Ot /Oy /G6 /Gd /GR /EHsc /Zp4
 // What it does: Builds the script class record for VehiclePhysicsTemplate: stores its name, sets type byte +0x28 to 9 and adds it to the list of script classes (0x00495680).
 // ============================================================================
@@ -177729,7 +177729,7 @@ template <> ConcreteClassRep<VehiclePhysicsTemplate>::ConcreteClassRep(const cha
 }
 
 // ============================================================================
-// [VERIFIED] sub_006223A0 (0x006223A0, 115 B)
+// [VERIFIED] sub_006223A0 = ConcreteClassRep<VehicleMaterialProperties>::ConcreteClassRep (0x006223A0, 115 B)
 // By: RRutherrfordd (Founder) | Flags: /O2 /Ot /Oy /G6 /Gd /GR /EHsc /Zp4
 // What it does: Builds the script class record for VehicleMaterialProperties: stores its name, sets type byte +0x28 to 9 and adds it to the list of script classes (0x00495680).
 // ============================================================================
@@ -177793,7 +177793,7 @@ template <> ConcreteClassRep<VehicleMaterialProperties>::ConcreteClassRep(const 
 }
 
 // ============================================================================
-// [VERIFIED] sub_00622480 (0x00622480, 115 B)
+// [VERIFIED] sub_00622480 = ConcreteClassRep<VehicleSimpleThrustProperties>::ConcreteClassRep (0x00622480, 115 B)
 // By: RRutherrfordd (Founder) | Flags: /O2 /Ot /Oy /G6 /Gd /GR /EHsc /Zp4
 // What it does: Builds the script class record for VehicleSimpleThrustProperties: stores its name, sets type byte +0x28 to 9 and adds it to the class list (0x00495680).
 // ============================================================================
@@ -177857,7 +177857,7 @@ template <> ConcreteClassRep<VehicleSimpleThrustProperties>::ConcreteClassRep(co
 }
 
 // ============================================================================
-// [VERIFIED] sub_00622560 (0x00622560, 115 B)
+// [VERIFIED] sub_00622560 = ConcreteClassRep<VehicleDestroyPhysicsProperties>::ConcreteClassRep (0x00622560, 115 B)
 // By: RRutherrfordd (Founder) | Flags: /O2 /Ot /Oy /G6 /Gd /GR /EHsc /Zp4
 // What it does: Builds the script class record for VehicleDestroyPhysicsProperties: stores its name, sets type byte +0x28 to 9 and adds it to the class list (0x00495680).
 // ============================================================================
@@ -177921,7 +177921,7 @@ template <> ConcreteClassRep<VehicleDestroyPhysicsProperties>::ConcreteClassRep(
 }
 
 // ============================================================================
-// [VERIFIED] sub_00622640 (0x00622640, 115 B)
+// [VERIFIED] sub_00622640 = ConcreteClassRep<VehicleSuspensionProperties>::ConcreteClassRep (0x00622640, 115 B)
 // By: RRutherrfordd (Founder) | Flags: /O2 /Ot /Oy /G6 /Gd /GR /EHsc /Zp4
 // What it does: Builds the script class record for VehicleSuspensionProperties: stores its name, sets type byte +0x28 to 9 and adds it to the class list (0x00495680).
 // ============================================================================
@@ -177985,7 +177985,7 @@ template <> ConcreteClassRep<VehicleSuspensionProperties>::ConcreteClassRep(cons
 }
 
 // ============================================================================
-// [VERIFIED] sub_00622720 (0x00622720, 115 B)
+// [VERIFIED] sub_00622720 = ConcreteClassRep<VehicleInterpolatedFeedbackProperties>::ConcreteClassRep (0x00622720, 115 B)
 // By: RRutherrfordd (Founder) | Flags: /O2 /Ot /Oy /G6 /Gd /GR /EHsc /Zp4
 // What it does: Builds the script class record for VehicleInterpolatedFeedbackProperties: stores its name, sets type byte +0x28 to 9 and adds it to the class list (0x00495680).
 // ============================================================================
@@ -178049,7 +178049,7 @@ template <> ConcreteClassRep<VehicleInterpolatedFeedbackProperties>::ConcreteCla
 }
 
 // ============================================================================
-// [VERIFIED] sub_006227D0 (0x006227D0, 115 B)
+// [VERIFIED] sub_006227D0 = ConcreteClassRep<VehicleSinkingProperties>::ConcreteClassRep (0x006227D0, 115 B)
 // By: RRutherrfordd (Founder) | Flags: /O2 /Ot /Oy /G6 /Gd /GR /EHsc /Zp4
 // What it does: Builds the script class record for VehicleSinkingProperties: stores its name, sets type byte +0x28 to 9 and adds it to the list of script classes (0x00495680).
 // ============================================================================
@@ -178113,7 +178113,7 @@ template <> ConcreteClassRep<VehicleSinkingProperties>::ConcreteClassRep(const c
 }
 
 // ============================================================================
-// [VERIFIED] sub_006228B0 (0x006228B0, 115 B)
+// [VERIFIED] sub_006228B0 = ConcreteClassRep<VehicleInWaterProperties>::ConcreteClassRep (0x006228B0, 115 B)
 // By: RRutherrfordd (Founder) | Flags: /O2 /Ot /Oy /G6 /Gd /GR /EHsc /Zp4
 // What it does: Builds the script class record for VehicleInWaterProperties: stores its name, sets type byte +0x28 to 9 and adds it to the list of script classes (0x00495680).
 // ============================================================================
@@ -178876,7 +178876,7 @@ void __cdecl sub_00623A80()
 }
 
 // ============================================================================
-// [VERIFIED] sub_006244D0 (0x006244D0, 115 B)
+// [VERIFIED] sub_006244D0 = ConcreteClassRep<VehiclePropellerTemplate>::ConcreteClassRep (0x006244D0, 115 B)
 // By: RRutherrfordd (Founder) | Flags: /O2 /Ot /Oy /G6 /Gd /GR /EHsc /Zp4
 // What it does: Builds the script class record for VehiclePropellerTemplate: stores its name, sets type byte +0x28 to 9 and adds it to the list of script classes (0x00495680).
 // ============================================================================
@@ -178940,7 +178940,7 @@ template <> ConcreteClassRep<VehiclePropellerTemplate>::ConcreteClassRep(const c
 }
 
 // ============================================================================
-// [VERIFIED] sub_006245B0 (0x006245B0, 115 B)
+// [VERIFIED] sub_006245B0 = ConcreteClassRep<AirplaneControlFeedbackTemplate>::ConcreteClassRep (0x006245B0, 115 B)
 // By: RRutherrfordd (Founder) | Flags: /O2 /Ot /Oy /G6 /Gd /GR /EHsc /Zp4
 // What it does: Builds the script class record for AirplaneControlFeedbackTemplate: stores its name, sets type byte +0x28 to 9 and adds it to the class list (0x00495680).
 // ============================================================================
@@ -179004,7 +179004,7 @@ template <> ConcreteClassRep<AirplaneControlFeedbackTemplate>::ConcreteClassRep(
 }
 
 // ============================================================================
-// [VERIFIED] sub_00624690 (0x00624690, 115 B)
+// [VERIFIED] sub_00624690 = ConcreteClassRep<VehicleFlappingPhysicsProperties>::ConcreteClassRep (0x00624690, 115 B)
 // By: RRutherrfordd (Founder) | Flags: /O2 /Ot /Oy /G6 /Gd /GR /EHsc /Zp4
 // What it does: Builds the script class record for VehicleFlappingPhysicsProperties: stores its name, sets type byte +0x28 to 9 and adds it to the class list (0x00495680).
 // ============================================================================
@@ -179068,7 +179068,7 @@ template <> ConcreteClassRep<VehicleFlappingPhysicsProperties>::ConcreteClassRep
 }
 
 // ============================================================================
-// [VERIFIED] sub_00624770 (0x00624770, 115 B)
+// [VERIFIED] sub_00624770 = ConcreteClassRep<VehicleFlappingCategoryProperties>::ConcreteClassRep (0x00624770, 115 B)
 // By: RRutherrfordd (Founder) | Flags: /O2 /Ot /Oy /G6 /Gd /GR /EHsc /Zp4
 // What it does: Builds the script class record for VehicleFlappingCategoryProperties: stores its name, sets type byte +0x28 to 9 and adds it to the class list (0x00495680).
 // ============================================================================
@@ -179132,7 +179132,7 @@ template <> ConcreteClassRep<VehicleFlappingCategoryProperties>::ConcreteClassRe
 }
 
 // ============================================================================
-// [VERIFIED] sub_00624850 (0x00624850, 115 B)
+// [VERIFIED] sub_00624850 = ConcreteClassRep<VehicleFlappingJointProperties>::ConcreteClassRep (0x00624850, 115 B)
 // By: RRutherrfordd (Founder) | Flags: /O2 /Ot /Oy /G6 /Gd /GR /EHsc /Zp4
 // What it does: Builds the script class record for VehicleFlappingJointProperties: stores its name, sets type byte +0x28 to 9 and adds it to the class list (0x00495680).
 // ============================================================================
@@ -179196,7 +179196,7 @@ template <> ConcreteClassRep<VehicleFlappingJointProperties>::ConcreteClassRep(c
 }
 
 // ============================================================================
-// [VERIFIED] sub_00624960 (0x00624960, 115 B)
+// [VERIFIED] sub_00624960 = ConcreteClassRep<VehicleRenderMaskTemplate>::ConcreteClassRep (0x00624960, 115 B)
 // By: RRutherrfordd (Founder) | Flags: /O2 /Ot /Oy /G6 /Gd /GR /EHsc /Zp4
 // What it does: Builds the script class record for VehicleRenderMaskTemplate: stores its name, sets type byte +0x28 to 9 and adds it to the list of script classes (0x00495680).
 // ============================================================================
@@ -179260,7 +179260,7 @@ template <> ConcreteClassRep<VehicleRenderMaskTemplate>::ConcreteClassRep(const 
 }
 
 // ============================================================================
-// [VERIFIED] sub_00624A70 (0x00624A70, 115 B)
+// [VERIFIED] sub_00624A70 = ConcreteClassRep<VehicleSirenTemplate>::ConcreteClassRep (0x00624A70, 115 B)
 // By: RRutherrfordd (Founder) | Flags: /O2 /Ot /Oy /G6 /Gd /GR /EHsc /Zp4
 // What it does: Builds the script class record for VehicleSirenTemplate: stores its name, sets type byte +0x28 to 9 and adds it to the list of script classes (0x00495680).
 // ============================================================================
@@ -179324,7 +179324,7 @@ template <> ConcreteClassRep<VehicleSirenTemplate>::ConcreteClassRep(const char*
 }
 
 // ============================================================================
-// [VERIFIED] sub_00624B80 (0x00624B80, 115 B)
+// [VERIFIED] sub_00624B80 = ConcreteClassRep<VehicleMountedWeaponTemplate>::ConcreteClassRep (0x00624B80, 115 B)
 // By: RRutherrfordd (Founder) | Flags: /O2 /Ot /Oy /G6 /Gd /GR /EHsc /Zp4
 // What it does: Builds the script class record for VehicleMountedWeaponTemplate: stores its name, sets type byte +0x28 to 9 and adds it to the class list (0x00495680).
 // ============================================================================
@@ -179388,7 +179388,7 @@ template <> ConcreteClassRep<VehicleMountedWeaponTemplate>::ConcreteClassRep(con
 }
 
 // ============================================================================
-// [VERIFIED] sub_00624C60 (0x00624C60, 115 B)
+// [VERIFIED] sub_00624C60 = ConcreteClassRep<VehicleFixedWeaponTemplate>::ConcreteClassRep (0x00624C60, 115 B)
 // By: RRutherrfordd (Founder) | Flags: /O2 /Ot /Oy /G6 /Gd /GR /EHsc /Zp4
 // What it does: Builds the script class record for VehicleFixedWeaponTemplate: stores its name, sets type byte +0x28 to 9 and adds it to the class list (0x00495680).
 // ============================================================================
@@ -179452,7 +179452,7 @@ template <> ConcreteClassRep<VehicleFixedWeaponTemplate>::ConcreteClassRep(const
 }
 
 // ============================================================================
-// [VERIFIED] sub_00624D70 (0x00624D70, 115 B)
+// [VERIFIED] sub_00624D70 = ConcreteClassRep<VehicleZoneDamageProperties>::ConcreteClassRep (0x00624D70, 115 B)
 // By: RRutherrfordd (Founder) | Flags: /O2 /Ot /Oy /G6 /Gd /GR /EHsc /Zp4
 // What it does: Builds the script class record for VehicleZoneDamageProperties: stores its name, sets type byte +0x28 to 9 and adds it to the class list (0x00495680).
 // ============================================================================
@@ -179516,7 +179516,7 @@ template <> ConcreteClassRep<VehicleZoneDamageProperties>::ConcreteClassRep(cons
 }
 
 // ============================================================================
-// [VERIFIED] sub_00624E50 (0x00624E50, 115 B)
+// [VERIFIED] sub_00624E50 = ConcreteClassRep<VehicleZoneDamagePropertiesCollection>::ConcreteClassRep (0x00624E50, 115 B)
 // By: RRutherrfordd (Founder) | Flags: /O2 /Ot /Oy /G6 /Gd /GR /EHsc /Zp4
 // What it does: Builds the script class record for VehicleZoneDamagePropertiesCollection: stores its name, sets type byte +0x28 to 9 and adds it to the class list (0x00495680).
 // ============================================================================
@@ -179580,7 +179580,7 @@ template <> ConcreteClassRep<VehicleZoneDamagePropertiesCollection>::ConcreteCla
 }
 
 // ============================================================================
-// [VERIFIED] sub_00624F30 (0x00624F30, 115 B)
+// [VERIFIED] sub_00624F30 = ConcreteClassRep<VehicleZonePhysicsProperties>::ConcreteClassRep (0x00624F30, 115 B)
 // By: RRutherrfordd (Founder) | Flags: /O2 /Ot /Oy /G6 /Gd /GR /EHsc /Zp4
 // What it does: Builds the script class record for VehicleZonePhysicsProperties: stores its name, sets type byte +0x28 to 9 and adds it to the class list (0x00495680).
 // ============================================================================
@@ -179644,7 +179644,7 @@ template <> ConcreteClassRep<VehicleZonePhysicsProperties>::ConcreteClassRep(con
 }
 
 // ============================================================================
-// [VERIFIED] sub_00625010 (0x00625010, 115 B)
+// [VERIFIED] sub_00625010 = ConcreteClassRep<VehicleZoneProperties>::ConcreteClassRep (0x00625010, 115 B)
 // By: RRutherrfordd (Founder) | Flags: /O2 /Ot /Oy /G6 /Gd /GR /EHsc /Zp4
 // What it does: Builds the script class record for VehicleZoneProperties: stores its name, sets type byte +0x28 to 9 and adds it to the list of script classes (0x00495680).
 // ============================================================================
@@ -179708,7 +179708,7 @@ template <> ConcreteClassRep<VehicleZoneProperties>::ConcreteClassRep(const char
 }
 
 // ============================================================================
-// [VERIFIED] sub_006250F0 (0x006250F0, 115 B)
+// [VERIFIED] sub_006250F0 = ConcreteClassRep<BoatZoneProperties>::ConcreteClassRep (0x006250F0, 115 B)
 // By: RRutherrfordd (Founder) | Flags: /O2 /Ot /Oy /G6 /Gd /GR /EHsc /Zp4
 // What it does: Builds the script class record for BoatZoneProperties: stores its name, sets type byte +0x28 to 9 and adds it to the list of script classes (0x00495680).
 // ============================================================================
@@ -179772,7 +179772,7 @@ template <> ConcreteClassRep<BoatZoneProperties>::ConcreteClassRep(const char* n
 }
 
 // ============================================================================
-// [VERIFIED] sub_006251C0 (0x006251C0, 115 B)
+// [VERIFIED] sub_006251C0 = ConcreteClassRep<AirplaneZoneProperties>::ConcreteClassRep (0x006251C0, 115 B)
 // By: RRutherrfordd (Founder) | Flags: /O2 /Ot /Oy /G6 /Gd /GR /EHsc /Zp4
 // What it does: Builds the script class record for AirplaneZoneProperties: stores its name, sets type byte +0x28 to 9 and adds it to the list of script classes (0x00495680).
 // ============================================================================
@@ -179836,7 +179836,7 @@ template <> ConcreteClassRep<AirplaneZoneProperties>::ConcreteClassRep(const cha
 }
 
 // ============================================================================
-// [VERIFIED] sub_00625290 (0x00625290, 115 B)
+// [VERIFIED] sub_00625290 = ConcreteClassRep<VehicleZoneMeshProperties>::ConcreteClassRep (0x00625290, 115 B)
 // By: RRutherrfordd (Founder) | Flags: /O2 /Ot /Oy /G6 /Gd /GR /EHsc /Zp4
 // What it does: Builds the script class record for VehicleZoneMeshProperties: stores its name, sets type byte +0x28 to 9 and adds it to the list of script classes (0x00495680).
 // ============================================================================
@@ -179900,7 +179900,7 @@ template <> ConcreteClassRep<VehicleZoneMeshProperties>::ConcreteClassRep(const 
 }
 
 // ============================================================================
-// [VERIFIED] sub_00625370 (0x00625370, 115 B)
+// [VERIFIED] sub_00625370 = ConcreteClassRep<VehicleZoneEffectProperties>::ConcreteClassRep (0x00625370, 115 B)
 // By: RRutherrfordd (Founder) | Flags: /O2 /Ot /Oy /G6 /Gd /GR /EHsc /Zp4
 // What it does: Builds the script class record for VehicleZoneEffectProperties: stores its name, sets type byte +0x28 to 9 and adds it to the class list (0x00495680).
 // ============================================================================
@@ -180761,7 +180761,7 @@ void __cdecl sub_00626B00()
 }
 
 // ============================================================================
-// [VERIFIED] sub_00626E70 (0x00626E70, 115 B)
+// [VERIFIED] sub_00626E70 = ConcreteClassRep<VehicleLightsTemplate>::ConcreteClassRep (0x00626E70, 115 B)
 // By: RRutherrfordd (Founder) | Flags: /O2 /Ot /Oy /G6 /Gd /GR /EHsc /Zp4
 // What it does: Builds the script class record for VehicleLightsTemplate: stores its name, sets type byte +0x28 to 9 and adds it to the list of script classes (0x00495680).
 // ============================================================================
@@ -180825,7 +180825,7 @@ template <> ConcreteClassRep<VehicleLightsTemplate>::ConcreteClassRep(const char
 }
 
 // ============================================================================
-// [VERIFIED] sub_00626F50 (0x00626F50, 115 B)
+// [VERIFIED] sub_00626F50 = ConcreteClassRep<VehicleControllerTemplate>::ConcreteClassRep (0x00626F50, 115 B)
 // By: RRutherrfordd (Founder) | Flags: /O2 /Ot /Oy /G6 /Gd /GR /EHsc /Zp4
 // What it does: Builds the script class record for VehicleControllerTemplate: stores its name, sets type byte +0x28 to 9 and adds it to the list of script classes (0x00495680).
 // ============================================================================
@@ -180889,7 +180889,7 @@ template <> ConcreteClassRep<VehicleControllerTemplate>::ConcreteClassRep(const 
 }
 
 // ============================================================================
-// [VERIFIED] sub_00627030 (0x00627030, 115 B)
+// [VERIFIED] sub_00627030 = ConcreteClassRep<VehicleTemplate>::ConcreteClassRep (0x00627030, 115 B)
 // By: RRutherrfordd (Founder) | Flags: /O2 /Ot /Oy /G6 /Gd /GR /EHsc /Zp4
 // What it does: Builds the script class record for VehicleTemplate: stores its name, sets type byte +0x28 to 9 and adds it to the list of script classes (0x00495680).
 // ============================================================================
@@ -180953,7 +180953,7 @@ template <> ConcreteClassRep<VehicleTemplate>::ConcreteClassRep(const char* name
 }
 
 // ============================================================================
-// [VERIFIED] sub_00627110 (0x00627110, 115 B)
+// [VERIFIED] sub_00627110 = ConcreteClassRep<VehicleDamageProperties>::ConcreteClassRep (0x00627110, 115 B)
 // By: RRutherrfordd (Founder) | Flags: /O2 /Ot /Oy /G6 /Gd /GR /EHsc /Zp4
 // What it does: Builds the script class record for VehicleDamageProperties: stores its name, sets type byte +0x28 to 9 and adds it to the list of script classes (0x00495680).
 // ============================================================================
@@ -181017,7 +181017,7 @@ template <> ConcreteClassRep<VehicleDamageProperties>::ConcreteClassRep(const ch
 }
 
 // ============================================================================
-// [VERIFIED] sub_006271F0 (0x006271F0, 115 B)
+// [VERIFIED] sub_006271F0 = ConcreteClassRep<VehicleParticleTriggerProperties>::ConcreteClassRep (0x006271F0, 115 B)
 // By: RRutherrfordd (Founder) | Flags: /O2 /Ot /Oy /G6 /Gd /GR /EHsc /Zp4
 // What it does: Builds the script class record for VehicleParticleTriggerProperties: stores its name, sets type byte +0x28 to 9 and adds it to the class list (0x00495680).
 // ============================================================================
@@ -181081,7 +181081,7 @@ template <> ConcreteClassRep<VehicleParticleTriggerProperties>::ConcreteClassRep
 }
 
 // ============================================================================
-// [VERIFIED] sub_006272D0 (0x006272D0, 115 B)
+// [VERIFIED] sub_006272D0 = ConcreteClassRep<VehicleDamageEffectProperties>::ConcreteClassRep (0x006272D0, 115 B)
 // By: RRutherrfordd (Founder) | Flags: /O2 /Ot /Oy /G6 /Gd /GR /EHsc /Zp4
 // What it does: Builds the script class record for VehicleDamageEffectProperties: stores its name, sets type byte +0x28 to 9 and adds it to the class list (0x00495680).
 // ============================================================================
@@ -181145,7 +181145,7 @@ template <> ConcreteClassRep<VehicleDamageEffectProperties>::ConcreteClassRep(co
 }
 
 // ============================================================================
-// [VERIFIED] sub_006273B0 (0x006273B0, 115 B)
+// [VERIFIED] sub_006273B0 = ConcreteClassRep<VehicleKamikazeProperties>::ConcreteClassRep (0x006273B0, 115 B)
 // By: RRutherrfordd (Founder) | Flags: /O2 /Ot /Oy /G6 /Gd /GR /EHsc /Zp4
 // What it does: Builds the script class record for VehicleKamikazeProperties: stores its name, sets type byte +0x28 to 9 and adds it to the list of script classes (0x00495680).
 // ============================================================================
@@ -181209,7 +181209,7 @@ template <> ConcreteClassRep<VehicleKamikazeProperties>::ConcreteClassRep(const 
 }
 
 // ============================================================================
-// [VERIFIED] sub_00627490 (0x00627490, 115 B)
+// [VERIFIED] sub_00627490 = ConcreteClassRep<VehicleDamageScaleProperties>::ConcreteClassRep (0x00627490, 115 B)
 // By: RRutherrfordd (Founder) | Flags: /O2 /Ot /Oy /G6 /Gd /GR /EHsc /Zp4
 // What it does: Builds the script class record for VehicleDamageScaleProperties: stores its name, sets type byte +0x28 to 9 and adds it to the class list (0x00495680).
 // ============================================================================
@@ -181273,7 +181273,7 @@ template <> ConcreteClassRep<VehicleDamageScaleProperties>::ConcreteClassRep(con
 }
 
 // ============================================================================
-// [VERIFIED] sub_00627570 (0x00627570, 115 B)
+// [VERIFIED] sub_00627570 = ConcreteClassRep<VehicleCollisionImpulseScaleProperties>::ConcreteClassRep (0x00627570, 115 B)
 // By: RRutherrfordd (Founder) | Flags: /O2 /Ot /Oy /G6 /Gd /GR /EHsc /Zp4
 // What it does: Builds the script class record for VehicleCollisionImpulseScaleProperties: name, type byte 9, added to the class list (0x00495680).
 // ============================================================================
@@ -181337,7 +181337,7 @@ template <> ConcreteClassRep<VehicleCollisionImpulseScaleProperties>::ConcreteCl
 }
 
 // ============================================================================
-// [VERIFIED] sub_00627650 (0x00627650, 115 B)
+// [VERIFIED] sub_00627650 = ConcreteClassRep<VehicleCollisionResponseProperties>::ConcreteClassRep (0x00627650, 115 B)
 // By: RRutherrfordd (Founder) | Flags: /O2 /Ot /Oy /G6 /Gd /GR /EHsc /Zp4
 // What it does: Builds the script class record for VehicleCollisionResponseProperties: stores its name, sets type byte +0x28 to 9 and adds it to the class list (0x00495680).
 // ============================================================================
@@ -181401,7 +181401,7 @@ template <> ConcreteClassRep<VehicleCollisionResponseProperties>::ConcreteClassR
 }
 
 // ============================================================================
-// [VERIFIED] sub_00627730 (0x00627730, 115 B)
+// [VERIFIED] sub_00627730 = ConcreteClassRep<VehicleWaterSprayProperties>::ConcreteClassRep (0x00627730, 115 B)
 // By: RRutherrfordd (Founder) | Flags: /O2 /Ot /Oy /G6 /Gd /GR /EHsc /Zp4
 // What it does: Builds the script class record for VehicleWaterSprayProperties: stores its name, sets type byte +0x28 to 9 and adds it to the class list (0x00495680).
 // ============================================================================
@@ -181465,7 +181465,7 @@ template <> ConcreteClassRep<VehicleWaterSprayProperties>::ConcreteClassRep(cons
 }
 
 // ============================================================================
-// [VERIFIED] sub_00627810 (0x00627810, 115 B)
+// [VERIFIED] sub_00627810 = ConcreteClassRep<VehicleExhaustProperties>::ConcreteClassRep (0x00627810, 115 B)
 // By: RRutherrfordd (Founder) | Flags: /O2 /Ot /Oy /G6 /Gd /GR /EHsc /Zp4
 // What it does: Builds the script class record for VehicleExhaustProperties: stores its name, sets type byte +0x28 to 9 and adds it to the list of script classes (0x00495680).
 // ============================================================================
@@ -181529,7 +181529,7 @@ template <> ConcreteClassRep<VehicleExhaustProperties>::ConcreteClassRep(const c
 }
 
 // ============================================================================
-// [VERIFIED] sub_006278F0 (0x006278F0, 115 B)
+// [VERIFIED] sub_006278F0 = ConcreteClassRep<VehicleSeveredPartEffectProperties>::ConcreteClassRep (0x006278F0, 115 B)
 // By: RRutherrfordd (Founder) | Flags: /O2 /Ot /Oy /G6 /Gd /GR /EHsc /Zp4
 // What it does: Builds the script class record for VehicleSeveredPartEffectProperties: stores its name, sets type byte +0x28 to 9 and adds it to the class list (0x00495680).
 // ============================================================================
@@ -181593,7 +181593,7 @@ template <> ConcreteClassRep<VehicleSeveredPartEffectProperties>::ConcreteClassR
 }
 
 // ============================================================================
-// [VERIFIED] sub_006279D0 (0x006279D0, 115 B)
+// [VERIFIED] sub_006279D0 = ConcreteClassRep<VehicleDirtAccumulationProperties>::ConcreteClassRep (0x006279D0, 115 B)
 // By: RRutherrfordd (Founder) | Flags: /O2 /Ot /Oy /G6 /Gd /GR /EHsc /Zp4
 // What it does: Builds the script class record for VehicleDirtAccumulationProperties: stores its name, sets type byte +0x28 to 9 and adds it to the class list (0x00495680).
 // ============================================================================
@@ -181657,7 +181657,7 @@ template <> ConcreteClassRep<VehicleDirtAccumulationProperties>::ConcreteClassRe
 }
 
 // ============================================================================
-// [VERIFIED] sub_00627AB0 (0x00627AB0, 115 B)
+// [VERIFIED] sub_00627AB0 = ConcreteClassRep<VehicleCameraCategoryProperties>::ConcreteClassRep (0x00627AB0, 115 B)
 // By: RRutherrfordd (Founder) | Flags: /O2 /Ot /Oy /G6 /Gd /GR /EHsc /Zp4
 // What it does: Builds the script class record for VehicleCameraCategoryProperties: stores its name, sets type byte +0x28 to 9 and adds it to the class list (0x00495680).
 // ============================================================================
@@ -181721,7 +181721,7 @@ template <> ConcreteClassRep<VehicleCameraCategoryProperties>::ConcreteClassRep(
 }
 
 // ============================================================================
-// [VERIFIED] sub_00627B90 (0x00627B90, 115 B)
+// [VERIFIED] sub_00627B90 = ConcreteClassRep<VehicleCameraProperties>::ConcreteClassRep (0x00627B90, 115 B)
 // By: RRutherrfordd (Founder) | Flags: /O2 /Ot /Oy /G6 /Gd /GR /EHsc /Zp4
 // What it does: Builds the script class record for VehicleCameraProperties: stores its name, sets type byte +0x28 to 9 and adds it to the list of script classes (0x00495680).
 // ============================================================================
@@ -181810,7 +181810,7 @@ void __cdecl sub_00627C70(void)
 }
 
 // ============================================================================
-// [VERIFIED] sub_00627CD0 (0x00627CD0, 115 B)
+// [VERIFIED] sub_00627CD0 = ConcreteClassRep<WheeledVehicleArtTemplate>::ConcreteClassRep (0x00627CD0, 115 B)
 // By: RRutherrfordd (Founder) | Flags: /O2 /Ot /Oy /G6 /Gd /GR /EHsc /Zp4
 // What it does: Builds the script class record for WheeledVehicleArtTemplate: stores its name, sets type byte +0x28 to 9 and adds it to the list of script classes (0x00495680).
 // ============================================================================
@@ -182307,7 +182307,7 @@ void __cdecl sub_00629130()
 }
 
 // ============================================================================
-// [VERIFIED] sub_006291C0 (0x006291C0, 115 B)
+// [VERIFIED] sub_006291C0 = ConcreteClassRep<WheeledVehiclePhysicsTemplate>::ConcreteClassRep (0x006291C0, 115 B)
 // By: RRutherrfordd (Founder) | Flags: /O2 /Ot /Oy /G6 /Gd /GR /EHsc /Zp4
 // What it does: Builds the script class record for WheeledVehiclePhysicsTemplate: stores its name, sets type byte +0x28 to 9 and adds it to the class list (0x00495680).
 // ============================================================================
@@ -182371,7 +182371,7 @@ template <> ConcreteClassRep<WheeledVehiclePhysicsTemplate>::ConcreteClassRep(co
 }
 
 // ============================================================================
-// [VERIFIED] sub_006292A0 (0x006292A0, 115 B)
+// [VERIFIED] sub_006292A0 = ConcreteClassRep<FourWheelerPhysicsTemplate>::ConcreteClassRep (0x006292A0, 115 B)
 // By: RRutherrfordd (Founder) | Flags: /O2 /Ot /Oy /G6 /Gd /GR /EHsc /Zp4
 // What it does: Builds the script class record for FourWheelerPhysicsTemplate: stores its name, sets type byte +0x28 to 9 and adds it to the class list (0x00495680).
 // ============================================================================
@@ -182435,7 +182435,7 @@ template <> ConcreteClassRep<FourWheelerPhysicsTemplate>::ConcreteClassRep(const
 }
 
 // ============================================================================
-// [VERIFIED] sub_006294C0 (0x006294C0, 115 B)
+// [VERIFIED] sub_006294C0 = ConcreteClassRep<WheelDamageProperties>::ConcreteClassRep (0x006294C0, 115 B)
 // By: RRutherrfordd (Founder) | Flags: /O2 /Ot /Oy /G6 /Gd /GR /EHsc /Zp4
 // What it does: Builds the script class record for WheelDamageProperties: stores its name, sets type byte +0x28 to 9 and adds it to the list of script classes (0x00495680).
 // ============================================================================
@@ -182499,7 +182499,7 @@ template <> ConcreteClassRep<WheelDamageProperties>::ConcreteClassRep(const char
 }
 
 // ============================================================================
-// [VERIFIED] sub_006295A0 (0x006295A0, 115 B)
+// [VERIFIED] sub_006295A0 = ConcreteClassRep<WheelPlayerControlProperties>::ConcreteClassRep (0x006295A0, 115 B)
 // By: RRutherrfordd (Founder) | Flags: /O2 /Ot /Oy /G6 /Gd /GR /EHsc /Zp4
 // What it does: Builds the script class record for WheelPlayerControlProperties: stores its name, sets type byte +0x28 to 9 and adds it to the class list (0x00495680).
 // ============================================================================
@@ -182563,7 +182563,7 @@ template <> ConcreteClassRep<WheelPlayerControlProperties>::ConcreteClassRep(con
 }
 
 // ============================================================================
-// [VERIFIED] sub_00629680 (0x00629680, 115 B)
+// [VERIFIED] sub_00629680 = ConcreteClassRep<WheeledVehicleCrashedPhysicsProperties>::ConcreteClassRep (0x00629680, 115 B)
 // By: RRutherrfordd (Founder) | Flags: /O2 /Ot /Oy /G6 /Gd /GR /EHsc /Zp4
 // What it does: Builds the script class record for WheeledVehicleCrashedPhysicsProperties: name, type byte 9, added to the class list (0x00495680).
 // ============================================================================
@@ -182768,7 +182768,7 @@ L_33:
 }
 
 // ============================================================================
-// [VERIFIED] sub_00629A20 (0x00629A20, 115 B)
+// [VERIFIED] sub_00629A20 = ConcreteClassRep<WheeledVehicleLightsTemplate>::ConcreteClassRep (0x00629A20, 115 B)
 // By: RRutherrfordd (Founder) | Flags: /O2 /Ot /Oy /G6 /Gd /GR /EHsc /Zp4
 // What it does: Builds the script class record for WheeledVehicleLightsTemplate: stores its name, sets type byte +0x28 to 9 and adds it to the class list (0x00495680).
 // ============================================================================
@@ -182832,7 +182832,7 @@ template <> ConcreteClassRep<WheeledVehicleLightsTemplate>::ConcreteClassRep(con
 }
 
 // ============================================================================
-// [VERIFIED] sub_00629B00 (0x00629B00, 115 B)
+// [VERIFIED] sub_00629B00 = ConcreteClassRep<WheeledVehicleDamageProperties>::ConcreteClassRep (0x00629B00, 115 B)
 // By: RRutherrfordd (Founder) | Flags: /O2 /Ot /Oy /G6 /Gd /GR /EHsc /Zp4
 // What it does: Builds the script class record for WheeledVehicleDamageProperties: stores its name, sets type byte +0x28 to 9 and adds it to the class list (0x00495680).
 // ============================================================================
@@ -182896,7 +182896,7 @@ template <> ConcreteClassRep<WheeledVehicleDamageProperties>::ConcreteClassRep(c
 }
 
 // ============================================================================
-// [VERIFIED] sub_00629BE0 (0x00629BE0, 115 B)
+// [VERIFIED] sub_00629BE0 = ConcreteClassRep<WheeledVehicleCoverProperties>::ConcreteClassRep (0x00629BE0, 115 B)
 // By: RRutherrfordd (Founder) | Flags: /O2 /Ot /Oy /G6 /Gd /GR /EHsc /Zp4
 // What it does: Builds the script class record for WheeledVehicleCoverProperties: stores its name, sets type byte +0x28 to 9 and adds it to the class list (0x00495680).
 // ============================================================================
@@ -182960,7 +182960,7 @@ template <> ConcreteClassRep<WheeledVehicleCoverProperties>::ConcreteClassRep(co
 }
 
 // ============================================================================
-// [VERIFIED] sub_00629CC0 (0x00629CC0, 115 B)
+// [VERIFIED] sub_00629CC0 = ConcreteClassRep<WheeledVehicleTemplate>::ConcreteClassRep (0x00629CC0, 115 B)
 // By: RRutherrfordd (Founder) | Flags: /O2 /Ot /Oy /G6 /Gd /GR /EHsc /Zp4
 // What it does: Builds the script class record for WheeledVehicleTemplate: stores its name, sets type byte +0x28 to 9 and adds it to the list of script classes (0x00495680).
 // ============================================================================
@@ -183024,7 +183024,7 @@ template <> ConcreteClassRep<WheeledVehicleTemplate>::ConcreteClassRep(const cha
 }
 
 // ============================================================================
-// [VERIFIED] sub_00629DB0 (0x00629DB0, 42 B)
+// [VERIFIED] sub_00629DB0 = VehicleAITuneablesTemplate::VehicleAITuneablesTemplate (0x00629DB0, 42 B)
 // By: RRutherrfordd (Founder) | Flags: /O2 /Ot /Oy /G6 /Gd /GR /EHsc /Zp4
 // ============================================================================
 // Same machine code as sub_00200020 (0x00200020), which was matched first;
@@ -183056,7 +183056,7 @@ Class_00629DB0* Class_00629DB0::sub_00629DB0(int a1, int a2)
 }
 
 // ============================================================================
-// [VERIFIED] sub_00629E90 (0x00629E90, 88 B)
+// [VERIFIED] sub_00629E90 = VehicleTargetingLocatorProperties::VehicleTargetingLocatorProperties (0x00629E90, 88 B)
 // By: RRutherrfordd (Founder) | Flags: /O2 /Ot /Oy /G6 /Gd /GR /EHsc /Zp4
 // What it does: Sets up a new VehicleTargetingLocatorProperties for the script system: the script object part from the two values given, then its block of settings at +0x20.
 // ============================================================================
@@ -183094,7 +183094,7 @@ VehicleTargetingLocatorProperties::VehicleTargetingLocatorProperties(int a1, int
 }
 
 // ============================================================================
-// [VERIFIED] sub_00629F00 (0x00629F00, 11 B)
+// [VERIFIED] sub_00629F00 = VehicleTargetingLocatorProperties::~VehicleTargetingLocatorProperties (0x00629F00, 11 B)
 // By: RRutherrfordd (Founder) | Flags: /O2 /Ot /Oy /G6 /Gd /GR /EHsc /Zp4
 // ============================================================================
 // Same machine code as sub_000217F0 (0x000217F0), which was matched first;
@@ -183120,7 +183120,7 @@ void Class_00629F00::sub_00629F00()
 }
 
 // ============================================================================
-// [VERIFIED] sub_00629F10 (0x00629F10, 101 B)
+// [VERIFIED] sub_00629F10 = VehicleArtTemplate::~VehicleArtTemplate (0x00629F10, 101 B)
 // By: RRutherrfordd (Founder) | Flags: /O2 /Ot /Oy /G6 /Gd /GR /EHsc /Zp4
 // What it does: Destructor of VehicleArtTemplate: runs the destructors of the members at +0x34 (0x004CEC90), +0x24 (0x005E1BB0), then that of its base Template.
 // ============================================================================
@@ -183172,7 +183172,7 @@ VehicleArtTemplate::~VehicleArtTemplate()
 }
 
 // ============================================================================
-// [VERIFIED] sub_0062A4B0 (0x0062A4B0, 88 B)
+// [VERIFIED] sub_0062A4B0 = VehicleDamageTransmitProperties::VehicleDamageTransmitProperties (0x0062A4B0, 88 B)
 // By: RRutherrfordd (Founder) | Flags: /O2 /Ot /Oy /G6 /Gd /GR /EHsc /Zp4
 // What it does: Sets up a new VehicleDamageTransmitProperties for the script system: the script object part from the two values given, then its block of settings at +0x20.
 // ============================================================================
@@ -183210,7 +183210,7 @@ VehicleDamageTransmitProperties::VehicleDamageTransmitProperties(int a1, int a2)
 }
 
 // ============================================================================
-// [VERIFIED] sub_0062A520 (0x0062A520, 82 B)
+// [VERIFIED] sub_0062A520 = VehicleDamageTransmitProperties::~VehicleDamageTransmitProperties (0x0062A520, 82 B)
 // By: RRutherrfordd (Founder) | Flags: /O2 /Ot /Oy /G6 /Gd /GR /EHsc /Zp4
 // What it does: Destructor of VehicleDamageTransmitProperties: runs the destructor of the member at +0x20 (0x005E1BB0), then that of its base ScriptObject.
 // ============================================================================
@@ -183247,7 +183247,7 @@ VehicleDamageTransmitProperties::~VehicleDamageTransmitProperties()
 }
 
 // ============================================================================
-// [VERIFIED] sub_0062A580 (0x0062A580, 88 B)
+// [VERIFIED] sub_0062A580 = VehicleDamagePropagationProperties::VehicleDamagePropagationProperties (0x0062A580, 88 B)
 // By: RRutherrfordd (Founder) | Flags: /O2 /Ot /Oy /G6 /Gd /GR /EHsc /Zp4
 // What it does: Sets up a new VehicleDamagePropagationProperties for the script system: the script object part from the two values given, then its block of settings at +0x20.
 // ============================================================================
@@ -183285,7 +183285,7 @@ VehicleDamagePropagationProperties::VehicleDamagePropagationProperties(int a1, i
 }
 
 // ============================================================================
-// [VERIFIED] sub_0062A5F0 (0x0062A5F0, 82 B)
+// [VERIFIED] sub_0062A5F0 = VehicleDamagePropagationProperties::~VehicleDamagePropagationProperties (0x0062A5F0, 82 B)
 // By: RRutherrfordd (Founder) | Flags: /O2 /Ot /Oy /G6 /Gd /GR /EHsc /Zp4
 // What it does: Destructor of VehicleDamagePropagationProperties: runs the destructor of the member at +0x20 (0x005E1BB0), then that of its base ScriptObject.
 // ============================================================================
@@ -183322,7 +183322,7 @@ VehicleDamagePropagationProperties::~VehicleDamagePropagationProperties()
 }
 
 // ============================================================================
-// [VERIFIED] sub_0062A670 (0x0062A670, 42 B)
+// [VERIFIED] sub_0062A670 = VehicleBehaviourTemplate::VehicleBehaviourTemplate (0x0062A670, 42 B)
 // By: RRutherrfordd (Founder) | Flags: /O2 /Ot /Oy /G6 /Gd /GR /EHsc /Zp4
 // ============================================================================
 // Same machine code as sub_001EEC80 (0x001EEC80), which was matched first;
@@ -183354,7 +183354,7 @@ Class_0062A670* Class_0062A670::sub_0062A670(int a1, int a2)
 }
 
 // ============================================================================
-// [VERIFIED] sub_0062A760 (0x0062A760, 88 B)
+// [VERIFIED] sub_0062A760 = VehicleMaterialProperties::VehicleMaterialProperties (0x0062A760, 88 B)
 // By: RRutherrfordd (Founder) | Flags: /O2 /Ot /Oy /G6 /Gd /GR /EHsc /Zp4
 // What it does: Sets up a new VehicleMaterialProperties for the script system: the script object part from the two values given, then its block of settings at +0x20.
 // ============================================================================
@@ -183392,7 +183392,7 @@ VehicleMaterialProperties::VehicleMaterialProperties(int a1, int a2) : ScriptObj
 }
 
 // ============================================================================
-// [VERIFIED] sub_0062A7D0 (0x0062A7D0, 11 B)
+// [VERIFIED] sub_0062A7D0 = VehicleMaterialProperties::~VehicleMaterialProperties (0x0062A7D0, 11 B)
 // By: RRutherrfordd (Founder) | Flags: /O2 /Ot /Oy /G6 /Gd /GR /EHsc /Zp4
 // ============================================================================
 // Same machine code as sub_000217F0 (0x000217F0), which was matched first;
@@ -183418,7 +183418,7 @@ void Class_0062A7D0::sub_0062A7D0()
 }
 
 // ============================================================================
-// [VERIFIED] sub_0062A800 (0x0062A800, 88 B)
+// [VERIFIED] sub_0062A800 = VehicleSimpleThrustProperties::VehicleSimpleThrustProperties (0x0062A800, 88 B)
 // By: RRutherrfordd (Founder) | Flags: /O2 /Ot /Oy /G6 /Gd /GR /EHsc /Zp4
 // What it does: Sets up a new VehicleSimpleThrustProperties for the script system: the script object part from the two values given, then its block of settings at +0x20.
 // ============================================================================
@@ -183456,7 +183456,7 @@ VehicleSimpleThrustProperties::VehicleSimpleThrustProperties(int a1, int a2) : S
 }
 
 // ============================================================================
-// [VERIFIED] sub_0062A870 (0x0062A870, 11 B)
+// [VERIFIED] sub_0062A870 = VehicleSimpleThrustProperties::~VehicleSimpleThrustProperties (0x0062A870, 11 B)
 // By: RRutherrfordd (Founder) | Flags: /O2 /Ot /Oy /G6 /Gd /GR /EHsc /Zp4
 // ============================================================================
 // Same machine code as sub_000217F0 (0x000217F0), which was matched first;
@@ -183482,7 +183482,7 @@ void Class_0062A870::sub_0062A870()
 }
 
 // ============================================================================
-// [VERIFIED] sub_0062A8A0 (0x0062A8A0, 88 B)
+// [VERIFIED] sub_0062A8A0 = VehicleDestroyPhysicsProperties::VehicleDestroyPhysicsProperties (0x0062A8A0, 88 B)
 // By: RRutherrfordd (Founder) | Flags: /O2 /Ot /Oy /G6 /Gd /GR /EHsc /Zp4
 // What it does: Sets up a new VehicleDestroyPhysicsProperties for the script system: the script object part from the two values given, then its block of settings at +0x20.
 // ============================================================================
@@ -183520,7 +183520,7 @@ VehicleDestroyPhysicsProperties::VehicleDestroyPhysicsProperties(int a1, int a2)
 }
 
 // ============================================================================
-// [VERIFIED] sub_0062A910 (0x0062A910, 11 B)
+// [VERIFIED] sub_0062A910 = VehicleDestroyPhysicsProperties::~VehicleDestroyPhysicsProperties (0x0062A910, 11 B)
 // By: RRutherrfordd (Founder) | Flags: /O2 /Ot /Oy /G6 /Gd /GR /EHsc /Zp4
 // ============================================================================
 // Same machine code as sub_000217F0 (0x000217F0), which was matched first;
@@ -183546,7 +183546,7 @@ void Class_0062A910::sub_0062A910()
 }
 
 // ============================================================================
-// [VERIFIED] sub_0062A940 (0x0062A940, 88 B)
+// [VERIFIED] sub_0062A940 = VehicleSuspensionProperties::VehicleSuspensionProperties (0x0062A940, 88 B)
 // By: RRutherrfordd (Founder) | Flags: /O2 /Ot /Oy /G6 /Gd /GR /EHsc /Zp4
 // What it does: Sets up a new VehicleSuspensionProperties for the script system: the script object part from the two values given, then its block of settings at +0x20.
 // ============================================================================
@@ -183610,7 +183610,7 @@ void Class_0062A9D0::sub_0062A9D0()
 }
 
 // ============================================================================
-// [VERIFIED] sub_0062A9E0 (0x0062A9E0, 88 B)
+// [VERIFIED] sub_0062A9E0 = VehicleSinkingProperties::VehicleSinkingProperties (0x0062A9E0, 88 B)
 // By: RRutherrfordd (Founder) | Flags: /O2 /Ot /Oy /G6 /Gd /GR /EHsc /Zp4
 // What it does: Sets up a new VehicleSinkingProperties for the script system: the script object part from the two values given, then its block of settings at +0x20.
 // ============================================================================
@@ -183847,7 +183847,7 @@ void Class_0062AE50::sub_0062AE50()
 }
 
 // ============================================================================
-// [VERIFIED] sub_0062AF80 (0x0062AF80, 82 B)
+// [VERIFIED] sub_0062AF80 = VehiclePropellerTemplate::~VehiclePropellerTemplate (0x0062AF80, 82 B)
 // By: RRutherrfordd (Founder) | Flags: /O2 /Ot /Oy /G6 /Gd /GR /EHsc /Zp4
 // What it does: Destructor of VehiclePropellerTemplate: member destructors at +0x24 (0x004AC540) (declared in its base VehicleBehaviourTemplate), then its base's destructor.
 // ============================================================================
@@ -183889,7 +183889,7 @@ VehiclePropellerTemplate::~VehiclePropellerTemplate()
 }
 
 // ============================================================================
-// [VERIFIED] sub_0062B0E0 (0x0062B0E0, 11 B)
+// [VERIFIED] sub_0062B0E0 = AirplaneControlFeedbackTemplate::~AirplaneControlFeedbackTemplate (0x0062B0E0, 11 B)
 // By: RRutherrfordd (Founder) | Flags: /O2 /Ot /Oy /G6 /Gd /GR /EHsc /Zp4
 // ============================================================================
 // Same machine code as sub_000217F0 (0x000217F0), which was matched first;
@@ -183915,7 +183915,7 @@ void Class_0062B0E0::sub_0062B0E0()
 }
 
 // ============================================================================
-// [VERIFIED] sub_0062B140 (0x0062B140, 88 B)
+// [VERIFIED] sub_0062B140 = VehicleFlappingPhysicsProperties::VehicleFlappingPhysicsProperties (0x0062B140, 88 B)
 // By: RRutherrfordd (Founder) | Flags: /O2 /Ot /Oy /G6 /Gd /GR /EHsc /Zp4
 // What it does: Sets up a new VehicleFlappingPhysicsProperties for the script system: the script object part from the two values given, then its block of settings at +0x20.
 // ============================================================================
@@ -183953,7 +183953,7 @@ VehicleFlappingPhysicsProperties::VehicleFlappingPhysicsProperties(int a1, int a
 }
 
 // ============================================================================
-// [VERIFIED] sub_0062B1B0 (0x0062B1B0, 11 B)
+// [VERIFIED] sub_0062B1B0 = VehicleFlappingPhysicsProperties::~VehicleFlappingPhysicsProperties (0x0062B1B0, 11 B)
 // By: RRutherrfordd (Founder) | Flags: /O2 /Ot /Oy /G6 /Gd /GR /EHsc /Zp4
 // ============================================================================
 // Same machine code as sub_000217F0 (0x000217F0), which was matched first;
@@ -183979,7 +183979,7 @@ void Class_0062B1B0::sub_0062B1B0()
 }
 
 // ============================================================================
-// [VERIFIED] sub_0062B1E0 (0x0062B1E0, 11 B)
+// [VERIFIED] sub_0062B1E0 = VehicleFlappingCategoryProperties::~VehicleFlappingCategoryProperties (0x0062B1E0, 11 B)
 // By: RRutherrfordd (Founder) | Flags: /O2 /Ot /Oy /G6 /Gd /GR /EHsc /Zp4
 // ============================================================================
 // Same machine code as sub_000217F0 (0x000217F0), which was matched first;
@@ -184005,7 +184005,7 @@ void Class_0062B1E0::sub_0062B1E0()
 }
 
 // ============================================================================
-// [VERIFIED] sub_0062B200 (0x0062B200, 11 B)
+// [VERIFIED] sub_0062B200 = VehicleFlappingJointProperties::~VehicleFlappingJointProperties (0x0062B200, 11 B)
 // By: RRutherrfordd (Founder) | Flags: /O2 /Ot /Oy /G6 /Gd /GR /EHsc /Zp4
 // ============================================================================
 // Same machine code as sub_000217F0 (0x000217F0), which was matched first;
@@ -184031,7 +184031,7 @@ void Class_0062B200::sub_0062B200()
 }
 
 // ============================================================================
-// [VERIFIED] sub_0062B2A0 (0x0062B2A0, 11 B)
+// [VERIFIED] sub_0062B2A0 = VehicleRenderMaskTemplate::~VehicleRenderMaskTemplate (0x0062B2A0, 11 B)
 // By: RRutherrfordd (Founder) | Flags: /O2 /Ot /Oy /G6 /Gd /GR /EHsc /Zp4
 // ============================================================================
 // Same machine code as sub_000217F0 (0x000217F0), which was matched first;
@@ -184057,7 +184057,7 @@ void Class_0062B2A0::sub_0062B2A0()
 }
 
 // ============================================================================
-// [VERIFIED] sub_0062B330 (0x0062B330, 82 B)
+// [VERIFIED] sub_0062B330 = VehicleSirenTemplate::~VehicleSirenTemplate (0x0062B330, 82 B)
 // By: RRutherrfordd (Founder) | Flags: /O2 /Ot /Oy /G6 /Gd /GR /EHsc /Zp4
 // What it does: Destructor of VehicleSirenTemplate: member destructors at +0x24 (0x004AC540) (declared in its base VehicleBehaviourTemplate), then that of its base Template.
 // ============================================================================
@@ -184099,7 +184099,7 @@ VehicleSirenTemplate::~VehicleSirenTemplate()
 }
 
 // ============================================================================
-// [VERIFIED] sub_0062B4A0 (0x0062B4A0, 11 B)
+// [VERIFIED] sub_0062B4A0 = VehicleMountedWeaponTemplate::~VehicleMountedWeaponTemplate (0x0062B4A0, 11 B)
 // By: RRutherrfordd (Founder) | Flags: /O2 /Ot /Oy /G6 /Gd /GR /EHsc /Zp4
 // ============================================================================
 // Same machine code as sub_000217F0 (0x000217F0), which was matched first;
@@ -184125,7 +184125,7 @@ void Class_0062B4A0::sub_0062B4A0()
 }
 
 // ============================================================================
-// [VERIFIED] sub_0062B590 (0x0062B590, 11 B)
+// [VERIFIED] sub_0062B590 = VehicleFixedWeaponTemplate::~VehicleFixedWeaponTemplate (0x0062B590, 11 B)
 // By: RRutherrfordd (Founder) | Flags: /O2 /Ot /Oy /G6 /Gd /GR /EHsc /Zp4
 // ============================================================================
 // Same machine code as sub_000217F0 (0x000217F0), which was matched first;
@@ -184151,7 +184151,7 @@ void Class_0062B590::sub_0062B590()
 }
 
 // ============================================================================
-// [VERIFIED] sub_0062B610 (0x0062B610, 88 B)
+// [VERIFIED] sub_0062B610 = VehicleZoneDamageProperties::VehicleZoneDamageProperties (0x0062B610, 88 B)
 // By: RRutherrfordd (Founder) | Flags: /O2 /Ot /Oy /G6 /Gd /GR /EHsc /Zp4
 // What it does: Sets up a new VehicleZoneDamageProperties for the script system: the script object part from the two values given, then its block of settings at +0x20.
 // ============================================================================
@@ -184189,7 +184189,7 @@ VehicleZoneDamageProperties::VehicleZoneDamageProperties(int a1, int a2) : Scrip
 }
 
 // ============================================================================
-// [VERIFIED] sub_0062B680 (0x0062B680, 11 B)
+// [VERIFIED] sub_0062B680 = VehicleZoneDamageProperties::~VehicleZoneDamageProperties (0x0062B680, 11 B)
 // By: RRutherrfordd (Founder) | Flags: /O2 /Ot /Oy /G6 /Gd /GR /EHsc /Zp4
 // ============================================================================
 // Same machine code as sub_000217F0 (0x000217F0), which was matched first;
@@ -184215,7 +184215,7 @@ void Class_0062B680::sub_0062B680()
 }
 
 // ============================================================================
-// [VERIFIED] sub_0062B6B0 (0x0062B6B0, 11 B)
+// [VERIFIED] sub_0062B6B0 = VehicleZoneDamagePropertiesCollection::~VehicleZoneDamagePropertiesCollection (0x0062B6B0, 11 B)
 // By: RRutherrfordd (Founder) | Flags: /O2 /Ot /Oy /G6 /Gd /GR /EHsc /Zp4
 // ============================================================================
 // Same machine code as sub_000217F0 (0x000217F0), which was matched first;
@@ -184241,7 +184241,7 @@ void Class_0062B6B0::sub_0062B6B0()
 }
 
 // ============================================================================
-// [VERIFIED] sub_0062B6D0 (0x0062B6D0, 11 B)
+// [VERIFIED] sub_0062B6D0 = VehicleZonePhysicsProperties::~VehicleZonePhysicsProperties (0x0062B6D0, 11 B)
 // By: RRutherrfordd (Founder) | Flags: /O2 /Ot /Oy /G6 /Gd /GR /EHsc /Zp4
 // ============================================================================
 // Same machine code as sub_000217F0 (0x000217F0), which was matched first;
@@ -184267,7 +184267,7 @@ void Class_0062B6D0::sub_0062B6D0()
 }
 
 // ============================================================================
-// [VERIFIED] sub_0062B6F0 (0x0062B6F0, 82 B)
+// [VERIFIED] sub_0062B6F0 = VehicleZoneProperties::~VehicleZoneProperties (0x0062B6F0, 82 B)
 // By: RRutherrfordd (Founder) | Flags: /O2 /Ot /Oy /G6 /Gd /GR /EHsc /Zp4
 // What it does: Destructor of VehicleZoneProperties: runs the destructor of the member at +0x20 (0x004CC8D0), then that of its base ScriptObject.
 // ============================================================================
@@ -184304,7 +184304,7 @@ VehicleZoneProperties::~VehicleZoneProperties()
 }
 
 // ============================================================================
-// [VERIFIED] sub_0062B760 (0x0062B760, 11 B)
+// [VERIFIED] sub_0062B760 = BoatZoneProperties::~BoatZoneProperties (0x0062B760, 11 B)
 // By: RRutherrfordd (Founder) | Flags: /O2 /Ot /Oy /G6 /Gd /GR /EHsc /Zp4
 // ============================================================================
 // Same machine code as sub_000217F0 (0x000217F0), which was matched first;
@@ -184330,7 +184330,7 @@ void Class_0062B760::sub_0062B760()
 }
 
 // ============================================================================
-// [VERIFIED] sub_0062B780 (0x0062B780, 11 B)
+// [VERIFIED] sub_0062B780 = AirplaneZoneProperties::~AirplaneZoneProperties (0x0062B780, 11 B)
 // By: RRutherrfordd (Founder) | Flags: /O2 /Ot /Oy /G6 /Gd /GR /EHsc /Zp4
 // ============================================================================
 // Same machine code as sub_000217F0 (0x000217F0), which was matched first;
@@ -184379,7 +184379,7 @@ void Class_0062B7A0::sub_0062B7A0()
 }
 
 // ============================================================================
-// [VERIFIED] sub_0062B7B0 (0x0062B7B0, 82 B)
+// [VERIFIED] sub_0062B7B0 = VehicleZoneMeshProperties::~VehicleZoneMeshProperties (0x0062B7B0, 82 B)
 // By: RRutherrfordd (Founder) | Flags: /O2 /Ot /Oy /G6 /Gd /GR /EHsc /Zp4
 // What it does: Destructor of VehicleZoneMeshProperties: runs the destructor of the member at +0x20 (0x004CF490), then that of its base ScriptObject.
 // ============================================================================
@@ -184416,7 +184416,7 @@ VehicleZoneMeshProperties::~VehicleZoneMeshProperties()
 }
 
 // ============================================================================
-// [VERIFIED] sub_0062B820 (0x0062B820, 11 B)
+// [VERIFIED] sub_0062B820 = VehicleZoneEffectProperties::~VehicleZoneEffectProperties (0x0062B820, 11 B)
 // By: RRutherrfordd (Founder) | Flags: /O2 /Ot /Oy /G6 /Gd /GR /EHsc /Zp4
 // ============================================================================
 // Same machine code as sub_000217F0 (0x000217F0), which was matched first;
@@ -184442,7 +184442,7 @@ void Class_0062B820::sub_0062B820()
 }
 
 // ============================================================================
-// [VERIFIED] sub_0062CCD0 (0x0062CCD0, 55 B)
+// [VERIFIED] sub_0062CCD0 = VehicleZoneDamagePropertiesCollection::VehicleZoneDamagePropertiesCollection (0x0062CCD0, 55 B)
 // By: RRutherrfordd (Founder) | Flags: /O2 /Ot /Oy /G7 /Gd /GR /EHsc /Zp4
 // ============================================================================
 // verify: python portal/verify.py reports/to_submit/pc_0062CCD0.cpp --va 0x0062CCD0 --bin pc --match 'sub_0062CCD0' --flags '/O2 /Ot /Oy /G7 /Gd /GR /EHsc /Zp4'
@@ -184497,7 +184497,7 @@ int Class_0062CCD0::sub_0062CCD0(int a1, int a2)
 }
 
 // ============================================================================
-// [VERIFIED] sub_0062D130 (0x0062D130, 88 B)
+// [VERIFIED] sub_0062D130 = VehicleControllerTemplate::VehicleControllerTemplate (0x0062D130, 88 B)
 // By: RRutherrfordd (Founder) | Flags: /O2 /Ot /Oy /G6 /Gd /GR /EHsc /Zp4
 // What it does: Sets up a new VehicleControllerTemplate for the script system: the script object part from the two values given, then its block of settings at +0x20.
 // ============================================================================
@@ -184535,7 +184535,7 @@ VehicleControllerTemplate::VehicleControllerTemplate(int a1, int a2) : ScriptObj
 }
 
 // ============================================================================
-// [VERIFIED] sub_0062D1A0 (0x0062D1A0, 11 B)
+// [VERIFIED] sub_0062D1A0 = VehicleControllerTemplate::~VehicleControllerTemplate (0x0062D1A0, 11 B)
 // By: RRutherrfordd (Founder) | Flags: /O2 /Ot /Oy /G6 /Gd /GR /EHsc /Zp4
 // ============================================================================
 // Same machine code as sub_000217F0 (0x000217F0), which was matched first;
@@ -184561,7 +184561,7 @@ void Class_0062D1A0::sub_0062D1A0()
 }
 
 // ============================================================================
-// [VERIFIED] sub_0062D1B0 (0x0062D1B0, 82 B)
+// [VERIFIED] sub_0062D1B0 = VehicleTemplate::~VehicleTemplate (0x0062D1B0, 82 B)
 // By: RRutherrfordd (Founder) | Flags: /O2 /Ot /Oy /G6 /Gd /GR /EHsc /Zp4
 // What it does: Destructor of VehicleTemplate: runs the destructor of the member at +0x40 (0x005E1BB0), then that of its base StreamedTemplate.
 // ============================================================================
@@ -184626,7 +184626,7 @@ void __cdecl sub_0062D220(int a1, int a2)
 }
 
 // ============================================================================
-// [VERIFIED] sub_0062D240 (0x0062D240, 82 B)
+// [VERIFIED] sub_0062D240 = VehicleDamageProperties::~VehicleDamageProperties (0x0062D240, 82 B)
 // By: RRutherrfordd (Founder) | Flags: /O2 /Ot /Oy /G6 /Gd /GR /EHsc /Zp4
 // What it does: Destructor of VehicleDamageProperties: runs the destructor of the member at +0x20 (0x005E1BB0), then that of its base ScriptObject.
 // ============================================================================
@@ -184663,7 +184663,7 @@ VehicleDamageProperties::~VehicleDamageProperties()
 }
 
 // ============================================================================
-// [VERIFIED] sub_0062D2B0 (0x0062D2B0, 88 B)
+// [VERIFIED] sub_0062D2B0 = VehicleParticleTriggerProperties::VehicleParticleTriggerProperties (0x0062D2B0, 88 B)
 // By: RRutherrfordd (Founder) | Flags: /O2 /Ot /Oy /G6 /Gd /GR /EHsc /Zp4
 // What it does: Sets up a new VehicleParticleTriggerProperties for the script system: the script object part from the two values given, then its block of settings at +0x20.
 // ============================================================================
@@ -184701,7 +184701,7 @@ VehicleParticleTriggerProperties::VehicleParticleTriggerProperties(int a1, int a
 }
 
 // ============================================================================
-// [VERIFIED] sub_0062D320 (0x0062D320, 11 B)
+// [VERIFIED] sub_0062D320 = VehicleParticleTriggerProperties::~VehicleParticleTriggerProperties (0x0062D320, 11 B)
 // By: RRutherrfordd (Founder) | Flags: /O2 /Ot /Oy /G6 /Gd /GR /EHsc /Zp4
 // ============================================================================
 // Same machine code as sub_000217F0 (0x000217F0), which was matched first;
@@ -184727,7 +184727,7 @@ void Class_0062D320::sub_0062D320()
 }
 
 // ============================================================================
-// [VERIFIED] sub_0062D350 (0x0062D350, 82 B)
+// [VERIFIED] sub_0062D350 = VehicleDamageEffectProperties::~VehicleDamageEffectProperties (0x0062D350, 82 B)
 // By: RRutherrfordd (Founder) | Flags: /O2 /Ot /Oy /G6 /Gd /GR /EHsc /Zp4
 // What it does: Destructor of VehicleDamageEffectProperties: runs the destructor of the member at +0x58 (0x005E1BB0), then that of its base ScriptObject.
 // ============================================================================
@@ -184764,7 +184764,7 @@ VehicleDamageEffectProperties::~VehicleDamageEffectProperties()
 }
 
 // ============================================================================
-// [VERIFIED] sub_0062D3C0 (0x0062D3C0, 88 B)
+// [VERIFIED] sub_0062D3C0 = VehicleKamikazeProperties::VehicleKamikazeProperties (0x0062D3C0, 88 B)
 // By: RRutherrfordd (Founder) | Flags: /O2 /Ot /Oy /G6 /Gd /GR /EHsc /Zp4
 // What it does: Sets up a new VehicleKamikazeProperties for the script system: the script object part from the two values given, then its block of settings at +0x20.
 // ============================================================================
@@ -184802,7 +184802,7 @@ VehicleKamikazeProperties::VehicleKamikazeProperties(int a1, int a2) : ScriptObj
 }
 
 // ============================================================================
-// [VERIFIED] sub_0062D430 (0x0062D430, 11 B)
+// [VERIFIED] sub_0062D430 = VehicleKamikazeProperties::~VehicleKamikazeProperties (0x0062D430, 11 B)
 // By: RRutherrfordd (Founder) | Flags: /O2 /Ot /Oy /G6 /Gd /GR /EHsc /Zp4
 // ============================================================================
 // Same machine code as sub_000217F0 (0x000217F0), which was matched first;
@@ -184828,7 +184828,7 @@ void Class_0062D430::sub_0062D430()
 }
 
 // ============================================================================
-// [VERIFIED] sub_0062D460 (0x0062D460, 88 B)
+// [VERIFIED] sub_0062D460 = VehicleDamageScaleProperties::VehicleDamageScaleProperties (0x0062D460, 88 B)
 // By: RRutherrfordd (Founder) | Flags: /O2 /Ot /Oy /G6 /Gd /GR /EHsc /Zp4
 // What it does: Sets up a new VehicleDamageScaleProperties for the script system: the script object part from the two values given, then its block of settings at +0x20.
 // ============================================================================
@@ -184866,7 +184866,7 @@ VehicleDamageScaleProperties::VehicleDamageScaleProperties(int a1, int a2) : Scr
 }
 
 // ============================================================================
-// [VERIFIED] sub_0062D4D0 (0x0062D4D0, 11 B)
+// [VERIFIED] sub_0062D4D0 = VehicleDamageScaleProperties::~VehicleDamageScaleProperties (0x0062D4D0, 11 B)
 // By: RRutherrfordd (Founder) | Flags: /O2 /Ot /Oy /G6 /Gd /GR /EHsc /Zp4
 // ============================================================================
 // Same machine code as sub_000217F0 (0x000217F0), which was matched first;
@@ -184892,7 +184892,7 @@ void Class_0062D4D0::sub_0062D4D0()
 }
 
 // ============================================================================
-// [VERIFIED] sub_0062D4E0 (0x0062D4E0, 88 B)
+// [VERIFIED] sub_0062D4E0 = VehicleCollisionImpulseScaleProperties::VehicleCollisionImpulseScaleProperties (0x0062D4E0, 88 B)
 // By: RRutherrfordd (Founder) | Flags: /O2 /Ot /Oy /G6 /Gd /GR /EHsc /Zp4
 // What it does: Sets up a new VehicleCollisionImpulseScaleProperties for the script system: the script object part from two values, then its settings at +0x20.
 // ============================================================================
@@ -184930,7 +184930,7 @@ VehicleCollisionImpulseScaleProperties::VehicleCollisionImpulseScaleProperties(i
 }
 
 // ============================================================================
-// [VERIFIED] sub_0062D550 (0x0062D550, 11 B)
+// [VERIFIED] sub_0062D550 = VehicleCollisionImpulseScaleProperties::~VehicleCollisionImpulseScaleProperties (0x0062D550, 11 B)
 // By: RRutherrfordd (Founder) | Flags: /O2 /Ot /Oy /G6 /Gd /GR /EHsc /Zp4
 // ============================================================================
 // Same machine code as sub_000217F0 (0x000217F0), which was matched first;
@@ -184956,7 +184956,7 @@ void Class_0062D550::sub_0062D550()
 }
 
 // ============================================================================
-// [VERIFIED] sub_0062D580 (0x0062D580, 11 B)
+// [VERIFIED] sub_0062D580 = VehicleCollisionResponseProperties::~VehicleCollisionResponseProperties (0x0062D580, 11 B)
 // By: RRutherrfordd (Founder) | Flags: /O2 /Ot /Oy /G6 /Gd /GR /EHsc /Zp4
 // ============================================================================
 // Same machine code as sub_000217F0 (0x000217F0), which was matched first;
@@ -184982,7 +184982,7 @@ void Class_0062D580::sub_0062D580()
 }
 
 // ============================================================================
-// [VERIFIED] sub_0062D5A0 (0x0062D5A0, 11 B)
+// [VERIFIED] sub_0062D5A0 = VehicleWaterSprayProperties::~VehicleWaterSprayProperties (0x0062D5A0, 11 B)
 // By: RRutherrfordd (Founder) | Flags: /O2 /Ot /Oy /G6 /Gd /GR /EHsc /Zp4
 // ============================================================================
 // Same machine code as sub_000217F0 (0x000217F0), which was matched first;
@@ -185008,7 +185008,7 @@ void Class_0062D5A0::sub_0062D5A0()
 }
 
 // ============================================================================
-// [VERIFIED] sub_0062D5C0 (0x0062D5C0, 11 B)
+// [VERIFIED] sub_0062D5C0 = VehicleExhaustProperties::~VehicleExhaustProperties (0x0062D5C0, 11 B)
 // By: RRutherrfordd (Founder) | Flags: /O2 /Ot /Oy /G6 /Gd /GR /EHsc /Zp4
 // ============================================================================
 // Same machine code as sub_000217F0 (0x000217F0), which was matched first;
@@ -185034,7 +185034,7 @@ void Class_0062D5C0::sub_0062D5C0()
 }
 
 // ============================================================================
-// [VERIFIED] sub_0062D5E0 (0x0062D5E0, 11 B)
+// [VERIFIED] sub_0062D5E0 = VehicleSeveredPartEffectProperties::~VehicleSeveredPartEffectProperties (0x0062D5E0, 11 B)
 // By: RRutherrfordd (Founder) | Flags: /O2 /Ot /Oy /G6 /Gd /GR /EHsc /Zp4
 // ============================================================================
 // Same machine code as sub_000217F0 (0x000217F0), which was matched first;
@@ -185060,7 +185060,7 @@ void Class_0062D5E0::sub_0062D5E0()
 }
 
 // ============================================================================
-// [VERIFIED] sub_0062D600 (0x0062D600, 88 B)
+// [VERIFIED] sub_0062D600 = VehicleDirtAccumulationProperties::VehicleDirtAccumulationProperties (0x0062D600, 88 B)
 // By: RRutherrfordd (Founder) | Flags: /O2 /Ot /Oy /G6 /Gd /GR /EHsc /Zp4
 // What it does: Sets up a new VehicleDirtAccumulationProperties for the script system: the script object part from the two values given, then its block of settings at +0x20.
 // ============================================================================
@@ -185098,7 +185098,7 @@ VehicleDirtAccumulationProperties::VehicleDirtAccumulationProperties(int a1, int
 }
 
 // ============================================================================
-// [VERIFIED] sub_0062D670 (0x0062D670, 11 B)
+// [VERIFIED] sub_0062D670 = VehicleDirtAccumulationProperties::~VehicleDirtAccumulationProperties (0x0062D670, 11 B)
 // By: RRutherrfordd (Founder) | Flags: /O2 /Ot /Oy /G6 /Gd /GR /EHsc /Zp4
 // ============================================================================
 // Same machine code as sub_000217F0 (0x000217F0), which was matched first;
@@ -185124,7 +185124,7 @@ void Class_0062D670::sub_0062D670()
 }
 
 // ============================================================================
-// [VERIFIED] sub_0062D6A0 (0x0062D6A0, 11 B)
+// [VERIFIED] sub_0062D6A0 = VehicleCameraProperties::~VehicleCameraProperties (0x0062D6A0, 11 B)
 // By: RRutherrfordd (Founder) | Flags: /O2 /Ot /Oy /G6 /Gd /GR /EHsc /Zp4
 // ============================================================================
 // Same machine code as sub_000217F0 (0x000217F0), which was matched first;
@@ -185150,7 +185150,7 @@ void Class_0062D6A0::sub_0062D6A0()
 }
 
 // ============================================================================
-// [VERIFIED] sub_0062D7B0 (0x0062D7B0, 11 B)
+// [VERIFIED] sub_0062D7B0 = VehicleCameraCategoryProperties::~VehicleCameraCategoryProperties (0x0062D7B0, 11 B)
 // By: RRutherrfordd (Founder) | Flags: /O2 /Ot /Oy /G6 /Gd /GR /EHsc /Zp4
 // ============================================================================
 // Same machine code as sub_000217F0 (0x000217F0), which was matched first;
@@ -185964,7 +185964,7 @@ bool __cdecl sub_0062E360(const char* name, Holder* holder, void** out)
 }
 
 // ============================================================================
-// [VERIFIED] sub_0062F660 (0x0062F660, 117 B)
+// [VERIFIED] sub_0062F660 = WheeledVehicleArtTemplate::~WheeledVehicleArtTemplate (0x0062F660, 117 B)
 // By: RRutherrfordd (Founder) | Flags: /O2 /Ot /Oy /G6 /Gd /GR /EHsc /Zp4
 // What it does: Destructor of WheeledVehicleArtTemplate: member destructors at +0x194 (0x004AC3E0), +0x170 (0x004AC3E0), +0x148 (0x004E4D30), then its base's destructor.
 // ============================================================================
@@ -186115,7 +186115,7 @@ void Class_0062F7C0::sub_0062F7C0(int a1)
 }
 
 // ============================================================================
-// [VERIFIED] sub_0062F830 (0x0062F830, 11 B)
+// [VERIFIED] sub_0062F830 = WheeledVehiclePhysicsTemplate::~WheeledVehiclePhysicsTemplate (0x0062F830, 11 B)
 // By: RRutherrfordd (Founder) | Flags: /O2 /Ot /Oy /G6 /Gd /GR /EHsc /Zp4
 // ============================================================================
 // Same machine code as sub_000217F0 (0x000217F0), which was matched first;
@@ -186141,7 +186141,7 @@ void Class_0062F830::sub_0062F830()
 }
 
 // ============================================================================
-// [VERIFIED] sub_0062F840 (0x0062F840, 88 B)
+// [VERIFIED] sub_0062F840 = WheelPlayerControlProperties::WheelPlayerControlProperties (0x0062F840, 88 B)
 // By: RRutherrfordd (Founder) | Flags: /O2 /Ot /Oy /G6 /Gd /GR /EHsc /Zp4
 // What it does: Sets up a new WheelPlayerControlProperties for the script system: the script object part from the two values given, then its block of settings at +0x20.
 // ============================================================================
@@ -186179,7 +186179,7 @@ WheelPlayerControlProperties::WheelPlayerControlProperties(int a1, int a2) : Scr
 }
 
 // ============================================================================
-// [VERIFIED] sub_0062F8D0 (0x0062F8D0, 88 B)
+// [VERIFIED] sub_0062F8D0 = WheeledVehicleCrashedPhysicsProperties::WheeledVehicleCrashedPhysicsProperties (0x0062F8D0, 88 B)
 // By: RRutherrfordd (Founder) | Flags: /O2 /Ot /Oy /G6 /Gd /GR /EHsc /Zp4
 // What it does: Sets up a new WheeledVehicleCrashedPhysicsProperties for the script system: the script object part from two values, then its settings at +0x20.
 // ============================================================================
@@ -186349,7 +186349,7 @@ bool __cdecl sub_0062FAE0(const char* name, Holder* holder, void** out)
 }
 
 // ============================================================================
-// [VERIFIED] sub_0062FDC0 (0x0062FDC0, 11 B)
+// [VERIFIED] sub_0062FDC0 = WheeledVehicleDamageProperties::~WheeledVehicleDamageProperties (0x0062FDC0, 11 B)
 // By: RRutherrfordd (Founder) | Flags: /O2 /Ot /Oy /G6 /Gd /GR /EHsc /Zp4
 // ============================================================================
 // Same machine code as sub_000217F0 (0x000217F0), which was matched first;
@@ -186375,7 +186375,7 @@ void Class_0062FDC0::sub_0062FDC0()
 }
 
 // ============================================================================
-// [VERIFIED] sub_0062FE40 (0x0062FE40, 11 B)
+// [VERIFIED] sub_0062FE40 = WheeledVehicleTemplate::~WheeledVehicleTemplate (0x0062FE40, 11 B)
 // By: RRutherrfordd (Founder) | Flags: /O2 /Ot /Oy /G6 /Gd /GR /EHsc /Zp4
 // ============================================================================
 // Same machine code as sub_000217F0 (0x000217F0), which was matched first;
@@ -186505,7 +186505,7 @@ void __cdecl sub_00630340()
 }
 
 // ============================================================================
-// [VERIFIED] sub_006303F0 (0x006303F0, 115 B)
+// [VERIFIED] sub_006303F0 = ConcreteClassRep<StatePropPhysicsTemplate>::ConcreteClassRep (0x006303F0, 115 B)
 // By: RRutherrfordd (Founder) | Flags: /O2 /Ot /Oy /G6 /Gd /GR /EHsc /Zp4
 // What it does: Builds the script class record for StatePropPhysicsTemplate: stores its name, sets type byte +0x28 to 9 and adds it to the list of script classes (0x00495680).
 // ============================================================================
@@ -186668,7 +186668,7 @@ void __cdecl sub_00630560()
 }
 
 // ============================================================================
-// [VERIFIED] sub_00630760 (0x00630760, 115 B)
+// [VERIFIED] sub_00630760 = ConcreteClassRep<StatePropTemplate>::ConcreteClassRep (0x00630760, 115 B)
 // By: RRutherrfordd (Founder) | Flags: /O2 /Ot /Oy /G6 /Gd /GR /EHsc /Zp4
 // What it does: Builds the script class record for StatePropTemplate: stores its name, sets type byte +0x28 to 9 and adds it to the list of script classes (0x00495680).
 // ============================================================================
@@ -186732,7 +186732,7 @@ template <> ConcreteClassRep<StatePropTemplate>::ConcreteClassRep(const char* na
 }
 
 // ============================================================================
-// [VERIFIED] sub_00630840 (0x00630840, 115 B)
+// [VERIFIED] sub_00630840 = ConcreteClassRep<EffectCollectionTemplate>::ConcreteClassRep (0x00630840, 115 B)
 // By: RRutherrfordd (Founder) | Flags: /O2 /Ot /Oy /G6 /Gd /GR /EHsc /Zp4
 // What it does: Builds the script class record for EffectCollectionTemplate: stores its name, sets type byte +0x28 to 9 and adds it to the list of script classes (0x00495680).
 // ============================================================================
@@ -186796,7 +186796,7 @@ template <> ConcreteClassRep<EffectCollectionTemplate>::ConcreteClassRep(const c
 }
 
 // ============================================================================
-// [VERIFIED] sub_006309C0 (0x006309C0, 88 B)
+// [VERIFIED] sub_006309C0 = StatePropPhysicsTemplate::~StatePropPhysicsTemplate (0x006309C0, 88 B)
 // By: RRutherrfordd (Founder) | Flags: /O2 /Ot /Oy /G6 /Gd /GR /EHsc /Zp4
 // What it does: Destructor of StatePropPhysicsTemplate: runs the destructor of the member at +0x24 (0x005E1BB0), then that of its base Template.
 // ============================================================================
@@ -186864,7 +186864,7 @@ void Class_00630A60::sub_00630A60()
 }
 
 // ============================================================================
-// [VERIFIED] sub_00630A70 (0x00630A70, 88 B)
+// [VERIFIED] sub_00630A70 = StatePropTemplate::~StatePropTemplate (0x00630A70, 88 B)
 // By: RRutherrfordd (Founder) | Flags: /O2 /Ot /Oy /G6 /Gd /GR /EHsc /Zp4
 // What it does: Destructor of StatePropTemplate: runs the destructor of the member at +0x24 (0x004AC800), then that of its base Template.
 // ============================================================================
@@ -186907,7 +186907,7 @@ StatePropTemplate::~StatePropTemplate()
 }
 
 // ============================================================================
-// [VERIFIED] sub_00630BC0 (0x00630BC0, 46 B)
+// [VERIFIED] sub_00630BC0 = EffectCollectionTemplate::EffectCollectionTemplate (0x00630BC0, 46 B)
 // By: RRutherrfordd (Founder) | Flags: /O2 /Ot /Oy /G6 /Gd /GR /EHsc /Zp4
 // ============================================================================
 // Same machine code as sub_001FB200 (0x001FB200), which was matched first;
@@ -186971,7 +186971,7 @@ void __cdecl sub_00630FC0()
 }
 
 // ============================================================================
-// [VERIFIED] sub_00631050 (0x00631050, 115 B)
+// [VERIFIED] sub_00631050 = ConcreteClassRep<TimerObject>::ConcreteClassRep (0x00631050, 115 B)
 // By: RRutherrfordd (Founder) | Flags: /O2 /Ot /Oy /G6 /Gd /GR /EHsc /Zp4
 // What it does: Builds the script class record for TimerObject: stores its name, sets type byte +0x28 to 9 and adds it to the list of script classes (0x00495680).
 // ============================================================================
@@ -187035,7 +187035,7 @@ template <> ConcreteClassRep<TimerObject>::ConcreteClassRep(const char* name, in
 }
 
 // ============================================================================
-// [VERIFIED] sub_00631130 (0x00631130, 50 B)
+// [VERIFIED] sub_00631130 = TimerObject::TimerObject (0x00631130, 50 B)
 // By: NoahBPeterson | Flags: /O2 /Ot /Oy /G6 /Gd /GR /EHsc /Zp4
 // ============================================================================
 // Same machine code as sub_001D74A0 (Proto 0x001D74A0), which was matched first;
@@ -187074,7 +187074,7 @@ Class_00631130* Class_00631130::sub_00631130(int a1, int a2)
 }
 
 // ============================================================================
-// [VERIFIED] sub_00631180 (0x00631180, 11 B)
+// [VERIFIED] sub_00631180 = TimerObject::~TimerObject (0x00631180, 11 B)
 // By: RRutherrfordd (Founder) | Flags: /O2 /Ot /Oy /G6 /Gd /GR /EHsc /Zp4
 // ============================================================================
 // Same machine code as sub_000217F0 (0x000217F0), which was matched first;
@@ -187100,7 +187100,7 @@ void Class_00631180::sub_00631180()
 }
 
 // ============================================================================
-// [VERIFIED] sub_006311B0 (0x006311B0, 43 B)
+// [VERIFIED] sub_006311B0 = RoomTriggerObject::RoomTriggerObject (0x006311B0, 43 B)
 // By: NoahBPeterson | Flags: /O2 /Ot /Oy /G6 /Gd /GR /EHsc /Zp4
 // ============================================================================
 // Same machine code as sub_001D7520 (Proto 0x001D7520), which was matched first;
@@ -187201,7 +187201,7 @@ void Class_006312F0::sub_006312F0()
 }
 
 // ============================================================================
-// [VERIFIED] sub_006314D0 (0x006314D0, 115 B)
+// [VERIFIED] sub_006314D0 = ConcreteClassRep<RoomTriggerObject>::ConcreteClassRep (0x006314D0, 115 B)
 // By: RRutherrfordd (Founder) | Flags: /O2 /Ot /Oy /G6 /Gd /GR /EHsc /Zp4
 // What it does: Builds the script class record for RoomTriggerObject: stores its name, sets type byte +0x28 to 9 and adds it to the list of script classes (0x00495680).
 // ============================================================================
@@ -187334,7 +187334,7 @@ void __cdecl sub_00631630()
 }
 
 // ============================================================================
-// [VERIFIED] sub_006316F0 (0x006316F0, 115 B)
+// [VERIFIED] sub_006316F0 = ConcreteClassRep<TriggerVolumeObject>::ConcreteClassRep (0x006316F0, 115 B)
 // By: RRutherrfordd (Founder) | Flags: /O2 /Ot /Oy /G6 /Gd /GR /EHsc /Zp4
 // What it does: Builds the script class record for TriggerVolumeObject: stores its name, sets type byte +0x28 to 9 and adds it to the list of script classes (0x00495680).
 // ============================================================================
@@ -187398,7 +187398,7 @@ template <> ConcreteClassRep<TriggerVolumeObject>::ConcreteClassRep(const char* 
 }
 
 // ============================================================================
-// [VERIFIED] sub_006317A0 (0x006317A0, 115 B)
+// [VERIFIED] sub_006317A0 = ConcreteClassRep<LOSTriggerVolumeObject>::ConcreteClassRep (0x006317A0, 115 B)
 // By: RRutherrfordd (Founder) | Flags: /O2 /Ot /Oy /G6 /Gd /GR /EHsc /Zp4
 // What it does: Builds the script class record for LOSTriggerVolumeObject: stores its name, sets type byte +0x28 to 9 and adds it to the list of script classes (0x00495680).
 // ============================================================================
@@ -187462,7 +187462,7 @@ template <> ConcreteClassRep<LOSTriggerVolumeObject>::ConcreteClassRep(const cha
 }
 
 // ============================================================================
-// [VERIFIED] sub_00631880 (0x00631880, 115 B)
+// [VERIFIED] sub_00631880 = ConcreteClassRep<MissionTriggerObject>::ConcreteClassRep (0x00631880, 115 B)
 // By: RRutherrfordd (Founder) | Flags: /O2 /Ot /Oy /G6 /Gd /GR /EHsc /Zp4
 // What it does: Builds the script class record for MissionTriggerObject: stores its name, sets type byte +0x28 to 9 and adds it to the list of script classes (0x00495680).
 // ============================================================================
@@ -187526,7 +187526,7 @@ template <> ConcreteClassRep<MissionTriggerObject>::ConcreteClassRep(const char*
 }
 
 // ============================================================================
-// [VERIFIED] sub_00631990 (0x00631990, 11 B)
+// [VERIFIED] sub_00631990 = MissionTriggerObject::~MissionTriggerObject (0x00631990, 11 B)
 // By: RRutherrfordd (Founder) | Flags: /O2 /Ot /Oy /G6 /Gd /GR /EHsc /Zp4
 // ============================================================================
 // Same machine code as sub_000217F0 (0x000217F0), which was matched first;
@@ -187672,7 +187672,7 @@ L_40:
 }
 
 // ============================================================================
-// [VERIFIED] sub_00632210 (0x00632210, 101 B)
+// [VERIFIED] sub_00632210 = ActiveAirplaneObject::~ActiveAirplaneObject (0x00632210, 101 B)
 // By: RRutherrfordd (Founder) | Flags: /O2 /Ot /Oy /G6 /Gd /GR /EHsc /Zp4
 // What it does: Destructor of ActiveAirplaneObject: runs the destructors of the members at +0x6E0 (0x004CB200), +0x660 (0x004C1A50), then that of its base ActiveVehicleObject.
 // ============================================================================
@@ -187718,7 +187718,7 @@ ActiveAirplaneObject::~ActiveAirplaneObject()
 }
 
 // ============================================================================
-// [VERIFIED] sub_006323A0 (0x006323A0, 42 B)
+// [VERIFIED] sub_006323A0 = AirplaneObject::AirplaneObject (0x006323A0, 42 B)
 // By: RRutherrfordd (Founder) | Flags: /O2 /Ot /Oy /G6 /Gd /GR /EHsc /Zp4
 // ============================================================================
 // Same machine code as sub_002134E0 (0x002134E0), which was matched first;
@@ -187748,7 +187748,7 @@ Class_006323A0* Class_006323A0::sub_006323A0(int a1, int a2)
 }
 
 // ============================================================================
-// [VERIFIED] sub_00632430 (0x00632430, 11 B)
+// [VERIFIED] sub_00632430 = AirplaneObject::~AirplaneObject (0x00632430, 11 B)
 // By: RRutherrfordd (Founder) | Flags: /O2 /Ot /Oy /G6 /Gd /GR /EHsc /Zp4
 // ============================================================================
 // Same machine code as sub_000217F0 (0x000217F0), which was matched first;
@@ -187774,7 +187774,7 @@ void Class_00632430::sub_00632430()
 }
 
 // ============================================================================
-// [VERIFIED] sub_006329A0 (0x006329A0, 11 B)
+// [VERIFIED] sub_006329A0 = WheeledVehicleObject::~WheeledVehicleObject (0x006329A0, 11 B)
 // By: RRutherrfordd (Founder) | Flags: /O2 /Ot /Oy /G6 /Gd /GR /EHsc /Zp4
 // ============================================================================
 // Same machine code as sub_000217F0 (0x000217F0), which was matched first;
@@ -187838,7 +187838,7 @@ bool Class_006331C0::sub_006331C0()
 }
 
 // ============================================================================
-// [VERIFIED] sub_00633A80 (0x00633A80, 101 B)
+// [VERIFIED] sub_00633A80 = ActiveBoatObject::~ActiveBoatObject (0x00633A80, 101 B)
 // By: RRutherrfordd (Founder) | Flags: /O2 /Ot /Oy /G6 /Gd /GR /EHsc /Zp4
 // What it does: Destructor of ActiveBoatObject: runs the destructors of the members at +0x788 (0x004CB200), +0x660 (0x004C6AC0), then that of its base ActiveVehicleObject.
 // ============================================================================
@@ -187884,7 +187884,7 @@ ActiveBoatObject::~ActiveBoatObject()
 }
 
 // ============================================================================
-// [VERIFIED] sub_00633C50 (0x00633C50, 68 B)
+// [VERIFIED] sub_00633C50 = BoatObject::BoatObject (0x00633C50, 68 B)
 // By: RRutherrfordd (Founder) | Flags: /O2 /Ot /Oy /G6 /Gd /GR /EHsc /Zp4
 // What it does: Constructor: runs the base constructor (0x21A560) with its two arguments, sets the vtable, clears four flags at +0xEC and sets +0xC8 to 2.
 // ============================================================================
@@ -187936,7 +187936,7 @@ Class_00633C50* Class_00633C50::sub_00633C50(int a1, int a2)
 }
 
 // ============================================================================
-// [VERIFIED] sub_00633CB0 (0x00633CB0, 11 B)
+// [VERIFIED] sub_00633CB0 = BoatObject::~BoatObject (0x00633CB0, 11 B)
 // By: RRutherrfordd (Founder) | Flags: /O2 /Ot /Oy /G6 /Gd /GR /EHsc /Zp4
 // ============================================================================
 // Same machine code as sub_000217F0 (0x000217F0), which was matched first;
@@ -188027,7 +188027,7 @@ void __cdecl sub_00634600(void)
 }
 
 // ============================================================================
-// [VERIFIED] sub_00634660 (0x00634660, 101 B)
+// [VERIFIED] sub_00634660 = ActiveHelicopterObject::~ActiveHelicopterObject (0x00634660, 101 B)
 // By: RRutherrfordd (Founder) | Flags: /O2 /Ot /Oy /G6 /Gd /GR /EHsc /Zp4
 // What it does: Destructor of ActiveHelicopterObject: member destructors at +0x6D8 (0x004CB200), +0x660 (0x004CA620), then that of its base ActiveVehicleObject.
 // ============================================================================
@@ -188073,7 +188073,7 @@ ActiveHelicopterObject::~ActiveHelicopterObject()
 }
 
 // ============================================================================
-// [VERIFIED] sub_00634810 (0x00634810, 42 B)
+// [VERIFIED] sub_00634810 = HelicopterObject::HelicopterObject (0x00634810, 42 B)
 // By: RRutherrfordd (Founder) | Flags: /O2 /Ot /Oy /G6 /Gd /GR /EHsc /Zp4
 // ============================================================================
 // Same machine code as sub_00215790 (0x00215790), which was matched first;
@@ -188103,7 +188103,7 @@ Class_00634810* Class_00634810::sub_00634810(int a1, int a2)
 }
 
 // ============================================================================
-// [VERIFIED] sub_00634850 (0x00634850, 11 B)
+// [VERIFIED] sub_00634850 = HelicopterObject::~HelicopterObject (0x00634850, 11 B)
 // By: RRutherrfordd (Founder) | Flags: /O2 /Ot /Oy /G6 /Gd /GR /EHsc /Zp4
 // ============================================================================
 // Same machine code as sub_000217F0 (0x000217F0), which was matched first;
@@ -188129,7 +188129,7 @@ void Class_00634850::sub_00634850()
 }
 
 // ============================================================================
-// [VERIFIED] sub_00634D40 (0x00634D40, 115 B)
+// [VERIFIED] sub_00634D40 = ConcreteClassRep<AirplaneObject>::ConcreteClassRep (0x00634D40, 115 B)
 // By: RRutherrfordd (Founder) | Flags: /O2 /Ot /Oy /G6 /Gd /GR /EHsc /Zp4
 // What it does: Builds the script class record for AirplaneObject: stores its name, sets type byte +0x28 to 9 and adds it to the list of script classes (0x00495680).
 // ============================================================================
@@ -188284,7 +188284,7 @@ void Class_00634E10::sub_00634E10()
 }
 
 // ============================================================================
-// [VERIFIED] sub_00634ED0 (0x00634ED0, 115 B)
+// [VERIFIED] sub_00634ED0 = ConcreteClassRep<WheeledVehicleObject>::ConcreteClassRep (0x00634ED0, 115 B)
 // By: RRutherrfordd (Founder) | Flags: /O2 /Ot /Oy /G6 /Gd /GR /EHsc /Zp4
 // What it does: Builds the script class record for WheeledVehicleObject: stores its name, sets type byte +0x28 to 9 and adds it to the list of script classes (0x00495680).
 // ============================================================================
@@ -188348,7 +188348,7 @@ template <> ConcreteClassRep<WheeledVehicleObject>::ConcreteClassRep(const char*
 }
 
 // ============================================================================
-// [VERIFIED] sub_00635030 (0x00635030, 115 B)
+// [VERIFIED] sub_00635030 = ConcreteClassRep<BoatObject>::ConcreteClassRep (0x00635030, 115 B)
 // By: RRutherrfordd (Founder) | Flags: /O2 /Ot /Oy /G6 /Gd /GR /EHsc /Zp4
 // What it does: Builds the script class record for BoatObject: stores its name, sets type byte +0x28 to 9 and adds it to the list of script classes (0x00495680).
 // ============================================================================
@@ -188412,7 +188412,7 @@ template <> ConcreteClassRep<BoatObject>::ConcreteClassRep(const char* name, int
 }
 
 // ============================================================================
-// [VERIFIED] sub_00635100 (0x00635100, 115 B)
+// [VERIFIED] sub_00635100 = ConcreteClassRep<HelicopterObject>::ConcreteClassRep (0x00635100, 115 B)
 // By: RRutherrfordd (Founder) | Flags: /O2 /Ot /Oy /G6 /Gd /GR /EHsc /Zp4
 // What it does: Builds the script class record for HelicopterObject: stores its name, sets type byte +0x28 to 9 and adds it to the list of script classes (0x00495680).
 // ============================================================================
@@ -189350,7 +189350,7 @@ void __cdecl sub_00635990(int a1, int a2, int a3)
 }
 
 // ============================================================================
-// [VERIFIED] sub_006359C0 (0x006359C0, 115 B)
+// [VERIFIED] sub_006359C0 = ConcreteClassRep<VehicleObject>::ConcreteClassRep (0x006359C0, 115 B)
 // By: RRutherrfordd (Founder) | Flags: /O2 /Ot /Oy /G6 /Gd /GR /EHsc /Zp4
 // What it does: Builds the script class record for VehicleObject: stores its name, sets type byte +0x28 to 9 and adds it to the list of script classes (0x00495680).
 // ============================================================================
@@ -189703,7 +189703,7 @@ void __cdecl sub_00635C50(void)
 }
 
 // ============================================================================
-// [VERIFIED] sub_00636130 (0x00636130, 115 B)
+// [VERIFIED] sub_00636130 = ConcreteClassRep<TrafficCar>::ConcreteClassRep (0x00636130, 115 B)
 // By: RRutherrfordd (Founder) | Flags: /O2 /Ot /Oy /G6 /Gd /GR /EHsc /Zp4
 // What it does: Builds the script class record for TrafficCar: stores its name, sets type byte +0x28 to 9 and adds it to the list of script classes (0x00495680).
 // ============================================================================
@@ -189767,7 +189767,7 @@ template <> ConcreteClassRep<TrafficCar>::ConcreteClassRep(const char* name, int
 }
 
 // ============================================================================
-// [VERIFIED] sub_006361E0 (0x006361E0, 115 B)
+// [VERIFIED] sub_006361E0 = ConcreteClassRep<CubeVan>::ConcreteClassRep (0x006361E0, 115 B)
 // By: RRutherrfordd (Founder) | Flags: /O2 /Ot /Oy /G6 /Gd /GR /EHsc /Zp4
 // What it does: Builds the script class record for CubeVan: stores its name, sets type byte +0x28 to 9 and adds it to the list of script classes (0x00495680).
 // ============================================================================
@@ -189831,7 +189831,7 @@ template <> ConcreteClassRep<CubeVan>::ConcreteClassRep(const char* name, int a2
 }
 
 // ============================================================================
-// [VERIFIED] sub_006362C0 (0x006362C0, 115 B)
+// [VERIFIED] sub_006362C0 = ConcreteClassRep<ScriptCar>::ConcreteClassRep (0x006362C0, 115 B)
 // By: RRutherrfordd (Founder) | Flags: /O2 /Ot /Oy /G6 /Gd /GR /EHsc /Zp4
 // What it does: Builds the script class record for ScriptCar: stores its name, sets type byte +0x28 to 9 and adds it to the list of script classes (0x00495680).
 // ============================================================================
@@ -191460,7 +191460,7 @@ void Class_00639CB0::sub_00639CB0()
 }
 
 // ============================================================================
-// [VERIFIED] sub_0063B330 (0x0063B330, 32 B)
+// [VERIFIED] sub_0063B330 = TrafficCar::TrafficCar (0x0063B330, 32 B)
 // By: RRutherrfordd (Founder) | Flags: /O2 /Ot /Oy /G6 /Gd /GR /EHsc /Zp4
 // ============================================================================
 // Same machine code as sub_0002A6D0 (0x0002A6D0), which was matched first;
@@ -191487,7 +191487,7 @@ Class_0063B330* Class_0063B330::sub_0063B330(int a1, int a2)
 }
 
 // ============================================================================
-// [VERIFIED] sub_0063B360 (0x0063B360, 11 B)
+// [VERIFIED] sub_0063B360 = TrafficCar::~TrafficCar (0x0063B360, 11 B)
 // By: RRutherrfordd (Founder) | Flags: /O2 /Ot /Oy /G6 /Gd /GR /EHsc /Zp4
 // ============================================================================
 // Same machine code as sub_000217F0 (0x000217F0), which was matched first;
@@ -191513,7 +191513,7 @@ void Class_0063B360::sub_0063B360()
 }
 
 // ============================================================================
-// [VERIFIED] sub_0063B380 (0x0063B380, 11 B)
+// [VERIFIED] sub_0063B380 = CubeVan::~CubeVan (0x0063B380, 11 B)
 // By: RRutherrfordd (Founder) | Flags: /O2 /Ot /Oy /G6 /Gd /GR /EHsc /Zp4
 // ============================================================================
 // Same machine code as sub_000217F0 (0x000217F0), which was matched first;
@@ -191658,7 +191658,7 @@ void Class_0063B460::sub_0063B460()
 }
 
 // ============================================================================
-// [VERIFIED] sub_0063B480 (0x0063B480, 32 B)
+// [VERIFIED] sub_0063B480 = ScriptCar::ScriptCar (0x0063B480, 32 B)
 // By: RRutherrfordd (Founder) | Flags: /O2 /Ot /Oy /G6 /Gd /GR /EHsc /Zp4
 // ============================================================================
 // Same machine code as sub_0002A6D0 (0x0002A6D0), which was matched first;
@@ -191685,7 +191685,7 @@ Class_0063B480* Class_0063B480::sub_0063B480(int a1, int a2)
 }
 
 // ============================================================================
-// [VERIFIED] sub_0063B4B0 (0x0063B4B0, 11 B)
+// [VERIFIED] sub_0063B4B0 = ScriptCar::~ScriptCar (0x0063B4B0, 11 B)
 // By: RRutherrfordd (Founder) | Flags: /O2 /Ot /Oy /G6 /Gd /GR /EHsc /Zp4
 // ============================================================================
 // Same machine code as sub_000217F0 (0x000217F0), which was matched first;
@@ -191711,7 +191711,7 @@ void Class_0063B4B0::sub_0063B4B0()
 }
 
 // ============================================================================
-// [VERIFIED] sub_0063B9D0 (0x0063B9D0, 85 B)
+// [VERIFIED] sub_0063B9D0 = BoatDrivingRewardsObject::~BoatDrivingRewardsObject (0x0063B9D0, 85 B)
 // By: RRutherrfordd (Founder) | Flags: /O2 /Ot /Oy /G6 /Gd /GR /EHsc /Zp4
 // What it does: Destructor of BoatDrivingRewardsObject: runs the destructor of the member at +0x18C (0x005E1BB0), then that of its base DrivingRewardsObject.
 // ============================================================================
@@ -191748,7 +191748,7 @@ BoatDrivingRewardsObject::~BoatDrivingRewardsObject()
 }
 
 // ============================================================================
-// [VERIFIED] sub_0063BAF0 (0x0063BAF0, 85 B)
+// [VERIFIED] sub_0063BAF0 = CarDrivingRewardsObject::~CarDrivingRewardsObject (0x0063BAF0, 85 B)
 // By: RRutherrfordd (Founder) | Flags: /O2 /Ot /Oy /G6 /Gd /GR /EHsc /Zp4
 // What it does: Destructor of CarDrivingRewardsObject: runs the destructor of the member at +0x1CC (0x005E1BB0), then that of its base DrivingRewardsObject.
 // ============================================================================
@@ -192021,7 +192021,7 @@ void __cdecl sub_0063C380()
 }
 
 // ============================================================================
-// [VERIFIED] sub_0063C5B0 (0x0063C5B0, 115 B)
+// [VERIFIED] sub_0063C5B0 = ConcreteClassRep<DrivingRewardsObject>::ConcreteClassRep (0x0063C5B0, 115 B)
 // By: RRutherrfordd (Founder) | Flags: /O2 /Ot /Oy /G6 /Gd /GR /EHsc /Zp4
 // What it does: Builds the script class record for DrivingRewardsObject: stores its name, sets type byte +0x28 to 9 and adds it to the list of script classes (0x00495680).
 // ============================================================================
@@ -192085,7 +192085,7 @@ template <> ConcreteClassRep<DrivingRewardsObject>::ConcreteClassRep(const char*
 }
 
 // ============================================================================
-// [VERIFIED] sub_0063C690 (0x0063C690, 115 B)
+// [VERIFIED] sub_0063C690 = ConcreteClassRep<BoatDrivingRewardsObject>::ConcreteClassRep (0x0063C690, 115 B)
 // By: RRutherrfordd (Founder) | Flags: /O2 /Ot /Oy /G6 /Gd /GR /EHsc /Zp4
 // What it does: Builds the script class record for BoatDrivingRewardsObject: stores its name, sets type byte +0x28 to 9 and adds it to the list of script classes (0x00495680).
 // ============================================================================
@@ -192149,7 +192149,7 @@ template <> ConcreteClassRep<BoatDrivingRewardsObject>::ConcreteClassRep(const c
 }
 
 // ============================================================================
-// [VERIFIED] sub_0063C770 (0x0063C770, 115 B)
+// [VERIFIED] sub_0063C770 = ConcreteClassRep<CarDrivingRewardsObject>::ConcreteClassRep (0x0063C770, 115 B)
 // By: RRutherrfordd (Founder) | Flags: /O2 /Ot /Oy /G6 /Gd /GR /EHsc /Zp4
 // What it does: Builds the script class record for CarDrivingRewardsObject: stores its name, sets type byte +0x28 to 9 and adds it to the list of script classes (0x00495680).
 // ============================================================================
@@ -192213,7 +192213,7 @@ template <> ConcreteClassRep<CarDrivingRewardsObject>::ConcreteClassRep(const ch
 }
 
 // ============================================================================
-// [VERIFIED] sub_0063C850 (0x0063C850, 39 B)
+// [VERIFIED] sub_0063C850 = LightsVolumeObject::LightsVolumeObject (0x0063C850, 39 B)
 // By: RRutherrfordd (Founder) | Flags: /O2 /Ot /Oy /G6 /Gd /GR /EHsc /Zp4
 // ============================================================================
 // Same machine code as sub_001EA570 (0x001EA570), which was matched first;
@@ -192243,7 +192243,7 @@ Class_0063C850* Class_0063C850::sub_0063C850(int a1, int a2)
 }
 
 // ============================================================================
-// [VERIFIED] sub_0063CB50 (0x0063CB50, 115 B)
+// [VERIFIED] sub_0063CB50 = ConcreteClassRep<LightsVolumeObject>::ConcreteClassRep (0x0063CB50, 115 B)
 // By: RRutherrfordd (Founder) | Flags: /O2 /Ot /Oy /G6 /Gd /GR /EHsc /Zp4
 // What it does: Builds the script class record for LightsVolumeObject: stores its name, sets type byte +0x28 to 9 and adds it to the list of script classes (0x00495680).
 // ============================================================================
@@ -192307,7 +192307,7 @@ template <> ConcreteClassRep<LightsVolumeObject>::ConcreteClassRep(const char* n
 }
 
 // ============================================================================
-// [VERIFIED] sub_0063CC20 (0x0063CC20, 115 B)
+// [VERIFIED] sub_0063CC20 = ConcreteClassRep<WakeObject>::ConcreteClassRep (0x0063CC20, 115 B)
 // By: RRutherrfordd (Founder) | Flags: /O2 /Ot /Oy /G6 /Gd /GR /EHsc /Zp4
 // What it does: Builds the script class record for WakeObject: stores its name, sets type byte +0x28 to 9 and adds it to the list of script classes (0x00495680).
 // ============================================================================
@@ -192371,7 +192371,7 @@ template <> ConcreteClassRep<WakeObject>::ConcreteClassRep(const char* name, int
 }
 
 // ============================================================================
-// [VERIFIED] sub_0063CD10 (0x0063CD10, 42 B)
+// [VERIFIED] sub_0063CD10 = WakeObject::WakeObject (0x0063CD10, 42 B)
 // By: RRutherrfordd (Founder) | Flags: /O2 /Ot /Oy /G6 /Gd /GR /EHsc /Zp4
 // ============================================================================
 // Same machine code as sub_001D1FB0 (0x001D1FB0), which was matched first;
@@ -192401,7 +192401,7 @@ Class_0063CD10* Class_0063CD10::sub_0063CD10(int a1, int a2)
 }
 
 // ============================================================================
-// [VERIFIED] sub_0063CD50 (0x0063CD50, 11 B)
+// [VERIFIED] sub_0063CD50 = WakeObject::~WakeObject (0x0063CD50, 11 B)
 // By: RRutherrfordd (Founder) | Flags: /O2 /Ot /Oy /G6 /Gd /GR /EHsc /Zp4
 // ============================================================================
 // Same machine code as sub_000217F0 (0x000217F0), which was matched first;
@@ -192427,7 +192427,7 @@ void Class_0063CD50::sub_0063CD50()
 }
 
 // ============================================================================
-// [VERIFIED] sub_0063CE60 (0x0063CE60, 63 B)
+// [VERIFIED] sub_0063CE60 = AddressManager::~AddressManager (0x0063CE60, 63 B)
 // By: NoahBPeterson | Flags: /O2 /Ot /Oy /G6 /Gd /GR /EHsc /Zp4
 // ============================================================================
 // Same machine code as sub_001E1520 (Proto 0x001E1520), which was matched first;
@@ -192716,7 +192716,7 @@ void __cdecl sub_0063EB80(int a1, int a2)
 }
 
 // ============================================================================
-// [VERIFIED] sub_0063EB90 (0x0063EB90, 79 B)
+// [VERIFIED] sub_0063EB90 = MetaGameManager::MetaGameManagerFlowClient::~MetaGameManagerFlowClient (0x0063EB90, 79 B)
 // By: RRutherrfordd (Founder) | Flags: /O2 /Ot /Oy /G6 /Gd /GR /EHsc /Zp4
 // What it does: Destructor of MetaGameManager::MetaGameManagerFlowClient: calls the shared empty function 0x005E1BB0, then the destructor of its base FlowClient.
 // ============================================================================
@@ -193656,7 +193656,7 @@ void __cdecl sub_00640D50(bool value)
 }
 
 // ============================================================================
-// [VERIFIED] sub_00641CC0 (0x00641CC0, 115 B)
+// [VERIFIED] sub_00641CC0 = ConcreteClassRep<AddressManager>::ConcreteClassRep (0x00641CC0, 115 B)
 // By: RRutherrfordd (Founder) | Flags: /O2 /Ot /Oy /G6 /Gd /GR /EHsc /Zp4
 // What it does: Builds the script class record for AddressManager: stores its name, sets type byte +0x28 to 9 and adds it to the list of script classes (0x00495680).
 // ============================================================================
@@ -193791,7 +193791,7 @@ void __cdecl sub_00641F30(void)
 }
 
 // ============================================================================
-// [VERIFIED] sub_00641F90 (0x00641F90, 115 B)
+// [VERIFIED] sub_00641F90 = ConcreteClassRep<AddressObject>::ConcreteClassRep (0x00641F90, 115 B)
 // By: RRutherrfordd (Founder) | Flags: /O2 /Ot /Oy /G6 /Gd /GR /EHsc /Zp4
 // What it does: Builds the script class record for AddressObject: stores its name, sets type byte +0x28 to 9 and adds it to the list of script classes (0x00495680).
 // ============================================================================
@@ -194656,7 +194656,7 @@ void __cdecl MGM_SetIgnoreNPCModifier(int a1, int argc, const char** argv)
 }
 
 // ============================================================================
-// [VERIFIED] sub_00642650 (0x00642650, 115 B)
+// [VERIFIED] sub_00642650 = ConcreteClassRep<TurfTriggerObject>::ConcreteClassRep (0x00642650, 115 B)
 // By: RRutherrfordd (Founder) | Flags: /O2 /Ot /Oy /G6 /Gd /GR /EHsc /Zp4
 // What it does: Builds the script class record for TurfTriggerObject: stores its name, sets type byte +0x28 to 9 and adds it to the list of script classes (0x00495680).
 // ============================================================================
@@ -194720,7 +194720,7 @@ template <> ConcreteClassRep<TurfTriggerObject>::ConcreteClassRep(const char* na
 }
 
 // ============================================================================
-// [VERIFIED] sub_00642740 (0x00642740, 115 B)
+// [VERIFIED] sub_00642740 = ConcreteClassRep<VisibilityTriggerObject>::ConcreteClassRep (0x00642740, 115 B)
 // By: RRutherrfordd (Founder) | Flags: /O2 /Ot /Oy /G6 /Gd /GR /EHsc /Zp4
 // What it does: Builds the script class record for VisibilityTriggerObject: stores its name, sets type byte +0x28 to 9 and adds it to the list of script classes (0x00495680).
 // ============================================================================
@@ -194822,7 +194822,7 @@ void __cdecl sub_006427F0(void)
 }
 
 // ============================================================================
-// [VERIFIED] sub_006428A0 (0x006428A0, 46 B)
+// [VERIFIED] sub_006428A0 = TurfTriggerObject::TurfTriggerObject (0x006428A0, 46 B)
 // By: RRutherrfordd (Founder) | Flags: /O2 /Ot /Oy /G6 /Gd /GR /EHsc /Zp4
 // ============================================================================
 // Same machine code as sub_00223050 (0x00223050), which was matched first;
@@ -194854,7 +194854,7 @@ Class_006428A0* Class_006428A0::sub_006428A0(int a1, int a2)
 }
 
 // ============================================================================
-// [VERIFIED] sub_00642BA0 (0x00642BA0, 43 B)
+// [VERIFIED] sub_00642BA0 = VisibilityTriggerObject::VisibilityTriggerObject (0x00642BA0, 43 B)
 // By: NoahBPeterson | Flags: /O2 /Ot /Oy /G6 /Gd /GR /EHsc /Zp4
 // ============================================================================
 // Same machine code as sub_001D7520 (Proto 0x001D7520), which was matched first;
@@ -194888,7 +194888,7 @@ Class_00642BA0* Class_00642BA0::sub_00642BA0(int a1, int a2)
 }
 
 // ============================================================================
-// [VERIFIED] sub_00642EB0 (0x00642EB0, 47 B)
+// [VERIFIED] sub_00642EB0 = GroundObject::GroundObject (0x00642EB0, 47 B)
 // By: RRutherrfordd (Founder) | Flags: /O2 /Ot /Oy /G6 /Gd /GR /EHsc /Zp4
 // ============================================================================
 // Same machine code as sub_00189310 (0x00189310), which was matched first;
@@ -195139,7 +195139,7 @@ void __cdecl SetGroundVisible(void* object, int argc, const char** argv)
 }
 
 // ============================================================================
-// [VERIFIED] sub_006433E0 (0x006433E0, 11 B)
+// [VERIFIED] sub_006433E0 = fight::Param::~Param (0x006433E0, 11 B)
 // By: RRutherrfordd (Founder) | Flags: /O2 /Ot /Oy /G6 /Gd /GR /EHsc /Zp4
 // ============================================================================
 // Same machine code as sub_000217F0 (0x000217F0), which was matched first;
@@ -195165,7 +195165,7 @@ void Class_006433E0::sub_006433E0()
 }
 
 // ============================================================================
-// [VERIFIED] sub_006435A0 (0x006435A0, 11 B)
+// [VERIFIED] sub_006435A0 = fight::ConditionFactory::~ConditionFactory (0x006435A0, 11 B)
 // By: RRutherrfordd (Founder) | Flags: /O2 /Ot /Oy /G6 /Gd /GR /EHsc /Zp4
 // ============================================================================
 // Same machine code as sub_000217F0 (0x000217F0), which was matched first;
@@ -195221,7 +195221,7 @@ Class_006435B0* Class_006435B0::sub_006435B0()
 }
 
 // ============================================================================
-// [VERIFIED] sub_006435D0 (0x006435D0, 11 B)
+// [VERIFIED] sub_006435D0 = fight::Condition::~Condition (0x006435D0, 11 B)
 // By: RRutherrfordd (Founder) | Flags: /O2 /Ot /Oy /G6 /Gd /GR /EHsc /Zp4
 // ============================================================================
 // Same machine code as sub_000217F0 (0x000217F0), which was matched first;
@@ -195301,7 +195301,7 @@ void Class_006436A0::sub_006436A0()
 }
 
 // ============================================================================
-// [VERIFIED] sub_00643750 (0x00643750, 18 B)
+// [VERIFIED] sub_00643750 = fight::ParamValueBool::ParamValueBool (0x00643750, 18 B)
 // By: NoahBPeterson | Flags: /O2 /Ot /Oy /G6 /Gd /GR /EHsc /Zp4
 // ============================================================================
 // Same machine code as sub_001FC360 (Proto 0x001FC360), which was matched first;
@@ -195328,7 +195328,7 @@ Class_00643750* Class_00643750::sub_00643750(int a1)
 }
 
 // ============================================================================
-// [VERIFIED] sub_00643770 (0x00643770, 18 B)
+// [VERIFIED] sub_00643770 = fight::ParamValueInt::ParamValueInt (0x00643770, 18 B)
 // By: NoahBPeterson | Flags: /O2 /Ot /Oy /G6 /Gd /GR /EHsc /Zp4
 // ============================================================================
 // Same machine code as sub_001FC360 (Proto 0x001FC360), which was matched first;
@@ -195355,7 +195355,7 @@ Class_00643770* Class_00643770::sub_00643770(int a1)
 }
 
 // ============================================================================
-// [VERIFIED] sub_006437E0 (0x006437E0, 18 B)
+// [VERIFIED] sub_006437E0 = fight::ParamValueFloat::ParamValueFloat (0x006437E0, 18 B)
 // By: NoahBPeterson | Flags: /O2 /Ot /Oy /G6 /Gd /GR /EHsc /Zp4
 // ============================================================================
 // Same machine code as sub_001FC360 (Proto 0x001FC360), which was matched first;
@@ -195409,7 +195409,7 @@ Class_00643850* Class_00643850::sub_00643850(int a1)
 }
 
 // ============================================================================
-// [VERIFIED] sub_006438E0 (0x006438E0, 18 B)
+// [VERIFIED] sub_006438E0 = fight::ParamValueName::ParamValueName (0x006438E0, 18 B)
 // By: NoahBPeterson | Flags: /O2 /Ot /Oy /G6 /Gd /GR /EHsc /Zp4
 // ============================================================================
 // Same machine code as sub_001FC360 (Proto 0x001FC360), which was matched first;
@@ -195463,7 +195463,7 @@ Class_00643930* Class_00643930::sub_00643930(int a1)
 }
 
 // ============================================================================
-// [VERIFIED] sub_00643A60 (0x00643A60, 18 B)
+// [VERIFIED] sub_00643A60 = fight::ParamValueVector::ParamValueVector (0x00643A60, 18 B)
 // By: NoahBPeterson | Flags: /O2 /Ot /Oy /G6 /Gd /GR /EHsc /Zp4
 // ============================================================================
 // Same machine code as sub_001FC360 (Proto 0x001FC360), which was matched first;
@@ -195490,7 +195490,7 @@ Class_00643A60* Class_00643A60::sub_00643A60(int a1)
 }
 
 // ============================================================================
-// [VERIFIED] sub_00643B90 (0x00643B90, 18 B)
+// [VERIFIED] sub_00643B90 = fight::ParamValueBranch::ParamValueBranch (0x00643B90, 18 B)
 // By: NoahBPeterson | Flags: /O2 /Ot /Oy /G6 /Gd /GR /EHsc /Zp4
 // ============================================================================
 // Same machine code as sub_001FC360 (Proto 0x001FC360), which was matched first;
@@ -195517,7 +195517,7 @@ Class_00643B90* Class_00643B90::sub_00643B90(int a1)
 }
 
 // ============================================================================
-// [VERIFIED] sub_00643C40 (0x00643C40, 18 B)
+// [VERIFIED] sub_00643C40 = fight::ParamValueConditionGroup::ParamValueConditionGroup (0x00643C40, 18 B)
 // By: NoahBPeterson | Flags: /O2 /Ot /Oy /G6 /Gd /GR /EHsc /Zp4
 // ============================================================================
 // Same machine code as sub_001FC360 (Proto 0x001FC360), which was matched first;
@@ -195544,7 +195544,7 @@ Class_00643C40* Class_00643C40::sub_00643C40(int a1)
 }
 
 // ============================================================================
-// [VERIFIED] sub_00643D90 (0x00643D90, 11 B)
+// [VERIFIED] sub_00643D90 = fight::TrackFactory::~TrackFactory (0x00643D90, 11 B)
 // By: RRutherrfordd (Founder) | Flags: /O2 /Ot /Oy /G6 /Gd /GR /EHsc /Zp4
 // ============================================================================
 // Same machine code as sub_000217F0 (0x000217F0), which was matched first;
@@ -195570,7 +195570,7 @@ void Class_00643D90::sub_00643D90()
 }
 
 // ============================================================================
-// [VERIFIED] sub_00643DA0 (0x00643DA0, 11 B)
+// [VERIFIED] sub_00643DA0 = fight::Track::~Track (0x00643DA0, 11 B)
 // By: RRutherrfordd (Founder) | Flags: /O2 /Ot /Oy /G6 /Gd /GR /EHsc /Zp4
 // ============================================================================
 // Same machine code as sub_000217F0 (0x000217F0), which was matched first;
@@ -195596,7 +195596,7 @@ void Class_00643DA0::sub_00643DA0()
 }
 
 // ============================================================================
-// [VERIFIED] sub_00643E10 (0x00643E10, 32 B)
+// [VERIFIED] sub_00643E10 = fight::Track::Track (0x00643E10, 32 B)
 // By: NoahBPeterson | Flags: /O2 /Ot /Oy /G6 /Gd /GR /EHsc /Zp4
 // ============================================================================
 // Same machine code as sub_001FBFB0 (Proto 0x001FBFB0), which was matched first;
@@ -195628,7 +195628,7 @@ Class_00643E10* Class_00643E10::sub_00643E10()
 }
 
 // ============================================================================
-// [VERIFIED] sub_00643E50 (0x00643E50, 16 B)
+// [VERIFIED] sub_00643E50 = fight::Action::Action (0x00643E50, 16 B)
 // By: RRutherrfordd (Founder) | Flags: /O2 /Ot /Oy /G6 /Gd /GR /EHsc /Zp4
 // ============================================================================
 // Same machine code as sub_00239CC0 (0x00239CC0), which was matched first;
@@ -195696,7 +195696,7 @@ bool Class_00643EC0::sub_00643EC0()
 }
 
 // ============================================================================
-// [VERIFIED] sub_00644230 (0x00644230, 32 B)
+// [VERIFIED] sub_00644230 = fight::Node::Node (0x00644230, 32 B)
 // By: RRutherrfordd (Founder) | Flags: /O2 /Ot /Oy /G6 /Gd /GR /EHsc /Zp4
 // What it does: Constructor: runs the base constructor (0x23AD30), sets the vtable and clears the four values at +0x28 to +0x34.
 // ============================================================================
@@ -196296,7 +196296,7 @@ template TArray<Class_00645100>::~TArray();
 }
 
 // ============================================================================
-// [VERIFIED] sub_00645400 (0x00645400, 26 B)
+// [VERIFIED] sub_00645400 = fight::EnterExitScriptTrack::EnterExitScriptTrack (0x00645400, 26 B)
 // By: RRutherrfordd (Founder) | Flags: /O2 /Ot /Oy /G6 /Gd /GR /EHsc /Zp4
 // ============================================================================
 // Same machine code as sub_00185980 (0x00185980), which was matched first;
@@ -196329,7 +196329,7 @@ Class_00645400* Class_00645400::sub_00645400()
 }
 
 // ============================================================================
-// [VERIFIED] sub_00645420 (0x00645420, 11 B)
+// [VERIFIED] sub_00645420 = fight::EnterExitScriptTrack::~EnterExitScriptTrack (0x00645420, 11 B)
 // By: RRutherrfordd (Founder) | Flags: /O2 /Ot /Oy /G6 /Gd /GR /EHsc /Zp4
 // ============================================================================
 // Same machine code as sub_000217F0 (0x000217F0), which was matched first;
@@ -196355,7 +196355,7 @@ void Class_00645420::sub_00645420()
 }
 
 // ============================================================================
-// [VERIFIED] sub_00645490 (0x00645490, 32 B)
+// [VERIFIED] sub_00645490 = fight::ParamString<fight::EnterExitScriptTrack>::ParamString (0x00645490, 32 B)
 // By: RRutherrfordd (Founder) | Flags: /O2 /Ot /Oy /G6 /Gd /GR /EHsc /Zp4
 // What it does: Sets up one settable value of a fight::EnterExitScriptTrack for the fight system's data: the common part from the first value given, then its own.
 // ============================================================================
@@ -196908,7 +196908,7 @@ int Class_00647E00::sub_00647E00(int a1)
 }
 
 // ============================================================================
-// [VERIFIED] sub_006482A0 (0x006482A0, 18 B)
+// [VERIFIED] sub_006482A0 = fight::Bank::Bank (0x006482A0, 18 B)
 // By: RRutherrfordd (Founder) | Flags: /O2 /Ot /Oy /G6 /Gd /GR /EHsc /Zp4
 // ============================================================================
 // Same machine code as sub_000217D0 (0x000217D0), which was matched first;
@@ -196935,7 +196935,7 @@ Class_006482A0* Class_006482A0::sub_006482A0()
 }
 
 // ============================================================================
-// [VERIFIED] sub_006482C0 (0x006482C0, 11 B)
+// [VERIFIED] sub_006482C0 = fight::Bank::~Bank (0x006482C0, 11 B)
 // By: RRutherrfordd (Founder) | Flags: /O2 /Ot /Oy /G6 /Gd /GR /EHsc /Zp4
 // ============================================================================
 // Same machine code as sub_000217F0 (0x000217F0), which was matched first;
@@ -196961,7 +196961,7 @@ void Class_006482C0::sub_006482C0()
 }
 
 // ============================================================================
-// [VERIFIED] sub_00648540 (0x00648540, 11 B)
+// [VERIFIED] sub_00648540 = fight::MaybeCondition::~MaybeCondition (0x00648540, 11 B)
 // By: RRutherrfordd (Founder) | Flags: /O2 /Ot /Oy /G6 /Gd /GR /EHsc /Zp4
 // ============================================================================
 // Same machine code as sub_000217F0 (0x000217F0), which was matched first;
@@ -196987,7 +196987,7 @@ void Class_00648540::sub_00648540()
 }
 
 // ============================================================================
-// [VERIFIED] sub_00648660 (0x00648660, 86 B)
+// [VERIFIED] sub_00648660 = fight::ConditionFactoryTemplate<fight::MaybeCondition>::ConditionFactoryTemplate (0x00648660, 86 B)
 // By: RRutherrfordd (Founder) | Flags: /O2 /Ot /Oy /G6 /Gd /GR /EHsc /Zp4
 // What it does: Constructor of fight::ConditionFactoryTemplate<fight::MaybeCondition >: builds the base entity, sets its name (0x006683C0) and calls the function 0x006485C0.
 // ============================================================================
@@ -197046,7 +197046,7 @@ template <> fight::ConditionFactoryTemplate<fight::MaybeCondition >::ConditionFa
 }
 
 // ============================================================================
-// [VERIFIED] sub_00648870 (0x00648870, 11 B)
+// [VERIFIED] sub_00648870 = fight::AndCondition::~AndCondition (0x00648870, 11 B)
 // By: RRutherrfordd (Founder) | Flags: /O2 /Ot /Oy /G6 /Gd /GR /EHsc /Zp4
 // ============================================================================
 // Same machine code as sub_000217F0 (0x000217F0), which was matched first;
@@ -197072,7 +197072,7 @@ void Class_00648870::sub_00648870()
 }
 
 // ============================================================================
-// [VERIFIED] sub_00648880 (0x00648880, 11 B)
+// [VERIFIED] sub_00648880 = fight::OrCondition::~OrCondition (0x00648880, 11 B)
 // By: RRutherrfordd (Founder) | Flags: /O2 /Ot /Oy /G6 /Gd /GR /EHsc /Zp4
 // ============================================================================
 // Same machine code as sub_000217F0 (0x000217F0), which was matched first;
@@ -197098,7 +197098,7 @@ void Class_00648880::sub_00648880()
 }
 
 // ============================================================================
-// [VERIFIED] sub_00648890 (0x00648890, 11 B)
+// [VERIFIED] sub_00648890 = fight::NotCondition::~NotCondition (0x00648890, 11 B)
 // By: RRutherrfordd (Founder) | Flags: /O2 /Ot /Oy /G6 /Gd /GR /EHsc /Zp4
 // ============================================================================
 // Same machine code as sub_000217F0 (0x000217F0), which was matched first;
@@ -197124,7 +197124,7 @@ void Class_00648890::sub_00648890()
 }
 
 // ============================================================================
-// [VERIFIED] sub_00648E70 (0x00648E70, 11 B)
+// [VERIFIED] sub_00648E70 = fight::FalseCondition::~FalseCondition (0x00648E70, 11 B)
 // By: RRutherrfordd (Founder) | Flags: /O2 /Ot /Oy /G6 /Gd /GR /EHsc /Zp4
 // ============================================================================
 // Same machine code as sub_000217F0 (0x000217F0), which was matched first;
@@ -197169,7 +197169,7 @@ void __cdecl sub_00649080(void)
 }
 
 // ============================================================================
-// [VERIFIED] sub_00649110 (0x00649110, 95 B)
+// [VERIFIED] sub_00649110 = fight::SequenceTrack::~SequenceTrack (0x00649110, 95 B)
 // By: RRutherrfordd (Founder) | Flags: /O2 /Ot /Oy /G6 /Gd /GR /EHsc /Zp4
 // What it does: Destructor of fight::SequenceTrack: runs the destructors of the members at +0x20 (0x006457E0), +0x14 (0x00644980), then that of its base fight::Track.
 // ============================================================================
@@ -197372,7 +197372,7 @@ void __cdecl sub_00649B00(void)
 }
 
 // ============================================================================
-// [VERIFIED] sub_00649BD0 (0x00649BD0, 53 B)
+// [VERIFIED] sub_00649BD0 = pure3d::pddiExtInstancing::MatrixPacketList::~MatrixPacketList (0x00649BD0, 53 B)
 // By: RRutherrfordd (Founder) | Flags: /O2 /Ot /Oy /G6 /Gd /GR /EHsc /Zp4
 // ============================================================================
 // Same machine code as sub_002640A0 (0x002640A0), which was matched first;
@@ -197462,7 +197462,7 @@ float __cdecl sub_0064AA80(float a1)
 }
 
 // ============================================================================
-// [VERIFIED] sub_0064D960 (0x0064D960, 60 B)
+// [VERIFIED] sub_0064D960 = pure3d::pddiExtInstancing::WindyMatrixPacketList::WindyMatrixPacketList (0x0064D960, 60 B)
 // By: RRutherrfordd (Founder) | Flags: /O2 /Ot /Oy /G6 /Gd /GR /EHsc /Zp4
 // ============================================================================
 // Same machine code as sub_00267E00 (0x00267E00), which was matched first;
@@ -197696,7 +197696,7 @@ void Class_00652740::sub_00652740(int a1)
 }
 
 // ============================================================================
-// [VERIFIED] sub_006527F0 (0x006527F0, 35 B)
+// [VERIFIED] sub_006527F0 = pure3d::d3dShadowDecalShader::~d3dShadowDecalShader (0x006527F0, 35 B)
 // By: NoahBPeterson | Flags: /O2 /Ot /Oy /G6 /Gd /GR /EHsc /Zp4
 // ============================================================================
 // Same machine code as sub_0025DA40 (Proto 0x0025DA40), which was matched first;
@@ -198083,7 +198083,7 @@ void __cdecl sub_00659E70(int a1)
 }
 
 // ============================================================================
-// [VERIFIED] sub_00659ED0 (0x00659ED0, 17 B)
+// [VERIFIED] sub_00659ED0 = pure3d::pddiMatrixStack::~pddiMatrixStack (0x00659ED0, 17 B)
 // By: RRutherrfordd (Founder) | Flags: /O2 /Ot /Oy /G6 /Gd /GR /EHsc /Zp4
 // ============================================================================
 // verify: python portal/verify.py reports/to_submit/pc_00659ED0.cpp --va 0x00659ED0 --bin pc --match 'sub_00659ED0'
@@ -198399,7 +198399,7 @@ Class_0065C9B0* Class_0065C9B0::sub_0065C9B0()
 }
 
 // ============================================================================
-// [VERIFIED] sub_0065C9D0 (0x0065C9D0, 7 B)
+// [VERIFIED] sub_0065C9D0 = pure3d::pddiPrimBuffer::~pddiPrimBuffer (0x0065C9D0, 7 B)
 // By: RRutherrfordd (Founder) | Flags: /O2 /Ot /Oy /G6 /Gd /GR /EHsc /Zp4
 // ============================================================================
 // Same machine code as sub_000732F0 (0x000732F0), which was matched first;
@@ -200594,7 +200594,7 @@ Class_00668900* Class_00668900::sub_00668900()
 }
 
 // ============================================================================
-// [VERIFIED] sub_00668A60 (0x00668A60, 178 B)
+// [VERIFIED] sub_00668A60 = pure3d::Skeleton::~Skeleton (0x00668A60, 178 B)
 // By: RRutherrfordd (Founder) | Flags: /O2 /Ot /Oy /G7 /Gd /GR /EHsc /Zp4
 // ============================================================================
 // verify: python portal/verify.py reports/to_submit/pc_00668A60.cpp --va 0x00668A60 --bin pc --match 'sub_00668A60' --flags '/O2 /Ot /Oy /G7 /Gd /GR /EHsc /Zp4'
@@ -201098,7 +201098,7 @@ bool BlendFrameController::sub_0066A540()
 }
 
 // ============================================================================
-// [VERIFIED] sub_0066A7C0 (0x0066A7C0, 42 B)
+// [VERIFIED] sub_0066A7C0 = pure3d::BillboardQuadGroupAnimationController::~BillboardQuadGroupAnimationController (0x0066A7C0, 42 B)
 // By: RRutherrfordd (Founder) | Flags: /O2 /Ot /Oy /G6 /Gd /GR /EHsc /Zp4
 // What it does: Destructor body: sets the vtable, releases the object at +0x30, sets the base vtable and goes on to the base destructor (0x2A6940).
 // ============================================================================
@@ -201301,7 +201301,7 @@ void BlendFrameController::Struct_00273560::sub_0066A9B0()
 }
 
 // ============================================================================
-// [VERIFIED] sub_0066B390 (0x0066B390, 54 B)
+// [VERIFIED] sub_0066B390 = pure3d::FrameControllerLoader::~FrameControllerLoader (0x0066B390, 54 B)
 // By: RRutherrfordd (Founder) | Flags: /O2 /Ot /Oy /G7 /Gd /GR /EHsc /Zp4
 // ============================================================================
 // verify: python portal/verify.py reports/to_submit/pc_0066B390.cpp --va 0x0066B390 --bin pc --match 'sub_0066B390' --flags '/O2 /Ot /Oy /G7 /Gd /GR /EHsc /Zp4'
@@ -201659,7 +201659,7 @@ L_2D:
 }
 
 // ============================================================================
-// [VERIFIED] sub_0066D200 (0x0066D200, 26 B)
+// [VERIFIED] sub_0066D200 = pure3d::PoseAnimationController::PoseAnimationController (0x0066D200, 26 B)
 // By: NoahBPeterson | Flags: /O2 /Ot /Oy /G6 /Gd /GR /EHsc /Zp4
 // ============================================================================
 // Same machine code as sub_002425F0 (Proto 0x002425F0), which was matched first;
@@ -201768,7 +201768,7 @@ int Class_0066DF70::sub_0066DF70(int a1)
 }
 
 // ============================================================================
-// [VERIFIED] sub_0066EF90 (0x0066EF90, 95 B)
+// [VERIFIED] sub_0066EF90 = pure3d::AnimationLoader::AnimationLoader (0x0066EF90, 95 B)
 // By: RRutherrfordd (Founder) | Flags: /O2 /Ot /Oy /G6 /Gd /GR /Zp4
 // What it does: Sets up an animation loader: registered for chunk 0x121000, with a new channel loader of its own (kept with a reference) and +0x1C = -1.
 // ============================================================================
@@ -201996,7 +201996,7 @@ int __cdecl sub_006703B0(int a1, int a2, int a3, int a4, int a5)
 }
 
 // ============================================================================
-// [VERIFIED] sub_00670640 (0x00670640, 59 B)
+// [VERIFIED] sub_00670640 = pure3d::ChannelLoader::~ChannelLoader (0x00670640, 59 B)
 // By: RRutherrfordd (Founder) | Flags: /O2 /Ot /Oy /G7 /Gd /GR /EHsc /Zp4
 // ============================================================================
 // verify: python portal/verify.py reports/to_submit/pc_00670640.cpp --va 0x00670640 --bin pc --match 'sub_00670640' --flags '/O2 /Ot /Oy /G7 /Gd /GR /EHsc /Zp4'
@@ -202137,7 +202137,7 @@ void Class_00670720::sub_00670720()
 }
 
 // ============================================================================
-// [VERIFIED] sub_00670800 (0x00670800, 128 B)
+// [VERIFIED] sub_00670800 = pure3d::Float1Channel::~Float1Channel (0x00670800, 128 B)
 // By: RRutherrfordd (Founder) | Flags: /O2 /Ot /Oy /G7 /Gd /GR /EHsc /Zp4
 // ============================================================================
 // Same machine code as sub_00670720 (PC 0x00670720), which was matched first;
@@ -202210,7 +202210,7 @@ void Class_00670800::sub_00670800()
 }
 
 // ============================================================================
-// [VERIFIED] sub_00670910 (0x00670910, 128 B)
+// [VERIFIED] sub_00670910 = pure3d::Float2Channel::~Float2Channel (0x00670910, 128 B)
 // By: RRutherrfordd (Founder) | Flags: /O2 /Ot /Oy /G7 /Gd /GR /EHsc /Zp4
 // ============================================================================
 // Same machine code as sub_00670720 (PC 0x00670720), which was matched first;
@@ -202283,7 +202283,7 @@ void Class_00670910::sub_00670910()
 }
 
 // ============================================================================
-// [VERIFIED] sub_00671070 (0x00671070, 128 B)
+// [VERIFIED] sub_00671070 = pure3d::BoolChannel::~BoolChannel (0x00671070, 128 B)
 // By: RRutherrfordd (Founder) | Flags: /O2 /Ot /Oy /G7 /Gd /GR /EHsc /Zp4
 // ============================================================================
 // Same machine code as sub_00670720 (PC 0x00670720), which was matched first;
@@ -202356,7 +202356,7 @@ void Class_00671070::sub_00671070()
 }
 
 // ============================================================================
-// [VERIFIED] sub_00671180 (0x00671180, 128 B)
+// [VERIFIED] sub_00671180 = pure3d::ColourChannel::~ColourChannel (0x00671180, 128 B)
 // By: RRutherrfordd (Founder) | Flags: /O2 /Ot /Oy /G7 /Gd /GR /EHsc /Zp4
 // ============================================================================
 // Same machine code as sub_00670720 (PC 0x00670720), which was matched first;
@@ -202457,7 +202457,7 @@ extern "C" int __fastcall sub_00671E70(char* value, int unused, int obj)
 }
 
 // ============================================================================
-// [VERIFIED] sub_006735D0 (0x006735D0, 11 B)
+// [VERIFIED] sub_006735D0 = pure3d::frontend::Polygon::~Polygon (0x006735D0, 11 B)
 // By: RRutherrfordd (Founder) | Flags: /O2 /Ot /Oy /G6 /Gd /GR /EHsc /Zp4
 // ============================================================================
 // Same machine code as sub_000217F0 (0x000217F0), which was matched first;
@@ -202879,7 +202879,7 @@ bool Class_006747D0::sub_006747D0(bool a1)
 }
 
 // ============================================================================
-// [VERIFIED] sub_00674D70 (0x00674D70, 107 B)
+// [VERIFIED] sub_00674D70 = pure3d::frontend::Pure3dObject::Pure3dObject (0x00674D70, 107 B)
 // By: NoahBPeterson | Flags: /O2 /Ot /Oy /G6 /Gd /GR /EHsc /Zp4
 // ============================================================================
 // Same machine code as sub_00207A90 (Proto 0x00207A90), which was matched first;
@@ -202963,7 +202963,7 @@ extern "C" void __fastcall sub_00674E00(char* value, int unused, int value2, int
 }
 
 // ============================================================================
-// [VERIFIED] sub_00675140 (0x00675140, 84 B)
+// [VERIFIED] sub_00675140 = pure3d::frontend::Pure3dObject::~Pure3dObject (0x00675140, 84 B)
 // By: RRutherrfordd (Founder) | Flags: /O2 /Ot /Oy /G6 /Gd /GR /EHsc /Zp4
 // ============================================================================
 // verify: python portal/verify.py reports/to_submit/pc_00675140.cpp --va 0x00675140 --bin pc --match 'sub_00675140'
@@ -203116,7 +203116,7 @@ void Class_006753B0::sub_006753B0(int a1, int a2, int a3, int a4, int a5, int a6
 }
 
 // ============================================================================
-// [VERIFIED] sub_006754C0 (0x006754C0, 79 B)
+// [VERIFIED] sub_006754C0 = pure3d::VectorCamera::VectorCamera (0x006754C0, 79 B)
 // By: RRutherrfordd (Founder) | Flags: /O2 /Ot /Oy /G6 /Gd /GR /EHsc /Zp4 | 1 external relocation(s) unchecked
 // What it does: Sets up a vector camera at the origin, looking along z with y up.
 // ============================================================================
@@ -203591,7 +203591,7 @@ int __cdecl sub_00678E30(void)
 }
 
 // ============================================================================
-// [VERIFIED] sub_0067B990 (0x0067B990, 25 B)
+// [VERIFIED] sub_0067B990 = pure3d::frontend::Page::Page (0x0067B990, 25 B)
 // By: NoahBPeterson | Flags: /O2 /Ot /Oy /G6 /Gd /GR /EHsc /Zp4
 // ============================================================================
 // Same machine code as sub_0020DAB0 (Proto 0x0020DAB0), which was matched first;
@@ -204246,7 +204246,7 @@ Class_0067E920::Class_0067E920(const char* name, const char* arg2)
 }
 
 // ============================================================================
-// [VERIFIED] sub_0067EB20 (0x0067EB20, 32 B)
+// [VERIFIED] sub_0067EB20 = pure3d::ShaderFloatBroadcast::ShaderFloatBroadcast (0x0067EB20, 32 B)
 // By: NoahBPeterson | Flags: /O2 /Ot /Oy /G6 /Gd /GR /EHsc /Zp4
 // ============================================================================
 // Same machine code as sub_002120B0 (Proto 0x002120B0), which was matched first;
@@ -205175,7 +205175,7 @@ void Class_00685DE0::sub_00685DE0(int a1, int a2)
 }
 
 // ============================================================================
-// [VERIFIED] sub_00685FB0 (0x00685FB0, 11 B)
+// [VERIFIED] sub_00685FB0 = pure3d::PrimGroupStreamed::~PrimGroupStreamed (0x00685FB0, 11 B)
 // By: RRutherrfordd (Founder) | Flags: /O2 /Ot /Oy /G6 /Gd /GR /EHsc /Zp4
 // ============================================================================
 // Same machine code as sub_000217F0 (0x000217F0), which was matched first;
@@ -205343,7 +205343,7 @@ Class_00686640* Class_00686640::sub_00686640()
 }
 
 // ============================================================================
-// [VERIFIED] sub_00686A30 (0x00686A30, 92 B)
+// [VERIFIED] sub_00686A30 = pure3d::SpriteParticleEmitter::OverLifeAttributes::~OverLifeAttributes (0x00686A30, 92 B)
 // By: RRutherrfordd (Founder) | Flags: /O2 /Ot /Oy /G6 /Gd /GR /EHsc /Zp4
 // ============================================================================
 // Same machine code as sub_0025DB70 (0x0025DB70), which was matched first;
@@ -205392,7 +205392,7 @@ void Class_00686A30::sub_00686A30()
 }
 
 // ============================================================================
-// [VERIFIED] sub_00686F80 (0x00686F80, 114 B)
+// [VERIFIED] sub_00686F80 = pure3d::ParticleEmitter::~ParticleEmitter (0x00686F80, 114 B)
 // By: RRutherrfordd (Founder) | Flags: /O2 /Ot /Oy /G6 /Gd /GR /EHsc /Zp4
 // What it does: Destructor body: sets the vtable, releases the five objects at +0x78 to +0x88 and goes on to the base destructor (0x25D0C0).
 // ============================================================================
@@ -205448,7 +205448,7 @@ void Class_00686F80::sub_00686F80()
 }
 
 // ============================================================================
-// [VERIFIED] sub_00688BC0 (0x00688BC0, 11 B)
+// [VERIFIED] sub_00688BC0 = pure3d::PointLight::~PointLight (0x00688BC0, 11 B)
 // By: RRutherrfordd (Founder) | Flags: /O2 /Ot /Oy /G6 /Gd /GR /EHsc /Zp4
 // ============================================================================
 // Same machine code as sub_000217F0 (0x000217F0), which was matched first;
@@ -206524,7 +206524,7 @@ unsigned int pddiLockInfo::MakeColour(unsigned int colour)
 }
 
 // ============================================================================
-// [VERIFIED] sub_0068AE90 (0x0068AE90, 53 B)
+// [VERIFIED] sub_0068AE90 = pure3d::TextureLoader::~TextureLoader (0x0068AE90, 53 B)
 // By: RRutherrfordd (Founder) | Flags: /O2 /Ot /Oy /G7 /Gd /GR /EHsc /Zp4
 // ============================================================================
 // verify: python portal/verify.py reports/to_submit/pc_0068AE90.cpp --va 0x0068AE90 --bin pc --match 'sub_0068AE90' --flags '/O2 /Ot /Oy /G7 /Gd /GR /EHsc /Zp4'
@@ -206722,7 +206722,7 @@ Class_0068B580* Class_0068B580::sub_0068B580()
 }
 
 // ============================================================================
-// [VERIFIED] sub_0068B850 (0x0068B850, 84 B)
+// [VERIFIED] sub_0068B850 = pure3d::PointCamera::PointCamera (0x0068B850, 84 B)
 // By: RRutherrfordd (Founder) | Flags: /O2 /Ot /Oy /G6 /Gd /GR /EHsc /Zp4 | 1 external relocation(s) unchecked
 // What it does: Makes a point camera: a camera at the origin looking at the origin, with up along y.
 // ============================================================================
@@ -206785,7 +206785,7 @@ PointCamera::PointCamera()
 }
 
 // ============================================================================
-// [VERIFIED] sub_0068BF40 (0x0068BF40, 52 B)
+// [VERIFIED] sub_0068BF40 = pure3d::Image32::Image32 (0x0068BF40, 52 B)
 // By: RRutherrfordd (Founder) | Flags: /O2 /Ot /Oy /G6 /Gd /GR /EHsc /Zp4
 // ============================================================================
 // verify: python portal/verify.py reports/to_submit/pc_0068BF40.cpp --va 0x0068BF40 --bin pc --match 'sub_0068BF40'
@@ -206931,7 +206931,7 @@ int Class_0068D5E0::sub_0068D5E0()
 }
 
 // ============================================================================
-// [VERIFIED] sub_0068DA00 (0x0068DA00, 20 B)
+// [VERIFIED] sub_0068DA00 = pure3d::SpriteObject::SpriteObject (0x0068DA00, 20 B)
 // By: NoahBPeterson | Flags: /O2 /Ot /Oy /G6 /Gd /GR /EHsc /Zp4
 // ============================================================================
 // Same machine code as sub_0021E4B0 (Proto 0x0021E4B0), which was matched first;
@@ -207168,7 +207168,7 @@ extern "C" bool __fastcall sub_0068F190(char* value, int unused, int value2)
 }
 
 // ============================================================================
-// [VERIFIED] sub_0068F1F0 (0x0068F1F0, 154 B)
+// [VERIFIED] sub_0068F1F0 = pure3d::prop::StatePropData::StatePropData (0x0068F1F0, 154 B)
 // By: NoahBPeterson | Flags: /O2 /Ot /Oy /G6 /Gd /GR /EHsc /Zp4
 // ============================================================================
 // Same machine code as sub_0021FC90 (Proto 0x0021FC90), which was matched first;
@@ -207280,7 +207280,7 @@ void __cdecl sub_00690AE0(int a1, int a2)
 }
 
 // ============================================================================
-// [VERIFIED] sub_00690B10 (0x00690B10, 97 B)
+// [VERIFIED] sub_00690B10 = pure3d::VertexOffsetExpressionMixer::~VertexOffsetExpressionMixer (0x00690B10, 97 B)
 // By: RRutherrfordd (Founder) | Flags: /O2 /Ot /Oy /G6 /Gd /GR /Zp4
 // What it does: Takes a vertex-offset expression mixer apart: frees its offset tables and weights, drops its expression group, then runs the reference-count teardown.
 // ============================================================================
@@ -207444,7 +207444,7 @@ void __cdecl sub_00693270(Target* target, int a2)
 }
 
 // ============================================================================
-// [VERIFIED] sub_00694040 (0x00694040, 101 B)
+// [VERIFIED] sub_00694040 = pure3d::CompositeDrawable::~CompositeDrawable (0x00694040, 101 B)
 // By: RRutherrfordd (Founder) | Flags: /O2 /Ot /Oy /G6 /Gd /GR /Zp4
 // What it does: Takes a composite drawable apart: lets go of its elements' state (slot 16), drops its pose, element list and controllers, then runs the drawable's teardown.
 // ============================================================================
@@ -207755,7 +207755,7 @@ void __cdecl sub_006946E0(Target* target, int a2)
 }
 
 // ============================================================================
-// [VERIFIED] sub_006948C0 (0x006948C0, 78 B)
+// [VERIFIED] sub_006948C0 = pure3d::CompositeDrawable::ActivePrimitiveList::~ActivePrimitiveList (0x006948C0, 78 B)
 // By: RRutherrfordd (Founder) | Flags: /O2 /Ot /Oy /G6 /Gd /GR /Zp4
 // What it does: Takes a composite's element list apart: destroys and frees its elements, frees its active and index lists, and leaves it a bare reference count.
 // ============================================================================
@@ -208013,7 +208013,7 @@ void __cdecl sub_00695D80(int a1, int a2, int a3, float a4)
 }
 
 // ============================================================================
-// [VERIFIED] sub_00696F00 (0x00696F00, 127 B)
+// [VERIFIED] sub_00696F00 = pure3d::BillboardCutOffQuad::BillboardCutOffQuad (0x00696F00, 127 B)
 // By: RRutherrfordd (Founder) | Flags: /O2 /Ot /Oy /G6 /Gd /GR /EHsc /Zp4
 // ============================================================================
 // verify: python portal/verify.py reports/to_submit/pc_00696F00.cpp --va 0x00696F00 --bin pc --match 'sub_00696F00'
@@ -208081,7 +208081,7 @@ Class_00696F00* Class_00696F00::sub_00696F00()
 }
 
 // ============================================================================
-// [VERIFIED] sub_00698790 (0x00698790, 96 B)
+// [VERIFIED] sub_00698790 = pure3d::BillboardQuadGroupLoader::BillboardQuadGroupLoader (0x00698790, 96 B)
 // By: RRutherrfordd (Founder) | Flags: /O2 /Ot /Oy /G6 /Gd /GR /Zp4
 // What it does: Sets up a billboard-object loader: registered for chunk 0x17006, with a new billboard quad-group loader of its own (kept with a reference).
 // ============================================================================
@@ -208246,7 +208246,7 @@ Class_0069BC30* Class_0069BC30::sub_0069BC30()
 }
 
 // ============================================================================
-// [VERIFIED] sub_0069BC50 (0x0069BC50, 25 B)
+// [VERIFIED] sub_0069BC50 = pure3d::Texture::Texture (0x0069BC50, 25 B)
 // By: RRutherrfordd (Founder) | Flags: /O2 /Ot /Oy /G6 /Gd /GR /EHsc /Zp4
 // ============================================================================
 // Same machine code as sub_00239EE0 (0x00239EE0), which was matched first;
@@ -208552,7 +208552,7 @@ L_22:
 }
 
 // ============================================================================
-// [VERIFIED] sub_0069E240 (0x0069E240, 11 B)
+// [VERIFIED] sub_0069E240 = pure3d::PointCamera::~PointCamera (0x0069E240, 11 B)
 // By: RRutherrfordd (Founder) | Flags: /O2 /Ot /Oy /G6 /Gd /GR /EHsc /Zp4
 // ============================================================================
 // Same machine code as sub_000217F0 (0x000217F0), which was matched first;
@@ -208660,7 +208660,7 @@ void Class_0069E910::sub_0069E910(float a1)
 }
 
 // ============================================================================
-// [VERIFIED] sub_0069EAE0 (0x0069EAE0, 111 B)
+// [VERIFIED] sub_0069EAE0 = pure3d::Camera::Camera (0x0069EAE0, 111 B)
 // By: RRutherrfordd (Founder) | Flags: /O2 /Ot /Oy /G6 /Gd /GR /EHsc /Zp4
 // ============================================================================
 // verify: python portal/verify.py reports/to_submit/pc_0069EAE0.cpp --va 0x0069EAE0 --bin pc --match 'sub_0069EAE0'
@@ -208722,7 +208722,7 @@ Class_0069EAE0* Class_0069EAE0::sub_0069EAE0()
 }
 
 // ============================================================================
-// [VERIFIED] sub_0069EB50 (0x0069EB50, 38 B)
+// [VERIFIED] sub_0069EB50 = pure3d::CameraAnimationController::CameraAnimationController (0x0069EB50, 38 B)
 // By: RRutherrfordd (Founder) | Flags: /O2 /Ot /Oy /G6 /Gd /GR /EHsc /Zp4
 // ============================================================================
 // Same machine code as sub_0028C390 (0x0028C390), which was matched first;
@@ -208754,7 +208754,7 @@ Class_0069EB50* Class_0069EB50::sub_0069EB50()
 }
 
 // ============================================================================
-// [VERIFIED] sub_0069F590 (0x0069F590, 32 B)
+// [VERIFIED] sub_0069F590 = pure3d::ExpressionAnimationController::ExpressionAnimationController (0x0069F590, 32 B)
 // By: RRutherrfordd (Founder) | Flags: /O2 /Ot /Oy /G6 /Gd /GR /EHsc /Zp4
 // ============================================================================
 // verify: python portal/verify.py reports/to_submit/pc_0069F590.cpp --va 0x0069F590 --bin pc --match 'sub_0069F590'
@@ -209040,7 +209040,7 @@ ParticleController::ParticleController()
 }
 
 // ============================================================================
-// [VERIFIED] sub_006A16B0 (0x006A16B0, 25 B)
+// [VERIFIED] sub_006A16B0 = pure3d::VertexAnimController::VertexAnimController (0x006A16B0, 25 B)
 // By: RRutherrfordd (Founder) | Flags: /O2 /Ot /Oy /G6 /Gd /GR /EHsc /Zp4
 // ============================================================================
 // Same machine code as sub_002A6D00 (0x002A6D00), which was matched first;
@@ -209070,7 +209070,7 @@ Class_006A16B0* Class_006A16B0::sub_006A16B0()
 }
 
 // ============================================================================
-// [VERIFIED] sub_006A19E0 (0x006A19E0, 35 B)
+// [VERIFIED] sub_006A19E0 = pure3d::CompDrawVisibilityAnimationController::CompDrawVisibilityAnimationController (0x006A19E0, 35 B)
 // By: RRutherrfordd (Founder) | Flags: /O2 /Ot /Oy /G6 /Gd /GR /EHsc /Zp4
 // What it does: Constructor: runs the base constructor (0x273350), sets the vtable and clears the values at +0x34, +0x38, +0x3C, +0x44 and +0x48.
 // ============================================================================
@@ -209146,7 +209146,7 @@ void Class_006A1BC0::sub_006A1BC0(int a1)
 }
 
 // ============================================================================
-// [VERIFIED] sub_006A1C50 (0x006A1C50, 38 B)
+// [VERIFIED] sub_006A1C50 = pure3d::LightAnimationController::LightAnimationController (0x006A1C50, 38 B)
 // By: RRutherrfordd (Founder) | Flags: /O2 /Ot /Oy /G6 /Gd /GR /EHsc /Zp4
 // ============================================================================
 // Same machine code as sub_0028C390 (0x0028C390), which was matched first;
@@ -209178,7 +209178,7 @@ Class_006A1C50* Class_006A1C50::sub_006A1C50()
 }
 
 // ============================================================================
-// [VERIFIED] sub_006A27C0 (0x006A27C0, 25 B)
+// [VERIFIED] sub_006A27C0 = pure3d::ShaderAnimationController::ShaderAnimationController (0x006A27C0, 25 B)
 // By: RRutherrfordd (Founder) | Flags: /O2 /Ot /Oy /G6 /Gd /GR /EHsc /Zp4
 // ============================================================================
 // Same machine code as sub_002A6D00 (0x002A6D00), which was matched first;
@@ -209246,7 +209246,7 @@ void Class_006A29E0::sub_006A29E0(int a1)
 }
 
 // ============================================================================
-// [VERIFIED] sub_006A2AA0 (0x006A2AA0, 25 B)
+// [VERIFIED] sub_006A2AA0 = pure3d::TextureAnimationController::TextureAnimationController (0x006A2AA0, 25 B)
 // By: RRutherrfordd (Founder) | Flags: /O2 /Ot /Oy /G6 /Gd /GR /EHsc /Zp4
 // ============================================================================
 // Same machine code as sub_002A6D00 (0x002A6D00), which was matched first;
@@ -209276,7 +209276,7 @@ Class_006A2AA0* Class_006A2AA0::sub_006A2AA0()
 }
 
 // ============================================================================
-// [VERIFIED] sub_006A2C90 (0x006A2C90, 25 B)
+// [VERIFIED] sub_006A2C90 = pure3d::BillboardQuadGroupAnimationController::BillboardQuadGroupAnimationController (0x006A2C90, 25 B)
 // By: RRutherrfordd (Founder) | Flags: /O2 /Ot /Oy /G6 /Gd /GR /EHsc /Zp4
 // ============================================================================
 // Same machine code as sub_002A6D00 (0x002A6D00), which was matched first;
@@ -209306,7 +209306,7 @@ Class_006A2C90* Class_006A2C90::sub_006A2C90()
 }
 
 // ============================================================================
-// [VERIFIED] sub_006A3040 (0x006A3040, 11 B)
+// [VERIFIED] sub_006A3040 = pure3d::frontend::Drawable::~Drawable (0x006A3040, 11 B)
 // By: RRutherrfordd (Founder) | Flags: /O2 /Ot /Oy /G6 /Gd /GR /EHsc /Zp4
 // ============================================================================
 // Same machine code as sub_000217F0 (0x000217F0), which was matched first;
@@ -209376,7 +209376,7 @@ L_1A:
 }
 
 // ============================================================================
-// [VERIFIED] sub_006A3120 (0x006A3120, 29 B)
+// [VERIFIED] sub_006A3120 = pure3d::frontend::Screen::Screen (0x006A3120, 29 B)
 // By: NoahBPeterson | Flags: /O2 /Ot /Oy /G6 /Gd /GR /EHsc /Zp4
 // ============================================================================
 // Same machine code as sub_00249E00 (Proto 0x00249E00), which was matched first;
@@ -209514,7 +209514,7 @@ L_24:
 }
 
 // ============================================================================
-// [VERIFIED] sub_006A34C0 (0x006A34C0, 92 B)
+// [VERIFIED] sub_006A34C0 = pure3d::frontend::Layer::~Layer (0x006A34C0, 92 B)
 // By: RRutherrfordd (Founder) | Flags: /O2 /Ot /Oy /G7 /Gd /GR /EHsc /Zp4
 // What it does: Destructor body: sets the vtable, releases every object in the list at +0x14..+0x18, empties and frees the list, then the base destructor (0x28D470).
 // ============================================================================
@@ -209577,7 +209577,7 @@ void Class_006A34C0::sub_006A34C0()
 }
 
 // ============================================================================
-// [VERIFIED] sub_006A4060 (0x006A4060, 25 B)
+// [VERIFIED] sub_006A4060 = pure3d::frontend::Group::Group (0x006A4060, 25 B)
 // By: NoahBPeterson | Flags: /O2 /Ot /Oy /G6 /Gd /GR /EHsc /Zp4
 // ============================================================================
 // Same machine code as sub_0020DAB0 (Proto 0x0020DAB0), which was matched first;
@@ -209604,7 +209604,7 @@ Class_006A4060* Class_006A4060::sub_006A4060(int a1)
 }
 
 // ============================================================================
-// [VERIFIED] sub_006A40B0 (0x006A40B0, 25 B)
+// [VERIFIED] sub_006A40B0 = pure3d::frontend::Layer::Layer (0x006A40B0, 25 B)
 // By: NoahBPeterson | Flags: /O2 /Ot /Oy /G6 /Gd /GR /EHsc /Zp4
 // ============================================================================
 // Same machine code as sub_0020DAB0 (Proto 0x0020DAB0), which was matched first;
@@ -209840,7 +209840,7 @@ PrimGroupLoader::PrimGroupLoader()
 }
 
 // ============================================================================
-// [VERIFIED] sub_006A4C00 (0x006A4C00, 86 B)
+// [VERIFIED] sub_006A4C00 = pure3d::PrimGroup::PrimGroup (0x006A4C00, 86 B)
 // By: NoahBPeterson | Flags: /O2 /Ot /Oy /G6 /Gd /GR /EHsc /Zp4
 // ============================================================================
 // Same machine code as sub_0024F700 (Proto 0x0024F700), which was matched first;
@@ -209996,7 +209996,7 @@ void Class_006A4ED0::sub_006A4ED0(int a1)
 }
 
 // ============================================================================
-// [VERIFIED] sub_006A50D0 (0x006A50D0, 118 B)
+// [VERIFIED] sub_006A50D0 = pure3d::PrimGroupSkinnedStreamed::PrimGroupSkinnedStreamed (0x006A50D0, 118 B)
 // By: NoahBPeterson | Flags: /O2 /Ot /Oy /G6 /Gd /GR /EHsc /Zp4
 // ============================================================================
 // Same machine code as sub_0024FBD0 (Proto 0x0024FBD0), which was matched first;
@@ -210287,7 +210287,7 @@ Class_006A95B0* Class_006A95B0::sub_006A95B0()
 }
 
 // ============================================================================
-// [VERIFIED] sub_006A95C0 (0x006A95C0, 7 B)
+// [VERIFIED] sub_006A95C0 = pure3d::HDRConverter::~HDRConverter (0x006A95C0, 7 B)
 // By: RRutherrfordd (Founder) | Flags: /O2 /Ot /Oy /G6 /Gd /GR /EHsc /Zp4
 // ============================================================================
 // Same machine code as sub_000732F0 (0x000732F0), which was matched first;
@@ -210504,7 +210504,7 @@ extern "C" int __cdecl sub_006AA700(float x, int unused, int obj)
 }
 
 // ============================================================================
-// [VERIFIED] sub_006AB440 (0x006AB440, 99 B)
+// [VERIFIED] sub_006AB440 = pure3d::ParticlePointGenerator::GeneratorBlendState::GeneratorBlendState (0x006AB440, 99 B)
 // By: NoahBPeterson | Flags: /O2 /Ot /Oy /G6 /Gd /GR /EHsc /Zp4
 // ============================================================================
 // Same machine code as sub_002564F0 (Proto 0x002564F0), which was matched first;
@@ -210547,7 +210547,7 @@ Class_006AB440* Class_006AB440::sub_006AB440(int a1)
 }
 
 // ============================================================================
-// [VERIFIED] sub_006ABE70 (0x006ABE70, 76 B)
+// [VERIFIED] sub_006ABE70 = pure3d::ParticleSphereGenerator::GeneratorBlendState::GeneratorBlendState (0x006ABE70, 76 B)
 // By: NoahBPeterson | Flags: /O2 /Ot /Oy /G6 /Gd /GR /EHsc /Zp4
 // ============================================================================
 // Same machine code as sub_00256F30 (Proto 0x00256F30), which was matched first;
@@ -210588,7 +210588,7 @@ Class_006ABE70* Class_006ABE70::sub_006ABE70(int a1)
 }
 
 // ============================================================================
-// [VERIFIED] sub_006ACC50 (0x006ACC50, 16 B)
+// [VERIFIED] sub_006ACC50 = pure3d::ParticleAllocator::ParticleAllocator (0x006ACC50, 16 B)
 // By: RRutherrfordd (Founder) | Flags: /O2 /Ot /Oy /G6 /Gd /GR /EHsc /Zp4
 // ============================================================================
 // Same machine code as sub_00239CC0 (0x00239CC0), which was matched first;
@@ -210615,7 +210615,7 @@ Class_006ACC50* Class_006ACC50::sub_006ACC50()
 }
 
 // ============================================================================
-// [VERIFIED] sub_006ACC60 (0x006ACC60, 16 B)
+// [VERIFIED] sub_006ACC60 = pure3d::SpriteParticleRenderer::SpriteParticleRenderer (0x006ACC60, 16 B)
 // By: RRutherrfordd (Founder) | Flags: /O2 /Ot /Oy /G6 /Gd /GR /EHsc /Zp4
 // ============================================================================
 // Same machine code as sub_00239CC0 (0x00239CC0), which was matched first;
@@ -214688,7 +214688,7 @@ extern "C" bool __cdecl sub_006C7230(int value, int value2)
 }
 
 // ============================================================================
-// [VERIFIED] sub_006C7750 (0x006C7750, 97 B)
+// [VERIFIED] sub_006C7750 = ravenphysics::CollisionMesh::SharedData::~SharedData (0x006C7750, 97 B)
 // By: NoahBPeterson | Flags: /O2 /Ot /Oy /G6 /Gd /GR /EHsc /Zp4
 // ============================================================================
 // Same machine code as sub_002B7190 (Proto 0x002B7190), which was matched first;
@@ -214780,7 +214780,7 @@ void Class_006C77C0::sub_006C77C0()
 }
 
 // ============================================================================
-// [VERIFIED] sub_006C7A50 (0x006C7A50, 143 B)
+// [VERIFIED] sub_006C7A50 = ravenphysics::CollisionMesh::SharedData::SharedData (0x006C7A50, 143 B)
 // By: NoahBPeterson | Flags: /O2 /Ot /Oy /G6 /Gd /GR /EHsc /Zp4
 // ============================================================================
 // Same machine code as sub_002B7490 (Proto 0x002B7490), which was matched first;
@@ -215392,7 +215392,7 @@ void __cdecl sub_006CCE50(void)
 }
 
 // ============================================================================
-// [VERIFIED] sub_006CCE60 (0x006CCE60, 33 B)
+// [VERIFIED] sub_006CCE60 = ravenphysics::CollisionContext::CollisionContext (0x006CCE60, 33 B)
 // By: NoahBPeterson | Flags: /O2 /Ot /Oy /G6 /Gd /GR /EHsc /Zp4
 // ============================================================================
 // Same machine code as sub_002B7F90 (Proto 0x002B7F90), which was matched first;
@@ -216780,7 +216780,7 @@ L_40:
 }
 
 // ============================================================================
-// [VERIFIED] sub_006DC430 (0x006DC430, 24 B)
+// [VERIFIED] sub_006DC430 = movie::BinkCallback::~BinkCallback (0x006DC430, 24 B)
 // By: NoahBPeterson | Flags: /O2 /Ot /Oy /G6 /Gd /GR /EHsc /Zp4
 // ============================================================================
 // Same machine code as sub_00201990 (Proto 0x00201990), which was matched first;
@@ -217577,7 +217577,7 @@ void __cdecl sub_006DF070(int a1)
 }
 
 // ============================================================================
-// [VERIFIED] sub_006DF080 (0x006DF080, 12 B)
+// [VERIFIED] sub_006DF080 = core::InstanceDrive::~InstanceDrive (0x006DF080, 12 B)
 // By: RRutherrfordd (Founder) | Flags: /O2 /Ot /Oy /G6 /Gd /GR /EHsc /Zp4
 // ============================================================================
 // Same machine code as sub_00283B60 (0x00283B60), which was matched first;
@@ -218083,7 +218083,7 @@ int __cdecl sub_006DF960(void)
 }
 
 // ============================================================================
-// [VERIFIED] sub_006E0570 (0x006E0570, 67 B)
+// [VERIFIED] sub_006E0570 = core::String::~String (0x006E0570, 67 B)
 // By: RRutherrfordd (Founder) | Flags: /O2 /Ot /Oy /G6 /Gd /GR /EHsc /Zp4
 // ============================================================================
 // bin: pc
@@ -218564,7 +218564,7 @@ Class_006E43C0* Class_006E43C0::sub_006E43C0(int a1, int a2)
 }
 
 // ============================================================================
-// [VERIFIED] sub_006E4450 (0x006E4450, 120 B)
+// [VERIFIED] sub_006E4450 = core::FileCompletionRequest::FileCompletionRequest (0x006E4450, 120 B)
 // By: RRutherrfordd (Founder) | Flags: /O2 /Ot /Oy /G7 /Gd /GR /EHsc /Zp4
 // What it does: Constructs a request that calls back once the file's earlier requests are done; counts it on the file.
 // ============================================================================
@@ -218681,7 +218681,7 @@ core::FileCompletionRequest* core::FileCompletionRequest::sub_006E4450(void* thr
 }
 
 // ============================================================================
-// [VERIFIED] sub_006E4530 (0x006E4530, 120 B)
+// [VERIFIED] sub_006E4530 = core::DriveCompletionRequest::DriveCompletionRequest (0x006E4530, 120 B)
 // By: RRutherrfordd (Founder) | Flags: /O2 /Ot /Oy /G7 /Gd /GR /EHsc /Zp4
 // What it does: Constructs a request that calls back once the drive handle's earlier requests are done; counts it on the drive handle.
 // ============================================================================
@@ -218798,7 +218798,7 @@ core::DriveCompletionRequest* core::DriveCompletionRequest::sub_006E4530(void* t
 }
 
 // ============================================================================
-// [VERIFIED] sub_006E4610 (0x006E4610, 81 B)
+// [VERIFIED] sub_006E4610 = core::FileRequest::FileRequest (0x006E4610, 81 B)
 // By: RRutherrfordd (Founder) | Flags: /O2 /Ot /Oy /G7 /Gd /GR /EHsc /Zp4
 // What it does: Constructs the base of every request on a file: counts the request on its owner and adds a reference to it.
 // ============================================================================
@@ -218906,7 +218906,7 @@ core::FileRequest* core::FileRequest::sub_006E4610(File* owner)
 }
 
 // ============================================================================
-// [VERIFIED] sub_006E4670 (0x006E4670, 44 B)
+// [VERIFIED] sub_006E4670 = core::FileOpenRequest::FileOpenRequest (0x006E4670, 44 B)
 // By: NoahBPeterson | Flags: /O2 /Ot /Oy /G6 /Gd /GR /EHsc /Zp4
 // ============================================================================
 // Same machine code as sub_0026D070 (Proto 0x0026D070), which was matched first;
@@ -218944,7 +218944,7 @@ Class_006E4670* Class_006E4670::sub_006E4670(int a1, int a2, bool a3)
 }
 
 // ============================================================================
-// [VERIFIED] sub_006E46A0 (0x006E46A0, 51 B)
+// [VERIFIED] sub_006E46A0 = core::FileOpenByKeyRequest::FileOpenByKeyRequest (0x006E46A0, 51 B)
 // By: RRutherrfordd (Founder) | Flags: /O2 /Ot /Oy /G6 /Gd /GR /EHsc /Zp4
 // ============================================================================
 // Same machine code as sub_002AA890 (0x002AA890), which was matched first;
@@ -218988,7 +218988,7 @@ Class_006E46A0* Class_006E46A0::sub_006E46A0(int a1, int a2, int a3)
 }
 
 // ============================================================================
-// [VERIFIED] sub_006E4760 (0x006E4760, 58 B)
+// [VERIFIED] sub_006E4760 = core::SaveGameOpenRequest::SaveGameOpenRequest (0x006E4760, 58 B)
 // By: NoahBPeterson | Flags: /O2 /Ot /Oy /G6 /Gd /GR /EHsc /Zp4
 // ============================================================================
 // Same machine code as sub_0026D0D0 (Proto 0x0026D0D0), which was matched first;
@@ -219031,7 +219031,7 @@ Class_006E4760* Class_006E4760::sub_006E4760(int a1, int a2, bool a3, int a4, in
 }
 
 // ============================================================================
-// [VERIFIED] sub_006E47A0 (0x006E47A0, 30 B)
+// [VERIFIED] sub_006E47A0 = core::FileCloseRequest::FileCloseRequest (0x006E47A0, 30 B)
 // By: RRutherrfordd (Founder) | Flags: /O2 /Ot /Oy /G6 /Gd /GR /EHsc /Zp4
 // ============================================================================
 // Same machine code as sub_002AA990 (0x002AA990), which was matched first;
@@ -219060,7 +219060,7 @@ Class_006E47A0* Class_006E47A0::sub_006E47A0(int a1)
 }
 
 // ============================================================================
-// [VERIFIED] sub_006E47C0 (0x006E47C0, 30 B)
+// [VERIFIED] sub_006E47C0 = core::FileCommitRequest::FileCommitRequest (0x006E47C0, 30 B)
 // By: RRutherrfordd (Founder) | Flags: /O2 /Ot /Oy /G6 /Gd /GR /EHsc /Zp4
 // ============================================================================
 // Same machine code as sub_002AA990 (0x002AA990), which was matched first;
@@ -219089,7 +219089,7 @@ Class_006E47C0* Class_006E47C0::sub_006E47C0(int a1)
 }
 
 // ============================================================================
-// [VERIFIED] sub_006E47E0 (0x006E47E0, 51 B)
+// [VERIFIED] sub_006E47E0 = core::FileReadRequest::FileReadRequest (0x006E47E0, 51 B)
 // By: RRutherrfordd (Founder) | Flags: /O2 /Ot /Oy /G6 /Gd /GR /EHsc /Zp4
 // ============================================================================
 // Same machine code as sub_002AA9D0 (0x002AA9D0), which was matched first;
@@ -219129,7 +219129,7 @@ Class_006E47E0* Class_006E47E0::sub_006E47E0(int a1, int a2, int a3, int a4)
 }
 
 // ============================================================================
-// [VERIFIED] sub_006E4820 (0x006E4820, 51 B)
+// [VERIFIED] sub_006E4820 = core::FileWriteRequest::FileWriteRequest (0x006E4820, 51 B)
 // By: RRutherrfordd (Founder) | Flags: /O2 /Ot /Oy /G6 /Gd /GR /EHsc /Zp4
 // ============================================================================
 // Same machine code as sub_002AA9D0 (0x002AA9D0), which was matched first;
@@ -219169,7 +219169,7 @@ Class_006E4820* Class_006E4820::sub_006E4820(int a1, int a2, int a3, int a4)
 }
 
 // ============================================================================
-// [VERIFIED] sub_006E4860 (0x006E4860, 37 B)
+// [VERIFIED] sub_006E4860 = core::FileSetPositionRequest::FileSetPositionRequest (0x006E4860, 37 B)
 // By: RRutherrfordd (Founder) | Flags: /O2 /Ot /Oy /G6 /Gd /GR /EHsc /Zp4
 // ============================================================================
 // Same machine code as sub_002AAA50 (0x002AAA50), which was matched first;
@@ -219205,7 +219205,7 @@ Class_006E4860* Class_006E4860::sub_006E4860(int a1, int a2)
 }
 
 // ============================================================================
-// [VERIFIED] sub_006E4890 (0x006E4890, 37 B)
+// [VERIFIED] sub_006E4890 = core::FileGetPositionRequest::FileGetPositionRequest (0x006E4890, 37 B)
 // By: RRutherrfordd (Founder) | Flags: /O2 /Ot /Oy /G6 /Gd /GR /EHsc /Zp4
 // ============================================================================
 // Same machine code as sub_002AAA50 (0x002AAA50), which was matched first;
@@ -219241,7 +219241,7 @@ Class_006E4890* Class_006E4890::sub_006E4890(int a1, int a2)
 }
 
 // ============================================================================
-// [VERIFIED] sub_006E4930 (0x006E4930, 37 B)
+// [VERIFIED] sub_006E4930 = core::FileGetSizeRequest::FileGetSizeRequest (0x006E4930, 37 B)
 // By: RRutherrfordd (Founder) | Flags: /O2 /Ot /Oy /G6 /Gd /GR /EHsc /Zp4
 // ============================================================================
 // Same machine code as sub_002AAA50 (0x002AAA50), which was matched first;
@@ -219277,7 +219277,7 @@ Class_006E4930* Class_006E4930::sub_006E4930(int a1, int a2)
 }
 
 // ============================================================================
-// [VERIFIED] sub_006E4960 (0x006E4960, 30 B)
+// [VERIFIED] sub_006E4960 = core::FileCancelRequest::FileCancelRequest (0x006E4960, 30 B)
 // By: RRutherrfordd (Founder) | Flags: /O2 /Ot /Oy /G6 /Gd /GR /EHsc /Zp4
 // ============================================================================
 // Same machine code as sub_002AA990 (0x002AA990), which was matched first;
@@ -219306,7 +219306,7 @@ Class_006E4960* Class_006E4960::sub_006E4960(int a1)
 }
 
 // ============================================================================
-// [VERIFIED] sub_006E4980 (0x006E4980, 81 B)
+// [VERIFIED] sub_006E4980 = core::DriveRequest::DriveRequest (0x006E4980, 81 B)
 // By: RRutherrfordd (Founder) | Flags: /O2 /Ot /Oy /G7 /Gd /GR /EHsc /Zp4
 // What it does: Constructs the base of every request on a drive handle: counts the request on its owner and adds a reference to it.
 // ============================================================================
@@ -219414,7 +219414,7 @@ core::DriveRequest* core::DriveRequest::sub_006E4980(InstanceDrive* owner)
 }
 
 // ============================================================================
-// [VERIFIED] sub_006E49E0 (0x006E49E0, 30 B)
+// [VERIFIED] sub_006E49E0 = core::DriveOpenRequest::DriveOpenRequest (0x006E49E0, 30 B)
 // By: RRutherrfordd (Founder) | Flags: /O2 /Ot /Oy /G6 /Gd /GR /EHsc /Zp4
 // ============================================================================
 // Same machine code as sub_002AA990 (0x002AA990), which was matched first;
@@ -219443,7 +219443,7 @@ Class_006E49E0* Class_006E49E0::sub_006E49E0(int a1)
 }
 
 // ============================================================================
-// [VERIFIED] sub_006E4A00 (0x006E4A00, 37 B)
+// [VERIFIED] sub_006E4A00 = core::DriveMediaRequest::DriveMediaRequest (0x006E4A00, 37 B)
 // By: RRutherrfordd (Founder) | Flags: /O2 /Ot /Oy /G6 /Gd /GR /EHsc /Zp4
 // ============================================================================
 // Same machine code as sub_002AAA50 (0x002AAA50), which was matched first;
@@ -219479,7 +219479,7 @@ Class_006E4A00* Class_006E4A00::sub_006E4A00(int a1, int a2)
 }
 
 // ============================================================================
-// [VERIFIED] sub_006E4AA0 (0x006E4AA0, 30 B)
+// [VERIFIED] sub_006E4AA0 = core::DriveFormatRequest::DriveFormatRequest (0x006E4AA0, 30 B)
 // By: RRutherrfordd (Founder) | Flags: /O2 /Ot /Oy /G6 /Gd /GR /EHsc /Zp4
 // ============================================================================
 // Same machine code as sub_002AA990 (0x002AA990), which was matched first;
@@ -219508,7 +219508,7 @@ Class_006E4AA0* Class_006E4AA0::sub_006E4AA0(int a1)
 }
 
 // ============================================================================
-// [VERIFIED] sub_006E4AC0 (0x006E4AC0, 54 B)
+// [VERIFIED] sub_006E4AC0 = core::DriveCreateDirectoryRequest::DriveCreateDirectoryRequest (0x006E4AC0, 54 B)
 // By: RRutherrfordd (Founder) | Flags: /O2 /Ot /Oy /G6 /Gd /GR /EHsc /Zp4
 // ============================================================================
 // bin: pc
@@ -219547,7 +219547,7 @@ Class_006E4AC0* Class_006E4AC0::sub_006E4AC0(int a1, int a2)
 }
 
 // ============================================================================
-// [VERIFIED] sub_006E4B00 (0x006E4B00, 54 B)
+// [VERIFIED] sub_006E4B00 = core::DriveDestroyDirectoryRequest::DriveDestroyDirectoryRequest (0x006E4B00, 54 B)
 // By: RRutherrfordd (Founder) | Flags: /O2 /Ot /Oy /G6 /Gd /GR /EHsc /Zp4
 // ============================================================================
 // Same machine code as sub_006E4AC0 (PC 0x006E4AC0), which was matched first;
@@ -219588,7 +219588,7 @@ Class_006E4B00* Class_006E4B00::sub_006E4B00(int a1, int a2)
 }
 
 // ============================================================================
-// [VERIFIED] sub_006E4B40 (0x006E4B40, 70 B)
+// [VERIFIED] sub_006E4B40 = core::DriveFindFirstRequest::DriveFindFirstRequest (0x006E4B40, 70 B)
 // By: RRutherrfordd (Founder) | Flags: /O2 /Ot /Oy /G6 /Gd /GR /EHsc /Zp4
 // What it does: Constructs a find-first request: the drive-request base, the search's argument and a copy of the name, cut to 256 characters.
 // ============================================================================
@@ -219695,7 +219695,7 @@ core::DriveFindFirstRequest* core::DriveFindFirstRequest::sub_006E4B40(InstanceD
 }
 
 // ============================================================================
-// [VERIFIED] sub_006E4B90 (0x006E4B90, 37 B)
+// [VERIFIED] sub_006E4B90 = core::DriveFindNextRequest::DriveFindNextRequest (0x006E4B90, 37 B)
 // By: RRutherrfordd (Founder) | Flags: /O2 /Ot /Oy /G6 /Gd /GR /EHsc /Zp4
 // ============================================================================
 // Same machine code as sub_002AAA50 (0x002AAA50), which was matched first;
@@ -219731,7 +219731,7 @@ Class_006E4B90* Class_006E4B90::sub_006E4B90(int a1, int a2)
 }
 
 // ============================================================================
-// [VERIFIED] sub_006E4BC0 (0x006E4BC0, 30 B)
+// [VERIFIED] sub_006E4BC0 = core::DriveFindCloseRequest::DriveFindCloseRequest (0x006E4BC0, 30 B)
 // By: RRutherrfordd (Founder) | Flags: /O2 /Ot /Oy /G6 /Gd /GR /EHsc /Zp4
 // ============================================================================
 // Same machine code as sub_002AA990 (0x002AA990), which was matched first;
@@ -219760,7 +219760,7 @@ Class_006E4BC0* Class_006E4BC0::sub_006E4BC0(int a1)
 }
 
 // ============================================================================
-// [VERIFIED] sub_006E4BE0 (0x006E4BE0, 60 B)
+// [VERIFIED] sub_006E4BE0 = core::DriveFileDestroyRequest::DriveFileDestroyRequest (0x006E4BE0, 60 B)
 // By: RRutherrfordd (Founder) | Flags: /O2 /Ot /Oy /G6 /Gd /GR /EHsc /Zp4
 // ============================================================================
 // bin: pc
@@ -219799,7 +219799,7 @@ Class_006E4BE0* Class_006E4BE0::sub_006E4BE0(int a1, int a2)
 }
 
 // ============================================================================
-// [VERIFIED] sub_006E4C20 (0x006E4C20, 30 B)
+// [VERIFIED] sub_006E4C20 = core::DriveCancelRequest::DriveCancelRequest (0x006E4C20, 30 B)
 // By: RRutherrfordd (Founder) | Flags: /O2 /Ot /Oy /G6 /Gd /GR /EHsc /Zp4
 // ============================================================================
 // Same machine code as sub_002AA990 (0x002AA990), which was matched first;
@@ -219828,7 +219828,7 @@ Class_006E4C20* Class_006E4C20::sub_006E4C20(int a1)
 }
 
 // ============================================================================
-// [VERIFIED] sub_006E4C40 (0x006E4C40, 51 B)
+// [VERIFIED] sub_006E4C40 = core::DriveLockRequest::DriveLockRequest (0x006E4C40, 51 B)
 // By: RRutherrfordd (Founder) | Flags: /O2 /Ot /Oy /G6 /Gd /GR /EHsc /Zp4
 // ============================================================================
 // Same machine code as sub_002AAE20 (0x002AAE20), which was matched first;
@@ -222064,7 +222064,7 @@ int ReadCache::sub_006E70F0(Drive* drive, int a1, int a2, int a3, unsigned int p
 }
 
 // ============================================================================
-// [VERIFIED] sub_006E7430 (0x006E7430, 80 B)
+// [VERIFIED] sub_006E7430 = core::Win32Drive::~Win32Drive (0x006E7430, 80 B)
 // By: RRutherrfordd (Founder) | Flags: /O2 /Ot /Oy /G6 /Gd /GR /EHsc /Zp4
 // ============================================================================
 // bin: pc
@@ -222121,7 +222121,7 @@ void Class_006E7430::sub_006E7430()
 }
 
 // ============================================================================
-// [VERIFIED] sub_006E7E20 (0x006E7E20, 107 B)
+// [VERIFIED] sub_006E7E20 = core::DriveThread::~DriveThread (0x006E7E20, 107 B)
 // By: RRutherrfordd (Founder) | Flags: /O2 /Ot /Oy /G6 /Gd /GR /EHsc /Zp4
 // What it does: core::DriveThread's destructor: sets the quit flag, wakes the thread, waits for it and destroys it, closes two semaphores, then restores the base tables.
 // ============================================================================
@@ -223406,7 +223406,7 @@ void Class_006E97D0::sub_006E97D0()
 }
 
 // ============================================================================
-// [VERIFIED] sub_006E9810 (0x006E9810, 5 B)
+// [VERIFIED] sub_006E9810 = content::LoadRequest::~LoadRequest (0x006E9810, 5 B)
 // By: RRutherrfordd (Founder) | Flags: /O2 /Ot /Oy /G6 /Gd /GR /EHsc /Zp4
 // ============================================================================
 // Same machine code as sub_00023D40 (0x00023D40), which was matched first;
@@ -225067,7 +225067,7 @@ bool Class_006EBA00::sub_006EBAC0(const Class_006EBA00 &other) const
 }
 
 // ============================================================================
-// [VERIFIED] sub_006EBBD0 (0x006EBBD0, 15 B)
+// [VERIFIED] sub_006EBBD0 = audio::SeqEventPlayTrack::~SeqEventPlayTrack (0x006EBBD0, 15 B)
 // By: RRutherrfordd (Founder) | Flags: /O2 /Ot /Oy /G6 /Gd /GR /EHsc /Zp4
 // ============================================================================
 // bin: pc
@@ -225375,7 +225375,7 @@ void __cdecl sub_006EC7B0(int a1)
 }
 
 // ============================================================================
-// [VERIFIED] sub_006ECB50 (0x006ECB50, 48 B)
+// [VERIFIED] sub_006ECB50 = om::MetaType<audio::ListenerEffectWin32>::~MetaType (0x006ECB50, 48 B)
 // By: RRutherrfordd (Founder) | Flags: /O2 /Ot /Oy /G6 /Gd /GR /EHsc /Zp4
 // ============================================================================
 // Same machine code as sub_002CEF70 (0x002CEF70), which was matched first;
@@ -225505,7 +225505,7 @@ Class_006ECD80* Class_006ECD80::sub_006ECD80(int a1)
 }
 
 // ============================================================================
-// [VERIFIED] sub_006ED0C0 (0x006ED0C0, 31 B)
+// [VERIFIED] sub_006ED0C0 = audio::ListenerEffectWin32::~ListenerEffectWin32 (0x006ED0C0, 31 B)
 // By: RRutherrfordd (Founder) | Flags: /O2 /Ot /Oy /G6 /Gd /GR /EHsc /Zp4
 // ============================================================================
 // Same machine code as sub_002CF4E0 (0x002CF4E0), which was matched first;
@@ -226034,7 +226034,7 @@ extern "C" void __fastcall sub_006EDDF0(char* self, int edx_unused, int a4, int 
 }
 
 // ============================================================================
-// [VERIFIED] sub_006EDEA0 (0x006EDEA0, 72 B)
+// [VERIFIED] sub_006EDEA0 = om::ContentStream::ContentStream (0x006EDEA0, 72 B)
 // By: NoahBPeterson | Flags: /O2 /Ot /Oy /G6 /Gd /GR /EHsc /Zp4
 // ============================================================================
 // Same machine code as sub_00293E80 (Proto 0x00293E80), which was matched first;
@@ -226754,7 +226754,7 @@ void __cdecl sub_006EE870(int a1)
 }
 
 // ============================================================================
-// [VERIFIED] sub_006EE890 (0x006EE890, 23 B)
+// [VERIFIED] sub_006EE890 = audio::SeqActionClip::~SeqActionClip (0x006EE890, 23 B)
 // By: RRutherrfordd (Founder) | Flags: /O2 /Ot /Oy /G6 /Gd /GR /EHsc /Zp4
 // ============================================================================
 // Same machine code as sub_002CF980 (0x002CF980), which was matched first;
@@ -226771,7 +226771,7 @@ void __cdecl sub_006EE890(int a1, int a2)
 }
 
 // ============================================================================
-// [VERIFIED] sub_006EE900 (0x006EE900, 25 B)
+// [VERIFIED] sub_006EE900 = om::Allocator::Allocator (0x006EE900, 25 B)
 // By: RRutherrfordd (Founder) | Flags: /O2 /Ot /Oy /G6 /Gd /GR /EHsc /Zp4
 // ============================================================================
 // Same machine code as sub_000B7EE0 (0x000B7EE0), which was matched first;
@@ -226941,7 +226941,7 @@ void Class_006EEA00::sub_006EEA00()
 }
 
 // ============================================================================
-// [VERIFIED] sub_006EEB80 (0x006EEB80, 102 B)
+// [VERIFIED] sub_006EEB80 = om::MetaType<audio::Mix>::MetaType (0x006EEB80, 102 B)
 // By: RRutherrfordd (Founder) | Flags: /O2 /Ot /Oy /G6 /Gd /GR /EHsc /Zp4
 // ============================================================================
 // Same machine code as sub_00065340 (0x00065340), which was matched first;
@@ -226986,7 +226986,7 @@ Class_006EEB80* Class_006EEB80::sub_006EEB80(int a1, int a2, int a3, int a4)
 }
 
 // ============================================================================
-// [VERIFIED] sub_006EEC40 (0x006EEC40, 102 B)
+// [VERIFIED] sub_006EEC40 = om::MetaType<audio::Clip>::MetaType (0x006EEC40, 102 B)
 // By: RRutherrfordd (Founder) | Flags: /O2 /Ot /Oy /G6 /Gd /GR /EHsc /Zp4
 // ============================================================================
 // Same machine code as sub_00065340 (0x00065340), which was matched first;
@@ -227031,7 +227031,7 @@ Class_006EEC40* Class_006EEC40::sub_006EEC40(int a1, int a2, int a3, int a4)
 }
 
 // ============================================================================
-// [VERIFIED] sub_006EED70 (0x006EED70, 102 B)
+// [VERIFIED] sub_006EED70 = om::MetaType<audio::Sequence>::MetaType (0x006EED70, 102 B)
 // By: RRutherrfordd (Founder) | Flags: /O2 /Ot /Oy /G6 /Gd /GR /EHsc /Zp4
 // ============================================================================
 // Same machine code as sub_00065340 (0x00065340), which was matched first;
@@ -227549,7 +227549,7 @@ int __cdecl sub_006EFF60(int a1)
 }
 
 // ============================================================================
-// [VERIFIED] sub_006F04F0 (0x006F04F0, 102 B)
+// [VERIFIED] sub_006F04F0 = om::MetaType<audio::LayerTemplate>::MetaType (0x006F04F0, 102 B)
 // By: RRutherrfordd (Founder) | Flags: /O2 /Ot /Oy /G6 /Gd /GR /EHsc /Zp4
 // ============================================================================
 // Same machine code as sub_00065340 (0x00065340), which was matched first;
@@ -228360,7 +228360,7 @@ int Class_006F2C70::sub_006F2C70()
 }
 
 // ============================================================================
-// [VERIFIED] sub_006F2F00 (0x006F2F00, 33 B)
+// [VERIFIED] sub_006F2F00 = audio::Clip::~Clip (0x006F2F00, 33 B)
 // By: RRutherrfordd (Founder) | Flags: /O2 /Ot /Oy /G6 /Gd /GR /EHsc /Zp4
 // ============================================================================
 // Same machine code as sub_002D5430 (0x002D5430), which was matched first;
@@ -228547,7 +228547,7 @@ void __cdecl sub_006F4CF0(void)
 }
 
 // ============================================================================
-// [VERIFIED] sub_006F4F10 (0x006F4F10, 73 B)
+// [VERIFIED] sub_006F4F10 = audio::OggVorbisStream::OggVorbisStream (0x006F4F10, 73 B)
 // By: RRutherrfordd (Founder) | Flags: /O2 /Ot /Oy /G6 /Gd /GR /EHsc /Zp4
 // ============================================================================
 // bin: pc
@@ -228673,7 +228673,7 @@ int __cdecl sub_006F5000(int a1)
 }
 
 // ============================================================================
-// [VERIFIED] sub_006F5730 (0x006F5730, 7 B)
+// [VERIFIED] sub_006F5730 = audio::SeqEventClip::~SeqEventClip (0x006F5730, 7 B)
 // By: RRutherrfordd (Founder) | Flags: /O2 /Ot /Oy /G6 /Gd /GR /EHsc /Zp4
 // ============================================================================
 // Same machine code as sub_000732F0 (0x000732F0), which was matched first;
@@ -228723,7 +228723,7 @@ int Class_006F57A0::sub_006F57A0(int a1, int a2)
 }
 
 // ============================================================================
-// [VERIFIED] sub_006F5850 (0x006F5850, 9 B)
+// [VERIFIED] sub_006F5850 = audio::SeqEvent::SeqEvent (0x006F5850, 9 B)
 // By: RRutherrfordd (Founder) | Flags: /O2 /Ot /Oy /G6 /Gd /GR /EHsc /Zp4
 // ============================================================================
 // Same machine code as sub_00087E60 (0x00087E60), which was matched first;
@@ -229174,7 +229174,7 @@ void Class_006F6100::sub_006F6100()
 }
 
 // ============================================================================
-// [VERIFIED] sub_006F6740 (0x006F6740, 102 B)
+// [VERIFIED] sub_006F6740 = om::MetaType<audio::ListenerEffectWin32>::MetaType (0x006F6740, 102 B)
 // By: RRutherrfordd (Founder) | Flags: /O2 /Ot /Oy /G6 /Gd /GR /EHsc /Zp4
 // ============================================================================
 // Same machine code as sub_00065340 (0x00065340), which was matched first;
@@ -230113,7 +230113,7 @@ void __cdecl sub_006FA9F0(void)
 }
 
 // ============================================================================
-// [VERIFIED] sub_006FAA70 (0x006FAA70, 34 B)
+// [VERIFIED] sub_006FAA70 = audio::SeqEventLogicRepeat::SeqEventLogicRepeat (0x006FAA70, 34 B)
 // By: RRutherrfordd (Founder) | Flags: /O2 /Ot /Oy /G6 /Gd /GR /EHsc /Zp4
 // ============================================================================
 // Same machine code as sub_002DCE80 (0x002DCE80), which was matched first;
@@ -231064,7 +231064,7 @@ L_33:
 }
 
 // ============================================================================
-// [VERIFIED] sub_00700EE0 (0x00700EE0, 5 B)
+// [VERIFIED] sub_00700EE0 = audio::SeqEventWaitBeat::~SeqEventWaitBeat (0x00700EE0, 5 B)
 // By: RRutherrfordd (Founder) | Flags: /O2 /Ot /Oy /G6 /Gd /GR /EHsc /Zp4
 // ============================================================================
 // Same machine code as sub_00023D40 (0x00023D40), which was matched first;

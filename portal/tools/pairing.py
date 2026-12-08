@@ -46,7 +46,10 @@ ROOT = Path(__file__).resolve().parents[2]
 FILES = {"xb": "default.xbe", "proto": "game.xbe", "pc": "Scarface.exe"}
 LISTS = {"xb": "Original_Binary_Order_Xbox.cpp", "proto": "Original_Binary_Order_Proto.cpp",
          "pc": "Original_Binary_Order_PC_1002.cpp"}             # the project's own lists of every function
-LISTED = re.compile(r"^// \[(\w+)\] (?:0x([0-9A-Fa-f]{8}) \S+ \((\d+) B\)|\S+ \(0x([0-9A-Fa-f]{8}), (\d+) B\))", re.M)
+# "// [TODO] 0x00401000 sub_00401000 (5 B)" or "// [VERIFIED] sub_0040F340 = Class::Class (0x0040F340, 79 B)": a
+# verified function's line carries its name from reports/names.json after " = ", and a name can hold spaces
+# ("unsigned short"), so the part before the brackets is taken as a whole
+LISTED = re.compile(r"^// \[(\w+)\] (?:0x([0-9A-Fa-f]{8}) [^\n]*? \((\d+) B\)|[^\n]*? \(0x([0-9A-Fa-f]{8}), (\d+) B\))$", re.M)
 SMALL = 0x10000                      # numbers below this are kept in a shape; larger ones may be addresses
 SHORTEST = 6                         # functions this small (bytes) pair only by their calls
 LONGEST = 0x4000
