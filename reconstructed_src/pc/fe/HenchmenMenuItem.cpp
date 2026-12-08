@@ -1,13 +1,59 @@
 // ============================================================================
-// SCARFACE: THE WORLD IS YOURS — Retail PC Scarface.exe v1.00.2, fe/HenchmenMenuItem.cpp (1 verified)
+// SCARFACE: THE WORLD IS YOURS — Retail PC Scarface.exe v1.00.2, fe/HenchmenMenuItem.cpp (2 verified)
 // GENERATED from reports/verified_registry.json by portal/tools/registry_outputs.py. Do not edit.
-// PROGRESS: 1 of 4 functions matched (25.00%). NOT COMPLETE YET.
-// The 3 still to do are listed in their place in Original_Binary_Order_PC_1002.cpp as "// [TODO] address name (size)"
+// PROGRESS: 2 of 4 functions matched (50.00%). NOT COMPLETE YET.
+// The 2 still to do are listed in their place in Original_Binary_Order_PC_1002.cpp as "// [TODO] address name (size)"
 // lines, so you can see what is missing and where; matched ones are the C++ itself.
 // Every [VERIFIED] block compiled byte-for-byte with Microsoft (R) 32-bit C/C++ Optimizing Compiler Version 13.10.3052 for 80x86.
 // Blocks marked 'excerpt' are cut from the named source file and are built from that file;
 // every other block compiles on its own. The file as a whole is not one translation unit.
 // ============================================================================
+
+// ============================================================================
+// [VERIFIED] BusinessHUD::HenchmenMenuItem::vfunc_02 (0x005B2250, 83 B)
+// By: dnb4ever | Flags: /O2 /Ot /Oy /G7 /Gd /GR /EHsc /Zp4
+// What it does: Notifies three attached elements, then sends a fixed update and follow-up to a sub-object.
+// ============================================================================
+// bin: pc
+// va: 0x005B2250
+// what: Notifies three attached elements, then sends a fixed update and follow-up to a sub-object.
+// tool: claude-haiku
+#define P(n) virtual void f##n();
+#define R(b) P(b##0) P(b##1) P(b##2) P(b##3) P(b##4) P(b##5) P(b##6) P(b##7) P(b##8) P(b##9)
+
+struct Elem {
+    R(a) R(b) P(c0) P(c1) P(c2) P(c3) P(c4) P(c5) P(c6) P(c7) P(c8)
+    virtual void f29(int);
+};
+
+struct Sub {
+    virtual void g0();
+    virtual void g1();
+    virtual void g2(int);
+    void sub_005DB220(int, int, int, int);
+};
+
+extern "C" int DAT_00753b34;
+extern "C" int DAT_00753b38;
+extern "C" int DAT_00753b3c;
+
+struct Self {
+    char pad00[0xc];
+    Sub m0c;
+    char pad10[0x34 - 0x0c - sizeof(Sub)];
+    Elem* m34[3];
+};
+
+extern "C" void __fastcall sub_005B2250(Self* self, int unused)
+{
+    for (int i = 0; i < 3; i++) {
+        if (self->m34[i]) {
+            self->m34[i]->f29(0x4b);
+        }
+    }
+    self->m0c.sub_005DB220(DAT_00753b34, DAT_00753b38, DAT_00753b3c, 0);
+    self->m0c.g2(1);
+}
 
 // ============================================================================
 // [VERIFIED] BusinessHUD::HenchmenMenuItem::vfunc_00 (0x005B4470, 30 B)

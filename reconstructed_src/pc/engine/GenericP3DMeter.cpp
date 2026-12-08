@@ -1,8 +1,8 @@
 // ============================================================================
-// SCARFACE: THE WORLD IS YOURS — Retail PC Scarface.exe v1.00.2, engine/GenericP3DMeter.cpp (5 verified)
+// SCARFACE: THE WORLD IS YOURS — Retail PC Scarface.exe v1.00.2, engine/GenericP3DMeter.cpp (6 verified)
 // GENERATED from reports/verified_registry.json by portal/tools/registry_outputs.py. Do not edit.
-// PROGRESS: 5 of 8 functions matched (62.50%). NOT COMPLETE YET.
-// The 3 still to do are listed in their place in Original_Binary_Order_PC_1002.cpp as "// [TODO] address name (size)"
+// PROGRESS: 6 of 8 functions matched (75.00%). NOT COMPLETE YET.
+// The 2 still to do are listed in their place in Original_Binary_Order_PC_1002.cpp as "// [TODO] address name (size)"
 // lines, so you can see what is missing and where; matched ones are the C++ itself.
 // Every [VERIFIED] block compiled byte-for-byte with Microsoft (R) 32-bit C/C++ Optimizing Compiler Version 13.10.3052 for 80x86.
 // Blocks marked 'excerpt' are cut from the named source file and are built from that file;
@@ -249,5 +249,46 @@ GenericP3DMeter* GenericP3DMeter::vfunc_00(int a1)
         sub_0043CE70((int)this);
     }
     return this;
+}
+
+// ============================================================================
+// [VERIFIED] GenericP3DMeter::vfunc_06 (0x005A2900, 119 B)
+// By: dnb4ever | Flags: /O2 /Ot /Oy /G6 /Gd /GR /EHsc /Zp4
+// What it does: Advances an animation timer and reports the current interpolated value, resetting when the cycle ends.
+// ============================================================================
+// bin: pc
+// va: 0x005A2900
+// what: Advances an animation timer and reports the current interpolated value, resetting when the cycle ends.
+// tool: claude-haiku
+extern "C" float DAT_007D3F4C;
+extern "C" float DAT_0072F994;
+
+class Obj_X {
+public:
+    char pad_0[4];
+    float f_4;
+    char pad_8[0x10];
+    float f_18;
+    float f_1c;
+    char b_20;
+    void sub_005A2420(float v);
+    void sub_005A2900(float* s);
+};
+
+void Obj_X::sub_005A2900(float* s)
+{
+    float t = s[2] + this->f_1c;
+    this->f_1c = t;
+    if (!(t >= DAT_007D3F4C)) goto L_34;
+    this->f_4 = this->f_4 + this->f_18;
+    this->f_1c = 0;
+    this->f_18 = 0;
+L_34:
+    if (this->f_18 == DAT_0072F994) {
+        this->sub_005A2420(this->f_4);
+        this->b_20 = 0;
+        return;
+    }
+    this->sub_005A2420(this->f_1c / DAT_007D3F4C * this->f_18 + this->f_4);
 }
 

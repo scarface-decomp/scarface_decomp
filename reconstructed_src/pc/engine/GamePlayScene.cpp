@@ -1,9 +1,7 @@
 // ============================================================================
-// SCARFACE: THE WORLD IS YOURS — Retail PC Scarface.exe v1.00.2, engine/GamePlayScene.cpp (4 verified)
+// SCARFACE: THE WORLD IS YOURS — Retail PC Scarface.exe v1.00.2, engine/GamePlayScene.cpp (6 verified)
 // GENERATED from reports/verified_registry.json by portal/tools/registry_outputs.py. Do not edit.
-// PROGRESS: 4 of 6 functions matched (66.67%). NOT COMPLETE YET.
-// The 2 still to do are listed in their place in Original_Binary_Order_PC_1002.cpp as "// [TODO] address name (size)"
-// lines, so you can see what is missing and where; matched ones are the C++ itself.
+// PROGRESS: COMPLETE. All 6 functions are matched.
 // Every [VERIFIED] block compiled byte-for-byte with Microsoft (R) 32-bit C/C++ Optimizing Compiler Version 13.10.3052 for 80x86.
 // Blocks marked 'excerpt' are cut from the named source file and are built from that file;
 // every other block compiles on its own. The file as a whole is not one translation unit.
@@ -180,6 +178,76 @@ L_6B:
     ;
 }
 
+}
+
+// ============================================================================
+// [VERIFIED] renderer::GamePlayScene::vfunc_01 (0x00468CC0, 65 B)
+// By: dnb4ever | Flags: /O2 /Ot /Oy /G7 /Gd /GR /EHsc /Zp4
+// What it does: Handles a window message by forwarding it and then reacting to the object's state value.
+// ============================================================================
+// bin: pc
+// va: 0x00468CC0
+// what: Handles a window message by forwarding it and then reacting to the object's state value.
+// tool: claude-haiku
+extern "C" void __stdcall sub_00468AC0(int a);
+
+struct G_00468CC0 {
+  void sub_00467950(int a, bool b);
+};
+
+extern int DAT_008111d0;
+
+class Obj_00468CC0 {
+public:
+  char pad00[0x54];
+  int m54;
+  char pad58[0x2c];
+  bool m84;
+  char pad85[3];
+  bool m88;
+  void sub_00475760();
+};
+
+extern "C" void __stdcall sub_00468CC0(int a1) {
+  sub_00468AC0(a1);
+  Obj_00468CC0* o = (Obj_00468CC0*)a1;
+  if (o->m54 == 0x100) {
+    if (o->m84) {
+      o->sub_00475760();
+    }
+  }
+  if (o->m54 == 1) {
+    ((G_00468CC0*)DAT_008111d0)->sub_00467950(a1, o->m88);
+  }
+}
+
+// ============================================================================
+// [VERIFIED] renderer::GamePlayScene::vfunc_02 (0x00468D10, 66 B)
+// By: dnb4ever | Flags: /O2 /Ot /Oy /G7 /Gd /GR /EHsc /Zp4
+// What it does: Handles a message by forwarding it, then reacting to the object's state and flag.
+// ============================================================================
+// bin: pc
+// va: 0x00468D10
+// what: Handles a message by forwarding it, then reacting to the object's state and flag.
+// tool: claude-haiku
+extern "C" int DAT_008111D0;
+extern "C" void __stdcall sub_00468B20(int);
+
+struct Obj { void sub_00475820() throw(...); };
+struct Mgr { void sub_00467950(int x, bool y) throw(...); };
+
+extern "C" void __stdcall sub_00468D10(int a1)
+{
+    sub_00468B20(a1);
+    if (*(int*)(a1 + 84) == 256) {
+        if (*(bool*)(a1 + 132) == 0) {
+        } else {
+            ((Obj*)a1)->sub_00475820();
+        }
+    }
+    if (*(int*)(a1 + 84) == 1) {
+        ((Mgr*)DAT_008111D0)->sub_00467950(0, *(bool*)(a1 + 136));
+    }
 }
 
 // ============================================================================

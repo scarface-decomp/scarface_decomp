@@ -1,13 +1,38 @@
 // ============================================================================
-// SCARFACE: THE WORLD IS YOURS — Retail PC Scarface.exe v1.00.2, engine/AITask_AvoidIncomingCar.cpp (4 verified)
+// SCARFACE: THE WORLD IS YOURS — Retail PC Scarface.exe v1.00.2, engine/AITask_AvoidIncomingCar.cpp (5 verified)
 // GENERATED from reports/verified_registry.json by portal/tools/registry_outputs.py. Do not edit.
-// PROGRESS: 4 of 11 functions matched (36.36%). NOT COMPLETE YET.
-// The 7 still to do are listed in their place in Original_Binary_Order_PC_1002.cpp as "// [TODO] address name (size)"
+// PROGRESS: 5 of 11 functions matched (45.45%). NOT COMPLETE YET.
+// The 6 still to do are listed in their place in Original_Binary_Order_PC_1002.cpp as "// [TODO] address name (size)"
 // lines, so you can see what is missing and where; matched ones are the C++ itself.
 // Every [VERIFIED] block compiled byte-for-byte with Microsoft (R) 32-bit C/C++ Optimizing Compiler Version 13.10.3052 for 80x86.
 // Blocks marked 'excerpt' are cut from the named source file and are built from that file;
 // every other block compiles on its own. The file as a whole is not one translation unit.
 // ============================================================================
+
+// ============================================================================
+// [VERIFIED] AITask_AvoidIncomingCar::vfunc_50 (0x0052ECD0, 25 B)
+// By: dnb4ever | Flags: /O2 /Ot /Oy /G6 /Gd /GR /EHsc /Zp4
+// What it does: Passes the address of an internal field to a routine.
+// ============================================================================
+// bin: pc
+// va: 0x0052ECD0
+// what: Passes the address of an internal field to a routine.
+// tool: claude-haiku
+extern "C" void __cdecl sub_00511EE0(int);
+
+class Class_0052ECD0
+{
+public:
+    void sub_0052ECD0();
+    char m_pad00[0x6C];
+    int m_Field6C; // +0x6C
+};
+
+void Class_0052ECD0::sub_0052ECD0()
+{
+    int p = this ? (int)&m_Field6C : 0;
+    sub_00511EE0(p);
+}
 
 // ============================================================================
 // [VERIFIED] AITask_AvoidIncomingCar::vfunc_47 (0x0052ECF0, 101 B)

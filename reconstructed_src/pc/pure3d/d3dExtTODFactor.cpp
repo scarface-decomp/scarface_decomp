@@ -1,9 +1,7 @@
 // ============================================================================
-// SCARFACE: THE WORLD IS YOURS — Retail PC Scarface.exe v1.00.2, pure3d/d3dExtTODFactor.cpp (16 verified)
+// SCARFACE: THE WORLD IS YOURS — Retail PC Scarface.exe v1.00.2, pure3d/d3dExtTODFactor.cpp (17 verified)
 // GENERATED from reports/verified_registry.json by portal/tools/registry_outputs.py. Do not edit.
-// PROGRESS: 16 of 17 functions matched (94.12%). NOT COMPLETE YET.
-// The 1 still to do are listed in their place in Original_Binary_Order_PC_1002.cpp as "// [TODO] address name (size)"
-// lines, so you can see what is missing and where; matched ones are the C++ itself.
+// PROGRESS: COMPLETE. All 17 functions are matched.
 // Every [VERIFIED] block compiled byte-for-byte with Microsoft (R) 32-bit C/C++ Optimizing Compiler Version 13.10.3052 for 80x86.
 // Blocks marked 'excerpt' are cut from the named source file and are built from that file;
 // every other block compiles on its own. The file as a whole is not one translation unit.
@@ -298,6 +296,38 @@ int d3dExtTODFactor::vfunc_06(int a1)
     return a1;
 }
 
+}
+
+// ============================================================================
+// [VERIFIED] pure3d::d3dExtTODFactor::vfunc_09 (0x006499E0, 94 B)
+// By: dnb4ever | Flags: /O2 /Ot /Oy /G6 /Gd /GR /EHsc /Zp4
+// What it does: Splits a packed 8-8-8 colour into normalized red, green and blue values stored in three global floats.
+// ============================================================================
+// bin: pc
+// va: 0x006499E0
+// what: Splits a packed 8-8-8 colour into normalized red, green and blue values stored in three global floats.
+// tool: x86-msvc71-r001 (fine-tuned local model)
+// verify: python portal/verify.py reports/to_submit/pc_006499E0.cpp --va 0x006499E0 --bin pc --match 'sub_006499E0'
+// bin: pc
+// va: 0x006499E0
+// what: Splits a packed 8-8-8 colour into its three 0..1 channels (red, green, blue) and stores them.
+// how: twin
+// unit: byte twin of xb 0x00260850 (xb_00260850): its verified C++ with the addresses renamed (portal/scripts/port_twins.py)
+// tool: Claude Fable 5.2 (from the bytes) (the xb match), carried over by port_twins.py
+
+extern "C" const float DAT_007359B0;   // 1/255
+extern "C" float DAT_007EC4A4;
+extern "C" float DAT_007EC4A8;
+extern "C" float DAT_007EC4AC;
+
+void __stdcall sub_006499E0(unsigned int colour)
+{
+    int red = (colour >> 16) & 0xFF;
+    int green = (colour >> 8) & 0xFF;
+    int blue = colour & 0xFF;
+    DAT_007EC4A4 = ((float)red) * DAT_007359B0;
+    DAT_007EC4A8 = ((float)green) * DAT_007359B0;
+    DAT_007EC4AC = ((float)blue) * DAT_007359B0;
 }
 
 // ============================================================================

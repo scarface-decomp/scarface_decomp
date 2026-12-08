@@ -1,8 +1,8 @@
 // ============================================================================
-// SCARFACE: THE WORLD IS YOURS — Retail PC Scarface.exe v1.00.2, fe/HUDTrackable.cpp (7 verified)
+// SCARFACE: THE WORLD IS YOURS — Retail PC Scarface.exe v1.00.2, fe/HUDTrackable.cpp (8 verified)
 // GENERATED from reports/verified_registry.json by portal/tools/registry_outputs.py. Do not edit.
-// PROGRESS: 7 of 11 functions matched (63.64%). NOT COMPLETE YET.
-// The 4 still to do are listed in their place in Original_Binary_Order_PC_1002.cpp as "// [TODO] address name (size)"
+// PROGRESS: 8 of 11 functions matched (72.73%). NOT COMPLETE YET.
+// The 3 still to do are listed in their place in Original_Binary_Order_PC_1002.cpp as "// [TODO] address name (size)"
 // lines, so you can see what is missing and where; matched ones are the C++ itself.
 // Every [VERIFIED] block compiled byte-for-byte with Microsoft (R) 32-bit C/C++ Optimizing Compiler Version 13.10.3052 for 80x86.
 // Blocks marked 'excerpt' are cut from the named source file and are built from that file;
@@ -138,6 +138,38 @@ void HUDTrackable::vfunc_04(int a1)
     vfunc_59(m_Field98);
     vfunc_60();
     m_Field84->vfunc_07(m_Field78, (int)(&m_Field6C), (int)(&m_Field70));
+}
+
+// ============================================================================
+// [VERIFIED] HUDTrackable::vfunc_60 (0x005CF5C0, 40 B)
+// By: dnb4ever | Flags: /O2 /Ot /Oy /G6 /Gd /GR /EHsc /Zp4
+// What it does: Copies a fixed 4-byte value into two fields of this object.
+// ============================================================================
+// bin: pc
+// va: 0x005CF5C0
+// what: Copies a fixed 4-byte value into two fields of this object.
+// tool: x86-msvc71-r001 (fine-tuned local model)
+// Same machine code as sub_001A5440 (0x001A5440), which was matched first;
+// its addresses and names were swapped for this function's.
+// sub_005CF5C0 (0x005CF5C0, 40 bytes)
+// Starter code written from the disassembly. Names and types are guesses; rename and
+// retype them as you work it out. Calls and globals already use their real addresses.
+
+extern "C" char DAT_0072FC64[];
+extern "C" void __cdecl sub_006DE9B0(int, int, int);
+
+class Class_005CF5C0
+{
+public:
+    void sub_005CF5C0();
+    char m_pad00[0x6C];
+    int m_Field6C; // +0x6C
+};
+
+void Class_005CF5C0::sub_005CF5C0()
+{
+    sub_006DE9B0((int)(&m_Field6C), (int)DAT_0072FC64, 4);
+    sub_006DE9B0((int)this + 112, (int)DAT_0072FC64, 4);
 }
 
 // ============================================================================

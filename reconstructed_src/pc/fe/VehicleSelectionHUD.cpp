@@ -1,13 +1,52 @@
 // ============================================================================
-// SCARFACE: THE WORLD IS YOURS — Retail PC Scarface.exe v1.00.2, fe/VehicleSelectionHUD.cpp (3 verified)
+// SCARFACE: THE WORLD IS YOURS — Retail PC Scarface.exe v1.00.2, fe/VehicleSelectionHUD.cpp (9 verified)
 // GENERATED from reports/verified_registry.json by portal/tools/registry_outputs.py. Do not edit.
-// PROGRESS: 3 of 11 functions matched (27.27%). NOT COMPLETE YET.
-// The 8 still to do are listed in their place in Original_Binary_Order_PC_1002.cpp as "// [TODO] address name (size)"
+// PROGRESS: 9 of 11 functions matched (81.82%). NOT COMPLETE YET.
+// The 2 still to do are listed in their place in Original_Binary_Order_PC_1002.cpp as "// [TODO] address name (size)"
 // lines, so you can see what is missing and where; matched ones are the C++ itself.
 // Every [VERIFIED] block compiled byte-for-byte with Microsoft (R) 32-bit C/C++ Optimizing Compiler Version 13.10.3052 for 80x86.
 // Blocks marked 'excerpt' are cut from the named source file and are built from that file;
 // every other block compiles on its own. The file as a whole is not one translation unit.
 // ============================================================================
+
+// ============================================================================
+// [VERIFIED] VehicleSelectionHUD::vfunc_47 (0x005B1700, 56 B)
+// By: dnb4ever | Flags: /O2 /Ot /Oy /G7 /Gd /GR /EHsc /Zp4
+// What it does: Runs a follow-up routine with two stored values when a flag is set and both values are non-negative.
+// ============================================================================
+// bin: pc
+// va: 0x005B1700
+// what: Runs a follow-up routine with two stored values when a flag is set and both values are non-negative.
+// tool: claude-haiku
+// sub_005B1700 (56 bytes): thiscall, no args.
+extern "C" char DAT_00750040[];
+extern "C" void __cdecl sub_00491A70(int, int, int);
+
+class Class_005B1700
+{
+public:
+    void sub_005B1700();
+    void sub_005A3C00();
+    char m_pad00[0x9D];
+    bool m_Field9D;
+    char m_pad9E[0xAE];
+    int m_Field14C;
+    int m_Field150;
+};
+
+void Class_005B1700::sub_005B1700()
+{
+    sub_005A3C00();
+    if (m_Field9D) {
+        int a = m_Field14C;
+        if (a > -1) {
+            int b = m_Field150;
+            if (b > -1) {
+                sub_00491A70((int)DAT_00750040, a, b);
+            }
+        }
+    }
+}
 
 // ============================================================================
 // [VERIFIED] VehicleSelectionHUD::vfunc_45 (0x005B3DD0, 223 B)
@@ -143,6 +182,263 @@ bool VehicleSelectionHUD::vfunc_45(int a1)
     ((Object*)r_esi)->sub_004310C0(151, r_ebx, r_ebx);
     sub_004922D0((int)DAT_00750A68, r_ebx, r_ebx, r_ebx, -1);
     return false;
+}
+
+// ============================================================================
+// [VERIFIED] VehicleSelectionHUD::vfunc_01 (0x005B3F10, 96 B)
+// By: dnb4ever | Flags: /O2 /Ot /Oy /G7 /Gd /GR /EHsc /Zp4
+// What it does: Probably advances this object's state and progress when its checks pass, playing its effect and notifying the owner.
+// ============================================================================
+// bin: pc
+// va: 0x005B3F10
+// what: Probably advances this object's state and progress when its checks pass, playing its effect and notifying the owner.
+// tool: model not recorded
+extern "C" char DAT_0074fda4[];
+
+struct Unk_005B3F10_4 {
+    bool sub_0043AED0();
+    void sub_0043BB20(int, int);
+};
+
+struct Unk_005B3F10_3 {
+    void sub_005C4D90(int);
+};
+
+struct Unk_005B3F10_2 {
+    virtual void vfunc_00();
+    virtual void vfunc_01();
+    virtual void vfunc_02();
+    virtual void vfunc_03(int, int);
+    int sub_005DBF70();
+    char pad_04[0x24];  /* off 0x4 */
+    int unk28;          /* off 0x28 */
+    char pad_2C[0xc];   /* off 0x2C */
+    volatile int unk38; /* off 0x38 */
+};
+
+struct Unk_005B3F10 {
+    char pad_00[0x4];  /* off 0x0 */
+    void *field_04;    /* off 0x4 */
+    char pad_08[0x14]; /* off 0x8 */
+    int field_1C;      /* off 0x1C */
+};
+
+/* The 0x68-byte object that ends right before self. Its field at 0x5C
+   is the pointer at self - 0xC. */
+struct Unk_005B3F10_prev {
+    char pad_00[0x5C]; /* off 0x0 */
+    void *field_5C;    /* off 0x5C */
+    char pad_60[0x8];  /* off 0x60 */
+    void sub_005B1A50();
+};
+
+extern "C" void __fastcall sub_005B3F10(void *self, int unused) {
+    Unk_005B3F10 *obj = (Unk_005B3F10 *)self;
+    Unk_005B3F10_2 *big = (Unk_005B3F10_2 *)obj->field_04;
+    if (big == 0)
+        return;
+    if (big->sub_005DBF70() == 0)
+        return;
+    if (!((Unk_005B3F10_4 *)(&((Unk_005B3F10_prev *)self)[-1])->field_5C)->sub_0043AED0())
+        return;
+    ((Unk_005B3F10_4 *)(&((Unk_005B3F10_prev *)self)[-1])->field_5C)->sub_0043BB20(0xff, 0xf);
+    ((Unk_005B3F10_2 *)obj->field_04)->vfunc_03(0, (int)DAT_0074fda4);
+    Unk_005B3F10_2 *b3 = (Unk_005B3F10_2 *)obj->field_04;
+    obj->field_1C = b3->unk38;
+    ((Unk_005B3F10_3 *)&obj->pad_08)->sub_005C4D90(b3->unk38 + b3->unk28);
+    (&((Unk_005B3F10_prev *)self)[-1])->sub_005B1A50();
+}
+
+// ============================================================================
+// [VERIFIED] VehicleSelectionHUD::vfunc_29 (0x005CFFD0, 93 B)
+// By: dnb4ever | Flags: /O2 /Ot /Oy /G6 /Gd /GR /EHsc /Zp4
+// What it does: Looks up five stored game values at startup and keeps them in fields.
+// ============================================================================
+// bin: pc
+// va: 0x005CFFD0
+// what: Looks up five stored game values at startup and keeps them in fields.
+// tool: x86-msvc71-r001 (fine-tuned local model)
+// Same machine code as sub_001A29A0 (0x001A29A0), which was matched first;
+// its addresses and names were swapped for this function's.
+// sub_005CFFD0 (0x005CFFD0, 93 bytes)
+// Starter code written from the disassembly. Names and types are guesses; rename and
+// retype them as you work it out. Calls and globals already use their real addresses.
+
+extern "C" char DAT_00755708[];
+extern "C" char DAT_00755724[];
+extern "C" char DAT_00755744[];
+extern "C" char DAT_00755764[];
+extern "C" char DAT_00755774[];
+extern "C" int __cdecl sub_00438F20(int);
+extern "C" void __cdecl sub_005A3870(void);
+
+class Class_005CFFD0
+{
+public:
+    void sub_005CFFD0();
+    char m_pad00[0x120];
+    int m_Field120; // +0x120
+    int m_Field124; // +0x124
+    char m_pad128[0x4];
+    int m_Field12C; // +0x12C
+    int m_Field130; // +0x130
+    int m_Field134; // +0x134
+};
+
+void Class_005CFFD0::sub_005CFFD0()
+{
+    sub_005A3870();
+    m_Field120 = sub_00438F20((int)DAT_00755774);
+    m_Field124 = sub_00438F20((int)DAT_00755764);
+    m_Field12C = sub_00438F20((int)DAT_00755744);
+    m_Field130 = sub_00438F20((int)DAT_00755724);
+    m_Field134 = sub_00438F20((int)DAT_00755708);
+}
+
+// ============================================================================
+// [VERIFIED] VehicleSelectionHUD::vfunc_54 (0x005D0030, 123 B)
+// By: dnb4ever | Flags: /O2 /Ot /Oy /G7 /Gd /GR /EHsc /Zp4
+// What it does: Runs the base update, then notifies linked objects, including five array entries, when enabled.
+// ============================================================================
+// bin: pc
+// va: 0x005D0030
+// what: Runs the base update, then notifies linked objects, including five array entries, when enabled.
+// tool: claude-haiku
+class Base_005A3990 { public: void sub_005A3990(int a); };
+class VA_005D0030 { public: virtual void v0(); virtual void v1(int a); };
+class VB_005D0030 { public: virtual void v0(); virtual void v1(int a, int b); };
+class VC_005D0030 { public: virtual void v0(); virtual void v1(int a); virtual void v2(); virtual void v3(); virtual void v4(); virtual void v5(); virtual void v6(int a); };
+
+class Obj_005D0030 {
+public:
+    char pad00[0x60];
+    unsigned char m_Field60;
+    char pad61[0x0b];
+    int m_Field6C;
+    char pad70[0x28];
+    int m_Field98;
+    char pad9c[0x8c];
+    int m_Field128;
+    char pad12c[0x0c];
+    int m_Field138[5];
+    void sub_005D0030(int a1);
+};
+
+void Obj_005D0030::sub_005D0030(int a1) {
+    ((Base_005A3990*)this)->sub_005A3990(a1);
+    if (m_Field60 & 1) {
+        if (m_Field6C) ((VA_005D0030*)m_Field6C)->v1(a1);
+        if (m_Field98) ((VB_005D0030*)m_Field98)->v1(a1, 0);
+        if (m_Field128) ((VA_005D0030*)m_Field128)->v1(a1);
+        for (int i = 0; i < 5; i++)
+            if (m_Field138[i]) ((VC_005D0030*)m_Field138[i])->v6(a1);
+    }
+}
+
+// ============================================================================
+// [VERIFIED] VehicleSelectionHUD::vfunc_35 (0x005D00B0, 107 B)
+// By: dnb4ever | Flags: /O2 /Ot /Oy /G6 /Gd /GR /EHsc /Zp4
+// What it does: Creates a fixed-type helper object and starts or stops it based on the flag, after a base check.
+// ============================================================================
+// bin: pc
+// va: 0x005D00B0
+// what: Creates a fixed-type helper object and starts or stops it based on the flag, after a base check.
+// tool: claude-haiku
+extern "C" void sub_00430570();
+
+struct Obj2 {
+  void sub_00430920();
+  void sub_004309D0();
+};
+
+struct Obj {
+  bool sub_005A3AF0(int a, int b, int c);
+  bool sub_005D00B0(int a1, int a2, int a3);
+};
+
+bool Obj::sub_005D00B0(int a1, int a2, int a3) {
+  if (this->sub_005A3AF0(a1, 0, 0)) {
+    return true;
+  }
+  if ((unsigned char)a1 != 0) {
+    char* x = (this != 0) ? ((char*)this + 0x64) : 0;
+    Obj2* r = (Obj2*)((int (__stdcall*)(int, int, int))sub_00430570)(0xcc, (int)x, 0);
+    r->sub_00430920();
+    return false;
+  }
+  char* x = (this != 0) ? ((char*)this + 0x64) : 0;
+  Obj2* r = (Obj2*)((int (__stdcall*)(int, int))sub_00430570)(0xcc, (int)x);
+  r->sub_004309D0();
+  return false;
+}
+
+// ============================================================================
+// [VERIFIED] VehicleSelectionHUD::vfunc_00 (0x005D0120, 59 B)
+// By: dnb4ever | Flags: /O2 /Ot /Oy /G7 /Gd /GR /EHsc /Zp4
+// What it does: On message 204, sets a flag from a count and notifies the owning object.
+// ============================================================================
+// bin: pc
+// va: 0x005D0120
+// what: On message 204, sets a flag from a count and notifies the owning object.
+// tool: claude-haiku
+struct Target_005D0120
+{
+    virtual void vfunc_00();
+    virtual void vfunc_01();
+    virtual void vfunc_02();
+    virtual void vfunc_03();
+    virtual void vfunc_04();
+    virtual void vfunc_05();
+    virtual void vfunc_06();
+    virtual void vfunc_07();
+    virtual void vfunc_08();
+    virtual void vfunc_09();
+    virtual void vfunc_10();
+    virtual void vfunc_11();
+    virtual void vfunc_12();
+    virtual void vfunc_13();
+    virtual void vfunc_14();
+    virtual void vfunc_15();
+    virtual void vfunc_16();
+    virtual void vfunc_17();
+    virtual void vfunc_18();
+    virtual void vfunc_19();
+    virtual void vfunc_20();
+    virtual void vfunc_21();
+    virtual void vfunc_22();
+    virtual void vfunc_23();
+    virtual void vfunc_24();
+    virtual void vfunc_25();
+    virtual void vfunc_26();
+    virtual void vfunc_27();
+    virtual void vfunc_28();
+    virtual void vfunc_29();
+    virtual void vfunc_30();
+    virtual void vfunc_31();
+    virtual void vfunc_32();
+    virtual void vfunc_33();
+    virtual void vfunc_34();
+    virtual void vfunc_35();
+    virtual void vfunc_36(int, int);
+};
+
+class Class_005D0120
+{
+public:
+    void sub_005D0120(int a1, int a2);
+    char m_pad00[0x38];
+    bool m_Field38; // +0x38
+};
+
+void Class_005D0120::sub_005D0120(int a1, int a2)
+{
+    if (a1 == 204) {
+        m_Field38 = true;
+        if (*(int*)(a2 + 8) > 0) {
+            m_Field38 = false;
+        }
+        ((Target_005D0120*)((char*)this - 100))->vfunc_36(1, 1);
+    }
 }
 
 // ============================================================================

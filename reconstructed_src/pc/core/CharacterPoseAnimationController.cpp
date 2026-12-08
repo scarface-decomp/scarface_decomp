@@ -1,8 +1,8 @@
 // ============================================================================
-// SCARFACE: THE WORLD IS YOURS — Retail PC Scarface.exe v1.00.2, core/CharacterPoseAnimationController.cpp (5 verified)
+// SCARFACE: THE WORLD IS YOURS — Retail PC Scarface.exe v1.00.2, core/CharacterPoseAnimationController.cpp (7 verified)
 // GENERATED from reports/verified_registry.json by portal/tools/registry_outputs.py. Do not edit.
-// PROGRESS: 5 of 9 functions matched (55.56%). NOT COMPLETE YET.
-// The 4 still to do are listed in their place in Original_Binary_Order_PC_1002.cpp as "// [TODO] address name (size)"
+// PROGRESS: 7 of 9 functions matched (77.78%). NOT COMPLETE YET.
+// The 2 still to do are listed in their place in Original_Binary_Order_PC_1002.cpp as "// [TODO] address name (size)"
 // lines, so you can see what is missing and where; matched ones are the C++ itself.
 // Every [VERIFIED] block compiled byte-for-byte with Microsoft (R) 32-bit C/C++ Optimizing Compiler Version 13.10.3052 for 80x86.
 // Blocks marked 'excerpt' are cut from the named source file and are built from that file;
@@ -66,6 +66,69 @@ void CharacterPoseAnimationController::vfunc_29()
     sub_0066B490();
 }
 
+}
+
+// ============================================================================
+// [VERIFIED] pure3d::CharacterPoseAnimationController::vfunc_26 (0x0066D490, 100 B)
+// By: dnb4ever | Flags: /O2 /Ot /Oy /G7 /Gd /GR /EHsc /Zp4
+// What it does: Updates this object, sets a dirty bit, refreshes it, and writes a float value into a stored per-entry slot.
+// ============================================================================
+// bin: pc
+// va: 0x0066D490
+// what: Updates this object, sets a dirty bit, refreshes it, and writes a float value into a stored per-entry slot.
+// tool: claude-haiku
+struct Self {
+    char p00[0x1c];
+    unsigned int m1c;
+    char p20[0xb4 - 0x20];
+    char* mb4[6];
+    int mcc;
+    unsigned char md4_pad[0xd4 - 0xd0];
+    unsigned char md4;
+    void sub_0066ADF0(int a, float b, int c);
+    void sub_0066D020();
+};
+
+extern "C" void __fastcall sub_0066D490(Self* self, int unused, int a1, float a2, int a3)
+{
+    self->sub_0066ADF0(a1, a2, a3);
+    self->md4 |= 1;
+    self->sub_0066D020();
+    if (self->mcc != 0xffff) {
+        for (unsigned int i = 0; i < self->m1c; i++) {
+            *(float*)(self->mb4[i] + self->mcc * 12 + 8) = a2;
+        }
+    }
+}
+
+// ============================================================================
+// [VERIFIED] pure3d::CharacterPoseAnimationController::vfunc_08 (0x0066D500, 46 B)
+// By: dnb4ever | Flags: /O2 /Ot /Oy /G7 /Gd /GR /EHsc /Zp4
+// What it does: Runs a helper and a refresh, then a conditional notify when a flag or the argument is set.
+// ============================================================================
+// bin: pc
+// va: 0x0066D500
+// what: Runs a helper and a refresh, then a conditional notify when a flag or the argument is set.
+// tool: claude-haiku
+extern "C" void __stdcall sub_0066A160(int, int);
+
+class Class_0066D500
+{
+public:
+    void sub_0066D500(int a1, bool a2);
+    void sub_0066D020();
+    void sub_0066A4E0();
+    char m_pad00[0xC];
+    bool m_Field0C; // +0x0C
+};
+
+void Class_0066D500::sub_0066D500(int a1, bool a2)
+{
+    sub_0066A160(a1, 0);
+    sub_0066D020();
+    if (m_Field0C == true || a2 == true) {
+        sub_0066A4E0();
+    }
 }
 
 // ============================================================================

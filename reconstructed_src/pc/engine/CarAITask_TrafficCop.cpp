@@ -1,8 +1,8 @@
 // ============================================================================
-// SCARFACE: THE WORLD IS YOURS — Retail PC Scarface.exe v1.00.2, engine/CarAITask_TrafficCop.cpp (3 verified)
+// SCARFACE: THE WORLD IS YOURS — Retail PC Scarface.exe v1.00.2, engine/CarAITask_TrafficCop.cpp (4 verified)
 // GENERATED from reports/verified_registry.json by portal/tools/registry_outputs.py. Do not edit.
-// PROGRESS: 3 of 5 functions matched (60.00%). NOT COMPLETE YET.
-// The 2 still to do are listed in their place in Original_Binary_Order_PC_1002.cpp as "// [TODO] address name (size)"
+// PROGRESS: 4 of 5 functions matched (80.00%). NOT COMPLETE YET.
+// The 1 still to do are listed in their place in Original_Binary_Order_PC_1002.cpp as "// [TODO] address name (size)"
 // lines, so you can see what is missing and where; matched ones are the C++ itself.
 // Every [VERIFIED] block compiled byte-for-byte with Microsoft (R) 32-bit C/C++ Optimizing Compiler Version 13.10.3052 for 80x86.
 // Blocks marked 'excerpt' are cut from the named source file and are built from that file;
@@ -121,6 +121,61 @@ void CarAITask_TrafficCop::vfunc_32()
     }
 L_76:
     ;
+}
+
+// ============================================================================
+// [VERIFIED] CarAITask_TrafficCop::vfunc_30 (0x00555610, 94 B)
+// By: dnb4ever | Flags: /O2 /Ot /Oy /G7 /Gd /GR /EHsc /Zp4
+// What it does: Resets state fields and copies a related value from a lookup chain, also storing a global timer value.
+// ============================================================================
+// bin: pc
+// va: 0x00555610
+// what: Resets state fields and copies a related value from a lookup chain, also storing a global timer value.
+// tool: model not recorded
+extern "C" void* DAT_00822af8;
+extern "C" void* __cdecl sub_00443A00(int);
+
+struct Mgr {
+    void* sub_00636650();
+    void* sub_00637370(int);
+    void* sub_00574010();
+    void* sub_004E8BE0();
+    void* sub_005F4080();
+};
+
+struct Obj {
+    char pad00[0x4c];
+    int m4c;
+};
+
+struct Self {
+    char pad00[0x2c];
+    int m2c;
+    char pad30[0x38 - 0x30];
+    int m38;
+    int m3c;
+    char pad40[4];
+    unsigned char m44;
+    char pad45[3];
+    int m48;
+    int m4c;
+};
+
+extern "C" void __fastcall sub_00555610(Self* self, int unused)
+{
+    if (self->m38 != 6) {
+        self->m38 = 0;
+    }
+    self->m44 = 0;
+    self->m48 = 0;
+    void* x = ((Mgr*)sub_00443A00((self->m2c)))->sub_00636650();
+    void* y = ((Mgr*)x)->sub_00637370(0);
+    if (y) {
+        self->m4c = ((Obj*)(((Mgr*)y)->sub_00574010()))->m4c;
+    } else {
+        self->m4c = 0;
+    }
+    self->m3c = (int)((Mgr*)(((Mgr*)DAT_00822af8)->sub_004E8BE0()))->sub_005F4080();
 }
 
 // ============================================================================

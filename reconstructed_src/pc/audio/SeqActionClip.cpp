@@ -1,13 +1,42 @@
 // ============================================================================
-// SCARFACE: THE WORLD IS YOURS — Retail PC Scarface.exe v1.00.2, audio/SeqActionClip.cpp (3 verified)
+// SCARFACE: THE WORLD IS YOURS — Retail PC Scarface.exe v1.00.2, audio/SeqActionClip.cpp (4 verified)
 // GENERATED from reports/verified_registry.json by portal/tools/registry_outputs.py. Do not edit.
-// PROGRESS: 3 of 6 functions matched (50.00%). NOT COMPLETE YET.
-// The 3 still to do are listed in their place in Original_Binary_Order_PC_1002.cpp as "// [TODO] address name (size)"
+// PROGRESS: 4 of 6 functions matched (66.67%). NOT COMPLETE YET.
+// The 2 still to do are listed in their place in Original_Binary_Order_PC_1002.cpp as "// [TODO] address name (size)"
 // lines, so you can see what is missing and where; matched ones are the C++ itself.
 // Every [VERIFIED] block compiled byte-for-byte with Microsoft (R) 32-bit C/C++ Optimizing Compiler Version 13.10.3052 for 80x86.
 // Blocks marked 'excerpt' are cut from the named source file and are built from that file;
 // every other block compiles on its own. The file as a whole is not one translation unit.
 // ============================================================================
+
+// ============================================================================
+// [VERIFIED] audio::SeqActionClip::vfunc_02 (0x006FB7E0, 44 B)
+// By: dnb4ever | Flags: /O2 /Ot /Oy /G7 /Gd /GR /EHsc /Zp4
+// What it does: Clears a counter when the flag is set, then calls a routine with the argument, unless a lock flag is set.
+// ============================================================================
+// bin: pc
+// va: 0x006FB7E0
+// what: Clears a counter when the flag is set, then calls a routine with the argument, unless a lock flag is set.
+// tool: claude-haiku
+struct Obj {
+    char pad[0x14];
+    int i14;
+    char pad2[0x8];
+    unsigned char b20;
+    void sub_006F57A0(int x, int y);
+    void sub_006FB7E0(int a, unsigned char b);
+};
+
+void Obj::sub_006FB7E0(int a, unsigned char b)
+{
+    if (b20 != 0) {
+        return;
+    }
+    if (b != 0) {
+        i14 = 0;
+    }
+    sub_006F57A0(1, a);
+}
 
 // ============================================================================
 // [VERIFIED] audio::SeqActionClip::vfunc_03 (0x006FB810, 54 B)

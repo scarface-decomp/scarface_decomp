@@ -1,13 +1,39 @@
 // ============================================================================
-// SCARFACE: THE WORLD IS YOURS — Retail PC Scarface.exe v1.00.2, engine/VehicleSpawnObject.cpp (5 verified)
+// SCARFACE: THE WORLD IS YOURS — Retail PC Scarface.exe v1.00.2, engine/VehicleSpawnObject.cpp (7 verified)
 // GENERATED from reports/verified_registry.json by portal/tools/registry_outputs.py. Do not edit.
-// PROGRESS: 5 of 10 functions matched (50.00%). NOT COMPLETE YET.
-// The 5 still to do are listed in their place in Original_Binary_Order_PC_1002.cpp as "// [TODO] address name (size)"
+// PROGRESS: 7 of 10 functions matched (70.00%). NOT COMPLETE YET.
+// The 3 still to do are listed in their place in Original_Binary_Order_PC_1002.cpp as "// [TODO] address name (size)"
 // lines, so you can see what is missing and where; matched ones are the C++ itself.
 // Every [VERIFIED] block compiled byte-for-byte with Microsoft (R) 32-bit C/C++ Optimizing Compiler Version 13.10.3052 for 80x86.
 // Blocks marked 'excerpt' are cut from the named source file and are built from that file;
 // every other block compiles on its own. The file as a whole is not one translation unit.
 // ============================================================================
+
+// ============================================================================
+// [VERIFIED] VehicleSpawnObject::vfunc_39 (0x00604C80, 43 B)
+// By: dnb4ever | Flags: /O2 /Ot /Oy /G6 /Gd /GR /EHsc /Zp4
+// What it does: Returns the stored value plus a fixed bonus when it exceeds a threshold, otherwise returns a fixed default.
+// ============================================================================
+// bin: pc
+// va: 0x00604C80
+// what: Returns the stored value plus a fixed bonus when it exceeds a threshold, otherwise returns a fixed default.
+// tool: claude-haiku
+extern "C" float DAT_0072F994;
+extern "C" float DAT_0073ECB4;
+extern "C" float DAT_00746618;
+
+struct Self {
+    char pad00[0xE0];
+    float volatile m0E0;
+};
+
+extern "C" float __fastcall sub_00604C80(Self* self, int unused, int a1, int a2)
+{
+    if (self->m0E0 > DAT_0072F994) {
+        return self->m0E0 + DAT_00746618;
+    }
+    return DAT_0073ECB4;
+}
 
 // ============================================================================
 // [VERIFIED] VehicleSpawnObject::vfunc_53 (0x00604CB0, 24 B)
@@ -153,6 +179,52 @@ void VehicleSpawnObject::vfunc_13()
             r_ebx += 1;
         } while (r_ebx < r_edi);
     }
+}
+
+// ============================================================================
+// [VERIFIED] VehicleSpawnObject::vfunc_56 (0x006050C0, 42 B)
+// By: dnb4ever | Flags: /O2 /Ot /Oy /G7 /Gd /GR /EHsc /Zp4
+// What it does: Bumps a global counter and computes the item count of the list, storing -1 in two fields when any items exist.
+// ============================================================================
+// bin: pc
+// va: 0x006050C0
+// what: Bumps a global counter and computes the item count of the list, storing -1 in two fields when any items exist.
+// tool: x86-msvc71-r001 (fine-tuned local model)
+// Same machine code as sub_001E9F80 (0x001E9F80), which was matched first;
+// its addresses and names were swapped for this function's.
+// sub_006050C0 (0x006050C0, 42 bytes)
+// Starter code written from the disassembly. Names and types are guesses; rename and
+// retype them as you work it out. Calls and globals already use their real addresses.
+
+extern "C" int DAT_0082C038;
+
+class Class_006050C0
+{
+public:
+    int sub_006050C0(int a1);
+    char m_pad00[0x1F8];
+    int m_Field1F8; // +0x1F8
+    int m_Field1FC; // +0x1FC
+    char m_pad200[0x8];
+    int m_Field208; // +0x208
+    char m_pad20C[0x4];
+    int m_Field210; // +0x210
+};
+
+int Class_006050C0::sub_006050C0(int a1)
+{
+    int r_eax;
+
+    DAT_0082C038 += 1;
+    r_eax = m_Field1FC;
+    r_eax -= m_Field1F8;
+    r_eax >>= 2;
+    if (r_eax) {
+        r_eax |= -1;
+        m_Field208 = r_eax;
+        m_Field210 = r_eax;
+    }
+    return r_eax;
 }
 
 // ============================================================================

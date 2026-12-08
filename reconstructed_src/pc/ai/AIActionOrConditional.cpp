@@ -1,8 +1,8 @@
 // ============================================================================
-// SCARFACE: THE WORLD IS YOURS — Retail PC Scarface.exe v1.00.2, ai/AIActionOrConditional.cpp (2 verified)
+// SCARFACE: THE WORLD IS YOURS — Retail PC Scarface.exe v1.00.2, ai/AIActionOrConditional.cpp (3 verified)
 // GENERATED from reports/verified_registry.json by portal/tools/registry_outputs.py. Do not edit.
-// PROGRESS: 2 of 4 functions matched (50.00%). NOT COMPLETE YET.
-// The 2 still to do are listed in their place in Original_Binary_Order_PC_1002.cpp as "// [TODO] address name (size)"
+// PROGRESS: 3 of 4 functions matched (75.00%). NOT COMPLETE YET.
+// The 1 still to do are listed in their place in Original_Binary_Order_PC_1002.cpp as "// [TODO] address name (size)"
 // lines, so you can see what is missing and where; matched ones are the C++ itself.
 // Every [VERIFIED] block compiled byte-for-byte with Microsoft (R) 32-bit C/C++ Optimizing Compiler Version 13.10.3052 for 80x86.
 // Blocks marked 'excerpt' are cut from the named source file and are built from that file;
@@ -35,6 +35,60 @@ public:
 void AIActionOrConditional::vfunc_05()
 {
     m_Field18 = false;
+}
+
+// ============================================================================
+// [VERIFIED] AIActionOrConditional::vfunc_03 (0x0052BB80, 84 B)
+// By: dnb4ever | Flags: /O2 /Ot /Oy /G7 /Gd /GR /EHsc /Zp4
+// What it does: Picks one of two target objects based on a stored level and notifies it, caching the choice.
+// ============================================================================
+// bin: pc
+// va: 0x0052BB80
+// what: Picks one of two target objects based on a stored level and notifies it, caching the choice.
+// tool: claude-haiku
+struct Tgt_0052BB80 {
+    void sub_00529520();
+};
+
+class Dummy_0052BB80 {
+public:
+    virtual void v0() {}
+    virtual void v1() {}
+    virtual void v2() {}
+    virtual void v3() {}
+    virtual unsigned char v4() { return 0; }
+};
+
+class Class_0052BB80 {
+public:
+    void sub_0052BB80();
+    char pad0[8];
+    Tgt_0052BB80* m8;
+    Tgt_0052BB80* mc;
+    signed char m10;
+    Dummy_0052BB80* m14;
+    unsigned char m18;
+};
+
+void Class_0052BB80::sub_0052BB80() {
+    if (m18 == 0) {
+        int q = m10 / 3;
+        int r = m10 % 3;
+        if (q == 1) {
+            if (r == q) {
+                m18 = m14->v4() ? 1 : 2;
+            } else {
+                m18 = 1;
+            }
+        } else {
+            m18 = 2;
+        }
+    }
+    if (m18 == 1) {
+        m8->sub_00529520();
+    } else {
+        mc->sub_00529520();
+    }
 }
 
 // ============================================================================

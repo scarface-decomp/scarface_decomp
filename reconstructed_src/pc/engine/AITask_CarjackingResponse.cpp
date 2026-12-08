@@ -1,8 +1,8 @@
 // ============================================================================
-// SCARFACE: THE WORLD IS YOURS — Retail PC Scarface.exe v1.00.2, engine/AITask_CarjackingResponse.cpp (4 verified)
+// SCARFACE: THE WORLD IS YOURS — Retail PC Scarface.exe v1.00.2, engine/AITask_CarjackingResponse.cpp (5 verified)
 // GENERATED from reports/verified_registry.json by portal/tools/registry_outputs.py. Do not edit.
-// PROGRESS: 4 of 7 functions matched (57.14%). NOT COMPLETE YET.
-// The 3 still to do are listed in their place in Original_Binary_Order_PC_1002.cpp as "// [TODO] address name (size)"
+// PROGRESS: 5 of 7 functions matched (71.43%). NOT COMPLETE YET.
+// The 2 still to do are listed in their place in Original_Binary_Order_PC_1002.cpp as "// [TODO] address name (size)"
 // lines, so you can see what is missing and where; matched ones are the C++ itself.
 // Every [VERIFIED] block compiled byte-for-byte with Microsoft (R) 32-bit C/C++ Optimizing Compiler Version 13.10.3052 for 80x86.
 // Blocks marked 'excerpt' are cut from the named source file and are built from that file;
@@ -81,6 +81,41 @@ int AITask_CarjackingResponse::vfunc_47()
 {
     static int id = sub_004920B0("gAITW_CarjackingResponse", 0);
     return id;
+}
+
+// ============================================================================
+// [VERIFIED] AITask_CarjackingResponse::vfunc_00 (0x00536F50, 56 B)
+// By: dnb4ever | Flags: /O2 /Ot /Oy /G7 /Gd /GR /EHsc /Zp4
+// What it does: Probably handles an event code: code 0 triggers a lookup chain and notifies an object, code 1 sends a fixed value.
+// ============================================================================
+// bin: pc
+// va: 0x00536F50
+// what: Probably handles an event code: code 0 triggers a lookup chain and notifies an object, code 1 sends a fixed value.
+// tool: claude-haiku
+extern "C" void sub_006404A0(int v);
+
+class Obj {
+public:
+  void* sub_0050D6B0();
+  void* sub_005755D0();
+  void sub_00550040();
+  void sub_00536F50(int a1);
+};
+
+void Obj::sub_00536F50(int a1) {
+  switch (a1) {
+  case 0: {
+    Obj* t = (Obj*)((char*)this - 0x54);
+    Obj* r = (Obj*)t->sub_0050D6B0();
+    void* q = r->sub_005755D0();
+    Obj* o = *(Obj**)((char*)q + 0xcc);
+    o->sub_00550040();
+    break;
+  }
+  case 1:
+    sub_006404A0(0x32);
+    break;
+  }
 }
 
 // ============================================================================

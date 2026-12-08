@@ -1,8 +1,8 @@
 // ============================================================================
-// SCARFACE: THE WORLD IS YOURS — Retail PC Scarface.exe v1.00.2, audio/GlobalVehicleSound.cpp (6 verified)
+// SCARFACE: THE WORLD IS YOURS — Retail PC Scarface.exe v1.00.2, audio/GlobalVehicleSound.cpp (7 verified)
 // GENERATED from reports/verified_registry.json by portal/tools/registry_outputs.py. Do not edit.
-// PROGRESS: 6 of 9 functions matched (66.67%). NOT COMPLETE YET.
-// The 3 still to do are listed in their place in Original_Binary_Order_PC_1002.cpp as "// [TODO] address name (size)"
+// PROGRESS: 7 of 9 functions matched (77.78%). NOT COMPLETE YET.
+// The 2 still to do are listed in their place in Original_Binary_Order_PC_1002.cpp as "// [TODO] address name (size)"
 // lines, so you can see what is missing and where; matched ones are the C++ itself.
 // Every [VERIFIED] block compiled byte-for-byte with Microsoft (R) 32-bit C/C++ Optimizing Compiler Version 13.10.3052 for 80x86.
 // Blocks marked 'excerpt' are cut from the named source file and are built from that file;
@@ -217,5 +217,54 @@ public:
 void GlobalVehicleSound::vfunc_07(int a1)
 {
     ((Object2*)((Object*)vfunc_12())->vfunc_02())->vfunc_02(a1, (int)this);
+}
+
+// ============================================================================
+// [VERIFIED] GlobalVehicleSound::vfunc_04 (0x006ED490, 109 B)
+// By: dnb4ever | Flags: /O2 /Ot /Oy /G6 /Gd /GR /EHsc /Zp4
+// What it does: Probably returns true when the given pair matches the stored pair; otherwise stores it and runs a lookup.
+// ============================================================================
+// bin: pc
+// va: 0x006ED490
+// what: Probably returns true when the given pair matches the stored pair; otherwise stores it and runs a lookup.
+// tool: claude-haiku
+struct Pair {
+  int x;
+  int y;
+};
+
+struct Mgr;
+
+struct Tmp {
+  const void* vt;
+  Mgr* g;
+  Pair* p;
+};
+
+struct Mgr {
+  void sub_006F2A40(void* p);
+  bool sub_006F2860(void* p, Tmp* t, int flag);
+};
+
+extern "C" Mgr DAT_0085ce88;
+extern "C" char DAT_007725a4[];
+
+struct Self {
+  char pad[0x18];
+  int a;
+  int b;
+  bool sub_006ED490(Pair* p);
+};
+
+bool Self::sub_006ED490(Pair* p) {
+  if (p->x == a && p->y == b) return true;
+  Tmp t;
+  DAT_0085ce88.sub_006F2A40(&pad[4]);
+  a = p->x;
+  b = p->y;
+  t.vt = DAT_007725a4;
+  t.g = &DAT_0085ce88;
+  t.p = p;
+  return DAT_0085ce88.sub_006F2860(&pad[4], &t, 1);
 }
 

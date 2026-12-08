@@ -1,8 +1,8 @@
 // ============================================================================
-// SCARFACE: THE WORLD IS YOURS — Retail PC Scarface.exe v1.00.2, engine/AITask_IdleChatResponse.cpp (11 verified)
+// SCARFACE: THE WORLD IS YOURS — Retail PC Scarface.exe v1.00.2, engine/AITask_IdleChatResponse.cpp (13 verified)
 // GENERATED from reports/verified_registry.json by portal/tools/registry_outputs.py. Do not edit.
-// PROGRESS: 11 of 16 functions matched (68.75%). NOT COMPLETE YET.
-// The 5 still to do are listed in their place in Original_Binary_Order_PC_1002.cpp as "// [TODO] address name (size)"
+// PROGRESS: 13 of 16 functions matched (81.25%). NOT COMPLETE YET.
+// The 3 still to do are listed in their place in Original_Binary_Order_PC_1002.cpp as "// [TODO] address name (size)"
 // lines, so you can see what is missing and where; matched ones are the C++ itself.
 // Every [VERIFIED] block compiled byte-for-byte with Microsoft (R) 32-bit C/C++ Optimizing Compiler Version 13.10.3052 for 80x86.
 // Blocks marked 'excerpt' are cut from the named source file and are built from that file;
@@ -88,6 +88,59 @@ public:
 bool AITask_IdleChatResponse::vfunc_00(int a1)
 {
     return DAT_00824A48 > 1;
+}
+
+// ============================================================================
+// [VERIFIED] AITask_IdleChatResponse::vfunc_52 (0x005330B0, 30 B)
+// By: dnb4ever | Flags: /O2 /Ot /Oy /G6 /Gd /GR /EHsc /Zp4
+// What it does: Writes a fixed label and a value looked up from the argument to the output.
+// ============================================================================
+// bin: pc
+// va: 0x005330B0
+// what: Writes a fixed label and a value looked up from the argument to the output.
+// tool: claude-haiku
+extern "C" char DAT_007439B4[];
+extern "C" int __stdcall sub_00532FC0(int);
+
+class Class_005330B0
+{
+public:
+    void sub_00532EE0(int, int);
+    void sub_005330B0(int a1);
+};
+
+void Class_005330B0::sub_005330B0(int a1)
+{
+    sub_00532EE0((int)DAT_007439B4, sub_00532FC0(a1));
+}
+
+// ============================================================================
+// [VERIFIED] AITask_IdleChatResponse::vfunc_49 (0x005332B0, 15 B)
+// By: dnb4ever | Flags: /O2 /Ot /Oy /G7 /Gd /GR /EHsc /Zp4
+// What it does: Increments a global counter and forwards the call to a sub-object's routine.
+// ============================================================================
+// bin: pc
+// va: 0x005332B0
+// what: Increments a global counter and forwards the call to a sub-object's routine.
+// tool: claude-haiku
+extern "C" int DAT_00824A48;
+
+class Class_0050C220
+{
+public:
+    void sub_0050C220();
+};
+
+class Class_005332B0
+{
+public:
+    void sub_005332B0();
+};
+
+void Class_005332B0::sub_005332B0()
+{
+    DAT_00824A48 += 1;
+    ((Class_0050C220*)((char*)this + 96))->sub_0050C220();
 }
 
 // ============================================================================

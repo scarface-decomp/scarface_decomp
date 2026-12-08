@@ -1,8 +1,8 @@
 // ============================================================================
-// SCARFACE: THE WORLD IS YOURS — Retail PC Scarface.exe v1.00.2, engine/CharacterRenderable.cpp (3 verified)
+// SCARFACE: THE WORLD IS YOURS — Retail PC Scarface.exe v1.00.2, engine/CharacterRenderable.cpp (4 verified)
 // GENERATED from reports/verified_registry.json by portal/tools/registry_outputs.py. Do not edit.
-// PROGRESS: 3 of 7 functions matched (42.86%). NOT COMPLETE YET.
-// The 4 still to do are listed in their place in Original_Binary_Order_PC_1002.cpp as "// [TODO] address name (size)"
+// PROGRESS: 4 of 7 functions matched (57.14%). NOT COMPLETE YET.
+// The 3 still to do are listed in their place in Original_Binary_Order_PC_1002.cpp as "// [TODO] address name (size)"
 // lines, so you can see what is missing and where; matched ones are the C++ itself.
 // Every [VERIFIED] block compiled byte-for-byte with Microsoft (R) 32-bit C/C++ Optimizing Compiler Version 13.10.3052 for 80x86.
 // Blocks marked 'excerpt' are cut from the named source file and are built from that file;
@@ -118,5 +118,35 @@ CharacterRenderable* CharacterRenderable::vfunc_03(int a1)
     return this;
 }
 
+}
+
+// ============================================================================
+// [VERIFIED] renderer::CharacterRenderable::vfunc_12 (0x00473B40, 30 B)
+// By: dnb4ever | Flags: /O2 /Ot /Oy /G7 /Gd /GR /EHsc /Zp4
+// What it does: Copies a transform matrix into the renderable and sets its update flag.
+// ============================================================================
+// bin: pc
+// va: 0x00473B40
+// what: Copies a transform matrix into the renderable and sets its update flag.
+// tool: gemini-4 (high effort)
+struct Mat4x4 {
+    float m[16];
+};
+
+namespace renderer {
+class CharacterRenderable {
+public:
+    unsigned char pad04[0x10];
+    Mat4x4 m_mat;
+    unsigned char pad54[0x2C];
+    unsigned int m_flags;
+
+    virtual void vfunc_12(const Mat4x4* mat);
+};
+
+void CharacterRenderable::vfunc_12(const Mat4x4* mat) {
+    m_mat = *mat;
+    m_flags |= 0x200;
+}
 }
 

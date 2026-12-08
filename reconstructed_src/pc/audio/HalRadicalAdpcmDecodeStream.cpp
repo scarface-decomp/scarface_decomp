@@ -1,8 +1,8 @@
 // ============================================================================
-// SCARFACE: THE WORLD IS YOURS — Retail PC Scarface.exe v1.00.2, audio/HalRadicalAdpcmDecodeStream.cpp (4 verified)
+// SCARFACE: THE WORLD IS YOURS — Retail PC Scarface.exe v1.00.2, audio/HalRadicalAdpcmDecodeStream.cpp (5 verified)
 // GENERATED from reports/verified_registry.json by portal/tools/registry_outputs.py. Do not edit.
-// PROGRESS: 4 of 10 functions matched (40.00%). NOT COMPLETE YET.
-// The 6 still to do are listed in their place in Original_Binary_Order_PC_1002.cpp as "// [TODO] address name (size)"
+// PROGRESS: 5 of 10 functions matched (50.00%). NOT COMPLETE YET.
+// The 5 still to do are listed in their place in Original_Binary_Order_PC_1002.cpp as "// [TODO] address name (size)"
 // lines, so you can see what is missing and where; matched ones are the C++ itself.
 // Every [VERIFIED] block compiled byte-for-byte with Microsoft (R) 32-bit C/C++ Optimizing Compiler Version 13.10.3052 for 80x86.
 // Blocks marked 'excerpt' are cut from the named source file and are built from that file;
@@ -109,6 +109,36 @@ extern "C" int __fastcall sub_006F54E0(char* value, int unused)
         return 2;
     }
     return 3;
+}
+
+// ============================================================================
+// [VERIFIED] audio::HalRadicalAdpcmDecodeStream::vfunc_03 (0x006F5520, 56 B)
+// By: dnb4ever | Flags: /O2 /Ot /Oy /G6 /Gd /GR /EHsc /Zp4
+// What it does: Returns a ratio computed from two lookups, multiplying one by the other and dividing by the third.
+// ============================================================================
+// bin: pc
+// va: 0x006F5520
+// what: Returns a ratio computed from two lookups, multiplying one by the other and dividing by the third.
+// tool: claude-haiku
+struct Inner {
+    virtual void v0();
+    virtual void v1();
+    virtual int v2();
+};
+extern "C" int __cdecl sub_006F13C0(int x);
+extern "C" int __cdecl sub_006F13A0(void* p);
+
+struct Outer {
+    int pad;
+    Inner* in;
+    unsigned int sub_006F5520();
+};
+
+unsigned int Outer::sub_006F5520() {
+    int edi = sub_006F13C0(in->v2());
+    int ebx = sub_006F13A0((char*)this + 8);
+    int ecx = sub_006F13C0((int)((char*)this + 8));
+    return (unsigned int)(ebx * edi) / (unsigned int)ecx;
 }
 
 // ============================================================================

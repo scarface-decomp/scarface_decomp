@@ -1,8 +1,8 @@
 // ============================================================================
-// SCARFACE: THE WORLD IS YOURS — Retail PC Scarface.exe v1.00.2, engine/MeleeWeaponStateProp.cpp (15 verified)
+// SCARFACE: THE WORLD IS YOURS — Retail PC Scarface.exe v1.00.2, engine/MeleeWeaponStateProp.cpp (18 verified)
 // GENERATED from reports/verified_registry.json by portal/tools/registry_outputs.py. Do not edit.
-// PROGRESS: 15 of 32 functions matched (46.88%). NOT COMPLETE YET.
-// The 17 still to do are listed in their place in Original_Binary_Order_PC_1002.cpp as "// [TODO] address name (size)"
+// PROGRESS: 18 of 32 functions matched (56.25%). NOT COMPLETE YET.
+// The 14 still to do are listed in their place in Original_Binary_Order_PC_1002.cpp as "// [TODO] address name (size)"
 // lines, so you can see what is missing and where; matched ones are the C++ itself.
 // Every [VERIFIED] block compiled byte-for-byte with Microsoft (R) 32-bit C/C++ Optimizing Compiler Version 13.10.3052 for 80x86.
 // Blocks marked 'excerpt' are cut from the named source file and are built from that file;
@@ -195,6 +195,34 @@ MeleeWeaponStateProp* MeleeWeaponStateProp::vfunc_01(int a1)
 }
 
 // ============================================================================
+// [VERIFIED] MeleeWeaponStateProp::vfunc_03 (0x006098A0, 34 B)
+// By: dnb4ever | Flags: /O2 /Ot /Oy /G7 /Gd /GR /EHsc /Zp4
+// What it does: Forwards the argument to a handler object when the stored id matches the given one and the handler exists.
+// ============================================================================
+// bin: pc
+// va: 0x006098A0
+// what: Forwards the argument to a handler object when the stored id matches the given one and the handler exists.
+// tool: x86-msvc71-r001 (fine-tuned local model)
+struct Field40 {
+    virtual void vfunc_00(int);
+};
+
+class Class_006098A0 {
+  public:
+    void sub_006098A0(int arg0, int arg1);
+    char m_pad00[0x20]; /* off 0x0 */
+    int m_Field20;      /* off 0x20 */
+    char m_pad24[0x1C]; /* off 0x24 */
+    Field40 *m_Field40; /* off 0x40 */
+};
+
+void Class_006098A0::sub_006098A0(int arg0, int arg1) {
+    if (m_Field20 == arg0 && arg0 && m_Field40) {
+        m_Field40->vfunc_00(arg1);
+    }
+}
+
+// ============================================================================
 // [VERIFIED] MeleeWeaponStateProp::vfunc_06 (0x006098D0, 34 B)
 // By: RRutherrfordd (Founder) | Flags: /O2 /Ot /Oy /G6 /Gd /GR /EHsc /Zp4
 // ============================================================================
@@ -288,6 +316,40 @@ extern "C" int __fastcall sub_006098D0(char* value, int unused, int value2)
 }
 
 // ============================================================================
+// [VERIFIED] MeleeWeaponStateProp::vfunc_05 (0x00609900, 48 B)
+// By: dnb4ever | Flags: /O2 /Ot /Oy /G7 /Gd /GR /EHsc /Zp4
+// What it does: Runs the base update, then passes one of the object's flag bits to a child object if it exists.
+// ============================================================================
+// bin: pc
+// va: 0x00609900
+// what: Runs the base update, then passes one of the object's flag bits to a child object if it exists.
+// tool: claude-haiku
+class Obj_C8
+{
+public:
+    void sub_004AD5B0(bool a1);
+};
+
+class Class_00609900
+{
+public:
+    void sub_00442CA0(int a1);
+    void sub_00609900(int a1);
+    char m_pad00[0xA5];
+    unsigned char m_FieldA5; // +0xA5
+    char m_padA6[0x22];
+    int m_FieldC8; // +0xC8
+};
+
+void Class_00609900::sub_00609900(int a1)
+{
+    this->sub_00442CA0(a1);
+    if (m_FieldC8) {
+        ((Obj_C8*)m_FieldC8)->sub_004AD5B0((m_FieldA5 & 2) != 0);
+    }
+}
+
+// ============================================================================
 // [VERIFIED] MeleeWeaponStateProp::vfunc_17 (0x00609930, 46 B)
 // By: RRutherrfordd (Founder) | Flags: /O2 /Ot /Oy /G6 /Gd /GR /EHsc /Zp4
 // ============================================================================
@@ -339,6 +401,75 @@ public:
 int MeleeWeaponStateProp::vfunc_02()
 {
     return m_Field60;
+}
+
+// ============================================================================
+// [VERIFIED] MeleeWeaponStateProp::vfunc_66 (0x00609A70, 60 B)
+// By: dnb4ever | Flags: /O2 /Ot /Oy /G7 /Gd /GR /EHsc /Zp4
+// What it does: Sets state flags on the object and, if one was set, notifies a global manager that this object changed.
+// ============================================================================
+// bin: pc
+// va: 0x00609A70
+// what: Sets state flags on the object and, if one was set, notifies a global manager that this object changed.
+// tool: claude-haiku
+// sub_00609A70 (0x00609A70, 60 bytes)
+
+extern "C" void* __cdecl sub_0042A180(void);
+
+struct Obj_00609A70
+{
+    virtual void vfunc_00();
+    virtual void vfunc_01();
+    virtual void vfunc_02();
+    virtual void vfunc_03();
+    virtual void vfunc_04();
+    virtual void vfunc_05();
+    virtual void vfunc_06();
+    virtual void vfunc_07();
+    virtual void vfunc_08();
+    virtual void vfunc_09();
+    virtual void vfunc_10();
+    virtual void vfunc_11();
+    virtual void vfunc_12();
+    virtual void vfunc_13();
+    virtual void vfunc_14();
+    virtual void vfunc_15();
+    virtual void vfunc_16();
+    virtual void vfunc_17();
+    virtual void vfunc_18();
+    virtual void vfunc_19();
+    virtual void vfunc_20();
+    virtual void vfunc_21();
+    virtual void vfunc_22();
+    virtual void vfunc_23();
+    virtual void vfunc_24();
+    virtual void vfunc_25();
+    virtual void vfunc_26();
+    virtual void vfunc_27();
+    virtual void vfunc_28();
+    virtual void vfunc_29(void* arg);
+};
+
+class Class_00609A70
+{
+public:
+    void sub_00609A70();
+};
+
+void Class_00609A70::sub_00609A70()
+{
+    unsigned char* self = (unsigned char*)this;
+    self[0x128] |= 0x10;
+    unsigned char t = self[0x128];
+    self[0x129] &= 0xf7;
+    if (t & 8)
+    {
+        char* p = (char*)sub_0042A180();
+        Obj_00609A70* o = *(Obj_00609A70**)(p + 0x2d80);
+        o->vfunc_29(this);
+        self[0x128] &= 0xf7;
+    }
+    self[0x129] |= 2;
 }
 
 // ============================================================================

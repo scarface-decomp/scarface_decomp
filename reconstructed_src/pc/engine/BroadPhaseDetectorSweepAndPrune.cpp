@@ -1,13 +1,102 @@
 // ============================================================================
-// SCARFACE: THE WORLD IS YOURS — Retail PC Scarface.exe v1.00.2, engine/BroadPhaseDetectorSweepAndPrune.cpp (3 verified)
+// SCARFACE: THE WORLD IS YOURS — Retail PC Scarface.exe v1.00.2, engine/BroadPhaseDetectorSweepAndPrune.cpp (5 verified)
 // GENERATED from reports/verified_registry.json by portal/tools/registry_outputs.py. Do not edit.
-// PROGRESS: 3 of 14 functions matched (21.43%). NOT COMPLETE YET.
-// The 11 still to do are listed in their place in Original_Binary_Order_PC_1002.cpp as "// [TODO] address name (size)"
+// PROGRESS: 5 of 14 functions matched (35.71%). NOT COMPLETE YET.
+// The 9 still to do are listed in their place in Original_Binary_Order_PC_1002.cpp as "// [TODO] address name (size)"
 // lines, so you can see what is missing and where; matched ones are the C++ itself.
 // Every [VERIFIED] block compiled byte-for-byte with Microsoft (R) 32-bit C/C++ Optimizing Compiler Version 13.10.3052 for 80x86.
 // Blocks marked 'excerpt' are cut from the named source file and are built from that file;
 // every other block compiles on its own. The file as a whole is not one translation unit.
 // ============================================================================
+
+// ============================================================================
+// [VERIFIED] ravenphysics::BroadPhaseDetectorSweepAndPrune::vfunc_13 (0x006CD3F0, 85 B)
+// By: dnb4ever | Flags: /O2 /Ot /Oy /G7 /Gd /GR /EHsc /Zp4
+// What it does: Looks up an id, calls a virtual method on the range, then clears the matching entries.
+// ============================================================================
+// bin: pc
+// va: 0x006CD3F0
+// what: Looks up an id, calls a virtual method on the range, then clears the matching entries.
+// tool: claude-haiku
+extern "C" int __cdecl sub_006D7D80(int a1, int a2);
+extern "C" void __cdecl sub_006D7D60();
+
+class Base_006CD3F0 {
+public:
+    virtual void v0();
+    virtual void v1();
+    virtual void v2();
+    virtual void v3();
+    virtual void v4();
+    virtual void v5();
+    virtual void v6();
+    virtual void v7();
+    virtual void v8();
+    virtual void v9();
+    virtual void v10();
+    virtual void vt11(int a, void* b, int c);
+};
+
+struct Elem_006CD3F0 {
+    int m_00;
+    char pad0[0x14];
+    int m_18;
+    char pad1[0x48 - 0x1c];
+};
+
+struct Range_006CD3F0 {
+    int m_00;
+    Elem_006CD3F0* m_04;
+};
+
+class Class_006CD3F0 : public Base_006CD3F0 {
+public:
+    void sub_006CD3F0(int a1, int a2, Range_006CD3F0* a3, int a4);
+};
+
+void Class_006CD3F0::sub_006CD3F0(int a1, int a2, Range_006CD3F0* a3, int a4)
+{
+    Elem_006CD3F0* esi = a3->m_04;
+    int p = sub_006D7D80(a1, a2);
+    ((Base_006CD3F0*)this)->vt11(p, a3, a4);
+    if (esi != a3->m_04) {
+        do {
+            if (esi->m_00 == p) {
+                esi->m_00 = 0;
+            } else {
+                esi->m_18 = 0;
+            }
+            esi++;
+        } while (esi != a3->m_04);
+    }
+    sub_006D7D60();
+}
+
+// ============================================================================
+// [VERIFIED] ravenphysics::BroadPhaseDetectorSweepAndPrune::vfunc_16 (0x006CD800, 57 B)
+// By: dnb4ever | Flags: /O2 /Ot /Oy /G6 /Gd /GR /EHsc /Zp4
+// What it does: Builds a request from the given text, sends it, and returns a flag from the result.
+// ============================================================================
+// bin: pc
+// va: 0x006CD800
+// what: Builds a request from the given text, sends it, and returns a flag from the result.
+// tool: claude-haiku
+struct Req {
+  void sub_006C7050(const char* t);
+  char pad[0x88];
+};
+
+struct Peer {
+  void sub_006CD450(Req* r, int a2);
+  bool sub_006CD800(const char* t, int a2);
+};
+
+bool Peer::sub_006CD800(const char* t, int a2) {
+  Req buf;
+  buf.sub_006C7050(t);
+  this->sub_006CD450(&buf, a2);
+  return *((bool*)((char*)&buf + 0x2C));
+}
 
 // ============================================================================
 // [VERIFIED] ravenphysics::BroadPhaseDetectorSweepAndPrune::vfunc_07 (0x006CE700, 7 B)

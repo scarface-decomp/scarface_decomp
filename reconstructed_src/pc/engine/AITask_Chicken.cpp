@@ -1,8 +1,8 @@
 // ============================================================================
-// SCARFACE: THE WORLD IS YOURS — Retail PC Scarface.exe v1.00.2, engine/AITask_Chicken.cpp (3 verified)
+// SCARFACE: THE WORLD IS YOURS — Retail PC Scarface.exe v1.00.2, engine/AITask_Chicken.cpp (4 verified)
 // GENERATED from reports/verified_registry.json by portal/tools/registry_outputs.py. Do not edit.
-// PROGRESS: 3 of 5 functions matched (60.00%). NOT COMPLETE YET.
-// The 2 still to do are listed in their place in Original_Binary_Order_PC_1002.cpp as "// [TODO] address name (size)"
+// PROGRESS: 4 of 5 functions matched (80.00%). NOT COMPLETE YET.
+// The 1 still to do are listed in their place in Original_Binary_Order_PC_1002.cpp as "// [TODO] address name (size)"
 // lines, so you can see what is missing and where; matched ones are the C++ itself.
 // Every [VERIFIED] block compiled byte-for-byte with Microsoft (R) 32-bit C/C++ Optimizing Compiler Version 13.10.3052 for 80x86.
 // Blocks marked 'excerpt' are cut from the named source file and are built from that file;
@@ -68,6 +68,52 @@ public:
 int AITask_Chicken::vfunc_40()
 {
     return 100;
+}
+
+// ============================================================================
+// [VERIFIED] AITask_Chicken::vfunc_37 (0x0050E5D0, 73 B)
+// By: dnb4ever | Flags: /O2 /Ot /Oy /G6 /Gd /GR /EHsc /Zp4
+// What it does: Stores one of two looked-up objects, choosing based on whether it matches a reference object.
+// ============================================================================
+// bin: pc
+// va: 0x0050E5D0
+// what: Stores one of two looked-up objects, choosing based on whether it matches a reference object.
+// tool: claude-haiku
+extern "C" void* __cdecl sub_00444540(int a, int b);
+extern "C" char DAT_0073F40C[];
+extern "C" char DAT_0073F400[];
+
+struct Obj10
+{
+    char m_pad00[0x10];
+    int m_Field10;
+};
+
+struct Finder
+{
+    Obj10* sub_0050D6B0();
+};
+
+class Class_0050E5D0
+{
+public:
+    void sub_0050E5D0();
+    char m_pad00[0x5c];
+    void* m_Field5C;
+};
+
+void Class_0050E5D0::sub_0050E5D0()
+{
+    Obj10* esi = (Obj10*)sub_00444540((int)DAT_0073F40C, 0);
+    Obj10* ebx = (Obj10*)sub_00444540((int)DAT_0073F400, 0);
+    if (esi && ebx) {
+        Obj10* c = ((Finder*)this)->sub_0050D6B0();
+        if (c->m_Field10 == esi->m_Field10) {
+            m_Field5C = ebx;
+        } else {
+            m_Field5C = esi;
+        }
+    }
 }
 
 // ============================================================================

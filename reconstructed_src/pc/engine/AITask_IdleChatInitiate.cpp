@@ -1,8 +1,8 @@
 // ============================================================================
-// SCARFACE: THE WORLD IS YOURS — Retail PC Scarface.exe v1.00.2, engine/AITask_IdleChatInitiate.cpp (11 verified)
+// SCARFACE: THE WORLD IS YOURS — Retail PC Scarface.exe v1.00.2, engine/AITask_IdleChatInitiate.cpp (12 verified)
 // GENERATED from reports/verified_registry.json by portal/tools/registry_outputs.py. Do not edit.
-// PROGRESS: 11 of 14 functions matched (78.57%). NOT COMPLETE YET.
-// The 3 still to do are listed in their place in Original_Binary_Order_PC_1002.cpp as "// [TODO] address name (size)"
+// PROGRESS: 12 of 14 functions matched (85.71%). NOT COMPLETE YET.
+// The 2 still to do are listed in their place in Original_Binary_Order_PC_1002.cpp as "// [TODO] address name (size)"
 // lines, so you can see what is missing and where; matched ones are the C++ itself.
 // Every [VERIFIED] block compiled byte-for-byte with Microsoft (R) 32-bit C/C++ Optimizing Compiler Version 13.10.3052 for 80x86.
 // Blocks marked 'excerpt' are cut from the named source file and are built from that file;
@@ -231,6 +231,40 @@ public:
 void AITask_IdleChatInitiate::vfunc_44()
 {
     vfunc_52(0);
+}
+
+// ============================================================================
+// [VERIFIED] AITask_IdleChatInitiate::vfunc_55 (0x00532F80, 30 B)
+// By: dnb4ever | Flags: /O2 /Ot /Oy /G6 /Gd /GR /EHsc /Zp4
+// What it does: Returns one of two constant values depending on whether a probe check passes.
+// ============================================================================
+// bin: pc
+// va: 0x00532F80
+// what: Returns one of two constant values depending on whether a probe check passes.
+// tool: claude-haiku
+extern "C" float DAT_00764004;
+extern "C" float DAT_0074660c;
+extern "C" void* __cdecl sub_0050D6B0(void);
+
+class Obj_00532F80
+{
+public:
+    unsigned char sub_00532F80_check();
+};
+
+class Probe_00532F80
+{
+public:
+    unsigned char sub_00573200();
+};
+
+extern "C" float __cdecl sub_00532F80(void)
+{
+    Probe_00532F80* p = (Probe_00532F80*)sub_0050D6B0();
+    if (p->sub_00573200()) {
+        return DAT_00764004;
+    }
+    return DAT_0074660c;
 }
 
 // ============================================================================

@@ -1,8 +1,8 @@
 // ============================================================================
-// SCARFACE: THE WORLD IS YOURS — Retail PC Scarface.exe v1.00.2, pure3d/Page.cpp (2 verified)
+// SCARFACE: THE WORLD IS YOURS — Retail PC Scarface.exe v1.00.2, pure3d/Page.cpp (3 verified)
 // GENERATED from reports/verified_registry.json by portal/tools/registry_outputs.py. Do not edit.
-// PROGRESS: 2 of 4 functions matched (50.00%). NOT COMPLETE YET.
-// The 2 still to do are listed in their place in Original_Binary_Order_PC_1002.cpp as "// [TODO] address name (size)"
+// PROGRESS: 3 of 4 functions matched (75.00%). NOT COMPLETE YET.
+// The 1 still to do are listed in their place in Original_Binary_Order_PC_1002.cpp as "// [TODO] address name (size)"
 // lines, so you can see what is missing and where; matched ones are the C++ itself.
 // Every [VERIFIED] block compiled byte-for-byte with Microsoft (R) 32-bit C/C++ Optimizing Compiler Version 13.10.3052 for 80x86.
 // Blocks marked 'excerpt' are cut from the named source file and are built from that file;
@@ -45,6 +45,58 @@ Page* Page::vfunc_03(int a1)
 }
 
 } }
+
+// ============================================================================
+// [VERIFIED] pure3d::frontend::Page::vfunc_11 (0x006A3340, 78 B)
+// By: dnb4ever | Flags: /O2 /Ot /Oy /G7 /Gd /GR /EHsc /Zp4
+// What it does: Runs an action on each item in the list that passes its test or carries a flag.
+// ============================================================================
+// bin: pc
+// va: 0x006A3340
+// what: Runs an action on each item in the list that passes its test or carries a flag.
+// tool: claude-haiku
+class Item {
+public:
+    virtual void s0();
+    virtual void s1();
+    virtual void s2();
+    virtual void s3();
+    virtual void s4();
+    virtual void s5();
+    virtual void s6();
+    virtual void s7();
+    virtual void s8();
+    virtual bool s9();
+    virtual void s10();
+    virtual void s11();
+    char m_pad04[0x13 - 4];
+    unsigned char m_13;
+    char m_pad14[0x2C - 0x14];
+    unsigned char m_2C;
+};
+
+class Self {
+public:
+    char m_pad00[0x14];
+    Item** m_14;
+    Item** m_18;
+
+    void sub_006A3340();
+};
+
+void Self::sub_006A3340() {
+    int n = (int)(m_18 - m_14);
+    for (int i = 0; i < n; i++) {
+        Item* o = m_14[i];
+        if (o->s9()) {
+            if (o->m_13 != 0) {
+                o->s11();
+            }
+        } else if (o->m_2C & 0x40) {
+            o->s11();
+        }
+    }
+}
 
 // ============================================================================
 // [VERIFIED] pure3d::frontend::Page::vfunc_08 (0x006A3390, 54 B)

@@ -1,8 +1,8 @@
 // ============================================================================
-// SCARFACE: THE WORLD IS YOURS — Retail PC Scarface.exe v1.00.2, core/ControllerInputPointDirectInput.cpp (8 verified)
+// SCARFACE: THE WORLD IS YOURS — Retail PC Scarface.exe v1.00.2, core/ControllerInputPointDirectInput.cpp (10 verified)
 // GENERATED from reports/verified_registry.json by portal/tools/registry_outputs.py. Do not edit.
-// PROGRESS: 8 of 14 functions matched (57.14%). NOT COMPLETE YET.
-// The 6 still to do are listed in their place in Original_Binary_Order_PC_1002.cpp as "// [TODO] address name (size)"
+// PROGRESS: 10 of 14 functions matched (71.43%). NOT COMPLETE YET.
+// The 4 still to do are listed in their place in Original_Binary_Order_PC_1002.cpp as "// [TODO] address name (size)"
 // lines, so you can see what is missing and where; matched ones are the C++ itself.
 // Every [VERIFIED] block compiled byte-for-byte with Microsoft (R) 32-bit C/C++ Optimizing Compiler Version 13.10.3052 for 80x86.
 // Blocks marked 'excerpt' are cut from the named source file and are built from that file;
@@ -187,6 +187,59 @@ int ControllerInputPointDirectInput::vfunc_17(int a1)
     return a1;
 }
 
+}
+
+// ============================================================================
+// [VERIFIED] core::ControllerInputPointDirectInput::vfunc_08 (0x006DD400, 32 B)
+// By: dnb4ever | Flags: /O2 /Ot /Oy /G7 /Gd /GR /EHsc /Zp4
+// What it does: Records a value and its id only when no entry is currently set.
+// ============================================================================
+// bin: pc
+// va: 0x006DD400
+// what: Records a value and its id only when no entry is currently set.
+// tool: claude-haiku
+class Class_006DD400
+{
+public:
+    void sub_006DD400(int a1, int a2);
+    char m_pad00[0x16C];
+    int m_Field16C;
+    int m_Field170;
+};
+
+void Class_006DD400::sub_006DD400(int a1, int a2)
+{
+    if (m_Field16C == 0)
+    {
+        m_Field170 = a2;
+        m_Field16C = a1;
+    }
+}
+
+// ============================================================================
+// [VERIFIED] core::ControllerInputPointDirectInput::vfunc_09 (0x006DD420, 29 B)
+// By: dnb4ever | Flags: /O2 /Ot /Oy /G6 /Gd /GR /EHsc /Zp4
+// What it does: Clears the stored entry if its id matches the given value.
+// ============================================================================
+// bin: pc
+// va: 0x006DD420
+// what: Clears the stored entry if its id matches the given value.
+// tool: claude-haiku
+class Class_006DD420
+{
+public:
+    void sub_006DD420(int a1);
+    char m_pad00[0x16c];
+    int m_16c;
+    int m_170;
+};
+
+void Class_006DD420::sub_006DD420(int a1)
+{
+    if (m_16c == a1) {
+        m_16c = 0;
+        m_170 = 0;
+    }
 }
 
 // ============================================================================

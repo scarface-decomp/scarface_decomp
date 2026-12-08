@@ -1,8 +1,8 @@
 // ============================================================================
-// SCARFACE: THE WORLD IS YOURS — Retail PC Scarface.exe v1.00.2, pure3d/VectorCamera.cpp (5 verified)
+// SCARFACE: THE WORLD IS YOURS — Retail PC Scarface.exe v1.00.2, pure3d/VectorCamera.cpp (9 verified)
 // GENERATED from reports/verified_registry.json by portal/tools/registry_outputs.py. Do not edit.
-// PROGRESS: 5 of 21 functions matched (23.81%). NOT COMPLETE YET.
-// The 16 still to do are listed in their place in Original_Binary_Order_PC_1002.cpp as "// [TODO] address name (size)"
+// PROGRESS: 9 of 21 functions matched (42.86%). NOT COMPLETE YET.
+// The 12 still to do are listed in their place in Original_Binary_Order_PC_1002.cpp as "// [TODO] address name (size)"
 // lines, so you can see what is missing and where; matched ones are the C++ itself.
 // Every [VERIFIED] block compiled byte-for-byte with Microsoft (R) 32-bit C/C++ Optimizing Compiler Version 13.10.3052 for 80x86.
 // Blocks marked 'excerpt' are cut from the named source file and are built from that file;
@@ -264,5 +264,181 @@ void* VectorCamera::vfunc_16()
     return &m_Field8C;
 }
 
+}
+
+// ============================================================================
+// [VERIFIED] pure3d::VectorCamera::vfunc_17 (0x0069E3E0, 20 B)
+// By: dnb4ever | Flags: /O2 /Ot /Oy /G7 /Gd /GR /EHsc /Zp4
+// What it does: Returns true when the object's virtual query for this value returns zero.
+// ============================================================================
+// bin: pc
+// va: 0x0069E3E0
+// what: Returns true when the object's virtual query for this value returns zero.
+// tool: claude-haiku
+class Class_0069E3E0
+{
+public:
+    virtual void v00() {} virtual void v01() {} virtual void v02() {} virtual void v03() {}
+    virtual void v04() {} virtual void v05() {} virtual void v06() {} virtual void v07() {}
+    virtual void v08() {} virtual void v09() {} virtual void v10() {} virtual void v11() {}
+    virtual void v12() {} virtual void v13() {} virtual void v14() {} virtual void v15() {}
+    virtual void v16() {} virtual void v17() {} virtual void v18() {} virtual void v19() {}
+    virtual void v20() {} virtual void v21() {} virtual void v22() {}
+    virtual int v23(int) { return 0; }
+
+    int sub_0069E3E0(int a1);
+};
+
+int Class_0069E3E0::sub_0069E3E0(int a1)
+{
+    int r = v23(a1);
+    return r == 0;
+}
+
+// ============================================================================
+// [VERIFIED] pure3d::VectorCamera::vfunc_23 (0x0069E600, 140 B)
+// By: dnb4ever | Flags: /O2 /Ot /Oy /G6 /Gd /GR /EHsc /Zp4
+// What it does: Computes a bit mask describing which side of a set of limits the given point lies on.
+// ============================================================================
+// bin: pc
+// va: 0x0069E600
+// what: Computes a bit mask describing which side of a set of limits the given point lies on.
+// tool: claude-haiku
+extern "C" int __fastcall sub_0069E600(char* self, int dummy, float* v) {
+  float A = *(float*)(self + 0x24) * v[0];
+  float B = *(float*)(self + 0x28) * v[1];
+  float z = v[2];
+  int r = 0;
+  if (z > *(float*)(self + 0x20)) {
+    r = 2;
+  } else if (z < *(float*)(self + 0x1c)) {
+    r = 1;
+  }
+  if (B > z) {
+    r |= 4;
+  } else if (-B > z) {
+    r |= 8;
+  }
+  if (A > z) {
+    r |= 0x20;
+  } else if (-A > z) {
+    r |= 0x10;
+  }
+  return r;
+}
+
+// ============================================================================
+// [VERIFIED] pure3d::VectorCamera::vfunc_24 (0x0069E690, 51 B)
+// By: dnb4ever | Flags: /O2 /Ot /Oy /G7 /Gd /GR /EHsc /Zp4
+// What it does: Copies three stored values to the output, first calling a refresh hook if the flag is not set.
+// ============================================================================
+// bin: pc
+// va: 0x0069E690
+// what: Copies three stored values to the output, first calling a refresh hook if the flag is not set.
+// tool: x86-msvc71-r001 (fine-tuned local model)
+// Same machine code as sub_0027F2A0 (Proto 0x0027F2A0), which was matched first;
+// its addresses and names were swapped for this function's.
+// sub_0069E690 (Proto 0x0069E690, 51 bytes)
+// Starter code written from the disassembly. Names and types are guesses; rename and
+// retype them as you work it out. Calls and globals already use their real addresses.
+
+class Class_0069E690
+{
+public:
+    virtual void vfunc_00();
+    virtual void vfunc_01();
+    virtual void vfunc_02();
+    virtual void vfunc_03();
+    virtual void vfunc_04();
+    virtual void vfunc_05();
+    virtual void vfunc_06();
+    virtual void vfunc_07();
+    virtual void vfunc_08();
+    virtual void vfunc_09();
+    virtual void vfunc_10();
+    virtual void vfunc_11();
+    virtual void vfunc_12();
+    virtual void vfunc_13();
+    virtual void vfunc_14();
+    virtual void vfunc_15();
+    virtual void vfunc_16();
+    virtual void vfunc_17();
+    virtual void vfunc_18();
+    virtual void vfunc_19();
+    virtual void vfunc_20();
+    virtual void vfunc_21();
+    virtual void vfunc_22();
+    virtual void vfunc_23();
+    virtual void vfunc_24();
+    virtual void vfunc_25();
+    virtual void vfunc_26();
+    virtual void vfunc_27();
+    virtual void vfunc_28();
+    virtual void vfunc_29();
+    virtual void vfunc_30();
+    void sub_0069E690(int a1);
+    char m_pad04[0xB8];
+    int m_FieldBC; // +0xBC
+    int m_FieldC0; // +0xC0
+    int m_FieldC4; // +0xC4
+    char m_padC8[0x4];
+    bool m_FieldCC; // +0xCC
+};
+
+void Class_0069E690::sub_0069E690(int a1)
+{
+    if (!m_FieldCC) {
+        vfunc_30();
+    }
+    *(int*)a1 = m_FieldBC;
+    *(int*)(a1 + 4) = m_FieldC0;
+    *(int*)(a1 + 8) = m_FieldC4;
+}
+
+// ============================================================================
+// [VERIFIED] pure3d::VectorCamera::vfunc_26 (0x0069E6D0, 86 B)
+// By: dnb4ever | Flags: /O2 /Ot /Oy /G7 /Gd /GR /EHsc /Zp4
+// What it does: Checks a state value and runs update hooks on the owner and a second object when they need refresh.
+// ============================================================================
+// bin: pc
+// va: 0x0069E6D0
+// what: Checks a state value and runs update hooks on the owner and a second object when they need refresh.
+// tool: claude-haiku
+extern "C" struct Obj1* DAT_00831680;
+extern "C" struct Obj2* DAT_00831684;
+struct Shorty { short w; };
+
+struct Obj1 {
+virtual void d0(); virtual void d1(); virtual void d2(); virtual void d3(); virtual void d4(); virtual void d5(); virtual void d6(); virtual void d7(); virtual void d8(); virtual void d9();
+virtual void d10(); virtual void d11(); virtual void d12(); virtual void d13(); virtual void d14(); virtual void d15(); virtual void d16(); virtual void d17(); virtual void d18(); virtual void d19();
+virtual void d20(); virtual void d21(); virtual void d22(); virtual Shorty* d23();
+};
+struct Obj2 {
+virtual void d0(); virtual void d1(); virtual void d2(); virtual void d3(); virtual void d4(); virtual void d5(); virtual void d6(); virtual void d7(); virtual void d8(); virtual void d9();
+virtual void d10(); virtual void d11(); virtual void d12(); virtual void d13(); virtual void d14(); virtual void d15(); virtual void d16(); virtual void d17(); virtual void d18(); virtual void d19();
+virtual void d20(); virtual void d21(); virtual void d22(); virtual void d23(); virtual void d24(); virtual void d25(); virtual void d26(); virtual void d27(); virtual void d28(); virtual void d29();
+virtual void d30(int a, int b, int c, int d);
+};
+struct Self {
+virtual void d0(); virtual void d1(); virtual void d2(); virtual void d3(); virtual void d4(); virtual void d5(); virtual void d6();
+virtual void d7(int a, int b);
+virtual void d8(); virtual void d9();
+virtual void d10(); virtual void d11(); virtual void d12(); virtual void d13(); virtual void d14(); virtual void d15(); virtual void d16(); virtual void d17(); virtual void d18(); virtual void d19();
+virtual void d20(); virtual void d21(); virtual void d22(); virtual void d23(); virtual void d24(); virtual void d25(); virtual void d26(); virtual void d27(); virtual void d28(); virtual void d29();
+virtual void d30();
+char p4[8]; int f0c; int f10; int f14; int f18; int f1c; int f20; char p24[0xa8]; unsigned char bcc; char p_cd[7]; short sd4;
+};
+
+extern "C" void __fastcall sub_0069E6D0(Self* s, int unused) {
+    Obj1* g = DAT_00831680;
+    Shorty* r = g->d23();
+    if (r->w != s->sd4) {
+        s->d7(s->f10, s->f14);
+    }
+    if (!s->bcc) {
+        s->d30();
+    }
+    Obj2* h = DAT_00831684;
+    h->d30(s->f1c, s->f20, s->f0c, s->f18);
 }
 

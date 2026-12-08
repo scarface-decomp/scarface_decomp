@@ -1,8 +1,8 @@
 // ============================================================================
-// SCARFACE: THE WORLD IS YOURS — Retail PC Scarface.exe v1.00.2, fe/PimpYourMansionHUD.cpp (5 verified)
+// SCARFACE: THE WORLD IS YOURS — Retail PC Scarface.exe v1.00.2, fe/PimpYourMansionHUD.cpp (8 verified)
 // GENERATED from reports/verified_registry.json by portal/tools/registry_outputs.py. Do not edit.
-// PROGRESS: 5 of 11 functions matched (45.45%). NOT COMPLETE YET.
-// The 6 still to do are listed in their place in Original_Binary_Order_PC_1002.cpp as "// [TODO] address name (size)"
+// PROGRESS: 8 of 11 functions matched (72.73%). NOT COMPLETE YET.
+// The 3 still to do are listed in their place in Original_Binary_Order_PC_1002.cpp as "// [TODO] address name (size)"
 // lines, so you can see what is missing and where; matched ones are the C++ itself.
 // Every [VERIFIED] block compiled byte-for-byte with Microsoft (R) 32-bit C/C++ Optimizing Compiler Version 13.10.3052 for 80x86.
 // Blocks marked 'excerpt' are cut from the named source file and are built from that file;
@@ -60,6 +60,131 @@ public:
 void PimpYourMansionHUD::vfunc_01()
 {
     ((Object*)(int)this + -104)->sub_005B8D20(0);
+}
+
+// ============================================================================
+// [VERIFIED] PimpYourMansionHUD::vfunc_29 (0x005BDAE0, 45 B)
+// By: dnb4ever | Flags: /O2 /Ot /Oy /G6 /Gd /GR /EHsc /Zp4
+// What it does: Initializes two stored values by looking them up in game data at startup.
+// ============================================================================
+// bin: pc
+// va: 0x005BDAE0
+// what: Initializes two stored values by looking them up in game data at startup.
+// tool: x86-msvc71-r001 (fine-tuned local model)
+// Same machine code as sub_001B7030 (0x001B7030), which was matched first;
+// its addresses and names were swapped for this function's.
+// sub_005BDAE0 (0x005BDAE0, 45 bytes)
+// Starter code written from the disassembly. Names and types are guesses; rename and
+// retype them as you work it out. Calls and globals already use their real addresses.
+
+extern "C" char DAT_007520A4[];
+extern "C" char DAT_007520B0[];
+extern "C" void __cdecl sub_005A3870(void);
+extern "C" int __cdecl sub_00438F20(int);
+
+class Class_005BDAE0
+{
+public:
+    void sub_005BDAE0();
+    char m_pad00[0x80];
+    int m_Field80; // +0x80
+    int m_Field84; // +0x84
+};
+
+void Class_005BDAE0::sub_005BDAE0()
+{
+    sub_005A3870();
+    m_Field80 = sub_00438F20((int)DAT_007520B0);
+    m_Field84 = sub_00438F20((int)DAT_007520A4);
+}
+
+// ============================================================================
+// [VERIFIED] PimpYourMansionHUD::vfunc_35 (0x005BDB10, 107 B)
+// By: dnb4ever | Flags: /O2 /Ot /Oy /G6 /Gd /GR /EHsc /Zp4
+// What it does: Creates and starts a resource object for this entity, choosing one of two setup paths by the flag.
+// ============================================================================
+// bin: pc
+// va: 0x005BDB10
+// what: Creates and starts a resource object for this entity, choosing one of two setup paths by the flag.
+// tool: claude-haiku
+extern "C" void* __stdcall sub_00430570(int a, void* b, int c);
+
+struct Res_005BDB10 {
+  void sub_00430920();
+  void sub_004309D0();
+};
+
+struct Obj_005BDB10 {
+  char m_pad00[0x64];
+  bool sub_005A3AF0(int a, int b, int c);
+  bool sub_005BDB10(int a1, int a2, int a3);
+};
+
+bool Obj_005BDB10::sub_005BDB10(int a1, int a2, int a3) {
+  if (sub_005A3AF0(a1, 0, 0)) {
+    return true;
+  }
+  if ((unsigned char)a1 != 0) {
+    void* p = this != 0 ? (void*)((char*)this + 0x64) : (void*)0;
+    Res_005BDB10* r = (Res_005BDB10*)((void*(__stdcall*)(int, void*, int))sub_00430570)(0xd4, p, 0);
+    r->sub_00430920();
+    return false;
+  }
+  void* p2 = this != 0 ? (void*)((char*)this + 0x64) : (void*)0;
+  Res_005BDB10* r2 = (Res_005BDB10*)((void*(__stdcall*)(int, void*))sub_00430570)(0xd4, p2);
+  r2->sub_004309D0();
+  return false;
+}
+
+// ============================================================================
+// [VERIFIED] PimpYourMansionHUD::vfunc_54 (0x005BDBA0, 87 B)
+// By: dnb4ever | Flags: /O2 /Ot /Oy /G6 /Gd /GR /EHsc /Zp4
+// What it does: When the enabled bit is set, refreshes linked objects and adds a per-frame increment to a value until it reaches a cap.
+// ============================================================================
+// bin: pc
+// va: 0x005BDBA0
+// what: When the enabled bit is set, refreshes linked objects and adds a per-frame increment to a value until it reaches a cap.
+// tool: claude-haiku
+struct VA1 { virtual void v0(); virtual void v1(void* a); };
+struct VA2 { virtual void v0(); virtual void v1(void* a, int b); };
+struct Me { void sub_005A3990(void* a); };
+
+struct Unk_005BDBA0
+{
+    char pad_00[0x60];   /* off 0x0 */
+    unsigned char unk60; /* off 0x60 */
+    char pad_61[0xB];    /* off 0x61 */
+    void* unk6C;         /* off 0x6C */
+    char pad_70[0x4];    /* off 0x70 */
+    void* unk74;         /* off 0x74 */
+    char pad_78[0x10];   /* off 0x78 */
+    float unk88;         /* off 0x88 */
+};
+
+struct Unk_005BDBA0_2
+{
+    char pad_00[0x8];    /* off 0x0 */
+    float unk08;         /* off 0x8 */
+};
+
+extern "C" float DAT_0074DD5C;
+
+extern "C" void __fastcall sub_005BDBA0(Unk_005BDBA0* self, int unused, void* arg)
+{
+    if (self->unk60 & 1) {
+        ((Me*)self)->sub_005A3990(arg);
+        void* a = self->unk6C;
+        if (a != 0) {
+            ((VA1*)a)->v1(arg);
+        }
+        void* b = self->unk74;
+        if (b != 0) {
+            ((VA2*)b)->v1(arg, 0);
+        }
+        if (self->unk88 <= DAT_0074DD5C) {
+            self->unk88 = ((Unk_005BDBA0_2*)arg)->unk08 + self->unk88;
+        }
+    }
 }
 
 // ============================================================================

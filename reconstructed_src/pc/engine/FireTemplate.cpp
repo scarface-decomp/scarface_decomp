@@ -1,9 +1,7 @@
 // ============================================================================
-// SCARFACE: THE WORLD IS YOURS — Retail PC Scarface.exe v1.00.2, engine/FireTemplate.cpp (3 verified)
+// SCARFACE: THE WORLD IS YOURS — Retail PC Scarface.exe v1.00.2, engine/FireTemplate.cpp (4 verified)
 // GENERATED from reports/verified_registry.json by portal/tools/registry_outputs.py. Do not edit.
-// PROGRESS: 3 of 4 functions matched (75.00%). NOT COMPLETE YET.
-// The 1 still to do are listed in their place in Original_Binary_Order_PC_1002.cpp as "// [TODO] address name (size)"
-// lines, so you can see what is missing and where; matched ones are the C++ itself.
+// PROGRESS: COMPLETE. All 4 functions are matched.
 // Every [VERIFIED] block compiled byte-for-byte with Microsoft (R) 32-bit C/C++ Optimizing Compiler Version 13.10.3052 for 80x86.
 // Blocks marked 'excerpt' are cut from the named source file and are built from that file;
 // every other block compiles on its own. The file as a whole is not one translation unit.
@@ -30,6 +28,41 @@ public:
 void* FireTemplate::vfunc_00()
 {
     return DAT_008274C8;
+}
+
+// ============================================================================
+// [VERIFIED] FireTemplate::vfunc_10 (0x0059C4D0, 24 B)
+// By: dnb4ever | Flags: /O2 /Ot /Oy /G7 /Gd /GR /EHsc /Zp4
+// What it does: Sets a one-time flag and forwards the stored value to a helper, only on the first call.
+// ============================================================================
+// bin: pc
+// va: 0x0059C4D0
+// what: Sets a one-time flag and forwards the stored value to a helper, only on the first call.
+// tool: claude-haiku
+class Sub_0059C4D0
+{
+public:
+    void sub_00436500(unsigned short v);
+};
+
+class Class_0059C4D0
+{
+public:
+    void sub_0059C4D0();
+    char m_pad00[0x20];
+    volatile unsigned short m_Field20; // +0x20
+    volatile unsigned char m_Field22;  // +0x22
+    char m_pad23;
+    Sub_0059C4D0 m_Field24;            // +0x24
+};
+
+void Class_0059C4D0::sub_0059C4D0()
+{
+    if (!m_Field22) {
+        unsigned short v = m_Field20;
+        m_Field22 = 1;
+        m_Field24.sub_00436500(v);
+    }
 }
 
 // ============================================================================

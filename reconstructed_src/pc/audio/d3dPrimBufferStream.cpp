@@ -1,8 +1,8 @@
 // ============================================================================
-// SCARFACE: THE WORLD IS YOURS — Retail PC Scarface.exe v1.00.2, audio/d3dPrimBufferStream.cpp (13 verified)
+// SCARFACE: THE WORLD IS YOURS — Retail PC Scarface.exe v1.00.2, audio/d3dPrimBufferStream.cpp (14 verified)
 // GENERATED from reports/verified_registry.json by portal/tools/registry_outputs.py. Do not edit.
-// PROGRESS: 13 of 18 functions matched (72.22%). NOT COMPLETE YET.
-// The 5 still to do are listed in their place in Original_Binary_Order_PC_1002.cpp as "// [TODO] address name (size)"
+// PROGRESS: 14 of 18 functions matched (77.78%). NOT COMPLETE YET.
+// The 4 still to do are listed in their place in Original_Binary_Order_PC_1002.cpp as "// [TODO] address name (size)"
 // lines, so you can see what is missing and where; matched ones are the C++ itself.
 // Every [VERIFIED] block compiled byte-for-byte with Microsoft (R) 32-bit C/C++ Optimizing Compiler Version 13.10.3052 for 80x86.
 // Blocks marked 'excerpt' are cut from the named source file and are built from that file;
@@ -452,6 +452,30 @@ int d3dPrimBufferStream::vfunc_08(int a1, int a2, int a3)
     return a2;
 }
 
+}
+
+// ============================================================================
+// [VERIFIED] pure3d::d3dPrimBufferStream::vfunc_17 (0x007042F0, 61 B)
+// By: dnb4ever | Flags: /O2 /Ot /Oy /G6 /Gd /GR /EHsc /Zp4
+// What it does: Stores four values, each scaled by 3, into a byte buffer after a setup call.
+// ============================================================================
+// bin: pc
+// va: 0x007042F0
+// what: Stores four values, each scaled by 3, into a byte buffer after a setup call.
+// tool: claude-haiku
+struct Obj42 {
+    char pad0[0x50];
+    unsigned char* f50;
+    void sub_00703DE0();
+    void sub_007042F0(unsigned char a, unsigned char b, unsigned char c, unsigned char d);
+};
+
+void Obj42::sub_007042F0(unsigned char a, unsigned char b, unsigned char c, unsigned char d) {
+    sub_00703DE0();
+    f50[0] = (unsigned char)(c * 3);
+    f50[1] = (unsigned char)(b * 3);
+    f50[2] = (unsigned char)(a * 3);
+    f50[3] = (unsigned char)(d * 3);
 }
 
 // ============================================================================

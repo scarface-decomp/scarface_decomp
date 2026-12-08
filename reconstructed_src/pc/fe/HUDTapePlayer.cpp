@@ -1,8 +1,8 @@
 // ============================================================================
-// SCARFACE: THE WORLD IS YOURS — Retail PC Scarface.exe v1.00.2, fe/HUDTapePlayer.cpp (7 verified)
+// SCARFACE: THE WORLD IS YOURS — Retail PC Scarface.exe v1.00.2, fe/HUDTapePlayer.cpp (8 verified)
 // GENERATED from reports/verified_registry.json by portal/tools/registry_outputs.py. Do not edit.
-// PROGRESS: 7 of 15 functions matched (46.67%). NOT COMPLETE YET.
-// The 8 still to do are listed in their place in Original_Binary_Order_PC_1002.cpp as "// [TODO] address name (size)"
+// PROGRESS: 8 of 15 functions matched (53.33%). NOT COMPLETE YET.
+// The 7 still to do are listed in their place in Original_Binary_Order_PC_1002.cpp as "// [TODO] address name (size)"
 // lines, so you can see what is missing and where; matched ones are the C++ itself.
 // Every [VERIFIED] block compiled byte-for-byte with Microsoft (R) 32-bit C/C++ Optimizing Compiler Version 13.10.3052 for 80x86.
 // Blocks marked 'excerpt' are cut from the named source file and are built from that file;
@@ -169,6 +169,41 @@ extern "C" void __fastcall sub_005BA8A0(char* value, int unused)
 {
     ((VObject*)((int)value + -104))->Unk_3B(1);
     return;
+}
+
+// ============================================================================
+// [VERIFIED] HUDTapePlayer::vfunc_29 (0x005CD760, 65 B)
+// By: dnb4ever | Flags: /O2 /Ot /Oy /G6 /Gd /GR /EHsc /Zp4
+// What it does: Loads four stored game values at startup.
+// ============================================================================
+// bin: pc
+// va: 0x005CD760
+// what: Loads four stored game values at startup.
+// tool: claude-haiku
+extern "C" char DAT_00754E08;
+extern "C" char DAT_00754DFC;
+extern "C" char DAT_00754DF0;
+extern "C" int __cdecl sub_00438F20(int a1);
+
+class Class_005CD760
+{
+public:
+    void sub_005CD760();
+    void sub_005A3870();
+    char m_pad00[0x6C];
+    int m_Field6C; // +0x6C
+    int m_Field70; // +0x70
+    int m_Field74; // +0x74
+    int m_Field78; // +0x78
+};
+
+void Class_005CD760::sub_005CD760()
+{
+    sub_005A3870();
+    m_Field6C = sub_00438F20((int)&DAT_00754E08);
+    m_Field70 = sub_00438F20((int)&DAT_00754DFC);
+    m_Field74 = sub_00438F20((int)&DAT_00754DFC);
+    m_Field78 = sub_00438F20((int)&DAT_00754DF0);
 }
 
 // ============================================================================

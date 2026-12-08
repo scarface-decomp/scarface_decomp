@@ -1,8 +1,8 @@
 // ============================================================================
-// SCARFACE: THE WORLD IS YOURS — Retail PC Scarface.exe v1.00.2, core/ControllerSystemDirectInput.cpp (5 verified)
+// SCARFACE: THE WORLD IS YOURS — Retail PC Scarface.exe v1.00.2, core/ControllerSystemDirectInput.cpp (9 verified)
 // GENERATED from reports/verified_registry.json by portal/tools/registry_outputs.py. Do not edit.
-// PROGRESS: 5 of 11 functions matched (45.45%). NOT COMPLETE YET.
-// The 6 still to do are listed in their place in Original_Binary_Order_PC_1002.cpp as "// [TODO] address name (size)"
+// PROGRESS: 9 of 11 functions matched (81.82%). NOT COMPLETE YET.
+// The 2 still to do are listed in their place in Original_Binary_Order_PC_1002.cpp as "// [TODO] address name (size)"
 // lines, so you can see what is missing and where; matched ones are the C++ itself.
 // Every [VERIFIED] block compiled byte-for-byte with Microsoft (R) 32-bit C/C++ Optimizing Compiler Version 13.10.3052 for 80x86.
 // Blocks marked 'excerpt' are cut from the named source file and are built from that file;
@@ -34,6 +34,121 @@ void Class_006DCCE0::sub_006DCCE0(int value)
     if (m_Field20 == 0) {
         m_Field20 = value;
     }
+}
+
+// ============================================================================
+// [VERIFIED] core::ControllerSystemDirectInput::vfunc_07 (0x006DCCF0, 77 B)
+// By: dnb4ever | Flags: /O2 /Ot /Oy /G6 /Gd /GR /EHsc /Zp4
+// What it does: Sets a mode flag and value, then notifies each node in a linked list.
+// ============================================================================
+// bin: pc
+// va: 0x006DCCF0
+// what: Sets a mode flag and value, then notifies each node in a linked list.
+// tool: claude-haiku
+struct Node {
+virtual void d0(); virtual void d1(); virtual void d2(); virtual void d3(); virtual void d4(); virtual void d5(); virtual void d6(); virtual void d7();
+virtual void d8(int a, int b); virtual void d9(); virtual void d10(); virtual void d11(); virtual void d12(); virtual void d13(); virtual void d14(); virtual void d15(); virtual void d16(); virtual void d17();
+virtual void d18(int a, int b);
+char p[0x280 - 4]; Node* f280;
+};
+struct Self {
+virtual void d0(); virtual void d1(); virtual void d2(); virtual void d3(); virtual void d4(); virtual void d5(); virtual void d6(); virtual void d7();
+virtual void d8(int a, int b);
+char p4[0x10]; unsigned char b14; char p15[7]; int f1c; char p20[8]; Node* f28; char p2c[4]; int f30;
+};
+
+extern "C" void __fastcall sub_006DCCF0(Self* s, int unused, int flag) {
+    int v;
+    if (flag == 0) {
+        s->b14 = 0;
+        s->d8(0, 0);
+        v = 0x10;
+    } else {
+        s->b14 = 1;
+        v = flag;
+    }
+    s->f1c = v;
+    Node* p = s->f28;
+    int b = s->f30;
+    while (p != 0) {
+        p->d18(s->f1c, b);
+        p = p->f280;
+    }
+}
+
+// ============================================================================
+// [VERIFIED] core::ControllerSystemDirectInput::vfunc_10 (0x006DCD90, 28 B)
+// By: dnb4ever | Flags: /O2 /Ot /Oy /G7 /Gd /GR /EHsc /Zp4
+// What it does: Stores a value, then calls a virtual handler if a flag is set.
+// ============================================================================
+// bin: pc
+// va: 0x006DCD90
+// what: Stores a value, then calls a virtual handler if a flag is set.
+// tool: claude-haiku
+class Class_006DCD90
+{
+public:
+    virtual void vf_00(); virtual void vf_01(); virtual void vf_02(); virtual void vf_03(); virtual void vf_04(); virtual void vf_05(); virtual void vf_06();
+    virtual void vf_07(int a);
+    void sub_006DCD90(int a1);
+    char m_pad04[0x10];
+    unsigned char m_Field14;
+    char m_pad15[0x7];
+    int m_Field1C;
+    char m_pad20[0x10];
+    int m_Field30;
+};
+
+void Class_006DCD90::sub_006DCD90(int a1)
+{
+    m_Field30 = a1;
+    if (m_Field14) {
+        vf_07(m_Field1C);
+    }
+}
+
+// ============================================================================
+// [VERIFIED] core::ControllerSystemDirectInput::vfunc_13 (0x006DE550, 55 B)
+// By: dnb4ever | Flags: /O2 /Ot /Oy /G7 /Gd /GR /EHsc /Zp4
+// What it does: Probably calls a virtual method on each node in a linked list, then calls a handler if a flag is zero.
+// ============================================================================
+// bin: pc
+// va: 0x006DE550
+// what: Probably calls a virtual method on each node in a linked list, then calls a handler if a flag is zero.
+// tool: claude-haiku
+struct Node {
+  void** vt;
+  char pad[0x280 - 4];
+  Node* f280;
+};
+struct Obj {
+  virtual void v0();
+  virtual void v1();
+  virtual void v2();
+  virtual void v3();
+  virtual void v4();
+  virtual void v5();
+  virtual void v6();
+  virtual void v7();
+  virtual void v8();
+  virtual void v9(int v);
+  char pad[0x14 - 4];
+  unsigned char f14;
+  char pad2[0x28 - 0x15];
+  Node* f28;
+  void sub_006DE550();
+};
+extern "C" int __cdecl sub_006DC040(void);
+
+void Obj::sub_006DE550() {
+  Node* n = f28;
+  while (n) {
+    ((void (__fastcall*)(void*))n->vt[21])(n);
+    n = n->f280;
+  }
+  if (f14 == 0) {
+    v9(sub_006DC040());
+  }
 }
 
 // ============================================================================
@@ -155,6 +270,29 @@ void ControllerSystemDirectInput::vfunc_09(int a1)
     }
 }
 
+}
+
+// ============================================================================
+// [VERIFIED] core::ControllerSystemDirectInput::vfunc_05 (0x006DE650, 38 B)
+// By: dnb4ever | Flags: /O2 /Ot /Oy /G7 /Gd /GR /EHsc /Zp4
+// What it does: Returns the node at the given index in a linked list, or null if there is none.
+// ============================================================================
+// bin: pc
+// va: 0x006DE650
+// what: Returns the node at the given index in a linked list, or null if there is none.
+// tool: claude-haiku
+struct Obj { void* sub_006DE650(int n); };
+
+void* Obj::sub_006DE650(int n) {
+    char* self = (char*)this;
+    int i = 0;
+    char* p = *(char**)(self + 0x28);
+    while (p) {
+        if (i == n) return p;
+        p = *(char**)(p + 0x280);
+        i++;
+    }
+    return 0;
 }
 
 // ============================================================================

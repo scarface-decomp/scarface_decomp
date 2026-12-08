@@ -1,8 +1,8 @@
 // ============================================================================
-// SCARFACE: THE WORLD IS YOURS — Retail PC Scarface.exe v1.00.2, core/GameMemorySegmentCollection.cpp (10 verified)
+// SCARFACE: THE WORLD IS YOURS — Retail PC Scarface.exe v1.00.2, core/GameMemorySegmentCollection.cpp (12 verified)
 // GENERATED from reports/verified_registry.json by portal/tools/registry_outputs.py. Do not edit.
-// PROGRESS: 10 of 15 functions matched (66.67%). NOT COMPLETE YET.
-// The 5 still to do are listed in their place in Original_Binary_Order_PC_1002.cpp as "// [TODO] address name (size)"
+// PROGRESS: 12 of 15 functions matched (80.00%). NOT COMPLETE YET.
+// The 3 still to do are listed in their place in Original_Binary_Order_PC_1002.cpp as "// [TODO] address name (size)"
 // lines, so you can see what is missing and where; matched ones are the C++ itself.
 // Every [VERIFIED] block compiled byte-for-byte with Microsoft (R) 32-bit C/C++ Optimizing Compiler Version 13.10.3052 for 80x86.
 // Blocks marked 'excerpt' are cut from the named source file and are built from that file;
@@ -272,6 +272,36 @@ int GameMemorySegmentCollection::vfunc_14()
 }
 
 // ============================================================================
+// [VERIFIED] GameMemorySegmentCollection::vfunc_15 (0x0043C4E0, 45 B)
+// By: dnb4ever | Flags: /O2 /Ot /Oy /G7 /Gd /GR /EHsc /Zp4
+// What it does: Computes the total byte size for this object's entries, rounding each entry to alignment.
+// ============================================================================
+// bin: pc
+// va: 0x0043C4E0
+// what: Computes the total byte size for this object's entries, rounding each entry to alignment.
+// tool: claude-haiku
+extern "C" int __cdecl radMemoryRoundUp(int, int);
+
+class Class_0043C4E0
+{
+public:
+    int sub_0043C4E0();
+    char m_pad00[0x10];
+    int m_Field10;
+    int m_Field14;
+    int m_Field18;
+    int m_Field1C;
+};
+
+int Class_0043C4E0::sub_0043C4E0()
+{
+    int t1 = m_Field10;
+    int t2 = m_Field14 * 8;
+    int t3 = radMemoryRoundUp(m_Field14 << 3, m_Field1C);
+    return t3 + (m_Field18 * m_Field14) + t1;
+}
+
+// ============================================================================
 // [VERIFIED] GameMemorySegmentCollection::vfunc_00 (0x0043C580, 8 B)
 // By: NoahBPeterson | Flags: /O2 /Ot /Oy /G6 /Gd /GR /EHsc /Zp4
 // ============================================================================
@@ -296,6 +326,40 @@ public:
 };
 
 GameMemorySegmentCollection::GameMemorySegmentCollection() {}                  // building one is what makes the compiler write its tables and the thunk
+
+// ============================================================================
+// [VERIFIED] GameMemorySegmentCollection::vfunc_03 (0x0043C6E0, 36 B)
+// By: dnb4ever | Flags: /O2 /Ot /Oy /G6 /Gd /GR /EHsc /Zp4
+// What it does: Runs a cleanup routine and, if the flag is set, passes this object to a release routine.
+// ============================================================================
+// bin: pc
+// va: 0x0043C6E0
+// what: Runs a cleanup routine and, if the flag is set, passes this object to a release routine.
+// tool: x86-msvc71-r001 (fine-tuned local model)
+// Same machine code as sub_000275A0 (0x000275A0), which was matched first;
+// its addresses and names were swapped for this function's.
+// sub_0043C6E0 (0x0043C6E0, 36 bytes)
+// Starter code written from the disassembly. Names and types are guesses; rename and
+// retype them as you work it out. Calls and globals already use their real addresses.
+
+extern "C" int DAT_007F5A70;
+extern "C" void __cdecl sub_0043C5B0(void);
+extern "C" void __cdecl sub_006DC430(int, int);
+
+class Class_0043C6E0
+{
+public:
+    Class_0043C6E0* sub_0043C6E0(int a1);
+};
+
+Class_0043C6E0* Class_0043C6E0::sub_0043C6E0(int a1)
+{
+    sub_0043C5B0();
+    if (a1 & 1) {
+        sub_006DC430(DAT_007F5A70, (int)this);
+    }
+    return this;
+}
 
 // ============================================================================
 // [VERIFIED] GameMemorySegmentCollection::vfunc_00 (0x006E0010, 5 B)

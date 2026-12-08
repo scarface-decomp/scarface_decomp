@@ -1,8 +1,8 @@
 // ============================================================================
-// SCARFACE: THE WORLD IS YOURS — Retail PC Scarface.exe v1.00.2, engine/GenericMeter.cpp (3 verified)
+// SCARFACE: THE WORLD IS YOURS — Retail PC Scarface.exe v1.00.2, engine/GenericMeter.cpp (4 verified)
 // GENERATED from reports/verified_registry.json by portal/tools/registry_outputs.py. Do not edit.
-// PROGRESS: 3 of 5 functions matched (60.00%). NOT COMPLETE YET.
-// The 2 still to do are listed in their place in Original_Binary_Order_PC_1002.cpp as "// [TODO] address name (size)"
+// PROGRESS: 4 of 5 functions matched (80.00%). NOT COMPLETE YET.
+// The 1 still to do are listed in their place in Original_Binary_Order_PC_1002.cpp as "// [TODO] address name (size)"
 // lines, so you can see what is missing and where; matched ones are the C++ itself.
 // Every [VERIFIED] block compiled byte-for-byte with Microsoft (R) 32-bit C/C++ Optimizing Compiler Version 13.10.3052 for 80x86.
 // Blocks marked 'excerpt' are cut from the named source file and are built from that file;
@@ -32,6 +32,33 @@ public:
 float GenericMeter::vfunc_03()
 {
     return m_Field04;
+}
+
+// ============================================================================
+// [VERIFIED] GenericMeter::vfunc_04 (0x005A2350, 37 B)
+// By: dnb4ever | Flags: /O2 /Ot /Oy /G6 /Gd /GR /EHsc /Zp4
+// What it does: Stores the given value, or 1.0 if it is below the threshold.
+// ============================================================================
+// bin: pc
+// va: 0x005A2350
+// what: Stores the given value, or 1.0 if it is below the threshold.
+// tool: claude-haiku
+extern "C" const float DAT_0072f994;
+
+class Class_005A2350
+{
+public:
+    void sub_005A2350(float a1);
+    char m_pad00[8];
+    float m_Field08;
+};
+
+void Class_005A2350::sub_005A2350(float a1)
+{
+    if (a1 >= DAT_0072f994)
+        m_Field08 = a1;
+    else
+        m_Field08 = 1.0f;
 }
 
 // ============================================================================

@@ -1,8 +1,8 @@
 // ============================================================================
-// SCARFACE: THE WORLD IS YOURS — Retail PC Scarface.exe v1.00.2, fe/GenericMenuClient.cpp (6 verified)
+// SCARFACE: THE WORLD IS YOURS — Retail PC Scarface.exe v1.00.2, fe/GenericMenuClient.cpp (9 verified)
 // GENERATED from reports/verified_registry.json by portal/tools/registry_outputs.py. Do not edit.
-// PROGRESS: 6 of 11 functions matched (54.55%). NOT COMPLETE YET.
-// The 5 still to do are listed in their place in Original_Binary_Order_PC_1002.cpp as "// [TODO] address name (size)"
+// PROGRESS: 9 of 11 functions matched (81.82%). NOT COMPLETE YET.
+// The 2 still to do are listed in their place in Original_Binary_Order_PC_1002.cpp as "// [TODO] address name (size)"
 // lines, so you can see what is missing and where; matched ones are the C++ itself.
 // Every [VERIFIED] block compiled byte-for-byte with Microsoft (R) 32-bit C/C++ Optimizing Compiler Version 13.10.3052 for 80x86.
 // Blocks marked 'excerpt' are cut from the named source file and are built from that file;
@@ -38,6 +38,101 @@ public:
 void GenericMenuClient::vfunc_01()
 {
     m_Field14.Call();
+}
+
+// ============================================================================
+// [VERIFIED] GenericMenuClient::vfunc_04 (0x005C4590, 30 B)
+// By: dnb4ever | Flags: /O2 /Ot /Oy /G7 /Gd /GR /EHsc /Zp4
+// What it does: Calls a method on a member object and plays a frontend sound unless the flag is set.
+// ============================================================================
+// bin: pc
+// va: 0x005C4590
+// what: Calls a method on a member object and plays a frontend sound unless the flag is set.
+// tool: claude-haiku
+extern "C" void __cdecl FrontendPlaySound(int a);
+
+struct Obj_005C4590
+{
+    virtual void v0() {}
+    virtual void v1() {}
+    virtual void v2() {}
+    virtual void v3() {}
+};
+
+class Class_005C4590
+{
+public:
+    void sub_005C4590(unsigned char a1, int a2);
+    char m_pad00[0x14];
+    Obj_005C4590 m_Field14;
+};
+
+void Class_005C4590::sub_005C4590(unsigned char a1, int a2)
+{
+    m_Field14.v3();
+    if (!a1)
+        FrontendPlaySound(a2);
+}
+
+// ============================================================================
+// [VERIFIED] GenericMenuClient::vfunc_05 (0x005C45B0, 30 B)
+// By: dnb4ever | Flags: /O2 /Ot /Oy /G7 /Gd /GR /EHsc /Zp4
+// What it does: Calls a method on a member object and plays a frontend sound unless the flag is set.
+// ============================================================================
+// bin: pc
+// va: 0x005C45B0
+// what: Calls a method on a member object and plays a frontend sound unless the flag is set.
+// tool: claude-haiku
+extern "C" void __cdecl FrontendPlaySound(int id);
+
+class Sub_005C45B0
+{
+public:
+    virtual void v0() {}
+    virtual void v1() {}
+    virtual void v2() {}
+    virtual void v3() {}
+    virtual void v4() {}
+};
+
+class Class_005C45B0
+{
+public:
+    void sub_005C45B0(unsigned char a1, int a2);
+    char m_pad00[0x14];
+    Sub_005C45B0 m_Field14;
+};
+
+void Class_005C45B0::sub_005C45B0(unsigned char a1, int a2)
+{
+    m_Field14.v4();
+    if (!a1) {
+        FrontendPlaySound(a2);
+    }
+}
+
+// ============================================================================
+// [VERIFIED] GenericMenuClient::vfunc_06 (0x005C45D0, 21 B)
+// By: dnb4ever | Flags: /O2 /Ot /Oy /G7 /Gd /GR /EHsc /Zp4
+// What it does: Plays a frontend sound unless the flag is set.
+// ============================================================================
+// bin: pc
+// va: 0x005C45D0
+// what: Plays a frontend sound unless the flag is set.
+// tool: x86-msvc71-r001 (fine-tuned local model)
+// Same machine code as sub_00194350 (0x00194350), which was matched first;
+// its addresses and names were swapped for this function's.
+// sub_005C45D0 (0x005C45D0, 21 bytes)
+// Starter code written from the disassembly. Names and types are guesses; rename and
+// retype them as you work it out. Calls and globals already use their real addresses.
+
+extern "C" void __cdecl FrontendPlaySound(int);
+
+void __stdcall sub_005C45D0(bool a1, int a2)
+{
+    if (!a1) {
+        FrontendPlaySound(a2);
+    }
 }
 
 // ============================================================================

@@ -1,8 +1,8 @@
 // ============================================================================
-// SCARFACE: THE WORLD IS YOURS — Retail PC Scarface.exe v1.00.2, engine/WorldAmbienceSpawnObject.cpp (9 verified)
+// SCARFACE: THE WORLD IS YOURS — Retail PC Scarface.exe v1.00.2, engine/WorldAmbienceSpawnObject.cpp (11 verified)
 // GENERATED from reports/verified_registry.json by portal/tools/registry_outputs.py. Do not edit.
-// PROGRESS: 9 of 13 functions matched (69.23%). NOT COMPLETE YET.
-// The 4 still to do are listed in their place in Original_Binary_Order_PC_1002.cpp as "// [TODO] address name (size)"
+// PROGRESS: 11 of 13 functions matched (84.62%). NOT COMPLETE YET.
+// The 2 still to do are listed in their place in Original_Binary_Order_PC_1002.cpp as "// [TODO] address name (size)"
 // lines, so you can see what is missing and where; matched ones are the C++ itself.
 // Every [VERIFIED] block compiled byte-for-byte with Microsoft (R) 32-bit C/C++ Optimizing Compiler Version 13.10.3052 for 80x86.
 // Blocks marked 'excerpt' are cut from the named source file and are built from that file;
@@ -330,6 +330,28 @@ L_1D:
 }
 
 // ============================================================================
+// [VERIFIED] WorldAmbienceSpawnObject::vfunc_45 (0x00605490, 19 B)
+// By: dnb4ever | Flags: /O2 /Ot /Oy /G6 /Gd /GR /EHsc /Zp4
+// What it does: Returns 8 if the object's flag bit 0 is set, otherwise 4.
+// ============================================================================
+// bin: pc
+// va: 0x00605490
+// what: Returns 8 if the object's flag bit 0 is set, otherwise 4.
+// tool: claude-haiku
+class Class_00605490
+{
+public:
+    int sub_00605490();
+    char m_pad00[0xB4];
+    unsigned char m_FieldB4;
+};
+
+int Class_00605490::sub_00605490()
+{
+    return (m_FieldB4 & 1) ? 8 : 4;
+}
+
+// ============================================================================
 // [VERIFIED] WorldAmbienceSpawnObject::vfunc_13 (0x00605570, 105 B)
 // By: RRutherrfordd (Founder) | Flags: /O2 /Ot /Oy /G7 /Gd /GR /EHsc /Zp4
 // ============================================================================
@@ -385,6 +407,47 @@ void WorldAmbienceSpawnObject::vfunc_13()
     t4 = m_Field9C;
     if (m_Field9C) {
         m_Field9C = sub_007027CC(sub_004447B0(t4), 0, (int)DAT_007B8C70, (int)DAT_007DB4E4, 0);
+    }
+}
+
+// ============================================================================
+// [VERIFIED] WorldAmbienceSpawnObject::vfunc_40 (0x00605660, 43 B)
+// By: dnb4ever | Flags: /O2 /Ot /Oy /G7 /Gd /GR /EHsc /Zp4
+// What it does: Clears a flag, then sets a second flag when a zero argument matches a condition byte or a related flag is already set.
+// ============================================================================
+// bin: pc
+// va: 0x00605660
+// what: Clears a flag, then sets a second flag when a zero argument matches a condition byte or a related flag is already set.
+// tool: x86-msvc71-r001 (fine-tuned local model)
+// verify: python portal/verify.py reports/to_submit/pc_00605660.cpp --va 0x00605660 --bin pc --match 'sub_00605660'
+// bin: pc
+// va: 0x00605660
+// unit: byte twin of xb 0x001EB0B0 (sub_001EB0B0): its verified C++ with the addresses renamed (portal/scripts/port_twins.py)
+// tool: Claude Opus 5.5 (the xb match), carried over by port_twins.py
+
+// sub_00605660 (0x001EB0B0, 43 bytes)
+// Starter code written from the disassembly. Names and types are guesses; rename and
+// retype them as you work it out. Calls and globals already use their real addresses.
+
+struct Unk_00605660 {
+    char pad_00[0x269];   /* off 0x0 */
+    unsigned char unk269; /* off 0x269 */
+};
+
+class Class_00605660 {
+  public:
+    void sub_00605660(int a1, int a2);
+    char m_pad00[0x77];
+    unsigned char m_Field77; // +0x77
+    char m_pad78[0x3B];
+    unsigned char m_FieldB3; // +0xB3
+    unsigned char m_FieldB4; // +0xB4
+};
+
+void Class_00605660::sub_00605660(int a1, int a2) {
+    m_FieldB3 &= 253;
+    if ((!a2 && (((Unk_00605660 *)a1)->unk269 & 1)) || (m_FieldB4 & 8)) {
+        m_Field77 |= 16;
     }
 }
 

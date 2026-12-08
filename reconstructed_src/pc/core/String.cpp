@@ -1,8 +1,8 @@
 // ============================================================================
-// SCARFACE: THE WORLD IS YOURS — Retail PC Scarface.exe v1.00.2, core/String.cpp (16 verified)
+// SCARFACE: THE WORLD IS YOURS — Retail PC Scarface.exe v1.00.2, core/String.cpp (20 verified)
 // GENERATED from reports/verified_registry.json by portal/tools/registry_outputs.py. Do not edit.
-// PROGRESS: 16 of 23 functions matched (69.57%). NOT COMPLETE YET.
-// The 7 still to do are listed in their place in Original_Binary_Order_PC_1002.cpp as "// [TODO] address name (size)"
+// PROGRESS: 20 of 23 functions matched (86.96%). NOT COMPLETE YET.
+// The 3 still to do are listed in their place in Original_Binary_Order_PC_1002.cpp as "// [TODO] address name (size)"
 // lines, so you can see what is missing and where; matched ones are the C++ itself.
 // Every [VERIFIED] block compiled byte-for-byte with Microsoft (R) 32-bit C/C++ Optimizing Compiler Version 13.10.3052 for 80x86.
 // Blocks marked 'excerpt' are cut from the named source file and are built from that file;
@@ -454,6 +454,116 @@ void String::vfunc_16()
     vfunc_15();
 }
 
+}
+
+// ============================================================================
+// [VERIFIED] core::String::vfunc_15 (0x006E03F0, 55 B)
+// By: dnb4ever | Flags: /O2 /Ot /Oy /G6 /Gd /GR /EHsc /Zp4
+// What it does: Formats the given number as text and passes it to a method on this object.
+// ============================================================================
+// bin: pc
+// va: 0x006E03F0
+// what: Formats the given number as text and passes it to a method on this object.
+// tool: claude-haiku
+extern "C" char DAT_007331c8[];
+extern "C" __declspec(dllimport) int __cdecl sprintf(char*, const char*, ...);
+
+struct Obj {
+    virtual void f0(); virtual void f1(); virtual void f2(); virtual void f3();
+    virtual void f4(); virtual void f5(); virtual void f6(); virtual void f7();
+    virtual void f8(); virtual void f9(); virtual void f10(); virtual void f11();
+    virtual void f12(); virtual void f13(); virtual void f14(); virtual void f15();
+    virtual void f16(); virtual void f17(char* s);
+    void sub_006E03F0(int v);
+};
+
+void Obj::sub_006E03F0(int v) {
+    char buf[0x100];
+    sprintf(buf, (const char*)DAT_007331c8, v);
+    this->f17(buf);
+}
+
+// ============================================================================
+// [VERIFIED] core::String::vfunc_14 (0x006E0430, 26 B)
+// By: dnb4ever | Flags: /O2 /Ot /Oy /G6 /Gd /GR /EHsc /Zp4
+// What it does: Sends the given flag to a virtual method as the first byte of a two-byte record.
+// ============================================================================
+// bin: pc
+// va: 0x006E0430
+// what: Sends the given flag to a virtual method as the first byte of a two-byte record.
+// tool: claude-haiku
+struct Pair { unsigned char a; unsigned char b; };
+
+struct Obj {
+    virtual void v0(void); virtual void v1(void); virtual void v2(void); virtual void v3(void);
+    virtual void v4(void); virtual void v5(void); virtual void v6(void); virtual void v7(void);
+    virtual void v8(void); virtual void v9(void); virtual void v10(void); virtual void v11(void);
+    virtual void v12(void); virtual void v13(void); virtual void v14(void); virtual void v15(void);
+    virtual void v16(void);
+    virtual void v17(Pair* p);
+    void sub_006E0430(unsigned char flag);
+};
+
+void Obj::sub_006E0430(unsigned char flag)
+{
+    Pair p;
+    p.a = flag;
+    p.b = 0;
+    this->v17(&p);
+}
+
+// ============================================================================
+// [VERIFIED] core::String::vfunc_12 (0x006E0450, 54 B)
+// By: dnb4ever | Flags: /O2 /Ot /Oy /G6 /Gd /GR /EHsc /Zp4
+// What it does: Formats the given decimal number as text and passes it to a method on this object.
+// ============================================================================
+// bin: pc
+// va: 0x006E0450
+// what: Formats the given decimal number as text and passes it to a method on this object.
+// tool: claude-haiku
+extern "C" char DAT_0073a8cc[];
+extern "C" __declspec(dllimport) int __cdecl sprintf(char*, const char*, ...);
+
+struct Obj {
+    virtual void f0(); virtual void f1(); virtual void f2(); virtual void f3();
+    virtual void f4(); virtual void f5(); virtual void f6(); virtual void f7();
+    virtual void f8(); virtual void f9(); virtual void f10(); virtual void f11();
+    virtual void f12(); virtual void f13(); virtual void f14(); virtual void f15();
+    virtual void f16(); virtual void f17(char* s);
+    void sub_006E0450(float v);
+};
+
+void Obj::sub_006E0450(float v) {
+    char buf[0x40];
+    sprintf(buf, (const char*)DAT_0073a8cc, (double)v);
+    this->f17(buf);
+}
+
+// ============================================================================
+// [VERIFIED] core::String::vfunc_11 (0x006E0490, 26 B)
+// By: dnb4ever | Flags: /O2 /Ot /Oy /G7 /Gd /GR /EHsc /Zp4
+// What it does: Passes one of two fixed strings to a virtual method, chosen by the boolean argument.
+// ============================================================================
+// bin: pc
+// va: 0x006E0490
+// what: Passes one of two fixed strings to a virtual method, chosen by the boolean argument.
+// tool: claude-haiku
+extern "C" char DAT_0073BB10[];
+extern "C" char DAT_007352C0[];
+
+struct Obj {
+    virtual void v0(void); virtual void v1(void); virtual void v2(void); virtual void v3(void);
+    virtual void v4(void); virtual void v5(void); virtual void v6(void); virtual void v7(void);
+    virtual void v8(void); virtual void v9(void); virtual void v10(void); virtual void v11(void);
+    virtual void v12(void); virtual void v13(void); virtual void v14(void); virtual void v15(void);
+    virtual void v16(void);
+    virtual void v17(void* p);
+    void sub_006E0490(bool b);
+};
+
+void Obj::sub_006E0490(bool b)
+{
+    this->v17(b ? (void*)DAT_0073BB10 : (void*)DAT_007352C0);
 }
 
 // ============================================================================

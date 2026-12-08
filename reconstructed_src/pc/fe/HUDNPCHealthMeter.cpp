@@ -1,8 +1,8 @@
 // ============================================================================
-// SCARFACE: THE WORLD IS YOURS — Retail PC Scarface.exe v1.00.2, fe/HUDNPCHealthMeter.cpp (3 verified)
+// SCARFACE: THE WORLD IS YOURS — Retail PC Scarface.exe v1.00.2, fe/HUDNPCHealthMeter.cpp (4 verified)
 // GENERATED from reports/verified_registry.json by portal/tools/registry_outputs.py. Do not edit.
-// PROGRESS: 3 of 9 functions matched (33.33%). NOT COMPLETE YET.
-// The 6 still to do are listed in their place in Original_Binary_Order_PC_1002.cpp as "// [TODO] address name (size)"
+// PROGRESS: 4 of 9 functions matched (44.44%). NOT COMPLETE YET.
+// The 5 still to do are listed in their place in Original_Binary_Order_PC_1002.cpp as "// [TODO] address name (size)"
 // lines, so you can see what is missing and where; matched ones are the C++ itself.
 // Every [VERIFIED] block compiled byte-for-byte with Microsoft (R) 32-bit C/C++ Optimizing Compiler Version 13.10.3052 for 80x86.
 // Blocks marked 'excerpt' are cut from the named source file and are built from that file;
@@ -226,6 +226,65 @@ void HUDNPCHealthMeter::vfunc_59()
     meter->vfunc_11(m_Field8C, m_Field90, m_Field94);
     meter->vfunc_10(m_Field88);
     m_Meter = meter;
+}
+
+// ============================================================================
+// [VERIFIED] HUDNPCHealthMeter::vfunc_29 (0x005C73B0, 176 B)
+// By: dnb4ever | Flags: /O2 /Ot /Oy /G6 /Gd /GR /EHsc /Zp4
+// What it does: Looks up three linked objects from game data and sends them start-up messages.
+// ============================================================================
+// bin: pc
+// va: 0x005C73B0
+// what: Looks up three linked objects from game data and sends them start-up messages.
+// tool: claude-haiku
+extern "C" char DAT_0073A14C[];
+extern "C" char DAT_007543F0[];
+extern "C" char DAT_007543E8[];
+extern "C" char DAT_007543E0[];
+extern "C" char DAT_0072FC64[];
+extern "C" char* __cdecl sub_004C0D70(char* a, char* b, char* c);
+extern "C" void* __cdecl sub_00438F20(char* a);
+
+struct Obj_005C73B0 {
+    virtual void s0(); virtual void s1(); virtual void s2(); virtual void s3();
+    virtual void s4(); virtual void s5(); virtual void s6(); virtual void s7();
+    virtual void s8(); virtual void s9(); virtual void s10(); virtual void s11();
+    virtual void s12(); virtual void s13(); virtual void s14(); virtual void s15();
+    virtual void s16();
+    virtual void s17(int a);
+    virtual void s18(); virtual void s19(); virtual void s20(); virtual void s21();
+    virtual void s22(); virtual void s23(); virtual void s24(); virtual void s25();
+    virtual void s26(); virtual void s27(); virtual void s28(); virtual void s29();
+    virtual void s30(); virtual void s31(); virtual void s32(); virtual void s33();
+    virtual void s34(); virtual void s35(); virtual void s36(); virtual void s37();
+    virtual void s38();
+    virtual void s39(int a, int b, int c);
+};
+
+struct Class_005C73B0 {
+    void sub_005C6260();
+    void sub_005C73B0();
+};
+
+void Class_005C73B0::sub_005C73B0()
+{
+    char* self = (char*)this;
+    this->sub_005C6260();
+    char* p = *(char**)(self + 0x9c);
+    if (p != 0) {
+        *(void**)(self + 0xac) = sub_00438F20(sub_004C0D70(DAT_0073A14C, p, DAT_007543F0));
+        *(void**)(self + 0xb0) = sub_00438F20(sub_004C0D70(DAT_0073A14C, *(char**)(self + 0x9c), DAT_007543E8));
+        *(void**)(self + 0xb4) = sub_00438F20(sub_004C0D70(DAT_0073A14C, *(char**)(self + 0x9c), DAT_007543E0));
+    }
+    Obj_005C73B0* b0 = *(Obj_005C73B0**)(self + 0xb0);
+    if (b0 != 0) {
+        b0->s17(0);
+    }
+    Obj_005C73B0* b4 = *(Obj_005C73B0**)(self + 0xb4);
+    if (b4 != 0) {
+        b4->s39((int)DAT_0072FC64, 0, 0);
+        (*(Obj_005C73B0**)(self + 0xb4))->s17(0);
+    }
 }
 
 // ============================================================================

@@ -1,8 +1,8 @@
 // ============================================================================
-// SCARFACE: THE WORLD IS YOURS — Retail PC Scarface.exe v1.00.2, engine/DistanceBubble.cpp (3 verified)
+// SCARFACE: THE WORLD IS YOURS — Retail PC Scarface.exe v1.00.2, engine/DistanceBubble.cpp (4 verified)
 // GENERATED from reports/verified_registry.json by portal/tools/registry_outputs.py. Do not edit.
-// PROGRESS: 3 of 8 functions matched (37.50%). NOT COMPLETE YET.
-// The 5 still to do are listed in their place in Original_Binary_Order_PC_1002.cpp as "// [TODO] address name (size)"
+// PROGRESS: 4 of 8 functions matched (50.00%). NOT COMPLETE YET.
+// The 4 still to do are listed in their place in Original_Binary_Order_PC_1002.cpp as "// [TODO] address name (size)"
 // lines, so you can see what is missing and where; matched ones are the C++ itself.
 // Every [VERIFIED] block compiled byte-for-byte with Microsoft (R) 32-bit C/C++ Optimizing Compiler Version 13.10.3052 for 80x86.
 // Blocks marked 'excerpt' are cut from the named source file and are built from that file;
@@ -99,6 +99,88 @@ void DistanceBubble::vfunc_29()
     t2 = m_Field68;
     if (m_Field68) {
         m_Field64 = sub_007027CC(sub_00438F20(t2), 0, (int)DAT_007B8C70, (int)DAT_007BD914, 0);
+    }
+}
+
+// ============================================================================
+// [VERIFIED] DistanceBubble::vfunc_04 (0x005C2500, 52 B)
+// By: dnb4ever | Flags: /O2 /Ot /Oy /G7 /Gd /GR /EHsc /Zp4
+// What it does: Runs the base update, then passes this object's flag bit to a linked object.
+// ============================================================================
+// bin: pc
+// va: 0x005C2500
+// what: Runs the base update, then passes this object's flag bit to a linked object.
+// tool: claude-haiku
+struct Obj_005C2500
+{
+    virtual void d0();
+    virtual void d1();
+    virtual void d2();
+    virtual void d3();
+    virtual void d4();
+    virtual void d5();
+    virtual void d6();
+    virtual void d7();
+    virtual void d8();
+    virtual void d9();
+    virtual void d10();
+    virtual void d11();
+    virtual void d12();
+    virtual void d13();
+    virtual void d14();
+    virtual void d15();
+    virtual void d16();
+    virtual void v17(bool a);
+};
+
+class Class_005C2500
+{
+public:
+    void sub_005C2500(bool a1);
+    void sub_005A38A0(bool a1);
+    virtual void d0();
+    virtual void d1();
+    virtual void d2();
+    virtual void d3();
+    virtual void d4();
+    virtual void d5();
+    virtual void d6();
+    virtual void d7();
+    virtual void d8();
+    virtual void d9();
+    virtual void d10();
+    virtual void d11();
+    virtual void d12();
+    virtual void d13();
+    virtual void d14();
+    virtual void d15();
+    virtual void d16();
+    virtual void d17();
+    virtual void d18();
+    virtual void d19();
+    virtual void d20();
+    virtual void d21();
+    virtual void d22();
+    virtual void d23();
+    virtual void d24();
+    virtual void d25();
+    virtual void d26();
+    virtual void d27();
+    virtual void d28();
+    virtual void v29();
+    char m_pad04[0x5C];
+    unsigned char m_Field60;
+    char m_pad61[0x3];
+    Obj_005C2500* m_Field64;
+};
+
+void Class_005C2500::sub_005C2500(bool a1)
+{
+    sub_005A38A0(a1);
+    v29();
+    if (m_Field64 != 0) {
+        bool bit = ((m_Field60 >> 4) & 1) != 0;
+        m_Field64->v17(bit);
     }
 }
 

@@ -1,8 +1,8 @@
 // ============================================================================
-// SCARFACE: THE WORLD IS YOURS — Retail PC Scarface.exe v1.00.2, fe/HUDMeterWithIcon.cpp (8 verified)
+// SCARFACE: THE WORLD IS YOURS — Retail PC Scarface.exe v1.00.2, fe/HUDMeterWithIcon.cpp (10 verified)
 // GENERATED from reports/verified_registry.json by portal/tools/registry_outputs.py. Do not edit.
-// PROGRESS: 8 of 12 functions matched (66.67%). NOT COMPLETE YET.
-// The 4 still to do are listed in their place in Original_Binary_Order_PC_1002.cpp as "// [TODO] address name (size)"
+// PROGRESS: 10 of 12 functions matched (83.33%). NOT COMPLETE YET.
+// The 2 still to do are listed in their place in Original_Binary_Order_PC_1002.cpp as "// [TODO] address name (size)"
 // lines, so you can see what is missing and where; matched ones are the C++ itself.
 // Every [VERIFIED] block compiled byte-for-byte with Microsoft (R) 32-bit C/C++ Optimizing Compiler Version 13.10.3052 for 80x86.
 // Blocks marked 'excerpt' are cut from the named source file and are built from that file;
@@ -620,6 +620,152 @@ bool HUDMeterWithIcon::vfunc_37(int a1, int a2)
         m_Field78->vfunc_17(a1);
     }
     return false;
+}
+
+// ============================================================================
+// [VERIFIED] HUDMeterWithIcon::vfunc_00 (0x005C6480, 62 B)
+// By: dnb4ever | Flags: /O2 /Ot /Oy /G6 /Gd /GR /EHsc /Zp4
+// What it does: Dispatches a value to one of two handlers on the linked object if it matches one of two stored codes, otherwise returns it unchanged.
+// ============================================================================
+// bin: pc
+// va: 0x005C6480
+// what: Dispatches a value to one of two handlers on the linked object if it matches one of two stored codes, otherwise returns it unchanged.
+// tool: claude-haiku
+struct Obj_005C6480
+{
+    virtual void d0();
+    virtual void d1();
+    virtual void d2();
+    virtual void d3();
+    virtual void d4();
+    virtual void d5();
+    virtual void d6();
+    virtual void d7();
+    virtual void d8();
+    virtual void d9();
+    virtual void d10();
+    virtual void d11();
+    virtual void d12();
+    virtual void d13();
+    virtual void d14();
+    virtual void d15();
+    virtual void d16();
+    virtual void d17();
+    virtual void d18();
+    virtual void d19();
+    virtual void d20();
+    virtual void d21();
+    virtual void d22();
+    virtual void d23();
+    virtual void d24();
+    virtual void d25();
+    virtual void d26();
+    virtual void d27();
+    virtual void d28();
+    virtual void d29();
+    virtual void d30();
+    virtual void d31();
+    virtual void d32();
+    virtual void d33();
+    virtual void d34();
+    virtual void d35();
+    virtual void d36();
+    virtual void d37();
+    virtual void d38();
+    virtual void d39();
+    virtual void d40();
+    virtual void d41();
+    virtual void d42();
+    virtual void d43();
+    virtual void d44();
+    virtual void d45();
+    virtual void d46();
+    virtual void d47();
+    virtual void d48();
+    virtual void d49();
+    virtual void d50();
+    virtual void d51();
+    virtual void d52();
+    virtual void d53();
+    virtual void d54();
+    virtual void d55();
+    virtual void d56();
+    virtual void d57();
+    virtual void d58();
+    virtual void d59();
+    virtual int v60(int a, int b);
+    virtual int v61(int a);
+};
+
+struct Arg_005C6480
+{
+    char m_pad00[0x8];
+    int m_Field08;
+};
+
+class Class_005C6480
+{
+public:
+    int sub_005C6480(int a1, Arg_005C6480* a2);
+    char m_pad00[0x1C];
+    int m_Field1C;
+    int m_Field20;
+};
+
+int Class_005C6480::sub_005C6480(int a1, Arg_005C6480* a2)
+{
+    if (a1 == m_Field1C) {
+        Obj_005C6480* o = (Obj_005C6480*)((char*)this - 0x64);
+        return o->v60(a2->m_Field08, 0);
+    }
+    if (a1 == m_Field20) {
+        Obj_005C6480* o = (Obj_005C6480*)((char*)this - 0x64);
+        return o->v61(a2->m_Field08);
+    }
+    return a1;
+}
+
+// ============================================================================
+// [VERIFIED] HUDMeterWithIcon::vfunc_60 (0x005C64C0, 42 B)
+// By: dnb4ever | Flags: /O2 /Ot /Oy /G7 /Gd /GR /EHsc /Zp4
+// What it does: Sends a value to one of two handlers on the linked object based on the flag and sets a dirty bit.
+// ============================================================================
+// bin: pc
+// va: 0x005C64C0
+// what: Sends a value to one of two handlers on the linked object based on the flag and sets a dirty bit.
+// tool: x86-msvc71-r001 (fine-tuned local model)
+// Same machine code as sub_00197160 (0x00197160), which was matched first;
+// its addresses and names were swapped for this function's.
+// sub_005C64C0 (0x005C64C0, 42 bytes)
+// Starter code written from the disassembly. Names and types are guesses; rename and
+// retype them as you work it out. Calls and globals already use their real addresses.
+
+struct Field68
+{
+    virtual void vfunc_00();
+    virtual void vfunc_01(int);
+    virtual void vfunc_02(int);
+};
+
+class Class_005C64C0
+{
+public:
+    void sub_005C64C0(int a1, bool a2);
+    char m_pad00[0x60];
+    unsigned char m_Field60; // +0x60
+    char m_pad61[0x7];
+    Field68* m_Field68; // +0x68
+};
+
+void Class_005C64C0::sub_005C64C0(int a1, bool a2)
+{
+    if (a2) {
+        m_Field68->vfunc_02(a1);
+        m_Field60 |= 1;
+        return;
+    }
+    m_Field68->vfunc_01(a1);
+    m_Field60 |= 1;
 }
 
 // ============================================================================

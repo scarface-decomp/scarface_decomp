@@ -1,8 +1,8 @@
 // ============================================================================
-// SCARFACE: THE WORLD IS YOURS — Retail PC Scarface.exe v1.00.2, core/BlendFrameController.cpp (11 verified)
+// SCARFACE: THE WORLD IS YOURS — Retail PC Scarface.exe v1.00.2, core/BlendFrameController.cpp (13 verified)
 // GENERATED from reports/verified_registry.json by portal/tools/registry_outputs.py. Do not edit.
-// PROGRESS: 11 of 19 functions matched (57.89%). NOT COMPLETE YET.
-// The 8 still to do are listed in their place in Original_Binary_Order_PC_1002.cpp as "// [TODO] address name (size)"
+// PROGRESS: 13 of 19 functions matched (68.42%). NOT COMPLETE YET.
+// The 6 still to do are listed in their place in Original_Binary_Order_PC_1002.cpp as "// [TODO] address name (size)"
 // lines, so you can see what is missing and where; matched ones are the C++ itself.
 // Every [VERIFIED] block compiled byte-for-byte with Microsoft (R) 32-bit C/C++ Optimizing Compiler Version 13.10.3052 for 80x86.
 // Blocks marked 'excerpt' are cut from the named source file and are built from that file;
@@ -468,6 +468,140 @@ float BlendFrameController::vfunc_15()
     return DAT_0072F994;
 }
 
+}
+
+// ============================================================================
+// [VERIFIED] pure3d::BlendFrameController::vfunc_18 (0x0066A360, 121 B)
+// By: dnb4ever | Flags: /O2 /Ot /Oy /G7 /Gd /GR /EHsc /Zp4
+// What it does: Sets a new state, updates the last entry's value and flag from it, and resets a counter when the value is at its default.
+// ============================================================================
+// bin: pc
+// va: 0x0066A360
+// what: Sets a new state, updates the last entry's value and flag from it, and resets a counter when the value is at its default.
+// tool: claude-haiku
+extern "C" float DAT_00768D7C;
+
+struct VB {
+    virtual void v00(); virtual void v01(); virtual void v02(); virtual void v03();
+    virtual void v04(); virtual void v05(); virtual void v06(); virtual void v07();
+    virtual void v08(); virtual void v09(); virtual void v10(); virtual void v11();
+    virtual void v12(); virtual void v13(); virtual void v14(); virtual void v15();
+    virtual void v16(); virtual void v17(); virtual void v18(); virtual void v19();
+    virtual void v20(); virtual void v21();
+    virtual float v22();
+};
+
+class Class_0066A360
+{
+public:
+    void sub_0066A360(int a1);
+    char m_pad00[0x14];
+    int m_14;
+    int m_18;
+    int m_1c;
+};
+
+void Class_0066A360::sub_0066A360(int a1)
+{
+    if (m_14 == a1) return;
+    m_14 = a1;
+    unsigned int n = (unsigned int)m_1c;
+    if (n <= 0) return;
+    int t = (int)n - 1;
+    int d = t + t * 2;
+    d = d + d;
+    d = d + d;
+    d = d - t;
+    char* e = (char*)this + d * 4;
+    *(volatile int*)(e + 0x40) = a1;
+    float v = ((VB*)this)->v22();
+    *(volatile float*)(e + 0x38) = v;
+    if (*(int*)(e + 0x40) == 0) {
+        if (v == DAT_00768D7C) {
+            m_18 = 0;
+        }
+    }
+    int r = *(int*)(e + 0x40);
+    *(unsigned char*)(e + 0x44) = (r == 3 || r == 5) ? 0 : 1;
+}
+
+// ============================================================================
+// [VERIFIED] pure3d::BlendFrameController::vfunc_20 (0x0066A3E0, 103 B)
+// By: dnb4ever | Flags: /O2 /Ot /Oy /G7 /Gd /GR /EHsc /Zp4
+// What it does: Sets a new state and updates the last entry's value, flag, and reset counter to match.
+// ============================================================================
+// bin: pc
+// va: 0x0066A3E0
+// what: Sets a new state and updates the last entry's value, flag, and reset counter to match.
+// tool: claude-haiku
+struct Self {
+    virtual void f0();
+    virtual void f1();
+    virtual void f2();
+    virtual void f3();
+    virtual void f4();
+    virtual void f5();
+    virtual void f6();
+    virtual void f7();
+    virtual void f8();
+    virtual void f9();
+    virtual void f10();
+    virtual void f11();
+    virtual void f12();
+    virtual void f13();
+    virtual void f14();
+    virtual void f15();
+    virtual void f16();
+    virtual void f17();
+    virtual void f18();
+    virtual void f19();
+    virtual void f20();
+    virtual void f21();
+    virtual float f22();
+    char pad04[0x14];
+    int m18;
+    unsigned int m1c;
+    void sub_0066A3E0(int a1);
+};
+
+struct Unk_0066A3E0_Entry {
+    char pad_00[0x38]; /* off 0x0 */
+    union {
+        float unk38;   /* off 0x38 */
+        int unk38_int; /* off 0x38 */
+    };
+    int unk3C;           /* off 0x3C */
+    int unk40;           /* off 0x40 */
+    unsigned char unk44; /* off 0x44 */
+};
+
+void Self::sub_0066A3E0(int a1) {
+    unsigned int count;
+    unsigned int index;
+    unsigned int value;
+    Unk_0066A3E0_Entry *entry;
+
+    if (m18 == a1) {
+        return;
+    }
+    count = m1c;
+    m18 = a1;
+    if (count <= 0) {
+        return;
+    }
+    index = count - 1;
+    value = index * 3;
+    value = value * 2;
+    value = value * 2;
+    value = value - index;
+    entry = (Unk_0066A3E0_Entry *)((int)this + value * 4);
+    entry->unk3C = a1;
+    if (entry->unk40 == 0 && entry->unk38_int == 0x7f7fffff) {
+        m18 = 0;
+    }
+    entry->unk38 = f22();
+    value = entry->unk40;
+    entry->unk44 = (value != 3 && value != 5) ? 1 : 0;
 }
 
 // ============================================================================

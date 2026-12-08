@@ -1,13 +1,61 @@
 // ============================================================================
-// SCARFACE: THE WORLD IS YOURS — Retail PC Scarface.exe v1.00.2, om/MetaAttribScalar_float_.cpp (2 verified)
+// SCARFACE: THE WORLD IS YOURS — Retail PC Scarface.exe v1.00.2, om/MetaAttribScalar_float_.cpp (4 verified)
 // GENERATED from reports/verified_registry.json by portal/tools/registry_outputs.py. Do not edit.
-// PROGRESS: 2 of 4 functions matched (50.00%). NOT COMPLETE YET.
-// The 2 still to do are listed in their place in Original_Binary_Order_PC_1002.cpp as "// [TODO] address name (size)"
-// lines, so you can see what is missing and where; matched ones are the C++ itself.
+// PROGRESS: COMPLETE. All 4 functions are matched.
 // Every [VERIFIED] block compiled byte-for-byte with Microsoft (R) 32-bit C/C++ Optimizing Compiler Version 13.10.3052 for 80x86.
 // Blocks marked 'excerpt' are cut from the named source file and are built from that file;
 // every other block compiles on its own. The file as a whole is not one translation unit.
 // ============================================================================
+
+// ============================================================================
+// [VERIFIED] om::MetaAttribScalar<float>::vfunc_02 (0x004A7C40, 27 B)
+// By: dnb4ever | Flags: /O2 /Ot /Oy /G6 /Gd /GR /EHsc /Zp4
+// What it does: Passes the value read from an object's buffer at a given offset, along with a first argument, to a routine.
+// ============================================================================
+// bin: pc
+// va: 0x004A7C40
+// what: Passes the value read from an object's buffer at a given offset, along with a first argument, to a routine.
+// tool: claude-haiku
+extern "C" void __cdecl sub_006F33F0(int a, int b);
+
+class Class_004A7C40
+{
+public:
+    void sub_004A7C40(int a1, int a2);
+    char m_pad00[0x14];
+    char* m_Field14;
+};
+
+void Class_004A7C40::sub_004A7C40(int a1, int a2)
+{
+    char* p = *(char* volatile*)&m_Field14;
+    sub_006F33F0(a1, *(int*)(p + a2));
+}
+
+// ============================================================================
+// [VERIFIED] om::MetaAttribScalar<float>::vfunc_01 (0x004A7C60, 26 B)
+// By: dnb4ever | Flags: /O2 /Ot /Oy /G6 /Gd /GR /EHsc /Zp4
+// What it does: Forwards a value to a routine with an offset added to the object's stored base value.
+// ============================================================================
+// bin: pc
+// va: 0x004A7C60
+// what: Forwards a value to a routine with an offset added to the object's stored base value.
+// tool: model not recorded
+extern "C" void __cdecl sub_006F33D0(int a, int b);
+
+class Class_004A7C60
+{
+public:
+    void sub_004A7C60(int a1, int a2);
+    char m_pad00[0x14];
+    volatile int m_14;
+};
+
+void Class_004A7C60::sub_004A7C60(int a1, int a2)
+{
+    int base = m_14;
+    sub_006F33D0(a1, base + a2);
+}
 
 // ============================================================================
 // [VERIFIED] om::MetaAttribScalar<float>::vfunc_00 (0x004A7F70, 68 B)

@@ -1,8 +1,8 @@
 // ============================================================================
-// SCARFACE: THE WORLD IS YOURS — Retail PC Scarface.exe v1.00.2, pure3d/d3dExtFramebufferEffects.cpp (10 verified)
+// SCARFACE: THE WORLD IS YOURS — Retail PC Scarface.exe v1.00.2, pure3d/d3dExtFramebufferEffects.cpp (12 verified)
 // GENERATED from reports/verified_registry.json by portal/tools/registry_outputs.py. Do not edit.
-// PROGRESS: 10 of 17 functions matched (58.82%). NOT COMPLETE YET.
-// The 7 still to do are listed in their place in Original_Binary_Order_PC_1002.cpp as "// [TODO] address name (size)"
+// PROGRESS: 12 of 17 functions matched (70.59%). NOT COMPLETE YET.
+// The 5 still to do are listed in their place in Original_Binary_Order_PC_1002.cpp as "// [TODO] address name (size)"
 // lines, so you can see what is missing and where; matched ones are the C++ itself.
 // Every [VERIFIED] block compiled byte-for-byte with Microsoft (R) 32-bit C/C++ Optimizing Compiler Version 13.10.3052 for 80x86.
 // Blocks marked 'excerpt' are cut from the named source file and are built from that file;
@@ -228,6 +228,71 @@ bool d3dExtFramebufferEffects::vfunc_03(bool a1)
     return a1;
 }
 
+}
+
+// ============================================================================
+// [VERIFIED] pure3d::d3dExtFramebufferEffects::vfunc_02 (0x00649F60, 23 B)
+// By: dnb4ever | Flags: /O2 /Ot /Oy /G6 /Gd /GR /EHsc /Zp4
+// What it does: Sets a flag to the given value, also setting a second flag when it turns on, and returns the value.
+// ============================================================================
+// bin: pc
+// va: 0x00649F60
+// what: Sets a flag to the given value, also setting a second flag when it turns on, and returns the value.
+// tool: x86-msvc71-r001 (fine-tuned local model)
+// verify: python portal/verify.py reports/to_submit/pc_00649F60.cpp --va 0x00649F60 --bin pc --match 'sub_00649F60'
+// bin: pc
+// va: 0x00649F60
+// unit: byte twin of xb 0x002687A0 (sub_002687A0): its verified C++ with the addresses renamed (portal/scripts/port_twins.py)
+// tool: Claude Opus 5.5 (the xb match), carried over by port_twins.py
+
+// sub_00649F60 (0x002687A0, 23 bytes)
+// Starter code written from the disassembly. Names and types are guesses; rename and
+// retype them as you work it out. Calls and globals already use their real addresses.
+
+class Class_00649F60 {
+  public:
+    bool sub_00649F60(bool a1);
+    char m_pad00[0x38];
+    bool m_Field38; // +0x38
+    bool m_Field39; // +0x39
+};
+
+bool Class_00649F60::sub_00649F60(bool a1) {
+    if (a1 != m_Field38) {
+        m_Field38 = a1;
+        if (a1) {
+            m_Field39 = true;
+        }
+    }
+    return a1;
+}
+
+// ============================================================================
+// [VERIFIED] pure3d::d3dExtFramebufferEffects::vfunc_01 (0x00649F80, 31 B)
+// By: dnb4ever | Flags: /O2 /Ot /Oy /G6 /Gd /GR /EHsc /Zp4
+// What it does: Stores four values into the object's volatile fields.
+// ============================================================================
+// bin: pc
+// va: 0x00649F80
+// what: Stores four values into the object's volatile fields.
+// tool: claude-haiku
+class Class_00649F80
+{
+public:
+    void sub_00649F80(unsigned char a1, int a2, int a3, unsigned char a4);
+    char m_pad00[0x60];
+    unsigned char volatile m_Field60;
+    int volatile m_Field64;
+    int volatile m_Field68;
+    unsigned char volatile m_Field6C;
+};
+
+void Class_00649F80::sub_00649F80(unsigned char a1, int a2, int a3, unsigned char a4)
+{
+    m_Field60 = a1;
+    m_Field64 = a2;
+    m_Field68 = a3;
+    m_Field6C = a4;
 }
 
 // ============================================================================

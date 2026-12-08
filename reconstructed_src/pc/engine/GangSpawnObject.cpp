@@ -1,8 +1,8 @@
 // ============================================================================
-// SCARFACE: THE WORLD IS YOURS — Retail PC Scarface.exe v1.00.2, engine/GangSpawnObject.cpp (5 verified)
+// SCARFACE: THE WORLD IS YOURS — Retail PC Scarface.exe v1.00.2, engine/GangSpawnObject.cpp (6 verified)
 // GENERATED from reports/verified_registry.json by portal/tools/registry_outputs.py. Do not edit.
-// PROGRESS: 5 of 9 functions matched (55.56%). NOT COMPLETE YET.
-// The 4 still to do are listed in their place in Original_Binary_Order_PC_1002.cpp as "// [TODO] address name (size)"
+// PROGRESS: 6 of 9 functions matched (66.67%). NOT COMPLETE YET.
+// The 3 still to do are listed in their place in Original_Binary_Order_PC_1002.cpp as "// [TODO] address name (size)"
 // lines, so you can see what is missing and where; matched ones are the C++ itself.
 // Every [VERIFIED] block compiled byte-for-byte with Microsoft (R) 32-bit C/C++ Optimizing Compiler Version 13.10.3052 for 80x86.
 // Blocks marked 'excerpt' are cut from the named source file and are built from that file;
@@ -124,6 +124,59 @@ void GangSpawnObject::vfunc_37()
         m_Field8C->sub_005F76A0(16);
         m_Field90 = false;
     }
+}
+
+// ============================================================================
+// [VERIFIED] GangSpawnObject::vfunc_40 (0x005F93B0, 67 B)
+// By: dnb4ever | Flags: /O2 /Ot /Oy /G7 /Gd /GR /EHsc /Zp4
+// What it does: Decrements one of two counters based on the argument, and when the main counter reaches zero, resets a flag and sets a state to 3.
+// ============================================================================
+// bin: pc
+// va: 0x005F93B0
+// what: Decrements one of two counters based on the argument, and when the main counter reaches zero, resets a flag and sets a state to 3.
+// tool: x86-msvc71-r001 (fine-tuned local model)
+// verify: python portal/verify.py reports/to_submit/pc_005F93B0.cpp --va 0x005F93B0 --bin pc --match 'sub_005F93B0'
+// bin: pc
+// va: 0x005F93B0
+// unit: byte twin of xb 0x001E0400 (sub_001E0400): its verified C++ with the addresses renamed (portal/scripts/port_twins.py)
+// tool: Claude Opus 5.5 (the xb match), carried over by port_twins.py
+
+// sub_005F93B0 (0x001E0400, 67 bytes)
+// Starter code written from the disassembly. Names and types are guesses; rename and
+// retype them as you work it out. Calls and globals already use their real addresses.
+
+class Class_005F93B0
+{
+public:
+    int sub_005F93B0(int a1, int a2);
+    char m_pad00[0x9C];
+    int m_Field9C; // +0x9C
+    int m_FieldA0; // +0xA0
+    char m_padA4[0x4];
+    bool m_FieldA8; // +0xA8
+    char m_padA9[0x3];
+    int m_FieldAC; // +0xAC
+};
+
+int Class_005F93B0::sub_005F93B0(int a1, int a2)
+{
+    int r_eax;
+
+    r_eax = a2;
+    if (!a2) {
+        m_Field9C += -1;
+    } else {
+        if (a2 != 1) goto L_1D;
+        m_FieldA0 += -1;
+    }
+L_1D:
+    if (!m_Field9C) {
+        if (!m_FieldA8) goto L_40;
+        m_FieldA8 = false;
+        m_FieldAC = 3;
+    }
+L_40:
+    return r_eax;
 }
 
 // ============================================================================

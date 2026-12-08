@@ -1,13 +1,48 @@
 // ============================================================================
-// SCARFACE: THE WORLD IS YOURS — Retail PC Scarface.exe v1.00.2, engine/CarAITask_Enemy.cpp (2 verified)
+// SCARFACE: THE WORLD IS YOURS — Retail PC Scarface.exe v1.00.2, engine/CarAITask_Enemy.cpp (3 verified)
 // GENERATED from reports/verified_registry.json by portal/tools/registry_outputs.py. Do not edit.
-// PROGRESS: 2 of 6 functions matched (33.33%). NOT COMPLETE YET.
-// The 4 still to do are listed in their place in Original_Binary_Order_PC_1002.cpp as "// [TODO] address name (size)"
+// PROGRESS: 3 of 6 functions matched (50.00%). NOT COMPLETE YET.
+// The 3 still to do are listed in their place in Original_Binary_Order_PC_1002.cpp as "// [TODO] address name (size)"
 // lines, so you can see what is missing and where; matched ones are the C++ itself.
 // Every [VERIFIED] block compiled byte-for-byte with Microsoft (R) 32-bit C/C++ Optimizing Compiler Version 13.10.3052 for 80x86.
 // Blocks marked 'excerpt' are cut from the named source file and are built from that file;
 // every other block compiles on its own. The file as a whole is not one translation unit.
 // ============================================================================
+
+// ============================================================================
+// [VERIFIED] CarAITask_Enemy::vfunc_32 (0x00554AE0, 46 B)
+// By: dnb4ever | Flags: /O2 /Ot /Oy /G7 /Gd /GR /EHsc /Zp4
+// What it does: Sets a field to a global constant when a lookup chain on the object yields a value, otherwise to zero.
+// ============================================================================
+// bin: pc
+// va: 0x00554AE0
+// what: Sets a field to a global constant when a lookup chain on the object yields a value, otherwise to zero.
+// tool: claude-haiku
+extern "C" int DAT_007CE0C0;
+extern "C" int __cdecl sub_00443A00(int);
+
+struct C {
+    int sub_00636650();
+    int sub_00637370(int a);
+};
+
+class Class_00554AE0
+{
+public:
+    void sub_00554AE0();
+    char m_pad00[0x20];
+    int m_Field20;
+    char m_pad24[0x8];
+    int m_Field2C;
+};
+
+void Class_00554AE0::sub_00554AE0()
+{
+    int a = sub_00443A00(m_Field2C);
+    int b = ((C*)a)->sub_00636650();
+    int t = ((C*)b)->sub_00637370(0);
+    m_Field20 = (t != 0) ? DAT_007CE0C0 : 0;
+}
 
 // ============================================================================
 // [VERIFIED] CarAITask_Enemy::vfunc_31 (0x00554B90, 40 B)

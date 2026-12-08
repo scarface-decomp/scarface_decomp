@@ -1,8 +1,8 @@
 // ============================================================================
-// SCARFACE: THE WORLD IS YOURS — Retail PC Scarface.exe v1.00.2, fe/IntimidationHUD.cpp (5 verified)
+// SCARFACE: THE WORLD IS YOURS — Retail PC Scarface.exe v1.00.2, fe/IntimidationHUD.cpp (6 verified)
 // GENERATED from reports/verified_registry.json by portal/tools/registry_outputs.py. Do not edit.
-// PROGRESS: 5 of 11 functions matched (45.45%). NOT COMPLETE YET.
-// The 6 still to do are listed in their place in Original_Binary_Order_PC_1002.cpp as "// [TODO] address name (size)"
+// PROGRESS: 6 of 11 functions matched (54.55%). NOT COMPLETE YET.
+// The 5 still to do are listed in their place in Original_Binary_Order_PC_1002.cpp as "// [TODO] address name (size)"
 // lines, so you can see what is missing and where; matched ones are the C++ itself.
 // Every [VERIFIED] block compiled byte-for-byte with Microsoft (R) 32-bit C/C++ Optimizing Compiler Version 13.10.3052 for 80x86.
 // Blocks marked 'excerpt' are cut from the named source file and are built from that file;
@@ -94,6 +94,42 @@ public:
 float IntimidationHUD::vfunc_41()
 {
     return DAT_0074E838;
+}
+
+// ============================================================================
+// [VERIFIED] IntimidationHUD::vfunc_46 (0x005A7300, 29 B)
+// By: dnb4ever | Flags: /O2 /Ot /Oy /G6 /Gd /GR /EHsc /Zp4
+// ============================================================================
+// Same machine code as GameOverHUD::vfunc_46 (PC 0x005A1410), which was matched first;
+// its addresses and names were swapped for this function's.
+// bin: pc
+// va: 0x005A7300
+// what: Gets a value from the base routine, passes it with a fixed string to another routine, and returns it.
+// tool: claude-haiku
+// verify: python portal/verify.py reports/to_submit/pc_005A7300.cpp --va 0x005A7300 --bin pc --match 'sub_005A7300'
+// bin: pc
+// va: 0x005A7300
+
+extern "C" char DAT_0074E968[];
+
+class Base_005A7300
+{
+public:
+    int sub_005A4400();
+    void sub_005A3C40(int, int);
+};
+
+class Class_005A7300 : public Base_005A7300
+{
+public:
+    int sub_005A7300();
+};
+
+int Class_005A7300::sub_005A7300()
+{
+    int t1 = sub_005A4400();
+    sub_005A3C40(t1, (int)DAT_0074E968);
+    return t1;
 }
 
 // ============================================================================

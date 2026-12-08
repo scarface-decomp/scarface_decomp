@@ -1,8 +1,8 @@
 // ============================================================================
-// SCARFACE: THE WORLD IS YOURS — Retail PC Scarface.exe v1.00.2, engine/BoatAIBehaviour.cpp (4 verified)
+// SCARFACE: THE WORLD IS YOURS — Retail PC Scarface.exe v1.00.2, engine/BoatAIBehaviour.cpp (5 verified)
 // GENERATED from reports/verified_registry.json by portal/tools/registry_outputs.py. Do not edit.
-// PROGRESS: 4 of 7 functions matched (57.14%). NOT COMPLETE YET.
-// The 3 still to do are listed in their place in Original_Binary_Order_PC_1002.cpp as "// [TODO] address name (size)"
+// PROGRESS: 5 of 7 functions matched (71.43%). NOT COMPLETE YET.
+// The 2 still to do are listed in their place in Original_Binary_Order_PC_1002.cpp as "// [TODO] address name (size)"
 // lines, so you can see what is missing and where; matched ones are the C++ itself.
 // Every [VERIFIED] block compiled byte-for-byte with Microsoft (R) 32-bit C/C++ Optimizing Compiler Version 13.10.3052 for 80x86.
 // Blocks marked 'excerpt' are cut from the named source file and are built from that file;
@@ -92,6 +92,44 @@ public:
 void* BoatAIBehaviour::vfunc_00()
 {
     return DAT_00824DCC;
+}
+
+// ============================================================================
+// [VERIFIED] BoatAIBehaviour::vfunc_38 (0x00548220, 25 B)
+// By: dnb4ever | Flags: /O2 /Ot /Oy /G6 /Gd /GR /EHsc /Zp4
+// What it does: Resets this object's fields to defaults and returns 0.
+// ============================================================================
+// bin: pc
+// va: 0x00548220
+// what: Resets this object's fields to defaults and returns 0.
+// tool: x86-msvc71-r001 (fine-tuned local model)
+// Same machine code as sub_00139540 (0x00139540), which was matched first;
+// its addresses and names were swapped for this function's.
+// sub_00548220 (0x00548220, 25 bytes)
+// Starter code written from the disassembly. Names and types are guesses; rename and
+// retype them as you work it out. Calls and globals already use their real addresses.
+
+class Class_00548220
+{
+public:
+    int sub_00548220();
+    char m_pad00[0x28];
+    int m_Field28; // +0x28
+    char m_pad2C[0x48];
+    bool m_Field74; // +0x74
+    char m_pad75[0xF];
+    int m_Field84; // +0x84
+    char m_pad88[0xBC];
+    int m_Field144; // +0x144
+};
+
+int Class_00548220::sub_00548220()
+{
+    m_Field74 = false;
+    m_Field28 = 0x43660000;
+    m_Field84 = 0;
+    m_Field144 = 0;
+    return 0;
 }
 
 // ============================================================================

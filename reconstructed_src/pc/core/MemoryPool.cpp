@@ -1,8 +1,8 @@
 // ============================================================================
-// SCARFACE: THE WORLD IS YOURS — Retail PC Scarface.exe v1.00.2, core/MemoryPool.cpp (6 verified)
+// SCARFACE: THE WORLD IS YOURS — Retail PC Scarface.exe v1.00.2, core/MemoryPool.cpp (8 verified)
 // GENERATED from reports/verified_registry.json by portal/tools/registry_outputs.py. Do not edit.
-// PROGRESS: 6 of 12 functions matched (50.00%). NOT COMPLETE YET.
-// The 6 still to do are listed in their place in Original_Binary_Order_PC_1002.cpp as "// [TODO] address name (size)"
+// PROGRESS: 8 of 12 functions matched (66.67%). NOT COMPLETE YET.
+// The 4 still to do are listed in their place in Original_Binary_Order_PC_1002.cpp as "// [TODO] address name (size)"
 // lines, so you can see what is missing and where; matched ones are the C++ itself.
 // Every [VERIFIED] block compiled byte-for-byte with Microsoft (R) 32-bit C/C++ Optimizing Compiler Version 13.10.3052 for 80x86.
 // Blocks marked 'excerpt' are cut from the named source file and are built from that file;
@@ -48,6 +48,63 @@ void MemoryPool::vfunc_04(int a1)
     vfunc_16();
 }
 
+}
+
+// ============================================================================
+// [VERIFIED] core::MemoryPool::vfunc_17 (0x006DC660, 104 B)
+// By: dnb4ever | Flags: /O2 /Ot /Oy /G7 /Gd /GR /EHsc /Zp4
+// What it does: Fills three output values from stored offsets, letting an optional child adjust them first.
+// ============================================================================
+// bin: pc
+// va: 0x006DC660
+// what: Fills three output values from stored offsets, letting an optional child adjust them first.
+// tool: claude-haiku
+class Obj_006DC660
+{
+public:
+    virtual void v00(); virtual void v01(); virtual void v02(); virtual void v03(); virtual void v04();
+    virtual void v05(); virtual void v06(); virtual void v07(); virtual void v08(); virtual void v09();
+    virtual void v10(); virtual void v11(); virtual void v12(); virtual void v13(); virtual void v14();
+    virtual void v15(); virtual void v16();
+    virtual void v17(int* a, int* b, int* c);
+};
+
+class Class_006DC660
+{
+public:
+    void sub_006DC660(int* a1, int* a2, int* a3);
+    char m_pad00[0x1c];
+    int m_Field1C; // +0x1c
+    int m_Field20; // +0x20
+    char m_pad24[0x4];
+    int m_Field28; // +0x28
+    char m_pad2C[0x4];
+    Obj_006DC660* m_Field30; // +0x30
+};
+
+void Class_006DC660::sub_006DC660(int* a1, int* a2, int* a3)
+{
+    if (a1 != 0) {
+        *a1 = 0;
+    }
+    if (a2 != 0) {
+        *a2 = 0;
+    }
+    if (a3 != 0) {
+        *a3 = 0;
+    }
+    if (m_Field30 != 0) {
+        m_Field30->v17(a1, a2, a3);
+    }
+    if (a1 != 0) {
+        *a1 = m_Field1C;
+    }
+    if (a2 != 0) {
+        *a2 += m_Field20 - m_Field28;
+    }
+    if (a3 != 0) {
+        *a3 += m_Field28;
+    }
 }
 
 // ============================================================================
@@ -132,6 +189,29 @@ int MemoryPool::vfunc_15()
     return (m_Field20 * m_Field1C) + m_Field18;
 }
 
+}
+
+// ============================================================================
+// [VERIFIED] core::MemoryPool::vfunc_18 (0x006DC780, 15 B)
+// By: dnb4ever | Flags: /O2 /Ot /Oy /G7 /Gd /GR /EHsc /Zp4
+// What it does: Returns which fixed-size step a value falls in, measured from a base offset.
+// ============================================================================
+// bin: pc
+// va: 0x006DC780
+// what: Returns which fixed-size step a value falls in, measured from a base offset.
+// tool: claude-haiku
+class Class_006DC780
+{
+public:
+    unsigned int sub_006DC780(unsigned int a1);
+    char m_pad00[0x18];
+    unsigned int m_Field18; // +0x18
+    unsigned int m_Field1C; // +0x1C
+};
+
+unsigned int Class_006DC780::sub_006DC780(unsigned int a1)
+{
+    return (a1 - m_Field18) / m_Field1C;
 }
 
 // ============================================================================

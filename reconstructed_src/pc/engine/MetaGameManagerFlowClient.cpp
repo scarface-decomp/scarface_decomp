@@ -1,9 +1,7 @@
 // ============================================================================
-// SCARFACE: THE WORLD IS YOURS — Retail PC Scarface.exe v1.00.2, engine/MetaGameManagerFlowClient.cpp (1 verified)
+// SCARFACE: THE WORLD IS YOURS — Retail PC Scarface.exe v1.00.2, engine/MetaGameManagerFlowClient.cpp (2 verified)
 // GENERATED from reports/verified_registry.json by portal/tools/registry_outputs.py. Do not edit.
-// PROGRESS: 1 of 2 functions matched (50.00%). NOT COMPLETE YET.
-// The 1 still to do are listed in their place in Original_Binary_Order_PC_1002.cpp as "// [TODO] address name (size)"
-// lines, so you can see what is missing and where; matched ones are the C++ itself.
+// PROGRESS: COMPLETE. All 2 functions are matched.
 // Every [VERIFIED] block compiled byte-for-byte with Microsoft (R) 32-bit C/C++ Optimizing Compiler Version 13.10.3052 for 80x86.
 // Blocks marked 'excerpt' are cut from the named source file and are built from that file;
 // every other block compiles on its own. The file as a whole is not one translation unit.
@@ -39,5 +37,52 @@ MetaGameManagerFlowClient* MetaGameManagerFlowClient::vfunc_00(int a1)
     return this;
 }
 
+}
+
+// ============================================================================
+// [VERIFIED] MetaGameManager::MetaGameManagerFlowClient::vfunc_02 (0x00641960, 151 B)
+// By: dnb4ever | Flags: /O2 /Ot /Oy /G7 /Gd /GR /EHsc /Zp4
+// What it does: Releases two pending global references if their flags are set, clears the flags and runs a follow-up routine.
+// ============================================================================
+// bin: pc
+// va: 0x00641960
+// what: Releases two pending global references if their flags are set, clears the flags and runs a follow-up routine.
+// tool: claude-haiku
+class Base_641960 {
+public:
+  void sub_004EA840(int a);
+  void sub_004EA7C0(int a);
+  void sub_005FCCE0();
+};
+
+extern "C" void sub_005E1BB0(...);
+extern "C" void sub_005FDDB0(int a);
+extern "C" void sub_005FDD00(int a);
+extern "C" int sub_005FCEF0();
+extern "C" void sub_00640D70(int a);
+extern "C" int DAT_0082EDF8;
+extern "C" char DAT_0082EE00;
+extern "C" char DAT_0082EE01;
+extern "C" int DAT_00822AF8;
+
+extern "C" void __stdcall sub_00641960(int a1, int a2, int a3) {
+  sub_005E1BB0(0xb);
+  int zero = 0;
+  if (DAT_0082EE00 != 0) {
+    ((Base_641960*)DAT_00822AF8)->sub_004EA840(DAT_0082EDF8);
+    sub_005FDDB0(DAT_0082EDF8);
+    DAT_0082EDF8 = zero;
+    DAT_0082EE00 = 0;
+  }
+  if (DAT_0082EE01 != 0) {
+    ((Base_641960*)DAT_00822AF8)->sub_004EA7C0(DAT_0082EDF8);
+    sub_005FDD00(DAT_0082EDF8);
+    int v = sub_005FCEF0();
+    ((Base_641960*)v)->sub_005FCCE0();
+    DAT_0082EDF8 = zero;
+    DAT_0082EE01 = 0;
+  }
+  sub_00640D70(a1);
+  sub_005E1BB0();
 }
 

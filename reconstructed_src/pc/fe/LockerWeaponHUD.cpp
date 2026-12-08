@@ -1,8 +1,8 @@
 // ============================================================================
-// SCARFACE: THE WORLD IS YOURS — Retail PC Scarface.exe v1.00.2, fe/LockerWeaponHUD.cpp (4 verified)
+// SCARFACE: THE WORLD IS YOURS — Retail PC Scarface.exe v1.00.2, fe/LockerWeaponHUD.cpp (6 verified)
 // GENERATED from reports/verified_registry.json by portal/tools/registry_outputs.py. Do not edit.
-// PROGRESS: 4 of 8 functions matched (50.00%). NOT COMPLETE YET.
-// The 4 still to do are listed in their place in Original_Binary_Order_PC_1002.cpp as "// [TODO] address name (size)"
+// PROGRESS: 6 of 8 functions matched (75.00%). NOT COMPLETE YET.
+// The 2 still to do are listed in their place in Original_Binary_Order_PC_1002.cpp as "// [TODO] address name (size)"
 // lines, so you can see what is missing and where; matched ones are the C++ itself.
 // Every [VERIFIED] block compiled byte-for-byte with Microsoft (R) 32-bit C/C++ Optimizing Compiler Version 13.10.3052 for 80x86.
 // Blocks marked 'excerpt' are cut from the named source file and are built from that file;
@@ -30,6 +30,43 @@ public:
 void* LockerWeaponHUD::vfunc_00()
 {
     return DAT_00827F58;
+}
+
+// ============================================================================
+// [VERIFIED] LockerWeaponHUD::vfunc_35 (0x005A8AE0, 113 B)
+// By: dnb4ever | Flags: /O2 /Ot /Oy /G6 /Gd /GR /EHsc /Zp4
+// What it does: Probably checks a condition and otherwise sends a state message to a related object, returning false.
+// ============================================================================
+// bin: pc
+// va: 0x005A8AE0
+// what: Probably checks a condition and otherwise sends a state message to a related object, returning false.
+// tool: claude-haiku
+extern "C" void sub_00430570();
+
+struct Obj2 {
+  void sub_00430920();
+  void sub_004309D0();
+};
+
+struct Obj {
+  bool sub_005A3AF0(int a, int b, int c);
+  bool sub_005A8AE0(int a1, int a2, int a3);
+};
+
+bool Obj::sub_005A8AE0(int a1, int a2, int a3) {
+  if (this->sub_005A3AF0(a1, 0, 0)) {
+    return true;
+  }
+  if ((unsigned char)a1 != 0) {
+    char* x = (this != 0) ? ((char*)this + 0x110) : 0;
+    Obj2* r = (Obj2*)((int (__stdcall*)(int, int, int))sub_00430570)(0xdc, (int)x, 0);
+    r->sub_00430920();
+    return false;
+  }
+  char* x = (this != 0) ? ((char*)this + 0x110) : 0;
+  Obj2* r = (Obj2*)((int (__stdcall*)(int, int))sub_00430570)(0xdc, (int)x);
+  r->sub_004309D0();
+  return false;
 }
 
 // ============================================================================
@@ -127,6 +164,95 @@ LockerWeaponHUD* LockerWeaponHUD::vfunc_01(int a1)
         sub_0043CE70((int)this);
     }
     return this;
+}
+
+// ============================================================================
+// [VERIFIED] LockerWeaponHUD::vfunc_04 (0x005B9EF0, 15 B)
+// By: dnb4ever | Flags: /O2 /Ot /Oy /G6 /Gd /GR /EHsc /Zp4
+// What it does: Probably forwards a fixed mode value to a virtual handler on the enclosing object.
+// ============================================================================
+// bin: pc
+// va: 0x005B9EF0
+// what: Probably forwards a fixed mode value to a virtual handler on the enclosing object.
+// tool: claude-haiku
+class Base_005B9EF0
+{
+public:
+    virtual void vf_00();
+    virtual void vf_01();
+    virtual void vf_02();
+    virtual void vf_03();
+    virtual void vf_04();
+    virtual void vf_05();
+    virtual void vf_06();
+    virtual void vf_07();
+    virtual void vf_08();
+    virtual void vf_09();
+    virtual void vf_10();
+    virtual void vf_11();
+    virtual void vf_12();
+    virtual void vf_13();
+    virtual void vf_14();
+    virtual void vf_15();
+    virtual void vf_16();
+    virtual void vf_17();
+    virtual void vf_18();
+    virtual void vf_19();
+    virtual void vf_20();
+    virtual void vf_21();
+    virtual void vf_22();
+    virtual void vf_23();
+    virtual void vf_24();
+    virtual void vf_25();
+    virtual void vf_26();
+    virtual void vf_27();
+    virtual void vf_28();
+    virtual void vf_29();
+    virtual void vf_30();
+    virtual void vf_31();
+    virtual void vf_32();
+    virtual void vf_33();
+    virtual void vf_34();
+    virtual void vf_35();
+    virtual void vf_36();
+    virtual void vf_37();
+    virtual void vf_38();
+    virtual void vf_39();
+    virtual void vf_40();
+    virtual void vf_41();
+    virtual void vf_42();
+    virtual void vf_43();
+    virtual void vf_44();
+    virtual void vf_45();
+    virtual void vf_46();
+    virtual void vf_47();
+    virtual void vf_48();
+    virtual void vf_49();
+    virtual void vf_50();
+    virtual void vf_51();
+    virtual void vf_52();
+    virtual void vf_53();
+    virtual void vf_54();
+    virtual void vf_55();
+    virtual void vf_56();
+    virtual void vf_57();
+    virtual void vf_58();
+    virtual void vf_59();
+    virtual void vf_60();
+    virtual void vf_61();
+    virtual void vf_62();
+    virtual void vf_63(int);
+};
+
+class Class_005B9EF0
+{
+public:
+    void sub_005B9EF0();
+};
+
+void Class_005B9EF0::sub_005B9EF0()
+{
+    ((Base_005B9EF0*)((char*)this - 0x64))->vf_63(4);
 }
 
 // ============================================================================

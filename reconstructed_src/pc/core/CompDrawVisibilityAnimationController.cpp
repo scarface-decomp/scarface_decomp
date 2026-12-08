@@ -1,13 +1,36 @@
 // ============================================================================
-// SCARFACE: THE WORLD IS YOURS — Retail PC Scarface.exe v1.00.2, core/CompDrawVisibilityAnimationController.cpp (3 verified)
+// SCARFACE: THE WORLD IS YOURS — Retail PC Scarface.exe v1.00.2, core/CompDrawVisibilityAnimationController.cpp (4 verified)
 // GENERATED from reports/verified_registry.json by portal/tools/registry_outputs.py. Do not edit.
-// PROGRESS: 3 of 6 functions matched (50.00%). NOT COMPLETE YET.
-// The 3 still to do are listed in their place in Original_Binary_Order_PC_1002.cpp as "// [TODO] address name (size)"
+// PROGRESS: 4 of 6 functions matched (66.67%). NOT COMPLETE YET.
+// The 2 still to do are listed in their place in Original_Binary_Order_PC_1002.cpp as "// [TODO] address name (size)"
 // lines, so you can see what is missing and where; matched ones are the C++ itself.
 // Every [VERIFIED] block compiled byte-for-byte with Microsoft (R) 32-bit C/C++ Optimizing Compiler Version 13.10.3052 for 80x86.
 // Blocks marked 'excerpt' are cut from the named source file and are built from that file;
 // every other block compiles on its own. The file as a whole is not one translation unit.
 // ============================================================================
+
+// ============================================================================
+// [VERIFIED] pure3d::CompDrawVisibilityAnimationController::vfunc_28 (0x006A18B0, 36 B)
+// By: dnb4ever | Flags: /O2 /Ot /Oy /G7 /Gd /GR /EHsc /Zp4
+// What it does: Returns true when the record has entries and its tag matches a fixed code.
+// ============================================================================
+// bin: pc
+// va: 0x006A18B0
+// what: Returns true when the record has entries and its tag matches a fixed code.
+// tool: x86-msvc71-r001 (fine-tuned local model)
+struct Unk_006A18B0 {
+    char pad_00[0x18]; /* off 0x0 */
+    int unk18;         /* off 0x18 */
+    char pad_1C[0x08]; /* off 0x1C */
+    int unk24;         /* off 0x24 */
+};
+
+bool __stdcall sub_006A18B0(Unk_006A18B0 *arg0) {
+    if (arg0 != 0 && arg0->unk24 > 0) {
+        return arg0->unk18 == 0x53495650;
+    }
+    return false;
+}
 
 // ============================================================================
 // [VERIFIED] pure3d::CompDrawVisibilityAnimationController::vfunc_26 (0x006A1B90, 36 B)

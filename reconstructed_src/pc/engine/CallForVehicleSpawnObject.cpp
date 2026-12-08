@@ -1,9 +1,7 @@
 // ============================================================================
-// SCARFACE: THE WORLD IS YOURS — Retail PC Scarface.exe v1.00.2, engine/CallForVehicleSpawnObject.cpp (7 verified)
+// SCARFACE: THE WORLD IS YOURS — Retail PC Scarface.exe v1.00.2, engine/CallForVehicleSpawnObject.cpp (8 verified)
 // GENERATED from reports/verified_registry.json by portal/tools/registry_outputs.py. Do not edit.
-// PROGRESS: 7 of 8 functions matched (87.50%). NOT COMPLETE YET.
-// The 1 still to do are listed in their place in Original_Binary_Order_PC_1002.cpp as "// [TODO] address name (size)"
-// lines, so you can see what is missing and where; matched ones are the C++ itself.
+// PROGRESS: COMPLETE. All 8 functions are matched.
 // Every [VERIFIED] block compiled byte-for-byte with Microsoft (R) 32-bit C/C++ Optimizing Compiler Version 13.10.3052 for 80x86.
 // Blocks marked 'excerpt' are cut from the named source file and are built from that file;
 // every other block compiles on its own. The file as a whole is not one translation unit.
@@ -331,6 +329,82 @@ CallForVehicleSpawnObject* CallForVehicleSpawnObject::vfunc_01(int a1)
         sub_0043CE70((int)this);
     }
     return this;
+}
+
+// ============================================================================
+// [VERIFIED] CallForVehicleSpawnObject::vfunc_38 (0x005F2D40, 204 B)
+// By: dnb4ever | Flags: /O2 /Ot /Oy /G7 /Gd /GR /EHsc /Zp4
+// What it does: Checks two linked objects are idle and handles a timed reset if the conditions are met.
+// ============================================================================
+// bin: pc
+// va: 0x005F2D40
+// what: Checks two linked objects are idle and handles a timed reset if the conditions are met.
+// tool: claude-haiku
+extern "C" void* __fastcall sub_006E9820(void* p);
+extern "C" unsigned char DAT_00822BFC;
+extern "C" void* DAT_00829E88;
+extern "C" char DAT_0075B78C;
+
+class Sub_005F2D40
+{
+public:
+    void sub_005F76A0(int a);
+    void sub_005D8470(int a, int b);
+    char m_pad00[0x3d];
+    unsigned char m_Field3d;
+};
+
+class Obj_005F2D40
+{
+public:
+    char m_pad00[0x16];
+    unsigned char m_Field16;
+};
+
+class Class_005F2D40
+{
+public:
+    void sub_005F2D40(int a1);
+    bool sub_005F25D0();
+    char m_pad00[0x77];
+    unsigned char m_Field77;
+    char m_pad78[0x38];
+    Obj_005F2D40* m_Fieldb0;
+    Obj_005F2D40* m_Fieldb4;
+    int m_Fieldb8;
+    unsigned char m_Fieldbc;
+};
+
+void Class_005F2D40::sub_005F2D40(int a1)
+{
+    if ((m_Field77 & 1) == 0) {
+        return;
+    }
+    if ((m_Fieldb0->m_Field16 & 0x7f) != 0) {
+        return;
+    }
+    if ((m_Fieldb4->m_Field16 & 0x7f) != 0) {
+        return;
+    }
+    if (sub_005F25D0()) {
+        ((Sub_005F2D40*)m_Fieldb0)->sub_005F76A0(0x40);
+        ((Sub_005F2D40*)sub_006E9820(m_Fieldb0))->m_Field3d = 0;
+        ((Sub_005F2D40*)m_Fieldb4)->sub_005F76A0(0x40);
+        ((Sub_005F2D40*)sub_006E9820(m_Fieldb4))->m_Field3d = 0;
+        m_Field77 &= 0xfe;
+        m_Fieldbc = 0;
+        return;
+    }
+    if (m_Fieldb8 <= 0xa) {
+        return;
+    }
+    if (DAT_00822BFC == 0) {
+        ((Sub_005F2D40*)DAT_00829E88)->sub_005D8470(1, (int)&DAT_0075B78C);
+    }
+    ((Sub_005F2D40*)m_Fieldb0)->sub_005F76A0(0x40);
+    ((Sub_005F2D40*)m_Fieldb4)->sub_005F76A0(0x40);
+    m_Field77 &= 0xfe;
+    m_Fieldbc = 0;
 }
 
 // ============================================================================

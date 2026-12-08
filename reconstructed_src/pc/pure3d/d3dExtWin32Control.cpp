@@ -1,8 +1,8 @@
 // ============================================================================
-// SCARFACE: THE WORLD IS YOURS — Retail PC Scarface.exe v1.00.2, pure3d/d3dExtWin32Control.cpp (18 verified)
+// SCARFACE: THE WORLD IS YOURS — Retail PC Scarface.exe v1.00.2, pure3d/d3dExtWin32Control.cpp (23 verified)
 // GENERATED from reports/verified_registry.json by portal/tools/registry_outputs.py. Do not edit.
-// PROGRESS: 18 of 43 functions matched (41.86%). NOT COMPLETE YET.
-// The 25 still to do are listed in their place in Original_Binary_Order_PC_1002.cpp as "// [TODO] address name (size)"
+// PROGRESS: 23 of 43 functions matched (53.49%). NOT COMPLETE YET.
+// The 20 still to do are listed in their place in Original_Binary_Order_PC_1002.cpp as "// [TODO] address name (size)"
 // lines, so you can see what is missing and where; matched ones are the C++ itself.
 // Every [VERIFIED] block compiled byte-for-byte with Microsoft (R) 32-bit C/C++ Optimizing Compiler Version 13.10.3052 for 80x86.
 // Blocks marked 'excerpt' are cut from the named source file and are built from that file;
@@ -81,6 +81,38 @@ void d3dExtWin32Control::vfunc_05()
 }
 
 // ============================================================================
+// [VERIFIED] pure3d::d3dExtWin32Control::vfunc_07 (0x0065DED0, 60 B)
+// By: dnb4ever | Flags: /O2 /Ot /Oy /G7 /Gd /GR /EHsc /Zp4
+// What it does: Clears a global flag, then resets pending flags on a linked object and runs its handler if one was set.
+// ============================================================================
+// bin: pc
+// va: 0x0065DED0
+// what: Clears a global flag, then resets pending flags on a linked object and runs its handler if one was set.
+// tool: claude-haiku
+extern "C" bool DAT_00830A37;
+
+class Inner_0065DED0 {
+public:
+    void sub_0064B880();
+};
+
+class Obj_0065DED0 {
+public:
+    void sub_0065DED0();
+};
+
+void Obj_0065DED0::sub_0065DED0() {
+    DAT_00830A37 = false;
+    char* b = *(char**)(*(char**)((char*)this + 0x10) + 0x218);
+    if (*(bool*)(b + 0x10D)) {
+        *(bool*)(b + 0x10D) = false;
+        ((Inner_0065DED0*)*(void**)b)->sub_0064B880();
+    }
+    char* b2 = *(char**)(*(char**)((char*)this + 0x10) + 0x218);
+    *(bool*)(b2 + 0x10E) = false;
+}
+
+// ============================================================================
 // [VERIFIED] pure3d::d3dExtWin32Control::vfunc_13 (0x0065DF10, 13 B)
 // By: RRutherrfordd (Founder) | Flags: /O2 /Ot /Oy /G6 /Gd /GR /EHsc /Zp4
 // ============================================================================
@@ -126,6 +158,49 @@ bool d3dExtWin32Control::vfunc_13()
     return false;
 }
 
+}
+
+// ============================================================================
+// [VERIFIED] pure3d::d3dExtWin32Control::vfunc_15 (0x0065DF90, 14 B)
+// By: dnb4ever | Flags: /O2 /Ot /Oy /G6 /Gd /GR /EHsc /Zp4
+// What it does: Calls a virtual method on an inner object with a zero argument.
+// ============================================================================
+// bin: pc
+// va: 0x0065DF90
+// what: Calls a virtual method on an inner object with a zero argument.
+// tool: claude-haiku
+struct Ob
+{
+    virtual void v00() {} virtual void v01() {} virtual void v02() {} virtual void v03() {}
+    virtual void v04() {} virtual void v05() {} virtual void v06() {} virtual void v07() {}
+    virtual void v08() {} virtual void v09() {} virtual void v10() {} virtual void v11() {}
+    virtual void v12() {} virtual void v13() {} virtual void v14() {} virtual void v15() {}
+    virtual void v16() {} virtual void v17() {} virtual void v18() {} virtual void v19() {}
+    virtual void v20() {} virtual void v21() {} virtual void v22() {} virtual void v23() {}
+    virtual void v24() {} virtual void v25() {} virtual void v26() {} virtual void v27() {}
+    virtual void v28() {} virtual void v29() {} virtual void v30() {} virtual void v31() {}
+    virtual void v32() {} virtual void v33() {} virtual void v34() {} virtual void v35() {}
+    virtual void v36() {} virtual void v37() {} virtual void v38() {} virtual void v39() {}
+    virtual void v40() {} virtual void v41() {} virtual void v42() {} virtual void v43() {}
+    virtual void v44() {} virtual void v45() {} virtual void v46() {} virtual void v47() {}
+    virtual void v48() {} virtual void v49() {} virtual void v50() {} virtual void v51() {}
+    virtual void v52() {} virtual void v53() {} virtual void v54() {} virtual void v55() {}
+    virtual void v56() {} virtual void v57() {} virtual void v58() {} virtual void v59() {}
+    virtual void v60() {} virtual void v61() {} virtual void v62() {} virtual void v63() {}
+    virtual void v64() {} virtual void v65() {} virtual void v66() {} virtual void v67() {}
+    virtual void v68() {} virtual void v69() {} virtual void v70() {} virtual void v71() {}
+    virtual void v72(int a) {}
+};
+
+struct Outer
+{
+    char pad[0x10];
+    Ob* inner;
+};
+
+extern "C" void __fastcall sub_0065DF90(Outer* self)
+{
+    self->inner->v72(0);
 }
 
 // ============================================================================
@@ -985,6 +1060,35 @@ void d3dExtWin32Control::vfunc_46()
 }
 
 // ============================================================================
+// [VERIFIED] pure3d::d3dExtWin32Control::vfunc_51 (0x0065EBE0, 33 B)
+// By: dnb4ever | Flags: /O2 /Ot /Oy /G6 /Gd /GR /EHsc /Zp4
+// What it does: Stores a flag in a global and, when it is set, computes and saves a related value.
+// ============================================================================
+// bin: pc
+// va: 0x0065EBE0
+// what: Stores a flag in a global and, when it is set, computes and saves a related value.
+// tool: x86-msvc71-r001 (fine-tuned local model)
+// verify: python portal/verify.py reports/to_submit/pc_0065EBE0.cpp --va 0x0065EBE0 --bin pc --match 'sub_0065EBE0'
+// bin: pc
+// va: 0x0065EBE0
+// what: Stores its argument in the global at 0x007EC4D8 and, when the argument is not 0, stores sub_0004A760(0, 50) in the global at 0x00830A3C.
+// how: twin
+// unit: byte twin of xb 0x00285D70 (xb_00285D70): its verified C++ with the addresses renamed (portal/scripts/port_twins.py)
+// tool: Claude Fable 5.2 (from the bytes, by its verified twin) (the xb match), carried over by port_twins.py
+
+extern "C" bool DAT_007EC4D8;
+extern "C" int DAT_00830A3C;
+extern "C" int __cdecl sub_00401330(int a1, int a2);
+
+void __stdcall sub_0065EBE0(bool value)
+{
+    DAT_007EC4D8 = value;
+    if (value) {
+        DAT_00830A3C = sub_00401330(0, 50);
+    }
+}
+
+// ============================================================================
 // [VERIFIED] pure3d::d3dExtWin32Control::vfunc_53 (0x0065EC40, 10 B)
 // By: RRutherrfordd (Founder) | Flags: /O2 /Ot /Oy /G6 /Gd /GR /EHsc /Zp4
 // ============================================================================
@@ -1061,6 +1165,106 @@ void d3dExtXboxControl::vfunc_48(int a1)
     DAT_00830A40 = true;
 }
 
+}
+
+// ============================================================================
+// [VERIFIED] pure3d::d3dExtWin32Control::vfunc_27 (0x0065ED60, 40 B)
+// By: dnb4ever | Flags: /O2 /Ot /Oy /G6 /Gd /GR /EHsc /Zp4
+// What it does: Clears one global flag, sets two others, and calls a helper with a value from a linked object.
+// ============================================================================
+// bin: pc
+// va: 0x0065ED60
+// what: Clears one global flag, sets two others, and calls a helper with a value from a linked object.
+// tool: claude-haiku
+extern "C" unsigned char DAT_007ec4b8;
+extern "C" unsigned char DAT_00830a30;
+extern "C" unsigned char DAT_00830a29;
+
+struct Obj2_0065ED60
+{
+    char m_pad00[0x10];
+    int m_10;
+};
+
+struct Obj1_0065ED60
+{
+    char m_pad00[0x21c];
+    Obj2_0065ED60* m_21c;
+};
+
+class Class_0065ED60
+{
+public:
+    void sub_0065ED60(int a1);
+    void sub_0065EC50(int v);
+    char m_pad00[0x10];
+    Obj1_0065ED60* m_10;
+};
+
+void Class_0065ED60::sub_0065ED60(int a1)
+{
+    DAT_007ec4b8 = 0;
+    DAT_00830a30 = 1;
+    DAT_00830a29 = 1;
+    sub_0065EC50(m_10->m_21c->m_10);
+}
+
+// ============================================================================
+// [VERIFIED] pure3d::d3dExtWin32Control::vfunc_31 (0x0065ED90, 104 B)
+// By: dnb4ever | Flags: /O2 /Ot /Oy /G7 /Gd /GR /EHsc /Zp4
+// What it does: Sets global flags, sends one of two command sets depending on the argument, then runs a helper.
+// ============================================================================
+// bin: pc
+// va: 0x0065ED90
+// what: Sets global flags, sends one of two command sets depending on the argument, then runs a helper.
+// tool: claude-haiku
+#define VV(n) virtual void v##n() {}
+
+extern "C" char DAT_007ec4b8[];
+extern "C" char DAT_00830a30[];
+extern "C" char DAT_00830a29[];
+extern "C" char DAT_00830a31[];
+
+struct Inner_0065ED90 {
+    char pad0[0x10];
+    int m10;
+};
+
+struct Obj_0065ED90 {
+    VV(0) VV(1) VV(2) VV(3) VV(4) VV(5) VV(6) VV(7) VV(8) VV(9)
+    VV(10) VV(11) VV(12) VV(13) VV(14) VV(15) VV(16) VV(17) VV(18) VV(19)
+    VV(20) VV(21) VV(22) VV(23) VV(24) VV(25) VV(26) VV(27) VV(28) VV(29)
+    VV(30) VV(31) VV(32) VV(33) VV(34) VV(35) VV(36) VV(37) VV(38) VV(39)
+    VV(40) VV(41) VV(42) VV(43) VV(44) VV(45) VV(46) VV(47) VV(48) VV(49)
+    VV(50) VV(51) VV(52) VV(53) VV(54) VV(55) VV(56) VV(57) VV(58) VV(59)
+    VV(60) VV(61) VV(62) VV(63)
+    virtual void v64(int a, int b, int c, int d) {}
+    VV(65) VV(66) VV(67) VV(68) VV(69)
+    virtual void v70(int a) {}
+    char pad1[0x218];
+    Inner_0065ED90* m21c;
+};
+
+class Self_0065ED90 {
+public:
+    void sub_0065ED90(int a);
+    void sub_0065EC50(int a);
+    char pad0[0x10];
+    Obj_0065ED90* m10;
+};
+
+void Self_0065ED90::sub_0065ED90(int a) {
+    DAT_007ec4b8[0] = 0;
+    DAT_00830a30[0] = 1;
+    DAT_00830a29[0] = 1;
+    if (a == 0) {
+        DAT_00830a31[0] = 1;
+        m10->v64(0, 0, 0, 1);
+    } else {
+        m10->v70(0);
+        m10->v64(1, 1, 1, 0);
+    }
+    sub_0065EC50(m10->m21c->m10);
 }
 
 // ============================================================================

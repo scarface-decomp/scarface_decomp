@@ -1,8 +1,8 @@
 // ============================================================================
-// SCARFACE: THE WORLD IS YOURS — Retail PC Scarface.exe v1.00.2, pure3d/TextureFont.cpp (5 verified)
+// SCARFACE: THE WORLD IS YOURS — Retail PC Scarface.exe v1.00.2, pure3d/TextureFont.cpp (6 verified)
 // GENERATED from reports/verified_registry.json by portal/tools/registry_outputs.py. Do not edit.
-// PROGRESS: 5 of 13 functions matched (38.46%). NOT COMPLETE YET.
-// The 8 still to do are listed in their place in Original_Binary_Order_PC_1002.cpp as "// [TODO] address name (size)"
+// PROGRESS: 6 of 13 functions matched (46.15%). NOT COMPLETE YET.
+// The 7 still to do are listed in their place in Original_Binary_Order_PC_1002.cpp as "// [TODO] address name (size)"
 // lines, so you can see what is missing and where; matched ones are the C++ itself.
 // Every [VERIFIED] block compiled byte-for-byte with Microsoft (R) 32-bit C/C++ Optimizing Compiler Version 13.10.3052 for 80x86.
 // Blocks marked 'excerpt' are cut from the named source file and are built from that file;
@@ -42,6 +42,73 @@ int ControllerInputPointXBox::vfunc_04()
     return m_Field24;
 }
 
+}
+
+// ============================================================================
+// [VERIFIED] pure3d::TextureFont::vfunc_13 (0x00699CE0, 127 B)
+// By: dnb4ever | Flags: /O2 /Ot /Oy /G7 /Gd /GR /EHsc /Zp4
+// What it does: Returns the highest score among the lines of a text string, or a default value when the string is null.
+// ============================================================================
+// bin: pc
+// va: 0x00699CE0
+// what: Returns the highest score among the lines of a text string, or a default value when the string is null.
+// tool: claude-haiku
+extern "C" float DAT_0072F994;
+
+class sub_00699CE0_Obj {
+public:
+    virtual void d0();
+    virtual void d1();
+    virtual void d2();
+    virtual void d3();
+    virtual void d4();
+    virtual void d5();
+    virtual void d6();
+    virtual void d7();
+    virtual void d8();
+    virtual void d9();
+    virtual void d10();
+    virtual void d11();
+    virtual void d12();
+    virtual void d13();
+    virtual void d14();
+    virtual void d15();
+    virtual void d16();
+    virtual void d17();
+    virtual void d18();
+    virtual void d19();
+    virtual void d20();
+    virtual void d21();
+    virtual void d22();
+    virtual void d23();
+    virtual void d24();
+    virtual void d25();
+    virtual float v26(const unsigned short* p);
+    float sub_00699CE0(const unsigned short* s);
+};
+
+float sub_00699CE0_Obj::sub_00699CE0(const unsigned short* s)
+{
+    if (s == 0) {
+        return DAT_0072F994;
+    }
+    float best = 0.0f;
+    int esi = 0;
+    if (s[0] != 0) {
+        do {
+            float r = v26(&s[esi]);
+            if (r > best) {
+                best = r;
+            }
+            while (s[esi] != 0 && s[esi] != 0x0a) {
+                esi++;
+            }
+            if (s[esi] == 0x0a) {
+                esi++;
+            }
+        } while (s[esi] != 0);
+    }
+    return best;
 }
 
 // ============================================================================

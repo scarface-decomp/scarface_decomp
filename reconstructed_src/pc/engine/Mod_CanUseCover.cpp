@@ -1,13 +1,43 @@
 // ============================================================================
-// SCARFACE: THE WORLD IS YOURS — Retail PC Scarface.exe v1.00.2, engine/Mod_CanUseCover.cpp (1 verified)
+// SCARFACE: THE WORLD IS YOURS — Retail PC Scarface.exe v1.00.2, engine/Mod_CanUseCover.cpp (2 verified)
 // GENERATED from reports/verified_registry.json by portal/tools/registry_outputs.py. Do not edit.
-// PROGRESS: 1 of 2 functions matched (50.00%). NOT COMPLETE YET.
-// The 1 still to do are listed in their place in Original_Binary_Order_PC_1002.cpp as "// [TODO] address name (size)"
-// lines, so you can see what is missing and where; matched ones are the C++ itself.
+// PROGRESS: COMPLETE. All 2 functions are matched.
 // Every [VERIFIED] block compiled byte-for-byte with Microsoft (R) 32-bit C/C++ Optimizing Compiler Version 13.10.3052 for 80x86.
 // Blocks marked 'excerpt' are cut from the named source file and are built from that file;
 // every other block compiles on its own. The file as a whole is not one translation unit.
 // ============================================================================
+
+// ============================================================================
+// [VERIFIED] AICommandMods::Mod_CanUseCover::vfunc_01 (0x00542B50, 41 B)
+// By: dnb4ever | Flags: /O2 /Ot /Oy /G7 /Gd /GR /EHsc /Zp4
+// What it does: Probably looks up an object by ID, stores a flag on it, and returns the result of its check.
+// ============================================================================
+// bin: pc
+// va: 0x00542B50
+// what: Probably looks up an object by ID, stores a flag on it, and returns the result of its check.
+// tool: claude-haiku
+extern "C" int __fastcall sub_00574010(int a);
+extern "C" bool __fastcall sub_004F9D20(int a);
+
+class Obj2 {
+public:
+    bool sub_004F9D10(bool a);
+};
+
+class Foo {
+public:
+    bool fn(int a1, int a2);
+    char m_pad00[0x8];
+    bool m_Field08;
+    bool m_Field09;
+};
+
+bool Foo::fn(int a1, int a2)
+{
+    int t1 = sub_00574010(a2);
+    m_Field09 = sub_004F9D20(t1);
+    return ((Obj2*)t1)->sub_004F9D10(m_Field08);
+}
 
 // ============================================================================
 // [VERIFIED] AICommandMods::Mod_CanUseCover::vfunc_03 (0x00542B80, 27 B)

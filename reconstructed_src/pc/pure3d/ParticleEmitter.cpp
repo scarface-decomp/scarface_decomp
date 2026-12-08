@@ -1,8 +1,8 @@
 // ============================================================================
-// SCARFACE: THE WORLD IS YOURS — Retail PC Scarface.exe v1.00.2, pure3d/ParticleEmitter.cpp (11 verified)
+// SCARFACE: THE WORLD IS YOURS — Retail PC Scarface.exe v1.00.2, pure3d/ParticleEmitter.cpp (16 verified)
 // GENERATED from reports/verified_registry.json by portal/tools/registry_outputs.py. Do not edit.
-// PROGRESS: 11 of 17 functions matched (64.71%). NOT COMPLETE YET.
-// The 6 still to do are listed in their place in Original_Binary_Order_PC_1002.cpp as "// [TODO] address name (size)"
+// PROGRESS: 16 of 17 functions matched (94.12%). NOT COMPLETE YET.
+// The 1 still to do are listed in their place in Original_Binary_Order_PC_1002.cpp as "// [TODO] address name (size)"
 // lines, so you can see what is missing and where; matched ones are the C++ itself.
 // Every [VERIFIED] block compiled byte-for-byte with Microsoft (R) 32-bit C/C++ Optimizing Compiler Version 13.10.3052 for 80x86.
 // Blocks marked 'excerpt' are cut from the named source file and are built from that file;
@@ -77,6 +77,85 @@ void ParticleEmitter::vfunc_22()
     }
 }
 
+}
+
+// ============================================================================
+// [VERIFIED] pure3d::ParticleEmitter::vfunc_23 (0x006866C0, 23 B)
+// By: dnb4ever | Flags: /O2 /Ot /Oy /G7 /Gd /GR /EHsc /Zp4
+// What it does: Forwards two values to a virtual method on a linked object, if it exists.
+// ============================================================================
+// bin: pc
+// va: 0x006866C0
+// what: Forwards two values to a virtual method on a linked object, if it exists.
+// tool: x86-msvc71-r001 (fine-tuned local model)
+// Same machine code as sub_0021F9D0 (Proto 0x0021F9D0), which was matched first;
+// its addresses and names were swapped for this function's.
+// sub_006866C0 (Proto 0x006866C0, 23 bytes)
+// Starter code written from the disassembly. Names and types are guesses; rename and
+// retype them as you work it out. Calls and globals already use their real addresses.
+
+struct Field80
+{
+    virtual void vfunc_00();
+    virtual void vfunc_01();
+    virtual void vfunc_02();
+    virtual void vfunc_03();
+    virtual void vfunc_04();
+    virtual void vfunc_05();
+    virtual void vfunc_06();
+    virtual void vfunc_07();
+    virtual void vfunc_08();
+    virtual void vfunc_09(int, int);
+};
+
+class Class_006866C0
+{
+public:
+    void sub_006866C0(int a1, int a2);
+    char m_pad00[0x80];
+    Field80* m_Field80; // +0x80
+};
+
+void Class_006866C0::sub_006866C0(int a1, int a2)
+{
+    if (m_Field80) {
+        m_Field80->vfunc_09(a1, a2);
+        return;
+    }
+}
+
+// ============================================================================
+// [VERIFIED] pure3d::ParticleEmitter::vfunc_24 (0x006866E0, 29 B)
+// By: dnb4ever | Flags: /O2 /Ot /Oy /G7 /Gd /GR /EHsc /Zp4
+// What it does: Returns a value from an inner object for the index, or a default when there is none.
+// ============================================================================
+// bin: pc
+// va: 0x006866E0
+// what: Returns a value from an inner object for the index, or a default when there is none.
+// tool: claude-haiku
+extern "C" const float DAT_0072f994;
+
+#define VV(n) virtual void v##n() {}
+
+struct Inner_006866E0
+{
+    VV(0) VV(1) VV(2) VV(3) VV(4) VV(5) VV(6) VV(7) VV(8) VV(9)
+    virtual float v10(int a) { return 0.0f; }
+};
+
+class Class_006866E0
+{
+public:
+    float sub_006866E0(int a1);
+    char m_pad00[0x80];
+    Inner_006866E0* m_Field80;
+};
+
+float Class_006866E0::sub_006866E0(int a1)
+{
+    if (m_Field80)
+        return m_Field80->v10(a1);
+    return DAT_0072f994;
 }
 
 // ============================================================================
@@ -485,6 +564,149 @@ void ParticleEmitter::vfunc_29(int a1)
     m_Field78 = a1;
 }
 
+}
+
+// ============================================================================
+// [VERIFIED] pure3d::ParticleEmitter::vfunc_31 (0x006871A0, 43 B)
+// By: dnb4ever | Flags: /O2 /Ot /Oy /G7 /Gd /GR /EHsc /Zp4
+// What it does: Swaps a held object pointer for a new one, taking a reference on the new one and releasing the old.
+// ============================================================================
+// bin: pc
+// va: 0x006871A0
+// what: Swaps a held object pointer for a new one, taking a reference on the new one and releasing the old.
+// tool: x86-msvc71-r001 (fine-tuned local model)
+// verify: python portal/verify.py reports/to_submit/pc_006871A0.cpp --va 0x006871A0 --bin pc --match 'sub_006871A0'
+// bin: pc
+// va: 0x006871A0
+// unit: byte twin of xb 0x00264650 (sub_00264650): its verified C++ with the addresses renamed (portal/scripts/port_twins.py)
+// tool: Claude Opus 5.5 (the xb match), carried over by port_twins.py
+
+// sub_006871A0 (0x00264650, 43 bytes)
+// Starter code written from the disassembly. Names and types are guesses; rename and
+// retype them as you work it out. Calls and globals already use their real addresses.
+
+struct Object
+{
+    virtual void vfunc_00();
+    virtual void vfunc_01();
+};
+
+class Class_006871A0
+{
+public:
+    void sub_006871A0(int a1);
+    char m_pad00[0x7C];
+    int m_Field7C; // +0x7C
+};
+
+void Class_006871A0::sub_006871A0(int a1)
+{
+    int t2;
+
+    if (a1 != m_Field7C) {
+        if (a1) {
+            ((Object*)a1)->vfunc_00();
+        }
+        t2 = m_Field7C;
+        if (m_Field7C) {
+            ((Object*)t2)->vfunc_01();
+        }
+        m_Field7C = a1;
+    }
+}
+
+// ============================================================================
+// [VERIFIED] pure3d::ParticleEmitter::vfunc_35 (0x006871D0, 52 B)
+// By: dnb4ever | Flags: /O2 /Ot /Oy /G7 /Gd /GR /EHsc /Zp4
+// What it does: Swaps a second held object pointer for a new one, releasing the old and taking a reference on the new.
+// ============================================================================
+// bin: pc
+// va: 0x006871D0
+// what: Swaps a second held object pointer for a new one, releasing the old and taking a reference on the new.
+// tool: x86-msvc71-r001 (fine-tuned local model)
+// Same machine code as sub_00218640 (Proto 0x00218640), which was matched first;
+// its addresses and names were swapped for this function's.
+// sub_006871D0 (Proto 0x006871D0, 52 bytes)
+// Starter code written from the disassembly. Names and types are guesses; rename and
+// retype them as you work it out. Calls and globals already use their real addresses.
+
+struct Object
+{
+    virtual void vfunc_00();
+    virtual void vfunc_01();
+};
+
+class Class_006871D0
+{
+public:
+    void sub_006871D0(int a1);
+    char m_pad00[0x84];
+    int m_Field84; // +0x84
+};
+
+void Class_006871D0::sub_006871D0(int a1)
+{
+    int t2;
+
+    if (a1 != m_Field84) {
+        if (a1) {
+            ((Object*)a1)->vfunc_00();
+        }
+        t2 = m_Field84;
+        if (m_Field84) {
+            ((Object*)t2)->vfunc_01();
+        }
+        m_Field84 = a1;
+    }
+}
+
+// ============================================================================
+// [VERIFIED] pure3d::ParticleEmitter::vfunc_37 (0x00687210, 52 B)
+// By: dnb4ever | Flags: /O2 /Ot /Oy /G7 /Gd /GR /EHsc /Zp4
+// What it does: Swaps a third held object pointer for a new one, releasing the old and taking a reference on the new.
+// ============================================================================
+// bin: pc
+// va: 0x00687210
+// what: Swaps a third held object pointer for a new one, releasing the old and taking a reference on the new.
+// tool: x86-msvc71-r001 (fine-tuned local model)
+// verify: python portal/verify.py reports/to_submit/pc_00687210.cpp --va 0x00687210 --bin pc --match 'sub_00687210'
+// bin: pc
+// va: 0x00687210
+// unit: byte twin of xb 0x00260F70 (sub_00260F70): its verified C++ with the addresses renamed (portal/scripts/port_twins.py)
+// tool: Claude Opus 5.5 (the xb match), carried over by port_twins.py
+
+// sub_00687210 (0x00260F70, 52 bytes)
+// Starter code written from the disassembly. Names and types are guesses; rename and
+// retype them as you work it out. Calls and globals already use their real addresses.
+
+struct Object
+{
+    virtual void vfunc_00();
+    virtual void vfunc_01();
+};
+
+class Class_00687210
+{
+public:
+    void sub_00687210(int a1);
+    char m_pad00[0x88];
+    int m_Field88; // +0x88
+};
+
+void Class_00687210::sub_00687210(int a1)
+{
+    int t2;
+
+    if (a1 != m_Field88) {
+        if (a1) {
+            ((Object*)a1)->vfunc_00();
+        }
+        t2 = m_Field88;
+        if (m_Field88) {
+            ((Object*)t2)->vfunc_01();
+        }
+        m_Field88 = a1;
+    }
 }
 
 // ============================================================================

@@ -1,8 +1,8 @@
 // ============================================================================
-// SCARFACE: THE WORLD IS YOURS — Retail PC Scarface.exe v1.00.2, pure3d/TargaHandler.cpp (5 verified)
+// SCARFACE: THE WORLD IS YOURS — Retail PC Scarface.exe v1.00.2, pure3d/TargaHandler.cpp (6 verified)
 // GENERATED from reports/verified_registry.json by portal/tools/registry_outputs.py. Do not edit.
-// PROGRESS: 5 of 8 functions matched (62.50%). NOT COMPLETE YET.
-// The 3 still to do are listed in their place in Original_Binary_Order_PC_1002.cpp as "// [TODO] address name (size)"
+// PROGRESS: 6 of 8 functions matched (75.00%). NOT COMPLETE YET.
+// The 2 still to do are listed in their place in Original_Binary_Order_PC_1002.cpp as "// [TODO] address name (size)"
 // lines, so you can see what is missing and where; matched ones are the C++ itself.
 // Every [VERIFIED] block compiled byte-for-byte with Microsoft (R) 32-bit C/C++ Optimizing Compiler Version 13.10.3052 for 80x86.
 // Blocks marked 'excerpt' are cut from the named source file and are built from that file;
@@ -192,5 +192,49 @@ public:
 int Class_0068A1D0::sub_0068A1D0(int value)
 {
     return value == 0x2;
+}
+
+// ============================================================================
+// [VERIFIED] pure3d::TargaHandler::vfunc_08 (0x0068AE30, 82 B)
+// By: dnb4ever | Flags: /O2 /Ot /Oy /G7 /Gd /GR /EHsc /Zp4
+// What it does: Returns true if the given text ends with this object's fixed suffix string.
+// ============================================================================
+// bin: pc
+// va: 0x0068AE30
+// what: Returns true if the given text ends with this object's fixed suffix string.
+// tool: claude-haiku
+extern "C" unsigned int strlen(const char* s);
+extern "C" void* DAT_0072F244;
+
+typedef int (__cdecl *FP_0068AE30)(const char*, const char*);
+
+class Class_0068AE30
+{
+public:
+    virtual void vt0(); virtual void vt1(); virtual void vt2(); virtual void vt3();
+    virtual void vt4(); virtual void vt5(); virtual void vt6();
+    virtual const char* vt7();
+
+    bool sub_0068AE30(const char* s);
+};
+
+bool Class_0068AE30::sub_0068AE30(const char* s)
+{
+    const char* t;
+    unsigned int l1;
+    unsigned int l2;
+    int r;
+
+    t = vt7();
+    l1 = strlen(s);
+    l2 = strlen(t);
+    if (l1 < l2) {
+        return 0;
+    }
+    r = ((FP_0068AE30)DAT_0072F244)(t, s + (l1 - l2));
+    if (r == 0) {
+        return 1;
+    }
+    return 0;
 }
 

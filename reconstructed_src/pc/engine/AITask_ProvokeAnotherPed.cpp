@@ -1,8 +1,8 @@
 // ============================================================================
-// SCARFACE: THE WORLD IS YOURS — Retail PC Scarface.exe v1.00.2, engine/AITask_ProvokeAnotherPed.cpp (8 verified)
+// SCARFACE: THE WORLD IS YOURS — Retail PC Scarface.exe v1.00.2, engine/AITask_ProvokeAnotherPed.cpp (9 verified)
 // GENERATED from reports/verified_registry.json by portal/tools/registry_outputs.py. Do not edit.
-// PROGRESS: 8 of 10 functions matched (80.00%). NOT COMPLETE YET.
-// The 2 still to do are listed in their place in Original_Binary_Order_PC_1002.cpp as "// [TODO] address name (size)"
+// PROGRESS: 9 of 10 functions matched (90.00%). NOT COMPLETE YET.
+// The 1 still to do are listed in their place in Original_Binary_Order_PC_1002.cpp as "// [TODO] address name (size)"
 // lines, so you can see what is missing and where; matched ones are the C++ itself.
 // Every [VERIFIED] block compiled byte-for-byte with Microsoft (R) 32-bit C/C++ Optimizing Compiler Version 13.10.3052 for 80x86.
 // Blocks marked 'excerpt' are cut from the named source file and are built from that file;
@@ -349,6 +349,33 @@ int AITask_ProvokeAnotherPed::vfunc_47()
 {
     static int id = sub_004920B0("gAITW_ProvokeAnotherNPC", 0);
     return id;
+}
+
+// ============================================================================
+// [VERIFIED] AITask_ProvokeAnotherPed::vfunc_52 (0x005331E0, 51 B)
+// By: dnb4ever | Flags: /O2 /Ot /Oy /G6 /Gd /GR /EHsc /Zp4
+// What it does: Writes two looked-up values for the argument to the output, each under a fixed label.
+// ============================================================================
+// bin: pc
+// va: 0x005331E0
+// what: Writes two looked-up values for the argument to the output, each under a fixed label.
+// tool: claude-haiku
+extern "C" char DAT_007439b4[];
+extern "C" char DAT_00743a14[];
+extern "C" int __stdcall sub_005330F0(int);
+
+class sub_005331E0_Obj {
+public:
+    int sub_00532FC0(int a) throw(...);
+    void sub_00532EE0(char* b, int a) throw(...);
+    void sub_005331E0(int a1) throw(...);
+};
+
+void sub_005331E0_Obj::sub_005331E0(int a1) throw(...) {
+    int r1 = sub_00532FC0(a1);
+    sub_00532EE0(DAT_007439b4, r1);
+    int r2 = sub_005330F0(a1);
+    sub_00532EE0(DAT_00743a14, r2);
 }
 
 // ============================================================================

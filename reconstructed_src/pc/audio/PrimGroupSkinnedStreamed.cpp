@@ -1,9 +1,7 @@
 // ============================================================================
-// SCARFACE: THE WORLD IS YOURS — Retail PC Scarface.exe v1.00.2, audio/PrimGroupSkinnedStreamed.cpp (5 verified)
+// SCARFACE: THE WORLD IS YOURS — Retail PC Scarface.exe v1.00.2, audio/PrimGroupSkinnedStreamed.cpp (6 verified)
 // GENERATED from reports/verified_registry.json by portal/tools/registry_outputs.py. Do not edit.
-// PROGRESS: 5 of 6 functions matched (83.33%). NOT COMPLETE YET.
-// The 1 still to do are listed in their place in Original_Binary_Order_PC_1002.cpp as "// [TODO] address name (size)"
-// lines, so you can see what is missing and where; matched ones are the C++ itself.
+// PROGRESS: COMPLETE. All 6 functions are matched.
 // Every [VERIFIED] block compiled byte-for-byte with Microsoft (R) 32-bit C/C++ Optimizing Compiler Version 13.10.3052 for 80x86.
 // Blocks marked 'excerpt' are cut from the named source file and are built from that file;
 // every other block compiles on its own. The file as a whole is not one translation unit.
@@ -200,6 +198,85 @@ int PrimGroupSkinnedStreamed::vfunc_05()
     return 0;
 }
 
+}
+
+// ============================================================================
+// [VERIFIED] pure3d::PrimGroupSkinnedStreamed::vfunc_13 (0x006A51D0, 127 B)
+// By: dnb4ever | Flags: /O2 /Ot /Oy /G7 /Gd /GR /EHsc /Zp4
+// What it does: Copies the first point into two stored slots, folds the other points into it, and stores the result.
+// ============================================================================
+// bin: pc
+// va: 0x006A51D0
+// what: Copies the first point into two stored slots, folds the other points into it, and stores the result.
+// tool: claude-haiku
+struct Vec3_006A51D0
+{
+    int x;
+    int y;
+    int z;
+};
+
+struct Quad_006A51D0
+{
+    int a;
+    int b;
+    int c;
+    int d;
+};
+
+struct Holder_006A51D0
+{
+    void sub_00427080(Vec3_006A51D0* p);
+    Quad_006A51D0* sub_004202D0(Quad_006A51D0* out);
+};
+
+struct Mid_006A51D0
+{
+    char m_pad00[0x20];
+    Vec3_006A51D0* m_Field20;
+};
+
+class Class_006A51D0
+{
+public:
+    void sub_006A51D0();
+    char m_pad00[0x10];
+    Vec3_006A51D0 m_Field10;
+    Vec3_006A51D0 m_Field1C;
+    Quad_006A51D0 m_Field28;
+    char m_pad38[0x0C];
+    unsigned int m_Field44;
+    char m_pad48[0x08];
+    Mid_006A51D0* m_Field50;
+};
+
+void Class_006A51D0::sub_006A51D0()
+{
+    Vec3_006A51D0* src = m_Field50->m_Field20;
+    Holder_006A51D0* h = (Holder_006A51D0*)&m_Field10;
+    Vec3_006A51D0* d1 = &m_Field10;
+    Vec3_006A51D0* d2 = &m_Field1C;
+    d1->x = src->x;
+    d1->y = src->y;
+    d1->z = src->z;
+    d2->x = src->x;
+    d2->y = src->y;
+    d2->z = src->z;
+    unsigned int i = 1;
+    if (i < m_Field44) {
+        Vec3_006A51D0* p = src + 1;
+        do {
+            h->sub_00427080(p);
+            i++;
+            p++;
+        } while (i < m_Field44);
+    }
+    Quad_006A51D0 local;
+    Quad_006A51D0* r = h->sub_004202D0(&local);
+    m_Field28.a = r->a;
+    m_Field28.b = r->b;
+    m_Field28.c = r->c;
+    m_Field28.d = r->d;
 }
 
 // ============================================================================

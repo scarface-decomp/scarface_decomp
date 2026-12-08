@@ -1,8 +1,8 @@
 // ============================================================================
-// SCARFACE: THE WORLD IS YOURS — Retail PC Scarface.exe v1.00.2, pure3d/Text.cpp (2 verified)
+// SCARFACE: THE WORLD IS YOURS — Retail PC Scarface.exe v1.00.2, pure3d/Text.cpp (3 verified)
 // GENERATED from reports/verified_registry.json by portal/tools/registry_outputs.py. Do not edit.
-// PROGRESS: 2 of 5 functions matched (40.00%). NOT COMPLETE YET.
-// The 3 still to do are listed in their place in Original_Binary_Order_PC_1002.cpp as "// [TODO] address name (size)"
+// PROGRESS: 3 of 5 functions matched (60.00%). NOT COMPLETE YET.
+// The 2 still to do are listed in their place in Original_Binary_Order_PC_1002.cpp as "// [TODO] address name (size)"
 // lines, so you can see what is missing and where; matched ones are the C++ itself.
 // Every [VERIFIED] block compiled byte-for-byte with Microsoft (R) 32-bit C/C++ Optimizing Compiler Version 13.10.3052 for 80x86.
 // Blocks marked 'excerpt' are cut from the named source file and are built from that file;
@@ -53,6 +53,38 @@ void Text::vfunc_07(int a1)
 }
 
 } }
+
+// ============================================================================
+// [VERIFIED] pure3d::frontend::Text::vfunc_15 (0x00673C10, 24 B)
+// By: dnb4ever | Flags: /O2 /Ot /Oy /G7 /Gd /GR /EHsc /Zp4
+// What it does: Sets a status bit when a flag is on and a stored value exceeds another.
+// ============================================================================
+// bin: pc
+// va: 0x00673C10
+// what: Sets a status bit when a flag is on and a stored value exceeds another.
+// tool: claude-haiku
+class Class_00673C10
+{
+public:
+    void sub_00673C10();
+    char m_pad00[0x38];
+    int m_38;
+    int m_3c;
+    char m_pad40[0x8];
+    int m_48;
+    char m_pad4c[0x7];
+    unsigned char m_53;
+};
+
+void Class_00673C10::sub_00673C10()
+{
+    if (m_48 != 0) {
+        int d = m_3c - m_38;
+        if ((d & ~3) > 0) {
+            m_53 |= 4;
+        }
+    }
+}
 
 // ============================================================================
 // [VERIFIED] pure3d::frontend::Text::vfunc_03 (0x00674660, 30 B)

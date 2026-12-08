@@ -1,8 +1,8 @@
 // ============================================================================
-// SCARFACE: THE WORLD IS YOURS — Retail PC Scarface.exe v1.00.2, engine/AITask_IdleAction.cpp (7 verified)
+// SCARFACE: THE WORLD IS YOURS — Retail PC Scarface.exe v1.00.2, engine/AITask_IdleAction.cpp (8 verified)
 // GENERATED from reports/verified_registry.json by portal/tools/registry_outputs.py. Do not edit.
-// PROGRESS: 7 of 11 functions matched (63.64%). NOT COMPLETE YET.
-// The 4 still to do are listed in their place in Original_Binary_Order_PC_1002.cpp as "// [TODO] address name (size)"
+// PROGRESS: 8 of 11 functions matched (72.73%). NOT COMPLETE YET.
+// The 3 still to do are listed in their place in Original_Binary_Order_PC_1002.cpp as "// [TODO] address name (size)"
 // lines, so you can see what is missing and where; matched ones are the C++ itself.
 // Every [VERIFIED] block compiled byte-for-byte with Microsoft (R) 32-bit C/C++ Optimizing Compiler Version 13.10.3052 for 80x86.
 // Blocks marked 'excerpt' are cut from the named source file and are built from that file;
@@ -298,6 +298,48 @@ int AITask_IdleAction::vfunc_46(int a1)
 {
     ((Object*)sub_00443A00(m_Field160))->sub_005184F0(a1);
     return a1;
+}
+
+// ============================================================================
+// [VERIFIED] AITask_IdleAction::vfunc_47 (0x00510530, 114 B)
+// By: dnb4ever | Flags: /O2 /Ot /Oy /G7 /Gd /GR /EHsc /Zp4
+// What it does: Probably computes a count from a linked object, reduced by a fraction when a flag is set.
+// ============================================================================
+// bin: pc
+// va: 0x00510530
+// what: Probably computes a count from a linked object, reduced by a fraction when a flag is set.
+// tool: claude-haiku
+class Rhs_00510530 {
+public:
+    int sub_00517EC0();
+};
+
+extern "C" Rhs_00510530* sub_00443A00(int a);
+extern "C" int sub_00511610(int a, float b);
+extern "C" float sub_004C10F0();
+
+class Obj_00510530 {
+public:
+    int sub_00510530();
+    char pad0[0x160];
+    int m160;
+    char pad1[0x178 - 0x164];
+    unsigned char m178;
+};
+
+int Obj_00510530::sub_00510530() {
+    Rhs_00510530* p = sub_00443A00(m160);
+    int q = p->sub_00517EC0();
+    int edi = sub_00511610(q, 0.3f);
+    if (m178 == 0) {
+        return edi;
+    }
+    float t = sub_004C10F0();
+    int conv = (int)(t * (float)(edi + 1));
+    if (edi >= conv) {
+        return conv;
+    }
+    return edi;
 }
 
 // ============================================================================

@@ -1,8 +1,8 @@
 // ============================================================================
-// SCARFACE: THE WORLD IS YOURS — Retail PC Scarface.exe v1.00.2, pure3d/d3dDisplay.cpp (17 verified)
+// SCARFACE: THE WORLD IS YOURS — Retail PC Scarface.exe v1.00.2, pure3d/d3dDisplay.cpp (23 verified)
 // GENERATED from reports/verified_registry.json by portal/tools/registry_outputs.py. Do not edit.
-// PROGRESS: 17 of 28 functions matched (60.71%). NOT COMPLETE YET.
-// The 11 still to do are listed in their place in Original_Binary_Order_PC_1002.cpp as "// [TODO] address name (size)"
+// PROGRESS: 23 of 28 functions matched (82.14%). NOT COMPLETE YET.
+// The 5 still to do are listed in their place in Original_Binary_Order_PC_1002.cpp as "// [TODO] address name (size)"
 // lines, so you can see what is missing and where; matched ones are the C++ itself.
 // Every [VERIFIED] block compiled byte-for-byte with Microsoft (R) 32-bit C/C++ Optimizing Compiler Version 13.10.3052 for 80x86.
 // Blocks marked 'excerpt' are cut from the named source file and are built from that file;
@@ -290,6 +290,253 @@ void Class_00652F50::sub_00652F50(int value)
 }
 
 // ============================================================================
+// [VERIFIED] pure3d::d3dDisplay::vfunc_29 (0x00652F60, 19 B)
+// By: dnb4ever | Flags: /O2 /Ot /Oy /G7 /Gd /GR /EHsc /Zp4
+// What it does: Returns the stored value, or zero if it is negative.
+// ============================================================================
+// bin: pc
+// va: 0x00652F60
+// what: Returns the stored value, or zero if it is negative.
+// tool: claude-haiku
+class Class_00652F60
+{
+public:
+    int sub_00652F60();
+    char m_pad00[0x1b8];
+    int m_Field1B8; // +0x1b8
+};
+
+int Class_00652F60::sub_00652F60()
+{
+    int v = m_Field1B8;
+    int m = (v < 0);
+    return v & (m - 1);
+}
+
+// ============================================================================
+// [VERIFIED] pure3d::d3dDisplay::vfunc_09 (0x00652F80, 118 B)
+// By: dnb4ever | Flags: /O2 /Ot /Oy /G6 /Gd /GR /EHsc /Zp4
+// What it does: Compares four new values with stored ones, marks a dirty flag on change, stores them, and returns a check result.
+// ============================================================================
+// bin: pc
+// va: 0x00652F80
+// what: Compares four new values with stored ones, marks a dirty flag on change, stores them, and returns a check result.
+// tool: claude-haiku
+class Self {
+public:
+    virtual void v00();
+    virtual void v01();
+    virtual void v02();
+    virtual void v03();
+    virtual void v04();
+    virtual void v05();
+    virtual void v06();
+    virtual void v07();
+    virtual void v08();
+    virtual void v09();
+    virtual bool v10(void* p);
+
+    char m_pad04[0x1A4 - 4];
+    int m_1A4;
+    int m_1A8;
+    int m_1AC;
+    char m_pad1B0[0x1B8 - 0x1B0];
+    int m_1B8;
+    char m_pad1BC[0x1E8 - 0x1BC];
+    int m_1E8;
+    int m_1EC;
+    int m_1F0;
+    char m_pad1F4[0x1F6 - 0x1F4];
+    unsigned char m_1F6;
+
+    bool sub_00652F80(int a, int b, int c, int d);
+};
+
+bool Self::sub_00652F80(int a, int b, int c, int d) {
+    if (a == m_1EC) {
+        if (b == m_1E8 && c == m_1F0 && d == m_1B8) {
+            return true;
+        }
+    }
+    if (!(a == m_1EC && b == m_1E8)) {
+        m_1F6 = 1;
+    }
+    m_1A4 = a;
+    m_1A8 = b;
+    m_1AC = c;
+    m_1B8 = d;
+    return this->v10(&m_1A4);
+}
+
+// ============================================================================
+// [VERIFIED] pure3d::d3dDisplay::vfunc_11 (0x00653000, 97 B)
+// By: dnb4ever | Flags: /O2 /Ot /Oy /G7 /Gd /GR /EHsc /Zp4
+// What it does: Compares three new values with stored ones, marks a change flag on change, stores them, and returns a check result.
+// ============================================================================
+// bin: pc
+// va: 0x00653000
+// what: Compares three new values with stored ones, marks a change flag on change, stores them, and returns a check result.
+// tool: claude-haiku
+class Unk_00653000 {
+  public:
+    virtual void vfunc_00();
+    virtual void vfunc_01();
+    virtual void vfunc_02();
+    virtual void vfunc_03();
+    virtual void vfunc_04();
+    virtual void vfunc_05();
+    virtual void vfunc_06();
+    virtual void vfunc_07();
+    virtual void vfunc_08();
+    virtual void vfunc_09();
+    virtual bool vfunc_10(int *arg0);
+
+    char pad_04[0x1a0];   /* off 0x4 */
+    int unk1A4;           /* off 0x1a4 */
+    int unk1A8;           /* off 0x1a8 */
+    int unk1AC;           /* off 0x1ac */
+    char pad_1b0[0x38];   /* off 0x1b0 */
+    int unk1E8;           /* off 0x1e8 */
+    int unk1EC;           /* off 0x1ec */
+    int unk1F0;           /* off 0x1f0 */
+    char pad_1f4[0x2];    /* off 0x1f4 */
+    unsigned char unk1F6; /* off 0x1f6 */
+};
+
+extern "C" bool __fastcall sub_00653000(void *self, int unused, int arg0, int arg1, int arg2) {
+    Unk_00653000 *obj = (Unk_00653000 *)self;
+    if (arg0 == obj->unk1EC) {
+        if (arg1 == obj->unk1E8 && arg2 == obj->unk1F0) {
+            return true;
+        }
+    }
+    if (arg0 != obj->unk1EC || arg1 != obj->unk1E8) {
+        obj->unk1F6 = 1;
+    }
+    obj->unk1A4 = arg0;
+    obj->unk1A8 = arg1;
+    obj->unk1AC = arg2;
+    return obj->vfunc_10(&obj->unk1A4);
+}
+
+// ============================================================================
+// [VERIFIED] pure3d::d3dDisplay::vfunc_34 (0x00653070, 25 B)
+// By: dnb4ever | Flags: /O2 /Ot /Oy /G6 /Gd /GR /EHsc /Zp4
+// What it does: Stores the given value, then passes a related field to a virtual method.
+// ============================================================================
+// bin: pc
+// va: 0x00653070
+// what: Stores the given value, then passes a related field to a virtual method.
+// tool: x86-msvc71-r001 (fine-tuned local model)
+// Same machine code as sub_0027E600 (Proto 0x0027E600), which was matched first;
+// its addresses and names were swapped for this function's.
+// sub_00653070 (Proto 0x00653070, 25 bytes)
+// Starter code written from the disassembly. Names and types are guesses; rename and
+// retype them as you work it out. Calls and globals already use their real addresses.
+
+class Class_00653070
+{
+public:
+    virtual void vfunc_00();
+    virtual void vfunc_01();
+    virtual void vfunc_02();
+    virtual void vfunc_03();
+    virtual void vfunc_04();
+    virtual void vfunc_05();
+    virtual void vfunc_06();
+    virtual void vfunc_07();
+    virtual void vfunc_08();
+    virtual void vfunc_09();
+    virtual void vfunc_10(int);
+    void sub_00653070(int a1);
+    char m_pad04[0x1A0];
+    int m_Field1A4; // +0x1A4
+    char m_pad1A8[0x13];
+    int m_Field1BC; // +0x1BC
+};
+
+void Class_00653070::sub_00653070(int a1)
+{
+    m_Field1BC = a1;
+    a1 = (int)(&m_Field1A4);
+    vfunc_10(a1);
+}
+
+// ============================================================================
+// [VERIFIED] pure3d::d3dDisplay::vfunc_12 (0x00653090, 196 B)
+// By: dnb4ever | Flags: /O2 /Ot /Oy /G6 /Gd /GR /EHsc /Zp4
+// What it does: Picks one of three preset size sets by mode, then passes the settings to a virtual check; mode zero returns false.
+// ============================================================================
+// bin: pc
+// va: 0x00653090
+// what: Picks one of three preset size sets by mode, then passes the settings to a virtual check; mode zero returns false.
+// tool: claude-haiku
+class Base_00653090 {
+public:
+    virtual void v0();
+    virtual void v1();
+    virtual void v2();
+    virtual void v3();
+    virtual void v4();
+    virtual void v5();
+    virtual void v6();
+    virtual void v7();
+    virtual void v8();
+    virtual void v9();
+    virtual bool vt10(void* p);
+};
+
+class Class_00653090 : public Base_00653090 {
+public:
+    char pad0[0x1a0];
+    int m_1a4;
+    int m_1a8;
+    int m_1ac;
+    int m_1b0;
+    char pad1[4];
+    int m_1b8;
+    int m_1bc;
+    unsigned char m_1c0;
+    unsigned char m_1c1;
+    unsigned char m_1c2;
+    char pad2[0x6d];
+    int m_230;
+    bool sub_00653090();
+};
+
+bool Class_00653090::sub_00653090()
+{
+    switch (m_230) {
+    case 0:
+        return false;
+    case 1:
+        m_1ac = 0x10;
+        m_1a4 = 0x280;
+        m_1a8 = 0x1e0;
+        m_1b8 = 0;
+        break;
+    case 2:
+        m_1a4 = 0x320;
+        m_1a8 = 0x258;
+        m_1b8 = 0;
+        m_1ac = 0x20;
+        break;
+    case 3:
+        m_1a4 = 0x400;
+        m_1a8 = 0x300;
+        m_1b8 = 0x10;
+        m_1ac = 0x20;
+        break;
+    }
+    m_1bc = 0;
+    m_1c0 = 0;
+    m_1c2 = 0;
+    m_1b0 = 3;
+    m_1c1 = 1;
+    return ((Base_00653090*)this)->vt10(&m_1a4);
+}
+
+// ============================================================================
 // [VERIFIED] pure3d::d3dDisplay::vfunc_22 (0x006532E0, 5 B)
 // By: NoahBPeterson | Flags: /O2 /Ot /Oy /G6 /Gd /GR /EHsc /Zp4
 // ============================================================================
@@ -334,6 +581,32 @@ int d3dDisplay::vfunc_22(int a1, int a2, int a3)
     return 0;
 }
 
+}
+
+// ============================================================================
+// [VERIFIED] pure3d::d3dDisplay::vfunc_19 (0x006532F0, 10 B)
+// By: dnb4ever | Flags: /O2 /Ot /Oy /G6 /Gd /GR /EHsc /Zp4
+// What it does: Calls a virtual refresh routine on the object it holds.
+// ============================================================================
+// bin: pc
+// va: 0x006532F0
+// what: Calls a virtual refresh routine on the object it holds.
+// tool: claude-haiku
+typedef void (__stdcall *VF4)(void*);
+
+class Class_006532F0
+{
+public:
+    void sub_006532F0();
+    char m_pad00[0x10];
+    void* m_Field10; // +0x10
+};
+
+void Class_006532F0::sub_006532F0()
+{
+    void* obj = m_Field10;
+    void** vt = *(void***)obj;
+    ((VF4)vt[4])(obj);
 }
 
 // ============================================================================

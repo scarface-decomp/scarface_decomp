@@ -1,8 +1,8 @@
 // ============================================================================
-// SCARFACE: THE WORLD IS YOURS — Retail PC Scarface.exe v1.00.2, pure3d/Pure3dObject.cpp (3 verified)
+// SCARFACE: THE WORLD IS YOURS — Retail PC Scarface.exe v1.00.2, pure3d/Pure3dObject.cpp (4 verified)
 // GENERATED from reports/verified_registry.json by portal/tools/registry_outputs.py. Do not edit.
-// PROGRESS: 3 of 7 functions matched (42.86%). NOT COMPLETE YET.
-// The 4 still to do are listed in their place in Original_Binary_Order_PC_1002.cpp as "// [TODO] address name (size)"
+// PROGRESS: 4 of 7 functions matched (57.14%). NOT COMPLETE YET.
+// The 3 still to do are listed in their place in Original_Binary_Order_PC_1002.cpp as "// [TODO] address name (size)"
 // lines, so you can see what is missing and where; matched ones are the C++ itself.
 // Every [VERIFIED] block compiled byte-for-byte with Microsoft (R) 32-bit C/C++ Optimizing Compiler Version 13.10.3052 for 80x86.
 // Blocks marked 'excerpt' are cut from the named source file and are built from that file;
@@ -64,6 +64,50 @@ void Pure3dObject::vfunc_15()
 }
 
 } }
+
+// ============================================================================
+// [VERIFIED] pure3d::frontend::Pure3dObject::vfunc_16 (0x006751A0, 119 B)
+// By: dnb4ever | Flags: /O2 /Ot /Oy /G7 /Gd /GR /EHsc /Zp4
+// What it does: Converts two stored coordinates into normalized values and passes them to a helper with a constant.
+// ============================================================================
+// bin: pc
+// va: 0x006751A0
+// what: Converts two stored coordinates into normalized values and passes them to a helper with a constant.
+// tool: claude-haiku
+struct Self {
+    virtual void v0();
+    virtual void v1();
+    virtual void v2();
+    virtual void v3();
+    virtual void v4();
+    virtual void v5();
+    virtual void v6();
+    virtual void v7();
+    virtual void v8();
+    virtual void v9();
+    virtual void v10();
+    virtual void v11();
+    virtual void v12();
+    virtual void v13();
+    virtual void v14();
+    virtual void v15();
+    char pad_04[0x40];
+    char* m_44;
+    void sub_006735F0(short* a, short* b);
+    void sub_006750C0(int a, int b, int c);
+    void sub_006751A0();
+};
+
+void Self::sub_006751A0() {
+    if (m_44 == 0) return;
+    short a, b;
+    sub_006735F0(&a, &b);
+    char* q = m_44 + 0x10;
+    float fa = (float)a / (*(float*)(q + 0x10) - *(float*)(q + 4));
+    float fb = (float)b / (*(float*)(q + 0x14) - *(float*)(q + 8));
+    v15();
+    sub_006750C0(*(int*)&fa, *(int*)&fb, 0x3f800000);
+}
 
 // ============================================================================
 // [VERIFIED] pure3d::frontend::Pure3dObject::vfunc_03 (0x00675240, 43 B)

@@ -1,8 +1,8 @@
 // ============================================================================
-// SCARFACE: THE WORLD IS YOURS — Retail PC Scarface.exe v1.00.2, pure3d/d3dContext.cpp (86 verified)
+// SCARFACE: THE WORLD IS YOURS — Retail PC Scarface.exe v1.00.2, pure3d/d3dContext.cpp (93 verified)
 // GENERATED from reports/verified_registry.json by portal/tools/registry_outputs.py. Do not edit.
-// PROGRESS: 86 of 122 functions matched (70.49%). NOT COMPLETE YET.
-// The 36 still to do are listed in their place in Original_Binary_Order_PC_1002.cpp as "// [TODO] address name (size)"
+// PROGRESS: 93 of 122 functions matched (76.23%). NOT COMPLETE YET.
+// The 29 still to do are listed in their place in Original_Binary_Order_PC_1002.cpp as "// [TODO] address name (size)"
 // lines, so you can see what is missing and where; matched ones are the C++ itself.
 // Every [VERIFIED] block compiled byte-for-byte with Microsoft (R) 32-bit C/C++ Optimizing Compiler Version 13.10.3052 for 80x86.
 // Blocks marked 'excerpt' are cut from the named source file and are built from that file;
@@ -2933,6 +2933,50 @@ void pure3d::d3dContext::sub_0064BAB0(unsigned int value)
 }
 
 // ============================================================================
+// [VERIFIED] pure3d::d3dContext::vfunc_82 (0x0064BAE0, 108 B)
+// By: dnb4ever | Flags: /O2 /Ot /Oy /G6 /Gd /GR /EHsc /Zp4
+// What it does: Sets the stencil operation, then sends three stencil render states taken from a lookup table to the graphics device.
+// ============================================================================
+// bin: pc
+// va: 0x0064BAE0
+// what: Sets the stencil operation, then sends three stencil render states taken from a lookup table to the graphics device.
+// tool: claude-haiku
+extern "C" unsigned long DAT_007EBEE8[];
+
+namespace pure3d {
+class pddiBaseContext {
+public:
+    void SetStencilOp(int a, int b, int c);
+};
+}
+
+class IDev_0064BAE0 {
+public:
+    virtual void v0(); virtual void v1(); virtual void v2(); virtual void v3(); virtual void v4(); virtual void v5(); virtual void v6(); virtual void v7(); virtual void v8(); virtual void v9();
+    virtual void v10(); virtual void v11(); virtual void v12(); virtual void v13(); virtual void v14(); virtual void v15(); virtual void v16(); virtual void v17(); virtual void v18(); virtual void v19();
+    virtual void v20(); virtual void v21(); virtual void v22(); virtual void v23(); virtual void v24(); virtual void v25(); virtual void v26(); virtual void v27(); virtual void v28(); virtual void v29();
+    virtual void v30(); virtual void v31(); virtual void v32(); virtual void v33(); virtual void v34(); virtual void v35(); virtual void v36(); virtual void v37(); virtual void v38(); virtual void v39();
+    virtual void v40(); virtual void v41(); virtual void v42(); virtual void v43(); virtual void v44(); virtual void v45(); virtual void v46(); virtual void v47(); virtual void v48(); virtual void v49();
+    virtual void v50(); virtual void v51(); virtual void v52(); virtual void v53(); virtual void v54(); virtual void v55(); virtual void v56();
+    virtual void __stdcall SetRenderState(unsigned long state, unsigned long value);
+};
+
+class Class_0064BAE0 {
+public:
+    void sub_0064BAE0(int a1, int a2, int a3);
+    char m_pad[0x230];
+    IDev_0064BAE0* m_Dev230;
+};
+
+void Class_0064BAE0::sub_0064BAE0(int a1, int a2, int a3)
+{
+    ((pure3d::pddiBaseContext*)this)->SetStencilOp(a1, a2, a3);
+    m_Dev230->SetRenderState(0x35, DAT_007EBEE8[a1]);
+    m_Dev230->SetRenderState(0x36, DAT_007EBEE8[a2]);
+    m_Dev230->SetRenderState(0x37, DAT_007EBEE8[a3]);
+}
+
+// ============================================================================
 // [VERIFIED] pure3d::d3dContext::vfunc_84 (0x0064BB50, 44 B)
 // By: RRutherrfordd (Founder) | Flags: /O2 /Ot /Oy /G6 /Gd /GR /EHsc /Zp4
 // What it does: pure3d::d3dContext slot 84: base version 0x659D10, then device SetRenderState(8, value) (label: set context fill mode).
@@ -3318,6 +3362,42 @@ void pure3d::d3dContext::sub_0064BB80(bool on)
     sub_00652BC0();
     sub_00659D30(on);
     m_Field230->SetRenderState(28, on);
+}
+
+// ============================================================================
+// [VERIFIED] pure3d::d3dContext::vfunc_88 (0x0064BBB0, 113 B)
+// By: dnb4ever | Flags: /O2 /Ot /Oy /G6 /Gd /GR /EHsc /Zp4
+// What it does: Runs two setup steps, then sends a fixed value and three arguments to a linked object through its virtual table.
+// ============================================================================
+// bin: pc
+// va: 0x0064BBB0
+// what: Runs two setup steps, then sends a fixed value and three arguments to a linked object through its virtual table.
+// tool: claude-haiku
+typedef void (__stdcall *VS)(void* self, int a, int b);
+
+class Callee {
+public:
+  void sub_00652BC0();
+  void sub_00659D50(int a, int b, int c);
+};
+
+class Obj {
+public:
+  void sub_0064BBB0(int a1, int a2, int a3);
+};
+
+void Obj::sub_0064BBB0(int a1, int a2, int a3) {
+  char* self = (char*)this;
+  ((Callee*)this)->sub_00652BC0();
+  ((Callee*)this)->sub_00659D50(a1, a2, a3);
+  void* o = *(void**)(self + 0x230);
+  ((VS)((*(void***)o)[57]))(o, 0x23, 3);
+  o = *(void**)(self + 0x230);
+  ((VS)((*(void***)o)[57]))(o, 0x22, a1);
+  o = *(void**)(self + 0x230);
+  ((VS)((*(void***)o)[57]))(o, 0x24, a2);
+  o = *(void**)(self + 0x230);
+  ((VS)((*(void***)o)[57]))(o, 0x25, a3);
 }
 
 // ============================================================================
@@ -3871,6 +3951,67 @@ void pure3d::d3dContext::sub_0064F9E0(int which)
 }
 
 // ============================================================================
+// [VERIFIED] pure3d::d3dContext::vfunc_62 (0x006503A0, 114 B)
+// By: dnb4ever | Flags: /O2 /Ot /Oy /G7 /Gd /GR /EHsc /Zp4
+// What it does: Probably updates a flag and sends a lookup-table value to a linked object, depending on a display mode setting.
+// ============================================================================
+// bin: pc
+// va: 0x006503A0
+// what: Probably updates a flag and sends a lookup-table value to a linked object, depending on a display mode setting.
+// tool: claude-haiku
+extern "C" unsigned char DAT_00830a37;
+extern "C" int DAT_007ebedc[];
+
+typedef void(__stdcall *FN3)(void *, int, int);
+
+struct Self {
+    void sub_00659B00(int);
+};
+
+struct Unk_006503A0 {
+    char pad_00[0x218]; /* off 0x0 */
+    void *unk218;       /* off 0x218 */
+    char pad_21c[0x14]; /* off 0x21c */
+    void *unk230;       /* off 0x230 */
+};
+
+struct Unk_006503A0_2 {
+    char pad_00[0x4];   /* off 0x0 */
+    void *unk04;        /* off 0x4 */
+    char pad_08[0x105]; /* off 0x8 */
+    char unk10d;        /* off 0x10d */
+};
+
+struct Unk_006503A0_3 {
+    void **vtable; /* off 0x0 */
+};
+
+extern "C" void __fastcall sub_006503A0(void *self, int unused, int arg) {
+    Unk_006503A0 *s = (Unk_006503A0 *)self;
+    int value;
+    if (DAT_00830a37 != 0) {
+        Unk_006503A0_2 *obj = (Unk_006503A0_2 *)s->unk218;
+        if (obj->unk10d != 1) {
+            obj->unk10d = 1;
+            Unk_006503A0_3 *p = (Unk_006503A0_3 *)obj->unk04;
+            FN3 fn = (FN3)p->vtable[57];
+            fn(p, 0x16, 1);
+        }
+        value = 0;
+    } else {
+        value = arg;
+    }
+    ((Self *)self)->sub_00659B00(value);
+    Unk_006503A0_2 *obj2 = (Unk_006503A0_2 *)s->unk218;
+    if (obj2->unk10d == 0) {
+        int value2 = DAT_007ebedc[value];
+        Unk_006503A0_3 *o = (Unk_006503A0_3 *)s->unk230;
+        FN3 fn = (FN3)o->vtable[57];
+        fn(o, 0x16, value2);
+    }
+}
+
+// ============================================================================
 // [VERIFIED] pure3d::d3dContext::vfunc_03 (0x00651BC0, 30 B)
 // By: RRutherrfordd (Founder) | Flags: /O2 /Ot /Oy /G6 /Gd /GR /EHsc /Zp4
 // ============================================================================
@@ -4109,6 +4250,50 @@ int d3dContext::vfunc_37(int a1, int a2, int a3, int a4, int a5)
     return 0;
 }
 
+}
+
+// ============================================================================
+// [VERIFIED] pure3d::d3dContext::vfunc_123 (0x00658C20, 93 B)
+// By: dnb4ever | Flags: /O2 /Ot /Oy /G6 /Gd /GR /EHsc /Zp4
+// What it does: Calls a notify method on each held object whose bit is set in the flag byte.
+// ============================================================================
+// bin: pc
+// va: 0x00658C20
+// what: Calls a notify method on each held object whose bit is set in the flag byte.
+// tool: claude-haiku
+class Iface {
+public:
+    virtual void vt0(void* s);
+};
+
+class Self {
+public:
+    char m_pad00[0x14C];
+    Iface* m_14C;
+    Iface* m_150;
+    Iface* m_154;
+    Iface* m_158;
+    Iface* m_15C;
+
+    void sub_00658C20(unsigned char f);
+};
+
+void Self::sub_00658C20(unsigned char f) {
+    if (f & 2) {
+        m_14C->vt0(this);
+    }
+    if (f & 1) {
+        m_150->vt0(this);
+    }
+    if (f & 4) {
+        m_154->vt0(this);
+    }
+    if (f & 8) {
+        m_158->vt0(this);
+    }
+    if (f & 0x10) {
+        m_15C->vt0(this);
+    }
 }
 
 // ============================================================================
@@ -5244,6 +5429,36 @@ void pure3d::d3dContext::sub_00658F30(int which, const d3dContext_Matrix* matrix
     d3dContext_MatrixStack* stack = m_Field124[which];
     stack->m_Field0C[stack->m_Field08] = *matrix;
     vfunc_129(which);
+}
+
+// ============================================================================
+// [VERIFIED] pure3d::d3dContext::vfunc_19 (0x00658F70, 85 B)
+// By: dnb4ever | Flags: /O2 /Ot /Oy /G7 /Gd /GR /EHsc /Zp4
+// What it does: Copies a 16-value block built from a record into a target location and returns a virtual result for the index.
+// ============================================================================
+// bin: pc
+// va: 0x00658F70
+// what: Copies a 16-value block built from a record into a target location and returns a virtual result for the index.
+// tool: claude-haiku
+#define D10(p) virtual void p##0(); virtual void p##1(); virtual void p##2(); virtual void p##3(); virtual void p##4(); virtual void p##5(); virtual void p##6(); virtual void p##7(); virtual void p##8(); virtual void p##9();
+struct Big {
+    D10(a) D10(b) D10(c) D10(d) D10(e) D10(f) D10(g) D10(h) D10(i) D10(j) D10(k) D10(l)
+    virtual void m120(); virtual void m121(); virtual void m122(); virtual void m123(); virtual void m124();
+    virtual void m125(); virtual void m126(); virtual void m127(); virtual void m128();
+    virtual int m129(int idx);
+};
+
+struct Ctor { void sub_006614D0(int a, int b); };
+struct Blk16 { int v[16]; };
+
+extern "C" int __fastcall sub_00658F70(unsigned char* self, int unused, int idx, int arg2)
+{
+    int* rec = *(int**)(self + 0x124 + idx * 4);
+    int addr = (rec[2] << 6) + rec[3];
+    Blk16 tmp;
+    ((Ctor*)(void*)&tmp)->sub_006614D0(arg2, addr);
+    *(Blk16*)((rec[2] << 6) + rec[3]) = tmp;
+    return ((Big*)self)->m129(idx);
 }
 
 // ============================================================================
@@ -12279,6 +12494,36 @@ int d3dContext::vfunc_91()
 }
 
 // ============================================================================
+// [VERIFIED] pure3d::d3dContext::vfunc_93 (0x00659DF0, 44 B)
+// By: dnb4ever | Flags: /O2 /Ot /Oy /G7 /Gd /GR /EHsc /Zp4
+// What it does: Returns the table entry at the given index, converted to an integer.
+// ============================================================================
+// bin: pc
+// va: 0x00659DF0
+// what: Returns the table entry at the given index, converted to an integer.
+// tool: x86-msvc71-r001 (fine-tuned local model)
+// Same machine code as sub_0029C2D0 (Proto 0x0029C2D0), which was matched first;
+// its addresses and names were swapped for this function's.
+// bin: proto
+// va: 0x00659DF0
+// what:
+// tool: the portal's starter code (no AI)
+
+// sub_00659DF0 (Proto 0x00659DF0, 44 bytes)
+
+class Class_00659DF0 {
+  public:
+    int sub_00659DF0(int arg0);
+    char pad_00[0x160]; /* off 0x0 */
+    float unk160[1];    /* off 0x160 */
+};
+
+int Class_00659DF0::sub_00659DF0(int arg0) {
+    float value = unk160[arg0];
+    return (int)value;
+}
+
+// ============================================================================
 // [VERIFIED] pure3d::d3dContext::vfunc_94 (0x00659E20, 14 B)
 // By: RRutherrfordd (Founder) | Flags: /O2 /Ot /Oy /G6 /Gd /GR /EHsc /Zp4
 // What it does: pure3d::d3dContext slot 94: returns the float at index of the table +0x160.
@@ -12710,6 +12955,52 @@ void pure3d::d3dContext::sub_00659FE0(int which)
     d3dContext_MatrixStack* stack = m_Field124[which];
     stack->m_Field08++;
     stack->m_Field0C[stack->m_Field08] = stack->m_Field0C[stack->m_Field08 - 1];
+}
+
+// ============================================================================
+// [VERIFIED] pure3d::d3dContext::vfunc_18 (0x0065A010, 27 B)
+// By: dnb4ever | Flags: /O2 /Ot /Oy /G7 /Gd /GR /EHsc /Zp4
+// What it does: Drops a reference count on the indexed entry and calls a virtual notify method with that index.
+// ============================================================================
+// bin: pc
+// va: 0x0065A010
+// what: Drops a reference count on the indexed entry and calls a virtual notify method with that index.
+// tool: claude-haiku
+struct Elem
+{
+    int pad0;
+    int pad1;
+    int refs;
+};
+
+#define VV(n) virtual void v##n() {}
+
+struct Obj
+{
+    VV(0) VV(1) VV(2) VV(3) VV(4) VV(5) VV(6) VV(7) VV(8) VV(9)
+    VV(10) VV(11) VV(12) VV(13) VV(14) VV(15) VV(16) VV(17) VV(18) VV(19)
+    VV(20) VV(21) VV(22) VV(23) VV(24) VV(25) VV(26) VV(27) VV(28) VV(29)
+    VV(30) VV(31) VV(32) VV(33) VV(34) VV(35) VV(36) VV(37) VV(38) VV(39)
+    VV(40) VV(41) VV(42) VV(43) VV(44) VV(45) VV(46) VV(47) VV(48) VV(49)
+    VV(50) VV(51) VV(52) VV(53) VV(54) VV(55) VV(56) VV(57) VV(58) VV(59)
+    VV(60) VV(61) VV(62) VV(63) VV(64) VV(65) VV(66) VV(67) VV(68) VV(69)
+    VV(70) VV(71) VV(72) VV(73) VV(74) VV(75) VV(76) VV(77) VV(78) VV(79)
+    VV(80) VV(81) VV(82) VV(83) VV(84) VV(85) VV(86) VV(87) VV(88) VV(89)
+    VV(90) VV(91) VV(92) VV(93) VV(94) VV(95) VV(96) VV(97) VV(98) VV(99)
+    VV(100) VV(101) VV(102) VV(103) VV(104) VV(105) VV(106) VV(107) VV(108) VV(109)
+    VV(110) VV(111) VV(112) VV(113) VV(114) VV(115) VV(116) VV(117) VV(118) VV(119)
+    VV(120) VV(121) VV(122) VV(123) VV(124) VV(125) VV(126) VV(127) VV(128)
+    virtual void v129(int a) {}
+    char pad[0x120];
+    Elem* arr[1];
+    void sub_0065A010(int a);
+};
+
+void Obj::sub_0065A010(int a)
+{
+    Elem* e = arr[a];
+    e->refs--;
+    return this->v129(a);
 }
 
 // ============================================================================

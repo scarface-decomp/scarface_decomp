@@ -1,13 +1,82 @@
 // ============================================================================
-// SCARFACE: THE WORLD IS YOURS — Retail PC Scarface.exe v1.00.2, fe/StreetWeaponHUD.cpp (4 verified)
+// SCARFACE: THE WORLD IS YOURS — Retail PC Scarface.exe v1.00.2, fe/StreetWeaponHUD.cpp (6 verified)
 // GENERATED from reports/verified_registry.json by portal/tools/registry_outputs.py. Do not edit.
-// PROGRESS: 4 of 7 functions matched (57.14%). NOT COMPLETE YET.
-// The 3 still to do are listed in their place in Original_Binary_Order_PC_1002.cpp as "// [TODO] address name (size)"
+// PROGRESS: 6 of 7 functions matched (85.71%). NOT COMPLETE YET.
+// The 1 still to do are listed in their place in Original_Binary_Order_PC_1002.cpp as "// [TODO] address name (size)"
 // lines, so you can see what is missing and where; matched ones are the C++ itself.
 // Every [VERIFIED] block compiled byte-for-byte with Microsoft (R) 32-bit C/C++ Optimizing Compiler Version 13.10.3052 for 80x86.
 // Blocks marked 'excerpt' are cut from the named source file and are built from that file;
 // every other block compiles on its own. The file as a whole is not one translation unit.
 // ============================================================================
+
+// ============================================================================
+// [VERIFIED] StreetWeaponHUD::vfunc_44 (0x005BB630, 145 B)
+// By: dnb4ever | Flags: /O2 /Ot /Oy /G7 /Gd /GR /EHsc /Zp4
+// What it does: Activates a weapon HUD element, or else refreshes the weapon slots and resets the weapon display state.
+// ============================================================================
+// bin: pc
+// va: 0x005BB630
+// what: Activates a weapon HUD element, or else refreshes the weapon slots and resets the weapon display state.
+// tool: claude-haiku
+extern "C" char DAT_00751EEC[];
+extern "C" char DAT_00751ED4[];
+extern "C" int (__cdecl* DAT_0072F1F0)(int);
+extern "C" int __cdecl sub_00491A70(int a) throw(...);
+
+class Any_5BB630 {
+public:
+    virtual void v0(); virtual void v1(); virtual void v2(); virtual void v3();
+    virtual void v4(); virtual void v5(); virtual void v6(); virtual void v7();
+    virtual void v8(); virtual void v9(); virtual void v10(); virtual void v11();
+    virtual void v12(); virtual void v13(); virtual void v14(); virtual void v15();
+    virtual void v16(); virtual void v17(int a) throw(...);
+    virtual void v18(); virtual void v19(); virtual void v20(); virtual void v21();
+    virtual void v22(); virtual void v23(); virtual void v24(); virtual void v25();
+    virtual void v26(); virtual void v27(); virtual void v28(); virtual void v29();
+    virtual void v30(); virtual void v31(); virtual void v32(); virtual void v33();
+    virtual void v34(); virtual void v35(); virtual void v36(); virtual void v37();
+    virtual void v38(); virtual void v39(int a, int b, int c) throw(...);
+    virtual void v40(); virtual void v41(); virtual void v42(); virtual void v43();
+    virtual void v44(); virtual void v45(); virtual void v46(); virtual void v47();
+    virtual void v48(); virtual void v49(); virtual void v50(); virtual void v51();
+    virtual void v52(); virtual void v53(); virtual void v54(); virtual void v55();
+    virtual void v56(); virtual void v57(); virtual void v58(); virtual void v59();
+    virtual void v60(); virtual void v61(); virtual void v62() throw(...);
+    void sub_00438190(int a) throw(...);
+};
+
+class GenericWeaponHUD {
+public:
+    char pad00[0x78];
+    Any_5BB630* m_Field78;
+    char pad7c[0xac - 0x7c];
+    Any_5BB630* m_Fieldac;
+    Any_5BB630* m_Fieldb0;
+    char padb4[0xd0 - 0xb4];
+    Any_5BB630* m_Fieldd0[1];
+    bool ActivateElement(int a) throw(...);
+    bool sub_005BB630(int a1);
+};
+
+bool GenericWeaponHUD::sub_005BB630(int a1) {
+    if (this->ActivateElement(a1))
+        return true;
+    int r = DAT_0072F1F0(sub_00491A70((int)DAT_00751EEC));
+    if (r > 0) {
+        Any_5BB630** esi = m_Fieldd0;
+        int ebx = r;
+        do {
+            (*esi)->v17(1);
+            esi++;
+            ebx--;
+        } while (ebx != 0);
+    }
+    m_Field78->v39((int)DAT_00751ED4, 0, 0);
+    m_Fieldac->sub_00438190(2);
+    m_Fieldb0->sub_00438190(0);
+    ((Any_5BB630*)this)->v62();
+    return false;
+}
 
 // ============================================================================
 // [VERIFIED] StreetWeaponHUD::vfunc_63 (0x005BD950, 96 B)
@@ -195,6 +264,44 @@ public:
 void* StreetWeaponHUD::vfunc_00()
 {
     return DAT_00827EA8;
+}
+
+// ============================================================================
+// [VERIFIED] StreetWeaponHUD::vfunc_35 (0x005C1AC0, 113 B)
+// By: dnb4ever | Flags: /O2 /Ot /Oy /G6 /Gd /GR /EHsc /Zp4
+// What it does: Creates a fixed-type helper object and starts or stops it depending on the flag.
+// ============================================================================
+// bin: pc
+// va: 0x005C1AC0
+// what: Creates a fixed-type helper object and starts or stops it depending on the flag.
+// tool: claude-haiku
+extern "C" void sub_00430570();
+
+struct P {
+    void sub_00430920();
+    void sub_004309D0();
+};
+
+class Class_005C1AC0
+{
+public:
+    bool sub_005C1AC0(int a1, int a2, int a3);
+    bool sub_005A3AF0(int a, int b, int c);
+};
+
+bool Class_005C1AC0::sub_005C1AC0(int a1, int a2, int a3)
+{
+    if (sub_005A3AF0(a1, 0, 0)) return true;
+    if ((unsigned char)a1) {
+        char* p = this ? (char*)this + 0x110 : 0;
+        void* o = ((void* (__stdcall*)(int, int, int))sub_00430570)(0xda, (int)p, 0);
+        ((P*)o)->sub_00430920();
+        return false;
+    }
+    char* p = this ? (char*)this + 0x110 : 0;
+    void* o = ((void* (__stdcall*)(int, int))sub_00430570)(0xda, (int)p);
+    ((P*)o)->sub_004309D0();
+    return false;
 }
 
 // ============================================================================

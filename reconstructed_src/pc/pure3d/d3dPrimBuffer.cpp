@@ -1,13 +1,62 @@
 // ============================================================================
-// SCARFACE: THE WORLD IS YOURS — Retail PC Scarface.exe v1.00.2, pure3d/d3dPrimBuffer.cpp (4 verified)
+// SCARFACE: THE WORLD IS YOURS — Retail PC Scarface.exe v1.00.2, pure3d/d3dPrimBuffer.cpp (7 verified)
 // GENERATED from reports/verified_registry.json by portal/tools/registry_outputs.py. Do not edit.
-// PROGRESS: 4 of 10 functions matched (40.00%). NOT COMPLETE YET.
-// The 6 still to do are listed in their place in Original_Binary_Order_PC_1002.cpp as "// [TODO] address name (size)"
+// PROGRESS: 7 of 10 functions matched (70.00%). NOT COMPLETE YET.
+// The 3 still to do are listed in their place in Original_Binary_Order_PC_1002.cpp as "// [TODO] address name (size)"
 // lines, so you can see what is missing and where; matched ones are the C++ itself.
 // Every [VERIFIED] block compiled byte-for-byte with Microsoft (R) 32-bit C/C++ Optimizing Compiler Version 13.10.3052 for 80x86.
 // Blocks marked 'excerpt' are cut from the named source file and are built from that file;
 // every other block compiles on its own. The file as a whole is not one translation unit.
 // ============================================================================
+
+// ============================================================================
+// [VERIFIED] pure3d::d3dPrimBuffer::vfunc_05 (0x00703A90, 70 B)
+// By: dnb4ever | Flags: /O2 /Ot /Oy /G6 /Gd /GR /EHsc /Zp4
+// What it does: Clears two flags, copies a data block when a flag is clear, clears a pointer, and calls a method on another object.
+// ============================================================================
+// bin: pc
+// va: 0x00703A90
+// what: Clears two flags, copies a data block when a flag is clear, clears a pointer, and calls a method on another object.
+// tool: claude-haiku
+extern "C" void* __cdecl memcpy(void* d, const void* s, unsigned int n);
+#pragma intrinsic(memcpy)
+
+struct Arg {
+  char pad[4];
+  unsigned char b4;
+};
+
+struct Hdr {
+  char pad[0x10];
+  int f10;
+};
+
+struct Obj {
+  char pad0[0x1c];
+  int f1c;
+  char pad1[0x30 - 0x20];
+  void* p30;
+  unsigned char b34;
+  char pad2[0x3c - 0x35];
+  Hdr* p3c;
+  unsigned char b40;
+  char pad3[3];
+  void* p44;
+  void* p48;
+  void sub_00703A90(Arg* a);
+};
+
+void Obj::sub_00703A90(Arg* a) {
+  b34 = 0;
+  a->b4 = 0;
+  if (b40 == 0) {
+    unsigned int n = (unsigned int)(p3c->f10 * f1c);
+    memcpy(p44, p48, n);
+  }
+  p48 = 0;
+  void* o = p30;
+  ((void(__stdcall*)(void*))(*(void***)o)[12])(o);
+}
 
 // ============================================================================
 // [VERIFIED] pure3d::d3dPrimBuffer::vfunc_08 (0x00703B10, 27 B)
@@ -113,6 +162,75 @@ int d3dPrimBuffer::vfunc_10(int a1)
     return a1 == 0x20001;
 }
 
+}
+
+// ============================================================================
+// [VERIFIED] pure3d::d3dPrimBuffer::vfunc_11 (0x00703B40, 62 B)
+// By: dnb4ever | Flags: /O2 /Ot /Oy /G7 /Gd /GR /EHsc /Zp4
+// What it does: Calls a method on an object to get a value, with a flag choosing the mode, and stores the result.
+// ============================================================================
+// bin: pc
+// va: 0x00703B40
+// what: Calls a method on an object to get a value, with a flag choosing the mode, and stores the result.
+// tool: claude-haiku
+typedef int (__stdcall *Fn)(void*, int, int, int*, int);
+
+extern "C" void sub_005E1BB0(int v);
+
+struct Obj {
+  char pad[0x30];
+  void* p30;
+  char pad1[2];
+  unsigned char b36;
+  char pad2[9];
+  unsigned char b40;
+  char pad3[7];
+  int i48;
+  void sub_00703B40(int a);
+};
+
+void Obj::sub_00703B40(int a) {
+  int out;
+  int hr;
+  if (b40) {
+    hr = ((Fn)(*(void***)p30)[11])(p30, 0, 0, &out, 0);
+  } else {
+    hr = ((Fn)(*(void***)p30)[11])(p30, 0, 0, &out, 0x2000);
+  }
+  sub_005E1BB0(hr);
+  b36 = 1;
+  i48 = out;
+}
+
+// ============================================================================
+// [VERIFIED] pure3d::d3dPrimBuffer::vfunc_12 (0x00703B80, 61 B)
+// By: dnb4ever | Flags: /O2 /Ot /Oy /G7 /Gd /GR /EHsc /Zp4
+// What it does: Clears a flag, copies a data block when a flag is clear, clears a pointer, and calls a method on an object.
+// ============================================================================
+// bin: pc
+// va: 0x00703B80
+// what: Clears a flag, copies a data block when a flag is clear, clears a pointer, and calls a method on an object.
+// tool: claude-haiku
+extern "C" void* __cdecl memcpy(void* d, const void* s, unsigned int n);
+#pragma intrinsic(memcpy)
+
+struct Obj {
+    void sub_00703B80();
+};
+
+void Obj::sub_00703B80() {
+    char* self = (char*)this;
+    unsigned char flag = *(unsigned char*)(self + 0x40);
+    *(unsigned char*)(self + 0x36) = 0;
+    if (flag == 0) {
+        char* inner = *(char**)(self + 0x3c);
+        int n = *(int*)(inner + 0x10) * *(int*)(self + 0x1c);
+        memcpy(*(void**)(self + 0x44), *(void**)(self + 0x48), n);
+    }
+    *(void**)(self + 0x48) = 0;
+    char* o = *(char**)(self + 0x30);
+    typedef void (__stdcall *Fn)(void* self);
+    ((Fn)(*(void***)o)[12])(o);
 }
 
 // ============================================================================

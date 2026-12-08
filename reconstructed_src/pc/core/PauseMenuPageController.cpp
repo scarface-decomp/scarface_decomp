@@ -1,8 +1,8 @@
 // ============================================================================
-// SCARFACE: THE WORLD IS YOURS — Retail PC Scarface.exe v1.00.2, core/PauseMenuPageController.cpp (3 verified)
+// SCARFACE: THE WORLD IS YOURS — Retail PC Scarface.exe v1.00.2, core/PauseMenuPageController.cpp (5 verified)
 // GENERATED from reports/verified_registry.json by portal/tools/registry_outputs.py. Do not edit.
-// PROGRESS: 3 of 6 functions matched (50.00%). NOT COMPLETE YET.
-// The 3 still to do are listed in their place in Original_Binary_Order_PC_1002.cpp as "// [TODO] address name (size)"
+// PROGRESS: 5 of 6 functions matched (83.33%). NOT COMPLETE YET.
+// The 1 still to do are listed in their place in Original_Binary_Order_PC_1002.cpp as "// [TODO] address name (size)"
 // lines, so you can see what is missing and where; matched ones are the C++ itself.
 // Every [VERIFIED] block compiled byte-for-byte with Microsoft (R) 32-bit C/C++ Optimizing Compiler Version 13.10.3052 for 80x86.
 // Blocks marked 'excerpt' are cut from the named source file and are built from that file;
@@ -125,6 +125,93 @@ int PauseMenuPageController::vfunc_63()
         r_eax = sub_00491A70((int)DAT_00757AE0, *(int*)(r_eax + 56) + *(int*)(r_eax + 40));
     }
     return r_eax;
+}
+
+// ============================================================================
+// [VERIFIED] PauseMenuPageController::vfunc_61 (0x005E2190, 45 B)
+// By: dnb4ever | Flags: /O2 /Ot /Oy /G7 /Gd /GR /EHsc /Zp4
+// What it does: Gets a stored entry from a linked object, prints its value through a message, and triggers a follow-up.
+// ============================================================================
+// bin: pc
+// va: 0x005E2190
+// what: Gets a stored entry from a linked object, prints its value through a message, and triggers a follow-up.
+// tool: claude-haiku
+extern "C" char DAT_00757AFC[];
+extern "C" void __cdecl sub_00491A70(int a, int b);
+
+struct Foo {
+    char pad00[8];
+    int m_08;
+};
+
+struct Field68 {
+    virtual void v00(void);
+    virtual void v01(void);
+    virtual void v02(void);
+    virtual void v03(void);
+    virtual void v04(void);
+    virtual void v05(void);
+    virtual void v06(void);
+    virtual Foo* v07(void);
+    void sub_005C5320(void);
+};
+
+struct Self {
+    char pad00[0x68];
+    Field68* m_68;
+    void sub_005E2190(void);
+};
+
+void Self::sub_005E2190(void) {
+    if (m_68) {
+        Foo* f = m_68->v07();
+        sub_00491A70((int)DAT_00757AFC, f->m_08);
+        m_68->sub_005C5320();
+    }
+}
+
+// ============================================================================
+// [VERIFIED] PauseMenuPageController::vfunc_62 (0x005E21C0, 45 B)
+// By: dnb4ever | Flags: /O2 /Ot /Oy /G7 /Gd /GR /EHsc /Zp4
+// ============================================================================
+// Same machine code as PauseMenuPageController::vfunc_61 (PC 0x005E2190), which was matched first;
+// its addresses and names were swapped for this function's.
+// bin: pc
+// va: 0x005E21C0
+// what: Gets a stored entry from a linked object, prints its value through a message, and triggers a follow-up.
+// tool: claude-haiku
+extern "C" char DAT_00757B24[];
+extern "C" void __cdecl sub_00491A70(int a, int b);
+
+struct Foo {
+    char pad00[8];
+    int m_08;
+};
+
+struct Field68 {
+    virtual void v00(void);
+    virtual void v01(void);
+    virtual void v02(void);
+    virtual void v03(void);
+    virtual void v04(void);
+    virtual void v05(void);
+    virtual void v06(void);
+    virtual Foo* v07(void);
+    void sub_005C5320(void);
+};
+
+struct Self {
+    char pad00[0x68];
+    Field68* m_68;
+    void sub_005E21C0(void);
+};
+
+void Self::sub_005E21C0(void) {
+    if (m_68) {
+        Foo* f = m_68->v07();
+        sub_00491A70((int)DAT_00757B24, f->m_08);
+        m_68->sub_005C5320();
+    }
 }
 
 // ============================================================================

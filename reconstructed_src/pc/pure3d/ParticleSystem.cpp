@@ -1,13 +1,83 @@
 // ============================================================================
-// SCARFACE: THE WORLD IS YOURS — Retail PC Scarface.exe v1.00.2, pure3d/ParticleSystem.cpp (5 verified)
+// SCARFACE: THE WORLD IS YOURS — Retail PC Scarface.exe v1.00.2, pure3d/ParticleSystem.cpp (6 verified)
 // GENERATED from reports/verified_registry.json by portal/tools/registry_outputs.py. Do not edit.
-// PROGRESS: 5 of 9 functions matched (55.56%). NOT COMPLETE YET.
-// The 4 still to do are listed in their place in Original_Binary_Order_PC_1002.cpp as "// [TODO] address name (size)"
+// PROGRESS: 6 of 9 functions matched (66.67%). NOT COMPLETE YET.
+// The 3 still to do are listed in their place in Original_Binary_Order_PC_1002.cpp as "// [TODO] address name (size)"
 // lines, so you can see what is missing and where; matched ones are the C++ itself.
 // Every [VERIFIED] block compiled byte-for-byte with Microsoft (R) 32-bit C/C++ Optimizing Compiler Version 13.10.3052 for 80x86.
 // Blocks marked 'excerpt' are cut from the named source file and are built from that file;
 // every other block compiles on its own. The file as a whole is not one translation unit.
 // ============================================================================
+
+// ============================================================================
+// [VERIFIED] pure3d::ParticleSystem::vfunc_08 (0x0067D8A0, 104 B)
+// By: dnb4ever | Flags: /O2 /Ot /Oy /G7 /Gd /GR /EHsc /Zp4
+// What it does: Forwards the call to a held object and, when the flag is one, notifies the global sink before and after the helper.
+// ============================================================================
+// bin: pc
+// va: 0x0067D8A0
+// what: Forwards the call to a held object and, when the flag is one, notifies the global sink before and after the helper.
+// tool: claude-haiku
+extern "C" void* DAT_00831688;
+
+class IObj
+{
+public:
+    virtual void v00();
+    virtual void v01();
+    virtual void v02();
+    virtual void v03();
+    virtual void v04();
+    virtual void v05();
+    virtual void v06();
+    virtual void v07();
+    virtual void v08(int a, int b);
+    virtual void v09();
+    virtual void v10();
+    virtual void v11();
+    virtual void v12();
+    virtual void v13();
+    virtual void v14();
+    virtual void v15();
+    virtual void v16();
+    virtual void v17();
+    virtual void v18(int a);
+    virtual void v19();
+    virtual void v20();
+    virtual void v21();
+    virtual void v22();
+    virtual void v23();
+    virtual void v24();
+    virtual void v25(int a, int b);
+};
+
+class Obj_0067D8A0
+{
+public:
+    char m_pad00[0x98];
+    IObj* m_98;
+    void sub_006833C0(int a, int b);
+    void sub_0067D8A0(int a1, int a2);
+};
+
+void Obj_0067D8A0::sub_0067D8A0(int a1, int a2)
+{
+    int flag = a2;
+    if (m_98 != 0)
+        m_98->v08(a1, a2);
+    if ((unsigned char)flag == 1)
+    {
+        IObj* o = (IObj*)(*(void**)DAT_00831688);
+        o->v25(0, (int)((char*)this + 0x58));
+        m_98->v09();
+    }
+    sub_006833C0(a1, a2);
+    if ((unsigned char)flag == 1)
+    {
+        IObj* o = (IObj*)(*(void**)DAT_00831688);
+        o->v18(0);
+    }
+}
 
 // ============================================================================
 // [VERIFIED] pure3d::ParticleSystem::vfunc_09 (0x0067D910, 37 B)

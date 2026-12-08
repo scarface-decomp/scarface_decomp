@@ -1,9 +1,7 @@
 // ============================================================================
-// SCARFACE: THE WORLD IS YOURS — Retail PC Scarface.exe v1.00.2, fe/VisibilityHUD.cpp (7 verified)
+// SCARFACE: THE WORLD IS YOURS — Retail PC Scarface.exe v1.00.2, fe/VisibilityHUD.cpp (10 verified)
 // GENERATED from reports/verified_registry.json by portal/tools/registry_outputs.py. Do not edit.
-// PROGRESS: 7 of 10 functions matched (70.00%). NOT COMPLETE YET.
-// The 3 still to do are listed in their place in Original_Binary_Order_PC_1002.cpp as "// [TODO] address name (size)"
-// lines, so you can see what is missing and where; matched ones are the C++ itself.
+// PROGRESS: COMPLETE. All 10 functions are matched.
 // Every [VERIFIED] block compiled byte-for-byte with Microsoft (R) 32-bit C/C++ Optimizing Compiler Version 13.10.3052 for 80x86.
 // Blocks marked 'excerpt' are cut from the named source file and are built from that file;
 // every other block compiles on its own. The file as a whole is not one translation unit.
@@ -30,6 +28,42 @@ public:
 void* VisibilityHUD::vfunc_00()
 {
     return DAT_008287C4;
+}
+
+// ============================================================================
+// [VERIFIED] VisibilityHUD::vfunc_29 (0x005C2280, 39 B)
+// By: dnb4ever | Flags: /O2 /Ot /Oy /G6 /Gd /GR /EHsc /Zp4
+// What it does: Loads two values from game data into this object.
+// ============================================================================
+// bin: pc
+// va: 0x005C2280
+// what: Loads two values from game data into this object.
+// tool: x86-msvc71-r001 (fine-tuned local model)
+// Same machine code as sub_00192E60 (0x00192E60), which was matched first;
+// its addresses and names were swapped for this function's.
+// sub_005C2280 (0x005C2280, 39 bytes)
+// Starter code written from the disassembly. Names and types are guesses; rename and
+// retype them as you work it out. Calls and globals already use their real addresses.
+
+extern "C" int DAT_00752DF0;
+extern "C" char DAT_00752E08[];
+extern "C" void __cdecl sub_005A3870(void);
+extern "C" int __cdecl sub_00438F20(int);
+
+class Class_005C2280
+{
+public:
+    void sub_005C2280();
+    char m_pad00[0x64];
+    int m_Field64; // +0x64
+    int m_Field68; // +0x68
+};
+
+void Class_005C2280::sub_005C2280()
+{
+    sub_005A3870();
+    m_Field64 = sub_00438F20((int)DAT_00752E08);
+    m_Field68 = sub_00438F20((int)&DAT_00752DF0);
 }
 
 // ============================================================================
@@ -111,6 +145,76 @@ void VisibilityHUD::vfunc_04(int a1)
     m_Field6C = *(int*)(*(int*)(m_Field68 + 44) + 56);
     a1 = 0;
     ((Object*)t4)->vfunc_14(a1);
+}
+
+// ============================================================================
+// [VERIFIED] VisibilityHUD::vfunc_30 (0x005C22E0, 40 B)
+// By: dnb4ever | Flags: /O2 /Ot /Oy /G6 /Gd /GR /EHsc /Zp4
+// What it does: Copies a value from a source record, fetches a counter, and runs a follow-up step.
+// ============================================================================
+// bin: pc
+// va: 0x005C22E0
+// what: Copies a value from a source record, fetches a counter, and runs a follow-up step.
+// tool: claude-haiku
+extern "C" int __cdecl sub_0063F7B0(void);
+
+class Class_005C22E0
+{
+public:
+    void sub_005C22E0(int a1);
+    void sub_005A3A80(int a1);
+    char m_pad00[0x70];
+    int m_Field70;
+    unsigned short m_Field74;
+};
+
+void Class_005C22E0::sub_005C22E0(int a1)
+{
+    m_Field74 = *(unsigned short*)(*(int*)(a1 + 4) + 8);
+    m_Field70 = sub_0063F7B0();
+    sub_005A3A80(a1);
+}
+
+// ============================================================================
+// [VERIFIED] VisibilityHUD::vfunc_31 (0x005C2310, 55 B)
+// By: dnb4ever | Flags: /O2 /Ot /Oy /G6 /Gd /GR /EHsc /Zp4
+// What it does: Creates a new record, copies this object's values into it, and keeps it as its reference.
+// ============================================================================
+// bin: pc
+// va: 0x005C2310
+// what: Creates a new record, copies this object's values into it, and keeps it as its reference.
+// tool: claude-haiku
+extern "C" int __cdecl sub_0043CE20(int a, int b);
+
+struct Obj_005C2310
+{
+    int sub_005C2200();
+};
+
+class Class_005C2310
+{
+public:
+    void sub_005C2310();
+    void sub_005A40D0();
+    char m_pad00[0x4C];
+    int m_Field4C;
+    char m_pad50[0x20];
+    int m_Field70;
+    unsigned short m_Field74;
+};
+
+void Class_005C2310::sub_005C2310()
+{
+    int r = sub_0043CE20(16, 7);
+    if (r != 0) {
+        r = ((Obj_005C2310*)r)->sub_005C2200();
+    } else {
+        r = 0;
+    }
+    *(unsigned short*)(r + 8) = m_Field74;
+    *(int*)(r + 12) = m_Field70;
+    m_Field4C = r;
+    sub_005A40D0();
 }
 
 // ============================================================================

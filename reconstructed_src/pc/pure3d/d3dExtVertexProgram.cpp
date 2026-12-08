@@ -1,8 +1,8 @@
 // ============================================================================
-// SCARFACE: THE WORLD IS YOURS — Retail PC Scarface.exe v1.00.2, pure3d/d3dExtVertexProgram.cpp (2 verified)
+// SCARFACE: THE WORLD IS YOURS — Retail PC Scarface.exe v1.00.2, pure3d/d3dExtVertexProgram.cpp (7 verified)
 // GENERATED from reports/verified_registry.json by portal/tools/registry_outputs.py. Do not edit.
-// PROGRESS: 2 of 8 functions matched (25.00%). NOT COMPLETE YET.
-// The 6 still to do are listed in their place in Original_Binary_Order_PC_1002.cpp as "// [TODO] address name (size)"
+// PROGRESS: 7 of 8 functions matched (87.50%). NOT COMPLETE YET.
+// The 1 still to do are listed in their place in Original_Binary_Order_PC_1002.cpp as "// [TODO] address name (size)"
 // lines, so you can see what is missing and where; matched ones are the C++ itself.
 // Every [VERIFIED] block compiled byte-for-byte with Microsoft (R) 32-bit C/C++ Optimizing Compiler Version 13.10.3052 for 80x86.
 // Blocks marked 'excerpt' are cut from the named source file and are built from that file;
@@ -175,6 +175,60 @@ void Class_0064DCD0::sub_0064DCD0()
 }
 
 // ============================================================================
+// [VERIFIED] pure3d::d3dExtVertexProgram::vfunc_04 (0x0064DD30, 38 B)
+// By: dnb4ever | Flags: /O2 /Ot /Oy /G6 /Gd /GR /EHsc /Zp4
+// What it does: Calls a virtual update routine on an object, with a busy flag held true around the call when requested.
+// ============================================================================
+// bin: pc
+// va: 0x0064DD30
+// what: Calls a virtual update routine on an object, with a busy flag held true around the call when requested.
+// tool: x86-msvc71-r001 (fine-tuned local model)
+// Same machine code as sub_00260060 (Proto 0x00260060), which was matched first;
+// its addresses and names were swapped for this function's.
+// sub_0064DD30 (Proto 0x0064DD30, 38 bytes)
+// Starter code written from the disassembly. Names and types are guesses; rename and
+// retype them as you work it out. Calls and globals already use their real addresses.
+
+struct Object
+{
+    virtual void vfunc_00();
+    virtual void vfunc_01();
+    virtual void vfunc_02();
+    virtual void vfunc_03();
+    virtual void vfunc_04();
+    virtual void vfunc_05();
+    virtual void vfunc_06();
+    virtual void vfunc_07();
+    virtual void vfunc_08();
+    virtual void vfunc_09();
+    virtual void vfunc_10();
+    virtual void vfunc_11();
+    virtual void vfunc_12();
+    virtual void vfunc_13();
+    virtual void vfunc_14();
+    virtual void vfunc_15();
+    virtual void vfunc_16();
+    virtual void vfunc_17();
+    virtual void vfunc_18();
+    virtual void vfunc_19();
+    virtual void vfunc_20();
+    virtual void vfunc_21();
+    virtual void vfunc_22();
+    virtual void vfunc_23();
+};
+
+void __stdcall sub_0064DD30(int a1, bool a2)
+{
+    if (a2) {
+        *(bool*)(a1 + 125) = true;
+    }
+    ((Object*)a1)->vfunc_23();
+    if (a2) {
+        *(bool*)(a1 + 125) = false;
+    }
+}
+
+// ============================================================================
 // [VERIFIED] pure3d::d3dExtVertexProgram::vfunc_05 (0x0064DD60, 14 B)
 // By: NoahBPeterson | Flags: /O2 /Ot /Oy /G6 /Gd /GR /EHsc /Zp4
 // ============================================================================
@@ -203,5 +257,139 @@ int d3dExtVertexProgram::vfunc_05(int a1, int a2)
     return a2;
 }
 
+}
+
+// ============================================================================
+// [VERIFIED] pure3d::d3dExtVertexProgram::vfunc_06 (0x0064DD70, 22 B)
+// By: dnb4ever | Flags: /O2 /Ot /Oy /G6 /Gd /GR /EHsc /Zp4
+// What it does: Probably sets a value on a nested linked object and returns this object's link pointer.
+// ============================================================================
+// bin: pc
+// va: 0x0064DD70
+// what: Probably sets a value on a nested linked object and returns this object's link pointer.
+// tool: x86-msvc71-r001 (fine-tuned local model)
+// Same machine code as sub_0023D210 (0x0023D210), which was matched first;
+// its addresses and names were swapped for this function's.
+// sub_0064DD70 (0x0064DD70, 22 bytes)
+// Starter code written from the disassembly. Names and types are guesses; rename and
+// retype them as you work it out. Calls and globals already use their real addresses.
+
+class Class_0064DD70
+{
+public:
+    int sub_0064DD70(int a1);
+    char m_pad00[0x4];
+    int m_Field04; // +0x04
+};
+
+int Class_0064DD70::sub_0064DD70(int a1)
+{
+    int t1;
+
+    t1 = m_Field04;
+    *(int*)(*(int*)(m_Field04 + 720) + 340) = a1;
+    return t1;
+}
+
+// ============================================================================
+// [VERIFIED] pure3d::d3dExtVertexProgram::vfunc_07 (0x0064DD90, 39 B)
+// By: dnb4ever | Flags: /O2 /Ot /Oy /G6 /Gd /GR /EHsc /Zp4
+// What it does: Probably forwards three arguments to a virtual method on a nested graphics object and returns its result.
+// ============================================================================
+// bin: pc
+// va: 0x0064DD90
+// what: Probably forwards three arguments to a virtual method on a nested graphics object and returns its result.
+// tool: gemini-4 (high effort)
+typedef int (__stdcall* FN4)(void*, int, int, int);
+
+namespace pure3d {
+class d3dExtVertexProgram {
+public:
+    char* m_Field04;
+    virtual int vfunc_07(int a, int b, int c);
+};
+}
+
+int pure3d::d3dExtVertexProgram::vfunc_07(int a, int b, int c) {
+    char* obj1 = *(char**)(m_Field04 + 0x21c);
+    void* p = *(void**)(obj1 + 0x10);
+    return ((FN4)((void**)*(void***)p)[0x178 / 4])(p, a, b, c);
+}
+
+// ============================================================================
+// [VERIFIED] pure3d::d3dExtVertexProgram::vfunc_08 (0x0064DDC0, 17 B)
+// By: dnb4ever | Flags: /O2 /Ot /Oy /G6 /Gd /GR /EHsc /Zp4
+// What it does: Forwards the given argument to a virtual method on the first object.
+// ============================================================================
+// bin: pc
+// va: 0x0064DDC0
+// what: Forwards the given argument to a virtual method on the first object.
+// tool: x86-msvc71-r001 (fine-tuned local model)
+// Same machine code as sub_00235440 (0x00235440), which was matched first;
+// its addresses and names were swapped for this function's.
+// sub_0064DDC0 (0x0064DDC0, 17 bytes)
+// Starter code written from the disassembly. Names and types are guesses; rename and
+// retype them as you work it out. Calls and globals already use their real addresses.
+
+struct Object
+{
+    virtual void vfunc_00();
+    virtual void vfunc_01();
+    virtual void vfunc_02();
+    virtual void vfunc_03();
+    virtual void vfunc_04();
+    virtual void vfunc_05();
+    virtual void vfunc_06();
+    virtual void vfunc_07();
+    virtual void vfunc_08();
+    virtual void vfunc_09();
+    virtual void vfunc_10();
+    virtual void vfunc_11();
+    virtual void vfunc_12();
+    virtual void vfunc_13();
+    virtual void vfunc_14();
+    virtual void vfunc_15();
+    virtual void vfunc_16();
+    virtual void vfunc_17();
+    virtual void vfunc_18();
+    virtual void vfunc_19();
+    virtual void vfunc_20();
+    virtual void vfunc_21();
+    virtual void vfunc_22(int);
+};
+
+void __stdcall sub_0064DDC0(int a1, int a2)
+{
+    ((Object*)a1)->vfunc_22(a2);
+}
+
+// ============================================================================
+// [VERIFIED] pure3d::d3dExtVertexProgram::vfunc_01 (0x0064DDE0, 14 B)
+// By: dnb4ever | Flags: /O2 /Ot /Oy /G6 /Gd /GR /EHsc /Zp4
+// What it does: Probably hands a nested sub-object's stored pointer to a cleanup or release routine.
+// ============================================================================
+// bin: pc
+// va: 0x0064DDE0
+// what: Probably hands a nested sub-object's stored pointer to a cleanup or release routine.
+// tool: claude-haiku
+extern "C" void __fastcall sub_00657180(void* p);
+
+struct Inner_0064DDE0
+{
+    char pad_000[0x2d4];
+    void* m_2d4;
+};
+
+class Class_0064DDE0
+{
+public:
+    void sub_0064DDE0();
+    int pad_00;
+    Inner_0064DDE0* m_04;
+};
+
+void Class_0064DDE0::sub_0064DDE0()
+{
+    sub_00657180(m_04->m_2d4);
 }
 

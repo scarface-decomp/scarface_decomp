@@ -1,8 +1,8 @@
 // ============================================================================
-// SCARFACE: THE WORLD IS YOURS — Retail PC Scarface.exe v1.00.2, fe/VehicleSelectionHUDMenuItem.cpp (3 verified)
+// SCARFACE: THE WORLD IS YOURS — Retail PC Scarface.exe v1.00.2, fe/VehicleSelectionHUDMenuItem.cpp (4 verified)
 // GENERATED from reports/verified_registry.json by portal/tools/registry_outputs.py. Do not edit.
-// PROGRESS: 3 of 5 functions matched (60.00%). NOT COMPLETE YET.
-// The 2 still to do are listed in their place in Original_Binary_Order_PC_1002.cpp as "// [TODO] address name (size)"
+// PROGRESS: 4 of 5 functions matched (80.00%). NOT COMPLETE YET.
+// The 1 still to do are listed in their place in Original_Binary_Order_PC_1002.cpp as "// [TODO] address name (size)"
 // lines, so you can see what is missing and where; matched ones are the C++ itself.
 // Every [VERIFIED] block compiled byte-for-byte with Microsoft (R) 32-bit C/C++ Optimizing Compiler Version 13.10.3052 for 80x86.
 // Blocks marked 'excerpt' are cut from the named source file and are built from that file;
@@ -130,6 +130,84 @@ VehicleSelectionHUDMenuItem* VehicleSelectionHUDMenuItem::vfunc_00(int a1)
     return this;
 }
 
+}
+
+// ============================================================================
+// [VERIFIED] VehicleSelectionHUD::VehicleSelectionHUDMenuItem::vfunc_01 (0x005B3FD0, 79 B)
+// By: dnb4ever | Flags: /O2 /Ot /Oy /G7 /Gd /GR /EHsc /Zp4
+// What it does: Sends three color channels to a linked object, then notifies a sub-object with a fixed value.
+// ============================================================================
+// bin: pc
+// va: 0x005B3FD0
+// what: Sends three color channels to a linked object, then notifies a sub-object with a fixed value.
+// tool: claude-haiku
+extern "C" int DAT_007d597c;
+extern "C" int DAT_00753b3c;
+extern "C" int DAT_00753b34;
+extern "C" int DAT_00753b38;
+
+class Obj_005B3FD0 {
+public:
+    virtual void v0() {}
+    virtual void v1() {}
+    virtual void v2() {}
+    virtual void v3() {}
+    virtual void v4() {}
+    virtual void v5() {}
+    virtual void v6() {}
+    virtual void v7() {}
+    virtual void v8() {}
+    virtual void v9() {}
+    virtual void v10() {}
+    virtual void v11() {}
+    virtual void v12() {}
+    virtual void v13() {}
+    virtual void v14() {}
+    virtual void v15() {}
+    virtual void v16() {}
+    virtual void v17() {}
+    virtual void v18() {}
+    virtual void v19() {}
+    virtual void v20() {}
+    virtual void v21() {}
+    virtual void v22() {}
+    virtual void v23() {}
+    virtual void v24() {}
+    virtual void v25() {}
+    virtual void v26() {}
+    virtual void v27() {}
+    virtual void v28() {}
+    virtual void v29() {}
+    virtual void v30() {}
+    virtual void v31(unsigned char a, unsigned char b, unsigned char c) {}
+};
+
+class SubX_005B3FD0 {
+public:
+    void sub_005DB220(int a, int b, int c, int d);
+    virtual void v0() {}
+    virtual void v1() {}
+    virtual void v2(int a) {}
+};
+
+class Class_005B3FD0 {
+public:
+    void sub_005B3FD0();
+    char pad0[0x34];
+    Obj_005B3FD0* m34;
+};
+
+void Class_005B3FD0::sub_005B3FD0() {
+    if (m34 != 0) {
+        unsigned char* g = (unsigned char*)&DAT_007d597c;
+        m34->v31(g[2], g[1], g[0]);
+    }
+    int a = DAT_00753b3c;
+    int b = DAT_00753b34;
+    int c = DAT_00753b38;
+    SubX_005B3FD0* x = (SubX_005B3FD0*)((char*)this + 0xc);
+    x->sub_005DB220(c, b, a, 0);
+    x->v2(1);
 }
 
 // ============================================================================

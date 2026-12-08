@@ -1,13 +1,45 @@
 // ============================================================================
-// SCARFACE: THE WORLD IS YOURS — Retail PC Scarface.exe v1.00.2, engine/TargetAnimationAction.cpp (3 verified)
+// SCARFACE: THE WORLD IS YOURS — Retail PC Scarface.exe v1.00.2, engine/TargetAnimationAction.cpp (4 verified)
 // GENERATED from reports/verified_registry.json by portal/tools/registry_outputs.py. Do not edit.
-// PROGRESS: 3 of 6 functions matched (50.00%). NOT COMPLETE YET.
-// The 3 still to do are listed in their place in Original_Binary_Order_PC_1002.cpp as "// [TODO] address name (size)"
+// PROGRESS: 4 of 6 functions matched (66.67%). NOT COMPLETE YET.
+// The 2 still to do are listed in their place in Original_Binary_Order_PC_1002.cpp as "// [TODO] address name (size)"
 // lines, so you can see what is missing and where; matched ones are the C++ itself.
 // Every [VERIFIED] block compiled byte-for-byte with Microsoft (R) 32-bit C/C++ Optimizing Compiler Version 13.10.3052 for 80x86.
 // Blocks marked 'excerpt' are cut from the named source file and are built from that file;
 // every other block compiles on its own. The file as a whole is not one translation unit.
 // ============================================================================
+
+// ============================================================================
+// [VERIFIED] TargetAnimationAction::vfunc_04 (0x0041ABF0, 45 B)
+// By: dnb4ever | Flags: /O2 /Ot /Oy /G7 /Gd /GR /EHsc /Zp4
+// What it does: Probably checks a linked object's state through two levels of virtual calls and returns the result.
+// ============================================================================
+// bin: pc
+// va: 0x0041ABF0
+// what: Probably checks a linked object's state through two levels of virtual calls and returns the result.
+// tool: claude-haiku
+extern "C" bool __fastcall sub_0041F610(void* self);
+
+class Class_0041ABF0 {
+public:
+    bool sub_0041ABF0();
+    char pad0[8];
+    void* p8;
+    char pad1[8];
+    void* p14;
+};
+
+bool Class_0041ABF0::sub_0041ABF0()
+{
+    if (sub_0041F610(p8)) {
+        if (p14 != 0) {
+            void* r = ((void* (__fastcall*)(void*))((*(void***)p14)[0x30 / 4]))(p14);
+            if (r != 0)
+                return ((bool (__fastcall*)(void*))((*(void***)r)[0x60 / 4]))(r);
+        }
+    }
+    return false;
+}
 
 // ============================================================================
 // [VERIFIED] TargetAnimationAction::vfunc_08 (0x0041AC20, 38 B)

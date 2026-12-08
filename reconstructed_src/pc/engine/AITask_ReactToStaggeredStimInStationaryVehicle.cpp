@@ -1,13 +1,43 @@
 // ============================================================================
-// SCARFACE: THE WORLD IS YOURS — Retail PC Scarface.exe v1.00.2, engine/AITask_ReactToStaggeredStimInStationaryVehicle.cpp (2 verified)
+// SCARFACE: THE WORLD IS YOURS — Retail PC Scarface.exe v1.00.2, engine/AITask_ReactToStaggeredStimInStationaryVehicle.cpp (3 verified)
 // GENERATED from reports/verified_registry.json by portal/tools/registry_outputs.py. Do not edit.
-// PROGRESS: 2 of 6 functions matched (33.33%). NOT COMPLETE YET.
-// The 4 still to do are listed in their place in Original_Binary_Order_PC_1002.cpp as "// [TODO] address name (size)"
+// PROGRESS: 3 of 6 functions matched (50.00%). NOT COMPLETE YET.
+// The 3 still to do are listed in their place in Original_Binary_Order_PC_1002.cpp as "// [TODO] address name (size)"
 // lines, so you can see what is missing and where; matched ones are the C++ itself.
 // Every [VERIFIED] block compiled byte-for-byte with Microsoft (R) 32-bit C/C++ Optimizing Compiler Version 13.10.3052 for 80x86.
 // Blocks marked 'excerpt' are cut from the named source file and are built from that file;
 // every other block compiles on its own. The file as a whole is not one translation unit.
 // ============================================================================
+
+// ============================================================================
+// [VERIFIED] AITask_ReactToStaggeredStimInStationaryVehicle::vfunc_41 (0x005129C0, 42 B)
+// By: dnb4ever | Flags: /O2 /Ot /Oy /G6 /Gd /GR /EHsc /Zp4
+// What it does: Calls helpers on linked objects and sets a flag byte to 1.
+// ============================================================================
+// bin: pc
+// va: 0x005129C0
+// what: Calls helpers on linked objects and sets a flag byte to 1.
+// tool: claude-haiku
+extern "C" int __fastcall sub_0050D6B0(void* self);
+extern "C" int __fastcall sub_0050D6C0(void* self);
+extern "C" int __fastcall sub_00574010(int self);
+extern "C" void __fastcall sub_0050B3F0(int self);
+
+class Class_005129C0
+{
+public:
+    void sub_005129C0();
+};
+
+void Class_005129C0::sub_005129C0()
+{
+    int t1;
+
+    t1 = sub_0050D6B0(this);
+    t1 = sub_00574010(t1);
+    sub_0050B3F0(t1 + 0x3EC);
+    *(unsigned char*)(sub_0050D6C0(this) + 0x572) = 1;
+}
 
 // ============================================================================
 // [VERIFIED] AITask_ReactToStaggeredStimInStationaryVehicle::vfunc_00 (0x00512A20, 6 B)

@@ -1,13 +1,48 @@
 // ============================================================================
-// SCARFACE: THE WORLD IS YOURS — Retail PC Scarface.exe v1.00.2, engine/BoatAITask_Enemy.cpp (3 verified)
+// SCARFACE: THE WORLD IS YOURS — Retail PC Scarface.exe v1.00.2, engine/BoatAITask_Enemy.cpp (4 verified)
 // GENERATED from reports/verified_registry.json by portal/tools/registry_outputs.py. Do not edit.
-// PROGRESS: 3 of 5 functions matched (60.00%). NOT COMPLETE YET.
-// The 2 still to do are listed in their place in Original_Binary_Order_PC_1002.cpp as "// [TODO] address name (size)"
+// PROGRESS: 4 of 5 functions matched (80.00%). NOT COMPLETE YET.
+// The 1 still to do are listed in their place in Original_Binary_Order_PC_1002.cpp as "// [TODO] address name (size)"
 // lines, so you can see what is missing and where; matched ones are the C++ itself.
 // Every [VERIFIED] block compiled byte-for-byte with Microsoft (R) 32-bit C/C++ Optimizing Compiler Version 13.10.3052 for 80x86.
 // Blocks marked 'excerpt' are cut from the named source file and are built from that file;
 // every other block compiles on its own. The file as a whole is not one translation unit.
 // ============================================================================
+
+// ============================================================================
+// [VERIFIED] BoatAITask_Enemy::vfunc_34 (0x0054BB20, 29 B)
+// By: dnb4ever | Flags: /O2 /Ot /Oy /G6 /Gd /GR /EHsc /Zp4
+// What it does: Resets this object's fields to their starting values.
+// ============================================================================
+// bin: pc
+// va: 0x0054BB20
+// what: Resets this object's fields to their starting values.
+// tool: x86-msvc71-r001 (fine-tuned local model)
+// Same machine code as sub_0013C860 (0x0013C860), which was matched first;
+// its addresses and names were swapped for this function's.
+// sub_0054BB20 (0x0054BB20, 29 bytes)
+// Starter code written from the disassembly. Names and types are guesses; rename and
+// retype them as you work it out. Calls and globals already use their real addresses.
+
+class Class_0054BB20
+{
+public:
+    void sub_0054BB20();
+    char m_pad00[0x44];
+    int m_Field44; // +0x44
+    char m_pad48[0xC];
+    int m_Field54; // +0x54
+    int m_Field58; // +0x58
+    int m_Field5C; // +0x5C
+};
+
+void Class_0054BB20::sub_0054BB20()
+{
+    m_Field54 = -1;
+    m_Field58 = 0x4479C000;
+    m_Field5C = 1;
+    m_Field44 = 0;
+}
 
 // ============================================================================
 // [VERIFIED] BoatAITask_Enemy::vfunc_00 (0x0054BBD0, 6 B)

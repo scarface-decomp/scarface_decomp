@@ -1,13 +1,43 @@
 // ============================================================================
-// SCARFACE: THE WORLD IS YOURS — Retail PC Scarface.exe v1.00.2, engine/BlendAction.cpp (2 verified)
+// SCARFACE: THE WORLD IS YOURS — Retail PC Scarface.exe v1.00.2, engine/BlendAction.cpp (3 verified)
 // GENERATED from reports/verified_registry.json by portal/tools/registry_outputs.py. Do not edit.
-// PROGRESS: 2 of 3 functions matched (66.67%). NOT COMPLETE YET.
-// The 1 still to do are listed in their place in Original_Binary_Order_PC_1002.cpp as "// [TODO] address name (size)"
-// lines, so you can see what is missing and where; matched ones are the C++ itself.
+// PROGRESS: COMPLETE. All 3 functions are matched.
 // Every [VERIFIED] block compiled byte-for-byte with Microsoft (R) 32-bit C/C++ Optimizing Compiler Version 13.10.3052 for 80x86.
 // Blocks marked 'excerpt' are cut from the named source file and are built from that file;
 // every other block compiles on its own. The file as a whole is not one translation unit.
 // ============================================================================
+
+// ============================================================================
+// [VERIFIED] BlendAction::vfunc_07 (0x00417CE0, 47 B)
+// By: dnb4ever | Flags: /O2 /Ot /Oy /G7 /Gd /GR /EHsc /Zp4
+// What it does: Passes a computed value from one attached object to another, then reports success.
+// ============================================================================
+// bin: pc
+// va: 0x00417CE0
+// what: Passes a computed value from one attached object to another, then reports success.
+// tool: claude-haiku
+struct A {
+    float sub_006736E0();
+    float sub_00673710(float x);
+};
+
+struct B {
+    void sub_0040B6F0(float x);
+};
+
+struct Self {
+    char pad_00[8];
+    A* m_08;
+    B* m_0c;
+    bool sub_00417CE0(int a1);
+};
+
+bool Self::sub_00417CE0(int a1) {
+    if (m_0c) {
+        m_0c->sub_0040B6F0(m_08->sub_00673710(m_08->sub_006736E0()));
+    }
+    return true;
+}
 
 // ============================================================================
 // [VERIFIED] BlendAction::vfunc_03 (0x00417DF0, 30 B)

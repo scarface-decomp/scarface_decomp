@@ -1,8 +1,8 @@
 // ============================================================================
-// SCARFACE: THE WORLD IS YOURS — Retail PC Scarface.exe v1.00.2, engine/AITask_DealerWarnTony.cpp (5 verified)
+// SCARFACE: THE WORLD IS YOURS — Retail PC Scarface.exe v1.00.2, engine/AITask_DealerWarnTony.cpp (7 verified)
 // GENERATED from reports/verified_registry.json by portal/tools/registry_outputs.py. Do not edit.
-// PROGRESS: 5 of 8 functions matched (62.50%). NOT COMPLETE YET.
-// The 3 still to do are listed in their place in Original_Binary_Order_PC_1002.cpp as "// [TODO] address name (size)"
+// PROGRESS: 7 of 8 functions matched (87.50%). NOT COMPLETE YET.
+// The 1 still to do are listed in their place in Original_Binary_Order_PC_1002.cpp as "// [TODO] address name (size)"
 // lines, so you can see what is missing and where; matched ones are the C++ itself.
 // Every [VERIFIED] block compiled byte-for-byte with Microsoft (R) 32-bit C/C++ Optimizing Compiler Version 13.10.3052 for 80x86.
 // Blocks marked 'excerpt' are cut from the named source file and are built from that file;
@@ -151,6 +151,57 @@ int AITask_DealerWarnTony::vfunc_53()
 {
     static int id = sub_004920B0("gDealerAverageDelayBetweenWarnings", 0);
     return id;
+}
+
+// ============================================================================
+// [VERIFIED] AITask_DealerWarnTony::vfunc_49 (0x005320A0, 25 B)
+// By: dnb4ever | Flags: /O2 /Ot /Oy /G6 /Gd /GR /EHsc /Zp4
+// What it does: Passes the address of an internal field to a routine, or zero when the object is null.
+// ============================================================================
+// bin: pc
+// va: 0x005320A0
+// what: Passes the address of an internal field to a routine, or zero when the object is null.
+// tool: claude-haiku
+extern "C" void __cdecl sub_00511EC0(int);
+
+class Class_005320A0
+{
+public:
+    void sub_005320A0();
+    char m_pad00[0x5C];
+    int m_Field5C; // +0x5C
+};
+
+void Class_005320A0::sub_005320A0()
+{
+    int p = this ? (int)&m_Field5C : 0;
+    sub_00511EC0(p);
+}
+
+// ============================================================================
+// [VERIFIED] AITask_DealerWarnTony::vfunc_50 (0x005320C0, 25 B)
+// By: dnb4ever | Flags: /O2 /Ot /Oy /G6 /Gd /GR /EHsc /Zp4
+// ============================================================================
+// Same machine code as AITask_DealerWarnTony::vfunc_49 (PC 0x005320A0), which was matched first;
+// its addresses and names were swapped for this function's.
+// bin: pc
+// va: 0x005320C0
+// what: Passes the address of an internal field to a routine, or zero when the object is null.
+// tool: claude-haiku
+extern "C" void __cdecl sub_00511EE0(int);
+
+class Class_005320C0
+{
+public:
+    void sub_005320C0();
+    char m_pad00[0x5C];
+    int m_Field5C; // +0x5C
+};
+
+void Class_005320C0::sub_005320C0()
+{
+    int p = this ? (int)&m_Field5C : 0;
+    sub_00511EE0(p);
 }
 
 // ============================================================================

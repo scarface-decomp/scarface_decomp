@@ -1,8 +1,8 @@
 // ============================================================================
-// SCARFACE: THE WORLD IS YOURS — Retail PC Scarface.exe v1.00.2, engine/RenderStrategyBink.cpp (3 verified)
+// SCARFACE: THE WORLD IS YOURS — Retail PC Scarface.exe v1.00.2, engine/RenderStrategyBink.cpp (4 verified)
 // GENERATED from reports/verified_registry.json by portal/tools/registry_outputs.py. Do not edit.
-// PROGRESS: 3 of 7 functions matched (42.86%). NOT COMPLETE YET.
-// The 4 still to do are listed in their place in Original_Binary_Order_PC_1002.cpp as "// [TODO] address name (size)"
+// PROGRESS: 4 of 7 functions matched (57.14%). NOT COMPLETE YET.
+// The 3 still to do are listed in their place in Original_Binary_Order_PC_1002.cpp as "// [TODO] address name (size)"
 // lines, so you can see what is missing and where; matched ones are the C++ itself.
 // Every [VERIFIED] block compiled byte-for-byte with Microsoft (R) 32-bit C/C++ Optimizing Compiler Version 13.10.3052 for 80x86.
 // Blocks marked 'excerpt' are cut from the named source file and are built from that file;
@@ -38,6 +38,27 @@ void RenderStrategyBink::vfunc_04()
     m_Field30 = 0;
 }
 
+}
+
+// ============================================================================
+// [VERIFIED] movie::RenderStrategyBink::vfunc_06 (0x00701780, 36 B)
+// By: dnb4ever | Flags: /O2 /Ot /Oy /G7 /Gd /GR /EHsc /Zp4
+// What it does: Calls an object's method for the current slot entry, advances the slot index, and clears a flag.
+// ============================================================================
+// bin: pc
+// va: 0x00701780
+// what: Calls an object's method for the current slot entry, advances the slot index, and clears a flag.
+// tool: claude-haiku
+struct Obj { virtual void f0(); virtual void f1(); virtual void f2(); virtual void f3(); virtual void f4(); virtual void f5(); virtual void f6(); virtual void f7(); virtual void f8(); virtual void f9(); virtual void f10(); virtual void f11(); virtual void f12(); virtual void f13(); virtual void f14(int); };
+struct Node { char pad[0xc]; Obj* obj; };
+struct Ent { Node* node; char pad[0x10]; };
+struct Mgr { char pad[0x30]; int idx; Ent ents[1]; char pad2[0x160 - 0x34 - 20]; char flag; };
+
+void __fastcall sub_00701780(Mgr* self) {
+    Node* n = self->ents[self->idx].node;
+    n->obj->f14(0);
+    self->idx++;
+    self->flag = 0;
 }
 
 // ============================================================================

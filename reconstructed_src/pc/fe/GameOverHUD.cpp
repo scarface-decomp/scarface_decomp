@@ -1,13 +1,48 @@
 // ============================================================================
-// SCARFACE: THE WORLD IS YOURS — Retail PC Scarface.exe v1.00.2, fe/GameOverHUD.cpp (8 verified)
+// SCARFACE: THE WORLD IS YOURS — Retail PC Scarface.exe v1.00.2, fe/GameOverHUD.cpp (11 verified)
 // GENERATED from reports/verified_registry.json by portal/tools/registry_outputs.py. Do not edit.
-// PROGRESS: 8 of 15 functions matched (53.33%). NOT COMPLETE YET.
-// The 7 still to do are listed in their place in Original_Binary_Order_PC_1002.cpp as "// [TODO] address name (size)"
+// PROGRESS: 11 of 15 functions matched (73.33%). NOT COMPLETE YET.
+// The 4 still to do are listed in their place in Original_Binary_Order_PC_1002.cpp as "// [TODO] address name (size)"
 // lines, so you can see what is missing and where; matched ones are the C++ itself.
 // Every [VERIFIED] block compiled byte-for-byte with Microsoft (R) 32-bit C/C++ Optimizing Compiler Version 13.10.3052 for 80x86.
 // Blocks marked 'excerpt' are cut from the named source file and are built from that file;
 // every other block compiles on its own. The file as a whole is not one translation unit.
 // ============================================================================
+
+// ============================================================================
+// [VERIFIED] GameOverHUD::vfunc_46 (0x005A1410, 29 B)
+// By: dnb4ever | Flags: /O2 /Ot /Oy /G6 /Gd /GR /EHsc /Zp4
+// What it does: Gets a value from the base routine, passes it with a fixed string to another routine, and returns it.
+// ============================================================================
+// bin: pc
+// va: 0x005A1410
+// what: Gets a value from the base routine, passes it with a fixed string to another routine, and returns it.
+// tool: claude-haiku
+// verify: python portal/verify.py reports/to_submit/pc_005A1410.cpp --va 0x005A1410 --bin pc --match 'sub_005A1410'
+// bin: pc
+// va: 0x005A1410
+
+extern "C" char DAT_0074D6F0[];
+
+class Base_005A1410
+{
+public:
+    int sub_005A4400();
+    void sub_005A3C40(int, int);
+};
+
+class Class_005A1410 : public Base_005A1410
+{
+public:
+    int sub_005A1410();
+};
+
+int Class_005A1410::sub_005A1410()
+{
+    int t1 = sub_005A4400();
+    sub_005A3C40(t1, (int)DAT_0074D6F0);
+    return t1;
+}
 
 // ============================================================================
 // [VERIFIED] GameOverHUD::vfunc_47 (0x005A1430, 73 B)
@@ -271,6 +306,44 @@ void GameOverHUD::vfunc_51()
 }
 
 // ============================================================================
+// [VERIFIED] GameOverHUD::vfunc_35 (0x005A15D0, 107 B)
+// By: dnb4ever | Flags: /O2 /Ot /Oy /G6 /Gd /GR /EHsc /Zp4
+// What it does: Probably checks a condition and otherwise sends a state message to a related object, returning false.
+// ============================================================================
+// bin: pc
+// va: 0x005A15D0
+// what: Probably checks a condition and otherwise sends a state message to a related object, returning false.
+// tool: claude-haiku
+extern "C" void sub_00430570();
+
+struct P {
+    void sub_00430920();
+    void sub_004309D0();
+};
+
+class Class_005A15D0
+{
+public:
+    bool sub_005A15D0(int a1, int a2, int a3);
+    bool sub_005A3AF0(int a, int b, int c);
+};
+
+bool Class_005A15D0::sub_005A15D0(int a1, int a2, int a3)
+{
+    if (sub_005A3AF0(a1, 0, 0)) return true;
+    if ((unsigned char)a1) {
+        char* p = this ? (char*)this + 0x64 : 0;
+        void* o = ((void* (__stdcall*)(int, int, int))sub_00430570)(0xd3, (int)p, 1);
+        ((P*)o)->sub_00430920();
+        return false;
+    }
+    char* p = this ? (char*)this + 0x64 : 0;
+    void* o = ((void* (__stdcall*)(int, int))sub_00430570)(0xd3, (int)p);
+    ((P*)o)->sub_004309D0();
+    return false;
+}
+
+// ============================================================================
 // [VERIFIED] GameOverHUD::vfunc_37 (0x005A1640, 46 B)
 // By: RRutherrfordd (Founder) | Flags: /O2 /Ot /Oy /G6 /Gd /GR /EHsc /Zp4
 // ============================================================================
@@ -428,6 +501,52 @@ public:
 unsigned char GameOverHUD::vfunc_42()
 {
     return !DAT_00822C18->sub_004F1CA0();
+}
+
+// ============================================================================
+// [VERIFIED] GameOverHUD::vfunc_00 (0x005A1690, 103 B)
+// By: dnb4ever | Flags: /O2 /Ot /Oy /G6 /Gd /GR /EHsc /Zp4
+// What it does: Probably handles one message code by unpacking three flag bits and, when a query passes, logging the value.
+// ============================================================================
+// bin: pc
+// va: 0x005A1690
+// what: Probably handles one message code by unpacking three flag bits and, when a query passes, logging the value.
+// tool: model not recorded
+extern "C" void* DAT_0072f200;
+extern "C" char DAT_007fcbc8[];
+extern "C" char DAT_0074d7bc[];
+extern "C" int sub_00489B70(int a, int b, int c, int d);
+
+struct Src_005A1690 {
+    char pad0[8];
+    volatile int m8;
+};
+
+struct Q_005A1690 {
+    bool sub_005A42F0(int a, int b);
+};
+
+class Obj_005A1690 {
+public:
+    void sub_005A1690(int code, Src_005A1690* s);
+    char pad0[0x44];
+    unsigned char m44;
+    char pad1[1];
+    unsigned char m46;
+    unsigned char m47;
+};
+
+void Obj_005A1690::sub_005A1690(int code, Src_005A1690* s) {
+    if (code == (unsigned short)0xd3) {
+        register unsigned f = s->m8;
+        m44 = (unsigned char)(f & 1);
+        m46 = (unsigned char)((f >> 1) & 1);
+        m47 = (unsigned char)((f >> 2) & 1);
+        if (((Q_005A1690*)((char*)this - 0x64))->sub_005A42F0(1, 1)) {
+            ((int (__cdecl*)(char*, const char*, int))DAT_0072f200)((char*)DAT_007fcbc8, (const char*)DAT_0074d7bc, (s->m8));
+            sub_00489B70(0x32, (int)DAT_007fcbc8, 0, 0);
+        }
+    }
 }
 
 // ============================================================================
