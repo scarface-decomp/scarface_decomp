@@ -70,6 +70,11 @@ the work that needs neither: **writing descriptions** (below).
   `/arch:SSE`, or `/TC` for a public C library). `keep` writes both into the file's `// verify:` line, and recording uses them.
 - `packet` prints `hint:` lines when the function's own instructions say how its source was written
   (an 8-byte-aligned local, double `sqrt()` next to SSE code); `docs/METHODOLOGY.md` section 5 explains them.
+- On PC, `packet` prints one more `hint:` line when the function has a C++ exception frame
+  (`reports/eh_frames_pc.json`, from `portal/tools/eh_frames.py`): the game's own record of the objects with
+  destructors the source holds, in the order they are built (a local, a member of `this`, memory from `new`
+  whose constructor may throw, a function-local `static`), whose destructor cleans each up, and the types its
+  `catch` clauses take. That is exact: a match builds the same things in the same order.
 - `packet` prints a `lead:` line when published research ties a function with no class of its own to one
   (`reports/class_hints_pc.json` for 10,512 PC functions with no class in their name yet; 7,036 from the
   project's own class map, `portal/tools/class_map.py`, read from the game's run-time type information,

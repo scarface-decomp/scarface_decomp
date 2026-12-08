@@ -392,6 +392,28 @@ def class_hint(b: str, va: int) -> str:
             f"{how.get(r[2], r[2])}. Check it against the code.")
 
 
+_EH_FRAMES = None
+
+
+def eh_lead(b: str, va: int) -> str:
+    """What reports/eh_frames_pc.json says about a PC function's C++ exception frame ("" for none): the objects
+    with destructors its source holds, in order. From the game's own frame records, so exact."""
+    global _EH_FRAMES
+    if b != "pc":
+        return ""
+    if _EH_FRAMES is None:
+        try:
+            _EH_FRAMES = json.loads((ROOT / "reports" / "eh_frames_pc.json").read_text(encoding="utf-8")).get("functions", {})
+        except (OSError, ValueError):
+            _EH_FRAMES = {}
+    e = _EH_FRAMES.get(f"0x{va:08X}")
+    if not e:
+        return ""
+    sys.path.insert(0, str(ROOT / "portal" / "tools"))
+    import eh_frames
+    return eh_frames.lead(e)
+
+
 _FIX_LEADS = None
 
 
@@ -508,6 +530,9 @@ def cmd_packet(args) -> int:
         print(f"name on record: {own['name']}  ({own.get('why', '')})")
     for hint in codegen_hints(b, tb):
         print("hint: " + hint)
+    frame = eh_lead(b, va)
+    if frame:
+        print("hint: " + frame)
     lead = class_hint(b, va)
     if lead:
         print("lead: " + lead)
