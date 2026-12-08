@@ -324,6 +324,15 @@ portal/               the portal itself and its tools (you don't need to open it
 
 Contributing: see [CONTRIBUTING.md](docs/CONTRIBUTING.md).
 
+## Using this in a mod
+
+Built a mod, a fix or a tool with this project's code, names or research? Please credit
+**Scarface Decomp** and link this repository, the way the project credits the modders and researchers it
+builds on ([CREDITS.md](docs/CREDITS.md)). The GPL already asks that code taken from here keeps its notices
+and its source stays open. And if you worked something out along the way (what a function does, a file
+format, a name), come share it in the [Discord](https://discord.gg/azvrtGBvau) or a pull request: every
+finding helps the next person.
+
 ## License and legal
 
 The code in this repository is licensed under the [GNU General Public License v3.0 or later](LICENSE),
