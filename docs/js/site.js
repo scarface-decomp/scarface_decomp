@@ -19,6 +19,9 @@
     }
     var raw = 'https://raw.githubusercontent.com/' + owner + '/' + repo + '/' + branch + '/';
     var sources = ['data/', raw + 'reports/'], site = ['', raw + 'docs/'];
+    // On the live site the data is read from GitHub only: Cloudflare's network can keep an old copy of a file the
+    // site no longer deploys for days, and a page reading that would show stale numbers.
+    if (!/^(localhost|127\.0\.0\.1|\[::1\]|)$/.test(location.hostname)) { sources = [raw + 'reports/']; site = [raw + 'docs/']; }
     var q = new URLSearchParams(location.search).get('data');
     if (host === 'localhost' && q) sources = site = [q.replace(/\/?$/, '/')];
     return { owner: owner, repo: repo, branch: branch, sources: sources, site: site, repoUrl: 'https://github.com/' + owner + '/' + repo };

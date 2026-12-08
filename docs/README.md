@@ -41,8 +41,10 @@ read it from the repository on `raw.githubusercontent.com`:
   `reconstructed_src/<version>/<subsystem>/<Class>.cpp`;
 * the written docs (`*.md`).
 
-Each page still tries a file beside it first (`data/` for the scoreboard), which is how the local tests and
-`python -m http.server` work, then the repository. So a push to `main`, including the portal's **Sync to
+On the live site the pages read these from GitHub only. Run locally (`localhost`, the tests,
+`python -m http.server`), a page tries a file beside it first (`data/` for the scoreboard), then the repository.
+The live site skips that first try on purpose: Cloudflare's network kept serving a week-old cached copy of files
+the site had stopped deploying (`data/progress.json`, `functions.json`), and a page reading those showed old numbers. So a push to `main`, including the portal's **Sync to
 GitHub**, shows on the site within minutes without a new deploy, and the deploy stays far below Cloudflare's
 limits (25 MiB per file, 20,000 files).
 
