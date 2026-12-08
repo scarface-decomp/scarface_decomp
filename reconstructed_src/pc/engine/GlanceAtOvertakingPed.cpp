@@ -1,8 +1,8 @@
 // ============================================================================
-// SCARFACE: THE WORLD IS YOURS — Retail PC Scarface.exe v1.00.2, engine/GlanceAtOvertakingPed.cpp (5 verified)
+// SCARFACE: THE WORLD IS YOURS — Retail PC Scarface.exe v1.00.2, engine/GlanceAtOvertakingPed.cpp (6 verified)
 // GENERATED from reports/verified_registry.json by portal/tools/registry_outputs.py. Do not edit.
-// PROGRESS: 5 of 9 functions matched (55.56%). NOT COMPLETE YET.
-// The 4 still to do are listed in their place in Original_Binary_Order_PC_1002.cpp as "// [TODO] address name (size)"
+// PROGRESS: 6 of 9 functions matched (66.67%). NOT COMPLETE YET.
+// The 3 still to do are listed in their place in Original_Binary_Order_PC_1002.cpp as "// [TODO] address name (size)"
 // lines, so you can see what is missing and where; matched ones are the C++ itself.
 // Every [VERIFIED] block compiled byte-for-byte with Microsoft (R) 32-bit C/C++ Optimizing Compiler Version 13.10.3052 for 80x86.
 // Blocks marked 'excerpt' are cut from the named source file and are built from that file;
@@ -97,6 +97,42 @@ public:
 float GlanceAtOvertakingPed::vfunc_08()
 {
     return DAT_0072FA34;
+}
+
+// ============================================================================
+// [VERIFIED] GlanceAtOvertakingPed::vfunc_03 (0x004F8F10, 32 B)
+// By: RRutherrfordd (Founder) | Flags: /O2 /Ot /Oy /G6 /Gd /GR /EHsc /Zp4
+// ============================================================================
+// bin: pc
+// va: 0x004F8F10
+// what: 
+// tool: the portal's starter code (no AI), picked by Claude Opus 5.5
+
+// GlanceAtOvertakingPed::vfunc_03 (PC 0x004F8F10, 32 bytes)
+// Starter code written from the disassembly. Names and types are guesses; rename and
+// retype them as you work it out. Calls and globals already use their real addresses.
+
+struct Field08
+{
+    void sub_00401200(int);
+};
+
+extern "C" int __cdecl sub_00401330(int, int);
+
+class GlanceAtOvertakingPed
+{
+public:
+    virtual void vfunc_00();
+    virtual void vfunc_01();
+    virtual void vfunc_02();
+    virtual void vfunc_03();
+    char m_pad04[0x4];
+    Field08 m_Field08; // +0x08
+};
+
+void GlanceAtOvertakingPed::vfunc_03()
+{
+    m_Field08.sub_00401200(sub_00401330(5000, 10000));
 }
 
 // ============================================================================

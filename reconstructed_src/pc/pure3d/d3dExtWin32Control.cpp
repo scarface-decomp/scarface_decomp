@@ -1,8 +1,8 @@
 // ============================================================================
-// SCARFACE: THE WORLD IS YOURS — Retail PC Scarface.exe v1.00.2, pure3d/d3dExtWin32Control.cpp (23 verified)
+// SCARFACE: THE WORLD IS YOURS — Retail PC Scarface.exe v1.00.2, pure3d/d3dExtWin32Control.cpp (27 verified)
 // GENERATED from reports/verified_registry.json by portal/tools/registry_outputs.py. Do not edit.
-// PROGRESS: 23 of 43 functions matched (53.49%). NOT COMPLETE YET.
-// The 20 still to do are listed in their place in Original_Binary_Order_PC_1002.cpp as "// [TODO] address name (size)"
+// PROGRESS: 27 of 43 functions matched (62.79%). NOT COMPLETE YET.
+// The 16 still to do are listed in their place in Original_Binary_Order_PC_1002.cpp as "// [TODO] address name (size)"
 // lines, so you can see what is missing and where; matched ones are the C++ itself.
 // Every [VERIFIED] block compiled byte-for-byte with Microsoft (R) 32-bit C/C++ Optimizing Compiler Version 13.10.3052 for 80x86.
 // Blocks marked 'excerpt' are cut from the named source file and are built from that file;
@@ -76,6 +76,116 @@ void d3dExtWin32Control::vfunc_05()
     DAT_00830A27 = false;
     DAT_00830A26 = false;
     DAT_00830A29 = false;
+}
+
+}
+
+// ============================================================================
+// [VERIFIED] pure3d::d3dExtWin32Control::vfunc_06 (0x0065DE80, 71 B)
+// By: RRutherrfordd (Founder) | Flags: /O2 /Ot /Oy /G7 /Gd /GR /EHsc /Zp4
+// ============================================================================
+// bin: pc
+// va: 0x0065DE80
+// what: 
+// tool: the portal's starter code (no AI), picked by Claude Opus 5.5
+
+// pure3d::d3dExtWin32Control::vfunc_06 (PC 0x0065DE80, 71 bytes)
+// Starter code written from the disassembly. Names and types are guesses; rename and
+// retype them as you work it out. Calls and globals already use their real addresses.
+
+struct Object
+{
+    virtual void vfunc_00();
+    virtual void vfunc_01();
+    virtual void vfunc_02();
+    virtual void vfunc_03();
+    virtual void vfunc_04();
+    virtual void vfunc_05();
+    virtual void vfunc_06();
+    virtual void vfunc_07();
+    virtual void vfunc_08();
+    virtual void vfunc_09();
+    virtual void vfunc_10();
+    virtual void vfunc_11();
+    virtual void vfunc_12();
+    virtual void vfunc_13();
+    virtual void vfunc_14();
+    virtual void vfunc_15();
+    virtual void vfunc_16();
+    virtual void vfunc_17();
+    virtual void vfunc_18();
+    virtual void vfunc_19();
+    virtual void vfunc_20();
+    virtual void vfunc_21();
+    virtual void vfunc_22();
+    virtual void vfunc_23();
+    virtual void vfunc_24();
+    virtual void vfunc_25();
+    virtual void vfunc_26();
+    virtual void vfunc_27();
+    virtual void vfunc_28();
+    virtual void vfunc_29();
+    virtual void vfunc_30();
+    virtual void vfunc_31();
+    virtual void vfunc_32();
+    virtual void vfunc_33();
+    virtual void vfunc_34();
+    virtual void vfunc_35();
+    virtual void vfunc_36();
+    virtual void vfunc_37();
+    virtual void vfunc_38();
+    virtual void vfunc_39();
+    virtual void vfunc_40();
+    virtual void vfunc_41();
+    virtual void vfunc_42();
+    virtual void vfunc_43();
+    virtual void vfunc_44();
+    virtual void vfunc_45();
+    virtual void vfunc_46();
+    virtual void vfunc_47();
+    virtual void vfunc_48();
+    virtual void vfunc_49();
+    virtual void vfunc_50();
+    virtual void vfunc_51();
+    virtual void vfunc_52();
+    virtual void vfunc_53();
+    virtual void vfunc_54();
+    virtual void vfunc_55();
+    virtual void vfunc_56();
+    virtual void __stdcall vfunc_57(int, int);
+};
+
+extern "C" bool DAT_00830A37;
+
+namespace pure3d {
+
+class d3dExtWin32Control
+{
+public:
+    virtual void vfunc_00();
+    virtual void vfunc_01();
+    virtual void vfunc_02();
+    virtual void vfunc_03();
+    virtual void vfunc_04();
+    virtual void vfunc_05();
+    virtual int vfunc_06();
+    char m_pad04[0xC];
+    int m_Field10; // +0x10
+};
+
+int d3dExtWin32Control::vfunc_06()
+{
+    int t1, t3;
+
+    t1 = *(int*)(m_Field10 + 536);
+    if (*(unsigned char*)(*(int*)(m_Field10 + 536) + 269) != 1) {
+        *(bool*)(t1 + 269) = true;
+        ((Object*)*(int*)(t1 + 4))->vfunc_57(22, 1);
+    }
+    DAT_00830A37 = true;
+    t3 = *(int*)(m_Field10 + 536);
+    *(bool*)(*(int*)(m_Field10 + 536) + 270) = true;
+    return t3;
 }
 
 }
@@ -298,6 +408,167 @@ void d3dExtWin32Control::vfunc_18()
     DAT_00830A25 = false;
     DAT_00830A27 = false;
     DAT_00830A26 = false;
+}
+
+}
+
+// ============================================================================
+// [VERIFIED] pure3d::d3dExtWin32Control::vfunc_19 (0x0065DFD0, 107 B)
+// By: RRutherrfordd (Founder) | Flags: /O2 /Ot /Oy /G7 /Gd /GR /EHsc /Zp4
+// ============================================================================
+// bin: pc
+// va: 0x0065DFD0
+// what: 
+// tool: the portal's starter code (no AI), picked by Claude Opus 5.5
+
+// pure3d::d3dExtWin32Control::vfunc_19 (PC 0x0065DFD0, 107 bytes)
+// Starter code written from the disassembly. Names and types are guesses; rename and
+// retype them as you work it out. Calls and globals already use their real addresses.
+
+struct Object
+{
+    virtual void vfunc_00();
+    virtual void vfunc_01();
+    virtual void vfunc_02();
+    virtual void vfunc_03();
+    virtual void vfunc_04();
+    virtual void vfunc_05();
+    virtual void vfunc_06();
+    virtual void vfunc_07();
+    virtual void vfunc_08();
+    virtual void vfunc_09();
+    virtual void vfunc_10();
+    virtual void vfunc_11();
+    virtual void vfunc_12();
+    virtual void vfunc_13();
+    virtual void vfunc_14();
+    virtual void vfunc_15();
+    virtual void vfunc_16();
+    virtual void vfunc_17();
+    virtual void vfunc_18();
+    virtual void vfunc_19();
+    virtual void vfunc_20();
+    virtual void vfunc_21();
+    virtual void vfunc_22();
+    virtual void vfunc_23();
+    virtual void vfunc_24();
+    virtual void vfunc_25();
+    virtual void vfunc_26();
+    virtual void vfunc_27();
+    virtual void vfunc_28();
+    virtual void vfunc_29();
+    virtual void vfunc_30();
+    virtual void vfunc_31();
+    virtual void vfunc_32();
+    virtual void vfunc_33();
+    virtual void vfunc_34();
+    virtual void vfunc_35();
+    virtual void vfunc_36();
+    virtual void vfunc_37();
+    virtual void vfunc_38();
+    virtual void vfunc_39();
+    virtual void vfunc_40();
+    virtual void vfunc_41();
+    virtual void vfunc_42();
+    virtual void vfunc_43();
+    virtual void vfunc_44();
+    virtual void vfunc_45();
+    virtual void vfunc_46();
+    virtual void vfunc_47();
+    virtual void vfunc_48();
+    virtual void vfunc_49();
+    virtual void vfunc_50();
+    virtual void vfunc_51();
+    virtual void vfunc_52();
+    virtual void vfunc_53();
+    virtual void vfunc_54();
+    virtual void vfunc_55();
+    virtual void vfunc_56();
+    virtual void vfunc_57();
+    virtual void vfunc_58();
+    virtual void vfunc_59();
+    virtual void vfunc_60();
+    virtual void vfunc_61();
+    virtual void vfunc_62();
+    virtual void vfunc_63();
+    virtual void vfunc_64();
+    virtual void vfunc_65();
+    virtual void vfunc_66();
+    virtual void vfunc_67();
+    virtual void vfunc_68();
+    virtual void vfunc_69();
+    virtual void vfunc_70();
+    virtual void vfunc_71();
+    virtual void vfunc_72();
+    virtual void vfunc_73();
+    virtual void vfunc_74();
+    virtual void vfunc_75();
+    virtual void vfunc_76();
+    virtual void vfunc_77();
+    virtual void vfunc_78();
+    virtual void vfunc_79();
+    virtual void vfunc_80();
+    virtual void vfunc_81();
+    virtual void vfunc_82();
+    virtual void vfunc_83();
+    virtual void vfunc_84();
+    virtual void vfunc_85();
+    virtual void vfunc_86();
+    virtual void __stdcall vfunc_87(int);
+    virtual void vfunc_88();
+    virtual void vfunc_89();
+    virtual void vfunc_90();
+    virtual int __stdcall vfunc_91(int, int);
+    virtual void __stdcall vfunc_92(int);
+};
+
+extern "C" void __cdecl sub_005E1BB0(int);
+
+namespace pure3d {
+
+class d3dExtWin32Control
+{
+public:
+    virtual void vfunc_00();
+    virtual void vfunc_01();
+    virtual void vfunc_02();
+    virtual void vfunc_03();
+    virtual void vfunc_04();
+    virtual void vfunc_05();
+    virtual void vfunc_06();
+    virtual void vfunc_07();
+    virtual void vfunc_08();
+    virtual void vfunc_09();
+    virtual void vfunc_10();
+    virtual void vfunc_11();
+    virtual void vfunc_12();
+    virtual void vfunc_13();
+    virtual void vfunc_14();
+    virtual void vfunc_15();
+    virtual void vfunc_16();
+    virtual void vfunc_17();
+    virtual void vfunc_18();
+    virtual void vfunc_19();
+    char m_pad04[0x8];
+    int m_Field0C; // +0x0C
+    int m_Field10; // +0x10
+};
+
+void d3dExtWin32Control::vfunc_19()
+{
+    int r_ebx, r_edi, t3;
+
+    vfunc_17();
+    r_edi = *(int*)(*(int*)(m_Field10 + 540) + 16);
+    ((Object*)r_edi)->vfunc_87(*(int*)(m_Field0C + 32));
+    r_ebx = m_Field0C + 20;
+    t3 = m_Field0C;
+    if (!*(int*)(m_Field0C + 20)) {
+        if (*(unsigned char*)(t3 + 40)) goto L_5B;
+        sub_005E1BB0(((Object*)*(int*)(*(int*)(*(int*)(t3 + 24) + 540) + 16))->vfunc_91(*(int*)(t3 + 36), r_ebx));
+    }
+L_5B:
+    ((Object*)r_edi)->vfunc_92(*(int*)r_ebx);
 }
 
 }
@@ -685,6 +956,156 @@ public:
 void Class_0065E900::sub_0065E900()
 {
     vfunc_10();
+}
+
+// ============================================================================
+// [VERIFIED] pure3d::d3dExtWin32Control::vfunc_48 (0x0065EB00, 87 B)
+// By: RRutherrfordd (Founder) | Flags: /O2 /Ot /Oy /G6 /Gd /GR /EHsc /Zp4
+// ============================================================================
+// bin: pc
+// va: 0x0065EB00
+// what: 
+// tool: the portal's starter code (no AI), picked by Claude Opus 5.5
+
+// pure3d::d3dExtWin32Control::vfunc_48 (PC 0x0065EB00, 87 bytes)
+// Starter code written from the disassembly. Names and types are guesses; rename and
+// retype them as you work it out. Calls and globals already use their real addresses.
+
+struct Field30
+{
+    virtual void vfunc_00();
+    virtual void vfunc_01();
+    virtual void __stdcall vfunc_02();
+};
+
+struct Field34
+{
+    virtual void vfunc_00();
+    virtual void vfunc_01();
+    virtual void __stdcall vfunc_02();
+};
+
+struct Object
+{
+    virtual void vfunc_00();
+    virtual void vfunc_01();
+    virtual void vfunc_02();
+    virtual void vfunc_03();
+    virtual void vfunc_04();
+    virtual void vfunc_05();
+    virtual void vfunc_06();
+    virtual void vfunc_07();
+    virtual void vfunc_08();
+    virtual void vfunc_09();
+    virtual void vfunc_10();
+    virtual void vfunc_11();
+    virtual void vfunc_12();
+    virtual void vfunc_13();
+    virtual void vfunc_14();
+    virtual void vfunc_15();
+    virtual void vfunc_16();
+    virtual void vfunc_17();
+    virtual void vfunc_18();
+    virtual void vfunc_19();
+    virtual void vfunc_20();
+    virtual void vfunc_21();
+    virtual void vfunc_22();
+    virtual void vfunc_23();
+    virtual void vfunc_24();
+    virtual void vfunc_25();
+    virtual void vfunc_26();
+    virtual void vfunc_27();
+    virtual void vfunc_28();
+    virtual void vfunc_29();
+    virtual void vfunc_30();
+    virtual void vfunc_31();
+    virtual void vfunc_32();
+    virtual void vfunc_33();
+    virtual void vfunc_34();
+    virtual void vfunc_35();
+    virtual void vfunc_36();
+    virtual int __stdcall vfunc_37(int, int);
+    virtual void vfunc_38();
+    virtual int __stdcall vfunc_39(int);
+};
+
+extern "C" void __cdecl sub_005E1BB0(int);
+
+namespace pure3d {
+
+class d3dExtWin32Control
+{
+public:
+    virtual void vfunc_00();
+    virtual void vfunc_01();
+    virtual void vfunc_02();
+    virtual void vfunc_03();
+    virtual void vfunc_04();
+    virtual void vfunc_05();
+    virtual void vfunc_06();
+    virtual void vfunc_07();
+    virtual void vfunc_08();
+    virtual void vfunc_09();
+    virtual void vfunc_10();
+    virtual void vfunc_11();
+    virtual void vfunc_12();
+    virtual void vfunc_13();
+    virtual void vfunc_14();
+    virtual void vfunc_15();
+    virtual void vfunc_16();
+    virtual void vfunc_17();
+    virtual void vfunc_18();
+    virtual void vfunc_19();
+    virtual void vfunc_20();
+    virtual void vfunc_21();
+    virtual void vfunc_22();
+    virtual void vfunc_23();
+    virtual void vfunc_24();
+    virtual void vfunc_25();
+    virtual void vfunc_26();
+    virtual void vfunc_27();
+    virtual void vfunc_28();
+    virtual void vfunc_29();
+    virtual void vfunc_30();
+    virtual void vfunc_31();
+    virtual void vfunc_32();
+    virtual void vfunc_33();
+    virtual void vfunc_34();
+    virtual void vfunc_35();
+    virtual void vfunc_36();
+    virtual void vfunc_37();
+    virtual void vfunc_38();
+    virtual void vfunc_39();
+    virtual void vfunc_40();
+    virtual void vfunc_41();
+    virtual void vfunc_42();
+    virtual void vfunc_43();
+    virtual void vfunc_44();
+    virtual void vfunc_45();
+    virtual void vfunc_46();
+    virtual void vfunc_47();
+    virtual void vfunc_48();
+    char m_pad04[0xC];
+    int m_Field10; // +0x10
+    char m_pad14[0x4];
+    bool m_Field18; // +0x18
+    char m_pad19[0x17];
+    Field30* m_Field30; // +0x30
+    Field34* m_Field34; // +0x34
+};
+
+void d3dExtWin32Control::vfunc_48()
+{
+    int t2;
+
+    t2 = *(int*)(*(int*)(m_Field10 + 540) + 16);
+    sub_005E1BB0(((Object*)*(int*)(*(int*)(m_Field10 + 540) + 16))->vfunc_37(0, (int)m_Field34));
+    sub_005E1BB0(((Object*)t2)->vfunc_39((int)m_Field30));
+    m_Field34->vfunc_02();
+    m_Field30->vfunc_02();
+    m_Field18 = false;
+}
+
 }
 
 // ============================================================================
@@ -1163,6 +1584,80 @@ public:
 void d3dExtXboxControl::vfunc_48(int a1)
 {
     DAT_00830A40 = true;
+}
+
+}
+
+// ============================================================================
+// [VERIFIED] pure3d::d3dExtWin32Control::vfunc_25 (0x0065ED10, 68 B)
+// By: RRutherrfordd (Founder) | Flags: /O2 /Ot /Oy /G6 /Gd /GR /EHsc /Zp4
+// ============================================================================
+// bin: pc
+// va: 0x0065ED10
+// what: 
+// tool: the portal's starter code (no AI), picked by Claude Opus 5.5
+
+// pure3d::d3dExtWin32Control::vfunc_25 (PC 0x0065ED10, 68 bytes)
+// Starter code written from the disassembly. Names and types are guesses; rename and
+// retype them as you work it out. Calls and globals already use their real addresses.
+
+struct Field10
+{
+    void sub_0064B220(int);
+};
+
+extern "C" bool DAT_007EC4B8;
+extern "C" bool DAT_00830A27;
+extern "C" bool DAT_00830A29;
+
+namespace pure3d {
+
+class d3dExtWin32Control
+{
+public:
+    virtual void vfunc_00();
+    virtual void vfunc_01();
+    virtual void vfunc_02();
+    virtual void vfunc_03();
+    virtual void vfunc_04();
+    virtual void vfunc_05();
+    virtual void vfunc_06();
+    virtual void vfunc_07();
+    virtual void vfunc_08();
+    virtual void vfunc_09();
+    virtual void vfunc_10();
+    virtual void vfunc_11();
+    virtual void vfunc_12();
+    virtual void vfunc_13();
+    virtual void vfunc_14();
+    virtual void vfunc_15();
+    virtual void vfunc_16();
+    virtual void vfunc_17();
+    virtual void vfunc_18();
+    virtual void vfunc_19();
+    virtual void vfunc_20();
+    virtual void vfunc_21();
+    virtual void vfunc_22();
+    virtual void vfunc_23();
+    virtual void vfunc_24();
+    virtual void vfunc_25();
+    void sub_0065E450(int, int);
+    void sub_0065EC50(int);
+    char m_pad04[0xC];
+    Field10* m_Field10; // +0x10
+};
+
+void d3dExtWin32Control::vfunc_25()
+{
+    int t1;
+
+    DAT_007EC4B8 = true;
+    DAT_00830A29 = true;
+    DAT_00830A27 = true;
+    t1 = *(int*)(*(int*)((int)m_Field10 + 540) + 16);
+    sub_0065EC50(*(int*)(*(int*)((int)m_Field10 + 540) + 16));
+    m_Field10->sub_0064B220(1);
+    sub_0065E450(t1, 0);
 }
 
 }

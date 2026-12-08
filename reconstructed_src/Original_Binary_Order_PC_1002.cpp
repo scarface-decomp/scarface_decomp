@@ -1,8 +1,8 @@
 // ============================================================================
 // SCARFACE: THE WORLD IS YOURS — Retail PC Scarface.exe v1.00.2, every function in address order
 // GENERATED from reports/verified_registry.json by portal/tools/registry_outputs.py. Do not edit.
-// PROGRESS: 15,240 of 23,797 functions matched (64.04%). NOT COMPLETE YET.
-// The 8,557 still to do are listed in their place below as "// [TODO] address name (size)"
+// PROGRESS: 15,385 of 23,797 functions matched (64.65%). NOT COMPLETE YET.
+// The 8,412 still to do are listed in their place below as "// [TODO] address name (size)"
 // lines, so you can see what is missing and where; matched ones are the C++ itself.
 // Every [VERIFIED] block compiled byte-for-byte with Microsoft (R) 32-bit C/C++ Optimizing Compiler Version 13.10.3052 for 80x86.
 // Blocks marked 'excerpt' are cut from the named source file and are built from that file;
@@ -1580,7 +1580,35 @@ int Class_00401FF0::sub_00401FF0()
     return 0;
 }
 
-// [TODO] 0x00402010 sub_00402010 (34 B)
+// ============================================================================
+// [VERIFIED] sub_00402010 (0x00402010, 34 B)
+// By: RRutherrfordd (Founder) | Flags: /O2 /Ot /Oy /G7 /Gd /GR /EHsc /Zp4
+// What it does: Says whether a value (1000 when there is no object at +0x178, otherwise what that object reports) has reached a global threshold.
+// ============================================================================
+// bin: pc
+// va: 0x00402010
+// what: Says whether a value (1000 when there is no object at +0x178, otherwise what that object reports) has reached a global threshold.
+// tool: Claude Opus 5.5
+// sub_00402010 (PC 0x00402010, 34 bytes)
+// Starter code written from the disassembly. Names and types are guesses; rename and
+// retype them as you work it out. Calls and globals already use their real addresses.
+struct Field178 { int sub_0040B1D0(); };
+extern "C" int DAT_007CF5B4;
+class Class_00402010
+{
+public:
+    bool sub_00402010();
+    char m_pad00[0x178];
+    Field178* m_Field178; // +0x178
+};
+bool Class_00402010::sub_00402010()
+{
+    int value = 1000;
+    if (m_Field178)
+        value = m_Field178->sub_0040B1D0();
+    return value >= DAT_007CF5B4;
+}
+
 // ============================================================================
 // [VERIFIED] sub_00402040 (0x00402040, 20 B)
 // By: RRutherrfordd (Founder) | Flags: /O2 /Ot /Oy /G6 /Gd /GR /EHsc /Zp4
@@ -7908,7 +7936,42 @@ L_16:
     return r_eax;
 }
 
-// [TODO] 0x0040F440 UpperBodyAnimStateCondition::vfunc_15 (31 B)
+// ============================================================================
+// [VERIFIED] UpperBodyAnimStateCondition::vfunc_15 (0x0040F440, 31 B)
+// By: RRutherrfordd (Founder) | Flags: /O2 /Ot /Oy /G6 /Gd /GR /EHsc /Zp4
+// What it does: Upper-body animation condition: asks the target's object at +0x0C about this condition's data, and says no when there is no target.
+// ============================================================================
+// bin: pc
+// va: 0x0040F440
+// what: Upper-body animation condition: asks the target's object at +0x0C about this condition's data, and says no when there is no target.
+// tool: Claude Opus 5.5
+// UpperBodyAnimStateCondition::vfunc_15 (PC 0x0040F440, 31 bytes)
+// Starter code written from the disassembly. Names and types are guesses; rename and
+// retype them as you work it out. Calls and globals already use their real addresses.
+struct Object { bool sub_00401F90(void*); };
+struct Target { char m_pad00[0x0C]; Object* m_Field0C; };
+class UpperBodyAnimStateCondition
+{
+public:
+    virtual void vfunc_00(); virtual void vfunc_01(); virtual void vfunc_02(); virtual void vfunc_03();
+    virtual void vfunc_04(); virtual void vfunc_05(); virtual void vfunc_06(); virtual void vfunc_07();
+    virtual void vfunc_08(); virtual void vfunc_09(); virtual void vfunc_10(); virtual void vfunc_11();
+    virtual void vfunc_12(); virtual void vfunc_13(); virtual void vfunc_14();
+    virtual bool vfunc_15(Target* a1, int a2);
+    char m_pad04[0x0C];
+    char m_Field10[4];
+};
+bool UpperBodyAnimStateCondition::vfunc_15(Target* a1, int a2)
+{
+    bool result = false;
+    if (a1) {
+        Object* o = a1->m_Field0C;
+        if (o)
+            result = o->sub_00401F90(m_Field10);
+    }
+    return result;
+}
+
 // ============================================================================
 // [VERIFIED] sub_0040F460 = AreFeetOnGround::AreFeetOnGround (0x0040F460, 18 B)
 // By: RRutherrfordd (Founder) | Flags: /O2 /Ot /Oy /G6 /Gd /GR /EHsc /Zp4
@@ -26128,7 +26191,60 @@ int ExitConditionTrack::vfunc_33()
     return DAT_007FD5B0;
 }
 
-// [TODO] 0x0041E050 ExitConditionTrack::vfunc_17 (47 B)
+// ============================================================================
+// [VERIFIED] ExitConditionTrack::vfunc_17 (0x0041E050, 47 B)
+// By: RRutherrfordd (Founder) | Flags: /O2 /Ot /Oy /G6 /Gd /GR /EHsc /Zp4
+// ============================================================================
+// bin: pc
+// va: 0x0041E050
+// what: 
+// tool: the portal's starter code (no AI), picked by Claude Opus 5.5
+
+// ExitConditionTrack::vfunc_17 (PC 0x0041E050, 47 bytes)
+// Starter code written from the disassembly. Names and types are guesses; rename and
+// retype them as you work it out. Calls and globals already use their real addresses.
+
+extern "C" float DAT_007495E8;
+
+class ExitConditionTrack
+{
+public:
+    virtual void vfunc_00();
+    virtual void vfunc_01();
+    virtual void vfunc_02();
+    virtual void vfunc_03();
+    virtual void vfunc_04();
+    virtual void vfunc_05();
+    virtual void vfunc_06();
+    virtual void vfunc_07();
+    virtual void vfunc_08();
+    virtual void vfunc_09();
+    virtual void vfunc_10();
+    virtual void vfunc_11();
+    virtual void vfunc_12();
+    virtual void vfunc_13();
+    virtual void vfunc_14();
+    virtual void vfunc_15();
+    virtual void vfunc_16();
+    virtual float vfunc_17();
+    char m_pad04[0x18];
+    float m_Field1C; // +0x1C
+    float m_Field20; // +0x20
+    char m_pad24[0x8];
+    float m_Field2C; // +0x2C
+};
+
+float ExitConditionTrack::vfunc_17()
+{
+    if (m_Field20 < m_Field1C) {
+        return DAT_007495E8;
+    }
+    if (m_Field2C > m_Field20) {
+        return m_Field2C - m_Field1C;
+    }
+    return m_Field20 - m_Field1C;
+}
+
 // [TODO] 0x0041E080 ExitConditionTrack::vfunc_20 (49 B)
 // ============================================================================
 // [VERIFIED] ExitConditionTrack::vfunc_03 (0x0041E0C0, 30 B)
@@ -26645,7 +26761,32 @@ L_16:
     return r_eax;
 }
 
-// [TODO] 0x0041E7F0 sub_0041E7F0 (13 B)
+// ============================================================================
+// [VERIFIED] sub_0041E7F0 (0x0041E7F0, 13 B)
+// By: RRutherrfordd (Founder) | Flags: /O2 /Ot /Oy /G6 /Gd /GR /EHsc /Zp4
+// ============================================================================
+// bin: pc
+// va: 0x0041E7F0
+// what: 
+// tool: the portal's starter code (no AI), picked by Claude Opus 5.5
+
+// sub_0041E7F0 (PC 0x0041E7F0, 13 bytes)
+// Starter code written from the disassembly. Names and types are guesses; rename and
+// retype them as you work it out. Calls and globals already use their real addresses.
+
+extern "C" int __cdecl sub_0041E8E0(int);
+
+class Class_0041E7F0
+{
+public:
+    int sub_0041E7F0();
+};
+
+int Class_0041E7F0::sub_0041E7F0()
+{
+    return sub_0041E8E0((int)this + 20);
+}
+
 // ============================================================================
 // [VERIFIED] sub_0041E800 (0x0041E800, 18 B)
 // By: RRutherrfordd (Founder) | Flags: /O2 /Ot /Oy /G6 /Gd /GR /EHsc /Zp4
@@ -28698,7 +28839,47 @@ void __cdecl sub_0041F410(void)
     ++DAT_007FD6AC;
 }
 
-// [TODO] 0x0041F570 sub_0041F570 (37 B)
+// ============================================================================
+// [VERIFIED] sub_0041F570 = TargetAnimationTrack::TargetAnimationTrack (0x0041F570, 37 B)
+// By: RRutherrfordd (Founder) | Flags: /O2 /Ot /Oy /G6 /Gd /GR /EHsc /Zp4
+// ============================================================================
+// bin: pc
+// va: 0x0041F570
+// what: 
+// tool: the portal's starter code (no AI), picked by Claude Opus 5.5
+
+// sub_0041F570 (PC 0x0041F570, 37 bytes)
+// Starter code written from the disassembly. Names and types are guesses; rename and
+// retype them as you work it out. Calls and globals already use their real addresses.
+
+extern "C" char DAT_007328BC[];
+extern "C" void __cdecl sub_00435D50(void);
+
+class Class_0041F570
+{
+public:
+    Class_0041F570* sub_0041F570();
+    int m_Field00; // +0x00
+    char m_pad04[0x10];
+    bool m_Field14; // +0x14
+    char m_pad15[0x3];
+    int m_Field18; // +0x18
+    bool m_Field1C; // +0x1C
+    char m_pad1D[0x3];
+    int m_Field20; // +0x20
+};
+
+Class_0041F570* Class_0041F570::sub_0041F570()
+{
+    sub_00435D50();
+    m_Field14 = false;
+    m_Field20 = 0;
+    m_Field00 = (int)DAT_007328BC;
+    m_Field18 = 0x3E4CCCCD;
+    m_Field1C = true;
+    return this;
+}
+
 // ============================================================================
 // [VERIFIED] AnimationTrack::vfunc_27 (0x0041F5A0, 4 B)
 // By: RRutherrfordd (Founder) | Flags: /O2 /Ot /Oy /G6 /Gd /GR /EHsc /Zp4
@@ -32140,7 +32321,45 @@ extern "C" bool __fastcall sub_00425EF0(char* value, int unused, int value2)
 
 // [TODO] 0x00425F30 sub_00425F30 (158 B)
 // [TODO] 0x00425FD0 sub_00425FD0 (79 B)
-// [TODO] 0x00426020 sub_00426020 (47 B)
+// ============================================================================
+// [VERIFIED] sub_00426020 (0x00426020, 47 B)
+// By: RRutherrfordd (Founder) | Flags: /O2 /Ot /Oy /G7 /Gd /GR /EHsc /Zp4
+// ============================================================================
+// bin: pc
+// va: 0x00426020
+// what: 
+// tool: Claude Opus 5.5
+// sub_00426020 (PC 0x00426020, 47 bytes)
+// Starter code written from the disassembly. Names and types are guesses; rename and
+// retype them as you work it out. Calls and globals already use their real addresses.
+struct Object { int sub_006C7580(short); };
+extern "C" int __cdecl sub_00421DA0(int);
+class Class_00426020
+{
+public:
+    int sub_00426020();
+    int m_Field00; // +0x00
+    char m_pad04[0x4];
+    short m_Field08; // +0x08
+};
+int Class_00426020::sub_00426020()
+{
+    int r_eax;
+    r_eax = m_Field00;
+    if (r_eax) {
+        r_eax = *(int*)(r_eax + 36);
+        r_eax = *(int*)r_eax;
+        r_eax = ((Object*)r_eax)->sub_006C7580(m_Field08);
+        r_eax = sub_00421DA0((unsigned char)((unsigned char)r_eax));
+        if (!r_eax) goto L_2B;
+        r_eax = *(int*)(r_eax + 40);
+        return r_eax;
+    }
+L_2B:
+    r_eax |= -1;
+    return r_eax;
+}
+
 // ============================================================================
 // [VERIFIED] sub_00426050 = LOSManager::LOSManagerFlowClient::~LOSManagerFlowClient (0x00426050, 11 B)
 // By: RRutherrfordd (Founder) | Flags: /O2 /Ot /Oy /G6 /Gd /GR /EHsc /Zp4
@@ -32331,7 +32550,50 @@ extern "C" Made* __cdecl sub_00426260(void)
 
 // [TODO] 0x00426290 LOSManager::LOSManagerFlowClient::vfunc_02 (740 B)
 // [TODO] 0x00426580 sub_00426580 (1400 B)
-// [TODO] 0x00426B00 sub_00426B00 (52 B)
+// ============================================================================
+// [VERIFIED] sub_00426B00 (0x00426B00, 52 B)
+// By: RRutherrfordd (Founder) | Flags: /O2 /Ot /Oy /G6 /Gd /GR /EHsc /Zp4
+// ============================================================================
+// bin: pc
+// va: 0x00426B00
+// what: 
+// tool: the portal's starter code (no AI), picked by Claude Opus 5.5
+
+// sub_00426B00 (PC 0x00426B00, 52 bytes)
+// Starter code written from the disassembly. Names and types are guesses; rename and
+// retype them as you work it out. Calls and globals already use their real addresses.
+
+class Class_00426B00
+{
+public:
+    Class_00426B00* sub_00426B00(int a1, int a2, int a3, bool a4);
+    int m_Field00; // +0x00
+    int m_Field04; // +0x04
+    int m_Field08; // +0x08
+    bool m_Field0C; // +0x0C
+};
+
+Class_00426B00* Class_00426B00::sub_00426B00(int a1, int a2, int a3, bool a4)
+{
+    int r_ecx;
+
+    r_ecx = (int)this;
+    r_ecx = a3;
+    m_Field00 = a3;
+    r_ecx = a2;
+    if (!a4) {
+        r_ecx = a1;
+    }
+    m_Field04 = r_ecx;
+    r_ecx = a1;
+    if (!a4) {
+        r_ecx = a2;
+    }
+    m_Field08 = r_ecx;
+    m_Field0C = a4;
+    return this;
+}
+
 // ============================================================================
 // [VERIFIED] sub_00426B40 (0x00426B40, 20 B)
 // By: RRutherrfordd (Founder) | Flags: /O2 /Ot /Oy /G7 /Gd /GR /EHsc /Zp4
@@ -33913,7 +34175,45 @@ bool __cdecl sub_0042CBD0(bool a1)
     return a1;
 }
 
-// [TODO] 0x0042CBE0 sub_0042CBE0 (63 B)
+// ============================================================================
+// [VERIFIED] sub_0042CBE0 (0x0042CBE0, 63 B)
+// By: RRutherrfordd (Founder) | Flags: /O2 /Ot /Oy /G7 /Gd /GR /EHsc /Zp4
+// ============================================================================
+// bin: pc
+// va: 0x0042CBE0
+// what: 
+// tool: the portal's starter code (no AI), picked by Claude Opus 5.5
+
+// sub_0042CBE0 (PC 0x0042CBE0, 63 bytes)
+// Starter code written from the disassembly. Names and types are guesses; rename and
+// retype them as you work it out. Calls and globals already use their real addresses.
+
+extern "C" int DAT_00806C34[];
+extern "C" char DAT_00806D24[];
+extern "C" int __cdecl sub_006DC190(int, int);
+
+int __cdecl sub_0042CBE0(int a1)
+{
+    int r_eax, r_ecx, r_edx;
+
+    r_eax = sub_006DC190(a1, 0);
+    r_edx = 0;
+    r_ecx = (int)DAT_00806C34;
+    do {
+        if (*(int*)(r_ecx + -4) == r_eax) {
+            if (*(int*)r_ecx) goto L_33;
+        }
+        r_ecx += 12;
+        r_edx += 1;
+    } while (r_ecx < (int)DAT_00806D24);
+    r_eax = a1;
+    return r_eax;
+L_33:
+    r_eax = r_edx + (r_edx * 2);
+    r_eax = DAT_00806C34[r_eax];
+    return r_eax;
+}
+
 // ============================================================================
 // [VERIFIED] sub_0042CC20 (0x0042CC20, 23 B)
 // By: dnb4ever | Flags: /O2 /Ot /Oy /G6 /Gd /GR /EHsc /Zp4
@@ -35510,7 +35810,41 @@ void Class_004306C0::sub_004306C0(int a1)
 }
 
 // [TODO] 0x004306F0 sub_004306F0 (69 B)
-// [TODO] 0x00430740 sub_00430740 (55 B)
+// ============================================================================
+// [VERIFIED] sub_00430740 (0x00430740, 55 B)
+// By: RRutherrfordd (Founder) | Flags: /O2 /Ot /Oy /G6 /Gd /GR /EHsc /Zp4
+// ============================================================================
+// bin: pc
+// va: 0x00430740
+// what: 
+// tool: the portal's starter code (no AI), picked by Claude Opus 5.5
+
+// sub_00430740 (PC 0x00430740, 55 bytes)
+// Starter code written from the disassembly. Names and types are guesses; rename and
+// retype them as you work it out. Calls and globals already use their real addresses.
+
+extern "C" int __cdecl sub_006DC390(int, int);
+
+class Class_00430740
+{
+public:
+    int sub_00430740(int a1, int a2, int a3);
+    void sub_006E8AB0(int, int);
+};
+
+int Class_00430740::sub_00430740(int a1, int a2, int a3)
+{
+    int r_esi;
+
+    r_esi = sub_006DC390(1, 12);
+    if (r_esi) {
+        *(int*)(r_esi + 8) = *(int*)a3;
+        sub_006E8AB0(a2, r_esi);
+    }
+    *(int*)a1 = r_esi;
+    return a1;
+}
+
 // [TODO] 0x00430780 sub_00430780 (266 B)
 // [TODO] 0x00430890 sub_00430890 (93 B)
 // ============================================================================
@@ -36544,7 +36878,37 @@ extern "C" int __cdecl sub_00431AA0(void)
 }
 
 // [TODO] 0x00431B00 sub_00431B00 (81 B)
-// [TODO] 0x00431B60 sub_00431B60 (28 B)
+// ============================================================================
+// [VERIFIED] sub_00431B60 = GameDatabase::~GameDatabase (0x00431B60, 28 B)
+// By: RRutherrfordd (Founder) | Flags: /O2 /Ot /Oy /G6 /Gd /GR /EHsc /Zp4
+// What it does: Sets the virtual table and constructs an array of 193 eight-byte entries with their constructor.
+// ============================================================================
+// bin: pc
+// va: 0x00431B60
+// what: Sets the virtual table and constructs an array of 193 eight-byte entries with their constructor.
+// tool: the portal's starter code (no AI), picked by Claude Opus 5.5
+
+// sub_00431B60 (PC 0x00431B60, 28 bytes)
+// Starter code written from the disassembly. Names and types are guesses; rename and
+// retype them as you work it out. Calls and globals already use their real addresses.
+
+extern "C" char DAT_00733AF8[];
+extern "C" char sub_00431220[];
+extern "C" void __stdcall sub_0070290D(int, int, int, int);
+
+class Class_00431B60
+{
+public:
+    void sub_00431B60();
+    int m_Field00; // +0x00
+};
+
+void Class_00431B60::sub_00431B60()
+{
+    m_Field00 = (int)DAT_00733AF8;
+    sub_0070290D((int)this + 4, 8, 193, (int)sub_00431220);
+}
+
 // ============================================================================
 // [VERIFIED] sub_00431B80 (0x00431B80, 3647 B)
 // By: RRutherrfordd (Founder) | Flags: /O2 /Ot /Oy /G6 /Gd /GR /EHsc /Zp4
@@ -38354,7 +38718,43 @@ extern "C" float __stdcall sub_004346E0(int a1)
     return sub_00434520(a1 + 100);
 }
 
-// [TODO] 0x00434700 sub_00434700 (37 B)
+// ============================================================================
+// [VERIFIED] sub_00434700 (0x00434700, 37 B)
+// By: RRutherrfordd (Founder) | Flags: /O2 /Ot /Oy /G6 /Gd /GR /EHsc /Zp4
+// ============================================================================
+// bin: pc
+// va: 0x00434700
+// what: 
+// tool: the portal's starter code (no AI), picked by Claude Opus 5.5
+
+// sub_00434700 (PC 0x00434700, 37 bytes)
+// Starter code written from the disassembly. Names and types are guesses; rename and
+// retype them as you work it out. Calls and globals already use their real addresses.
+
+class Class_00434700
+{
+public:
+    int sub_00434700(int a1, int a2);
+    int sub_00434580(int, int);
+};
+
+int Class_00434700::sub_00434700(int a1, int a2)
+{
+    int r_eax;
+
+    r_eax = a1;
+    if (!a1) {
+        r_eax = a2;
+        *(int*)(r_eax + 8) = 0;
+        *(int*)(r_eax + 4) = 0;
+        *(int*)r_eax = 0;
+        return r_eax;
+    }
+    r_eax += 100;
+    a1 = r_eax;
+    return sub_00434580(a1, a2);
+}
+
 // [TODO] 0x00434730 sub_00434730 (111 B)
 // ============================================================================
 // [VERIFIED] sub_004347A0 (0x004347A0, 77 B)
@@ -39363,7 +39763,77 @@ bool Class_00435050::sub_00435050()
     return false;
 }
 
-// [TODO] 0x004350A0 sub_004350A0 (74 B)
+// ============================================================================
+// [VERIFIED] sub_004350A0 (0x004350A0, 74 B)
+// By: RRutherrfordd (Founder) | Flags: /O2 /Ot /Oy /G7 /Gd /GR /EHsc /Zp4
+// ============================================================================
+// bin: pc
+// va: 0x004350A0
+// what: 
+// tool: the portal's starter code (no AI), picked by Claude Opus 5.5
+
+// sub_004350A0 (PC 0x004350A0, 74 bytes)
+// Starter code written from the disassembly. Names and types are guesses; rename and
+// retype them as you work it out. Calls and globals already use their real addresses.
+
+struct Field08
+{
+    virtual void vfunc_00();
+    virtual void vfunc_01();
+    virtual void vfunc_02();
+    virtual void vfunc_03();
+    virtual int vfunc_04();
+};
+
+struct Object
+{
+    virtual void vfunc_00();
+    virtual void vfunc_01();
+    virtual void vfunc_02();
+    virtual void vfunc_03();
+    virtual void vfunc_04();
+    virtual void vfunc_05();
+    virtual void vfunc_06();
+    virtual void vfunc_07();
+    virtual void vfunc_08();
+    virtual void vfunc_09();
+    virtual void vfunc_10();
+    virtual bool vfunc_11();
+    int sub_006450E0(int);
+};
+
+class Class_004350A0
+{
+public:
+    bool sub_004350A0();
+    char m_pad00[0x8];
+    Field08* m_Field08; // +0x08
+};
+
+bool Class_004350A0::sub_004350A0()
+{
+    int r_ebx, r_edi, r_esi, t3;
+
+    if (m_Field08) {
+        r_edi = m_Field08->vfunc_04();
+        if (!r_edi) goto L_3E;
+        r_ebx = *(int*)r_edi;
+        r_esi = 0;
+        if (r_ebx <= 0) goto L_3E;
+        do {
+            t3 = ((Object*)r_edi)->sub_006450E0(r_esi);
+            if (t3) {
+                if (((Object*)t3)->vfunc_11()) goto L_44;
+            }
+            r_esi += 1;
+        } while (r_esi < r_ebx);
+    }
+L_3E:
+    return false;
+L_44:
+    return true;
+}
+
 // [TODO] 0x004350F0 sub_004350F0 (158 B)
 // [TODO] 0x00435190 sub_00435190 (151 B)
 // [TODO] 0x00435230 sub_00435230 (114 B)
@@ -46438,7 +46908,42 @@ template <> int ConcreteClassRep<FEObject>::vfunc_01()
     return 0;
 }
 
-// [TODO] 0x0043A050 sub_0043A050 (43 B)
+// ============================================================================
+// [VERIFIED] sub_0043A050 = FEObject::FEObject (0x0043A050, 43 B)
+// By: RRutherrfordd (Founder) | Flags: /O2 /Ot /Oy /G6 /Gd /GR /EHsc /Zp4
+// What it does: Constructor: runs the base constructor with two values, sets the virtual table, clears a value and sets a flag.
+// ============================================================================
+// bin: pc
+// va: 0x0043A050
+// what: Constructor: runs the base constructor with two values, sets the virtual table, clears a value and sets a flag.
+// tool: the portal's starter code (no AI), picked by Claude Opus 5.5
+
+// sub_0043A050 (PC 0x0043A050, 43 bytes)
+// Starter code written from the disassembly. Names and types are guesses; rename and
+// retype them as you work it out. Calls and globals already use their real addresses.
+
+extern "C" char DAT_007355BC[];
+
+class Class_0043A050
+{
+public:
+    Class_0043A050* sub_0043A050(int a1, int a2);
+    void sub_00444D00(int, int);
+    int m_Field00; // +0x00
+    char m_pad04[0x1C];
+    int m_Field20; // +0x20
+    bool m_Field24; // +0x24
+};
+
+Class_0043A050* Class_0043A050::sub_0043A050(int a1, int a2)
+{
+    sub_00444D00(a1, a2);
+    m_Field00 = (int)DAT_007355BC;
+    m_Field20 = 0;
+    m_Field24 = true;
+    return this;
+}
+
 // ============================================================================
 // [VERIFIED] sub_0043A080 = ConcreteClassRep<FEGroupObject>::ConcreteClassRep (0x0043A080, 115 B)
 // By: RRutherrfordd (Founder) | Flags: /O2 /Ot /Oy /G6 /Gd /GR /EHsc /Zp4
@@ -63328,7 +63833,42 @@ template <> int ConcreteClassRep<Template>::vfunc_01()
     return 0;
 }
 
-// [TODO] 0x00447EC0 sub_00447EC0 (42 B)
+// ============================================================================
+// [VERIFIED] sub_00447EC0 = Template::Template (0x00447EC0, 42 B)
+// By: RRutherrfordd (Founder) | Flags: /O2 /Ot /Oy /G6 /Gd /GR /EHsc /Zp4
+// What it does: Constructor: runs the base constructor with two values, sets the virtual table, sets a 16-bit id to 0xFFFF and clears a flag.
+// ============================================================================
+// bin: pc
+// va: 0x00447EC0
+// what: Constructor: runs the base constructor with two values, sets the virtual table, sets a 16-bit id to 0xFFFF and clears a flag.
+// tool: the portal's starter code (no AI), picked by Claude Opus 5.5
+
+// sub_00447EC0 (PC 0x00447EC0, 42 bytes)
+// Starter code written from the disassembly. Names and types are guesses; rename and
+// retype them as you work it out. Calls and globals already use their real addresses.
+
+extern "C" char DAT_0073716C[];
+
+class Class_00447EC0
+{
+public:
+    Class_00447EC0* sub_00447EC0(int a1, int a2);
+    void sub_00444D00(int, int);
+    int m_Field00; // +0x00
+    char m_pad04[0x1C];
+    unsigned short m_Field20; // +0x20
+    bool m_Field22; // +0x22
+};
+
+Class_00447EC0* Class_00447EC0::sub_00447EC0(int a1, int a2)
+{
+    sub_00444D00(a1, a2);
+    m_Field00 = (int)DAT_0073716C;
+    m_Field20 = 65535;
+    m_Field22 = false;
+    return this;
+}
+
 // ============================================================================
 // [VERIFIED] Template::vfunc_00 (0x00447EF0, 6 B)
 // By: RRutherrfordd (Founder) | Flags: /O2 /Ot /Oy /G6 /Gd /GR /EHsc /Zp4
@@ -65442,7 +65982,50 @@ NavMesh* NavMesh::vfunc_03(int a1)
 // [TODO] 0x0044B020 sub_0044B020 (216 B)
 // [TODO] 0x0044B100 sub_0044B100 (307 B)
 // [TODO] 0x0044B240 sub_0044B240 (281 B)
-// [TODO] 0x0044B360 sub_0044B360 (55 B)
+// ============================================================================
+// [VERIFIED] sub_0044B360 (0x0044B360, 55 B)
+// By: RRutherrfordd (Founder) | Flags: /O2 /Ot /Oy /G6 /Gd /GR /EHsc /Zp4
+// ============================================================================
+// bin: pc
+// va: 0x0044B360
+// what: 
+// tool: the portal's starter code (no AI), picked by Claude Opus 5.5
+
+// sub_0044B360 (PC 0x0044B360, 55 bytes)
+// Starter code written from the disassembly. Names and types are guesses; rename and
+// retype them as you work it out. Calls and globals already use their real addresses.
+
+struct Field0C
+{
+    virtual void vfunc_00();
+    virtual void vfunc_01();
+    virtual void vfunc_02();
+    virtual void vfunc_03();
+    virtual int vfunc_04(int);
+};
+
+class Class_0044B360
+{
+public:
+    int sub_0044B360(int a1, int a2, int a3);
+    void sub_006E8AB0(int, int);
+    char m_pad00[0xC];
+    Field0C* m_Field0C; // +0x0C
+};
+
+int Class_0044B360::sub_0044B360(int a1, int a2, int a3)
+{
+    int r_esi;
+
+    r_esi = m_Field0C->vfunc_04(12);
+    if (r_esi) {
+        *(unsigned short*)(r_esi + 8) = *(unsigned short*)a3;
+        sub_006E8AB0(a2, r_esi);
+    }
+    *(int*)a1 = r_esi;
+    return a1;
+}
+
 // [TODO] 0x0044B3A0 sub_0044B3A0 (691 B)
 // [TODO] 0x0044B660 sub_0044B660 (182 B)
 // [TODO] 0x0044B720 sub_0044B720 (369 B)
@@ -72573,7 +73156,39 @@ L_21:
     return r_eax;
 }
 
-// [TODO] 0x004622F0 sub_004622F0 (70 B)
+// ============================================================================
+// [VERIFIED] sub_004622F0 (0x004622F0, 70 B)
+// By: RRutherrfordd (Founder) | Flags: /O2 /Ot /Oy /G6 /Gd /GR /EHsc /Zp4
+// ============================================================================
+// bin: pc
+// va: 0x004622F0
+// what: 
+// tool: the portal's starter code (no AI), picked by Claude Opus 5.5
+
+// sub_004622F0 (PC 0x004622F0, 70 bytes)
+// Starter code written from the disassembly. Names and types are guesses; rename and
+// retype them as you work it out. Calls and globals already use their real addresses.
+
+extern "C" float DAT_00763FFC;
+
+bool __cdecl sub_004622F0(int a1)
+{
+    int r_ecx;
+
+    if (a1) {
+        r_ecx = *(int*)(a1 + 4);
+        if (!r_ecx) goto L_43;
+        if (*(int*)(r_ecx + 100) != *(int*)(a1 + 8)) goto L_43;
+        if (*(unsigned char*)(r_ecx + 128) & 4) {
+            if (*(float*)(r_ecx + 108) >= DAT_00763FFC) goto L_43;
+        }
+        if (*(float*)(r_ecx + 112) >= DAT_00763FFC) goto L_43;
+        return false;
+    }
+L_43:
+    return true;
+}
+
 // ============================================================================
 // [VERIFIED] sub_00462340 (0x00462340, 48 B)
 // By: RRutherrfordd (Founder) | Flags: /O2 /Ot /Oy /G7 /Gd /GR /EHsc /Zp4
@@ -79604,7 +80219,64 @@ bool __cdecl sub_00471560(bool a1)
     return a1;
 }
 
-// [TODO] 0x00471570 renderer::WorldGeoRenderable::vfunc_08 (67 B)
+// ============================================================================
+// [VERIFIED] renderer::WorldGeoRenderable::vfunc_08 (0x00471570, 67 B)
+// By: RRutherrfordd (Founder) | Flags: /O2 /Ot /Oy /G7 /Gd /GR /EHsc /Zp4
+// ============================================================================
+// bin: pc
+// va: 0x00471570
+// what: 
+// tool: the portal's starter code (no AI), picked by Claude Opus 5.5
+
+// renderer::WorldGeoRenderable::vfunc_08 (PC 0x00471570, 67 bytes)
+// Starter code written from the disassembly. Names and types are guesses; rename and
+// retype them as you work it out. Calls and globals already use their real addresses.
+
+struct Object
+{
+    void sub_00458EC0(int);
+};
+
+extern "C" void __stdcall sub_00473C20(int);
+
+namespace renderer {
+
+class WorldGeoRenderable
+{
+public:
+    virtual void vfunc_00();
+    virtual void vfunc_01();
+    virtual void vfunc_02();
+    virtual void vfunc_03();
+    virtual void vfunc_04();
+    virtual void vfunc_05();
+    virtual void vfunc_06();
+    virtual void vfunc_07();
+    virtual void vfunc_08(int a1);
+    char m_pad04[0x90];
+    int m_Field94; // +0x94
+    char m_pad98[0x4];
+    int m_Field9C; // +0x9C
+};
+
+void WorldGeoRenderable::vfunc_08(int a1)
+{
+    int r_ebx, r_edi;
+
+    sub_00473C20(a1);
+    r_edi = 0;
+    if (m_Field9C > 0) {
+        r_ebx = 0;
+        do {
+            ((Object*)m_Field94 + r_ebx)->sub_00458EC0(a1);
+            r_edi += 1;
+            r_ebx += 32;
+        } while (r_edi < m_Field9C);
+    }
+}
+
+}
+
 // [TODO] 0x004715C0 renderer::DisplayListPrimitive::vfunc_03 (84 B)
 // ============================================================================
 // [VERIFIED] renderer::PropRenderable::vfunc_03 (0x00471620, 30 B)
@@ -80398,7 +81070,51 @@ extern "C" void __fastcall sub_004740C0(void* self, int unused, int a1) {
 // [TODO] 0x004740F0 renderer::DecalRenderable::vfunc_10 (1352 B)
 // [TODO] 0x00474640 sub_00474640 (52 B)
 // [TODO] 0x00474680 sub_00474680 (49 B)
-// [TODO] 0x004746C0 sub_004746C0 (47 B)
+// ============================================================================
+// [VERIFIED] sub_004746C0 (0x004746C0, 47 B)
+// By: RRutherrfordd (Founder) | Flags: /O2 /Ot /Oy /G6 /Gd /GR /EHsc /Zp4
+// ============================================================================
+// bin: pc
+// va: 0x004746C0
+// what: 
+// tool: the portal's starter code (no AI), picked by Claude Opus 5.5
+
+// sub_004746C0 (PC 0x004746C0, 47 bytes)
+// Starter code written from the disassembly. Names and types are guesses; rename and
+// retype them as you work it out. Calls and globals already use their real addresses.
+
+struct Object
+{
+    void sub_00473B60();
+};
+
+extern "C" void __cdecl sub_0043CE70(int);
+
+class Class_004746C0
+{
+public:
+    void sub_004746C0();
+    int m_Field00; // +0x00
+    int m_Field04; // +0x04
+};
+
+void Class_004746C0::sub_004746C0()
+{
+    int r_edi, r_esi;
+
+    r_esi = m_Field00;
+    if (r_esi) {
+        r_edi = m_Field04;
+        if (r_esi != r_edi) {
+            do {
+                ((Object*)r_esi)->sub_00473B60();
+                r_esi += 48;
+            } while (r_esi != r_edi);
+        }
+        sub_0043CE70(m_Field00);
+    }
+}
+
 // [TODO] 0x004746F0 sub_004746F0 (155 B)
 // [TODO] 0x00474790 sub_00474790 (94 B)
 // [TODO] 0x004747F0 sub_004747F0 (308 B)
@@ -81394,7 +82110,48 @@ Class_00477340* Class_00477340::sub_00477340()
     return this;
 }
 
-// [TODO] 0x00477390 sub_00477390 (72 B)
+// ============================================================================
+// [VERIFIED] sub_00477390 (0x00477390, 72 B)
+// By: RRutherrfordd (Founder) | Flags: /O2 /Ot /Oy /G7 /Gd /GR /EHsc /Zp4
+// ============================================================================
+// bin: pc
+// va: 0x00477390
+// what: 
+// tool: the portal's starter code (no AI), picked by Claude Opus 5.5
+
+// sub_00477390 (PC 0x00477390, 72 bytes)
+// Starter code written from the disassembly. Names and types are guesses; rename and
+// retype them as you work it out. Calls and globals already use their real addresses.
+
+struct Object
+{
+    int sub_00477340();
+};
+
+extern "C" char DAT_008113F8[];
+extern "C" unsigned char DAT_008114E8;
+extern "C" int __cdecl sub_0043CE20(int, int);
+
+void __cdecl sub_00477390(void)
+{
+    int r_eax, r_esi;
+
+    if (!DAT_008114E8) {
+        r_esi = 0;
+        do {
+            r_eax = sub_0043CE20(1668, 8);
+            if (r_eax) {
+                r_eax = ((Object*)r_eax)->sub_00477340();
+            } else {
+                r_eax = 0;
+            }
+            *(int*)(((int)DAT_008113F8) + r_esi) = r_eax;
+            r_esi += 4;
+        } while ((unsigned int)r_esi < (unsigned int)192);
+        DAT_008114E8 = 1;
+    }
+}
+
 // ============================================================================
 // [VERIFIED] renderer::DecalContainer::vfunc_10 (0x004773E0, 13 B)
 // By: RRutherrfordd (Founder) | Flags: /O2 /Ot /Oy /G6 /Gd /GR /EHsc /Zp4
@@ -84461,7 +85218,38 @@ Class_0047C630* Class_0047C630::sub_0047C630()
     return this;
 }
 
-// [TODO] 0x0047C650 sub_0047C650 (44 B)
+// ============================================================================
+// [VERIFIED] sub_0047C650 (0x0047C650, 44 B)
+// By: RRutherrfordd (Founder) | Flags: /O2 /Ot /Oy /G7 /Gd /GR /EHsc /Zp4
+// What it does: Rounds a number up to the next power of two (a power of two comes back as it is).
+// ============================================================================
+// bin: pc
+// va: 0x0047C650
+// what: Rounds a number up to the next power of two (a power of two comes back as it is).
+// tool: Claude Opus 5.5
+// sub_0047C650 (PC 0x0047C650, 44 bytes)
+// Starter code written from the disassembly. Names and types are guesses; rename and
+// retype them as you work it out. Calls and globals already use their real addresses.
+unsigned int __stdcall sub_0047C650(unsigned int a1)
+{
+    unsigned int bit = 0x80000000;
+    unsigned int i = 0;
+    do {
+        if (a1 & bit)
+            goto found;
+        i += 1;
+        bit >>= 1;
+    } while (i < 32);
+    bit = a1;
+done:
+    return bit;
+found:
+    if (a1 == bit)
+        goto done;
+    bit += bit;
+    return bit;
+}
+
 // ============================================================================
 // [VERIFIED] sub_0047C680 (0x0047C680, 14 B)
 // By: RRutherrfordd (Founder) | Flags: /O2 /Ot /Oy /G6 /Gd /GR /EHsc /Zp4
@@ -90275,7 +91063,64 @@ int Class_00483680::sub_00483680(int a1)
 
 // [TODO] 0x004836A0 sub_004836A0 (111 B)
 // [TODO] 0x00483710 sub_00483710 (139 B)
-// [TODO] 0x004837A0 sub_004837A0 (69 B)
+// ============================================================================
+// [VERIFIED] sub_004837A0 (0x004837A0, 69 B)
+// By: RRutherrfordd (Founder) | Flags: /O2 /Ot /Oy /G7 /Gd /GR /EHsc /Zp4
+// ============================================================================
+// bin: pc
+// va: 0x004837A0
+// what: 
+// tool: the portal's starter code (no AI), picked by Claude Opus 5.5
+
+// sub_004837A0 (PC 0x004837A0, 69 bytes)
+// Starter code written from the disassembly. Names and types are guesses; rename and
+// retype them as you work it out. Calls and globals already use their real addresses.
+
+struct Object
+{
+    virtual void vfunc_00();
+    virtual void vfunc_01();
+    virtual void vfunc_02();
+    virtual void vfunc_03();
+    virtual void vfunc_04();
+    virtual void vfunc_05();
+    virtual void vfunc_06();
+    virtual void vfunc_07();
+    virtual void vfunc_08();
+    virtual void vfunc_09();
+    virtual void vfunc_10();
+    virtual void vfunc_11();
+    virtual void vfunc_12();
+    virtual void vfunc_13();
+    virtual void vfunc_14();
+    virtual void vfunc_15();
+    virtual void vfunc_16();
+    virtual void vfunc_17();
+    virtual void vfunc_18();
+    virtual void vfunc_19();
+    virtual void vfunc_20();
+    virtual void vfunc_21();
+    virtual bool vfunc_22();
+    virtual void vfunc_23();
+    virtual int vfunc_24();
+};
+
+class Class_004837A0
+{
+public:
+    void sub_004837A0(int a1);
+    char m_pad00[0x8];
+    int m_Field08; // +0x08
+};
+
+void Class_004837A0::sub_004837A0(int a1)
+{
+    if (((Object*)*(int*)((((a1 * 8) - a1) << 4) + m_Field08))->vfunc_22()) {
+        *(int*)(m_Field08 + (((a1 * 8) - a1) << 4) + 96) = 11;
+        *(int*)(m_Field08 + (((a1 * 8) - a1) << 4) + 100) = ((Object*)*(int*)((((a1 * 8) - a1) << 4) + m_Field08))->vfunc_24();
+    }
+}
+
 // [TODO] 0x004837F0 sub_004837F0 (394 B)
 // [TODO] 0x00483980 sub_00483980 (345 B)
 // [TODO] 0x00483AE0 sub_00483AE0 (151 B)
@@ -93589,8 +94434,69 @@ template <> void ConcreteClassRep<SaveGameController>::vfunc_02()
     DAT_00811E64 = 7;
 }
 
-// [TODO] 0x00487ED0 sub_00487ED0 (36 B)
-// [TODO] 0x00487F00 sub_00487F00 (60 B)
+// ============================================================================
+// [VERIFIED] sub_00487ED0 (0x00487ED0, 36 B)
+// By: RRutherrfordd (Founder) | Flags: /O2 /Ot /Oy /G6 /Gd /GR /EHsc /Zp4
+// ============================================================================
+// bin: pc
+// va: 0x00487ED0
+// what: 
+// tool: Claude Opus 5.5
+// sub_00487ED0 (PC 0x00487ED0, 36 bytes)
+// Starter code written from the disassembly. Names and types are guesses; rename and
+// retype them as you work it out. Calls and globals already use their real addresses.
+extern "C" void __cdecl sub_004919B0(int, int);
+extern "C" int __cdecl sub_004920B0(int, int);
+int __cdecl sub_00487ED0(int a1, int a2)
+{
+    int t1;
+    t1 = sub_004920B0(a1, 0);
+    sub_004919B0(a1, t1 + a2);
+    return t1 + a2;
+}
+
+// ============================================================================
+// [VERIFIED] sub_00487F00 (0x00487F00, 60 B)
+// By: RRutherrfordd (Founder) | Flags: /O2 /Ot /Oy /G7 /Gd /GR /EHsc /Zp4
+// ============================================================================
+// bin: pc
+// va: 0x00487F00
+// what: 
+// tool: the portal's starter code (no AI), picked by Claude Opus 5.5
+
+// sub_00487F00 (PC 0x00487F00, 60 bytes)
+// Starter code written from the disassembly. Names and types are guesses; rename and
+// retype them as you work it out. Calls and globals already use their real addresses.
+
+extern "C" char DAT_007399C8[];
+extern "C" void __cdecl sub_0043CE70(int);
+
+class Class_00487F00
+{
+public:
+    void sub_00487F00();
+    int m_Field00; // +0x00
+    int m_Field04; // +0x04
+};
+
+void Class_00487F00::sub_00487F00()
+{
+    int r_esi, t1;
+
+    m_Field00 = (int)DAT_007399C8;
+    if (m_Field04) {
+        r_esi = 0;
+        do {
+            t1 = *(int*)(r_esi + m_Field04);
+            if (*(int*)(r_esi + m_Field04)) {
+                sub_0043CE70(t1);
+            }
+            r_esi += 4;
+        } while (r_esi < 32);
+        sub_0043CE70(m_Field04);
+    }
+}
+
 // ============================================================================
 // [VERIFIED] sub_00487F40 (0x00487F40, 83 B)
 // By: RRutherrfordd (Founder) | Flags: /O2 /Ot /Oy /G6 /Gd /GR /EHsc /Zp4
@@ -97406,7 +98312,38 @@ int __cdecl sub_00490E20(int a1, int a2)
     return (int)t1;
 }
 
-// [TODO] 0x00490E50 sub_00490E50 (43 B)
+// ============================================================================
+// [VERIFIED] sub_00490E50 (0x00490E50, 43 B)
+// By: RRutherrfordd (Founder) | Flags: /O2 /Ot /Oy /G6 /Gd /GR /EHsc /Zp4
+// ============================================================================
+// bin: pc
+// va: 0x00490E50
+// what: 
+// tool: the portal's starter code (no AI), picked by Claude Opus 5.5
+
+// sub_00490E50 (PC 0x00490E50, 43 bytes)
+// Starter code written from the disassembly. Names and types are guesses; rename and
+// retype them as you work it out. Calls and globals already use their real addresses.
+
+struct Object
+{
+    int sub_00496880(int);
+};
+
+extern "C" int DAT_00815184;
+extern "C" void __cdecl sub_00490820(int);
+
+int __cdecl sub_00490E50(int a1, int a2)
+{
+    int t1;
+
+    t1 = ((Object*)DAT_00815184)->sub_00496880(24);
+    sub_00490820(t1);
+    *(int*)(t1 + 16) = a1;
+    *(int*)(t1 + 20) = a2;
+    return t1;
+}
+
 // ============================================================================
 // [VERIFIED] sub_00490E80 (0x00490E80, 50 B)
 // By: dnb4ever | Flags: /O2 /Ot /Oy /G6 /Gd /GR /EHsc /Zp4
@@ -99676,7 +100613,53 @@ void __cdecl sub_00493F50(void)
 }
 
 // [TODO] 0x00493F80 sub_00493F80 (304 B)
-// [TODO] 0x004940B0 sub_004940B0 (61 B)
+// ============================================================================
+// [VERIFIED] sub_004940B0 (0x004940B0, 61 B)
+// By: RRutherrfordd (Founder) | Flags: /O2 /Ot /Oy /G7 /Gd /GR /EHsc /Zp4
+// ============================================================================
+// bin: pc
+// va: 0x004940B0
+// what: 
+// tool: the portal's starter code (no AI), picked by Claude Opus 5.5
+
+// sub_004940B0 (PC 0x004940B0, 61 bytes)
+// Starter code written from the disassembly. Names and types are guesses; rename and
+// retype them as you work it out. Calls and globals already use their real addresses.
+
+struct Object
+{
+    void sub_00493D50();
+};
+
+class Class_004940B0
+{
+public:
+    void sub_004940B0();
+};
+
+void Class_004940B0::sub_004940B0()
+{
+    int r_ebp, r_ebx, r_edi, r_esi;
+
+    r_edi = (int)this;
+    r_ebx = 0;
+    if (*(int*)r_edi > 0) {
+        r_ebp = 0;
+        do {
+            r_esi = *(int*)(r_edi + 264);
+            r_esi += r_ebp;
+            if (r_esi) {
+                do {
+                    ((Object*)r_esi)->sub_00493D50();
+                    r_esi = *(int*)(r_esi + 8);
+                } while (r_esi);
+            }
+            r_ebx += 1;
+            r_ebp += 16;
+        } while (r_ebx < *(int*)r_edi);
+    }
+}
+
 // [TODO] 0x004940F0 sub_004940F0 (103 B)
 // [TODO] 0x00494160 sub_00494160 (154 B)
 // ============================================================================
@@ -100047,7 +101030,45 @@ extern "C" Item *__fastcall sub_00494740(Item *head, int unused, int key) {
     return result;
 }
 
-// [TODO] 0x00494790 sub_00494790 (59 B)
+// ============================================================================
+// [VERIFIED] sub_00494790 (0x00494790, 59 B)
+// By: RRutherrfordd (Founder) | Flags: /O2 /Ot /Oy /G7 /Gd /GR /EHsc /Zp4
+// ============================================================================
+// bin: pc
+// va: 0x00494790
+// what: 
+// tool: the portal's starter code (no AI), picked by Claude Opus 5.5
+
+// sub_00494790 (PC 0x00494790, 59 bytes)
+// Starter code written from the disassembly. Names and types are guesses; rename and
+// retype them as you work it out. Calls and globals already use their real addresses.
+
+extern "C" int DAT_00816F34;
+
+void __cdecl sub_00494790(void)
+{
+    int r_eax, r_ecx, r_edi, r_edx, r_esi;
+
+    r_edi = 0;
+    r_esi = DAT_00816F34;
+    r_edx = 0;
+    do {
+        r_ecx = *(int*)(r_esi + (r_edx * 4));
+        if (r_ecx) {
+            do {
+                r_eax = *(int*)(r_ecx + 24);
+                if (r_eax) {
+                    do {
+                        r_eax = *(int*)(r_eax + 16);
+                    } while (r_eax);
+                }
+                r_ecx = *(int*)(r_ecx + 8);
+            } while (r_ecx);
+        }
+        r_edx += 1;
+    } while ((unsigned int)r_edx < (unsigned int)512);
+}
+
 // ============================================================================
 // [VERIFIED] sub_004947D0 = Script::DumpNamespaces (0x004947D0, 5 B)
 // By: RRutherrfordd (Founder) | Flags: /O2 /Ot /Oy /G6 /Gd /GR /EHsc /Zp4
@@ -107238,7 +108259,58 @@ bool Class_004A5C50::sub_004A5C50()
     return false;
 }
 
-// [TODO] 0x004A5C70 sub_004A5C70 (66 B)
+// ============================================================================
+// [VERIFIED] sub_004A5C70 (0x004A5C70, 66 B)
+// By: RRutherrfordd (Founder) | Flags: /O2 /Ot /Oy /G7 /Gd /GR /EHsc /Zp4
+// ============================================================================
+// bin: pc
+// va: 0x004A5C70
+// what: 
+// tool: the portal's starter code (no AI), picked by Claude Opus 5.5
+
+// sub_004A5C70 (PC 0x004A5C70, 66 bytes)
+// Starter code written from the disassembly. Names and types are guesses; rename and
+// retype them as you work it out. Calls and globals already use their real addresses.
+
+struct Object
+{
+    void sub_004A6FD0(int);
+    void sub_006F2C40(int);
+};
+
+extern "C" Object DAT_0081CD8C;
+extern "C" int DAT_0081CDAC;
+extern "C" void __cdecl sub_0049AE20(int, int);
+
+class Class_004A5C70
+{
+public:
+    void sub_004A5C70();
+    char m_pad00[0x44];
+    int m_Field44; // +0x44
+    char m_pad48[0x4];
+    int m_Field4C; // +0x4C
+    int m_Field50; // +0x50
+    char m_pad54[0x14];
+    int m_Field68; // +0x68
+};
+
+void Class_004A5C70::sub_004A5C70()
+{
+    int t1;
+
+    t1 = m_Field68;
+    if (m_Field68) {
+        sub_0049AE20(t1, 100);
+        m_Field50 &= -16;
+        m_Field68 = 0;
+    }
+    if (m_Field4C) {
+        ((Object*)DAT_0081CDAC)->sub_004A6FD0((int)(&m_Field44));
+    }
+    DAT_0081CD8C.sub_006F2C40((int)this);
+}
+
 // [TODO] 0x004A5CC0 sub_004A5CC0 (165 B)
 // [TODO] 0x004A5D70 sub_004A5D70 (208 B)
 // [TODO] 0x004A5E40 sub_004A5E40 (860 B)
@@ -116690,9 +117762,150 @@ template <> void ConcreteClassRep<VarietyFile>::vfunc_02()
 // [TODO] 0x004BAD90 sub_004BAD90 (91 B)
 // [TODO] 0x004BADF0 sub_004BADF0 (764 B)
 // [TODO] 0x004BB0F0 sub_004BB0F0 (189 B)
-// [TODO] 0x004BB1B0 sub_004BB1B0 (54 B)
-// [TODO] 0x004BB1F0 sub_004BB1F0 (54 B)
-// [TODO] 0x004BB230 sub_004BB230 (54 B)
+// ============================================================================
+// [VERIFIED] sub_004BB1B0 (0x004BB1B0, 54 B)
+// By: RRutherrfordd (Founder) | Flags: /O2 /Ot /Oy /G6 /Gd /GR /EHsc /Zp4
+// ============================================================================
+// bin: pc
+// va: 0x004BB1B0
+// what: 
+// tool: the portal's starter code (no AI), picked by Claude Opus 5.5
+
+// sub_004BB1B0 (PC 0x004BB1B0, 54 bytes)
+// Starter code written from the disassembly. Names and types are guesses; rename and
+// retype them as you work it out. Calls and globals already use their real addresses.
+
+struct Object
+{
+    void sub_0040D3E0();
+};
+
+extern "C" int __cdecl sub_006DC430(int, int);
+
+class Class_004BB1B0
+{
+public:
+    int sub_004BB1B0();
+    int m_Field00; // +0x00
+    int m_Field04; // +0x04
+};
+
+int Class_004BB1B0::sub_004BB1B0()
+{
+    int r_eax, r_edi, r_esi;
+
+    r_esi = m_Field00;
+    r_edi = m_Field04;
+    if (r_esi != r_edi) {
+        do {
+            ((Object*)r_esi)->sub_0040D3E0();
+            r_esi += 24;
+        } while (r_esi != r_edi);
+    }
+    r_eax = m_Field00;
+    m_Field04 = r_eax;
+    if (r_eax) {
+        r_eax = sub_006DC430(15, r_eax);
+    }
+    return r_eax;
+}
+
+// ============================================================================
+// [VERIFIED] sub_004BB1F0 (0x004BB1F0, 54 B)
+// By: RRutherrfordd (Founder) | Flags: /O2 /Ot /Oy /G6 /Gd /GR /EHsc /Zp4
+// ============================================================================
+// bin: pc
+// va: 0x004BB1F0
+// what: 
+// tool: the portal's starter code (no AI), picked by Claude Opus 5.5
+
+// sub_004BB1F0 (PC 0x004BB1F0, 54 bytes)
+// Starter code written from the disassembly. Names and types are guesses; rename and
+// retype them as you work it out. Calls and globals already use their real addresses.
+
+struct Object
+{
+    void sub_0040D3E0();
+};
+
+extern "C" int __cdecl sub_006DC430(int, int);
+
+class Class_004BB1F0
+{
+public:
+    int sub_004BB1F0();
+    int m_Field00; // +0x00
+    int m_Field04; // +0x04
+};
+
+int Class_004BB1F0::sub_004BB1F0()
+{
+    int r_eax, r_edi, r_esi;
+
+    r_esi = m_Field00;
+    r_edi = m_Field04;
+    if (r_esi != r_edi) {
+        do {
+            ((Object*)r_esi)->sub_0040D3E0();
+            r_esi += 92;
+        } while (r_esi != r_edi);
+    }
+    r_eax = m_Field00;
+    m_Field04 = r_eax;
+    if (r_eax) {
+        r_eax = sub_006DC430(15, r_eax);
+    }
+    return r_eax;
+}
+
+// ============================================================================
+// [VERIFIED] sub_004BB230 (0x004BB230, 54 B)
+// By: RRutherrfordd (Founder) | Flags: /O2 /Ot /Oy /G6 /Gd /GR /EHsc /Zp4
+// ============================================================================
+// bin: pc
+// va: 0x004BB230
+// what: 
+// tool: the portal's starter code (no AI), picked by Claude Opus 5.5
+
+// sub_004BB230 (PC 0x004BB230, 54 bytes)
+// Starter code written from the disassembly. Names and types are guesses; rename and
+// retype them as you work it out. Calls and globals already use their real addresses.
+
+struct Object
+{
+    void sub_004BA9F0();
+};
+
+extern "C" int __cdecl sub_006DC430(int, int);
+
+class Class_004BB230
+{
+public:
+    int sub_004BB230();
+    int m_Field00; // +0x00
+    int m_Field04; // +0x04
+};
+
+int Class_004BB230::sub_004BB230()
+{
+    int r_eax, r_edi, r_esi;
+
+    r_esi = m_Field00;
+    r_edi = m_Field04;
+    if (r_esi != r_edi) {
+        do {
+            ((Object*)r_esi)->sub_004BA9F0();
+            r_esi += 52;
+        } while (r_esi != r_edi);
+    }
+    r_eax = m_Field00;
+    m_Field04 = r_eax;
+    if (r_eax) {
+        r_eax = sub_006DC430(15, r_eax);
+    }
+    return r_eax;
+}
+
 // [TODO] 0x004BB270 sub_004BB270 (79 B)
 // [TODO] 0x004BB2C0 sub_004BB2C0 (346 B)
 // [TODO] 0x004BB420 sub_004BB420 (206 B)
@@ -121031,7 +122244,47 @@ void __cdecl sub_004C0E30(int a1)
 }
 
 // [TODO] 0x004C0E50 sub_004C0E50 (31 B)
-// [TODO] 0x004C0E70 sub_004C0E70 (60 B)
+// ============================================================================
+// [VERIFIED] sub_004C0E70 (0x004C0E70, 60 B)
+// By: RRutherrfordd (Founder) | Flags: /O2 /Ot /Oy /G7 /Gd /GR /EHsc /Zp4
+// ============================================================================
+// bin: pc
+// va: 0x004C0E70
+// what: 
+// tool: the portal's starter code (no AI), picked by Claude Opus 5.5
+
+// sub_004C0E70 (PC 0x004C0E70, 60 bytes)
+// Starter code written from the disassembly. Names and types are guesses; rename and
+// retype them as you work it out. Calls and globals already use their real addresses.
+
+extern "C" void __cdecl sub_0043CE70(int);
+
+class Class_004C0E70
+{
+public:
+    void sub_004C0E70();
+};
+
+void Class_004C0E70::sub_004C0E70()
+{
+    int r_ebx, r_edi, r_esi;
+
+    r_edi = (int)this;
+    r_esi = 0;
+    if (*(int*)r_edi > 0) {
+        r_ebx = r_edi + 12;
+        do {
+            if (*(unsigned char*)(r_edi + r_esi + 20)) {
+                sub_0043CE70(*(int*)r_ebx);
+                *(int*)r_ebx = 0;
+            }
+            r_esi += 1;
+            r_ebx += 4;
+        } while (r_esi < *(int*)r_edi);
+    }
+    *(int*)r_edi = 0;
+}
+
 // [TODO] 0x004C0EB0 sub_004C0EB0 (217 B)
 // ============================================================================
 // [VERIFIED] sub_004C0F90 (0x004C0F90, 38 B)
@@ -121100,7 +122353,50 @@ int Class_004C1030::sub_004C1030()
     return m_Field00 != 0;
 }
 
-// [TODO] 0x004C1040 sub_004C1040 (69 B)
+// ============================================================================
+// [VERIFIED] sub_004C1040 (0x004C1040, 69 B)
+// By: RRutherrfordd (Founder) | Flags: /O2 /Ot /Oy /G7 /Gd /GR /EHsc /Zp4
+// ============================================================================
+// bin: pc
+// va: 0x004C1040
+// what: 
+// tool: the portal's starter code (no AI), picked by Claude Opus 5.5
+
+// sub_004C1040 (PC 0x004C1040, 69 bytes)
+// Starter code written from the disassembly. Names and types are guesses; rename and
+// retype them as you work it out. Calls and globals already use their real addresses.
+
+extern "C" void __cdecl sub_0043CE70(int);
+
+class Class_004C1040
+{
+public:
+    void sub_004C1040();
+    int m_Field00; // +0x00
+    char m_pad04[0x8];
+    int m_Field0C; // +0x0C
+};
+
+void Class_004C1040::sub_004C1040()
+{
+    int r_edi, r_esi;
+
+    r_edi = 0;
+    if (m_Field00 > 0) {
+        r_esi = (int)(&m_Field0C);
+        do {
+            ((void (__cdecl*)(int))*(int*)(r_esi + -8))(*(int*)r_esi);
+            if (*(unsigned char*)((int)this + r_edi + 20)) {
+                sub_0043CE70(*(int*)r_esi);
+                *(int*)r_esi = 0;
+            }
+            r_edi += 1;
+            r_esi += 4;
+        } while (r_edi < m_Field00);
+    }
+    m_Field00 = 0;
+}
+
 // [TODO] 0x004C1090 sub_004C1090 (90 B)
 // [TODO] 0x004C10F0 sub_004C10F0 (96 B)
 // [TODO] 0x004C1150 sub_004C1150 (69 B)
@@ -121347,7 +122643,58 @@ extern "C" void __fastcall sub_004C15C0(Unk_004C15C0 *self, int unused) {
     o->sub_006C4BD0(self->unk0C, 2, self->unk08);
 }
 
-// [TODO] 0x004C1610 sub_004C1610 (67 B)
+// ============================================================================
+// [VERIFIED] sub_004C1610 (0x004C1610, 67 B)
+// By: RRutherrfordd (Founder) | Flags: /O2 /Ot /Oy /G6 /Gd /GR /EHsc /Zp4
+// ============================================================================
+// bin: pc
+// va: 0x004C1610
+// what: 
+// tool: the portal's starter code (no AI), picked by Claude Opus 5.5
+
+// sub_004C1610 (PC 0x004C1610, 67 bytes)
+// Starter code written from the disassembly. Names and types are guesses; rename and
+// retype them as you work it out. Calls and globals already use their real addresses.
+
+struct Object
+{
+    int sub_006C5080();
+};
+
+extern "C" int DAT_00770FB4;
+extern "C" int __stdcall sub_006C4C80(int);
+
+class Class_004C1610
+{
+public:
+    Class_004C1610* sub_004C1610();
+    int m_Field00; // +0x00
+    int m_Field04; // +0x04
+    int m_Field08; // +0x08
+    int m_Field0C; // +0x0C
+    int m_Field10; // +0x10
+    int m_Field14; // +0x14
+    int m_Field18; // +0x18
+    int m_Field1C; // +0x1C
+    int m_Field20; // +0x20
+    int m_Field24; // +0x24
+};
+
+Class_004C1610* Class_004C1610::sub_004C1610()
+{
+    m_Field00 = 0x42C80000;
+    m_Field04 = 0x3F800000;
+    m_Field08 = 0x3F800000;
+    m_Field0C = 0x3F800000;
+    m_Field10 = 0x3F800000;
+    m_Field14 = 0x3F800000;
+    m_Field18 = 0x3F800000;
+    m_Field1C = 0x43160000;
+    m_Field20 = 0x3F800000;
+    m_Field24 = ((Object*)sub_006C4C80(DAT_00770FB4))->sub_006C5080();
+    return this;
+}
+
 // ============================================================================
 // [VERIFIED] sub_004C1660 (0x004C1660, 76 B)
 // By: dnb4ever | Flags: /O2 /Ot /Oy /G7 /Gd /GR /EHsc /Zp4
@@ -124004,9 +125351,81 @@ float Class_004C53C0::sub_004C53C0(float x, Arg_004C53C0* p)
 // [TODO] 0x004C5590 sub_004C5590 (499 B)
 // [TODO] 0x004C5790 sub_004C5790 (214 B)
 // [TODO] 0x004C5870 sub_004C5870 (320 B)
-// [TODO] 0x004C59B0 sub_004C59B0 (62 B)
+// ============================================================================
+// [VERIFIED] sub_004C59B0 (0x004C59B0, 62 B)
+// By: RRutherrfordd (Founder) | Flags: /O2 /Ot /Oy /G6 /Gd /GR /EHsc /Zp4
+// ============================================================================
+// bin: pc
+// va: 0x004C59B0
+// what: 
+// tool: the portal's starter code (no AI), picked by Claude Opus 5.5
+
+// sub_004C59B0 (PC 0x004C59B0, 62 bytes)
+// Starter code written from the disassembly. Names and types are guesses; rename and
+// retype them as you work it out. Calls and globals already use their real addresses.
+
+extern "C" void __cdecl sub_004C5870(int, int, int, int, int, int, int, int, int, int, int, int);
+
+class Class_004C59B0
+{
+public:
+    void sub_004C59B0(int a1, int a2, int a3);
+    char m_pad00[0x20];
+    int m_Field20; // +0x20
+    int m_Field24; // +0x24
+    int m_Field28; // +0x28
+    int m_Field2C; // +0x2C
+    char m_pad30[0x18];
+    int m_Field48; // +0x48
+    int m_Field4C; // +0x4C
+    int m_Field50; // +0x50
+    int m_Field54; // +0x54
+    int m_Field58; // +0x58
+};
+
+void Class_004C59B0::sub_004C59B0(int a1, int a2, int a3)
+{
+    sub_004C5870(a1, a2, m_Field20, m_Field24, m_Field28, m_Field2C, a3, m_Field48, m_Field4C, m_Field50, m_Field54, m_Field58);
+}
+
 // [TODO] 0x004C59F0 sub_004C59F0 (62 B)
-// [TODO] 0x004C5A30 sub_004C5A30 (62 B)
+// ============================================================================
+// [VERIFIED] sub_004C5A30 (0x004C5A30, 62 B)
+// By: RRutherrfordd (Founder) | Flags: /O2 /Ot /Oy /G6 /Gd /GR /EHsc /Zp4
+// ============================================================================
+// bin: pc
+// va: 0x004C5A30
+// what: 
+// tool: the portal's starter code (no AI), picked by Claude Opus 5.5
+
+// sub_004C5A30 (PC 0x004C5A30, 62 bytes)
+// Starter code written from the disassembly. Names and types are guesses; rename and
+// retype them as you work it out. Calls and globals already use their real addresses.
+
+extern "C" void __cdecl sub_004C5870(int, int, int, int, int, int, int, int, int, int, int, int);
+
+class Class_004C5A30
+{
+public:
+    void sub_004C5A30(int a1, int a2, int a3);
+    char m_pad00[0x20];
+    int m_Field20; // +0x20
+    int m_Field24; // +0x24
+    int m_Field28; // +0x28
+    int m_Field2C; // +0x2C
+    char m_pad30[0x2C];
+    int m_Field5C; // +0x5C
+    int m_Field60; // +0x60
+    int m_Field64; // +0x64
+    int m_Field68; // +0x68
+    int m_Field6C; // +0x6C
+};
+
+void Class_004C5A30::sub_004C5A30(int a1, int a2, int a3)
+{
+    sub_004C5870(a1, a2, m_Field20, m_Field24, m_Field28, m_Field2C, a3, m_Field5C, m_Field60, m_Field64, m_Field68, m_Field6C);
+}
+
 // [TODO] 0x004C5A70 sub_004C5A70 (69 B)
 // [TODO] 0x004C5AC0 sub_004C5AC0 (56 B)
 // ============================================================================
@@ -131428,7 +132847,51 @@ void Class_004D16D0::sub_004D16D0(Node_004D16D0* p)
     }
 }
 
-// [TODO] 0x004D16F0 sub_004D16F0 (32 B)
+// ============================================================================
+// [VERIFIED] sub_004D16F0 (0x004D16F0, 32 B)
+// By: RRutherrfordd (Founder) | Flags: /O2 /Ot /Oy /G7 /Gd /GR /EHsc /Zp4
+// ============================================================================
+// bin: pc
+// va: 0x004D16F0
+// what: 
+// tool: the portal's starter code (no AI), picked by Claude Opus 5.5
+
+// sub_004D16F0 (PC 0x004D16F0, 32 bytes)
+// Starter code written from the disassembly. Names and types are guesses; rename and
+// retype them as you work it out. Calls and globals already use their real addresses.
+
+struct Object
+{
+    void sub_006C7D20();
+};
+
+class Class_004D16F0
+{
+public:
+    void sub_004D16F0();
+    char m_pad00[0x24];
+    int m_Field24; // +0x24
+    int m_Field28; // +0x28
+    char m_pad2C[0x4];
+    bool m_Field30; // +0x30
+};
+
+void Class_004D16F0::sub_004D16F0()
+{
+    int t1;
+
+    if (m_Field24) {
+        t1 = m_Field28;
+        if (!m_Field28) goto L_1E;
+        if (*(unsigned char*)t1 & 1) {
+            ((Object*)t1)->sub_006C7D20();
+        }
+        m_Field30 = false;
+    }
+L_1E:
+    ;
+}
+
 // [TODO] 0x004D1710 sub_004D1710 (309 B)
 // [TODO] 0x004D1850 sub_004D1850 (30 B)
 // [TODO] 0x004D1870 sub_004D1870 (200 B)
@@ -141848,7 +143311,89 @@ void sub_004EB070_Obj::sub_004EB070()
 // [TODO] 0x004EC2E0 sub_004EC2E0 (561 B)
 // [TODO] 0x004EC520 sub_004EC520 (1523 B)
 // [TODO] 0x004ECB20 sub_004ECB20 (262 B)
-// [TODO] 0x004ECC30 sub_004ECC30 (154 B)
+// ============================================================================
+// [VERIFIED] sub_004ECC30 (0x004ECC30, 154 B)
+// By: RRutherrfordd (Founder) | Flags: /O2 /Ot /Oy /G7 /Gd /GR /EHsc /Zp4
+// ============================================================================
+// bin: pc
+// va: 0x004ECC30
+// what: 
+// tool: the portal's starter code (no AI), picked by Claude Opus 5.5
+
+// sub_004ECC30 (PC 0x004ECC30, 154 bytes)
+// Starter code written from the disassembly. Names and types are guesses; rename and
+// retype them as you work it out. Calls and globals already use their real addresses.
+
+struct Object
+{
+    int sub_00402760();
+    int sub_004027A0();
+    void sub_004EB360(int);
+    void sub_004EB610(int);
+};
+
+class Class_004ECC30
+{
+public:
+    int sub_004ECC30(int a1);
+    char m_pad00[0x40];
+    int m_Field40; // +0x40
+    char m_pad44[0x340];
+    int m_Field384; // +0x384
+    int m_Field388; // +0x388
+};
+
+int Class_004ECC30::sub_004ECC30(int a1)
+{
+    int r_eax, r_ebx, r_ecx, r_edi;
+
+    r_ebx = 0;
+    r_ecx = (int)this;
+    r_eax = m_Field384;
+    r_ecx = m_Field388;
+    if (r_eax != r_ecx) {
+        do {
+            if (*(int*)r_eax == a1) goto L_96;
+            r_eax += 4;
+        } while (r_eax != r_ecx);
+    }
+    r_edi = r_ecx;
+L_2D:
+    r_ecx = (int)this;
+    ((Object*)r_ecx)->sub_004EB610(a1);
+    r_ecx = (int)this;
+    ((Object*)r_ecx)->sub_004EB360(a1);
+    m_Field388 += -4;
+    r_eax = m_Field388;
+    if ((unsigned int)r_edi < (unsigned int)r_eax) {
+        r_eax = *(int*)r_eax;
+        *(int*)r_edi = r_eax;
+    }
+    r_ecx = m_Field40;
+    r_ebx = *(short*)(r_ecx + 56);
+    r_ebx -= 1;
+    if (r_ebx < 0) goto L_8F;
+L_60:
+    r_eax = m_Field40;
+    r_ecx = *(int*)(r_eax + 48);
+    r_edi = *(int*)(r_ecx + (((short)((unsigned short)r_ebx)) * 4));
+    r_ecx = *(int*)(r_edi + 428);
+    if (r_ecx) {
+        r_eax = ((Object*)r_ecx)->sub_00402760();
+        if (r_eax != a1) goto L_8A;
+        r_ecx = *(int*)(r_edi + 428);
+        r_eax = ((Object*)r_ecx)->sub_004027A0();
+    }
+L_8A:
+    r_ebx -= 1;
+    if (r_ebx >= 0) goto L_60;
+L_8F:
+    return r_eax;
+L_96:
+    r_edi = r_eax;
+    goto L_2D;
+}
+
 // [TODO] 0x004ECCD0 sub_004ECCD0 (855 B)
 // [TODO] 0x004ED030 sub_004ED030 (301 B)
 // ============================================================================
@@ -143301,7 +144846,51 @@ void Class_004F0E90::sub_004F0E90(int a1, char a2)
 }
 
 // [TODO] 0x004F0F00 sub_004F0F00 (63 B)
-// [TODO] 0x004F0F40 sub_004F0F40 (54 B)
+// ============================================================================
+// [VERIFIED] sub_004F0F40 (0x004F0F40, 54 B)
+// By: RRutherrfordd (Founder) | Flags: /O2 /Ot /Oy /G7 /Gd /GR /EHsc /Zp4
+// ============================================================================
+// bin: pc
+// va: 0x004F0F40
+// what: 
+// tool: the portal's starter code (no AI), picked by Claude Opus 5.5
+
+// sub_004F0F40 (PC 0x004F0F40, 54 bytes)
+// Starter code written from the disassembly. Names and types are guesses; rename and
+// retype them as you work it out. Calls and globals already use their real addresses.
+
+struct Field00
+{
+    void sub_004867D0(int);
+};
+
+extern "C" char DAT_0073D598[];
+extern "C" bool DAT_00822C02;
+extern "C" void __cdecl sub_004922D0(int, int, int, int, int);
+
+class Class_004F0F40
+{
+public:
+    void sub_004F0F40();
+    Field00* m_Field00; // +0x00
+    char m_pad04[0x8];
+    unsigned char m_Field0C; // +0x0C
+    char m_pad0D[0x23];
+    unsigned char m_Field30; // +0x30
+};
+
+void Class_004F0F40::sub_004F0F40()
+{
+    if (m_Field0C) {
+        if (!m_Field30) goto L_30;
+        DAT_00822C02 = false;
+        sub_004922D0((int)DAT_0073D598, 0, 0, 0, -1);
+        m_Field00->sub_004867D0(0);
+    }
+L_30:
+    m_Field30 = 0;
+}
+
 // ============================================================================
 // [VERIFIED] sub_004F0F80 (0x004F0F80, 33 B)
 // By: RRutherrfordd (Founder) | Flags: /O2 /Ot /Oy /G7 /Gd /GR /EHsc /Zp4
@@ -149199,7 +150788,42 @@ extern "C" void __fastcall sub_004F89A0(char* value, int unused, int obj)
 // [TODO] 0x004F8BE0 CheckOutToeToHead::vfunc_07 (186 B)
 // [TODO] 0x004F8CA0 CheckOutToeToHead::vfunc_09 (185 B)
 // [TODO] 0x004F8D60 GlanceAtVehicle::vfunc_09 (432 B)
-// [TODO] 0x004F8F10 GlanceAtOvertakingPed::vfunc_03 (32 B)
+// ============================================================================
+// [VERIFIED] GlanceAtOvertakingPed::vfunc_03 (0x004F8F10, 32 B)
+// By: RRutherrfordd (Founder) | Flags: /O2 /Ot /Oy /G6 /Gd /GR /EHsc /Zp4
+// ============================================================================
+// bin: pc
+// va: 0x004F8F10
+// what: 
+// tool: the portal's starter code (no AI), picked by Claude Opus 5.5
+
+// GlanceAtOvertakingPed::vfunc_03 (PC 0x004F8F10, 32 bytes)
+// Starter code written from the disassembly. Names and types are guesses; rename and
+// retype them as you work it out. Calls and globals already use their real addresses.
+
+struct Field08
+{
+    void sub_00401200(int);
+};
+
+extern "C" int __cdecl sub_00401330(int, int);
+
+class GlanceAtOvertakingPed
+{
+public:
+    virtual void vfunc_00();
+    virtual void vfunc_01();
+    virtual void vfunc_02();
+    virtual void vfunc_03();
+    char m_pad04[0x4];
+    Field08 m_Field08; // +0x08
+};
+
+void GlanceAtOvertakingPed::vfunc_03()
+{
+    m_Field08.sub_00401200(sub_00401330(5000, 10000));
+}
+
 // [TODO] 0x004F8F30 GlanceAbsentMindedly::vfunc_01 (133 B)
 // ============================================================================
 // [VERIFIED] GlanceAbsentMindedly::vfunc_03 (0x004F8FC0, 32 B)
@@ -154069,9 +155693,80 @@ void* AIStimulusTable::vfunc_00()
 }
 
 // [TODO] 0x0050C8D0 sub_0050C8D0 (367 B)
-// [TODO] 0x0050CA40 sub_0050CA40 (33 B)
+// ============================================================================
+// [VERIFIED] sub_0050CA40 (0x0050CA40, 33 B)
+// By: RRutherrfordd (Founder) | Flags: /O2 /Ot /Oy /G6 /Gd /GR /EHsc /Zp4
+// What it does: Calls the object's general handler with fixed settings and three of the given values.
+// ============================================================================
+// bin: pc
+// va: 0x0050CA40
+// what: Calls the object's general handler with fixed settings and three of the given values.
+// tool: the portal's starter code (no AI), picked by Claude Opus 5.5
+
+// sub_0050CA40 (PC 0x0050CA40, 33 bytes)
+// Starter code written from the disassembly. Names and types are guesses; rename and
+// retype them as you work it out. Calls and globals already use their real addresses.
+
+class Class_0050CA40
+{
+public:
+    void sub_0050CA40(int a1, int a2, int a3);
+    void sub_0050C8D0(int, int, int, int, int, int, int, int);
+};
+
+void Class_0050CA40::sub_0050CA40(int a1, int a2, int a3)
+{
+    sub_0050C8D0(0, a1, 1, 15, a2, 1, 0, a3);
+}
+
 // [TODO] 0x0050CA70 sub_0050CA70 (219 B)
-// [TODO] 0x0050CB50 sub_0050CB50 (56 B)
+// ============================================================================
+// [VERIFIED] sub_0050CB50 (0x0050CB50, 56 B)
+// By: RRutherrfordd (Founder) | Flags: /O2 /Ot /Oy /G7 /Gd /GR /EHsc /Zp4
+// ============================================================================
+// bin: pc
+// va: 0x0050CB50
+// what: 
+// tool: the portal's starter code (no AI), picked by Claude Opus 5.5
+
+// sub_0050CB50 (PC 0x0050CB50, 56 bytes)
+// Starter code written from the disassembly. Names and types are guesses; rename and
+// retype them as you work it out. Calls and globals already use their real addresses.
+
+class Class_0050CB50
+{
+public:
+    int sub_0050CB50(int a1);
+};
+
+int Class_0050CB50::sub_0050CB50(int a1)
+{
+    int r_eax, r_ecx, r_edi, r_edx, r_esi;
+
+    r_ecx = (int)this;
+    r_edx = *(int*)(r_ecx + 4);
+    r_eax = *(int*)(r_ecx + 12);
+    if ((unsigned int)r_edx < (unsigned int)r_eax) {
+        r_edi = *(int*)(r_ecx + 8);
+        if (*(int*)r_ecx == r_edi) {
+            *(int*)r_ecx = r_eax;
+        }
+        *(int*)r_ecx += -4;
+        r_esi = *(int*)r_ecx;
+        if (r_esi == r_edx) {
+            r_eax -= r_edi;
+            r_eax >>= 2;
+            r_eax = r_edx + (r_eax * 4);
+            *(int*)(r_ecx + 4) = r_eax;
+        }
+        if (r_esi) {
+            r_ecx = a1;
+            *(int*)r_esi = a1;
+        }
+    }
+    return r_eax;
+}
+
 // [TODO] 0x0050CB90 sub_0050CB90 (123 B)
 // [TODO] 0x0050CC10 sub_0050CC10 (132 B)
 // [TODO] 0x0050CCA0 sub_0050CCA0 (244 B)
@@ -154105,7 +155800,29 @@ AIStimulusTable* AIStimulusTable::vfunc_01(int a1)
     return this;
 }
 
-// [TODO] 0x0050CE70 sub_0050CE70 (30 B)
+// ============================================================================
+// [VERIFIED] sub_0050CE70 (0x0050CE70, 30 B)
+// By: RRutherrfordd (Founder) | Flags: /O2 /Ot /Oy /G6 /Gd /GR /EHsc /Zp4
+// What it does: Calls the object's general handler with fixed settings and the two given values.
+// ============================================================================
+// bin: pc
+// va: 0x0050CE70
+// what: Calls the object's general handler with fixed settings and the two given values.
+// tool: Claude Opus 5.5
+// sub_0050CE70 (PC 0x0050CE70, 30 bytes)
+// Starter code written from the disassembly. Names and types are guesses; rename and
+// retype them as you work it out. Calls and globals already use their real addresses.
+class Class_0050CE70
+{
+public:
+    void sub_0050CE70(int a1, int a2);
+    void sub_0050C8D0(int, int, int, int, int, int, int, int);
+};
+void Class_0050CE70::sub_0050CE70(int a1, int a2)
+{
+    sub_0050C8D0(0, a1, 1, 15, a2, 1, 0, 0);
+}
+
 // ============================================================================
 // [VERIFIED] sub_0050CE90 (0x0050CE90, 17 B)
 // By: dnb4ever | Flags: /O2 /Ot /Oy /G6 /Gd /GR /EHsc /Zp4
@@ -159008,7 +160725,51 @@ void* AITask_SharkInteractWithSwimmer::vfunc_00()
     return DAT_008246B8;
 }
 
-// [TODO] 0x00513430 sub_00513430 (64 B)
+// ============================================================================
+// [VERIFIED] sub_00513430 = AITask_SharkInteractWithBoat::AITask_SharkInteractWithBoat (0x00513430, 64 B)
+// By: RRutherrfordd (Founder) | Flags: /O2 /Ot /Oy /G6 /Gd /GR /EHsc /Zp4
+// ============================================================================
+// bin: pc
+// va: 0x00513430
+// what: 
+// tool: the portal's starter code (no AI), picked by Claude Opus 5.5
+
+// sub_00513430 (PC 0x00513430, 64 bytes)
+// Starter code written from the disassembly. Names and types are guesses; rename and
+// retype them as you work it out. Calls and globals already use their real addresses.
+
+extern "C" char DAT_0073FE3C[];
+extern "C" char DAT_0073FF34[];
+extern "C" char sub_00512B60[];
+
+class Class_00513430
+{
+public:
+    Class_00513430* sub_00513430(int a1, int a2);
+    void sub_0050F440(int, int);
+    int m_Field00; // +0x00
+    char m_pad04[0x48];
+    int m_Field4C; // +0x4C
+    int m_Field50; // +0x50
+    int m_Field54; // +0x54
+    int m_Field58; // +0x58
+    int m_Field5C; // +0x5C
+    int m_Field60; // +0x60
+};
+
+Class_00513430* Class_00513430::sub_00513430(int a1, int a2)
+{
+    sub_0050F440(a1, a2);
+    m_Field4C = 0;
+    m_Field54 = 0;
+    m_Field58 = 0;
+    m_Field50 = 0x41200000;
+    m_Field00 = (int)DAT_0073FF34;
+    m_Field5C = (int)DAT_0073FE3C;
+    m_Field60 = (int)sub_00512B60;
+    return this;
+}
+
 // ============================================================================
 // [VERIFIED] AITask_SharkInteractWithBoat::vfunc_00 (0x00513470, 6 B)
 // By: RRutherrfordd (Founder) | Flags: /O2 /Ot /Oy /G6 /Gd /GR /EHsc /Zp4
@@ -163368,7 +165129,37 @@ void Class_00519E60::sub_00519E60(int a1, int a2, int a3)
 
 // [TODO] 0x00519E80 sub_00519E80 (439 B)
 // [TODO] 0x0051A040 sub_0051A040 (359 B)
-// [TODO] 0x0051A1B0 sub_0051A1B0 (33 B)
+// ============================================================================
+// [VERIFIED] sub_0051A1B0 (0x0051A1B0, 33 B)
+// By: RRutherrfordd (Founder) | Flags: /O2 /Ot /Oy /G6 /Gd /GR /EHsc /Zp4
+// What it does: Calls one of two methods with the value, depending on whether the mode is 1.
+// ============================================================================
+// bin: pc
+// va: 0x0051A1B0
+// what: Calls one of two methods with the value, depending on whether the mode is 1.
+// tool: Claude Opus 5.5
+
+// sub_0051A1B0 (PC 0x0051A1B0, 33 bytes)
+// Starter code written from the disassembly. Names and types are guesses; rename and
+// retype them as you work it out. Calls and globals already use their real addresses.
+
+class Class_0051A1B0
+{
+public:
+    void sub_0051A1B0(int a1, int a2);
+    void sub_00519E80(int);
+    void sub_0051A040(int);
+};
+
+void Class_0051A1B0::sub_0051A1B0(int a1, int a2)
+{
+    if (a2 == 1) {
+        sub_0051A040(a1);
+        return;
+    }
+    sub_00519E80(a1);
+}
+
 // ============================================================================
 // [VERIFIED] sub_0051A1E0 (0x0051A1E0, 27 B)
 // By: RRutherrfordd (Founder) | Flags: /O2 /Ot /Oy /G6 /Gd /GR /EHsc /Zp4
@@ -165434,7 +167225,47 @@ extern "C" void* __fastcall sub_0051DC50(unsigned char* self, int unused, int ar
 // [TODO] 0x0051DCB0 sub_0051DCB0 (209 B)
 // [TODO] 0x0051DD90 sub_0051DD90 (89 B)
 // [TODO] 0x0051DDF0 sub_0051DDF0 (139 B)
-// [TODO] 0x0051DE80 sub_0051DE80 (58 B)
+// ============================================================================
+// [VERIFIED] sub_0051DE80 (0x0051DE80, 58 B)
+// By: RRutherrfordd (Founder) | Flags: /O2 /Ot /Oy /G7 /Gd /GR /EHsc /Zp4
+// ============================================================================
+// bin: pc
+// va: 0x0051DE80
+// what: 
+// tool: the portal's starter code (no AI), picked by Claude Opus 5.5
+
+// sub_0051DE80 (PC 0x0051DE80, 58 bytes)
+// Starter code written from the disassembly. Names and types are guesses; rename and
+// retype them as you work it out. Calls and globals already use their real addresses.
+
+extern "C" int __cdecl sub_0051D800(int, int);
+
+class Class_0051DE80
+{
+public:
+    int sub_0051DE80(int a1, int a2);
+    char m_pad00[0x4];
+    int m_Field04; // +0x04
+};
+
+int Class_0051DE80::sub_0051DE80(int a1, int a2)
+{
+    int r_eax, r_edi, r_esi;
+
+    r_eax = a2;
+    r_esi = m_Field04;
+    r_edi = r_esi + (((a2 << 4) - a2) * 4);
+    m_Field04 = r_edi;
+    if (r_esi != a1) {
+        do {
+            r_esi -= 60;
+            r_edi -= 60;
+            r_eax = sub_0051D800(r_edi, r_esi);
+        } while (r_esi != a1);
+    }
+    return r_eax;
+}
+
 // [TODO] 0x0051DEC0 sub_0051DEC0 (49 B)
 // ============================================================================
 // [VERIFIED] sub_0051DF00 (0x0051DF00, 16 B)
@@ -167076,7 +168907,31 @@ void __cdecl sub_00522B10(int a1, int a2, int a3)
     ((Object*)a1)->sub_0050C610(*(int*)(a3 + 8));
 }
 
-// [TODO] 0x00522B30 sub_00522B30 (30 B)
+// ============================================================================
+// [VERIFIED] sub_00522B30 = Script::AIStimulusTable_DetectsStimulus (0x00522B30, 30 B)
+// By: RRutherrfordd (Founder) | Flags: /O2 /Ot /Oy /G6 /Gd /GR /EHsc /Zp4
+// ============================================================================
+// bin: pc
+// va: 0x00522B30
+// what: 
+// tool: the portal's starter code (no AI), picked by Claude Opus 5.5
+
+// sub_00522B30 (PC 0x00522B30, 30 bytes)
+// Starter code written from the disassembly. Names and types are guesses; rename and
+// retype them as you work it out. Calls and globals already use their real addresses.
+
+struct Object
+{
+    void sub_0050CE70(int, int);
+};
+
+extern "C" int DAT_0072F1F0;
+
+void __cdecl sub_00522B30(int a1, int a2, int a3)
+{
+    ((Object*)a1)->sub_0050CE70(((int (__cdecl*)(int))DAT_0072F1F0)(*(int*)(a3 + 8)), 0);
+}
+
 // ============================================================================
 // [VERIFIED] sub_00522B50 = Script::AIStimulusTable_AddBasicEvent (0x00522B50, 44 B)
 // By: RRutherrfordd (Founder) | Flags: /O2 /Ot /Oy /G6 /Gd /GR /EHsc /Zp4
@@ -180345,7 +182200,49 @@ bool AIActionPlayAnimAbstract::vfunc_09()
     return m_Field08->sub_00572250() >= m_Field0C;
 }
 
-// [TODO] 0x0052C890 AIActionPlayAnimAbstract::vfunc_10 (23 B)
+// ============================================================================
+// [VERIFIED] AIActionPlayAnimAbstract::vfunc_10 (0x0052C890, 23 B)
+// By: RRutherrfordd (Founder) | Flags: /O2 /Ot /Oy /G7 /Gd /GR /EHsc /Zp4
+// What it does: AI play-animation action: says whether the animation being played is the one it asked for.
+// ============================================================================
+// bin: pc
+// va: 0x0052C890
+// what: AI play-animation action: says whether the animation being played is the one it asked for.
+// tool: the portal's starter code (no AI), picked by Claude Opus 5.5
+
+// AIActionPlayAnimAbstract::vfunc_10 (PC 0x0052C890, 23 bytes)
+// Starter code written from the disassembly. Names and types are guesses; rename and
+// retype them as you work it out. Calls and globals already use their real addresses.
+
+struct Field08
+{
+    int sub_00572250();
+};
+
+class AIActionPlayAnimAbstract
+{
+public:
+    virtual void vfunc_00();
+    virtual void vfunc_01();
+    virtual void vfunc_02();
+    virtual void vfunc_03();
+    virtual void vfunc_04();
+    virtual void vfunc_05();
+    virtual void vfunc_06();
+    virtual void vfunc_07();
+    virtual void vfunc_08();
+    virtual void vfunc_09();
+    virtual bool vfunc_10();
+    char m_pad04[0x4];
+    Field08* m_Field08; // +0x08
+    int m_Field0C; // +0x0C
+};
+
+bool AIActionPlayAnimAbstract::vfunc_10()
+{
+    return m_Field08->sub_00572250() == m_Field0C;
+}
+
 // ============================================================================
 // [VERIFIED] AIActionPlayAnimAbstract::vfunc_07 (0x0052C8B0, 11 B)
 // By: RRutherrfordd (Founder) | Flags: /O2 /Ot /Oy /G6 /Gd /GR /EHsc /Zp4
@@ -184521,7 +186418,38 @@ void Class_00530F80::sub_00530F80(Arg_00530F80* a) {
 
 // [TODO] 0x00530FF0 sub_00530FF0 (132 B)
 // [TODO] 0x00531080 sub_00531080 (120 B)
-// [TODO] 0x00531100 sub_00531100 (58 B)
+// ============================================================================
+// [VERIFIED] sub_00531100 (0x00531100, 58 B)
+// By: RRutherrfordd (Founder) | Flags: /O2 /Ot /Oy /G6 /Gd /GR /EHsc /Zp4
+// ============================================================================
+// bin: pc
+// va: 0x00531100
+// what: 
+// tool: the portal's starter code (no AI), picked by Claude Opus 5.5
+
+// sub_00531100 (PC 0x00531100, 58 bytes)
+// Starter code written from the disassembly. Names and types are guesses; rename and
+// retype them as you work it out. Calls and globals already use their real addresses.
+
+extern "C" bool __stdcall sub_00530CB0(int, int);
+
+class Class_00531100
+{
+public:
+    int sub_00531100(int a1, int a2);
+    bool sub_00531080(int, int);
+};
+
+int Class_00531100::sub_00531100(int a1, int a2)
+{
+    if (sub_00530CB0(a1 + 100, 0x41900000)) {
+        if (!sub_00531080(a2, 0)) goto L_34;
+        return 1;
+    }
+L_34:
+    return 0;
+}
+
 // [TODO] 0x00531140 sub_00531140 (462 B)
 // [TODO] 0x00531310 sub_00531310 (103 B)
 // [TODO] 0x00531380 sub_00531380 (101 B)
@@ -201304,7 +203232,31 @@ L_28:
     return r_eax;
 }
 
-// [TODO] 0x00548290 sub_00548290 (69 B)
+// ============================================================================
+// [VERIFIED] sub_00548290 (0x00548290, 69 B)
+// By: RRutherrfordd (Founder) | Flags: /O2 /Ot /Oy /G6 /Gd /GR /EHsc /Zp4
+// What it does: Clamps a value between two limits, then returns it multiplied by a scale plus an offset.
+// ============================================================================
+// bin: pc
+// va: 0x00548290
+// what: Clamps a value between two limits, then returns it multiplied by a scale plus an offset.
+// tool: the portal's starter code (no AI), picked by Claude Opus 5.5
+
+// sub_00548290 (PC 0x00548290, 69 bytes)
+// Starter code written from the disassembly. Names and types are guesses; rename and
+// retype them as you work it out. Calls and globals already use their real addresses.
+
+float __cdecl sub_00548290(float a1, float a2, float a3, float a4, float a5)
+{
+    if (a1 >= a4) {
+        return (a2 * a4) + a5;
+    }
+    if (a1 <= a3) {
+        return (a2 * a3) + a5;
+    }
+    return (a1 * a2) + a5;
+}
+
 // [TODO] 0x005482E0 sub_005482E0 (250 B)
 // ============================================================================
 // [VERIFIED] BoatAIBehaviour::vfunc_01 (0x005483E0, 30 B)
@@ -202610,7 +204562,38 @@ void Class_0054CFE0::sub_0054CFE0(int a1)
 // [TODO] 0x0054ED60 sub_0054ED60 (1583 B)
 // [TODO] 0x0054F390 sub_0054F390 (911 B)
 // [TODO] 0x0054F720 sub_0054F720 (2197 B)
-// [TODO] 0x0054FFC0 sub_0054FFC0 (41 B)
+// ============================================================================
+// [VERIFIED] sub_0054FFC0 (0x0054FFC0, 41 B)
+// By: RRutherrfordd (Founder) | Flags: /O2 /Ot /Oy /G6 /Gd /GR /EHsc /Zp4
+// What it does: Appends a value to the array at +0x15C when there is room, then updates the object.
+// ============================================================================
+// bin: pc
+// va: 0x0054FFC0
+// what: Appends a value to the array at +0x15C when there is room, then updates the object.
+// tool: Claude Opus 5.5
+// sub_0054FFC0 (PC 0x0054FFC0, 41 bytes)
+// Starter code written from the disassembly. Names and types are guesses; rename and
+// retype them as you work it out. Calls and globals already use their real addresses.
+class Class_0054FFC0
+{
+public:
+    void sub_0054FFC0(int a1);
+    void sub_0054D010();
+    char m_pad00[0x15C];
+    int* m_Field15C; // +0x15C
+    int* m_Field160; // +0x160
+};
+inline void* operator new(unsigned int, void* p) { return p; }
+void Class_0054FFC0::sub_0054FFC0(int a1)
+{
+    if (m_Field15C < m_Field160) {
+        int* slot = m_Field15C++;
+        if (slot)
+            *slot = a1;
+    }
+    sub_0054D010();
+}
+
 // [TODO] 0x0054FFF0 sub_0054FFF0 (78 B)
 // ============================================================================
 // [VERIFIED] sub_00550040 (0x00550040, 74 B)
@@ -208375,7 +210358,56 @@ void Class_0055C110::sub_0055C110()
 
 // [TODO] 0x0055C130 sub_0055C130 (97 B)
 // [TODO] 0x0055C1A0 sub_0055C1A0 (362 B)
-// [TODO] 0x0055C310 sub_0055C310 (59 B)
+// ============================================================================
+// [VERIFIED] sub_0055C310 (0x0055C310, 59 B)
+// By: RRutherrfordd (Founder) | Flags: /O2 /Ot /Oy /G6 /Gd /GR /EHsc /Zp4
+// ============================================================================
+// bin: pc
+// va: 0x0055C310
+// what: 
+// tool: the portal's starter code (no AI), picked by Claude Opus 5.5
+
+// sub_0055C310 (PC 0x0055C310, 59 bytes)
+// Starter code written from the disassembly. Names and types are guesses; rename and
+// retype them as you work it out. Calls and globals already use their real addresses.
+
+extern "C" void __cdecl sub_0043CE70(int);
+
+class Class_0055C310
+{
+public:
+    void sub_0055C310();
+    int m_Field00; // +0x00
+    int m_Field04; // +0x04
+    char m_pad08[0x8];
+    int m_Field10; // +0x10
+    int m_Field14; // +0x14
+    char m_pad18[0x8];
+    int m_Field20; // +0x20
+    int m_Field24; // +0x24
+};
+
+void Class_0055C310::sub_0055C310()
+{
+    int t1, t3, t5;
+
+    t1 = m_Field20;
+    m_Field24 = m_Field20;
+    if (m_Field20) {
+        sub_0043CE70(t1);
+    }
+    t3 = m_Field10;
+    m_Field14 = m_Field10;
+    if (m_Field10) {
+        sub_0043CE70(t3);
+    }
+    t5 = m_Field00;
+    m_Field04 = m_Field00;
+    if (m_Field00) {
+        sub_0043CE70(t5);
+    }
+}
+
 // [TODO] 0x0055C350 sub_0055C350 (225 B)
 // [TODO] 0x0055C440 sub_0055C440 (90 B)
 // [TODO] 0x0055C4A0 sub_0055C4A0 (2073 B)
@@ -208501,8 +210533,342 @@ int Class_0055DBC0::sub_0055DBC0()
     return 0;
 }
 
-// [TODO] 0x0055DBD0 BlendCamera::vfunc_39 (70 B)
-// [TODO] 0x0055DC20 BlendCamera::vfunc_43 (70 B)
+// ============================================================================
+// [VERIFIED] BlendCamera::vfunc_39 (0x0055DBD0, 70 B)
+// By: RRutherrfordd (Founder) | Flags: /O2 /Ot /Oy /G7 /Gd /GR /EHsc /Zp4
+// ============================================================================
+// bin: pc
+// va: 0x0055DBD0
+// what: 
+// tool: the portal's starter code (no AI), picked by Claude Opus 5.5
+
+// BlendCamera::vfunc_39 (PC 0x0055DBD0, 70 bytes)
+// Starter code written from the disassembly. Names and types are guesses; rename and
+// retype them as you work it out. Calls and globals already use their real addresses.
+
+struct FieldAC
+{
+    virtual void vfunc_00();
+    virtual void vfunc_01();
+    virtual void vfunc_02();
+    virtual void vfunc_03();
+    virtual void vfunc_04();
+    virtual void vfunc_05();
+    virtual void vfunc_06();
+    virtual void vfunc_07();
+    virtual void vfunc_08();
+    virtual void vfunc_09();
+    virtual void vfunc_10();
+    virtual void vfunc_11();
+    virtual void vfunc_12();
+    virtual void vfunc_13();
+    virtual void vfunc_14();
+    virtual void vfunc_15();
+    virtual void vfunc_16();
+    virtual void vfunc_17();
+    virtual void vfunc_18();
+    virtual void vfunc_19();
+    virtual void vfunc_20();
+    virtual void vfunc_21();
+    virtual void vfunc_22();
+    virtual void vfunc_23();
+    virtual void vfunc_24();
+    virtual void vfunc_25();
+    virtual void vfunc_26();
+    virtual void vfunc_27();
+    virtual void vfunc_28();
+    virtual void vfunc_29();
+    virtual void vfunc_30();
+    virtual void vfunc_31();
+    virtual void vfunc_32();
+    virtual void vfunc_33();
+    virtual void vfunc_34();
+    virtual void vfunc_35();
+    virtual void vfunc_36();
+    virtual void vfunc_37();
+    virtual void vfunc_38();
+    virtual void vfunc_39(int);
+};
+
+struct FieldB0
+{
+    virtual void vfunc_00();
+    virtual void vfunc_01();
+    virtual void vfunc_02();
+    virtual void vfunc_03();
+    virtual void vfunc_04();
+    virtual void vfunc_05();
+    virtual void vfunc_06();
+    virtual void vfunc_07();
+    virtual void vfunc_08();
+    virtual void vfunc_09();
+    virtual void vfunc_10();
+    virtual void vfunc_11();
+    virtual void vfunc_12();
+    virtual void vfunc_13();
+    virtual void vfunc_14();
+    virtual void vfunc_15();
+    virtual void vfunc_16();
+    virtual void vfunc_17();
+    virtual void vfunc_18();
+    virtual void vfunc_19();
+    virtual void vfunc_20();
+    virtual void vfunc_21();
+    virtual void vfunc_22();
+    virtual void vfunc_23();
+    virtual void vfunc_24();
+    virtual void vfunc_25();
+    virtual void vfunc_26();
+    virtual void vfunc_27();
+    virtual void vfunc_28();
+    virtual void vfunc_29();
+    virtual void vfunc_30();
+    virtual void vfunc_31();
+    virtual void vfunc_32();
+    virtual void vfunc_33();
+    virtual void vfunc_34();
+    virtual void vfunc_35();
+    virtual void vfunc_36();
+    virtual void vfunc_37();
+    virtual void vfunc_38();
+    virtual void vfunc_39(int);
+};
+
+class BlendCamera
+{
+public:
+    virtual void vfunc_00();
+    virtual void vfunc_01();
+    virtual void vfunc_02();
+    virtual void vfunc_03();
+    virtual void vfunc_04();
+    virtual void vfunc_05();
+    virtual void vfunc_06();
+    virtual void vfunc_07();
+    virtual void vfunc_08();
+    virtual void vfunc_09();
+    virtual void vfunc_10();
+    virtual void vfunc_11();
+    virtual void vfunc_12();
+    virtual void vfunc_13();
+    virtual void vfunc_14();
+    virtual void vfunc_15();
+    virtual void vfunc_16();
+    virtual void vfunc_17();
+    virtual void vfunc_18();
+    virtual void vfunc_19();
+    virtual void vfunc_20();
+    virtual void vfunc_21();
+    virtual void vfunc_22();
+    virtual void vfunc_23();
+    virtual void vfunc_24();
+    virtual void vfunc_25();
+    virtual void vfunc_26();
+    virtual void vfunc_27();
+    virtual void vfunc_28();
+    virtual void vfunc_29();
+    virtual void vfunc_30();
+    virtual void vfunc_31();
+    virtual void vfunc_32();
+    virtual void vfunc_33();
+    virtual void vfunc_34();
+    virtual void vfunc_35();
+    virtual void vfunc_36();
+    virtual void vfunc_37();
+    virtual void vfunc_38();
+    virtual void vfunc_39(int a1);
+    char m_pad04[0xA8];
+    FieldAC* m_FieldAC; // +0xAC
+    FieldB0* m_FieldB0; // +0xB0
+    unsigned char m_FieldB4; // +0xB4
+};
+
+void BlendCamera::vfunc_39(int a1)
+{
+    if (m_FieldAC) {
+        if (!m_FieldB4) goto L_29;
+        m_FieldAC->vfunc_39(a1);
+    }
+L_29:
+    if (m_FieldB0) {
+        m_FieldB0->vfunc_39(a1);
+    }
+}
+
+// ============================================================================
+// [VERIFIED] BlendCamera::vfunc_43 (0x0055DC20, 70 B)
+// By: RRutherrfordd (Founder) | Flags: /O2 /Ot /Oy /G7 /Gd /GR /EHsc /Zp4
+// ============================================================================
+// bin: pc
+// va: 0x0055DC20
+// what: 
+// tool: the portal's starter code (no AI), picked by Claude Opus 5.5
+
+// BlendCamera::vfunc_43 (PC 0x0055DC20, 70 bytes)
+// Starter code written from the disassembly. Names and types are guesses; rename and
+// retype them as you work it out. Calls and globals already use their real addresses.
+
+struct FieldAC
+{
+    virtual void vfunc_00();
+    virtual void vfunc_01();
+    virtual void vfunc_02();
+    virtual void vfunc_03();
+    virtual void vfunc_04();
+    virtual void vfunc_05();
+    virtual void vfunc_06();
+    virtual void vfunc_07();
+    virtual void vfunc_08();
+    virtual void vfunc_09();
+    virtual void vfunc_10();
+    virtual void vfunc_11();
+    virtual void vfunc_12();
+    virtual void vfunc_13();
+    virtual void vfunc_14();
+    virtual void vfunc_15();
+    virtual void vfunc_16();
+    virtual void vfunc_17();
+    virtual void vfunc_18();
+    virtual void vfunc_19();
+    virtual void vfunc_20();
+    virtual void vfunc_21();
+    virtual void vfunc_22();
+    virtual void vfunc_23();
+    virtual void vfunc_24();
+    virtual void vfunc_25();
+    virtual void vfunc_26();
+    virtual void vfunc_27();
+    virtual void vfunc_28();
+    virtual void vfunc_29();
+    virtual void vfunc_30();
+    virtual void vfunc_31();
+    virtual void vfunc_32();
+    virtual void vfunc_33();
+    virtual void vfunc_34();
+    virtual void vfunc_35();
+    virtual void vfunc_36();
+    virtual void vfunc_37();
+    virtual void vfunc_38();
+    virtual void vfunc_39();
+    virtual void vfunc_40();
+    virtual void vfunc_41();
+    virtual void vfunc_42();
+    virtual void vfunc_43(int);
+};
+
+struct FieldB0
+{
+    virtual void vfunc_00();
+    virtual void vfunc_01();
+    virtual void vfunc_02();
+    virtual void vfunc_03();
+    virtual void vfunc_04();
+    virtual void vfunc_05();
+    virtual void vfunc_06();
+    virtual void vfunc_07();
+    virtual void vfunc_08();
+    virtual void vfunc_09();
+    virtual void vfunc_10();
+    virtual void vfunc_11();
+    virtual void vfunc_12();
+    virtual void vfunc_13();
+    virtual void vfunc_14();
+    virtual void vfunc_15();
+    virtual void vfunc_16();
+    virtual void vfunc_17();
+    virtual void vfunc_18();
+    virtual void vfunc_19();
+    virtual void vfunc_20();
+    virtual void vfunc_21();
+    virtual void vfunc_22();
+    virtual void vfunc_23();
+    virtual void vfunc_24();
+    virtual void vfunc_25();
+    virtual void vfunc_26();
+    virtual void vfunc_27();
+    virtual void vfunc_28();
+    virtual void vfunc_29();
+    virtual void vfunc_30();
+    virtual void vfunc_31();
+    virtual void vfunc_32();
+    virtual void vfunc_33();
+    virtual void vfunc_34();
+    virtual void vfunc_35();
+    virtual void vfunc_36();
+    virtual void vfunc_37();
+    virtual void vfunc_38();
+    virtual void vfunc_39();
+    virtual void vfunc_40();
+    virtual void vfunc_41();
+    virtual void vfunc_42();
+    virtual void vfunc_43(int);
+};
+
+class BlendCamera
+{
+public:
+    virtual void vfunc_00();
+    virtual void vfunc_01();
+    virtual void vfunc_02();
+    virtual void vfunc_03();
+    virtual void vfunc_04();
+    virtual void vfunc_05();
+    virtual void vfunc_06();
+    virtual void vfunc_07();
+    virtual void vfunc_08();
+    virtual void vfunc_09();
+    virtual void vfunc_10();
+    virtual void vfunc_11();
+    virtual void vfunc_12();
+    virtual void vfunc_13();
+    virtual void vfunc_14();
+    virtual void vfunc_15();
+    virtual void vfunc_16();
+    virtual void vfunc_17();
+    virtual void vfunc_18();
+    virtual void vfunc_19();
+    virtual void vfunc_20();
+    virtual void vfunc_21();
+    virtual void vfunc_22();
+    virtual void vfunc_23();
+    virtual void vfunc_24();
+    virtual void vfunc_25();
+    virtual void vfunc_26();
+    virtual void vfunc_27();
+    virtual void vfunc_28();
+    virtual void vfunc_29();
+    virtual void vfunc_30();
+    virtual void vfunc_31();
+    virtual void vfunc_32();
+    virtual void vfunc_33();
+    virtual void vfunc_34();
+    virtual void vfunc_35();
+    virtual void vfunc_36();
+    virtual void vfunc_37();
+    virtual void vfunc_38();
+    virtual void vfunc_39();
+    virtual void vfunc_40();
+    virtual void vfunc_41();
+    virtual void vfunc_42();
+    virtual void vfunc_43(int a1);
+    char m_pad04[0xA8];
+    FieldAC* m_FieldAC; // +0xAC
+    FieldB0* m_FieldB0; // +0xB0
+    unsigned char m_FieldB4; // +0xB4
+};
+
+void BlendCamera::vfunc_43(int a1)
+{
+    if (m_FieldAC) {
+        if (!m_FieldB4) goto L_29;
+        m_FieldAC->vfunc_43(a1);
+    }
+L_29:
+    if (m_FieldB0) {
+        m_FieldB0->vfunc_43(a1);
+    }
+}
+
 // [TODO] 0x0055DC70 sub_0055DC70 (95 B)
 // ============================================================================
 // [VERIFIED] BlendCamera::vfunc_00 (0x0055DCD0, 6 B)
@@ -214709,7 +217075,76 @@ bool Class_0056DEE0::sub_0056DEE0()
     return m_Field09;
 }
 
-// [TODO] 0x0056DEF0 sub_0056DEF0 (147 B)
+// ============================================================================
+// [VERIFIED] sub_0056DEF0 (0x0056DEF0, 147 B)
+// By: RRutherrfordd (Founder) | Flags: /O2 /Ot /Oy /G7 /Gd /GR /EHsc /Zp4
+// ============================================================================
+// bin: pc
+// va: 0x0056DEF0
+// what: 
+// tool: the portal's starter code (no AI), picked by Claude Opus 5.5
+
+// sub_0056DEF0 (PC 0x0056DEF0, 147 bytes)
+// Starter code written from the disassembly. Names and types are guesses; rename and
+// retype them as you work it out. Calls and globals already use their real addresses.
+
+struct Field00
+{
+    bool sub_004444E0(int);
+    bool sub_00572150();
+};
+
+struct Object
+{
+    void sub_0058E060();
+};
+
+extern "C" char DAT_007352C0[];
+extern "C" char DAT_0073A35C[];
+extern "C" char DAT_007477F0[];
+extern "C" void __cdecl sub_00492520(int, int, int, int);
+extern "C" void __cdecl sub_0049B6A0(int, int, int, int);
+extern "C" int __cdecl sub_0049BE20(int);
+extern "C" void __cdecl sub_004A4C20(void);
+
+class Class_0056DEF0
+{
+public:
+    void sub_0056DEF0();
+    Field00* m_Field00; // +0x00
+    int m_Field04; // +0x04
+    unsigned char m_Field08; // +0x08
+    unsigned char m_Field09; // +0x09
+    unsigned char m_Field0A; // +0x0A
+};
+
+void Class_0056DEF0::sub_0056DEF0()
+{
+    Field00* t4;
+
+    if (!m_Field09) goto L_91;
+    if (m_Field08) {
+        sub_0049B6A0(sub_0049BE20((int)DAT_007477F0), 500, 0, 0);
+        sub_004A4C20();
+        m_Field08 = 0;
+    }
+    m_Field04 = 0;
+    if (m_Field0A) {
+        t4 = m_Field00;
+        if (*(int*)((int)m_Field00 + 744)) goto L_5E;
+        ((Object*)(int)t4 + 684)->sub_0058E060();
+    }
+L_5E:
+    if (m_Field00->sub_00572150()) {
+        if (m_Field00->sub_004444E0(35)) {
+            sub_00492520((int)m_Field00, 2, (int)DAT_0073A35C, (int)DAT_007352C0);
+        }
+        m_Field09 = 0;
+    }
+L_91:
+    ;
+}
+
 // ============================================================================
 // [VERIFIED] sub_0056DF90 (0x0056DF90, 23 B)
 // By: RRutherrfordd (Founder) | Flags: /O2 /Ot /Oy /G7 /Gd /GR /EHsc /Zp4
@@ -215498,7 +217933,49 @@ void __cdecl sub_0056F970(int a1, int a2, int a3)
     DAT_007CF474 = sub_004C05C0(*(int*)(a3 + 4));
 }
 
-// [TODO] 0x0056F990 sub_0056F990 (40 B)
+// ============================================================================
+// [VERIFIED] sub_0056F990 (0x0056F990, 40 B)
+// By: RRutherrfordd (Founder) | Flags: /O2 /Ot /Oy /G6 /Gd /GR /EHsc /Zp4
+// ============================================================================
+// bin: pc
+// va: 0x0056F990
+// what: 
+// tool: the portal's starter code (no AI), picked by Claude Opus 5.5
+
+// sub_0056F990 (PC 0x0056F990, 40 bytes)
+// Starter code written from the disassembly. Names and types are guesses; rename and
+// retype them as you work it out. Calls and globals already use their real addresses.
+
+struct Object
+{
+    void sub_004BF5B0(int);
+};
+
+class Class_0056F990
+{
+public:
+    void sub_0056F990();
+    int m_Field00; // +0x00
+    int m_Field04; // +0x04
+    int m_Field08; // +0x08
+    int m_Field0C; // +0x0C
+    int m_Field10; // +0x10
+    int m_Field14; // +0x14
+    int m_Field18; // +0x18
+};
+
+void Class_0056F990::sub_0056F990()
+{
+    m_Field00 = -1;
+    m_Field04 = 0;
+    m_Field08 = 0;
+    m_Field0C = 0;
+    m_Field10 = 0;
+    m_Field14 = -1;
+    m_Field18 = 0;
+    ((Object*)(int)this + 28)->sub_004BF5B0(0);
+}
+
 // ============================================================================
 // [VERIFIED] CharacterContext::vfunc_00 (0x0056F9C0, 31 B)
 // By: RRutherrfordd (Founder) | Flags: /O2 /Ot /Oy /G6 /Gd /GR /EHsc /Zp4
@@ -223988,7 +226465,45 @@ extern "C" void __fastcall sub_00575E70(char* value, int unused, int value2, int
     return;
 }
 
-// [TODO] 0x00575EA0 sub_00575EA0 (59 B)
+// ============================================================================
+// [VERIFIED] sub_00575EA0 (0x00575EA0, 59 B)
+// By: RRutherrfordd (Founder) | Flags: /O2 /Ot /Oy /G7 /Gd /GR /EHsc /Zp4
+// ============================================================================
+// bin: pc
+// va: 0x00575EA0
+// what: 
+// tool: the portal's starter code (no AI), picked by Claude Opus 5.5
+
+// sub_00575EA0 (PC 0x00575EA0, 59 bytes)
+// Starter code written from the disassembly. Names and types are guesses; rename and
+// retype them as you work it out. Calls and globals already use their real addresses.
+
+struct Object
+{
+    void sub_00401490();
+    void sub_004015D0();
+};
+
+extern "C" int __cdecl sub_005746F0(void);
+
+int __cdecl sub_00575EA0(int a1)
+{
+    int r_edi, t4;
+
+    r_edi = sub_005746F0();
+    ((Object*)r_edi)->sub_00401490();
+    if (!*(int*)(a1 + 16)) {
+        if (!*(int*)a1) goto L_26;
+    }
+    ((Object*)a1)->sub_004015D0();
+L_26:
+    t4 = *(int*)(a1 + 4);
+    *(int*)(r_edi + 8) = *(int*)(a1 + 4);
+    *(int*)(r_edi + 12) = *(int*)(a1 + 8);
+    *(int*)(r_edi + 16) = *(int*)(a1 + 12);
+    return t4;
+}
+
 // ============================================================================
 // [VERIFIED] sub_00575EE0 = CharacterObject::IsEnemyOfTony (0x00575EE0, 46 B)
 // By: RRutherrfordd (Founder) | Flags: /O2 /Ot /Oy /G6 /Gd /GR /EHsc /Zp4
@@ -255456,7 +257971,88 @@ void ExoticsHUD2::vfunc_04(int a1)
 }
 
 // [TODO] 0x0059E4F0 ExoticsHUD2::vfunc_54 (209 B)
-// [TODO] 0x0059E5D0 sub_0059E5D0 (61 B)
+// ============================================================================
+// [VERIFIED] sub_0059E5D0 (0x0059E5D0, 61 B)
+// By: RRutherrfordd (Founder) | Flags: /O2 /Ot /Oy /G7 /Gd /GR /EHsc /Zp4
+// ============================================================================
+// bin: pc
+// va: 0x0059E5D0
+// what: 
+// tool: the portal's starter code (no AI), picked by Claude Opus 5.5
+
+// sub_0059E5D0 (PC 0x0059E5D0, 61 bytes)
+// Starter code written from the disassembly. Names and types are guesses; rename and
+// retype them as you work it out. Calls and globals already use their real addresses.
+
+struct Field68
+{
+    virtual void vfunc_00();
+    virtual void vfunc_01();
+    virtual void vfunc_02();
+    virtual void vfunc_03();
+    virtual void vfunc_04();
+    virtual void vfunc_05();
+    virtual void vfunc_06(int, int);
+};
+
+extern "C" char DAT_0073940C[];
+extern "C" char DAT_0074CBE8[];
+extern "C" void __cdecl sub_004922D0(int, int, int, int, int);
+
+class Class_0059E5D0
+{
+public:
+    virtual void vfunc_00();
+    virtual void vfunc_01();
+    virtual void vfunc_02();
+    virtual void vfunc_03();
+    virtual void vfunc_04();
+    virtual void vfunc_05();
+    virtual void vfunc_06();
+    virtual void vfunc_07();
+    virtual void vfunc_08();
+    virtual void vfunc_09();
+    virtual void vfunc_10();
+    virtual void vfunc_11();
+    virtual void vfunc_12();
+    virtual void vfunc_13();
+    virtual void vfunc_14();
+    virtual void vfunc_15();
+    virtual void vfunc_16();
+    virtual void vfunc_17();
+    virtual void vfunc_18();
+    virtual void vfunc_19();
+    virtual void vfunc_20();
+    virtual void vfunc_21();
+    virtual void vfunc_22();
+    virtual void vfunc_23();
+    virtual void vfunc_24();
+    virtual void vfunc_25();
+    virtual void vfunc_26();
+    virtual void vfunc_27();
+    virtual void vfunc_28();
+    virtual void vfunc_29();
+    virtual void vfunc_30();
+    virtual void vfunc_31();
+    virtual void vfunc_32();
+    virtual void vfunc_33();
+    virtual void vfunc_34();
+    virtual void vfunc_35();
+    virtual void vfunc_36(int, int);
+    void sub_0059E5D0();
+    char m_pad04[0x64];
+    Field68* m_Field68; // +0x68
+};
+
+void Class_0059E5D0::sub_0059E5D0()
+{
+    if (m_Field68) {
+        m_Field68->vfunc_06(0, (int)DAT_0074CBE8);
+    }
+    sub_004922D0((int)DAT_0073940C, 0, 0, 0, -1);
+    vfunc_36(0, 1);
+}
+
 // [TODO] 0x0059E610 sub_0059E610 (368 B)
 // [TODO] 0x0059E780 sub_0059E780 (184 B)
 // ============================================================================
@@ -261058,7 +263654,99 @@ L_3C:
 // [TODO] 0x005A5B60 sub_005A5B60 (307 B)
 // [TODO] 0x005A5CA0 sub_005A5CA0 (89 B)
 // [TODO] 0x005A5D00 sub_005A5D00 (1188 B)
-// [TODO] 0x005A61B0 sub_005A61B0 (148 B)
+// ============================================================================
+// [VERIFIED] sub_005A61B0 (0x005A61B0, 148 B)
+// By: RRutherrfordd (Founder) | Flags: /O2 /Ot /Oy /G7 /Gd /GR /EHsc /Zp4
+// ============================================================================
+// bin: pc
+// va: 0x005A61B0
+// what: 
+// tool: the portal's starter code (no AI), picked by Claude Opus 5.5
+
+// sub_005A61B0 (PC 0x005A61B0, 148 bytes)
+// Starter code written from the disassembly. Names and types are guesses; rename and
+// retype them as you work it out. Calls and globals already use their real addresses.
+
+struct Object
+{
+    virtual void vfunc_00();
+    virtual void vfunc_01();
+    virtual void vfunc_02();
+    virtual void vfunc_03();
+    virtual void vfunc_04();
+    virtual void vfunc_05();
+    virtual void vfunc_06();
+    virtual void vfunc_07();
+    virtual void vfunc_08();
+    virtual void vfunc_09();
+    virtual void vfunc_10();
+    virtual void vfunc_11();
+    virtual void vfunc_12();
+    virtual void vfunc_13();
+    virtual void vfunc_14();
+    virtual void vfunc_15();
+    virtual void vfunc_16();
+    virtual void vfunc_17();
+    virtual void vfunc_18();
+    virtual void vfunc_19();
+    virtual void vfunc_20();
+    virtual void vfunc_21();
+    virtual void vfunc_22();
+    virtual void vfunc_23();
+    virtual void vfunc_24();
+    virtual void vfunc_25();
+    virtual void vfunc_26();
+    virtual void vfunc_27();
+    virtual void vfunc_28();
+    virtual void vfunc_29();
+    virtual void vfunc_30();
+    virtual void vfunc_31();
+    virtual void vfunc_32();
+    virtual void vfunc_33();
+    virtual void vfunc_34();
+    virtual void vfunc_35(int, int, int);
+    virtual void vfunc_36(int, int);
+    void sub_00444DE0();
+};
+
+extern "C" char DAT_0074E728[];
+extern "C" void __cdecl sub_004922D0(int, int, int, int, int);
+
+class Class_005A61B0
+{
+public:
+    void sub_005A61B0();
+};
+
+void Class_005A61B0::sub_005A61B0()
+{
+    int r_ebx, r_edi, r_esi, t1;
+
+    r_edi = (int)this;
+    if (*(unsigned char*)(r_edi + 88) & 2) {
+        r_ebx = *(int*)(r_edi + 28);
+        r_ebx -= *(int*)(r_edi + 24);
+        r_ebx >>= 2;
+        r_esi = 0;
+        if (r_ebx > 0) {
+            do {
+                t1 = *(int*)(*(int*)(r_edi + 24) + (r_esi * 4));
+                if (*(int*)(*(int*)(r_edi + 24) + (r_esi * 4))) {
+                    ((Object*)t1)->vfunc_36(0, 1);
+                    ((Object*)*(int*)(*(int*)(r_edi + 24) + (r_esi * 4)))->vfunc_35(0, 1, 1);
+                    ((Object*)*(int*)(*(int*)(r_edi + 24) + (r_esi * 4)))->vfunc_14();
+                    ((Object*)*(int*)(*(int*)(r_edi + 24) + (r_esi * 4)))->sub_00444DE0();
+                    *(int*)(*(int*)(r_edi + 24) + (r_esi * 4)) = 0;
+                }
+                r_esi += 1;
+            } while (r_esi < r_ebx);
+        }
+        *(int*)(r_edi + 28) = *(int*)(r_edi + 24);
+        sub_004922D0((int)DAT_0074E728, 0, 0, 0, -1);
+        *(unsigned char*)(r_edi + 88) &= 253;
+    }
+}
+
 // [TODO] 0x005A6250 sub_005A6250 (112 B)
 // [TODO] 0x005A62C0 sub_005A62C0 (70 B)
 // [TODO] 0x005A6310 sub_005A6310 (338 B)
@@ -262509,7 +265197,43 @@ bool MapHUD2::vfunc_37(int a1, int a2)
     return false;
 }
 
-// [TODO] 0x005A8CD0 sub_005A8CD0 (53 B)
+// ============================================================================
+// [VERIFIED] sub_005A8CD0 (0x005A8CD0, 53 B)
+// By: RRutherrfordd (Founder) | Flags: /O2 /Ot /Oy /G6 /Gd /GR /EHsc /Zp4
+// ============================================================================
+// bin: pc
+// va: 0x005A8CD0
+// what: 
+// tool: Claude Opus 5.5
+// sub_005A8CD0 (PC 0x005A8CD0, 53 bytes)
+// Starter code written from the disassembly. Names and types are guesses; rename and
+// retype them as you work it out. Calls and globals already use their real addresses.
+struct Object
+{
+    virtual void vfunc_00(); virtual void vfunc_01(); virtual void vfunc_02(); virtual void vfunc_03();
+    virtual void vfunc_04(); virtual void vfunc_05(); virtual void vfunc_06(); virtual void vfunc_07();
+    virtual void vfunc_08(); virtual void vfunc_09(); virtual void vfunc_10(); virtual void vfunc_11();
+    virtual void vfunc_12(); virtual void vfunc_13(); virtual void vfunc_14(); virtual void vfunc_15();
+    virtual void vfunc_16();
+    virtual void vfunc_17(int);
+    virtual void vfunc_18(); virtual void vfunc_19(); virtual void vfunc_20(); virtual void vfunc_21();
+    virtual void vfunc_22(); virtual void vfunc_23(); virtual void vfunc_24(); virtual void vfunc_25();
+    virtual void vfunc_26(); virtual void vfunc_27(); virtual void vfunc_28(); virtual void vfunc_29();
+    virtual void vfunc_30(); virtual void vfunc_31(); virtual void vfunc_32(); virtual void vfunc_33();
+    virtual void vfunc_34(bool*);
+};
+extern "C" char DAT_0074EF60[];
+extern "C" Object* __cdecl sub_00438F20(const char*);
+void __stdcall sub_005A8CD0(int a1)
+{
+    bool flag;
+    Object* o = sub_00438F20(DAT_0074EF60);
+    if (o) {
+        o->vfunc_34(&flag);
+        o->vfunc_17(a1);
+    }
+}
+
 // [TODO] 0x005A8D10 sub_005A8D10 (746 B)
 // ============================================================================
 // [VERIFIED] sub_005A9000 (0x005A9000, 123 B)
@@ -265744,7 +268468,94 @@ bool ViceCopHUD::vfunc_45(int a1)
 }
 
 // [TODO] 0x005B12C0 sub_005B12C0 (294 B)
-// [TODO] 0x005B13F0 sub_005B13F0 (73 B)
+// ============================================================================
+// [VERIFIED] sub_005B13F0 (0x005B13F0, 73 B)
+// By: RRutherrfordd (Founder) | Flags: /O2 /Ot /Oy /G7 /Gd /GR /EHsc /Zp4
+// ============================================================================
+// bin: pc
+// va: 0x005B13F0
+// what: 
+// tool: the portal's starter code (no AI), picked by Claude Opus 5.5
+
+// sub_005B13F0 (PC 0x005B13F0, 73 bytes)
+// Starter code written from the disassembly. Names and types are guesses; rename and
+// retype them as you work it out. Calls and globals already use their real addresses.
+
+struct Field80
+{
+    virtual void vfunc_00();
+    virtual void vfunc_01();
+    virtual void vfunc_02();
+    virtual void vfunc_03();
+    virtual void vfunc_04();
+    virtual void vfunc_05();
+    virtual void vfunc_06(int, int);
+};
+
+struct Object
+{
+    bool sub_005A9150();
+};
+
+extern "C" char DAT_0074FDAC[];
+extern "C" int DAT_00827514;
+
+class Class_005B13F0
+{
+public:
+    virtual void vfunc_00();
+    virtual void vfunc_01();
+    virtual void vfunc_02();
+    virtual void vfunc_03();
+    virtual void vfunc_04();
+    virtual void vfunc_05();
+    virtual void vfunc_06();
+    virtual void vfunc_07();
+    virtual void vfunc_08();
+    virtual void vfunc_09();
+    virtual void vfunc_10();
+    virtual void vfunc_11();
+    virtual void vfunc_12();
+    virtual void vfunc_13();
+    virtual void vfunc_14();
+    virtual void vfunc_15();
+    virtual void vfunc_16();
+    virtual void vfunc_17();
+    virtual void vfunc_18();
+    virtual void vfunc_19();
+    virtual void vfunc_20();
+    virtual void vfunc_21();
+    virtual void vfunc_22();
+    virtual void vfunc_23();
+    virtual void vfunc_24();
+    virtual void vfunc_25();
+    virtual void vfunc_26();
+    virtual void vfunc_27();
+    virtual void vfunc_28();
+    virtual void vfunc_29();
+    virtual void vfunc_30();
+    virtual void vfunc_31();
+    virtual void vfunc_32();
+    virtual void vfunc_33();
+    virtual void vfunc_34();
+    virtual void vfunc_35();
+    virtual void vfunc_36(int, int);
+    void sub_005B13F0();
+    char m_pad04[0x7C];
+    Field80* m_Field80; // +0x80
+};
+
+void Class_005B13F0::sub_005B13F0()
+{
+    if (((Object*)DAT_00827514)->sub_005A9150()) {
+        *(bool*)(DAT_00827514 + 356) = false;
+        if (m_Field80) {
+            m_Field80->vfunc_06(0, (int)DAT_0074FDAC);
+        }
+        vfunc_36(0, 1);
+    }
+}
+
 // ============================================================================
 // [VERIFIED] ViceCopHUD::vfunc_00 (0x005B1440, 28 B)
 // By: RRutherrfordd (Founder) | Flags: /O2 /Ot /Oy /G7 /Gd /GR /EHsc /Zp4
@@ -265836,7 +268647,144 @@ L_1C:
 // [TODO] 0x005B1480 sub_005B1480 (64 B)
 // [TODO] 0x005B14C0 sub_005B14C0 (73 B)
 // [TODO] 0x005B1510 sub_005B1510 (126 B)
-// [TODO] 0x005B1590 ViceCopHUD::ViceCopHUDMenuItem::vfunc_05 (115 B)
+// ============================================================================
+// [VERIFIED] ViceCopHUD::ViceCopHUDMenuItem::vfunc_05 (0x005B1590, 115 B)
+// By: RRutherrfordd (Founder) | Flags: /O2 /Ot /Oy /G7 /Gd /GR /EHsc /Zp4
+// ============================================================================
+// bin: pc
+// va: 0x005B1590
+// what: 
+// tool: the portal's starter code (no AI), picked by Claude Opus 5.5
+
+// ViceCopHUD::ViceCopHUDMenuItem::vfunc_05 (PC 0x005B1590, 115 bytes)
+// Starter code written from the disassembly. Names and types are guesses; rename and
+// retype them as you work it out. Calls and globals already use their real addresses.
+
+struct Field30
+{
+    virtual void vfunc_00();
+    virtual void vfunc_01();
+    virtual void vfunc_02();
+    virtual void vfunc_03();
+    virtual void vfunc_04();
+    virtual void vfunc_05();
+    virtual void vfunc_06();
+    virtual void vfunc_07();
+    virtual void vfunc_08();
+    virtual void vfunc_09();
+    virtual void vfunc_10();
+    virtual void vfunc_11();
+    virtual void vfunc_12();
+    virtual void vfunc_13();
+    virtual void vfunc_14();
+    virtual void vfunc_15();
+    virtual void vfunc_16();
+    virtual void vfunc_17();
+    virtual void vfunc_18();
+    virtual void vfunc_19();
+    virtual void vfunc_20();
+    virtual void vfunc_21();
+    virtual void vfunc_22();
+    virtual void vfunc_23();
+    virtual void vfunc_24();
+    virtual void vfunc_25();
+    virtual void vfunc_26();
+    virtual void vfunc_27();
+    virtual void vfunc_28();
+    virtual void vfunc_29(int);
+};
+
+struct Field3C
+{
+    virtual void vfunc_00();
+    virtual void vfunc_01(float);
+    virtual void vfunc_02();
+    virtual void vfunc_03();
+    virtual void vfunc_04(float);
+};
+
+struct Field40
+{
+    virtual void vfunc_00();
+    virtual void vfunc_01();
+    virtual void vfunc_02();
+    virtual void vfunc_03();
+    virtual void vfunc_04();
+    virtual void vfunc_05();
+    virtual void vfunc_06();
+    virtual void vfunc_07();
+    virtual void vfunc_08();
+    virtual void vfunc_09();
+    virtual void vfunc_10();
+    virtual void vfunc_11();
+    virtual void vfunc_12();
+    virtual void vfunc_13();
+    virtual void vfunc_14();
+    virtual void vfunc_15();
+    virtual void vfunc_16();
+    virtual void vfunc_17();
+    virtual void vfunc_18();
+    virtual void vfunc_19();
+    virtual void vfunc_20();
+    virtual void vfunc_21();
+    virtual void vfunc_22();
+    virtual void vfunc_23();
+    virtual void vfunc_24();
+    virtual void vfunc_25();
+    virtual void vfunc_26();
+    virtual void vfunc_27();
+    virtual void vfunc_28();
+    virtual void vfunc_29();
+    virtual void vfunc_30();
+    virtual void vfunc_31();
+    virtual void vfunc_32();
+    virtual void vfunc_33();
+    virtual void vfunc_34();
+    virtual void vfunc_35();
+    virtual void vfunc_36();
+    virtual void vfunc_37();
+    virtual void vfunc_38();
+    virtual void vfunc_39(int, int, int);
+};
+
+extern "C" char DAT_0072FC64[];
+extern "C" char DAT_0074C928[];
+extern "C" int __cdecl sub_00437A40(int, int, int);
+
+namespace ViceCopHUD {
+
+class ViceCopHUDMenuItem
+{
+public:
+    virtual void vfunc_00();
+    virtual void vfunc_01();
+    virtual void vfunc_02();
+    virtual void vfunc_03();
+    virtual void vfunc_04();
+    virtual void vfunc_05(int a1);
+    char m_pad04[0x2C];
+    Field30* m_Field30; // +0x30
+    char m_pad34[0x8];
+    Field3C* m_Field3C; // +0x3C
+    Field40* m_Field40; // +0x40
+};
+
+void ViceCopHUDMenuItem::vfunc_05(int a1)
+{
+    if (m_Field40) {
+        m_Field40->vfunc_39(sub_00437A40(*(int*)(a1 + 20), (int)DAT_0074C928, (int)DAT_0072FC64), 0, 1);
+    }
+    m_Field3C->vfunc_04((float)*(int*)(a1 + 16));
+    m_Field3C->vfunc_01((float)*(int*)(a1 + 12));
+    if (m_Field30) {
+        a1 = 0;
+        m_Field30->vfunc_29(a1);
+        return;
+    }
+}
+
+}
+
 // ============================================================================
 // [VERIFIED] ViceCopHUD::ViceCopHUDMenuItem::vfunc_01 (0x005B1610, 80 B)
 // By: dnb4ever | Flags: /O2 /Ot /Oy /G7 /Gd /GR /EHsc /Zp4
@@ -266087,7 +269035,101 @@ void Class_005B1700::sub_005B1700()
 
 // [TODO] 0x005B1740 sub_005B1740 (500 B)
 // [TODO] 0x005B1940 sub_005B1940 (184 B)
-// [TODO] 0x005B1A00 sub_005B1A00 (65 B)
+// ============================================================================
+// [VERIFIED] sub_005B1A00 (0x005B1A00, 65 B)
+// By: RRutherrfordd (Founder) | Flags: /O2 /Ot /Oy /G7 /Gd /GR /EHsc /Zp4
+// ============================================================================
+// bin: pc
+// va: 0x005B1A00
+// what: 
+// tool: the portal's starter code (no AI), picked by Claude Opus 5.5
+
+// sub_005B1A00 (PC 0x005B1A00, 65 bytes)
+// Starter code written from the disassembly. Names and types are guesses; rename and
+// retype them as you work it out. Calls and globals already use their real addresses.
+
+struct Field5C
+{
+    bool sub_0043AED0();
+};
+
+struct Field6C
+{
+    virtual void vfunc_00();
+    virtual void vfunc_01();
+    virtual void vfunc_02();
+    virtual void vfunc_03();
+    virtual void vfunc_04();
+    virtual void vfunc_05();
+    virtual void vfunc_06(int, int);
+};
+
+extern "C" char DAT_0074FDAC[];
+
+class Class_005B1A00
+{
+public:
+    virtual void vfunc_00();
+    virtual void vfunc_01();
+    virtual void vfunc_02();
+    virtual void vfunc_03();
+    virtual void vfunc_04();
+    virtual void vfunc_05();
+    virtual void vfunc_06();
+    virtual void vfunc_07();
+    virtual void vfunc_08();
+    virtual void vfunc_09();
+    virtual void vfunc_10();
+    virtual void vfunc_11();
+    virtual void vfunc_12();
+    virtual void vfunc_13();
+    virtual void vfunc_14();
+    virtual void vfunc_15();
+    virtual void vfunc_16();
+    virtual void vfunc_17();
+    virtual void vfunc_18();
+    virtual void vfunc_19();
+    virtual void vfunc_20();
+    virtual void vfunc_21();
+    virtual void vfunc_22();
+    virtual void vfunc_23();
+    virtual void vfunc_24();
+    virtual void vfunc_25();
+    virtual void vfunc_26();
+    virtual void vfunc_27();
+    virtual void vfunc_28();
+    virtual void vfunc_29();
+    virtual void vfunc_30();
+    virtual void vfunc_31();
+    virtual void vfunc_32();
+    virtual void vfunc_33();
+    virtual void vfunc_34();
+    virtual void vfunc_35();
+    virtual void vfunc_36(int, int);
+    void sub_005B1A00();
+    char m_pad04[0x58];
+    Field5C* m_Field5C; // +0x5C
+    char m_pad60[0xC];
+    Field6C* m_Field6C; // +0x6C
+    char m_pad70[0x2E];
+    unsigned char m_Field9E; // +0x9E
+};
+
+void Class_005B1A00::sub_005B1A00()
+{
+    if (m_Field5C) {
+        if (!m_Field5C->sub_0043AED0()) goto L_3F;
+    }
+    if (m_Field6C) {
+        m_Field6C->vfunc_06(0, (int)DAT_0074FDAC);
+    }
+    if (!m_Field9E) {
+        vfunc_36(0, 1);
+    }
+L_3F:
+    ;
+}
+
 // [TODO] 0x005B1A50 sub_005B1A50 (497 B)
 // [TODO] 0x005B1C50 sub_005B1C50 (184 B)
 // [TODO] 0x005B1D10 sub_005B1D10 (106 B)
@@ -266988,7 +270030,99 @@ void Class_005B3FD0::sub_005B3FD0() {
 
 // [TODO] 0x005B4020 VehicleSelectionHUD::VehicleSelectionHUDMenuItem::vfunc_02 (122 B)
 // [TODO] 0x005B40A0 sub_005B40A0 (370 B)
-// [TODO] 0x005B4220 sub_005B4220 (73 B)
+// ============================================================================
+// [VERIFIED] sub_005B4220 (0x005B4220, 73 B)
+// By: RRutherrfordd (Founder) | Flags: /O2 /Ot /Oy /G7 /Gd /GR /EHsc /Zp4
+// ============================================================================
+// bin: pc
+// va: 0x005B4220
+// what: 
+// tool: the portal's starter code (no AI), picked by Claude Opus 5.5
+
+// sub_005B4220 (PC 0x005B4220, 73 bytes)
+// Starter code written from the disassembly. Names and types are guesses; rename and
+// retype them as you work it out. Calls and globals already use their real addresses.
+
+struct Field6C
+{
+    virtual void vfunc_00();
+    virtual void vfunc_01();
+    virtual void vfunc_02();
+    virtual void vfunc_03();
+    virtual void vfunc_04();
+    virtual void vfunc_05();
+    virtual void vfunc_06(int, int);
+};
+
+struct Object
+{
+    bool sub_005A9150();
+};
+
+extern "C" char DAT_0074FDAC[];
+extern "C" int DAT_00827514;
+
+class Class_005B4220
+{
+public:
+    virtual void vfunc_00();
+    virtual void vfunc_01();
+    virtual void vfunc_02();
+    virtual void vfunc_03();
+    virtual void vfunc_04();
+    virtual void vfunc_05();
+    virtual void vfunc_06();
+    virtual void vfunc_07();
+    virtual void vfunc_08();
+    virtual void vfunc_09();
+    virtual void vfunc_10();
+    virtual void vfunc_11();
+    virtual void vfunc_12();
+    virtual void vfunc_13();
+    virtual void vfunc_14();
+    virtual void vfunc_15();
+    virtual void vfunc_16();
+    virtual void vfunc_17();
+    virtual void vfunc_18();
+    virtual void vfunc_19();
+    virtual void vfunc_20();
+    virtual void vfunc_21();
+    virtual void vfunc_22();
+    virtual void vfunc_23();
+    virtual void vfunc_24();
+    virtual void vfunc_25();
+    virtual void vfunc_26();
+    virtual void vfunc_27();
+    virtual void vfunc_28();
+    virtual void vfunc_29();
+    virtual void vfunc_30();
+    virtual void vfunc_31();
+    virtual void vfunc_32();
+    virtual void vfunc_33();
+    virtual void vfunc_34();
+    virtual void vfunc_35();
+    virtual void vfunc_36(int, int);
+    void sub_005B4220();
+    char m_pad04[0x68];
+    Field6C* m_Field6C; // +0x6C
+    char m_pad70[0x4];
+    int m_Field74; // +0x74
+};
+
+void Class_005B4220::sub_005B4220()
+{
+    if (m_Field74 >= 6) {
+        if (!((Object*)DAT_00827514)->sub_005A9150()) goto L_47;
+        *(bool*)(DAT_00827514 + 356) = false;
+        if (m_Field6C) {
+            m_Field6C->vfunc_06(0, (int)DAT_0074FDAC);
+        }
+        vfunc_36(0, 1);
+    }
+L_47:
+    ;
+}
+
 // [TODO] 0x005B4270 sub_005B4270 (296 B)
 // ============================================================================
 // [VERIFIED] BusinessHUD::BusinessHUDMenuItem::vfunc_00 (0x005B43A0, 30 B)
@@ -267604,7 +270738,90 @@ int Class_005B56B0::sub_005B56B0()
 }
 
 // [TODO] 0x005B56F0 sub_005B56F0 (260 B)
-// [TODO] 0x005B5800 TeleportHUD::vfunc_45 (70 B)
+// ============================================================================
+// [VERIFIED] TeleportHUD::vfunc_45 (0x005B5800, 70 B)
+// By: RRutherrfordd (Founder) | Flags: /O2 /Ot /Oy /G6 /Gd /GR /EHsc /Zp4
+// ============================================================================
+// bin: pc
+// va: 0x005B5800
+// what: 
+// tool: the portal's starter code (no AI), picked by Claude Opus 5.5
+
+// TeleportHUD::vfunc_45 (PC 0x005B5800, 70 bytes)
+// Starter code written from the disassembly. Names and types are guesses; rename and
+// retype them as you work it out. Calls and globals already use their real addresses.
+
+extern "C" bool DAT_00822C1D;
+extern "C" bool __stdcall sub_005A44F0(int);
+
+class TeleportHUD
+{
+public:
+    virtual void vfunc_00();
+    virtual void vfunc_01();
+    virtual void vfunc_02();
+    virtual void vfunc_03();
+    virtual void vfunc_04();
+    virtual void vfunc_05();
+    virtual void vfunc_06();
+    virtual void vfunc_07();
+    virtual void vfunc_08();
+    virtual void vfunc_09();
+    virtual void vfunc_10();
+    virtual void vfunc_11();
+    virtual void vfunc_12();
+    virtual void vfunc_13();
+    virtual void vfunc_14();
+    virtual void vfunc_15();
+    virtual void vfunc_16();
+    virtual void vfunc_17();
+    virtual void vfunc_18();
+    virtual void vfunc_19();
+    virtual void vfunc_20();
+    virtual void vfunc_21();
+    virtual void vfunc_22();
+    virtual void vfunc_23();
+    virtual void vfunc_24();
+    virtual void vfunc_25();
+    virtual void vfunc_26();
+    virtual void vfunc_27();
+    virtual void vfunc_28();
+    virtual void vfunc_29();
+    virtual void vfunc_30();
+    virtual void vfunc_31();
+    virtual void vfunc_32();
+    virtual void vfunc_33();
+    virtual void vfunc_34();
+    virtual void vfunc_35();
+    virtual void vfunc_36();
+    virtual void vfunc_37();
+    virtual void vfunc_38();
+    virtual void vfunc_39();
+    virtual void vfunc_40();
+    virtual void vfunc_41();
+    virtual void vfunc_42();
+    virtual void vfunc_43();
+    virtual void vfunc_44();
+    virtual bool vfunc_45(int a1);
+    void sub_005B2690();
+    void sub_005B56F0();
+    char m_pad04[0x84];
+    int m_Field88; // +0x88
+};
+
+bool TeleportHUD::vfunc_45(int a1)
+{
+    if (sub_005A44F0(a1)) {
+        return true;
+    }
+    DAT_00822C1D = false;
+    vfunc_34();
+    sub_005B2690();
+    sub_005B56F0();
+    m_Field88 = -1;
+    return false;
+}
+
 // [TODO] 0x005B5850 sub_005B5850 (195 B)
 // [TODO] 0x005B5920 sub_005B5920 (912 B)
 // [TODO] 0x005B5CB0 sub_005B5CB0 (672 B)
@@ -277550,7 +280767,89 @@ void Class_005C2500::sub_005C2500(bool a1)
     }
 }
 
-// [TODO] 0x005C2540 DistanceBubble::vfunc_31 (65 B)
+// ============================================================================
+// [VERIFIED] DistanceBubble::vfunc_31 (0x005C2540, 65 B)
+// By: RRutherrfordd (Founder) | Flags: /O2 /Ot /Oy /G6 /Gd /GR /EHsc /Zp4
+// ============================================================================
+// bin: pc
+// va: 0x005C2540
+// what: 
+// tool: the portal's starter code (no AI), picked by Claude Opus 5.5
+
+// DistanceBubble::vfunc_31 (PC 0x005C2540, 65 bytes)
+// Starter code written from the disassembly. Names and types are guesses; rename and
+// retype them as you work it out. Calls and globals already use their real addresses.
+
+struct Object
+{
+    int sub_005C2420();
+};
+
+extern "C" int __cdecl sub_0043CE20(int, int);
+
+class DistanceBubble
+{
+public:
+    virtual void vfunc_00();
+    virtual void vfunc_01();
+    virtual void vfunc_02();
+    virtual void vfunc_03();
+    virtual void vfunc_04();
+    virtual void vfunc_05();
+    virtual void vfunc_06();
+    virtual void vfunc_07();
+    virtual void vfunc_08();
+    virtual void vfunc_09();
+    virtual void vfunc_10();
+    virtual void vfunc_11();
+    virtual void vfunc_12();
+    virtual void vfunc_13();
+    virtual void vfunc_14();
+    virtual void vfunc_15();
+    virtual void vfunc_16();
+    virtual void vfunc_17();
+    virtual void vfunc_18();
+    virtual void vfunc_19();
+    virtual void vfunc_20();
+    virtual void vfunc_21();
+    virtual void vfunc_22();
+    virtual void vfunc_23();
+    virtual void vfunc_24();
+    virtual void vfunc_25();
+    virtual void vfunc_26();
+    virtual void vfunc_27();
+    virtual void vfunc_28();
+    virtual void vfunc_29();
+    virtual void vfunc_30();
+    virtual void vfunc_31();
+    void sub_005A40D0();
+    char m_pad04[0x48];
+    int m_Field4C; // +0x4C
+    char m_pad50[0x1C];
+    int m_Field6C; // +0x6C
+    int m_Field70; // +0x70
+    int m_Field74; // +0x74
+    int m_Field78; // +0x78
+};
+
+void DistanceBubble::vfunc_31()
+{
+    int r_eax;
+
+    r_eax = sub_0043CE20(24, 7);
+    if (r_eax) {
+        r_eax = ((Object*)r_eax)->sub_005C2420();
+    } else {
+        r_eax = 0;
+    }
+    *(int*)(r_eax + 8) = m_Field6C;
+    *(int*)(r_eax + 12) = m_Field70;
+    *(int*)(r_eax + 16) = m_Field74;
+    *(int*)(r_eax + 20) = m_Field78;
+    m_Field4C = r_eax;
+    sub_005A40D0();
+}
+
 // [TODO] 0x005C2590 DistanceBubble::vfunc_32 (90 B)
 // ============================================================================
 // [VERIFIED] sub_005C25F0 (0x005C25F0, 24 B)
@@ -278176,7 +281475,114 @@ HitsHUD* HitsHUD::vfunc_01(int a1)
 }
 
 // [TODO] 0x005C2AA0 HitsHUD::vfunc_00 (58 B)
-// [TODO] 0x005C2AE0 BusinessHUD::vfunc_54 (57 B)
+// ============================================================================
+// [VERIFIED] BusinessHUD::vfunc_54 (0x005C2AE0, 57 B)
+// By: RRutherrfordd (Founder) | Flags: /O2 /Ot /Oy /G7 /Gd /GR /EHsc /Zp4
+// ============================================================================
+// bin: pc
+// va: 0x005C2AE0
+// what: 
+// tool: the portal's starter code (no AI), picked by Claude Opus 5.5
+
+// BusinessHUD::vfunc_54 (PC 0x005C2AE0, 57 bytes)
+// Starter code written from the disassembly. Names and types are guesses; rename and
+// retype them as you work it out. Calls and globals already use their real addresses.
+
+struct Field6C
+{
+    virtual void vfunc_00();
+    virtual void vfunc_01(int);
+};
+
+struct Field70
+{
+    virtual void vfunc_00();
+    virtual void vfunc_01(int, int);
+};
+
+extern "C" void __stdcall sub_005A3990(int);
+
+class BusinessHUD
+{
+public:
+    virtual void vfunc_00();
+    virtual void vfunc_01();
+    virtual void vfunc_02();
+    virtual void vfunc_03();
+    virtual void vfunc_04();
+    virtual void vfunc_05();
+    virtual void vfunc_06();
+    virtual void vfunc_07();
+    virtual void vfunc_08();
+    virtual void vfunc_09();
+    virtual void vfunc_10();
+    virtual void vfunc_11();
+    virtual void vfunc_12();
+    virtual void vfunc_13();
+    virtual void vfunc_14();
+    virtual void vfunc_15();
+    virtual void vfunc_16();
+    virtual void vfunc_17();
+    virtual void vfunc_18();
+    virtual void vfunc_19();
+    virtual void vfunc_20();
+    virtual void vfunc_21();
+    virtual void vfunc_22();
+    virtual void vfunc_23();
+    virtual void vfunc_24();
+    virtual void vfunc_25();
+    virtual void vfunc_26();
+    virtual void vfunc_27();
+    virtual void vfunc_28();
+    virtual void vfunc_29();
+    virtual void vfunc_30();
+    virtual void vfunc_31();
+    virtual void vfunc_32();
+    virtual void vfunc_33();
+    virtual void vfunc_34();
+    virtual void vfunc_35();
+    virtual void vfunc_36();
+    virtual void vfunc_37();
+    virtual void vfunc_38();
+    virtual void vfunc_39();
+    virtual void vfunc_40();
+    virtual void vfunc_41();
+    virtual void vfunc_42();
+    virtual void vfunc_43();
+    virtual void vfunc_44();
+    virtual void vfunc_45();
+    virtual void vfunc_46();
+    virtual void vfunc_47();
+    virtual void vfunc_48();
+    virtual void vfunc_49();
+    virtual void vfunc_50();
+    virtual void vfunc_51();
+    virtual void vfunc_52();
+    virtual void vfunc_53();
+    virtual void vfunc_54(int a1);
+    char m_pad04[0x5C];
+    unsigned char m_Field60; // +0x60
+    char m_pad61[0xB];
+    Field6C* m_Field6C; // +0x6C
+    Field70* m_Field70; // +0x70
+};
+
+void BusinessHUD::vfunc_54(int a1)
+{
+    int r_edi;
+
+    if (m_Field60 & 1) {
+        r_edi = a1;
+        sub_005A3990(a1);
+        if (m_Field6C) {
+            m_Field6C->vfunc_01(a1);
+        }
+        if (m_Field70) {
+            m_Field70->vfunc_01(r_edi, 0);
+        }
+    }
+}
+
 // [TODO] 0x005C2B20 BusinessHUD::vfunc_35 (167 B)
 // ============================================================================
 // [VERIFIED] BusinessHUD::vfunc_00 (0x005C2BD0, 79 B)
@@ -280811,7 +284217,50 @@ extern "C" bool __fastcall sub_005C5140(char* value, int unused, int value2)
 // [TODO] 0x005C5230 sub_005C5230 (229 B)
 // [TODO] 0x005C5320 sub_005C5320 (454 B)
 // [TODO] 0x005C54F0 sub_005C54F0 (178 B)
-// [TODO] 0x005C55B0 GenericScroller::vfunc_00 (71 B)
+// ============================================================================
+// [VERIFIED] GenericScroller::vfunc_00 (0x005C55B0, 71 B)
+// By: RRutherrfordd (Founder) | Flags: /O2 /Ot /Oy /G7 /Gd /GR /EHsc /Zp4
+// ============================================================================
+// bin: pc
+// va: 0x005C55B0
+// what: 
+// tool: the portal's starter code (no AI), picked by Claude Opus 5.5
+
+// GenericScroller::vfunc_00 (PC 0x005C55B0, 71 bytes)
+// Starter code written from the disassembly. Names and types are guesses; rename and
+// retype them as you work it out. Calls and globals already use their real addresses.
+
+extern "C" char DAT_007352C0[];
+extern "C" char DAT_0073BB10[];
+extern "C" char DAT_00753B60[];
+extern "C" char DAT_00753B80[];
+extern "C" void __cdecl sub_0043CE70(int);
+extern "C" void __cdecl sub_00491A70(int, int, int, int);
+
+class GenericScroller
+{
+public:
+    virtual GenericScroller* vfunc_00(int a1);
+    char m_pad04[0x8];
+    int m_Field0C; // +0x0C
+    char m_pad10[0x2C];
+    bool m_Field3C; // +0x3C
+    bool m_Field3D; // +0x3D
+};
+
+GenericScroller* GenericScroller::vfunc_00(int a1)
+{
+    *(int*)this = (int)DAT_00753B60;
+    sub_00491A70((int)DAT_00753B80, (int)DAT_007352C0, (int)DAT_0073BB10, (int)DAT_007352C0);
+    m_Field0C = 0;
+    m_Field3C = true;
+    m_Field3D = false;
+    if (a1 & 1) {
+        sub_0043CE70((int)this);
+    }
+    return this;
+}
+
 // [TODO] 0x005C5600 GenericScroller::vfunc_01 (1872 B)
 // [TODO] 0x005C5D50 ScrollingTextBox::vfunc_00 (72 B)
 // [TODO] 0x005C5DA0 ScrollingTextBox::vfunc_01 (72 B)
@@ -282497,7 +285946,120 @@ void Class_005C6D70::sub_005C6D70()
     vfunc_37(1, 0);
 }
 
-// [TODO] 0x005C6D90 HUDHeatMeter::vfunc_62 (62 B)
+// ============================================================================
+// [VERIFIED] HUDHeatMeter::vfunc_62 (0x005C6D90, 62 B)
+// By: RRutherrfordd (Founder) | Flags: /O2 /Ot /Oy /G6 /Gd /GR /EHsc /Zp4
+// ============================================================================
+// bin: pc
+// va: 0x005C6D90
+// what: 
+// tool: the portal's starter code (no AI), picked by Claude Opus 5.5
+
+// HUDHeatMeter::vfunc_62 (PC 0x005C6D90, 62 bytes)
+// Starter code written from the disassembly. Names and types are guesses; rename and
+// retype them as you work it out. Calls and globals already use their real addresses.
+
+struct Object
+{
+    virtual void vfunc_00();
+    virtual void vfunc_01();
+    virtual void vfunc_02(int);
+    virtual float vfunc_03();
+};
+
+class HUDHeatMeter
+{
+public:
+    virtual void vfunc_00();
+    virtual void vfunc_01();
+    virtual void vfunc_02();
+    virtual void vfunc_03();
+    virtual void vfunc_04();
+    virtual void vfunc_05();
+    virtual void vfunc_06();
+    virtual void vfunc_07();
+    virtual void vfunc_08();
+    virtual void vfunc_09();
+    virtual void vfunc_10();
+    virtual void vfunc_11();
+    virtual void vfunc_12();
+    virtual void vfunc_13();
+    virtual void vfunc_14();
+    virtual void vfunc_15();
+    virtual void vfunc_16();
+    virtual void vfunc_17();
+    virtual void vfunc_18();
+    virtual void vfunc_19();
+    virtual void vfunc_20();
+    virtual void vfunc_21();
+    virtual void vfunc_22();
+    virtual void vfunc_23();
+    virtual void vfunc_24();
+    virtual void vfunc_25();
+    virtual void vfunc_26();
+    virtual void vfunc_27();
+    virtual void vfunc_28();
+    virtual void vfunc_29();
+    virtual void vfunc_30();
+    virtual void vfunc_31();
+    virtual void vfunc_32();
+    virtual void vfunc_33();
+    virtual void vfunc_34();
+    virtual void vfunc_35();
+    virtual void vfunc_36();
+    virtual void vfunc_37();
+    virtual void vfunc_38();
+    virtual void vfunc_39();
+    virtual void vfunc_40();
+    virtual void vfunc_41();
+    virtual void vfunc_42();
+    virtual void vfunc_43();
+    virtual void vfunc_44();
+    virtual void vfunc_45();
+    virtual void vfunc_46();
+    virtual void vfunc_47();
+    virtual void vfunc_48();
+    virtual void vfunc_49();
+    virtual void vfunc_50();
+    virtual void vfunc_51();
+    virtual void vfunc_52();
+    virtual void vfunc_53();
+    virtual void vfunc_54();
+    virtual void vfunc_55();
+    virtual void vfunc_56();
+    virtual void vfunc_57();
+    virtual void vfunc_58();
+    virtual void vfunc_59();
+    virtual void vfunc_60();
+    virtual void vfunc_61();
+    virtual void vfunc_62();
+    char m_pad04[0x64];
+    int m_Field68; // +0x68
+    char m_pad6C[0x30];
+    int m_Field9C; // +0x9C
+    bool m_FieldA0; // +0xA0
+    char m_padA1[0x3];
+    float m_FieldA4; // +0xA4
+};
+
+void HUDHeatMeter::vfunc_62()
+{
+    int r_ecx;
+    float t1;
+
+    r_ecx = (int)this;
+    r_ecx = m_Field68;
+    t1 = ((Object*)r_ecx)->vfunc_03();
+    r_ecx = m_Field9C;
+    if (t1 >= m_FieldA4) {
+        m_FieldA0 = true;
+        ((Object*)r_ecx)->vfunc_02(0);
+        return;
+    }
+    m_FieldA0 = false;
+    ((Object*)r_ecx)->vfunc_02(1);
+}
+
 // ============================================================================
 // [VERIFIED] HUDHeatMeter::vfunc_35 (0x005C6DD0, 25 B)
 // By: RRutherrfordd (Founder) | Flags: /O2 /Ot /Oy /G6 /Gd /GR /EHsc /Zp4
@@ -295984,7 +299546,54 @@ bool Self::sub_005D4F10(int a, int b) {
     return false;
 }
 
-// [TODO] 0x005D4F80 sub_005D4F80 (64 B)
+// ============================================================================
+// [VERIFIED] sub_005D4F80 (0x005D4F80, 64 B)
+// By: RRutherrfordd (Founder) | Flags: /O2 /Ot /Oy /G7 /Gd /GR /EHsc /Zp4
+// ============================================================================
+// bin: pc
+// va: 0x005D4F80
+// what: 
+// tool: the portal's starter code (no AI), picked by Claude Opus 5.5
+
+// sub_005D4F80 (PC 0x005D4F80, 64 bytes)
+// Starter code written from the disassembly. Names and types are guesses; rename and
+// retype them as you work it out. Calls and globals already use their real addresses.
+
+class Class_005D4F80
+{
+public:
+    int sub_005D4F80(int a1);
+    int sub_005D41E0();
+    char m_pad00[0x60];
+    unsigned char m_Field60; // +0x60
+    char m_pad61[0xB];
+    int m_Field6C; // +0x6C
+    int m_Field70; // +0x70
+    int m_Field74; // +0x74
+    char m_pad78[0x40];
+    int m_FieldB8; // +0xB8
+};
+
+int Class_005D4F80::sub_005D4F80(int a1)
+{
+    int r_eax;
+
+    r_eax = a1;
+    if (a1 != m_FieldB8) {
+        if (a1 <= -1) {
+            if (a1 >= 5) goto L_3C;
+        }
+        m_FieldB8 = r_eax;
+        r_eax = sub_005D41E0();
+        if (!m_Field6C) goto L_3C;
+        if (!m_Field74) goto L_3C;
+        if (!m_Field70) goto L_3C;
+        m_Field60 |= 1;
+    }
+L_3C:
+    return r_eax;
+}
+
 // ============================================================================
 // [VERIFIED] sub_005D4FC0 (0x005D4FC0, 46 B)
 // By: dnb4ever | Flags: /O2 /Ot /Oy /G6 /Gd /GR /EHsc /Zp4
@@ -296326,7 +299935,114 @@ int ViceCopHUD::vfunc_29()
     return r_eax;
 }
 
-// [TODO] 0x005D5390 ViceCopHUD::vfunc_54 (69 B)
+// ============================================================================
+// [VERIFIED] ViceCopHUD::vfunc_54 (0x005D5390, 69 B)
+// By: RRutherrfordd (Founder) | Flags: /O2 /Ot /Oy /G7 /Gd /GR /EHsc /Zp4
+// ============================================================================
+// bin: pc
+// va: 0x005D5390
+// what: 
+// tool: the portal's starter code (no AI), picked by Claude Opus 5.5
+
+// ViceCopHUD::vfunc_54 (PC 0x005D5390, 69 bytes)
+// Starter code written from the disassembly. Names and types are guesses; rename and
+// retype them as you work it out. Calls and globals already use their real addresses.
+
+struct Field80
+{
+    virtual void vfunc_00();
+    virtual void vfunc_01(int);
+};
+
+struct Field84
+{
+    virtual void vfunc_00();
+    virtual void vfunc_01(int, int);
+};
+
+extern "C" void __stdcall sub_005A3990(int);
+
+class ViceCopHUD
+{
+public:
+    virtual void vfunc_00();
+    virtual void vfunc_01();
+    virtual void vfunc_02();
+    virtual void vfunc_03();
+    virtual void vfunc_04();
+    virtual void vfunc_05();
+    virtual void vfunc_06();
+    virtual void vfunc_07();
+    virtual void vfunc_08();
+    virtual void vfunc_09();
+    virtual void vfunc_10();
+    virtual void vfunc_11();
+    virtual void vfunc_12();
+    virtual void vfunc_13();
+    virtual void vfunc_14();
+    virtual void vfunc_15();
+    virtual void vfunc_16();
+    virtual void vfunc_17();
+    virtual void vfunc_18();
+    virtual void vfunc_19();
+    virtual void vfunc_20();
+    virtual void vfunc_21();
+    virtual void vfunc_22();
+    virtual void vfunc_23();
+    virtual void vfunc_24();
+    virtual void vfunc_25();
+    virtual void vfunc_26();
+    virtual void vfunc_27();
+    virtual void vfunc_28();
+    virtual void vfunc_29();
+    virtual void vfunc_30();
+    virtual void vfunc_31();
+    virtual void vfunc_32();
+    virtual void vfunc_33();
+    virtual void vfunc_34();
+    virtual void vfunc_35();
+    virtual void vfunc_36();
+    virtual void vfunc_37();
+    virtual void vfunc_38();
+    virtual void vfunc_39();
+    virtual void vfunc_40();
+    virtual void vfunc_41();
+    virtual void vfunc_42();
+    virtual void vfunc_43();
+    virtual void vfunc_44();
+    virtual void vfunc_45();
+    virtual void vfunc_46();
+    virtual void vfunc_47();
+    virtual void vfunc_48();
+    virtual void vfunc_49();
+    virtual void vfunc_50();
+    virtual void vfunc_51();
+    virtual void vfunc_52();
+    virtual void vfunc_53();
+    virtual void vfunc_54(int a1);
+    char m_pad04[0x5C];
+    unsigned char m_Field60; // +0x60
+    char m_pad61[0x1F];
+    Field80* m_Field80; // +0x80
+    Field84* m_Field84; // +0x84
+};
+
+void ViceCopHUD::vfunc_54(int a1)
+{
+    int r_edi;
+
+    if (m_Field60 & 1) {
+        r_edi = a1;
+        sub_005A3990(a1);
+        if (m_Field80) {
+            m_Field80->vfunc_01(a1);
+        }
+        if (m_Field84) {
+            m_Field84->vfunc_01(r_edi, 0);
+        }
+    }
+}
+
 // ============================================================================
 // [VERIFIED] ViceCopHUD::vfunc_35 (0x005D53E0, 107 B)
 // By: dnb4ever | Flags: /O2 /Ot /Oy /G6 /Gd /GR /EHsc /Zp4
@@ -301841,7 +305557,34 @@ int Class_005DDA30::sub_005DDA30()
     return 0;
 }
 
-// [TODO] 0x005DDA40 sub_005DDA40 (47 B)
+// ============================================================================
+// [VERIFIED] sub_005DDA40 (0x005DDA40, 47 B)
+// By: RRutherrfordd (Founder) | Flags: /O2 /Ot /Oy /G6 /Gd /GR /EHsc /Zp4
+// ============================================================================
+// bin: pc
+// va: 0x005DDA40
+// what: 
+// tool: Claude Opus 5.5
+// sub_005DDA40 (PC 0x005DDA40, 47 bytes)
+// Starter code written from the disassembly. Names and types are guesses; rename and
+// retype them as you work it out. Calls and globals already use their real addresses.
+struct Field00 { int sub_00673C00(); };
+extern "C" void __cdecl sub_006DE9B0(int, int, int);
+extern "C" void __cdecl sub_006DEA00(int, int, int);
+class Class_005DDA40
+{
+public:
+    void sub_005DDA40(int a1);
+    Field00* m_Field00; // +0x00
+    char m_pad04[0xC];
+    int m_Field10; // +0x10
+};
+void Class_005DDA40::sub_005DDA40(int a1)
+{
+    sub_006DE9B0((int)(&m_Field10), a1, 64);
+    sub_006DEA00((int)(&m_Field10), m_Field00->sub_00673C00(), 64);
+}
+
 // ============================================================================
 // [VERIFIED] sub_005DDA70 (0x005DDA70, 66 B)
 // By: RRutherrfordd (Founder) | Flags: /O2 /Ot /Oy /G7 /Gd /GR /EHsc /Zp4
@@ -302733,7 +306476,44 @@ void Class_005DF2D0::sub_005DF2D0()
     }
 }
 
-// [TODO] 0x005DF2F0 sub_005DF2F0 (48 B)
+// ============================================================================
+// [VERIFIED] sub_005DF2F0 (0x005DF2F0, 48 B)
+// By: RRutherrfordd (Founder) | Flags: /O2 /Ot /Oy /G6 /Gd /GR /EHsc /Zp4
+// ============================================================================
+// bin: pc
+// va: 0x005DF2F0
+// what: 
+// tool: the portal's starter code (no AI), picked by Claude Opus 5.5
+
+// sub_005DF2F0 (PC 0x005DF2F0, 48 bytes)
+// Starter code written from the disassembly. Names and types are guesses; rename and
+// retype them as you work it out. Calls and globals already use their real addresses.
+
+struct Object
+{
+    int sub_005DEFD0();
+};
+
+extern "C" int DAT_0082A408;
+extern "C" int __cdecl sub_0043CE20(int, int);
+extern "C" void __cdecl sub_005DF7B0(void);
+
+void __cdecl sub_005DF2F0(void)
+{
+    int r_eax, r_ecx;
+
+    r_eax = sub_0043CE20(32, 9);
+    if (r_eax) {
+        r_ecx = r_eax;
+        r_eax = ((Object*)r_ecx)->sub_005DEFD0();
+        DAT_0082A408 = r_eax;
+        sub_005DF7B0();
+        return;
+    }
+    DAT_0082A408 = 0;
+    sub_005DF7B0();
+}
+
 // [TODO] 0x005DF320 sub_005DF320 (68 B)
 // ============================================================================
 // [VERIFIED] MissionGroup::vfunc_00 (0x005DF370, 6 B)
@@ -305683,7 +309463,119 @@ void PauseMenuPage::vfunc_04(int a1)
     vfunc_35(1, 0, 0);
 }
 
-// [TODO] 0x005E1C10 PauseMenuPage::vfunc_54 (65 B)
+// ============================================================================
+// [VERIFIED] PauseMenuPage::vfunc_54 (0x005E1C10, 65 B)
+// By: RRutherrfordd (Founder) | Flags: /O2 /Ot /Oy /G7 /Gd /GR /EHsc /Zp4
+// ============================================================================
+// bin: pc
+// va: 0x005E1C10
+// what: 
+// tool: the portal's starter code (no AI), picked by Claude Opus 5.5
+
+// PauseMenuPage::vfunc_54 (PC 0x005E1C10, 65 bytes)
+// Starter code written from the disassembly. Names and types are guesses; rename and
+// retype them as you work it out. Calls and globals already use their real addresses.
+
+struct Field68
+{
+    virtual void vfunc_00();
+    virtual void vfunc_01(int);
+};
+
+struct Field70
+{
+    virtual void vfunc_00();
+    virtual void vfunc_01(int, int);
+};
+
+class PauseMenuPage
+{
+public:
+    virtual void vfunc_00();
+    virtual void vfunc_01();
+    virtual void vfunc_02();
+    virtual void vfunc_03();
+    virtual void vfunc_04();
+    virtual void vfunc_05();
+    virtual void vfunc_06();
+    virtual void vfunc_07();
+    virtual void vfunc_08();
+    virtual void vfunc_09();
+    virtual void vfunc_10();
+    virtual void vfunc_11();
+    virtual void vfunc_12();
+    virtual void vfunc_13();
+    virtual void vfunc_14();
+    virtual void vfunc_15();
+    virtual void vfunc_16();
+    virtual void vfunc_17();
+    virtual void vfunc_18();
+    virtual void vfunc_19();
+    virtual void vfunc_20();
+    virtual void vfunc_21();
+    virtual void vfunc_22();
+    virtual void vfunc_23();
+    virtual void vfunc_24();
+    virtual void vfunc_25();
+    virtual void vfunc_26();
+    virtual void vfunc_27();
+    virtual void vfunc_28();
+    virtual void vfunc_29();
+    virtual void vfunc_30();
+    virtual void vfunc_31();
+    virtual void vfunc_32();
+    virtual void vfunc_33();
+    virtual void vfunc_34();
+    virtual void vfunc_35();
+    virtual void vfunc_36();
+    virtual void vfunc_37();
+    virtual void vfunc_38();
+    virtual void vfunc_39();
+    virtual void vfunc_40();
+    virtual void vfunc_41();
+    virtual void vfunc_42();
+    virtual void vfunc_43();
+    virtual void vfunc_44();
+    virtual void vfunc_45();
+    virtual void vfunc_46();
+    virtual void vfunc_47();
+    virtual void vfunc_48();
+    virtual void vfunc_49();
+    virtual void vfunc_50();
+    virtual void vfunc_51();
+    virtual void vfunc_52();
+    virtual void vfunc_53();
+    virtual void vfunc_54(int a1);
+    void sub_005A3990(int);
+    char m_pad04[0x24];
+    int m_Field28; // +0x28
+    char m_pad2C[0x34];
+    unsigned char m_Field60; // +0x60
+    char m_pad61[0x7];
+    Field68* m_Field68; // +0x68
+    char m_pad6C[0x4];
+    Field70* m_Field70; // +0x70
+};
+
+void PauseMenuPage::vfunc_54(int a1)
+{
+    int r_edi;
+
+    if (!(m_Field60 & 1)) {
+        if (m_Field28 == -1) goto L_3D;
+    }
+    r_edi = a1;
+    sub_005A3990(a1);
+    if (m_Field68) {
+        m_Field68->vfunc_01(a1);
+    }
+    if (m_Field70) {
+        m_Field70->vfunc_01(r_edi, 0);
+    }
+L_3D:
+    ;
+}
+
 // ============================================================================
 // [VERIFIED] PauseMenuPage::vfunc_44 (0x005E1C60, 124 B)
 // By: RRutherrfordd (Founder) | Flags: /O2 /Ot /Oy /G7 /Gd /GR /EHsc /Zp4
@@ -306096,8 +309988,232 @@ void PauseMenuPage::vfunc_01()
     ((PauseMenuPage_Primary*)((char*)this - 0x64))->vfunc_60();
 }
 
-// [TODO] 0x005E1D80 PauseMenuPage::vfunc_59 (73 B)
-// [TODO] 0x005E1DD0 PauseMenuPage::vfunc_60 (73 B)
+// ============================================================================
+// [VERIFIED] PauseMenuPage::vfunc_59 (0x005E1D80, 73 B)
+// By: RRutherrfordd (Founder) | Flags: /O2 /Ot /Oy /G7 /Gd /GR /EHsc /Zp4
+// ============================================================================
+// bin: pc
+// va: 0x005E1D80
+// what: 
+// tool: the portal's starter code (no AI), picked by Claude Opus 5.5
+
+// PauseMenuPage::vfunc_59 (PC 0x005E1D80, 73 bytes)
+// Starter code written from the disassembly. Names and types are guesses; rename and
+// retype them as you work it out. Calls and globals already use their real addresses.
+
+struct Field68
+{
+    virtual void vfunc_00();
+    virtual void vfunc_01();
+    virtual void vfunc_02(int, int);
+};
+
+struct Field6C
+{
+    void sub_005C4D90(int);
+};
+
+extern "C" char DAT_0074C92C[];
+extern "C" char DAT_00757800[];
+extern "C" void __cdecl sub_004A4500(int);
+
+class PauseMenuPage
+{
+public:
+    virtual void vfunc_00();
+    virtual void vfunc_01();
+    virtual void vfunc_02();
+    virtual void vfunc_03();
+    virtual void vfunc_04();
+    virtual void vfunc_05();
+    virtual void vfunc_06();
+    virtual void vfunc_07();
+    virtual void vfunc_08();
+    virtual void vfunc_09();
+    virtual void vfunc_10();
+    virtual void vfunc_11();
+    virtual void vfunc_12();
+    virtual void vfunc_13();
+    virtual void vfunc_14();
+    virtual void vfunc_15();
+    virtual void vfunc_16();
+    virtual void vfunc_17();
+    virtual void vfunc_18();
+    virtual void vfunc_19();
+    virtual void vfunc_20();
+    virtual void vfunc_21();
+    virtual void vfunc_22();
+    virtual void vfunc_23();
+    virtual void vfunc_24();
+    virtual void vfunc_25();
+    virtual void vfunc_26();
+    virtual void vfunc_27();
+    virtual void vfunc_28();
+    virtual void vfunc_29();
+    virtual void vfunc_30();
+    virtual void vfunc_31();
+    virtual void vfunc_32();
+    virtual void vfunc_33();
+    virtual void vfunc_34();
+    virtual void vfunc_35();
+    virtual void vfunc_36();
+    virtual void vfunc_37();
+    virtual void vfunc_38();
+    virtual void vfunc_39();
+    virtual void vfunc_40();
+    virtual void vfunc_41();
+    virtual void vfunc_42();
+    virtual void vfunc_43();
+    virtual void vfunc_44();
+    virtual void vfunc_45();
+    virtual void vfunc_46();
+    virtual void vfunc_47();
+    virtual void vfunc_48();
+    virtual void vfunc_49();
+    virtual void vfunc_50();
+    virtual void vfunc_51();
+    virtual void vfunc_52();
+    virtual void vfunc_53();
+    virtual void vfunc_54();
+    virtual void vfunc_55();
+    virtual void vfunc_56();
+    virtual void vfunc_57();
+    virtual void vfunc_58();
+    virtual void vfunc_59();
+    char m_pad04[0x64];
+    Field68* m_Field68; // +0x68
+    Field6C* m_Field6C; // +0x6C
+};
+
+void PauseMenuPage::vfunc_59()
+{
+    Field6C* t2;
+
+    if (m_Field68) {
+        m_Field68->vfunc_02(0, (int)DAT_00757800);
+        t2 = m_Field6C;
+        if (!m_Field6C) goto L_3A;
+        *(int*)((int)t2 + 20) = *(int*)((int)m_Field68 + 56);
+        m_Field6C->sub_005C4D90(*(int*)((int)m_Field68 + 56) + *(int*)((int)m_Field68 + 40));
+    }
+L_3A:
+    sub_004A4500((int)DAT_0074C92C);
+}
+
+// ============================================================================
+// [VERIFIED] PauseMenuPage::vfunc_60 (0x005E1DD0, 73 B)
+// By: RRutherrfordd (Founder) | Flags: /O2 /Ot /Oy /G7 /Gd /GR /EHsc /Zp4
+// ============================================================================
+// bin: pc
+// va: 0x005E1DD0
+// what: 
+// tool: the portal's starter code (no AI), picked by Claude Opus 5.5
+
+// PauseMenuPage::vfunc_60 (PC 0x005E1DD0, 73 bytes)
+// Starter code written from the disassembly. Names and types are guesses; rename and
+// retype them as you work it out. Calls and globals already use their real addresses.
+
+struct Field68
+{
+    virtual void vfunc_00();
+    virtual void vfunc_01();
+    virtual void vfunc_02();
+    virtual void vfunc_03(int, int);
+};
+
+struct Field6C
+{
+    void sub_005C4D90(int);
+};
+
+extern "C" char DAT_0074C92C[];
+extern "C" char DAT_00757800[];
+extern "C" void __cdecl sub_004A4500(int);
+
+class PauseMenuPage
+{
+public:
+    virtual void vfunc_00();
+    virtual void vfunc_01();
+    virtual void vfunc_02();
+    virtual void vfunc_03();
+    virtual void vfunc_04();
+    virtual void vfunc_05();
+    virtual void vfunc_06();
+    virtual void vfunc_07();
+    virtual void vfunc_08();
+    virtual void vfunc_09();
+    virtual void vfunc_10();
+    virtual void vfunc_11();
+    virtual void vfunc_12();
+    virtual void vfunc_13();
+    virtual void vfunc_14();
+    virtual void vfunc_15();
+    virtual void vfunc_16();
+    virtual void vfunc_17();
+    virtual void vfunc_18();
+    virtual void vfunc_19();
+    virtual void vfunc_20();
+    virtual void vfunc_21();
+    virtual void vfunc_22();
+    virtual void vfunc_23();
+    virtual void vfunc_24();
+    virtual void vfunc_25();
+    virtual void vfunc_26();
+    virtual void vfunc_27();
+    virtual void vfunc_28();
+    virtual void vfunc_29();
+    virtual void vfunc_30();
+    virtual void vfunc_31();
+    virtual void vfunc_32();
+    virtual void vfunc_33();
+    virtual void vfunc_34();
+    virtual void vfunc_35();
+    virtual void vfunc_36();
+    virtual void vfunc_37();
+    virtual void vfunc_38();
+    virtual void vfunc_39();
+    virtual void vfunc_40();
+    virtual void vfunc_41();
+    virtual void vfunc_42();
+    virtual void vfunc_43();
+    virtual void vfunc_44();
+    virtual void vfunc_45();
+    virtual void vfunc_46();
+    virtual void vfunc_47();
+    virtual void vfunc_48();
+    virtual void vfunc_49();
+    virtual void vfunc_50();
+    virtual void vfunc_51();
+    virtual void vfunc_52();
+    virtual void vfunc_53();
+    virtual void vfunc_54();
+    virtual void vfunc_55();
+    virtual void vfunc_56();
+    virtual void vfunc_57();
+    virtual void vfunc_58();
+    virtual void vfunc_59();
+    virtual void vfunc_60();
+    char m_pad04[0x64];
+    Field68* m_Field68; // +0x68
+    Field6C* m_Field6C; // +0x6C
+};
+
+void PauseMenuPage::vfunc_60()
+{
+    Field6C* t2;
+
+    if (m_Field68) {
+        m_Field68->vfunc_03(0, (int)DAT_00757800);
+        t2 = m_Field6C;
+        if (!m_Field6C) goto L_3A;
+        *(int*)((int)t2 + 20) = *(int*)((int)m_Field68 + 56);
+        m_Field6C->sub_005C4D90(*(int*)((int)m_Field68 + 56) + *(int*)((int)m_Field68 + 40));
+    }
+L_3A:
+    sub_004A4500((int)DAT_0074C92C);
+}
+
 // ============================================================================
 // [VERIFIED] PauseMenuPage::vfunc_65 (0x005E1E20, 81 B)
 // By: RRutherrfordd (Founder) | Flags: /O2 /Ot /Oy /G7 /Gd /GR /EHsc /Zp4
@@ -307228,8 +311344,231 @@ void Host::sub_005E2F10() throw(...)
     }
 }
 
-// [TODO] 0x005E2F50 PauseMenuPageDebug::vfunc_61 (60 B)
-// [TODO] 0x005E2F90 PauseMenuPageDebug::vfunc_62 (60 B)
+// ============================================================================
+// [VERIFIED] PauseMenuPageDebug::vfunc_61 (0x005E2F50, 60 B)
+// By: RRutherrfordd (Founder) | Flags: /O2 /Ot /Oy /G7 /Gd /GR /EHsc /Zp4
+// ============================================================================
+// bin: pc
+// va: 0x005E2F50
+// what: 
+// tool: the portal's starter code (no AI), picked by Claude Opus 5.5
+
+// PauseMenuPageDebug::vfunc_61 (PC 0x005E2F50, 60 bytes)
+// Starter code written from the disassembly. Names and types are guesses; rename and
+// retype them as you work it out. Calls and globals already use their real addresses.
+
+struct Field68
+{
+    virtual void vfunc_00();
+    virtual void vfunc_01();
+    virtual void vfunc_02();
+    virtual void vfunc_03();
+    virtual void vfunc_04(int, int);
+    virtual void vfunc_05();
+    virtual void vfunc_06();
+    virtual int vfunc_07();
+    void sub_005C5320();
+};
+
+extern "C" char DAT_007582D0[];
+extern "C" char DAT_00758420[];
+extern "C" void __cdecl sub_00491A70(int, int);
+
+class PauseMenuPageDebug
+{
+public:
+    virtual void vfunc_00();
+    virtual void vfunc_01();
+    virtual void vfunc_02();
+    virtual void vfunc_03();
+    virtual void vfunc_04();
+    virtual void vfunc_05();
+    virtual void vfunc_06();
+    virtual void vfunc_07();
+    virtual void vfunc_08();
+    virtual void vfunc_09();
+    virtual void vfunc_10();
+    virtual void vfunc_11();
+    virtual void vfunc_12();
+    virtual void vfunc_13();
+    virtual void vfunc_14();
+    virtual void vfunc_15();
+    virtual void vfunc_16();
+    virtual void vfunc_17();
+    virtual void vfunc_18();
+    virtual void vfunc_19();
+    virtual void vfunc_20();
+    virtual void vfunc_21();
+    virtual void vfunc_22();
+    virtual void vfunc_23();
+    virtual void vfunc_24();
+    virtual void vfunc_25();
+    virtual void vfunc_26();
+    virtual void vfunc_27();
+    virtual void vfunc_28();
+    virtual void vfunc_29();
+    virtual void vfunc_30();
+    virtual void vfunc_31();
+    virtual void vfunc_32();
+    virtual void vfunc_33();
+    virtual void vfunc_34();
+    virtual void vfunc_35();
+    virtual void vfunc_36();
+    virtual void vfunc_37();
+    virtual void vfunc_38();
+    virtual void vfunc_39();
+    virtual void vfunc_40();
+    virtual void vfunc_41();
+    virtual void vfunc_42();
+    virtual void vfunc_43();
+    virtual void vfunc_44();
+    virtual void vfunc_45();
+    virtual void vfunc_46();
+    virtual void vfunc_47();
+    virtual void vfunc_48();
+    virtual void vfunc_49();
+    virtual void vfunc_50();
+    virtual void vfunc_51();
+    virtual void vfunc_52();
+    virtual void vfunc_53();
+    virtual void vfunc_54();
+    virtual void vfunc_55();
+    virtual void vfunc_56();
+    virtual void vfunc_57();
+    virtual void vfunc_58();
+    virtual void vfunc_59();
+    virtual void vfunc_60();
+    virtual void vfunc_61();
+    char m_pad04[0x64];
+    Field68* m_Field68; // +0x68
+};
+
+void PauseMenuPageDebug::vfunc_61()
+{
+    int t2;
+
+    if (m_Field68) {
+        m_Field68->vfunc_04(0, (int)DAT_007582D0);
+        t2 = m_Field68->vfunc_07();
+        sub_00491A70((int)DAT_00758420, *(int*)(t2 + 8));
+        m_Field68->sub_005C5320();
+        return;
+    }
+}
+
+// ============================================================================
+// [VERIFIED] PauseMenuPageDebug::vfunc_62 (0x005E2F90, 60 B)
+// By: RRutherrfordd (Founder) | Flags: /O2 /Ot /Oy /G7 /Gd /GR /EHsc /Zp4
+// ============================================================================
+// bin: pc
+// va: 0x005E2F90
+// what: 
+// tool: the portal's starter code (no AI), picked by Claude Opus 5.5
+
+// PauseMenuPageDebug::vfunc_62 (PC 0x005E2F90, 60 bytes)
+// Starter code written from the disassembly. Names and types are guesses; rename and
+// retype them as you work it out. Calls and globals already use their real addresses.
+
+struct Field68
+{
+    virtual void vfunc_00();
+    virtual void vfunc_01();
+    virtual void vfunc_02();
+    virtual void vfunc_03();
+    virtual void vfunc_04();
+    virtual void vfunc_05(int, int);
+    virtual void vfunc_06();
+    virtual int vfunc_07();
+    void sub_005C5320();
+};
+
+extern "C" char DAT_007582D0[];
+extern "C" char DAT_00758444[];
+extern "C" void __cdecl sub_00491A70(int, int);
+
+class PauseMenuPageDebug
+{
+public:
+    virtual void vfunc_00();
+    virtual void vfunc_01();
+    virtual void vfunc_02();
+    virtual void vfunc_03();
+    virtual void vfunc_04();
+    virtual void vfunc_05();
+    virtual void vfunc_06();
+    virtual void vfunc_07();
+    virtual void vfunc_08();
+    virtual void vfunc_09();
+    virtual void vfunc_10();
+    virtual void vfunc_11();
+    virtual void vfunc_12();
+    virtual void vfunc_13();
+    virtual void vfunc_14();
+    virtual void vfunc_15();
+    virtual void vfunc_16();
+    virtual void vfunc_17();
+    virtual void vfunc_18();
+    virtual void vfunc_19();
+    virtual void vfunc_20();
+    virtual void vfunc_21();
+    virtual void vfunc_22();
+    virtual void vfunc_23();
+    virtual void vfunc_24();
+    virtual void vfunc_25();
+    virtual void vfunc_26();
+    virtual void vfunc_27();
+    virtual void vfunc_28();
+    virtual void vfunc_29();
+    virtual void vfunc_30();
+    virtual void vfunc_31();
+    virtual void vfunc_32();
+    virtual void vfunc_33();
+    virtual void vfunc_34();
+    virtual void vfunc_35();
+    virtual void vfunc_36();
+    virtual void vfunc_37();
+    virtual void vfunc_38();
+    virtual void vfunc_39();
+    virtual void vfunc_40();
+    virtual void vfunc_41();
+    virtual void vfunc_42();
+    virtual void vfunc_43();
+    virtual void vfunc_44();
+    virtual void vfunc_45();
+    virtual void vfunc_46();
+    virtual void vfunc_47();
+    virtual void vfunc_48();
+    virtual void vfunc_49();
+    virtual void vfunc_50();
+    virtual void vfunc_51();
+    virtual void vfunc_52();
+    virtual void vfunc_53();
+    virtual void vfunc_54();
+    virtual void vfunc_55();
+    virtual void vfunc_56();
+    virtual void vfunc_57();
+    virtual void vfunc_58();
+    virtual void vfunc_59();
+    virtual void vfunc_60();
+    virtual void vfunc_61();
+    virtual void vfunc_62();
+    char m_pad04[0x64];
+    Field68* m_Field68; // +0x68
+};
+
+void PauseMenuPageDebug::vfunc_62()
+{
+    int t2;
+
+    if (m_Field68) {
+        m_Field68->vfunc_05(0, (int)DAT_007582D0);
+        t2 = m_Field68->vfunc_07();
+        sub_00491A70((int)DAT_00758444, *(int*)(t2 + 8));
+        m_Field68->sub_005C5320();
+        return;
+    }
+}
+
 // ============================================================================
 // [VERIFIED] sub_005E2FD0 = Class_005E2FD0::Constructor (0x005E2FD0, 41 B)
 // By: RRutherrfordd (Founder) | Cleaned up by: RRutherrfordd (Founder) | Flags: /O2 /Ot /Oy /G6 /Gd /GR /EHsc /Zp4
@@ -307780,7 +312119,92 @@ Class_005E3990* Class_005E3990::sub_005E3990(int a1, int a2, int a3, int a4, int
 }
 
 // [TODO] 0x005E39C0 PauseMenuPageKeyboardConfig::PauseMenuPageKeyboardConfigItem::vfunc_05 (281 B)
-// [TODO] 0x005E3AE0 PauseMenuPageControllerConfig::PauseMenuPageControllerConfigItem::vfunc_03 (49 B)
+// ============================================================================
+// [VERIFIED] PauseMenuPageControllerConfig::PauseMenuPageControllerConfigItem::vfunc_03 (0x005E3AE0, 49 B)
+// By: RRutherrfordd (Founder) | Flags: /O2 /Ot /Oy /G7 /Gd /GR /EHsc /Zp4
+// ============================================================================
+// bin: pc
+// va: 0x005E3AE0
+// what: 
+// tool: the portal's starter code (no AI), picked by Claude Opus 5.5
+
+// PauseMenuPageControllerConfig::PauseMenuPageControllerConfigItem::vfunc_03 (PC 0x005E3AE0, 49 bytes)
+// Starter code written from the disassembly. Names and types are guesses; rename and
+// retype them as you work it out. Calls and globals already use their real addresses.
+
+struct Field3C
+{
+    virtual void vfunc_00();
+    virtual void vfunc_01();
+    virtual void vfunc_02();
+    virtual void vfunc_03();
+    virtual void vfunc_04();
+    virtual void vfunc_05();
+    virtual void vfunc_06();
+    virtual void vfunc_07();
+    virtual void vfunc_08();
+    virtual void vfunc_09();
+    virtual void vfunc_10();
+    virtual void vfunc_11();
+    virtual void vfunc_12();
+    virtual void vfunc_13();
+    virtual void vfunc_14();
+    virtual void vfunc_15();
+    virtual void vfunc_16();
+    virtual void vfunc_17(int);
+};
+
+struct Field40
+{
+    virtual void vfunc_00();
+    virtual void vfunc_01();
+    virtual void vfunc_02();
+    virtual void vfunc_03();
+    virtual void vfunc_04();
+    virtual void vfunc_05();
+    virtual void vfunc_06();
+    virtual void vfunc_07();
+    virtual void vfunc_08();
+    virtual void vfunc_09();
+    virtual void vfunc_10();
+    virtual void vfunc_11();
+    virtual void vfunc_12();
+    virtual void vfunc_13();
+    virtual void vfunc_14();
+    virtual void vfunc_15();
+    virtual void vfunc_16();
+    virtual void vfunc_17(int);
+};
+
+extern "C" void __stdcall sub_005E1EA0(int);
+
+namespace PauseMenuPageControllerConfig {
+
+class PauseMenuPageControllerConfigItem
+{
+public:
+    virtual void vfunc_00();
+    virtual void vfunc_01();
+    virtual void vfunc_02();
+    virtual void vfunc_03(int a1);
+    char m_pad04[0x38];
+    Field3C* m_Field3C; // +0x3C
+    Field40* m_Field40; // +0x40
+};
+
+void PauseMenuPageControllerConfigItem::vfunc_03(int a1)
+{
+    sub_005E1EA0(a1);
+    if (m_Field3C) {
+        m_Field3C->vfunc_17(a1);
+    }
+    if (m_Field40) {
+        m_Field40->vfunc_17(a1);
+    }
+}
+
+}
+
 // [TODO] 0x005E3B20 PauseMenuPageKeyboardConfig::vfunc_44 (492 B)
 // ============================================================================
 // [VERIFIED] sub_005E3D10 = PauseMenuPageMain::~PauseMenuPageMain (0x005E3D10, 25 B)
@@ -308111,8 +312535,229 @@ void Class_005E4240::sub_005E4240()
     }
 }
 
-// [TODO] 0x005E4270 PauseMenuPageOptions::vfunc_61 (72 B)
-// [TODO] 0x005E42C0 PauseMenuPageOptions::vfunc_62 (72 B)
+// ============================================================================
+// [VERIFIED] PauseMenuPageOptions::vfunc_61 (0x005E4270, 72 B)
+// By: RRutherrfordd (Founder) | Flags: /O2 /Ot /Oy /G7 /Gd /GR /EHsc /Zp4
+// ============================================================================
+// bin: pc
+// va: 0x005E4270
+// what: 
+// tool: the portal's starter code (no AI), picked by Claude Opus 5.5
+
+// PauseMenuPageOptions::vfunc_61 (PC 0x005E4270, 72 bytes)
+// Starter code written from the disassembly. Names and types are guesses; rename and
+// retype them as you work it out. Calls and globals already use their real addresses.
+
+struct Field68
+{
+    virtual void vfunc_00();
+    virtual void vfunc_01();
+    virtual void vfunc_02();
+    virtual void vfunc_03();
+    virtual void vfunc_04(int, int);
+    virtual void vfunc_05();
+    virtual void vfunc_06();
+    virtual int vfunc_07();
+    void sub_005C5320();
+};
+
+extern "C" char DAT_0074C92C[];
+extern "C" char DAT_00758B90[];
+extern "C" char DAT_00758D10[];
+extern "C" void __cdecl sub_00491A70(int, int);
+extern "C" void __cdecl sub_004A4500(int);
+
+class PauseMenuPageOptions
+{
+public:
+    virtual void vfunc_00();
+    virtual void vfunc_01();
+    virtual void vfunc_02();
+    virtual void vfunc_03();
+    virtual void vfunc_04();
+    virtual void vfunc_05();
+    virtual void vfunc_06();
+    virtual void vfunc_07();
+    virtual void vfunc_08();
+    virtual void vfunc_09();
+    virtual void vfunc_10();
+    virtual void vfunc_11();
+    virtual void vfunc_12();
+    virtual void vfunc_13();
+    virtual void vfunc_14();
+    virtual void vfunc_15();
+    virtual void vfunc_16();
+    virtual void vfunc_17();
+    virtual void vfunc_18();
+    virtual void vfunc_19();
+    virtual void vfunc_20();
+    virtual void vfunc_21();
+    virtual void vfunc_22();
+    virtual void vfunc_23();
+    virtual void vfunc_24();
+    virtual void vfunc_25();
+    virtual void vfunc_26();
+    virtual void vfunc_27();
+    virtual void vfunc_28();
+    virtual void vfunc_29();
+    virtual void vfunc_30();
+    virtual void vfunc_31();
+    virtual void vfunc_32();
+    virtual void vfunc_33();
+    virtual void vfunc_34();
+    virtual void vfunc_35();
+    virtual void vfunc_36();
+    virtual void vfunc_37();
+    virtual void vfunc_38();
+    virtual void vfunc_39();
+    virtual void vfunc_40();
+    virtual void vfunc_41();
+    virtual void vfunc_42();
+    virtual void vfunc_43();
+    virtual void vfunc_44();
+    virtual void vfunc_45();
+    virtual void vfunc_46();
+    virtual void vfunc_47();
+    virtual void vfunc_48();
+    virtual void vfunc_49();
+    virtual void vfunc_50();
+    virtual void vfunc_51();
+    virtual void vfunc_52();
+    virtual void vfunc_53();
+    virtual void vfunc_54();
+    virtual void vfunc_55();
+    virtual void vfunc_56();
+    virtual void vfunc_57();
+    virtual void vfunc_58();
+    virtual void vfunc_59();
+    virtual void vfunc_60();
+    virtual void vfunc_61();
+    char m_pad04[0x64];
+    Field68* m_Field68; // +0x68
+};
+
+void PauseMenuPageOptions::vfunc_61()
+{
+    if (m_Field68) {
+        m_Field68->vfunc_04(0, (int)DAT_00758B90);
+        sub_00491A70((int)DAT_00758D10, *(int*)(m_Field68->vfunc_07() + 8));
+        m_Field68->sub_005C5320();
+        sub_004A4500((int)DAT_0074C92C);
+    }
+}
+
+// ============================================================================
+// [VERIFIED] PauseMenuPageOptions::vfunc_62 (0x005E42C0, 72 B)
+// By: RRutherrfordd (Founder) | Flags: /O2 /Ot /Oy /G7 /Gd /GR /EHsc /Zp4
+// ============================================================================
+// bin: pc
+// va: 0x005E42C0
+// what: 
+// tool: the portal's starter code (no AI), picked by Claude Opus 5.5
+
+// PauseMenuPageOptions::vfunc_62 (PC 0x005E42C0, 72 bytes)
+// Starter code written from the disassembly. Names and types are guesses; rename and
+// retype them as you work it out. Calls and globals already use their real addresses.
+
+struct Field68
+{
+    virtual void vfunc_00();
+    virtual void vfunc_01();
+    virtual void vfunc_02();
+    virtual void vfunc_03();
+    virtual void vfunc_04();
+    virtual void vfunc_05(int, int);
+    virtual void vfunc_06();
+    virtual int vfunc_07();
+    void sub_005C5320();
+};
+
+extern "C" char DAT_0074C92C[];
+extern "C" char DAT_00758B90[];
+extern "C" char DAT_00758D34[];
+extern "C" void __cdecl sub_00491A70(int, int);
+extern "C" void __cdecl sub_004A4500(int);
+
+class PauseMenuPageOptions
+{
+public:
+    virtual void vfunc_00();
+    virtual void vfunc_01();
+    virtual void vfunc_02();
+    virtual void vfunc_03();
+    virtual void vfunc_04();
+    virtual void vfunc_05();
+    virtual void vfunc_06();
+    virtual void vfunc_07();
+    virtual void vfunc_08();
+    virtual void vfunc_09();
+    virtual void vfunc_10();
+    virtual void vfunc_11();
+    virtual void vfunc_12();
+    virtual void vfunc_13();
+    virtual void vfunc_14();
+    virtual void vfunc_15();
+    virtual void vfunc_16();
+    virtual void vfunc_17();
+    virtual void vfunc_18();
+    virtual void vfunc_19();
+    virtual void vfunc_20();
+    virtual void vfunc_21();
+    virtual void vfunc_22();
+    virtual void vfunc_23();
+    virtual void vfunc_24();
+    virtual void vfunc_25();
+    virtual void vfunc_26();
+    virtual void vfunc_27();
+    virtual void vfunc_28();
+    virtual void vfunc_29();
+    virtual void vfunc_30();
+    virtual void vfunc_31();
+    virtual void vfunc_32();
+    virtual void vfunc_33();
+    virtual void vfunc_34();
+    virtual void vfunc_35();
+    virtual void vfunc_36();
+    virtual void vfunc_37();
+    virtual void vfunc_38();
+    virtual void vfunc_39();
+    virtual void vfunc_40();
+    virtual void vfunc_41();
+    virtual void vfunc_42();
+    virtual void vfunc_43();
+    virtual void vfunc_44();
+    virtual void vfunc_45();
+    virtual void vfunc_46();
+    virtual void vfunc_47();
+    virtual void vfunc_48();
+    virtual void vfunc_49();
+    virtual void vfunc_50();
+    virtual void vfunc_51();
+    virtual void vfunc_52();
+    virtual void vfunc_53();
+    virtual void vfunc_54();
+    virtual void vfunc_55();
+    virtual void vfunc_56();
+    virtual void vfunc_57();
+    virtual void vfunc_58();
+    virtual void vfunc_59();
+    virtual void vfunc_60();
+    virtual void vfunc_61();
+    virtual void vfunc_62();
+    char m_pad04[0x64];
+    Field68* m_Field68; // +0x68
+};
+
+void PauseMenuPageOptions::vfunc_62()
+{
+    if (m_Field68) {
+        m_Field68->vfunc_05(0, (int)DAT_00758B90);
+        sub_00491A70((int)DAT_00758D34, *(int*)(m_Field68->vfunc_07() + 8));
+        m_Field68->sub_005C5320();
+        sub_004A4500((int)DAT_0074C92C);
+    }
+}
+
 // ============================================================================
 // [VERIFIED] sub_005E4310 (0x005E4310, 20 B)
 // By: RRutherrfordd (Founder) | Flags: /O2 /Ot /Oy /G6 /Gd /GR /EHsc /Zp4
@@ -320525,7 +325170,54 @@ L_2A:
     vfunc_29((int)(&m_Field64));
 }
 
-// [TODO] 0x005F1440 sub_005F1440 (69 B)
+// ============================================================================
+// [VERIFIED] sub_005F1440 = SoundPoiTemplate::SoundPoiTemplate (0x005F1440, 69 B)
+// By: RRutherrfordd (Founder) | Flags: /O2 /Ot /Oy /G6 /Gd /GR /EHsc /Zp4
+// ============================================================================
+// bin: pc
+// va: 0x005F1440
+// what: 
+// tool: the portal's starter code (no AI), picked by Claude Opus 5.5
+
+// sub_005F1440 (PC 0x005F1440, 69 bytes)
+// Starter code written from the disassembly. Names and types are guesses; rename and
+// retype them as you work it out. Calls and globals already use their real addresses.
+
+extern "C" char DAT_0075B23C[];
+
+class Class_005F1440
+{
+public:
+    Class_005F1440* sub_005F1440(int a1, int a2);
+    void sub_00444D00(int, int);
+    int m_Field00; // +0x00
+    char m_pad04[0x1C];
+    unsigned short m_Field20; // +0x20
+    bool m_Field22; // +0x22
+    char m_pad23[0x1];
+    int m_Field24; // +0x24
+    int m_Field28; // +0x28
+    int m_Field2C; // +0x2C
+    int m_Field30; // +0x30
+    int m_Field34; // +0x34
+    int m_Field38; // +0x38
+};
+
+Class_005F1440* Class_005F1440::sub_005F1440(int a1, int a2)
+{
+    sub_00444D00(a1, a2);
+    m_Field22 = false;
+    m_Field2C = 0;
+    m_Field30 = 0;
+    m_Field34 = 0;
+    m_Field38 = 0;
+    m_Field20 = 65535;
+    m_Field00 = (int)DAT_0075B23C;
+    m_Field24 = 5;
+    m_Field28 = -0x40800000;
+    return this;
+}
+
 // ============================================================================
 // [VERIFIED] SoundPoiTemplate::vfunc_00 (0x005F1490, 6 B)
 // By: RRutherrfordd (Founder) | Flags: /O2 /Ot /Oy /G6 /Gd /GR /EHsc /Zp4
@@ -326854,7 +331546,58 @@ void Class_005FD550::sub_005FD550(int a1, unsigned char a2)
 }
 
 // [TODO] 0x005FD590 sub_005FD590 (78 B)
-// [TODO] 0x005FD5E0 sub_005FD5E0 (74 B)
+// ============================================================================
+// [VERIFIED] sub_005FD5E0 (0x005FD5E0, 74 B)
+// By: RRutherrfordd (Founder) | Flags: /O2 /Ot /Oy /G6 /Gd /GR /EHsc /Zp4
+// ============================================================================
+// bin: pc
+// va: 0x005FD5E0
+// what: 
+// tool: the portal's starter code (no AI), picked by Claude Opus 5.5
+
+// sub_005FD5E0 (PC 0x005FD5E0, 74 bytes)
+// Starter code written from the disassembly. Names and types are guesses; rename and
+// retype them as you work it out. Calls and globals already use their real addresses.
+
+extern "C" int __cdecl sub_005FD310(void);
+
+class Class_005FD5E0
+{
+public:
+    void sub_005FD5E0();
+};
+
+void Class_005FD5E0::sub_005FD5E0()
+{
+    int r_eax, r_ecx, r_edi, r_edx, r_esi;
+
+    r_ecx = (int)this;
+    r_edi = (int)this;
+    *(int*)(r_edi + 148) = -0x40800000;
+    r_eax = sub_005FD310();
+    r_edx = *(int*)r_eax;
+    r_esi = *(int*)(r_eax + 4);
+    if (r_edx == r_esi) goto L_47;
+L_20:
+    if (*(int*)r_edx != r_edi) {
+        r_edx += 4;
+        if (r_edx != r_esi) goto L_20;
+        return;
+    }
+    r_ecx = r_edx + 4;
+    if (r_ecx != r_esi) {
+        r_edx -= r_ecx;
+        do {
+            r_edi = *(int*)r_ecx;
+            *(int*)(r_edx + r_ecx) = r_edi;
+            r_ecx += 4;
+        } while (r_ecx != r_esi);
+    }
+    *(int*)(r_eax + 4) += -4;
+L_47:
+    ;
+}
+
 // ============================================================================
 // [VERIFIED] sub_005FD630 (0x005FD630, 114 B)
 // By: RRutherrfordd (Founder) | Flags: /O2 /Ot /Oy /G6 /Gd /GR /EHsc /Zp4
@@ -327232,7 +331975,95 @@ PropSpawnObject* PropSpawnObject::vfunc_01(int a1)
     return this;
 }
 
-// [TODO] 0x005FDEA0 PropSpawnObject::vfunc_04 (154 B)
+// ============================================================================
+// [VERIFIED] PropSpawnObject::vfunc_04 (0x005FDEA0, 154 B)
+// By: RRutherrfordd (Founder) | Flags: /O2 /Ot /Oy /G7 /Gd /GR /EHsc /Zp4
+// ============================================================================
+// bin: pc
+// va: 0x005FDEA0
+// what: 
+// tool: the portal's starter code (no AI), picked by Claude Opus 5.5
+
+// PropSpawnObject::vfunc_04 (PC 0x005FDEA0, 154 bytes)
+// Starter code written from the disassembly. Names and types are guesses; rename and
+// retype them as you work it out. Calls and globals already use their real addresses.
+
+struct Object
+{
+    int sub_005FDC10();
+};
+
+extern "C" int DAT_0082BAE0;
+extern "C" void __cdecl sub_0043CE70(int);
+extern "C" int __cdecl sub_005FD3A0(void);
+extern "C" int __stdcall sub_006043A0(int);
+
+class PropSpawnObject
+{
+public:
+    virtual void vfunc_00();
+    virtual void vfunc_01();
+    virtual void vfunc_02();
+    virtual void vfunc_03();
+    virtual int vfunc_04(int a1);
+    char m_pad04[0x8];
+    int m_Field0C; // +0x0C
+    char m_pad10[0x8C];
+    int m_Field9C; // +0x9C
+    int m_FieldA0; // +0xA0
+};
+
+int PropSpawnObject::vfunc_04(int a1)
+{
+    int r_eax, r_ebx, r_ecx, r_esi;
+
+    r_ecx = (int)this;
+    r_ebx = a1;
+    r_eax = sub_006043A0(a1);
+    if (!((unsigned char)a1)) goto L_91;
+    r_eax = DAT_0082BAE0;
+    m_Field9C = r_eax;
+    r_eax = sub_005FD3A0();
+    r_esi = m_Field0C;
+    r_ebx = r_eax;
+    r_eax = sub_005FD3A0();
+    r_ecx = *(int*)r_eax;
+    r_eax = *(int*)(r_eax + 4);
+    if (r_ecx != r_eax) {
+        do {
+            if (*(int*)*(int*)r_ecx == r_esi) goto L_96;
+            r_ecx += 4;
+        } while (r_ecx != r_eax);
+    }
+    r_esi = r_eax;
+L_45:
+    if (r_esi != *(int*)(r_ebx + 4)) {
+        r_eax = *(int*)r_esi;
+        r_ecx = *(int*)(r_eax + 4);
+        m_FieldA0 = r_ecx;
+        sub_0043CE70(*(int*)r_esi);
+        r_ecx = *(int*)(r_ebx + 4);
+        r_eax = r_esi + 4;
+        if (r_eax != r_ecx) {
+            r_esi -= r_eax;
+            do {
+                *(int*)(r_esi + r_eax) = *(int*)r_eax;
+                r_eax += 4;
+            } while (r_eax != r_ecx);
+        }
+        *(int*)(r_ebx + 4) += -4;
+    }
+    if (!DAT_0082BAE0) {
+        r_ecx = (int)this;
+        r_eax = ((Object*)r_ecx)->sub_005FDC10();
+    }
+L_91:
+    return r_eax;
+L_96:
+    r_esi = r_ecx;
+    goto L_45;
+}
+
 // [TODO] 0x005FDF40 sub_005FDF40 (112 B)
 // ============================================================================
 // [VERIFIED] RaceSpawner::vfunc_00 (0x005FDFB0, 6 B)
@@ -342780,7 +347611,112 @@ void __cdecl sub_0060C690(void)
     }
 }
 
-// [TODO] 0x0060C750 sub_0060C750 (69 B)
+// ============================================================================
+// [VERIFIED] sub_0060C750 (0x0060C750, 69 B)
+// By: RRutherrfordd (Founder) | Flags: /O2 /Ot /Oy /G7 /Gd /GR /EHsc /Zp4
+// ============================================================================
+// bin: pc
+// va: 0x0060C750
+// what: 
+// tool: the portal's starter code (no AI), picked by Claude Opus 5.5
+
+// sub_0060C750 (PC 0x0060C750, 69 bytes)
+// Starter code written from the disassembly. Names and types are guesses; rename and
+// retype them as you work it out. Calls and globals already use their real addresses.
+
+struct Object
+{
+    virtual void vfunc_00();
+    virtual void vfunc_01();
+    virtual void vfunc_02();
+    virtual void vfunc_03();
+    virtual void vfunc_04();
+    virtual void vfunc_05();
+    virtual void vfunc_06();
+    virtual void vfunc_07();
+    virtual void vfunc_08();
+    virtual void vfunc_09();
+    virtual void vfunc_10();
+    virtual void vfunc_11();
+    virtual void vfunc_12();
+    virtual void vfunc_13();
+    virtual void vfunc_14();
+    virtual void vfunc_15();
+    virtual void vfunc_16();
+    virtual void vfunc_17();
+    virtual void vfunc_18();
+    virtual void vfunc_19();
+    virtual void vfunc_20();
+    virtual void vfunc_21();
+    virtual void vfunc_22();
+    virtual void vfunc_23();
+    virtual void vfunc_24();
+    virtual void vfunc_25();
+    virtual void vfunc_26();
+    virtual void vfunc_27();
+    virtual void vfunc_28();
+    virtual void vfunc_29();
+    virtual void vfunc_30();
+    virtual void vfunc_31();
+    virtual void vfunc_32();
+    virtual void vfunc_33();
+    virtual void vfunc_34();
+    virtual void vfunc_35();
+    virtual void vfunc_36();
+    virtual void vfunc_37();
+    virtual void vfunc_38();
+    virtual void vfunc_39();
+    virtual void vfunc_40();
+    virtual void vfunc_41();
+    virtual void vfunc_42();
+    virtual void vfunc_43();
+    virtual void vfunc_44();
+    virtual void vfunc_45();
+    virtual void vfunc_46();
+    virtual void vfunc_47();
+    virtual void vfunc_48();
+    virtual void vfunc_49();
+    virtual void vfunc_50();
+    virtual void vfunc_51();
+    virtual void vfunc_52();
+    virtual void vfunc_53();
+    virtual void vfunc_54();
+    virtual void vfunc_55();
+    virtual void vfunc_56();
+    virtual void vfunc_57();
+    virtual void vfunc_58();
+    virtual void vfunc_59();
+    virtual void vfunc_60();
+    virtual void vfunc_61();
+    virtual void vfunc_62();
+    virtual void vfunc_63();
+    virtual void vfunc_64();
+    virtual void vfunc_65();
+    virtual void vfunc_66();
+    int sub_004BF5D0(int);
+};
+
+extern "C" Object DAT_0082FED8;
+extern "C" int DAT_0082FEDC;
+
+void __cdecl sub_0060C750(void)
+{
+    int r_ebp, r_edi, r_esi, t3;
+
+    r_edi = DAT_0082FED8.sub_004BF5D0(DAT_0082FEDC);
+    r_ebp = *(short*)(r_edi + 56);
+    r_esi = 0;
+    if (r_ebp > 0) {
+        do {
+            t3 = *(int*)(*(int*)(r_edi + 48) + (((short)((unsigned short)r_esi)) * 4));
+            if (*(unsigned char*)(*(int*)(*(int*)(r_edi + 48) + (((short)((unsigned short)r_esi)) * 4)) + 298) & 128) {
+                ((Object*)t3)->vfunc_66();
+            }
+            r_esi += 1;
+        } while (r_esi < r_ebp);
+    }
+}
+
 // [TODO] 0x0060C7A0 sub_0060C7A0 (323 B)
 // [TODO] 0x0060C8F0 sub_0060C8F0 (254 B)
 // [TODO] 0x0060C9F0 sub_0060C9F0 (202 B)
@@ -353692,7 +358628,50 @@ void CSub00619F70::sub_00619F70()
     m_Field22 = 1;
 }
 
-// [TODO] 0x00619F90 sub_00619F90 (67 B)
+// ============================================================================
+// [VERIFIED] sub_00619F90 = TrapezoidTemplate::TrapezoidTemplate (0x00619F90, 67 B)
+// By: RRutherrfordd (Founder) | Flags: /O2 /Ot /Oy /G6 /Gd /GR /EHsc /Zp4
+// ============================================================================
+// bin: pc
+// va: 0x00619F90
+// what: 
+// tool: the portal's starter code (no AI), picked by Claude Opus 5.5
+
+// sub_00619F90 (PC 0x00619F90, 67 bytes)
+// Starter code written from the disassembly. Names and types are guesses; rename and
+// retype them as you work it out. Calls and globals already use their real addresses.
+
+extern "C" char DAT_0075F7F4[];
+
+class Class_00619F90
+{
+public:
+    Class_00619F90* sub_00619F90(int a1, int a2);
+    void sub_00444D00(int, int);
+    int m_Field00; // +0x00
+    char m_pad04[0x1C];
+    unsigned short m_Field20; // +0x20
+    bool m_Field22; // +0x22
+    char m_pad23[0x1];
+    int m_Field24; // +0x24
+    int m_Field28; // +0x28
+    int m_Field2C; // +0x2C
+    int m_Field30; // +0x30
+};
+
+Class_00619F90* Class_00619F90::sub_00619F90(int a1, int a2)
+{
+    sub_00444D00(a1, a2);
+    m_Field24 = 0x3F800000;
+    m_Field2C = 0x3F800000;
+    m_Field20 = 65535;
+    m_Field22 = false;
+    m_Field00 = (int)DAT_0075F7F4;
+    m_Field28 = 0x40000000;
+    m_Field30 = 0x40A00000;
+    return this;
+}
+
 // ============================================================================
 // [VERIFIED] TrapezoidTemplate::vfunc_00 (0x00619FE0, 6 B)
 // By: RRutherrfordd (Founder) | Flags: /O2 /Ot /Oy /G6 /Gd /GR /EHsc /Zp4
@@ -379474,7 +384453,67 @@ L_46:
     m_Field22 = false;
 }
 
-// [TODO] 0x00630B70 sub_00630B70 (68 B)
+// ============================================================================
+// [VERIFIED] sub_00630B70 (0x00630B70, 68 B)
+// By: RRutherrfordd (Founder) | Flags: /O2 /Ot /Oy /G7 /Gd /GR /EHsc /Zp4
+// ============================================================================
+// bin: pc
+// va: 0x00630B70
+// what: 
+// tool: the portal's starter code (no AI), picked by Claude Opus 5.5
+
+// sub_00630B70 (PC 0x00630B70, 68 bytes)
+// Starter code written from the disassembly. Names and types are guesses; rename and
+// retype them as you work it out. Calls and globals already use their real addresses.
+
+struct Object
+{
+    void sub_004B1890();
+};
+
+extern "C" int __stdcall sub_0042A180(int);
+
+class Class_00630B70
+{
+public:
+    virtual void vfunc_00();
+    virtual void vfunc_01();
+    virtual void vfunc_02();
+    virtual void vfunc_03();
+    virtual void vfunc_04();
+    virtual void vfunc_05();
+    virtual void vfunc_06();
+    virtual void vfunc_07();
+    virtual void vfunc_08();
+    virtual void vfunc_09();
+    virtual void vfunc_10();
+    virtual void vfunc_11();
+    bool sub_00630B70();
+    void sub_00444DE0();
+    char m_pad04[0x1E];
+    unsigned char m_Field22; // +0x22
+    char m_pad23[0x131];
+    int m_Field154; // +0x154
+    char m_pad158[0x1B];
+    unsigned char m_Field173; // +0x173
+};
+
+bool Class_00630B70::sub_00630B70()
+{
+    m_Field154 += -1;
+    if (m_Field154 <= 0) {
+        if (m_Field22) {
+            vfunc_11();
+        }
+        if (m_Field173 & 4) {
+            ((Object*)sub_0042A180((int)this))->sub_004B1890();
+        }
+        sub_00444DE0();
+        return true;
+    }
+    return false;
+}
+
 // ============================================================================
 // [VERIFIED] sub_00630BC0 = EffectCollectionTemplate::EffectCollectionTemplate (0x00630BC0, 46 B)
 // By: RRutherrfordd (Founder) | Flags: /O2 /Ot /Oy /G6 /Gd /GR /EHsc /Zp4
@@ -382871,7 +387910,109 @@ extern "C" void __cdecl sub_00633E20(void)
     return;
 }
 
-// [TODO] 0x00633E40 BoatObject::vfunc_58 (59 B)
+// ============================================================================
+// [VERIFIED] BoatObject::vfunc_58 (0x00633E40, 59 B)
+// By: RRutherrfordd (Founder) | Flags: /O2 /Ot /Oy /G6 /Gd /GR /EHsc /Zp4
+// ============================================================================
+// bin: pc
+// va: 0x00633E40
+// what: 
+// tool: the portal's starter code (no AI), picked by Claude Opus 5.5
+
+// BoatObject::vfunc_58 (PC 0x00633E40, 59 bytes)
+// Starter code written from the disassembly. Names and types are guesses; rename and
+// retype them as you work it out. Calls and globals already use their real addresses.
+
+struct Object
+{
+    float sub_006365F0();
+};
+
+extern "C" float DAT_0072F994;
+extern "C" float DAT_00746614;
+extern "C" int __cdecl sub_00636650(void);
+
+class BoatObject
+{
+public:
+    virtual void vfunc_00();
+    virtual void vfunc_01();
+    virtual void vfunc_02();
+    virtual void vfunc_03();
+    virtual void vfunc_04();
+    virtual void vfunc_05();
+    virtual void vfunc_06();
+    virtual void vfunc_07();
+    virtual void vfunc_08();
+    virtual void vfunc_09();
+    virtual void vfunc_10();
+    virtual void vfunc_11();
+    virtual void vfunc_12();
+    virtual void vfunc_13();
+    virtual void vfunc_14();
+    virtual void vfunc_15();
+    virtual void vfunc_16();
+    virtual void vfunc_17();
+    virtual void vfunc_18();
+    virtual void vfunc_19();
+    virtual void vfunc_20();
+    virtual void vfunc_21();
+    virtual void vfunc_22();
+    virtual void vfunc_23();
+    virtual void vfunc_24();
+    virtual void vfunc_25();
+    virtual void vfunc_26();
+    virtual void vfunc_27();
+    virtual void vfunc_28();
+    virtual void vfunc_29();
+    virtual void vfunc_30();
+    virtual void vfunc_31();
+    virtual void vfunc_32();
+    virtual void vfunc_33();
+    virtual void vfunc_34();
+    virtual void vfunc_35();
+    virtual void vfunc_36();
+    virtual void vfunc_37();
+    virtual void vfunc_38();
+    virtual void vfunc_39();
+    virtual void vfunc_40();
+    virtual void vfunc_41();
+    virtual void vfunc_42();
+    virtual void vfunc_43();
+    virtual void vfunc_44();
+    virtual void vfunc_45();
+    virtual void vfunc_46();
+    virtual void vfunc_47();
+    virtual void vfunc_48();
+    virtual void vfunc_49();
+    virtual void vfunc_50();
+    virtual void vfunc_51();
+    virtual void vfunc_52();
+    virtual void vfunc_53();
+    virtual void vfunc_54();
+    virtual void vfunc_55();
+    virtual void vfunc_56();
+    virtual void vfunc_57();
+    virtual int vfunc_58();
+    char m_pad04[0x64];
+    float m_Field68; // +0x68
+};
+
+int BoatObject::vfunc_58()
+{
+    int t1;
+
+    t1 = sub_00636650();
+    if (t1) {
+        if (((Object*)t1)->sub_006365F0() <= DAT_0072F994) {
+            if (m_Field68 < DAT_00746614) goto L_34;
+        }
+        return 0;
+    }
+L_34:
+    return 1;
+}
+
 // [TODO] 0x00633E80 sub_00633E80 (215 B)
 // [TODO] 0x00633F60 BoatObject::vfunc_74 (103 B)
 // [TODO] 0x00633FD0 ActiveBoatObject::vfunc_04 (1569 B)
@@ -401389,7 +406530,111 @@ char* StrCat(char* destination, int size, const char* source)
 
 // [TODO] 0x00649570 sub_00649570 (86 B)
 // [TODO] 0x006495D0 sub_006495D0 (105 B)
-// [TODO] 0x00649640 sub_00649640 (52 B)
+// ============================================================================
+// [VERIFIED] sub_00649640 (0x00649640, 52 B)
+// By: RRutherrfordd (Founder) | Flags: /O2 /Ot /Oy /G7 /Gd /GR /EHsc /Zp4
+// What it does: Clears the four texture slots it keeps and unbinds the Direct3D texture from each of the four stages.
+// ============================================================================
+// bin: pc
+// va: 0x00649640
+// what: Clears the four texture slots it keeps and unbinds the Direct3D texture from each of the four stages.
+// tool: Claude Opus 5.5
+
+// sub_00649640 (PC 0x00649640, 52 bytes)
+// Starter code written from the disassembly. Names and types are guesses; rename and
+// retype them as you work it out. Calls and globals already use their real addresses.
+
+struct Object
+{
+    virtual void vfunc_00();
+    virtual void vfunc_01();
+    virtual void vfunc_02();
+    virtual void vfunc_03();
+    virtual void vfunc_04();
+    virtual void vfunc_05();
+    virtual void vfunc_06();
+    virtual void vfunc_07();
+    virtual void vfunc_08();
+    virtual void vfunc_09();
+    virtual void vfunc_10();
+    virtual void vfunc_11();
+    virtual void vfunc_12();
+    virtual void vfunc_13();
+    virtual void vfunc_14();
+    virtual void vfunc_15();
+    virtual void vfunc_16();
+    virtual void vfunc_17();
+    virtual void vfunc_18();
+    virtual void vfunc_19();
+    virtual void vfunc_20();
+    virtual void vfunc_21();
+    virtual void vfunc_22();
+    virtual void vfunc_23();
+    virtual void vfunc_24();
+    virtual void vfunc_25();
+    virtual void vfunc_26();
+    virtual void vfunc_27();
+    virtual void vfunc_28();
+    virtual void vfunc_29();
+    virtual void vfunc_30();
+    virtual void vfunc_31();
+    virtual void vfunc_32();
+    virtual void vfunc_33();
+    virtual void vfunc_34();
+    virtual void vfunc_35();
+    virtual void vfunc_36();
+    virtual void vfunc_37();
+    virtual void vfunc_38();
+    virtual void vfunc_39();
+    virtual void vfunc_40();
+    virtual void vfunc_41();
+    virtual void vfunc_42();
+    virtual void vfunc_43();
+    virtual void vfunc_44();
+    virtual void vfunc_45();
+    virtual void vfunc_46();
+    virtual void vfunc_47();
+    virtual void vfunc_48();
+    virtual void vfunc_49();
+    virtual void vfunc_50();
+    virtual void vfunc_51();
+    virtual void vfunc_52();
+    virtual void vfunc_53();
+    virtual void vfunc_54();
+    virtual void vfunc_55();
+    virtual void vfunc_56();
+    virtual void vfunc_57();
+    virtual void vfunc_58();
+    virtual void vfunc_59();
+    virtual void vfunc_60();
+    virtual void vfunc_61();
+    virtual void vfunc_62();
+    virtual void vfunc_63();
+    virtual void vfunc_64();
+    virtual void __stdcall vfunc_65(int, int);
+};
+
+class Class_00649640
+{
+public:
+    void sub_00649640();
+};
+
+void Class_00649640::sub_00649640()
+{
+    int r_ebx, r_edi, r_esi;
+
+    r_ebx = (int)this;
+    r_esi = 0;
+    r_edi = r_ebx + 8;
+    do {
+        *(int*)r_edi = 0;
+        ((Object*)*(int*)(r_ebx + 4))->vfunc_65(r_esi, 0);
+        r_esi += 1;
+        r_edi += 4;
+    } while ((unsigned int)r_esi < (unsigned int)4);
+}
+
 // [TODO] 0x00649680 sub_00649680 (55 B)
 // ============================================================================
 // [VERIFIED] pure3d::d3dExtWin32Visibility::vfunc_04 (0x006496C0, 52 B)
@@ -402194,7 +407439,55 @@ void __cdecl sub_00649B00(void)
     sub_0043CE70(DAT_0083099C);
 }
 
-// [TODO] 0x00649B20 sub_00649B20 (55 B)
+// ============================================================================
+// [VERIFIED] sub_00649B20 (0x00649B20, 55 B)
+// By: RRutherrfordd (Founder) | Flags: /O2 /Ot /Oy /G7 /Gd /GR /EHsc /Zp4
+// ============================================================================
+// bin: pc
+// va: 0x00649B20
+// what: 
+// tool: the portal's starter code (no AI), picked by Claude Opus 5.5
+
+// sub_00649B20 (PC 0x00649B20, 55 bytes)
+// Starter code written from the disassembly. Names and types are guesses; rename and
+// retype them as you work it out. Calls and globals already use their real addresses.
+
+class Class_00649B20
+{
+public:
+    int sub_00649B20(int a1);
+    char m_pad00[0x4];
+    int m_Field04; // +0x04
+    char m_pad08[0x8];
+    int m_Field10; // +0x10
+    int m_Field14; // +0x14
+};
+
+int Class_00649B20::sub_00649B20(int a1)
+{
+    int r_eax, r_edx;
+
+    r_eax = m_Field14;
+    if (r_eax) {
+        r_edx = m_Field10;
+        if (r_edx <= a1) goto L_18;
+    }
+    r_eax = m_Field04;
+    r_edx = 0;
+L_18:
+    if (!r_eax) goto L_2D;
+L_20:
+    if (r_edx < a1) {
+        r_eax = *(int*)r_eax;
+        r_edx += 1;
+        if (r_eax) goto L_20;
+    }
+L_2D:
+    m_Field14 = r_eax;
+    m_Field10 = r_edx;
+    return r_eax;
+}
+
 // ============================================================================
 // [VERIFIED] sub_00649B60 (0x00649B60, 106 B)
 // By: dnb4ever | Flags: /O2 /Ot /Oy /G7 /Gd /GR /EHsc /Zp4
@@ -402325,8 +407618,92 @@ void Class_00649CC0::sub_00649CC0(float a1)
     m_Field1C = DAT_007EBFF8 * a1;
 }
 
-// [TODO] 0x00649CD0 sub_00649CD0 (73 B)
-// [TODO] 0x00649D20 pure3d::d3dExtReadPixels::vfunc_01 (53 B)
+// ============================================================================
+// [VERIFIED] sub_00649CD0 (0x00649CD0, 73 B)
+// By: RRutherrfordd (Founder) | Flags: /O2 /Ot /Oy /G7 /Gd /GR /EHsc /Zp4
+// ============================================================================
+// bin: pc
+// va: 0x00649CD0
+// what: 
+// tool: the portal's starter code (no AI), picked by Claude Opus 5.5
+
+// sub_00649CD0 (PC 0x00649CD0, 73 bytes)
+// Starter code written from the disassembly. Names and types are guesses; rename and
+// retype them as you work it out. Calls and globals already use their real addresses.
+
+class Class_00649CD0
+{
+public:
+    int sub_00649CD0(int a1, int a2, int a3);
+};
+
+int Class_00649CD0::sub_00649CD0(int a1, int a2, int a3)
+{
+    int r_eax, r_ecx, r_edx;
+
+    r_ecx = (int)this;
+    r_eax = *(int*)(r_ecx + 20);
+    if (r_eax) {
+        r_edx = *(int*)(r_ecx + 16);
+        if (r_edx <= a1) goto L_18;
+    }
+    r_eax = *(int*)(r_ecx + 4);
+    r_edx = 0;
+L_18:
+    if (!r_eax) goto L_2D;
+L_20:
+    if (r_edx < a1) {
+        r_eax = *(int*)r_eax;
+        r_edx += 1;
+        if (r_eax) goto L_20;
+    }
+L_2D:
+    *(int*)(r_ecx + 20) = r_eax;
+    *(int*)(r_ecx + 16) = r_edx;
+    if (r_eax) {
+        r_ecx = a2;
+        r_edx = a3;
+        *(int*)(r_eax + 24) = a2;
+        *(int*)(r_eax + 32) = a3;
+    }
+    return r_eax;
+}
+
+// ============================================================================
+// [VERIFIED] pure3d::d3dExtReadPixels::vfunc_01 (0x00649D20, 53 B)
+// By: RRutherrfordd (Founder) | Flags: /O2 /Ot /Oy /G7 /Gd /GR /EHsc /Zp4
+// ============================================================================
+// bin: pc
+// va: 0x00649D20
+// what: 
+// tool: the portal's starter code (no AI), picked by Claude Opus 5.5
+
+// pure3d::d3dExtReadPixels::vfunc_01 (PC 0x00649D20, 53 bytes)
+// Starter code written from the disassembly. Names and types are guesses; rename and
+// retype them as you work it out. Calls and globals already use their real addresses.
+
+struct Object
+{
+    void sub_006532D0(int, int, int, int);
+};
+
+namespace pure3d {
+
+class d3dExtReadPixels
+{
+public:
+    virtual void vfunc_00();
+    virtual void vfunc_01(int a1, int a2, int a3);
+    int m_Field04; // +0x04
+};
+
+void d3dExtReadPixels::vfunc_01(int a1, int a2, int a3)
+{
+    ((Object*)*(int*)(m_Field04 + 540))->sub_006532D0(a3, ((*(int*)(a2 + 12) - *(int*)(a2 + 4)) * (*(int*)(a2 + 8) - *(int*)a2)) + ((*(int*)(a2 + 12) - *(int*)(a2 + 4)) * (*(int*)(a2 + 8) - *(int*)a2)) + ((*(int*)(a2 + 12) - *(int*)(a2 + 4)) * (*(int*)(a2 + 8) - *(int*)a2)) + ((*(int*)(a2 + 12) - *(int*)(a2 + 4)) * (*(int*)(a2 + 8) - *(int*)a2)), a2, a1);
+}
+
+}
+
 // [TODO] 0x00649D60 sub_00649D60 (332 B)
 // ============================================================================
 // [VERIFIED] pure3d::d3dExtFramebufferEffects::vfunc_05 (0x00649EB0, 17 B)
@@ -407066,7 +412443,94 @@ void Class_0064DB30::sub_0064DB30()
     m_Field04->vfunc_111();
 }
 
-// [TODO] 0x0064DB40 pure3d::d3dExtAntialiasControl::vfunc_03 (34 B)
+// ============================================================================
+// [VERIFIED] pure3d::d3dExtAntialiasControl::vfunc_03 (0x0064DB40, 34 B)
+// By: RRutherrfordd (Founder) | Flags: /O2 /Ot /Oy /G6 /Gd /GR /EHsc /Zp4
+// ============================================================================
+// bin: pc
+// va: 0x0064DB40
+// what: 
+// tool: the portal's starter code (no AI), picked by Claude Opus 5.5
+
+// sub_0064DB40 (PC 0x0064DB40, 34 bytes)
+// Starter code written from the disassembly. Names and types are guesses; rename and
+// retype them as you work it out. Calls and globals already use their real addresses.
+
+struct Object
+{
+    virtual void vfunc_00();
+    virtual void vfunc_01();
+    virtual void vfunc_02();
+    virtual void vfunc_03();
+    virtual void vfunc_04();
+    virtual void vfunc_05();
+    virtual void vfunc_06();
+    virtual void vfunc_07();
+    virtual void vfunc_08();
+    virtual void vfunc_09();
+    virtual void vfunc_10();
+    virtual void vfunc_11();
+    virtual void vfunc_12();
+    virtual void vfunc_13();
+    virtual void vfunc_14();
+    virtual void vfunc_15();
+    virtual void vfunc_16();
+    virtual void vfunc_17();
+    virtual void vfunc_18();
+    virtual void vfunc_19();
+    virtual void vfunc_20();
+    virtual void vfunc_21();
+    virtual void vfunc_22();
+    virtual void vfunc_23();
+    virtual void vfunc_24();
+    virtual void vfunc_25();
+    virtual void vfunc_26();
+    virtual void vfunc_27();
+    virtual void vfunc_28();
+    virtual void vfunc_29();
+    virtual void vfunc_30();
+    virtual void vfunc_31();
+    virtual void vfunc_32();
+    virtual void vfunc_33();
+    virtual void vfunc_34();
+    virtual void vfunc_35();
+    virtual void vfunc_36();
+    virtual void vfunc_37();
+    virtual void vfunc_38();
+    virtual void vfunc_39();
+    virtual void vfunc_40();
+    virtual void vfunc_41();
+    virtual void vfunc_42();
+    virtual void vfunc_43();
+    virtual void vfunc_44();
+    virtual void vfunc_45();
+    virtual void vfunc_46();
+    virtual void vfunc_47();
+    virtual void vfunc_48();
+    virtual void vfunc_49();
+    virtual void vfunc_50();
+    virtual void vfunc_51();
+    virtual void vfunc_52();
+    virtual void vfunc_53();
+    virtual void vfunc_54();
+    virtual void vfunc_55();
+    virtual void vfunc_56();
+    virtual int __stdcall vfunc_57(int, int);
+};
+
+class Class_0064DB40
+{
+public:
+    int sub_0064DB40(int a1);
+    char m_pad00[0x4];
+    int m_Field04; // +0x04
+};
+
+int Class_0064DB40::sub_0064DB40(int a1)
+{
+    return ((Object*)*(int*)(*(int*)(m_Field04 + 540) + 16))->vfunc_57(162, a1);
+}
+
 // ============================================================================
 // [VERIFIED] pure3d::d3dExtAntialiasControl::vfunc_04 (0x0064DB70, 14 B)
 // By: dnb4ever | Flags: /O2 /Ot /Oy /G6 /Gd /GR /EHsc /Zp4
@@ -407589,8 +413053,169 @@ d3dExtFramebufferEffects* d3dExtFramebufferEffects::vfunc_00(int a1)
 // [TODO] 0x0064E790 pure3d::d3dExtFramebufferEffects::vfunc_16 (1153 B)
 // [TODO] 0x0064EC20 sub_0064EC20 (2180 B)
 // [TODO] 0x0064F4B0 pure3d::d3dExtFramebufferEffects::vfunc_13 (565 B)
-// [TODO] 0x0064F6F0 pure3d::d3dExtFrameBufferTexture::vfunc_01 (107 B)
-// [TODO] 0x0064F760 pure3d::d3dExtFrameBufferTexture::vfunc_02 (50 B)
+// ============================================================================
+// [VERIFIED] pure3d::d3dExtFrameBufferTexture::vfunc_01 (0x0064F6F0, 107 B)
+// By: RRutherrfordd (Founder) | Flags: /O2 /Ot /Oy /G7 /Gd /GR /EHsc /Zp4
+// ============================================================================
+// bin: pc
+// va: 0x0064F6F0
+// what: 
+// tool: the portal's starter code (no AI), picked by Claude Opus 5.5
+
+// pure3d::d3dExtFrameBufferTexture::vfunc_01 (PC 0x0064F6F0, 107 bytes)
+// Starter code written from the disassembly. Names and types are guesses; rename and
+// retype them as you work it out. Calls and globals already use their real addresses.
+
+struct Field08
+{
+    void sub_00655B20(int);
+};
+
+struct Field0C
+{
+    virtual void vfunc_00();
+    virtual void vfunc_01();
+    virtual void __stdcall vfunc_02();
+};
+
+struct Object
+{
+    virtual void vfunc_00();
+    virtual void vfunc_01();
+    virtual void vfunc_02();
+    virtual void vfunc_03();
+    virtual void vfunc_04();
+    virtual void vfunc_05();
+    virtual void vfunc_06();
+    virtual void vfunc_07();
+    virtual void vfunc_08();
+    virtual void vfunc_09();
+    virtual void vfunc_10();
+    virtual void vfunc_11();
+    virtual void vfunc_12();
+    virtual void vfunc_13();
+    virtual void vfunc_14();
+    virtual void vfunc_15();
+    virtual void vfunc_16();
+    virtual void vfunc_17();
+    virtual void vfunc_18();
+    virtual void vfunc_19();
+    virtual void vfunc_20();
+    virtual void vfunc_21();
+    virtual void vfunc_22();
+    virtual void vfunc_23();
+    virtual void vfunc_24();
+    virtual void vfunc_25();
+    virtual void vfunc_26();
+    virtual void vfunc_27();
+    virtual void vfunc_28();
+    virtual void vfunc_29();
+    virtual void vfunc_30();
+    virtual void vfunc_31();
+    virtual void vfunc_32();
+    virtual void vfunc_33();
+    virtual void vfunc_34();
+    virtual void vfunc_35();
+    virtual void vfunc_36();
+    virtual void vfunc_37();
+    virtual void __stdcall vfunc_38(int, int);
+    int sub_00655960(int, int);
+};
+
+extern "C" int __cdecl sub_0043CE00(int);
+
+namespace pure3d {
+
+class d3dExtFrameBufferTexture
+{
+public:
+    virtual void vfunc_00();
+    virtual int vfunc_01(int a1);
+    int m_Field04; // +0x04
+    Field08* m_Field08; // +0x08
+    Field0C* m_Field0C; // +0x0C
+};
+
+int d3dExtFrameBufferTexture::vfunc_01(int a1)
+{
+    int r_eax;
+
+    if (!m_Field08) {
+        r_eax = sub_0043CE00(252);
+        if (r_eax) {
+            r_eax = ((Object*)r_eax)->sub_00655960(m_Field04, 0);
+        } else {
+            r_eax = 0;
+        }
+        m_Field08 = (Field08*)r_eax;
+        ((Object*)r_eax)->vfunc_00();
+        r_eax = m_Field04;
+        r_eax = *(int*)(*(int*)(r_eax + 540) + 16);
+        ((Object*)r_eax)->vfunc_38(0, (int)(&m_Field0C));
+        r_eax = (int)m_Field0C;
+        m_Field08->sub_00655B20(r_eax);
+        m_Field0C->vfunc_02();
+    }
+    r_eax = (int)m_Field08;
+    return r_eax;
+}
+
+}
+
+// ============================================================================
+// [VERIFIED] pure3d::d3dExtFrameBufferTexture::vfunc_02 (0x0064F760, 50 B)
+// By: RRutherrfordd (Founder) | Flags: /O2 /Ot /Oy /G6 /Gd /GR /EHsc /Zp4
+// What it does: Releases the frame-buffer texture's surface and texture and clears both pointers.
+// ============================================================================
+// bin: pc
+// va: 0x0064F760
+// what: Releases the frame-buffer texture's surface and texture and clears both pointers.
+// tool: the portal's starter code (no AI), picked by Claude Opus 5.5
+
+// pure3d::d3dExtFrameBufferTexture::vfunc_02 (PC 0x0064F760, 50 bytes)
+// Starter code written from the disassembly. Names and types are guesses; rename and
+// retype them as you work it out. Calls and globals already use their real addresses.
+
+struct Field08
+{
+    virtual void vfunc_00();
+    virtual void vfunc_01();
+    void sub_00655B20(int);
+};
+
+struct Field0C
+{
+    virtual void vfunc_00();
+    virtual void vfunc_01();
+    virtual void __stdcall vfunc_02();
+};
+
+namespace pure3d {
+
+class d3dExtFrameBufferTexture
+{
+public:
+    virtual void vfunc_00();
+    virtual void vfunc_01();
+    virtual void vfunc_02();
+    char m_pad04[0x4];
+    Field08* m_Field08; // +0x08
+    Field0C* m_Field0C; // +0x0C
+};
+
+void d3dExtFrameBufferTexture::vfunc_02()
+{
+    if (m_Field08) {
+        m_Field08->sub_00655B20(0);
+        m_Field08->vfunc_01();
+        m_Field0C->vfunc_02();
+        m_Field0C = 0;
+        m_Field08 = 0;
+    }
+}
+
+}
+
 // ============================================================================
 // [VERIFIED] pure3d::d3dExtFrameBufferTexture::vfunc_00 (0x0064F7A0, 42 B)
 // By: NoahBPeterson | Flags: /O2 /Ot /Oy /G6 /Gd /GR /EHsc /Zp4
@@ -409239,7 +414864,87 @@ int Class_00652E50::sub_00652E50(int a1)
     return r_eax;
 }
 
-// [TODO] 0x00652E90 sub_00652E90 (183 B)
+// ============================================================================
+// [VERIFIED] sub_00652E90 (0x00652E90, 183 B)
+// By: RRutherrfordd (Founder) | Flags: /O2 /Ot /Oy /G6 /Gd /GR /EHsc /Zp4
+// ============================================================================
+// bin: pc
+// va: 0x00652E90
+// what: 
+// tool: the portal's starter code (no AI), picked by Claude Opus 5.5
+
+// sub_00652E90 (PC 0x00652E90, 183 bytes)
+// Starter code written from the disassembly. Names and types are guesses; rename and
+// retype them as you work it out. Calls and globals already use their real addresses.
+
+struct Field10
+{
+    virtual void vfunc_00();
+    virtual void vfunc_01();
+    virtual void vfunc_02();
+    virtual int __stdcall vfunc_03();
+    virtual void vfunc_04();
+    virtual void vfunc_05();
+    virtual void vfunc_06();
+    virtual void vfunc_07();
+    virtual void vfunc_08();
+    virtual void vfunc_09();
+    virtual void vfunc_10();
+    virtual void vfunc_11();
+    virtual void vfunc_12();
+    virtual void vfunc_13();
+    virtual void vfunc_14();
+    virtual void vfunc_15();
+    virtual int __stdcall vfunc_16(int);
+};
+
+extern "C" int DAT_0072F2A8;
+extern "C" void __cdecl sub_00654B20(void);
+extern "C" void __cdecl sub_00654CE0(void);
+
+class Class_00652E90
+{
+public:
+    void sub_00652E90(bool a1);
+    char m_pad00[0x10];
+    Field10* m_Field10; // +0x10
+    int m_Field14; // +0x14
+    char m_pad18[0x1B0];
+    int m_Field1C8; // +0x1C8
+    bool m_Field1CC; // +0x1CC
+    char m_pad1CD[0x1];
+    unsigned char m_Field1CE; // +0x1CE
+};
+
+void Class_00652E90::sub_00652E90(bool a1)
+{
+    int t4;
+
+    if (m_Field1CE == a1) goto L_B2;
+    if (!a1) {
+        sub_00654B20();
+        ((void (__stdcall*)(int, int, int, int))DAT_0072F2A8)(m_Field1C8, 1690, 0, 0);
+        m_Field1CE = a1;
+        return;
+    }
+    t4 = m_Field10->vfunc_03();
+    if (t4 == -0x7789F798) goto L_B2;
+    if (t4 != -0x7789F797) {
+        if (t4) goto L_AC;
+        ((void (__stdcall*)(int, int, int, int))DAT_0072F2A8)(m_Field1C8, 1690, 1, t4);
+        m_Field1CE = a1;
+        return;
+    }
+    if (m_Field10->vfunc_16((int)(&m_Field14))) goto L_B2;
+    sub_00654CE0();
+    ((void (__stdcall*)(int, int, int, int))DAT_0072F2A8)(m_Field1C8, 1690, 1, 0);
+    m_Field1CC = true;
+L_AC:
+    m_Field1CE = a1;
+L_B2:
+    ;
+}
+
 // ============================================================================
 // [VERIFIED] pure3d::d3dDisplay::vfunc_05 (0x00652F50, 13 B)
 // By: RRutherrfordd (Founder) | Flags: /O2 /Ot /Oy /G6 /Gd /GR /EHsc /Zp4
@@ -409723,7 +415428,97 @@ int Class_00653310::sub_00653310(int a1, int a2, int a3)
 }
 
 // [TODO] 0x00653340 sub_00653340 (386 B)
-// [TODO] 0x006534D0 pure3d::d3dDisplay::vfunc_30 (78 B)
+// ============================================================================
+// [VERIFIED] pure3d::d3dDisplay::vfunc_30 (0x006534D0, 78 B)
+// By: RRutherrfordd (Founder) | Flags: /O2 /Ot /Oy /G7 /Gd /GR /EHsc /Zp4
+// ============================================================================
+// bin: pc
+// va: 0x006534D0
+// what: 
+// tool: the portal's starter code (no AI), picked by Claude Opus 5.5
+
+// pure3d::d3dDisplay::vfunc_30 (PC 0x006534D0, 78 bytes)
+// Starter code written from the disassembly. Names and types are guesses; rename and
+// retype them as you work it out. Calls and globals already use their real addresses.
+
+struct Field0C
+{
+    virtual void vfunc_00();
+    virtual void vfunc_01();
+    virtual void vfunc_02();
+    virtual void vfunc_03();
+    virtual void vfunc_04();
+    virtual void vfunc_05();
+    virtual void vfunc_06();
+    virtual void vfunc_07();
+    virtual void vfunc_08();
+    virtual void vfunc_09();
+    virtual void vfunc_10();
+    virtual int __stdcall vfunc_11(int, int, int, int, int, int);
+};
+
+namespace pure3d {
+
+class d3dDisplay
+{
+public:
+    virtual void vfunc_00();
+    virtual void vfunc_01();
+    virtual void vfunc_02();
+    virtual void vfunc_03();
+    virtual void vfunc_04();
+    virtual void vfunc_05();
+    virtual void vfunc_06();
+    virtual void vfunc_07();
+    virtual void vfunc_08();
+    virtual void vfunc_09();
+    virtual void vfunc_10();
+    virtual void vfunc_11();
+    virtual void vfunc_12();
+    virtual void vfunc_13();
+    virtual void vfunc_14();
+    virtual void vfunc_15();
+    virtual void vfunc_16();
+    virtual void vfunc_17();
+    virtual void vfunc_18();
+    virtual void vfunc_19();
+    virtual void vfunc_20();
+    virtual void vfunc_21();
+    virtual void vfunc_22();
+    virtual void vfunc_23();
+    virtual void vfunc_24();
+    virtual void vfunc_25();
+    virtual void vfunc_26();
+    virtual void vfunc_27();
+    virtual void vfunc_28();
+    virtual void vfunc_29();
+    virtual int vfunc_30();
+    char m_pad04[0x8];
+    Field0C* m_Field0C; // +0x0C
+    char m_pad10[0x170];
+    int m_Field180; // +0x180
+    char m_pad184[0x54];
+    int m_Field1D8; // +0x1D8
+    char m_pad1DC[0x8];
+    int m_Field1E4; // +0x1E4
+};
+
+int d3dDisplay::vfunc_30()
+{
+    int r_ebx, r_edi;
+
+    r_edi = 16;
+    r_ebx = (unsigned char)(m_Field1E4 == 1);
+L_20:
+    if (m_Field0C->vfunc_11(m_Field1D8, 1, m_Field180, r_ebx, r_edi, 0)) {
+        r_edi -= 1;
+        if (r_edi > 0) goto L_20;
+    }
+    return r_edi;
+}
+
+}
+
 // ============================================================================
 // [VERIFIED] pure3d::d3dDisplay::vfunc_23 (0x00653520, 7 B)
 // By: RRutherrfordd (Founder) | Cleaned up by: RRutherrfordd (Founder) | Flags: /O2 /Ot /Oy /G6 /Gd /GR /EHsc /Zp4
@@ -409867,7 +415662,96 @@ float Class_00653550::sub_00653550()
 
 // [TODO] 0x00653560 sub_00653560 (2695 B)
 // [TODO] 0x00653FF0 pure3d::d3dDisplay::vfunc_31 (138 B)
-// [TODO] 0x00654080 pure3d::d3dDisplay::vfunc_07 (93 B)
+// ============================================================================
+// [VERIFIED] pure3d::d3dDisplay::vfunc_07 (0x00654080, 93 B)
+// By: RRutherrfordd (Founder) | Flags: /O2 /Ot /Oy /G7 /Gd /GR /EHsc /Zp4
+// ============================================================================
+// bin: pc
+// va: 0x00654080
+// what: 
+// tool: the portal's starter code (no AI), picked by Claude Opus 5.5
+
+// pure3d::d3dDisplay::vfunc_07 (PC 0x00654080, 93 bytes)
+// Starter code written from the disassembly. Names and types are guesses; rename and
+// retype them as you work it out. Calls and globals already use their real addresses.
+
+struct Field10
+{
+    virtual void vfunc_00();
+    virtual void vfunc_01();
+    virtual void vfunc_02();
+    virtual void vfunc_03();
+    virtual void vfunc_04();
+    virtual void vfunc_05();
+    virtual void vfunc_06();
+    virtual void vfunc_07();
+    virtual void vfunc_08();
+    virtual void vfunc_09();
+    virtual void vfunc_10();
+    virtual void vfunc_11();
+    virtual void vfunc_12();
+    virtual void vfunc_13();
+    virtual void vfunc_14();
+    virtual void vfunc_15();
+    virtual void vfunc_16();
+    virtual void __stdcall vfunc_17(int, int, int, int);
+    virtual void vfunc_18();
+    virtual void vfunc_19();
+    virtual void vfunc_20();
+    virtual void vfunc_21();
+    virtual void vfunc_22();
+    virtual void vfunc_23();
+    virtual void vfunc_24();
+    virtual void vfunc_25();
+    virtual void vfunc_26();
+    virtual void vfunc_27();
+    virtual void vfunc_28();
+    virtual void vfunc_29();
+    virtual void vfunc_30();
+    virtual void vfunc_31();
+    virtual void vfunc_32();
+    virtual void vfunc_33();
+    virtual void vfunc_34();
+    virtual void vfunc_35();
+    virtual void vfunc_36();
+    virtual void vfunc_37();
+    virtual void vfunc_38();
+    virtual void vfunc_39();
+    virtual void vfunc_40();
+    virtual void vfunc_41();
+    virtual void vfunc_42();
+    virtual void __stdcall vfunc_43(int, int, int, int, int, int);
+};
+
+namespace pure3d {
+
+class d3dDisplay
+{
+public:
+    virtual void vfunc_00();
+    virtual void vfunc_01();
+    virtual void vfunc_02();
+    virtual void vfunc_03();
+    virtual void vfunc_04();
+    virtual void vfunc_05();
+    virtual void vfunc_06();
+    virtual void vfunc_07();
+    char m_pad04[0xC];
+    Field10* m_Field10; // +0x10
+};
+
+void d3dDisplay::vfunc_07()
+{
+    if (m_Field10) {
+        m_Field10->vfunc_43(0, 0, 3, 0, 0, 0);
+        m_Field10->vfunc_17(0, 0, 0, 0);
+        m_Field10->vfunc_43(0, 0, 3, 0, 0, 0);
+        m_Field10->vfunc_17(0, 0, 0, 0);
+    }
+}
+
+}
+
 // [TODO] 0x006540E0 sub_006540E0 (80 B)
 // [TODO] 0x00654130 sub_00654130 (454 B)
 // ============================================================================
@@ -410746,9 +416630,174 @@ int Class_00656C20::sub_00656C20()
 // [TODO] 0x00656C50 sub_00656C50 (1325 B)
 // [TODO] 0x00657180 sub_00657180 (176 B)
 // [TODO] 0x00657230 sub_00657230 (53 B)
-// [TODO] 0x00657270 sub_00657270 (45 B)
+// ============================================================================
+// [VERIFIED] sub_00657270 (0x00657270, 45 B)
+// By: RRutherrfordd (Founder) | Flags: /O2 /Ot /Oy /G7 /Gd /GR /EHsc /Zp4
+// What it does: Runs a set-up function over 24 entries of 1,420 bytes each, walking down from +0x8534.
+// ============================================================================
+// bin: pc
+// va: 0x00657270
+// what: Runs a set-up function over 24 entries of 1,420 bytes each, walking down from +0x8534.
+// tool: Claude Opus 5.5
+// sub_00657270 (PC 0x00657270, 45 bytes)
+// Starter code written from the disassembly. Names and types are guesses; rename and
+// retype them as you work it out. Calls and globals already use their real addresses.
+extern "C" char sub_00656BC0[];
+extern "C" void __stdcall sub_00657230(int, int, int, int);
+class Class_00657270
+{
+public:
+    void sub_00657270();
+    char m_pad00[0x8534];
+    int m_Field8534; // +0x8534
+};
+void Class_00657270::sub_00657270()
+{
+    char* p = (char*)&m_Field8534;
+    int n = 24;
+    do {
+        p -= 1420;
+        sub_00657230((int)p, 44, 32, (int)sub_00656BC0);
+    } while (--n);
+}
+
 // [TODO] 0x006572A0 sub_006572A0 (1667 B)
-// [TODO] 0x00657930 sub_00657930 (55 B)
+// ============================================================================
+// [VERIFIED] sub_00657930 (0x00657930, 55 B)
+// By: RRutherrfordd (Founder) | Flags: /O2 /Ot /Oy /G7 /Gd /GR /EHsc /Zp4
+// ============================================================================
+// bin: pc
+// va: 0x00657930
+// what: 
+// tool: the portal's starter code (no AI), picked by Claude Opus 5.5
+
+// sub_00657930 (PC 0x00657930, 55 bytes)
+// Starter code written from the disassembly. Names and types are guesses; rename and
+// retype them as you work it out. Calls and globals already use their real addresses.
+
+struct Object
+{
+    virtual void vfunc_00();
+    virtual void vfunc_01();
+    virtual void vfunc_02();
+    virtual void vfunc_03();
+    virtual void vfunc_04();
+    virtual void vfunc_05();
+    virtual void vfunc_06();
+    virtual void vfunc_07();
+    virtual void vfunc_08();
+    virtual void vfunc_09();
+    virtual void vfunc_10();
+    virtual void vfunc_11();
+    virtual void vfunc_12();
+    virtual void vfunc_13();
+    virtual void vfunc_14();
+    virtual void vfunc_15();
+    virtual void vfunc_16();
+    virtual void vfunc_17();
+    virtual void vfunc_18();
+    virtual void vfunc_19();
+    virtual void vfunc_20();
+    virtual void vfunc_21();
+    virtual void vfunc_22();
+    virtual void vfunc_23();
+    virtual void vfunc_24();
+    virtual void vfunc_25();
+    virtual void vfunc_26();
+    virtual void vfunc_27();
+    virtual void vfunc_28();
+    virtual void vfunc_29();
+    virtual void vfunc_30();
+    virtual void vfunc_31();
+    virtual void vfunc_32();
+    virtual void vfunc_33();
+    virtual void vfunc_34();
+    virtual void vfunc_35();
+    virtual void vfunc_36();
+    virtual void vfunc_37();
+    virtual void vfunc_38();
+    virtual void vfunc_39();
+    virtual void vfunc_40();
+    virtual void vfunc_41();
+    virtual void vfunc_42();
+    virtual void vfunc_43();
+    virtual void vfunc_44();
+    virtual void vfunc_45();
+    virtual void vfunc_46();
+    virtual void vfunc_47();
+    virtual void vfunc_48();
+    virtual void vfunc_49();
+    virtual void vfunc_50();
+    virtual void vfunc_51();
+    virtual void vfunc_52();
+    virtual void vfunc_53();
+    virtual void vfunc_54();
+    virtual void vfunc_55();
+    virtual void vfunc_56();
+    virtual void vfunc_57();
+    virtual void vfunc_58();
+    virtual void vfunc_59();
+    virtual void vfunc_60();
+    virtual void vfunc_61();
+    virtual void vfunc_62();
+    virtual void vfunc_63();
+    virtual void vfunc_64();
+    virtual void vfunc_65();
+    virtual void vfunc_66();
+    virtual void vfunc_67();
+    virtual void vfunc_68();
+    virtual void vfunc_69();
+    virtual void vfunc_70();
+    virtual void vfunc_71();
+    virtual void vfunc_72();
+    virtual void vfunc_73();
+    virtual void vfunc_74();
+    virtual void vfunc_75();
+    virtual void vfunc_76();
+    virtual void vfunc_77();
+    virtual void vfunc_78();
+    virtual void vfunc_79();
+    virtual void vfunc_80();
+    virtual void vfunc_81();
+    virtual void vfunc_82();
+    virtual void vfunc_83();
+    virtual void vfunc_84();
+    virtual void vfunc_85();
+    virtual void vfunc_86();
+    virtual void vfunc_87();
+    virtual void vfunc_88();
+    virtual void vfunc_89();
+    virtual void vfunc_90();
+    virtual int __stdcall vfunc_91(int, int);
+};
+
+extern "C" void __cdecl sub_005E1BB0(int);
+
+class Class_00657930
+{
+public:
+    int sub_00657930();
+    char m_pad00[0x14];
+    int m_Field14; // +0x14
+    int m_Field18; // +0x18
+    char m_pad1C[0x8];
+    int m_Field24; // +0x24
+    unsigned char m_Field28; // +0x28
+};
+
+int Class_00657930::sub_00657930()
+{
+    int r_esi;
+
+    r_esi = (int)(&m_Field14);
+    if (!m_Field14) {
+        if (m_Field28) goto L_33;
+        sub_005E1BB0(((Object*)*(int*)(*(int*)(m_Field18 + 540) + 16))->vfunc_91(m_Field24, (int)(&m_Field14)));
+    }
+L_33:
+    return *(int*)r_esi;
+}
+
 // ============================================================================
 // [VERIFIED] pure3d::d3dPrimStream::vfunc_06 (0x00657970, 20 B)
 // By: dnb4ever | Flags: /O2 /Ot /Oy /G6 /Gd /GR /EHsc /Zp4
@@ -410780,7 +416829,54 @@ int Class_00657970::sub_00657970(int a1, int a2, int a3, int a4, int a5)
     return o->v5(a1, a2, 0);
 }
 
-// [TODO] 0x00657990 sub_00657990 (64 B)
+// ============================================================================
+// [VERIFIED] sub_00657990 (0x00657990, 64 B)
+// By: RRutherrfordd (Founder) | Flags: /O2 /Ot /Oy /G7 /Gd /GR /EHsc /Zp4
+// ============================================================================
+// bin: pc
+// va: 0x00657990
+// what: 
+// tool: the portal's starter code (no AI), picked by Claude Opus 5.5
+
+// sub_00657990 (PC 0x00657990, 64 bytes)
+// Starter code written from the disassembly. Names and types are guesses; rename and
+// retype them as you work it out. Calls and globals already use their real addresses.
+
+struct Object
+{
+    virtual void vfunc_00();
+    virtual void vfunc_01();
+    virtual void __stdcall vfunc_02();
+};
+
+extern "C" char DAT_007681B4[];
+extern "C" int DAT_007F01A0;
+extern "C" int __cdecl sub_0043CE70(int);
+
+class Class_00657990
+{
+public:
+    int sub_00657990();
+    int m_Field00; // +0x00
+    char m_pad04[0x128];
+    int m_Field12C; // +0x12C
+};
+
+int Class_00657990::sub_00657990()
+{
+    int r_esi;
+
+    r_esi = 0;
+    m_Field00 = (int)DAT_007681B4;
+    if (DAT_007F01A0 > 0) {
+        do {
+            ((Object*)*(int*)(m_Field12C + (r_esi * 4)))->vfunc_02();
+            r_esi += 1;
+        } while (r_esi < DAT_007F01A0);
+    }
+    return sub_0043CE70(m_Field12C);
+}
+
 // ============================================================================
 // [VERIFIED] pure3d::d3dPrimStream::vfunc_00 (0x006579D0, 37 B)
 // By: RRutherrfordd (Founder) | Flags: /O2 /Ot /Oy /G6 /Gd /GR /EHsc /Zp4
@@ -422993,7 +429089,188 @@ void Class_0065B0E0::sub_0065B0E0(int a1)
     fn(obj, a1);
 }
 
-// [TODO] 0x0065B100 sub_0065B100 (79 B)
+// ============================================================================
+// [VERIFIED] sub_0065B100 (0x0065B100, 79 B)
+// By: RRutherrfordd (Founder) | Flags: /O2 /Ot /Oy /G7 /Gd /GR /EHsc /Zp4
+// ============================================================================
+// bin: pc
+// va: 0x0065B100
+// what: 
+// tool: the portal's starter code (no AI), picked by Claude Opus 5.5
+
+// sub_0065B100 (PC 0x0065B100, 79 bytes)
+// Starter code written from the disassembly. Names and types are guesses; rename and
+// retype them as you work it out. Calls and globals already use their real addresses.
+
+struct Object
+{
+    virtual void vfunc_00();
+    virtual void vfunc_01();
+    virtual void vfunc_02();
+    virtual void vfunc_03();
+    virtual void vfunc_04();
+    virtual void vfunc_05();
+    virtual void vfunc_06();
+    virtual void vfunc_07();
+    virtual void vfunc_08();
+    virtual void vfunc_09();
+    virtual void vfunc_10();
+    virtual void vfunc_11();
+    virtual void vfunc_12();
+    virtual void vfunc_13();
+    virtual void vfunc_14();
+    virtual void vfunc_15();
+    virtual void vfunc_16();
+    virtual void vfunc_17();
+    virtual void vfunc_18();
+    virtual void vfunc_19();
+    virtual void vfunc_20();
+    virtual void vfunc_21();
+    virtual void vfunc_22();
+    virtual void vfunc_23();
+    virtual void vfunc_24();
+    virtual void vfunc_25();
+    virtual void vfunc_26();
+    virtual void vfunc_27();
+    virtual void vfunc_28();
+    virtual void vfunc_29();
+    virtual void vfunc_30();
+    virtual void vfunc_31();
+    virtual void vfunc_32();
+    virtual void vfunc_33();
+    virtual void vfunc_34();
+    virtual void vfunc_35();
+    virtual void vfunc_36();
+    virtual void vfunc_37();
+    virtual void vfunc_38();
+    virtual void vfunc_39();
+    virtual void vfunc_40();
+    virtual void vfunc_41();
+    virtual void vfunc_42();
+    virtual void vfunc_43();
+    virtual void vfunc_44();
+    virtual void vfunc_45();
+    virtual void vfunc_46();
+    virtual void vfunc_47();
+    virtual void vfunc_48();
+    virtual void vfunc_49();
+    virtual void vfunc_50();
+    virtual void vfunc_51();
+    virtual void vfunc_52();
+    virtual void vfunc_53();
+    virtual void vfunc_54();
+    virtual void vfunc_55();
+    virtual void vfunc_56();
+    virtual void vfunc_57();
+    virtual void vfunc_58();
+    virtual void vfunc_59();
+    virtual void vfunc_60();
+    virtual void vfunc_61();
+    virtual void vfunc_62();
+    virtual void vfunc_63();
+    virtual void vfunc_64();
+    virtual void vfunc_65();
+    virtual void vfunc_66();
+    virtual void __stdcall vfunc_67(int, int, int);
+};
+
+struct Object2
+{
+    virtual void vfunc_00();
+    virtual void vfunc_01();
+    virtual void vfunc_02();
+    virtual void vfunc_03();
+    virtual void vfunc_04();
+    virtual void vfunc_05();
+    virtual void vfunc_06();
+    virtual void vfunc_07();
+    virtual void vfunc_08();
+    virtual void vfunc_09();
+    virtual void vfunc_10();
+    virtual void vfunc_11();
+    virtual void vfunc_12();
+    virtual void vfunc_13();
+    virtual void vfunc_14();
+    virtual void vfunc_15();
+    virtual void vfunc_16();
+    virtual void vfunc_17();
+    virtual void vfunc_18();
+    virtual void vfunc_19();
+    virtual void vfunc_20();
+    virtual void vfunc_21();
+    virtual void vfunc_22();
+    virtual void vfunc_23();
+    virtual void vfunc_24();
+    virtual void vfunc_25();
+    virtual void vfunc_26();
+    virtual void vfunc_27();
+    virtual void vfunc_28();
+    virtual void vfunc_29();
+    virtual void vfunc_30();
+    virtual void vfunc_31();
+    virtual void vfunc_32();
+    virtual void vfunc_33();
+    virtual void vfunc_34();
+    virtual void vfunc_35();
+    virtual void vfunc_36();
+    virtual void vfunc_37();
+    virtual void vfunc_38();
+    virtual void vfunc_39();
+    virtual void vfunc_40();
+    virtual void vfunc_41();
+    virtual void vfunc_42();
+    virtual void vfunc_43();
+    virtual void vfunc_44();
+    virtual void vfunc_45();
+    virtual void vfunc_46();
+    virtual void vfunc_47();
+    virtual void vfunc_48();
+    virtual void vfunc_49();
+    virtual void vfunc_50();
+    virtual void vfunc_51();
+    virtual void vfunc_52();
+    virtual void vfunc_53();
+    virtual void vfunc_54();
+    virtual void vfunc_55();
+    virtual void vfunc_56();
+    virtual void vfunc_57();
+    virtual void vfunc_58();
+    virtual void vfunc_59();
+    virtual void vfunc_60();
+    virtual void vfunc_61();
+    virtual void vfunc_62();
+    virtual void vfunc_63();
+    virtual void vfunc_64();
+    virtual void vfunc_65();
+    virtual void vfunc_66();
+    virtual int __stdcall vfunc_67(int, int, int);
+};
+
+class Class_0065B100
+{
+public:
+    int sub_0065B100(int a1, int a2, int a3);
+};
+
+int Class_0065B100::sub_0065B100(int a1, int a2, int a3)
+{
+    int r_eax, r_esi;
+
+    r_esi = (int)this;
+    if (*(int*)(r_esi + (a1 * 4) + 100) != a2) {
+        *(int*)(r_esi + (a1 * 4) + 100) = a2;
+        r_eax = *(int*)(r_esi + 4);
+        ((Object*)r_eax)->vfunc_67(a1, 1, a2);
+    }
+    r_eax = a3;
+    if (*(int*)(r_esi + (a1 * 4) + 140) != a3) {
+        *(int*)(r_esi + (a1 * 4) + 140) = a3;
+        r_esi = *(int*)(r_esi + 4);
+        r_eax = ((Object2*)r_esi)->vfunc_67(a1, 2, a3);
+    }
+    return r_eax;
+}
+
 // ============================================================================
 // [VERIFIED] sub_0065B150 (0x0065B150, 115 B)
 // By: dnb4ever | Flags: /O2 /Ot /Oy /G7 /Gd /GR /EHsc /Zp4
@@ -423035,7 +429312,188 @@ void Obj_0065B150::sub_0065B150(int idx, int v0, int v1, int v2)
     }
 }
 
-// [TODO] 0x0065B1D0 sub_0065B1D0 (79 B)
+// ============================================================================
+// [VERIFIED] sub_0065B1D0 (0x0065B1D0, 79 B)
+// By: RRutherrfordd (Founder) | Flags: /O2 /Ot /Oy /G7 /Gd /GR /EHsc /Zp4
+// ============================================================================
+// bin: pc
+// va: 0x0065B1D0
+// what: 
+// tool: the portal's starter code (no AI), picked by Claude Opus 5.5
+
+// sub_0065B1D0 (PC 0x0065B1D0, 79 bytes)
+// Starter code written from the disassembly. Names and types are guesses; rename and
+// retype them as you work it out. Calls and globals already use their real addresses.
+
+struct Object
+{
+    virtual void vfunc_00();
+    virtual void vfunc_01();
+    virtual void vfunc_02();
+    virtual void vfunc_03();
+    virtual void vfunc_04();
+    virtual void vfunc_05();
+    virtual void vfunc_06();
+    virtual void vfunc_07();
+    virtual void vfunc_08();
+    virtual void vfunc_09();
+    virtual void vfunc_10();
+    virtual void vfunc_11();
+    virtual void vfunc_12();
+    virtual void vfunc_13();
+    virtual void vfunc_14();
+    virtual void vfunc_15();
+    virtual void vfunc_16();
+    virtual void vfunc_17();
+    virtual void vfunc_18();
+    virtual void vfunc_19();
+    virtual void vfunc_20();
+    virtual void vfunc_21();
+    virtual void vfunc_22();
+    virtual void vfunc_23();
+    virtual void vfunc_24();
+    virtual void vfunc_25();
+    virtual void vfunc_26();
+    virtual void vfunc_27();
+    virtual void vfunc_28();
+    virtual void vfunc_29();
+    virtual void vfunc_30();
+    virtual void vfunc_31();
+    virtual void vfunc_32();
+    virtual void vfunc_33();
+    virtual void vfunc_34();
+    virtual void vfunc_35();
+    virtual void vfunc_36();
+    virtual void vfunc_37();
+    virtual void vfunc_38();
+    virtual void vfunc_39();
+    virtual void vfunc_40();
+    virtual void vfunc_41();
+    virtual void vfunc_42();
+    virtual void vfunc_43();
+    virtual void vfunc_44();
+    virtual void vfunc_45();
+    virtual void vfunc_46();
+    virtual void vfunc_47();
+    virtual void vfunc_48();
+    virtual void vfunc_49();
+    virtual void vfunc_50();
+    virtual void vfunc_51();
+    virtual void vfunc_52();
+    virtual void vfunc_53();
+    virtual void vfunc_54();
+    virtual void vfunc_55();
+    virtual void vfunc_56();
+    virtual void vfunc_57();
+    virtual void vfunc_58();
+    virtual void vfunc_59();
+    virtual void vfunc_60();
+    virtual void vfunc_61();
+    virtual void vfunc_62();
+    virtual void vfunc_63();
+    virtual void vfunc_64();
+    virtual void vfunc_65();
+    virtual void vfunc_66();
+    virtual void __stdcall vfunc_67(int, int, int);
+};
+
+struct Object2
+{
+    virtual void vfunc_00();
+    virtual void vfunc_01();
+    virtual void vfunc_02();
+    virtual void vfunc_03();
+    virtual void vfunc_04();
+    virtual void vfunc_05();
+    virtual void vfunc_06();
+    virtual void vfunc_07();
+    virtual void vfunc_08();
+    virtual void vfunc_09();
+    virtual void vfunc_10();
+    virtual void vfunc_11();
+    virtual void vfunc_12();
+    virtual void vfunc_13();
+    virtual void vfunc_14();
+    virtual void vfunc_15();
+    virtual void vfunc_16();
+    virtual void vfunc_17();
+    virtual void vfunc_18();
+    virtual void vfunc_19();
+    virtual void vfunc_20();
+    virtual void vfunc_21();
+    virtual void vfunc_22();
+    virtual void vfunc_23();
+    virtual void vfunc_24();
+    virtual void vfunc_25();
+    virtual void vfunc_26();
+    virtual void vfunc_27();
+    virtual void vfunc_28();
+    virtual void vfunc_29();
+    virtual void vfunc_30();
+    virtual void vfunc_31();
+    virtual void vfunc_32();
+    virtual void vfunc_33();
+    virtual void vfunc_34();
+    virtual void vfunc_35();
+    virtual void vfunc_36();
+    virtual void vfunc_37();
+    virtual void vfunc_38();
+    virtual void vfunc_39();
+    virtual void vfunc_40();
+    virtual void vfunc_41();
+    virtual void vfunc_42();
+    virtual void vfunc_43();
+    virtual void vfunc_44();
+    virtual void vfunc_45();
+    virtual void vfunc_46();
+    virtual void vfunc_47();
+    virtual void vfunc_48();
+    virtual void vfunc_49();
+    virtual void vfunc_50();
+    virtual void vfunc_51();
+    virtual void vfunc_52();
+    virtual void vfunc_53();
+    virtual void vfunc_54();
+    virtual void vfunc_55();
+    virtual void vfunc_56();
+    virtual void vfunc_57();
+    virtual void vfunc_58();
+    virtual void vfunc_59();
+    virtual void vfunc_60();
+    virtual void vfunc_61();
+    virtual void vfunc_62();
+    virtual void vfunc_63();
+    virtual void vfunc_64();
+    virtual void vfunc_65();
+    virtual void vfunc_66();
+    virtual int __stdcall vfunc_67(int, int, int);
+};
+
+class Class_0065B1D0
+{
+public:
+    int sub_0065B1D0(int a1, int a2, int a3);
+};
+
+int Class_0065B1D0::sub_0065B1D0(int a1, int a2, int a3)
+{
+    int r_eax, r_esi;
+
+    r_esi = (int)this;
+    if (*(int*)(r_esi + (a1 * 4) + 120) != a2) {
+        *(int*)(r_esi + (a1 * 4) + 120) = a2;
+        r_eax = *(int*)(r_esi + 4);
+        ((Object*)r_eax)->vfunc_67(a1, 4, a2);
+    }
+    r_eax = a3;
+    if (*(int*)(r_esi + (a1 * 4) + 188) != a3) {
+        *(int*)(r_esi + (a1 * 4) + 188) = a3;
+        r_esi = *(int*)(r_esi + 4);
+        r_eax = ((Object2*)r_esi)->vfunc_67(a1, 5, a3);
+    }
+    return r_eax;
+}
+
 // ============================================================================
 // [VERIFIED] sub_0065B220 (0x0065B220, 115 B)
 // By: dnb4ever | Flags: /O2 /Ot /Oy /G7 /Gd /GR /EHsc /Zp4
@@ -423674,7 +430132,753 @@ void pure3d::d3dSimpleShader::vfunc_14(void) {
 }
 
 // [TODO] 0x0065BC40 sub_0065BC40 (235 B)
-// [TODO] 0x0065BD30 sub_0065BD30 (248 B)
+// ============================================================================
+// [VERIFIED] sub_0065BD30 = pure3d::d3dSimpleShader::d3dSimpleShader (0x0065BD30, 248 B)
+// By: RRutherrfordd (Founder) | Flags: /O2 /Ot /Oy /G7 /Gd /GR /EHsc /Zp4
+// ============================================================================
+// bin: pc
+// va: 0x0065BD30
+// what: 
+// tool: the portal's starter code (no AI), picked by Claude Opus 5.5
+
+// sub_0065BD30 (PC 0x0065BD30, 248 bytes)
+// Starter code written from the disassembly. Names and types are guesses; rename and
+// retype them as you work it out. Calls and globals already use their real addresses.
+
+struct Object
+{
+    virtual void vfunc_00();
+    virtual void vfunc_01();
+    virtual void vfunc_02();
+    virtual void vfunc_03();
+    virtual void vfunc_04();
+    virtual void vfunc_05();
+    virtual void vfunc_06();
+    virtual void vfunc_07();
+    virtual void vfunc_08();
+    virtual void vfunc_09();
+    virtual void vfunc_10();
+    virtual void vfunc_11();
+    virtual void vfunc_12();
+    virtual void vfunc_13();
+    virtual void vfunc_14();
+    virtual void vfunc_15();
+    virtual void vfunc_16();
+    virtual void vfunc_17();
+    virtual void vfunc_18();
+    virtual void vfunc_19();
+    virtual void vfunc_20();
+    virtual void vfunc_21();
+    virtual void vfunc_22();
+    virtual void vfunc_23();
+    virtual void vfunc_24();
+    virtual void vfunc_25();
+    virtual void vfunc_26();
+    virtual void vfunc_27();
+    virtual void vfunc_28();
+    virtual void vfunc_29();
+    virtual void vfunc_30();
+    virtual void vfunc_31();
+    virtual void vfunc_32();
+    virtual void vfunc_33();
+    virtual void vfunc_34();
+    virtual void vfunc_35();
+    virtual void vfunc_36();
+    virtual void vfunc_37();
+    virtual void vfunc_38();
+    virtual void vfunc_39();
+    virtual void vfunc_40();
+    virtual void vfunc_41();
+    virtual void vfunc_42();
+    virtual void vfunc_43();
+    virtual void vfunc_44();
+    virtual void vfunc_45();
+    virtual void vfunc_46();
+    virtual void vfunc_47();
+    virtual void vfunc_48();
+    virtual void vfunc_49();
+    virtual void vfunc_50();
+    virtual void vfunc_51();
+    virtual void vfunc_52();
+    virtual void vfunc_53();
+    virtual void vfunc_54();
+    virtual void vfunc_55();
+    virtual void vfunc_56();
+    virtual void vfunc_57();
+    virtual void vfunc_58();
+    virtual void vfunc_59();
+    virtual void vfunc_60();
+    virtual void vfunc_61();
+    virtual void vfunc_62();
+    virtual void vfunc_63();
+    virtual void vfunc_64();
+    virtual void vfunc_65();
+    virtual void vfunc_66();
+    virtual void vfunc_67();
+    virtual void vfunc_68();
+    virtual void vfunc_69();
+    virtual void vfunc_70();
+    virtual void vfunc_71();
+    virtual void vfunc_72();
+    virtual void vfunc_73();
+    virtual void vfunc_74();
+    virtual void vfunc_75();
+    virtual void vfunc_76();
+    virtual void vfunc_77();
+    virtual void vfunc_78();
+    virtual void vfunc_79();
+    virtual void vfunc_80();
+    virtual void vfunc_81();
+    virtual void vfunc_82();
+    virtual void vfunc_83();
+    virtual void vfunc_84();
+    virtual void vfunc_85();
+    virtual void vfunc_86();
+    virtual void vfunc_87();
+    virtual void vfunc_88();
+    virtual void vfunc_89();
+    virtual void vfunc_90();
+    virtual void vfunc_91();
+    virtual void vfunc_92();
+    virtual void vfunc_93();
+    virtual void vfunc_94();
+    virtual void vfunc_95();
+    virtual void vfunc_96();
+    virtual void vfunc_97();
+    virtual void vfunc_98();
+    virtual void vfunc_99();
+    virtual void vfunc_100();
+    virtual void vfunc_101();
+    virtual void vfunc_102();
+    virtual void vfunc_103();
+    virtual void vfunc_104();
+    virtual void vfunc_105();
+    virtual void __stdcall vfunc_106(int, int);
+};
+
+struct Object2
+{
+    virtual void vfunc_00();
+    virtual void vfunc_01();
+    virtual void vfunc_02();
+    virtual void vfunc_03();
+    virtual void vfunc_04();
+    virtual void vfunc_05();
+    virtual void vfunc_06();
+    virtual void vfunc_07();
+    virtual void vfunc_08();
+    virtual void vfunc_09();
+    virtual void vfunc_10();
+    virtual void vfunc_11();
+    virtual void vfunc_12();
+    virtual void vfunc_13();
+    virtual void vfunc_14();
+    virtual void vfunc_15();
+    virtual void vfunc_16();
+    virtual void vfunc_17();
+    virtual void vfunc_18();
+    virtual void vfunc_19();
+    virtual void vfunc_20();
+    virtual void vfunc_21();
+    virtual void vfunc_22();
+    virtual void vfunc_23();
+    virtual void vfunc_24();
+    virtual void vfunc_25();
+    virtual void vfunc_26();
+    virtual void vfunc_27();
+    virtual void vfunc_28();
+    virtual void vfunc_29();
+    virtual void vfunc_30();
+    virtual void vfunc_31();
+    virtual void vfunc_32();
+    virtual void vfunc_33();
+    virtual void vfunc_34();
+    virtual void vfunc_35();
+    virtual void vfunc_36();
+    virtual void vfunc_37();
+    virtual void vfunc_38();
+    virtual void vfunc_39();
+    virtual void vfunc_40();
+    virtual void vfunc_41();
+    virtual void vfunc_42();
+    virtual void vfunc_43();
+    virtual void vfunc_44();
+    virtual void vfunc_45();
+    virtual void vfunc_46();
+    virtual void vfunc_47();
+    virtual void vfunc_48();
+    virtual void vfunc_49();
+    virtual void vfunc_50();
+    virtual void vfunc_51();
+    virtual void vfunc_52();
+    virtual void vfunc_53();
+    virtual void vfunc_54();
+    virtual void vfunc_55();
+    virtual void vfunc_56();
+    virtual void vfunc_57();
+    virtual void vfunc_58();
+    virtual void vfunc_59();
+    virtual void vfunc_60();
+    virtual void vfunc_61();
+    virtual void vfunc_62();
+    virtual void vfunc_63();
+    virtual void vfunc_64();
+    virtual void vfunc_65();
+    virtual void vfunc_66();
+    virtual void vfunc_67();
+    virtual void vfunc_68();
+    virtual void vfunc_69();
+    virtual void vfunc_70();
+    virtual void vfunc_71();
+    virtual void vfunc_72();
+    virtual void vfunc_73();
+    virtual void vfunc_74();
+    virtual void vfunc_75();
+    virtual void vfunc_76();
+    virtual void vfunc_77();
+    virtual void vfunc_78();
+    virtual void vfunc_79();
+    virtual void vfunc_80();
+    virtual void vfunc_81();
+    virtual void vfunc_82();
+    virtual void vfunc_83();
+    virtual void vfunc_84();
+    virtual void vfunc_85();
+    virtual void vfunc_86();
+    virtual void vfunc_87();
+    virtual void vfunc_88();
+    virtual void vfunc_89();
+    virtual void vfunc_90();
+    virtual void vfunc_91();
+    virtual void vfunc_92();
+    virtual void vfunc_93();
+    virtual void vfunc_94();
+    virtual void vfunc_95();
+    virtual void vfunc_96();
+    virtual void vfunc_97();
+    virtual void vfunc_98();
+    virtual void vfunc_99();
+    virtual void vfunc_100();
+    virtual void vfunc_101();
+    virtual void vfunc_102();
+    virtual void vfunc_103();
+    virtual void vfunc_104();
+    virtual void vfunc_105();
+    virtual void __stdcall vfunc_106(int, int);
+};
+
+struct Object3
+{
+    virtual void vfunc_00();
+    virtual void vfunc_01();
+    virtual void vfunc_02();
+    virtual void vfunc_03();
+    virtual void vfunc_04();
+    virtual void vfunc_05();
+    virtual void vfunc_06();
+    virtual void vfunc_07();
+    virtual void vfunc_08();
+    virtual void vfunc_09();
+    virtual void vfunc_10();
+    virtual void vfunc_11();
+    virtual void vfunc_12();
+    virtual void vfunc_13();
+    virtual void vfunc_14();
+    virtual void vfunc_15();
+    virtual void vfunc_16();
+    virtual void vfunc_17();
+    virtual void vfunc_18();
+    virtual void vfunc_19();
+    virtual void vfunc_20();
+    virtual void vfunc_21();
+    virtual void vfunc_22();
+    virtual void vfunc_23();
+    virtual void vfunc_24();
+    virtual void vfunc_25();
+    virtual void vfunc_26();
+    virtual void vfunc_27();
+    virtual void vfunc_28();
+    virtual void vfunc_29();
+    virtual void vfunc_30();
+    virtual void vfunc_31();
+    virtual void vfunc_32();
+    virtual void vfunc_33();
+    virtual void vfunc_34();
+    virtual void vfunc_35();
+    virtual void vfunc_36();
+    virtual void vfunc_37();
+    virtual void vfunc_38();
+    virtual void vfunc_39();
+    virtual void vfunc_40();
+    virtual void vfunc_41();
+    virtual void vfunc_42();
+    virtual void vfunc_43();
+    virtual void vfunc_44();
+    virtual void vfunc_45();
+    virtual void vfunc_46();
+    virtual void vfunc_47();
+    virtual void vfunc_48();
+    virtual void vfunc_49();
+    virtual void vfunc_50();
+    virtual void vfunc_51();
+    virtual void vfunc_52();
+    virtual void vfunc_53();
+    virtual void vfunc_54();
+    virtual void vfunc_55();
+    virtual void vfunc_56();
+    virtual void vfunc_57();
+    virtual void vfunc_58();
+    virtual void vfunc_59();
+    virtual void vfunc_60();
+    virtual void vfunc_61();
+    virtual void vfunc_62();
+    virtual void vfunc_63();
+    virtual void vfunc_64();
+    virtual void vfunc_65();
+    virtual void vfunc_66();
+    virtual void vfunc_67();
+    virtual void vfunc_68();
+    virtual void vfunc_69();
+    virtual void vfunc_70();
+    virtual void vfunc_71();
+    virtual void vfunc_72();
+    virtual void vfunc_73();
+    virtual void vfunc_74();
+    virtual void vfunc_75();
+    virtual void vfunc_76();
+    virtual void vfunc_77();
+    virtual void vfunc_78();
+    virtual void vfunc_79();
+    virtual void vfunc_80();
+    virtual void vfunc_81();
+    virtual void vfunc_82();
+    virtual void vfunc_83();
+    virtual void vfunc_84();
+    virtual void vfunc_85();
+    virtual void vfunc_86();
+    virtual void vfunc_87();
+    virtual void vfunc_88();
+    virtual void vfunc_89();
+    virtual void vfunc_90();
+    virtual void vfunc_91();
+    virtual void vfunc_92();
+    virtual void vfunc_93();
+    virtual void vfunc_94();
+    virtual void vfunc_95();
+    virtual void vfunc_96();
+    virtual void vfunc_97();
+    virtual void vfunc_98();
+    virtual void vfunc_99();
+    virtual void vfunc_100();
+    virtual void vfunc_101();
+    virtual void vfunc_102();
+    virtual void vfunc_103();
+    virtual void vfunc_104();
+    virtual void vfunc_105();
+    virtual void __stdcall vfunc_106(int, int);
+};
+
+struct Object4
+{
+    virtual void vfunc_00();
+    virtual void vfunc_01();
+    virtual void vfunc_02();
+    virtual void vfunc_03();
+    virtual void vfunc_04();
+    virtual void vfunc_05();
+    virtual void vfunc_06();
+    virtual void vfunc_07();
+    virtual void vfunc_08();
+    virtual void vfunc_09();
+    virtual void vfunc_10();
+    virtual void vfunc_11();
+    virtual void vfunc_12();
+    virtual void vfunc_13();
+    virtual void vfunc_14();
+    virtual void vfunc_15();
+    virtual void vfunc_16();
+    virtual void vfunc_17();
+    virtual void vfunc_18();
+    virtual void vfunc_19();
+    virtual void vfunc_20();
+    virtual void vfunc_21();
+    virtual void vfunc_22();
+    virtual void vfunc_23();
+    virtual void vfunc_24();
+    virtual void vfunc_25();
+    virtual void vfunc_26();
+    virtual void vfunc_27();
+    virtual void vfunc_28();
+    virtual void vfunc_29();
+    virtual void vfunc_30();
+    virtual void vfunc_31();
+    virtual void vfunc_32();
+    virtual void vfunc_33();
+    virtual void vfunc_34();
+    virtual void vfunc_35();
+    virtual void vfunc_36();
+    virtual void vfunc_37();
+    virtual void vfunc_38();
+    virtual void vfunc_39();
+    virtual void vfunc_40();
+    virtual void vfunc_41();
+    virtual void vfunc_42();
+    virtual void vfunc_43();
+    virtual void vfunc_44();
+    virtual void vfunc_45();
+    virtual void vfunc_46();
+    virtual void vfunc_47();
+    virtual void vfunc_48();
+    virtual void vfunc_49();
+    virtual void vfunc_50();
+    virtual void vfunc_51();
+    virtual void vfunc_52();
+    virtual void vfunc_53();
+    virtual void vfunc_54();
+    virtual void vfunc_55();
+    virtual void vfunc_56();
+    virtual void vfunc_57();
+    virtual void vfunc_58();
+    virtual void vfunc_59();
+    virtual void vfunc_60();
+    virtual void vfunc_61();
+    virtual void vfunc_62();
+    virtual void vfunc_63();
+    virtual void vfunc_64();
+    virtual void vfunc_65();
+    virtual void vfunc_66();
+    virtual void vfunc_67();
+    virtual void vfunc_68();
+    virtual void vfunc_69();
+    virtual void vfunc_70();
+    virtual void vfunc_71();
+    virtual void vfunc_72();
+    virtual void vfunc_73();
+    virtual void vfunc_74();
+    virtual void vfunc_75();
+    virtual void vfunc_76();
+    virtual void vfunc_77();
+    virtual void vfunc_78();
+    virtual void vfunc_79();
+    virtual void vfunc_80();
+    virtual void vfunc_81();
+    virtual void vfunc_82();
+    virtual void vfunc_83();
+    virtual void vfunc_84();
+    virtual void vfunc_85();
+    virtual void vfunc_86();
+    virtual void vfunc_87();
+    virtual void vfunc_88();
+    virtual void vfunc_89();
+    virtual void vfunc_90();
+    virtual void vfunc_91();
+    virtual void vfunc_92();
+    virtual void vfunc_93();
+    virtual void vfunc_94();
+    virtual void vfunc_95();
+    virtual void vfunc_96();
+    virtual void vfunc_97();
+    virtual void vfunc_98();
+    virtual void vfunc_99();
+    virtual void vfunc_100();
+    virtual void vfunc_101();
+    virtual void vfunc_102();
+    virtual void vfunc_103();
+    virtual void vfunc_104();
+    virtual void vfunc_105();
+    virtual void __stdcall vfunc_106(int, int);
+};
+
+struct Object5
+{
+    virtual void vfunc_00();
+    virtual void vfunc_01();
+    virtual void vfunc_02();
+    virtual void vfunc_03();
+    virtual void vfunc_04();
+    virtual void vfunc_05();
+    virtual void vfunc_06();
+    virtual void vfunc_07();
+    virtual void vfunc_08();
+    virtual void vfunc_09();
+    virtual void vfunc_10();
+    virtual void vfunc_11();
+    virtual void vfunc_12();
+    virtual void vfunc_13();
+    virtual void vfunc_14();
+    virtual void vfunc_15();
+    virtual void vfunc_16();
+    virtual void vfunc_17();
+    virtual void vfunc_18();
+    virtual void vfunc_19();
+    virtual void vfunc_20();
+    virtual void vfunc_21();
+    virtual void vfunc_22();
+    virtual void vfunc_23();
+    virtual void vfunc_24();
+    virtual void vfunc_25();
+    virtual void vfunc_26();
+    virtual void vfunc_27();
+    virtual void vfunc_28();
+    virtual void vfunc_29();
+    virtual void vfunc_30();
+    virtual void vfunc_31();
+    virtual void vfunc_32();
+    virtual void vfunc_33();
+    virtual void vfunc_34();
+    virtual void vfunc_35();
+    virtual void vfunc_36();
+    virtual void vfunc_37();
+    virtual void vfunc_38();
+    virtual void vfunc_39();
+    virtual void vfunc_40();
+    virtual void vfunc_41();
+    virtual void vfunc_42();
+    virtual void vfunc_43();
+    virtual void vfunc_44();
+    virtual void vfunc_45();
+    virtual void vfunc_46();
+    virtual void vfunc_47();
+    virtual void vfunc_48();
+    virtual void vfunc_49();
+    virtual void vfunc_50();
+    virtual void vfunc_51();
+    virtual void vfunc_52();
+    virtual void vfunc_53();
+    virtual void vfunc_54();
+    virtual void vfunc_55();
+    virtual void vfunc_56();
+    virtual void vfunc_57();
+    virtual void vfunc_58();
+    virtual void vfunc_59();
+    virtual void vfunc_60();
+    virtual void vfunc_61();
+    virtual void vfunc_62();
+    virtual void vfunc_63();
+    virtual void vfunc_64();
+    virtual void vfunc_65();
+    virtual void vfunc_66();
+    virtual void vfunc_67();
+    virtual void vfunc_68();
+    virtual void vfunc_69();
+    virtual void vfunc_70();
+    virtual void vfunc_71();
+    virtual void vfunc_72();
+    virtual void vfunc_73();
+    virtual void vfunc_74();
+    virtual void vfunc_75();
+    virtual void vfunc_76();
+    virtual void vfunc_77();
+    virtual void vfunc_78();
+    virtual void vfunc_79();
+    virtual void vfunc_80();
+    virtual void vfunc_81();
+    virtual void vfunc_82();
+    virtual void vfunc_83();
+    virtual void vfunc_84();
+    virtual void vfunc_85();
+    virtual void vfunc_86();
+    virtual void vfunc_87();
+    virtual void vfunc_88();
+    virtual void vfunc_89();
+    virtual void vfunc_90();
+    virtual void vfunc_91();
+    virtual void vfunc_92();
+    virtual void vfunc_93();
+    virtual void vfunc_94();
+    virtual void vfunc_95();
+    virtual void vfunc_96();
+    virtual void vfunc_97();
+    virtual void vfunc_98();
+    virtual void vfunc_99();
+    virtual void vfunc_100();
+    virtual void vfunc_101();
+    virtual void vfunc_102();
+    virtual void vfunc_103();
+    virtual void vfunc_104();
+    virtual void vfunc_105();
+    virtual void __stdcall vfunc_106(int, int);
+};
+
+struct Object6
+{
+    virtual void vfunc_00();
+    virtual void vfunc_01();
+    virtual void vfunc_02();
+    virtual void vfunc_03();
+    virtual void vfunc_04();
+    virtual void vfunc_05();
+    virtual void vfunc_06();
+    virtual void vfunc_07();
+    virtual void vfunc_08();
+    virtual void vfunc_09();
+    virtual void vfunc_10();
+    virtual void vfunc_11();
+    virtual void vfunc_12();
+    virtual void vfunc_13();
+    virtual void vfunc_14();
+    virtual void vfunc_15();
+    virtual void vfunc_16();
+    virtual void vfunc_17();
+    virtual void vfunc_18();
+    virtual void vfunc_19();
+    virtual void vfunc_20();
+    virtual void vfunc_21();
+    virtual void vfunc_22();
+    virtual void vfunc_23();
+    virtual void vfunc_24();
+    virtual void vfunc_25();
+    virtual void vfunc_26();
+    virtual void vfunc_27();
+    virtual void vfunc_28();
+    virtual void vfunc_29();
+    virtual void vfunc_30();
+    virtual void vfunc_31();
+    virtual void vfunc_32();
+    virtual void vfunc_33();
+    virtual void vfunc_34();
+    virtual void vfunc_35();
+    virtual void vfunc_36();
+    virtual void vfunc_37();
+    virtual void vfunc_38();
+    virtual void vfunc_39();
+    virtual void vfunc_40();
+    virtual void vfunc_41();
+    virtual void vfunc_42();
+    virtual void vfunc_43();
+    virtual void vfunc_44();
+    virtual void vfunc_45();
+    virtual void vfunc_46();
+    virtual void vfunc_47();
+    virtual void vfunc_48();
+    virtual void vfunc_49();
+    virtual void vfunc_50();
+    virtual void vfunc_51();
+    virtual void vfunc_52();
+    virtual void vfunc_53();
+    virtual void vfunc_54();
+    virtual void vfunc_55();
+    virtual void vfunc_56();
+    virtual void vfunc_57();
+    virtual void vfunc_58();
+    virtual void vfunc_59();
+    virtual void vfunc_60();
+    virtual void vfunc_61();
+    virtual void vfunc_62();
+    virtual void vfunc_63();
+    virtual void vfunc_64();
+    virtual void vfunc_65();
+    virtual void vfunc_66();
+    virtual void vfunc_67();
+    virtual void vfunc_68();
+    virtual void vfunc_69();
+    virtual void vfunc_70();
+    virtual void vfunc_71();
+    virtual void vfunc_72();
+    virtual void vfunc_73();
+    virtual void vfunc_74();
+    virtual void vfunc_75();
+    virtual void vfunc_76();
+    virtual void vfunc_77();
+    virtual void vfunc_78();
+    virtual void vfunc_79();
+    virtual void vfunc_80();
+    virtual void vfunc_81();
+    virtual void vfunc_82();
+    virtual void vfunc_83();
+    virtual void vfunc_84();
+    virtual void vfunc_85();
+    virtual void vfunc_86();
+    virtual void vfunc_87();
+    virtual void vfunc_88();
+    virtual void vfunc_89();
+    virtual void vfunc_90();
+    virtual void vfunc_91();
+    virtual void vfunc_92();
+    virtual void vfunc_93();
+    virtual void vfunc_94();
+    virtual void vfunc_95();
+    virtual void vfunc_96();
+    virtual void vfunc_97();
+    virtual void vfunc_98();
+    virtual void vfunc_99();
+    virtual void vfunc_100();
+    virtual void vfunc_101();
+    virtual void vfunc_102();
+    virtual void vfunc_103();
+    virtual void vfunc_104();
+    virtual void vfunc_105();
+    virtual void __stdcall vfunc_106(int, int);
+};
+
+extern "C" char DAT_0076872C[];
+extern "C" char DAT_007F0608[];
+extern "C" char DAT_007F062C[];
+extern "C" char DAT_007F0644[];
+extern "C" char DAT_007F0674[];
+extern "C" char DAT_007F06A0[];
+extern "C" char DAT_007F06C0[];
+extern "C" int DAT_008315F8;
+extern "C" int DAT_008315FC;
+extern "C" int DAT_00831600;
+extern "C" int DAT_00831604;
+extern "C" int DAT_00831608;
+extern "C" int DAT_0083160C;
+extern "C" void __stdcall sub_006524F0(int);
+
+class Class_0065BD30
+{
+public:
+    Class_0065BD30* sub_0065BD30(int a1);
+    int m_Field00; // +0x00
+    char m_pad04[0x7C];
+    int m_Field80; // +0x80
+    bool m_Field84; // +0x84
+    char m_pad85[0xB];
+    bool m_Field90; // +0x90
+    bool m_Field91; // +0x91
+    bool m_Field92; // +0x92
+    char m_pad93[0x1];
+    int m_Field94; // +0x94
+    int m_Field98; // +0x98
+};
+
+Class_0065BD30* Class_0065BD30::sub_0065BD30(int a1)
+{
+    int r_edi;
+
+    r_edi = a1;
+    sub_006524F0(a1);
+    m_Field00 = (int)DAT_0076872C;
+    m_Field80 = 0;
+    m_Field84 = false;
+    m_Field90 = false;
+    m_Field91 = false;
+    m_Field92 = false;
+    m_Field94 = 0;
+    m_Field98 = -1;
+    r_edi = *(int*)(*(int*)(r_edi + 540) + 16);
+    if (!DAT_008315F8) {
+        ((Object*)r_edi)->vfunc_106((int)DAT_007F0608, (int)&DAT_008315F8);
+    }
+    if (!DAT_008315FC) {
+        ((Object2*)r_edi)->vfunc_106((int)DAT_007F062C, (int)&DAT_008315FC);
+    }
+    if (!DAT_00831600) {
+        ((Object3*)r_edi)->vfunc_106((int)DAT_007F0644, (int)&DAT_00831600);
+    }
+    if (!DAT_00831604) {
+        ((Object4*)r_edi)->vfunc_106((int)DAT_007F0674, (int)&DAT_00831604);
+    }
+    if (!DAT_00831608) {
+        ((Object5*)r_edi)->vfunc_106((int)DAT_007F06A0, (int)&DAT_00831608);
+    }
+    if (!DAT_0083160C) {
+        ((Object6*)r_edi)->vfunc_106((int)DAT_007F06C0, (int)&DAT_0083160C);
+    }
+    return this;
+}
+
 // ============================================================================
 // [VERIFIED] pure3d::d3dSimpleShader::vfunc_03 (0x0065BE30, 53 B)
 // By: NoahBPeterson | Flags: /O2 /Ot /Oy /G6 /Gd /GR /EHsc /Zp4
@@ -423866,8 +431070,2028 @@ void Class_0065CA10::sub_0065CA10(int value)
     m_FieldC8 = value;
 }
 
-// [TODO] 0x0065CA20 sub_0065CA20 (646 B)
-// [TODO] 0x0065CCB0 sub_0065CCB0 (683 B)
+// ============================================================================
+// [VERIFIED] sub_0065CA20 (0x0065CA20, 646 B)
+// By: RRutherrfordd (Founder) | Flags: /O2 /Ot /Oy /G7 /Gd /GR /EHsc /Zp4
+// ============================================================================
+// bin: pc
+// va: 0x0065CA20
+// what: 
+// tool: the portal's starter code (no AI), picked by Claude Opus 5.5
+
+// sub_0065CA20 (PC 0x0065CA20, 646 bytes)
+// Starter code written from the disassembly. Names and types are guesses; rename and
+// retype them as you work it out. Calls and globals already use their real addresses.
+
+struct Object
+{
+    virtual void vfunc_00();
+    virtual void vfunc_01();
+    virtual void vfunc_02();
+    virtual void vfunc_03();
+    virtual void vfunc_04();
+    virtual void vfunc_05();
+    virtual void vfunc_06();
+    virtual void vfunc_07();
+    virtual void vfunc_08();
+    virtual void vfunc_09();
+    virtual void vfunc_10();
+    virtual void vfunc_11();
+    virtual void vfunc_12();
+    virtual void vfunc_13();
+    virtual void vfunc_14();
+    virtual void vfunc_15();
+    virtual void vfunc_16();
+    virtual void vfunc_17();
+    virtual void vfunc_18();
+    virtual void vfunc_19();
+    virtual void vfunc_20();
+    virtual void vfunc_21();
+    virtual void vfunc_22();
+    virtual void vfunc_23();
+    virtual void vfunc_24();
+    virtual void vfunc_25();
+    virtual void vfunc_26();
+    virtual void vfunc_27();
+    virtual void vfunc_28();
+    virtual void vfunc_29();
+    virtual void vfunc_30();
+    virtual void vfunc_31();
+    virtual void vfunc_32();
+    virtual void vfunc_33();
+    virtual void vfunc_34();
+    virtual void vfunc_35();
+    virtual void vfunc_36();
+    virtual void vfunc_37();
+    virtual void vfunc_38();
+    virtual void vfunc_39();
+    virtual void vfunc_40();
+    virtual void vfunc_41();
+    virtual void vfunc_42();
+    virtual void vfunc_43();
+    virtual void vfunc_44();
+    virtual void vfunc_45();
+    virtual void vfunc_46();
+    virtual void vfunc_47();
+    virtual void vfunc_48();
+    virtual void vfunc_49();
+    virtual void vfunc_50();
+    virtual void vfunc_51();
+    virtual void vfunc_52();
+    virtual void vfunc_53();
+    virtual void vfunc_54();
+    virtual void vfunc_55();
+    virtual void vfunc_56();
+    virtual void vfunc_57();
+    virtual void __stdcall vfunc_58(int, int);
+    virtual void vfunc_59();
+    virtual void vfunc_60();
+    virtual void vfunc_61();
+    virtual void vfunc_62();
+    virtual void vfunc_63();
+    virtual void vfunc_64();
+    virtual void vfunc_65();
+    virtual void __stdcall vfunc_66(int, int, int);
+    virtual void vfunc_67();
+    virtual void __stdcall vfunc_68(int, int, int);
+    virtual void vfunc_69();
+    virtual void vfunc_70();
+    virtual void vfunc_71();
+    virtual void vfunc_72();
+    virtual void vfunc_73();
+    virtual void vfunc_74();
+    virtual void vfunc_75();
+    virtual void vfunc_76();
+    virtual void vfunc_77();
+    virtual void vfunc_78();
+    virtual void vfunc_79();
+    virtual void vfunc_80();
+    virtual void vfunc_81();
+    virtual void vfunc_82();
+    virtual void vfunc_83();
+    virtual void vfunc_84();
+    virtual void vfunc_85();
+    virtual void vfunc_86();
+    virtual void vfunc_87();
+    virtual void vfunc_88();
+    virtual void vfunc_89();
+    virtual void vfunc_90();
+    virtual void vfunc_91();
+    virtual void vfunc_92();
+    virtual void vfunc_93();
+    virtual void vfunc_94();
+    virtual void vfunc_95();
+    virtual void vfunc_96();
+    virtual void vfunc_97();
+    virtual void vfunc_98();
+    virtual void vfunc_99();
+    virtual void vfunc_100();
+    virtual void vfunc_101();
+    virtual void vfunc_102();
+    virtual void vfunc_103();
+    virtual void vfunc_104();
+    virtual void vfunc_105();
+    virtual void vfunc_106();
+    virtual void vfunc_107();
+    virtual void __stdcall vfunc_108(int);
+};
+
+struct Object10
+{
+    virtual void vfunc_00();
+    virtual void vfunc_01();
+    virtual void vfunc_02();
+    virtual void vfunc_03();
+    virtual void vfunc_04();
+    virtual void vfunc_05();
+    virtual void vfunc_06();
+    virtual void vfunc_07();
+    virtual void vfunc_08();
+    virtual void vfunc_09();
+    virtual void vfunc_10();
+    virtual void vfunc_11();
+    virtual void vfunc_12();
+    virtual void vfunc_13();
+    virtual void vfunc_14();
+    virtual void vfunc_15();
+    virtual void vfunc_16();
+    virtual void vfunc_17();
+    virtual void vfunc_18();
+    virtual void vfunc_19();
+    virtual void vfunc_20();
+    virtual void vfunc_21();
+    virtual void vfunc_22();
+    virtual void vfunc_23();
+    virtual void vfunc_24();
+    virtual void vfunc_25();
+    virtual void vfunc_26();
+    virtual void vfunc_27();
+    virtual void vfunc_28();
+    virtual void vfunc_29();
+    virtual void vfunc_30();
+    virtual void vfunc_31();
+    virtual void vfunc_32();
+    virtual void vfunc_33();
+    virtual void vfunc_34();
+    virtual void vfunc_35();
+    virtual void vfunc_36();
+    virtual void vfunc_37();
+    virtual void vfunc_38();
+    virtual void vfunc_39();
+    virtual void vfunc_40();
+    virtual void vfunc_41();
+    virtual void vfunc_42();
+    virtual void vfunc_43();
+    virtual void vfunc_44();
+    virtual void vfunc_45();
+    virtual void vfunc_46();
+    virtual void vfunc_47();
+    virtual void vfunc_48();
+    virtual void vfunc_49();
+    virtual void vfunc_50();
+    virtual void vfunc_51();
+    virtual void vfunc_52();
+    virtual void vfunc_53();
+    virtual void vfunc_54();
+    virtual void vfunc_55();
+    virtual void vfunc_56();
+    virtual void vfunc_57();
+    virtual void __stdcall vfunc_58(int, int);
+    virtual void vfunc_59();
+    virtual void vfunc_60();
+    virtual void vfunc_61();
+    virtual void vfunc_62();
+    virtual void vfunc_63();
+    virtual void vfunc_64();
+    virtual void vfunc_65();
+    virtual void __stdcall vfunc_66(int, int, int);
+};
+
+struct Object11
+{
+    virtual void vfunc_00();
+    virtual void vfunc_01();
+    virtual void vfunc_02();
+    virtual void vfunc_03();
+    virtual void vfunc_04();
+    virtual void vfunc_05();
+    virtual void vfunc_06();
+    virtual void vfunc_07();
+    virtual void vfunc_08();
+    virtual void vfunc_09();
+    virtual void vfunc_10();
+    virtual void vfunc_11();
+    virtual void vfunc_12();
+    virtual void vfunc_13();
+    virtual void vfunc_14();
+    virtual void vfunc_15();
+    virtual void vfunc_16();
+    virtual void vfunc_17();
+    virtual void vfunc_18();
+    virtual void vfunc_19();
+    virtual void vfunc_20();
+    virtual void vfunc_21();
+    virtual void vfunc_22();
+    virtual void vfunc_23();
+    virtual void vfunc_24();
+    virtual void vfunc_25();
+    virtual void vfunc_26();
+    virtual void vfunc_27();
+    virtual void vfunc_28();
+    virtual void vfunc_29();
+    virtual void vfunc_30();
+    virtual void vfunc_31();
+    virtual void vfunc_32();
+    virtual void vfunc_33();
+    virtual void vfunc_34();
+    virtual void vfunc_35();
+    virtual void vfunc_36();
+    virtual void vfunc_37();
+    virtual void vfunc_38();
+    virtual void vfunc_39();
+    virtual void vfunc_40();
+    virtual void vfunc_41();
+    virtual void vfunc_42();
+    virtual void vfunc_43();
+    virtual void vfunc_44();
+    virtual void vfunc_45();
+    virtual void vfunc_46();
+    virtual void vfunc_47();
+    virtual void vfunc_48();
+    virtual void vfunc_49();
+    virtual void vfunc_50();
+    virtual void vfunc_51();
+    virtual void vfunc_52();
+    virtual void vfunc_53();
+    virtual void vfunc_54();
+    virtual void vfunc_55();
+    virtual void vfunc_56();
+    virtual void vfunc_57();
+    virtual void __stdcall vfunc_58(int, int);
+    virtual void vfunc_59();
+    virtual void vfunc_60();
+    virtual void vfunc_61();
+    virtual void vfunc_62();
+    virtual void vfunc_63();
+    virtual void vfunc_64();
+    virtual void vfunc_65();
+    virtual void __stdcall vfunc_66(int, int, int);
+};
+
+struct Object12
+{
+    virtual void vfunc_00();
+    virtual void vfunc_01();
+    virtual void vfunc_02();
+    virtual void vfunc_03();
+    virtual void vfunc_04();
+    virtual void vfunc_05();
+    virtual void vfunc_06();
+    virtual void vfunc_07();
+    virtual void vfunc_08();
+    virtual void vfunc_09();
+    virtual void vfunc_10();
+    virtual void vfunc_11();
+    virtual void vfunc_12();
+    virtual void vfunc_13();
+    virtual void vfunc_14();
+    virtual void vfunc_15();
+    virtual void vfunc_16();
+    virtual void vfunc_17();
+    virtual void vfunc_18();
+    virtual void vfunc_19();
+    virtual void vfunc_20();
+    virtual void vfunc_21();
+    virtual void vfunc_22();
+    virtual void vfunc_23();
+    virtual void vfunc_24();
+    virtual void vfunc_25();
+    virtual void vfunc_26();
+    virtual void vfunc_27();
+    virtual void vfunc_28();
+    virtual void vfunc_29();
+    virtual void vfunc_30();
+    virtual void vfunc_31();
+    virtual void vfunc_32();
+    virtual void vfunc_33();
+    virtual void vfunc_34();
+    virtual void vfunc_35();
+    virtual void vfunc_36();
+    virtual void vfunc_37();
+    virtual void vfunc_38();
+    virtual void vfunc_39();
+    virtual void vfunc_40();
+    virtual void vfunc_41();
+    virtual void vfunc_42();
+    virtual void vfunc_43();
+    virtual void vfunc_44();
+    virtual void vfunc_45();
+    virtual void vfunc_46();
+    virtual void vfunc_47();
+    virtual void vfunc_48();
+    virtual void vfunc_49();
+    virtual void vfunc_50();
+    virtual void vfunc_51();
+    virtual void vfunc_52();
+    virtual void vfunc_53();
+    virtual void vfunc_54();
+    virtual void vfunc_55();
+    virtual void vfunc_56();
+    virtual void vfunc_57();
+    virtual void __stdcall vfunc_58(int, int);
+    virtual void vfunc_59();
+    virtual void vfunc_60();
+    virtual void vfunc_61();
+    virtual void vfunc_62();
+    virtual void vfunc_63();
+    virtual void vfunc_64();
+    virtual void vfunc_65();
+    virtual void __stdcall vfunc_66(int, int, int);
+};
+
+struct Object2
+{
+    virtual void vfunc_00();
+    virtual void vfunc_01();
+    virtual void vfunc_02();
+    virtual void vfunc_03();
+    virtual void vfunc_04();
+    virtual void vfunc_05();
+    virtual void vfunc_06();
+    virtual void vfunc_07();
+    virtual void vfunc_08();
+    virtual void vfunc_09();
+    virtual void vfunc_10();
+    virtual void vfunc_11();
+    virtual void vfunc_12();
+    virtual void vfunc_13();
+    virtual void vfunc_14();
+    virtual void vfunc_15();
+    virtual void vfunc_16();
+    virtual void vfunc_17();
+    virtual void vfunc_18();
+    virtual void vfunc_19();
+    virtual void vfunc_20();
+    virtual void vfunc_21();
+    virtual void vfunc_22();
+    virtual void vfunc_23();
+    virtual void vfunc_24();
+    virtual void vfunc_25();
+    virtual void vfunc_26();
+    virtual void vfunc_27();
+    virtual void vfunc_28();
+    virtual void vfunc_29();
+    virtual void vfunc_30();
+    virtual void vfunc_31();
+    virtual void vfunc_32();
+    virtual void vfunc_33();
+    virtual void vfunc_34();
+    virtual void vfunc_35();
+    virtual void vfunc_36();
+    virtual void vfunc_37();
+    virtual void vfunc_38();
+    virtual void vfunc_39();
+    virtual void vfunc_40();
+    virtual void vfunc_41();
+    virtual void vfunc_42();
+    virtual void vfunc_43();
+    virtual void vfunc_44();
+    virtual void vfunc_45();
+    virtual void vfunc_46();
+    virtual void vfunc_47();
+    virtual void vfunc_48();
+    virtual void vfunc_49();
+    virtual void vfunc_50();
+    virtual void vfunc_51();
+    virtual void vfunc_52();
+    virtual void vfunc_53();
+    virtual void vfunc_54();
+    virtual void vfunc_55();
+    virtual void vfunc_56();
+    virtual void vfunc_57();
+    virtual void __stdcall vfunc_58(int, int);
+    virtual void vfunc_59();
+    virtual void vfunc_60();
+    virtual void vfunc_61();
+    virtual void vfunc_62();
+    virtual void vfunc_63();
+    virtual void vfunc_64();
+    virtual void vfunc_65();
+    virtual void __stdcall vfunc_66(int, int, int);
+    virtual void vfunc_67();
+    virtual void __stdcall vfunc_68(int, int, int);
+};
+
+struct Object3
+{
+    virtual void vfunc_00();
+    virtual void vfunc_01();
+    virtual void vfunc_02();
+    virtual void vfunc_03();
+    virtual void vfunc_04();
+    virtual void vfunc_05();
+    virtual void vfunc_06();
+    virtual void vfunc_07();
+    virtual void vfunc_08();
+    virtual void vfunc_09();
+    virtual void vfunc_10();
+    virtual void vfunc_11();
+    virtual void vfunc_12();
+    virtual void vfunc_13();
+    virtual void vfunc_14();
+    virtual void vfunc_15();
+    virtual void vfunc_16();
+    virtual void vfunc_17();
+    virtual void vfunc_18();
+    virtual void vfunc_19();
+    virtual void vfunc_20();
+    virtual void vfunc_21();
+    virtual void vfunc_22();
+    virtual void vfunc_23();
+    virtual void vfunc_24();
+    virtual void vfunc_25();
+    virtual void vfunc_26();
+    virtual void vfunc_27();
+    virtual void vfunc_28();
+    virtual void vfunc_29();
+    virtual void vfunc_30();
+    virtual void vfunc_31();
+    virtual void vfunc_32();
+    virtual void vfunc_33();
+    virtual void vfunc_34();
+    virtual void vfunc_35();
+    virtual void vfunc_36();
+    virtual void vfunc_37();
+    virtual void vfunc_38();
+    virtual void vfunc_39();
+    virtual void vfunc_40();
+    virtual void vfunc_41();
+    virtual void vfunc_42();
+    virtual void vfunc_43();
+    virtual void vfunc_44();
+    virtual void vfunc_45();
+    virtual void vfunc_46();
+    virtual void vfunc_47();
+    virtual void vfunc_48();
+    virtual void vfunc_49();
+    virtual void vfunc_50();
+    virtual void vfunc_51();
+    virtual void vfunc_52();
+    virtual void vfunc_53();
+    virtual void vfunc_54();
+    virtual void vfunc_55();
+    virtual void vfunc_56();
+    virtual void vfunc_57();
+    virtual void __stdcall vfunc_58(int, int);
+    virtual void vfunc_59();
+    virtual void vfunc_60();
+    virtual void vfunc_61();
+    virtual void vfunc_62();
+    virtual void vfunc_63();
+    virtual void vfunc_64();
+    virtual void vfunc_65();
+    virtual void __stdcall vfunc_66(int, int, int);
+    virtual void vfunc_67();
+    virtual void __stdcall vfunc_68(int, int, int);
+};
+
+struct Object4
+{
+    virtual void vfunc_00();
+    virtual void vfunc_01();
+    virtual void vfunc_02();
+    virtual void vfunc_03();
+    virtual void vfunc_04();
+    virtual void vfunc_05();
+    virtual void vfunc_06();
+    virtual void vfunc_07();
+    virtual void vfunc_08();
+    virtual void vfunc_09();
+    virtual void vfunc_10();
+    virtual void vfunc_11();
+    virtual void vfunc_12();
+    virtual void vfunc_13();
+    virtual void vfunc_14();
+    virtual void vfunc_15();
+    virtual void vfunc_16();
+    virtual void vfunc_17();
+    virtual void vfunc_18();
+    virtual void vfunc_19();
+    virtual void vfunc_20();
+    virtual void vfunc_21();
+    virtual void vfunc_22();
+    virtual void vfunc_23();
+    virtual void vfunc_24();
+    virtual void vfunc_25();
+    virtual void vfunc_26();
+    virtual void vfunc_27();
+    virtual void vfunc_28();
+    virtual void vfunc_29();
+    virtual void vfunc_30();
+    virtual void vfunc_31();
+    virtual void vfunc_32();
+    virtual void vfunc_33();
+    virtual void vfunc_34();
+    virtual void vfunc_35();
+    virtual void vfunc_36();
+    virtual void vfunc_37();
+    virtual void vfunc_38();
+    virtual void vfunc_39();
+    virtual void vfunc_40();
+    virtual void vfunc_41();
+    virtual void vfunc_42();
+    virtual void vfunc_43();
+    virtual void vfunc_44();
+    virtual void vfunc_45();
+    virtual void vfunc_46();
+    virtual void vfunc_47();
+    virtual void vfunc_48();
+    virtual void vfunc_49();
+    virtual void vfunc_50();
+    virtual void vfunc_51();
+    virtual void vfunc_52();
+    virtual void vfunc_53();
+    virtual void vfunc_54();
+    virtual void vfunc_55();
+    virtual void vfunc_56();
+    virtual void vfunc_57();
+    virtual void __stdcall vfunc_58(int, int);
+    virtual void vfunc_59();
+    virtual void vfunc_60();
+    virtual void vfunc_61();
+    virtual void vfunc_62();
+    virtual void vfunc_63();
+    virtual void vfunc_64();
+    virtual void vfunc_65();
+    virtual void __stdcall vfunc_66(int, int, int);
+    virtual void vfunc_67();
+    virtual void __stdcall vfunc_68(int, int, int);
+};
+
+struct Object5
+{
+    virtual void vfunc_00();
+    virtual void vfunc_01();
+    virtual void vfunc_02();
+    virtual void vfunc_03();
+    virtual void vfunc_04();
+    virtual void vfunc_05();
+    virtual void vfunc_06();
+    virtual void vfunc_07();
+    virtual void vfunc_08();
+    virtual void vfunc_09();
+    virtual void vfunc_10();
+    virtual void vfunc_11();
+    virtual void vfunc_12();
+    virtual void vfunc_13();
+    virtual void vfunc_14();
+    virtual void vfunc_15();
+    virtual void vfunc_16();
+    virtual void vfunc_17();
+    virtual void vfunc_18();
+    virtual void vfunc_19();
+    virtual void vfunc_20();
+    virtual void vfunc_21();
+    virtual void vfunc_22();
+    virtual void vfunc_23();
+    virtual void vfunc_24();
+    virtual void vfunc_25();
+    virtual void vfunc_26();
+    virtual void vfunc_27();
+    virtual void vfunc_28();
+    virtual void vfunc_29();
+    virtual void vfunc_30();
+    virtual void vfunc_31();
+    virtual void vfunc_32();
+    virtual void vfunc_33();
+    virtual void vfunc_34();
+    virtual void vfunc_35();
+    virtual void vfunc_36();
+    virtual void vfunc_37();
+    virtual void vfunc_38();
+    virtual void vfunc_39();
+    virtual void vfunc_40();
+    virtual void vfunc_41();
+    virtual void vfunc_42();
+    virtual void vfunc_43();
+    virtual void vfunc_44();
+    virtual void vfunc_45();
+    virtual void vfunc_46();
+    virtual void vfunc_47();
+    virtual void vfunc_48();
+    virtual void vfunc_49();
+    virtual void vfunc_50();
+    virtual void vfunc_51();
+    virtual void vfunc_52();
+    virtual void vfunc_53();
+    virtual void vfunc_54();
+    virtual void vfunc_55();
+    virtual void vfunc_56();
+    virtual void vfunc_57();
+    virtual void __stdcall vfunc_58(int, int);
+    virtual void vfunc_59();
+    virtual void vfunc_60();
+    virtual void vfunc_61();
+    virtual void vfunc_62();
+    virtual void vfunc_63();
+    virtual void vfunc_64();
+    virtual void vfunc_65();
+    virtual void __stdcall vfunc_66(int, int, int);
+    virtual void vfunc_67();
+    virtual void __stdcall vfunc_68(int, int, int);
+};
+
+struct Object6
+{
+    virtual void vfunc_00();
+    virtual void vfunc_01();
+    virtual void vfunc_02();
+    virtual void vfunc_03();
+    virtual void vfunc_04();
+    virtual void vfunc_05();
+    virtual void vfunc_06();
+    virtual void vfunc_07();
+    virtual void vfunc_08();
+    virtual void vfunc_09();
+    virtual void vfunc_10();
+    virtual void vfunc_11();
+    virtual void vfunc_12();
+    virtual void vfunc_13();
+    virtual void vfunc_14();
+    virtual void vfunc_15();
+    virtual void vfunc_16();
+    virtual void vfunc_17();
+    virtual void vfunc_18();
+    virtual void vfunc_19();
+    virtual void vfunc_20();
+    virtual void vfunc_21();
+    virtual void vfunc_22();
+    virtual void vfunc_23();
+    virtual void vfunc_24();
+    virtual void vfunc_25();
+    virtual void vfunc_26();
+    virtual void vfunc_27();
+    virtual void vfunc_28();
+    virtual void vfunc_29();
+    virtual void vfunc_30();
+    virtual void vfunc_31();
+    virtual void vfunc_32();
+    virtual void vfunc_33();
+    virtual void vfunc_34();
+    virtual void vfunc_35();
+    virtual void vfunc_36();
+    virtual void vfunc_37();
+    virtual void vfunc_38();
+    virtual void vfunc_39();
+    virtual void vfunc_40();
+    virtual void vfunc_41();
+    virtual void vfunc_42();
+    virtual void vfunc_43();
+    virtual void vfunc_44();
+    virtual void vfunc_45();
+    virtual void vfunc_46();
+    virtual void vfunc_47();
+    virtual void vfunc_48();
+    virtual void vfunc_49();
+    virtual void vfunc_50();
+    virtual void vfunc_51();
+    virtual void vfunc_52();
+    virtual void vfunc_53();
+    virtual void vfunc_54();
+    virtual void vfunc_55();
+    virtual void vfunc_56();
+    virtual void vfunc_57();
+    virtual void __stdcall vfunc_58(int, int);
+    virtual void vfunc_59();
+    virtual void vfunc_60();
+    virtual void vfunc_61();
+    virtual void vfunc_62();
+    virtual void vfunc_63();
+    virtual void vfunc_64();
+    virtual void vfunc_65();
+    virtual void __stdcall vfunc_66(int, int, int);
+    virtual void vfunc_67();
+    virtual void __stdcall vfunc_68(int, int, int);
+};
+
+struct Object7
+{
+    virtual void vfunc_00();
+    virtual void vfunc_01();
+    virtual void vfunc_02();
+    virtual void vfunc_03();
+    virtual void vfunc_04();
+    virtual void vfunc_05();
+    virtual void vfunc_06();
+    virtual void vfunc_07();
+    virtual void vfunc_08();
+    virtual void vfunc_09();
+    virtual void vfunc_10();
+    virtual void vfunc_11();
+    virtual void vfunc_12();
+    virtual void vfunc_13();
+    virtual void vfunc_14();
+    virtual void vfunc_15();
+    virtual void vfunc_16();
+    virtual void vfunc_17();
+    virtual void vfunc_18();
+    virtual void vfunc_19();
+    virtual void vfunc_20();
+    virtual void vfunc_21();
+    virtual void vfunc_22();
+    virtual void vfunc_23();
+    virtual void vfunc_24();
+    virtual void vfunc_25();
+    virtual void vfunc_26();
+    virtual void vfunc_27();
+    virtual void vfunc_28();
+    virtual void vfunc_29();
+    virtual void vfunc_30();
+    virtual void vfunc_31();
+    virtual void vfunc_32();
+    virtual void vfunc_33();
+    virtual void vfunc_34();
+    virtual void vfunc_35();
+    virtual void vfunc_36();
+    virtual void vfunc_37();
+    virtual void vfunc_38();
+    virtual void vfunc_39();
+    virtual void vfunc_40();
+    virtual void vfunc_41();
+    virtual void vfunc_42();
+    virtual void vfunc_43();
+    virtual void vfunc_44();
+    virtual void vfunc_45();
+    virtual void vfunc_46();
+    virtual void vfunc_47();
+    virtual void vfunc_48();
+    virtual void vfunc_49();
+    virtual void vfunc_50();
+    virtual void vfunc_51();
+    virtual void vfunc_52();
+    virtual void vfunc_53();
+    virtual void vfunc_54();
+    virtual void vfunc_55();
+    virtual void vfunc_56();
+    virtual void vfunc_57();
+    virtual void __stdcall vfunc_58(int, int);
+    virtual void vfunc_59();
+    virtual void vfunc_60();
+    virtual void vfunc_61();
+    virtual void vfunc_62();
+    virtual void vfunc_63();
+    virtual void vfunc_64();
+    virtual void vfunc_65();
+    virtual void __stdcall vfunc_66(int, int, int);
+};
+
+struct Object8
+{
+    virtual void vfunc_00();
+    virtual void vfunc_01();
+    virtual void vfunc_02();
+    virtual void vfunc_03();
+    virtual void vfunc_04();
+    virtual void vfunc_05();
+    virtual void vfunc_06();
+    virtual void vfunc_07();
+    virtual void vfunc_08();
+    virtual void vfunc_09();
+    virtual void vfunc_10();
+    virtual void vfunc_11();
+    virtual void vfunc_12();
+    virtual void vfunc_13();
+    virtual void vfunc_14();
+    virtual void vfunc_15();
+    virtual void vfunc_16();
+    virtual void vfunc_17();
+    virtual void vfunc_18();
+    virtual void vfunc_19();
+    virtual void vfunc_20();
+    virtual void vfunc_21();
+    virtual void vfunc_22();
+    virtual void vfunc_23();
+    virtual void vfunc_24();
+    virtual void vfunc_25();
+    virtual void vfunc_26();
+    virtual void vfunc_27();
+    virtual void vfunc_28();
+    virtual void vfunc_29();
+    virtual void vfunc_30();
+    virtual void vfunc_31();
+    virtual void vfunc_32();
+    virtual void vfunc_33();
+    virtual void vfunc_34();
+    virtual void vfunc_35();
+    virtual void vfunc_36();
+    virtual void vfunc_37();
+    virtual void vfunc_38();
+    virtual void vfunc_39();
+    virtual void vfunc_40();
+    virtual void vfunc_41();
+    virtual void vfunc_42();
+    virtual void vfunc_43();
+    virtual void vfunc_44();
+    virtual void vfunc_45();
+    virtual void vfunc_46();
+    virtual void vfunc_47();
+    virtual void vfunc_48();
+    virtual void vfunc_49();
+    virtual void vfunc_50();
+    virtual void vfunc_51();
+    virtual void vfunc_52();
+    virtual void vfunc_53();
+    virtual void vfunc_54();
+    virtual void vfunc_55();
+    virtual void vfunc_56();
+    virtual void vfunc_57();
+    virtual void __stdcall vfunc_58(int, int);
+    virtual void vfunc_59();
+    virtual void vfunc_60();
+    virtual void vfunc_61();
+    virtual void vfunc_62();
+    virtual void vfunc_63();
+    virtual void vfunc_64();
+    virtual void vfunc_65();
+    virtual void __stdcall vfunc_66(int, int, int);
+};
+
+struct Object9
+{
+    virtual void vfunc_00();
+    virtual void vfunc_01();
+    virtual void vfunc_02();
+    virtual void vfunc_03();
+    virtual void vfunc_04();
+    virtual void vfunc_05();
+    virtual void vfunc_06();
+    virtual void vfunc_07();
+    virtual void vfunc_08();
+    virtual void vfunc_09();
+    virtual void vfunc_10();
+    virtual void vfunc_11();
+    virtual void vfunc_12();
+    virtual void vfunc_13();
+    virtual void vfunc_14();
+    virtual void vfunc_15();
+    virtual void vfunc_16();
+    virtual void vfunc_17();
+    virtual void vfunc_18();
+    virtual void vfunc_19();
+    virtual void vfunc_20();
+    virtual void vfunc_21();
+    virtual void vfunc_22();
+    virtual void vfunc_23();
+    virtual void vfunc_24();
+    virtual void vfunc_25();
+    virtual void vfunc_26();
+    virtual void vfunc_27();
+    virtual void vfunc_28();
+    virtual void vfunc_29();
+    virtual void vfunc_30();
+    virtual void vfunc_31();
+    virtual void vfunc_32();
+    virtual void vfunc_33();
+    virtual void vfunc_34();
+    virtual void vfunc_35();
+    virtual void vfunc_36();
+    virtual void vfunc_37();
+    virtual void vfunc_38();
+    virtual void vfunc_39();
+    virtual void vfunc_40();
+    virtual void vfunc_41();
+    virtual void vfunc_42();
+    virtual void vfunc_43();
+    virtual void vfunc_44();
+    virtual void vfunc_45();
+    virtual void vfunc_46();
+    virtual void vfunc_47();
+    virtual void vfunc_48();
+    virtual void vfunc_49();
+    virtual void vfunc_50();
+    virtual void vfunc_51();
+    virtual void vfunc_52();
+    virtual void vfunc_53();
+    virtual void vfunc_54();
+    virtual void vfunc_55();
+    virtual void vfunc_56();
+    virtual void vfunc_57();
+    virtual void __stdcall vfunc_58(int, int);
+    virtual void vfunc_59();
+    virtual void vfunc_60();
+    virtual void vfunc_61();
+    virtual void vfunc_62();
+    virtual void vfunc_63();
+    virtual void vfunc_64();
+    virtual void vfunc_65();
+    virtual void __stdcall vfunc_66(int, int, int);
+};
+
+class Class_0065CA20
+{
+public:
+    void sub_0065CA20();
+    char m_pad00[0xCC];
+    bool m_FieldCC; // +0xCC
+    bool m_FieldCD; // +0xCD
+    char m_padCE[0x2];
+    int m_FieldD0; // +0xD0
+    int m_FieldD4; // +0xD4
+    int m_FieldD8; // +0xD8
+    int m_FieldDC; // +0xDC
+    int m_FieldE0; // +0xE0
+    int m_FieldE4; // +0xE4
+    int m_FieldE8; // +0xE8
+    int m_FieldEC; // +0xEC
+    int m_FieldF0; // +0xF0
+    int m_FieldF4; // +0xF4
+    int m_FieldF8; // +0xF8
+    int m_FieldFC; // +0xFC
+    int m_Field100; // +0x100
+    int m_Field104; // +0x104
+    int m_Field108; // +0x108
+    int m_Field10C; // +0x10C
+    int m_Field110; // +0x110
+    int m_Field114; // +0x114
+    int m_Field118; // +0x118
+    int m_Field11C; // +0x11C
+    int m_Field120; // +0x120
+    int m_Field124; // +0x124
+    int m_Field128; // +0x128
+    char m_pad12C[0x4];
+    int m_Field130; // +0x130
+    int m_Field134; // +0x134
+    int m_Field138; // +0x138
+    char m_pad13C[0x4];
+    int m_Field140; // +0x140
+    int m_Field144; // +0x144
+    char m_pad148[0x10];
+    int m_Field158; // +0x158
+};
+
+void Class_0065CA20::sub_0065CA20()
+{
+    int local_4, t1;
+
+    t1 = *(int*)(*(int*)(m_Field158 + 540) + 16);
+    ((Object*)*(int*)(*(int*)(m_Field158 + 540) + 16))->vfunc_58(15, (int)(&local_4));
+    m_FieldCC = local_4;
+    ((Object2*)t1)->vfunc_58(27, (int)(&local_4));
+    m_FieldCD = local_4;
+    ((Object3*)t1)->vfunc_58(25, (int)(&m_FieldD0));
+    ((Object4*)t1)->vfunc_58(24, (int)(&m_FieldD4));
+    ((Object5*)t1)->vfunc_58(7, (int)(&m_FieldD8));
+    ((Object6*)t1)->vfunc_58(22, (int)(&m_FieldDC));
+    ((Object7*)t1)->vfunc_58(171, (int)(&m_FieldE8));
+    ((Object8*)t1)->vfunc_58(19, (int)(&m_FieldE0));
+    ((Object9*)t1)->vfunc_58(20, (int)(&m_FieldE4));
+    ((Object10*)t1)->vfunc_58(9, (int)(&m_Field138));
+    ((Object11*)t1)->vfunc_58(137, (int)(&m_Field140));
+    ((Object12*)t1)->vfunc_58(60, (int)(&m_Field144));
+    ((Object*)t1)->vfunc_68(0, 1, (int)(&m_FieldEC));
+    ((Object2*)t1)->vfunc_68(0, 2, (int)(&m_FieldF0));
+    ((Object3*)t1)->vfunc_68(1, 1, (int)(&m_FieldF4));
+    ((Object4*)t1)->vfunc_68(1, 2, (int)(&m_FieldF8));
+    ((Object*)t1)->vfunc_66(0, 2, (int)(&m_FieldFC));
+    ((Object2*)t1)->vfunc_66(0, 3, (int)(&m_Field100));
+    ((Object3*)t1)->vfunc_66(1, 2, (int)(&m_Field104));
+    ((Object4*)t1)->vfunc_66(1, 3, (int)(&m_Field108));
+    ((Object5*)t1)->vfunc_66(0, 1, (int)(&m_Field10C));
+    ((Object6*)t1)->vfunc_66(0, 5, (int)(&m_Field114));
+    ((Object7*)t1)->vfunc_66(0, 6, (int)(&m_Field118));
+    ((Object8*)t1)->vfunc_66(1, 5, (int)(&m_Field11C));
+    ((Object9*)t1)->vfunc_66(1, 6, (int)(&m_Field120));
+    ((Object10*)t1)->vfunc_66(0, 4, (int)(&m_Field124));
+    ((Object5*)t1)->vfunc_68(0, 6, (int)(&m_Field130));
+    ((Object6*)t1)->vfunc_68(1, 6, (int)(&m_Field134));
+    ((Object11*)t1)->vfunc_66(1, 1, (int)(&m_Field110));
+    ((Object12*)t1)->vfunc_66(1, 4, (int)(&m_Field128));
+    ((Object*)t1)->vfunc_108((int)this + 300);
+}
+
+// ============================================================================
+// [VERIFIED] sub_0065CCB0 (0x0065CCB0, 683 B)
+// By: RRutherrfordd (Founder) | Flags: /O2 /Ot /Oy /G7 /Gd /GR /EHsc /Zp4
+// ============================================================================
+// bin: pc
+// va: 0x0065CCB0
+// what: 
+// tool: the portal's starter code (no AI), picked by Claude Opus 5.5
+
+// sub_0065CCB0 (PC 0x0065CCB0, 683 bytes)
+// Starter code written from the disassembly. Names and types are guesses; rename and
+// retype them as you work it out. Calls and globals already use their real addresses.
+
+struct Field12C
+{
+    virtual void vfunc_00();
+    virtual void vfunc_01();
+    virtual void __stdcall vfunc_02();
+};
+
+struct Object
+{
+    virtual void vfunc_00();
+    virtual void vfunc_01();
+    virtual void vfunc_02();
+    virtual void vfunc_03();
+    virtual void vfunc_04();
+    virtual void vfunc_05();
+    virtual void vfunc_06();
+    virtual void vfunc_07();
+    virtual void vfunc_08();
+    virtual void vfunc_09();
+    virtual void vfunc_10();
+    virtual void vfunc_11();
+    virtual void vfunc_12();
+    virtual void vfunc_13();
+    virtual void vfunc_14();
+    virtual void vfunc_15();
+    virtual void vfunc_16();
+    virtual void vfunc_17();
+    virtual void vfunc_18();
+    virtual void vfunc_19();
+    virtual void vfunc_20();
+    virtual void vfunc_21();
+    virtual void vfunc_22();
+    virtual void vfunc_23();
+    virtual void vfunc_24();
+    virtual void vfunc_25();
+    virtual void vfunc_26();
+    virtual void vfunc_27();
+    virtual void vfunc_28();
+    virtual void vfunc_29();
+    virtual void vfunc_30();
+    virtual void vfunc_31();
+    virtual void vfunc_32();
+    virtual void vfunc_33();
+    virtual void vfunc_34();
+    virtual void vfunc_35();
+    virtual void vfunc_36();
+    virtual void vfunc_37();
+    virtual void vfunc_38();
+    virtual void vfunc_39();
+    virtual void vfunc_40();
+    virtual void vfunc_41();
+    virtual void vfunc_42();
+    virtual void vfunc_43();
+    virtual void vfunc_44();
+    virtual void vfunc_45();
+    virtual void vfunc_46();
+    virtual void vfunc_47();
+    virtual void vfunc_48();
+    virtual void vfunc_49();
+    virtual void vfunc_50();
+    virtual void vfunc_51();
+    virtual void vfunc_52();
+    virtual void vfunc_53();
+    virtual void vfunc_54();
+    virtual void vfunc_55();
+    virtual void vfunc_56();
+    virtual void __stdcall vfunc_57(int, int);
+    virtual void vfunc_58();
+    virtual void vfunc_59();
+    virtual void vfunc_60();
+    virtual void vfunc_61();
+    virtual void vfunc_62();
+    virtual void vfunc_63();
+    virtual void vfunc_64();
+    virtual void vfunc_65();
+    virtual void vfunc_66();
+    virtual void __stdcall vfunc_67(int, int, int);
+    virtual void vfunc_68();
+    virtual void __stdcall vfunc_69(int, int, int);
+    virtual void vfunc_70();
+    virtual void vfunc_71();
+    virtual void vfunc_72();
+    virtual void vfunc_73();
+    virtual void vfunc_74();
+    virtual void vfunc_75();
+    virtual void vfunc_76();
+    virtual void vfunc_77();
+    virtual void vfunc_78();
+    virtual void vfunc_79();
+    virtual void vfunc_80();
+    virtual void vfunc_81();
+    virtual void vfunc_82();
+    virtual void vfunc_83();
+    virtual void vfunc_84();
+    virtual void vfunc_85();
+    virtual void vfunc_86();
+    virtual void vfunc_87();
+    virtual void vfunc_88();
+    virtual void vfunc_89();
+    virtual void vfunc_90();
+    virtual void vfunc_91();
+    virtual void vfunc_92();
+    virtual void vfunc_93();
+    virtual void vfunc_94();
+    virtual void vfunc_95();
+    virtual void vfunc_96();
+    virtual void vfunc_97();
+    virtual void vfunc_98();
+    virtual void vfunc_99();
+    virtual void vfunc_100();
+    virtual void vfunc_101();
+    virtual void vfunc_102();
+    virtual void vfunc_103();
+    virtual void vfunc_104();
+    virtual void vfunc_105();
+    virtual void vfunc_106();
+    virtual void __stdcall vfunc_107(int);
+};
+
+struct Object10
+{
+    virtual void vfunc_00();
+    virtual void vfunc_01();
+    virtual void vfunc_02();
+    virtual void vfunc_03();
+    virtual void vfunc_04();
+    virtual void vfunc_05();
+    virtual void vfunc_06();
+    virtual void vfunc_07();
+    virtual void vfunc_08();
+    virtual void vfunc_09();
+    virtual void vfunc_10();
+    virtual void vfunc_11();
+    virtual void vfunc_12();
+    virtual void vfunc_13();
+    virtual void vfunc_14();
+    virtual void vfunc_15();
+    virtual void vfunc_16();
+    virtual void vfunc_17();
+    virtual void vfunc_18();
+    virtual void vfunc_19();
+    virtual void vfunc_20();
+    virtual void vfunc_21();
+    virtual void vfunc_22();
+    virtual void vfunc_23();
+    virtual void vfunc_24();
+    virtual void vfunc_25();
+    virtual void vfunc_26();
+    virtual void vfunc_27();
+    virtual void vfunc_28();
+    virtual void vfunc_29();
+    virtual void vfunc_30();
+    virtual void vfunc_31();
+    virtual void vfunc_32();
+    virtual void vfunc_33();
+    virtual void vfunc_34();
+    virtual void vfunc_35();
+    virtual void vfunc_36();
+    virtual void vfunc_37();
+    virtual void vfunc_38();
+    virtual void vfunc_39();
+    virtual void vfunc_40();
+    virtual void vfunc_41();
+    virtual void vfunc_42();
+    virtual void vfunc_43();
+    virtual void vfunc_44();
+    virtual void vfunc_45();
+    virtual void vfunc_46();
+    virtual void vfunc_47();
+    virtual void vfunc_48();
+    virtual void vfunc_49();
+    virtual void vfunc_50();
+    virtual void vfunc_51();
+    virtual void vfunc_52();
+    virtual void vfunc_53();
+    virtual void vfunc_54();
+    virtual void vfunc_55();
+    virtual void vfunc_56();
+    virtual void __stdcall vfunc_57(int, int);
+    virtual void vfunc_58();
+    virtual void vfunc_59();
+    virtual void vfunc_60();
+    virtual void vfunc_61();
+    virtual void vfunc_62();
+    virtual void vfunc_63();
+    virtual void vfunc_64();
+    virtual void vfunc_65();
+    virtual void vfunc_66();
+    virtual void __stdcall vfunc_67(int, int, int);
+};
+
+struct Object11
+{
+    virtual void vfunc_00();
+    virtual void vfunc_01();
+    virtual void vfunc_02();
+    virtual void vfunc_03();
+    virtual void vfunc_04();
+    virtual void vfunc_05();
+    virtual void vfunc_06();
+    virtual void vfunc_07();
+    virtual void vfunc_08();
+    virtual void vfunc_09();
+    virtual void vfunc_10();
+    virtual void vfunc_11();
+    virtual void vfunc_12();
+    virtual void vfunc_13();
+    virtual void vfunc_14();
+    virtual void vfunc_15();
+    virtual void vfunc_16();
+    virtual void vfunc_17();
+    virtual void vfunc_18();
+    virtual void vfunc_19();
+    virtual void vfunc_20();
+    virtual void vfunc_21();
+    virtual void vfunc_22();
+    virtual void vfunc_23();
+    virtual void vfunc_24();
+    virtual void vfunc_25();
+    virtual void vfunc_26();
+    virtual void vfunc_27();
+    virtual void vfunc_28();
+    virtual void vfunc_29();
+    virtual void vfunc_30();
+    virtual void vfunc_31();
+    virtual void vfunc_32();
+    virtual void vfunc_33();
+    virtual void vfunc_34();
+    virtual void vfunc_35();
+    virtual void vfunc_36();
+    virtual void vfunc_37();
+    virtual void vfunc_38();
+    virtual void vfunc_39();
+    virtual void vfunc_40();
+    virtual void vfunc_41();
+    virtual void vfunc_42();
+    virtual void vfunc_43();
+    virtual void vfunc_44();
+    virtual void vfunc_45();
+    virtual void vfunc_46();
+    virtual void vfunc_47();
+    virtual void vfunc_48();
+    virtual void vfunc_49();
+    virtual void vfunc_50();
+    virtual void vfunc_51();
+    virtual void vfunc_52();
+    virtual void vfunc_53();
+    virtual void vfunc_54();
+    virtual void vfunc_55();
+    virtual void vfunc_56();
+    virtual void __stdcall vfunc_57(int, int);
+    virtual void vfunc_58();
+    virtual void vfunc_59();
+    virtual void vfunc_60();
+    virtual void vfunc_61();
+    virtual void vfunc_62();
+    virtual void vfunc_63();
+    virtual void vfunc_64();
+    virtual void vfunc_65();
+    virtual void vfunc_66();
+    virtual void __stdcall vfunc_67(int, int, int);
+};
+
+struct Object12
+{
+    virtual void vfunc_00();
+    virtual void vfunc_01();
+    virtual void vfunc_02();
+    virtual void vfunc_03();
+    virtual void vfunc_04();
+    virtual void vfunc_05();
+    virtual void vfunc_06();
+    virtual void vfunc_07();
+    virtual void vfunc_08();
+    virtual void vfunc_09();
+    virtual void vfunc_10();
+    virtual void vfunc_11();
+    virtual void vfunc_12();
+    virtual void vfunc_13();
+    virtual void vfunc_14();
+    virtual void vfunc_15();
+    virtual void vfunc_16();
+    virtual void vfunc_17();
+    virtual void vfunc_18();
+    virtual void vfunc_19();
+    virtual void vfunc_20();
+    virtual void vfunc_21();
+    virtual void vfunc_22();
+    virtual void vfunc_23();
+    virtual void vfunc_24();
+    virtual void vfunc_25();
+    virtual void vfunc_26();
+    virtual void vfunc_27();
+    virtual void vfunc_28();
+    virtual void vfunc_29();
+    virtual void vfunc_30();
+    virtual void vfunc_31();
+    virtual void vfunc_32();
+    virtual void vfunc_33();
+    virtual void vfunc_34();
+    virtual void vfunc_35();
+    virtual void vfunc_36();
+    virtual void vfunc_37();
+    virtual void vfunc_38();
+    virtual void vfunc_39();
+    virtual void vfunc_40();
+    virtual void vfunc_41();
+    virtual void vfunc_42();
+    virtual void vfunc_43();
+    virtual void vfunc_44();
+    virtual void vfunc_45();
+    virtual void vfunc_46();
+    virtual void vfunc_47();
+    virtual void vfunc_48();
+    virtual void vfunc_49();
+    virtual void vfunc_50();
+    virtual void vfunc_51();
+    virtual void vfunc_52();
+    virtual void vfunc_53();
+    virtual void vfunc_54();
+    virtual void vfunc_55();
+    virtual void vfunc_56();
+    virtual void __stdcall vfunc_57(int, int);
+    virtual void vfunc_58();
+    virtual void vfunc_59();
+    virtual void vfunc_60();
+    virtual void vfunc_61();
+    virtual void vfunc_62();
+    virtual void vfunc_63();
+    virtual void vfunc_64();
+    virtual void vfunc_65();
+    virtual void vfunc_66();
+    virtual void __stdcall vfunc_67(int, int, int);
+};
+
+struct Object2
+{
+    virtual void vfunc_00();
+    virtual void vfunc_01();
+    virtual void vfunc_02();
+    virtual void vfunc_03();
+    virtual void vfunc_04();
+    virtual void vfunc_05();
+    virtual void vfunc_06();
+    virtual void vfunc_07();
+    virtual void vfunc_08();
+    virtual void vfunc_09();
+    virtual void vfunc_10();
+    virtual void vfunc_11();
+    virtual void vfunc_12();
+    virtual void vfunc_13();
+    virtual void vfunc_14();
+    virtual void vfunc_15();
+    virtual void vfunc_16();
+    virtual void vfunc_17();
+    virtual void vfunc_18();
+    virtual void vfunc_19();
+    virtual void vfunc_20();
+    virtual void vfunc_21();
+    virtual void vfunc_22();
+    virtual void vfunc_23();
+    virtual void vfunc_24();
+    virtual void vfunc_25();
+    virtual void vfunc_26();
+    virtual void vfunc_27();
+    virtual void vfunc_28();
+    virtual void vfunc_29();
+    virtual void vfunc_30();
+    virtual void vfunc_31();
+    virtual void vfunc_32();
+    virtual void vfunc_33();
+    virtual void vfunc_34();
+    virtual void vfunc_35();
+    virtual void vfunc_36();
+    virtual void vfunc_37();
+    virtual void vfunc_38();
+    virtual void vfunc_39();
+    virtual void vfunc_40();
+    virtual void vfunc_41();
+    virtual void vfunc_42();
+    virtual void vfunc_43();
+    virtual void vfunc_44();
+    virtual void vfunc_45();
+    virtual void vfunc_46();
+    virtual void vfunc_47();
+    virtual void vfunc_48();
+    virtual void vfunc_49();
+    virtual void vfunc_50();
+    virtual void vfunc_51();
+    virtual void vfunc_52();
+    virtual void vfunc_53();
+    virtual void vfunc_54();
+    virtual void vfunc_55();
+    virtual void vfunc_56();
+    virtual void __stdcall vfunc_57(int, int);
+    virtual void vfunc_58();
+    virtual void vfunc_59();
+    virtual void vfunc_60();
+    virtual void vfunc_61();
+    virtual void vfunc_62();
+    virtual void vfunc_63();
+    virtual void vfunc_64();
+    virtual void vfunc_65();
+    virtual void vfunc_66();
+    virtual void __stdcall vfunc_67(int, int, int);
+    virtual void vfunc_68();
+    virtual void __stdcall vfunc_69(int, int, int);
+};
+
+struct Object3
+{
+    virtual void vfunc_00();
+    virtual void vfunc_01();
+    virtual void vfunc_02();
+    virtual void vfunc_03();
+    virtual void vfunc_04();
+    virtual void vfunc_05();
+    virtual void vfunc_06();
+    virtual void vfunc_07();
+    virtual void vfunc_08();
+    virtual void vfunc_09();
+    virtual void vfunc_10();
+    virtual void vfunc_11();
+    virtual void vfunc_12();
+    virtual void vfunc_13();
+    virtual void vfunc_14();
+    virtual void vfunc_15();
+    virtual void vfunc_16();
+    virtual void vfunc_17();
+    virtual void vfunc_18();
+    virtual void vfunc_19();
+    virtual void vfunc_20();
+    virtual void vfunc_21();
+    virtual void vfunc_22();
+    virtual void vfunc_23();
+    virtual void vfunc_24();
+    virtual void vfunc_25();
+    virtual void vfunc_26();
+    virtual void vfunc_27();
+    virtual void vfunc_28();
+    virtual void vfunc_29();
+    virtual void vfunc_30();
+    virtual void vfunc_31();
+    virtual void vfunc_32();
+    virtual void vfunc_33();
+    virtual void vfunc_34();
+    virtual void vfunc_35();
+    virtual void vfunc_36();
+    virtual void vfunc_37();
+    virtual void vfunc_38();
+    virtual void vfunc_39();
+    virtual void vfunc_40();
+    virtual void vfunc_41();
+    virtual void vfunc_42();
+    virtual void vfunc_43();
+    virtual void vfunc_44();
+    virtual void vfunc_45();
+    virtual void vfunc_46();
+    virtual void vfunc_47();
+    virtual void vfunc_48();
+    virtual void vfunc_49();
+    virtual void vfunc_50();
+    virtual void vfunc_51();
+    virtual void vfunc_52();
+    virtual void vfunc_53();
+    virtual void vfunc_54();
+    virtual void vfunc_55();
+    virtual void vfunc_56();
+    virtual void __stdcall vfunc_57(int, int);
+    virtual void vfunc_58();
+    virtual void vfunc_59();
+    virtual void vfunc_60();
+    virtual void vfunc_61();
+    virtual void vfunc_62();
+    virtual void vfunc_63();
+    virtual void vfunc_64();
+    virtual void vfunc_65();
+    virtual void vfunc_66();
+    virtual void __stdcall vfunc_67(int, int, int);
+    virtual void vfunc_68();
+    virtual void __stdcall vfunc_69(int, int, int);
+};
+
+struct Object4
+{
+    virtual void vfunc_00();
+    virtual void vfunc_01();
+    virtual void vfunc_02();
+    virtual void vfunc_03();
+    virtual void vfunc_04();
+    virtual void vfunc_05();
+    virtual void vfunc_06();
+    virtual void vfunc_07();
+    virtual void vfunc_08();
+    virtual void vfunc_09();
+    virtual void vfunc_10();
+    virtual void vfunc_11();
+    virtual void vfunc_12();
+    virtual void vfunc_13();
+    virtual void vfunc_14();
+    virtual void vfunc_15();
+    virtual void vfunc_16();
+    virtual void vfunc_17();
+    virtual void vfunc_18();
+    virtual void vfunc_19();
+    virtual void vfunc_20();
+    virtual void vfunc_21();
+    virtual void vfunc_22();
+    virtual void vfunc_23();
+    virtual void vfunc_24();
+    virtual void vfunc_25();
+    virtual void vfunc_26();
+    virtual void vfunc_27();
+    virtual void vfunc_28();
+    virtual void vfunc_29();
+    virtual void vfunc_30();
+    virtual void vfunc_31();
+    virtual void vfunc_32();
+    virtual void vfunc_33();
+    virtual void vfunc_34();
+    virtual void vfunc_35();
+    virtual void vfunc_36();
+    virtual void vfunc_37();
+    virtual void vfunc_38();
+    virtual void vfunc_39();
+    virtual void vfunc_40();
+    virtual void vfunc_41();
+    virtual void vfunc_42();
+    virtual void vfunc_43();
+    virtual void vfunc_44();
+    virtual void vfunc_45();
+    virtual void vfunc_46();
+    virtual void vfunc_47();
+    virtual void vfunc_48();
+    virtual void vfunc_49();
+    virtual void vfunc_50();
+    virtual void vfunc_51();
+    virtual void vfunc_52();
+    virtual void vfunc_53();
+    virtual void vfunc_54();
+    virtual void vfunc_55();
+    virtual void vfunc_56();
+    virtual void __stdcall vfunc_57(int, int);
+    virtual void vfunc_58();
+    virtual void vfunc_59();
+    virtual void vfunc_60();
+    virtual void vfunc_61();
+    virtual void vfunc_62();
+    virtual void vfunc_63();
+    virtual void vfunc_64();
+    virtual void vfunc_65();
+    virtual void vfunc_66();
+    virtual void __stdcall vfunc_67(int, int, int);
+    virtual void vfunc_68();
+    virtual void __stdcall vfunc_69(int, int, int);
+};
+
+struct Object5
+{
+    virtual void vfunc_00();
+    virtual void vfunc_01();
+    virtual void vfunc_02();
+    virtual void vfunc_03();
+    virtual void vfunc_04();
+    virtual void vfunc_05();
+    virtual void vfunc_06();
+    virtual void vfunc_07();
+    virtual void vfunc_08();
+    virtual void vfunc_09();
+    virtual void vfunc_10();
+    virtual void vfunc_11();
+    virtual void vfunc_12();
+    virtual void vfunc_13();
+    virtual void vfunc_14();
+    virtual void vfunc_15();
+    virtual void vfunc_16();
+    virtual void vfunc_17();
+    virtual void vfunc_18();
+    virtual void vfunc_19();
+    virtual void vfunc_20();
+    virtual void vfunc_21();
+    virtual void vfunc_22();
+    virtual void vfunc_23();
+    virtual void vfunc_24();
+    virtual void vfunc_25();
+    virtual void vfunc_26();
+    virtual void vfunc_27();
+    virtual void vfunc_28();
+    virtual void vfunc_29();
+    virtual void vfunc_30();
+    virtual void vfunc_31();
+    virtual void vfunc_32();
+    virtual void vfunc_33();
+    virtual void vfunc_34();
+    virtual void vfunc_35();
+    virtual void vfunc_36();
+    virtual void vfunc_37();
+    virtual void vfunc_38();
+    virtual void vfunc_39();
+    virtual void vfunc_40();
+    virtual void vfunc_41();
+    virtual void vfunc_42();
+    virtual void vfunc_43();
+    virtual void vfunc_44();
+    virtual void vfunc_45();
+    virtual void vfunc_46();
+    virtual void vfunc_47();
+    virtual void vfunc_48();
+    virtual void vfunc_49();
+    virtual void vfunc_50();
+    virtual void vfunc_51();
+    virtual void vfunc_52();
+    virtual void vfunc_53();
+    virtual void vfunc_54();
+    virtual void vfunc_55();
+    virtual void vfunc_56();
+    virtual void __stdcall vfunc_57(int, int);
+    virtual void vfunc_58();
+    virtual void vfunc_59();
+    virtual void vfunc_60();
+    virtual void vfunc_61();
+    virtual void vfunc_62();
+    virtual void vfunc_63();
+    virtual void vfunc_64();
+    virtual void vfunc_65();
+    virtual void vfunc_66();
+    virtual void __stdcall vfunc_67(int, int, int);
+    virtual void vfunc_68();
+    virtual void __stdcall vfunc_69(int, int, int);
+};
+
+struct Object6
+{
+    virtual void vfunc_00();
+    virtual void vfunc_01();
+    virtual void vfunc_02();
+    virtual void vfunc_03();
+    virtual void vfunc_04();
+    virtual void vfunc_05();
+    virtual void vfunc_06();
+    virtual void vfunc_07();
+    virtual void vfunc_08();
+    virtual void vfunc_09();
+    virtual void vfunc_10();
+    virtual void vfunc_11();
+    virtual void vfunc_12();
+    virtual void vfunc_13();
+    virtual void vfunc_14();
+    virtual void vfunc_15();
+    virtual void vfunc_16();
+    virtual void vfunc_17();
+    virtual void vfunc_18();
+    virtual void vfunc_19();
+    virtual void vfunc_20();
+    virtual void vfunc_21();
+    virtual void vfunc_22();
+    virtual void vfunc_23();
+    virtual void vfunc_24();
+    virtual void vfunc_25();
+    virtual void vfunc_26();
+    virtual void vfunc_27();
+    virtual void vfunc_28();
+    virtual void vfunc_29();
+    virtual void vfunc_30();
+    virtual void vfunc_31();
+    virtual void vfunc_32();
+    virtual void vfunc_33();
+    virtual void vfunc_34();
+    virtual void vfunc_35();
+    virtual void vfunc_36();
+    virtual void vfunc_37();
+    virtual void vfunc_38();
+    virtual void vfunc_39();
+    virtual void vfunc_40();
+    virtual void vfunc_41();
+    virtual void vfunc_42();
+    virtual void vfunc_43();
+    virtual void vfunc_44();
+    virtual void vfunc_45();
+    virtual void vfunc_46();
+    virtual void vfunc_47();
+    virtual void vfunc_48();
+    virtual void vfunc_49();
+    virtual void vfunc_50();
+    virtual void vfunc_51();
+    virtual void vfunc_52();
+    virtual void vfunc_53();
+    virtual void vfunc_54();
+    virtual void vfunc_55();
+    virtual void vfunc_56();
+    virtual void __stdcall vfunc_57(int, int);
+    virtual void vfunc_58();
+    virtual void vfunc_59();
+    virtual void vfunc_60();
+    virtual void vfunc_61();
+    virtual void vfunc_62();
+    virtual void vfunc_63();
+    virtual void vfunc_64();
+    virtual void vfunc_65();
+    virtual void vfunc_66();
+    virtual void __stdcall vfunc_67(int, int, int);
+    virtual void vfunc_68();
+    virtual void __stdcall vfunc_69(int, int, int);
+};
+
+struct Object7
+{
+    virtual void vfunc_00();
+    virtual void vfunc_01();
+    virtual void vfunc_02();
+    virtual void vfunc_03();
+    virtual void vfunc_04();
+    virtual void vfunc_05();
+    virtual void vfunc_06();
+    virtual void vfunc_07();
+    virtual void vfunc_08();
+    virtual void vfunc_09();
+    virtual void vfunc_10();
+    virtual void vfunc_11();
+    virtual void vfunc_12();
+    virtual void vfunc_13();
+    virtual void vfunc_14();
+    virtual void vfunc_15();
+    virtual void vfunc_16();
+    virtual void vfunc_17();
+    virtual void vfunc_18();
+    virtual void vfunc_19();
+    virtual void vfunc_20();
+    virtual void vfunc_21();
+    virtual void vfunc_22();
+    virtual void vfunc_23();
+    virtual void vfunc_24();
+    virtual void vfunc_25();
+    virtual void vfunc_26();
+    virtual void vfunc_27();
+    virtual void vfunc_28();
+    virtual void vfunc_29();
+    virtual void vfunc_30();
+    virtual void vfunc_31();
+    virtual void vfunc_32();
+    virtual void vfunc_33();
+    virtual void vfunc_34();
+    virtual void vfunc_35();
+    virtual void vfunc_36();
+    virtual void vfunc_37();
+    virtual void vfunc_38();
+    virtual void vfunc_39();
+    virtual void vfunc_40();
+    virtual void vfunc_41();
+    virtual void vfunc_42();
+    virtual void vfunc_43();
+    virtual void vfunc_44();
+    virtual void vfunc_45();
+    virtual void vfunc_46();
+    virtual void vfunc_47();
+    virtual void vfunc_48();
+    virtual void vfunc_49();
+    virtual void vfunc_50();
+    virtual void vfunc_51();
+    virtual void vfunc_52();
+    virtual void vfunc_53();
+    virtual void vfunc_54();
+    virtual void vfunc_55();
+    virtual void vfunc_56();
+    virtual void __stdcall vfunc_57(int, int);
+    virtual void vfunc_58();
+    virtual void vfunc_59();
+    virtual void vfunc_60();
+    virtual void vfunc_61();
+    virtual void vfunc_62();
+    virtual void vfunc_63();
+    virtual void vfunc_64();
+    virtual void vfunc_65();
+    virtual void vfunc_66();
+    virtual void __stdcall vfunc_67(int, int, int);
+    virtual void vfunc_68();
+    virtual void __stdcall vfunc_69(int, int, int);
+};
+
+struct Object8
+{
+    virtual void vfunc_00();
+    virtual void vfunc_01();
+    virtual void vfunc_02();
+    virtual void vfunc_03();
+    virtual void vfunc_04();
+    virtual void vfunc_05();
+    virtual void vfunc_06();
+    virtual void vfunc_07();
+    virtual void vfunc_08();
+    virtual void vfunc_09();
+    virtual void vfunc_10();
+    virtual void vfunc_11();
+    virtual void vfunc_12();
+    virtual void vfunc_13();
+    virtual void vfunc_14();
+    virtual void vfunc_15();
+    virtual void vfunc_16();
+    virtual void vfunc_17();
+    virtual void vfunc_18();
+    virtual void vfunc_19();
+    virtual void vfunc_20();
+    virtual void vfunc_21();
+    virtual void vfunc_22();
+    virtual void vfunc_23();
+    virtual void vfunc_24();
+    virtual void vfunc_25();
+    virtual void vfunc_26();
+    virtual void vfunc_27();
+    virtual void vfunc_28();
+    virtual void vfunc_29();
+    virtual void vfunc_30();
+    virtual void vfunc_31();
+    virtual void vfunc_32();
+    virtual void vfunc_33();
+    virtual void vfunc_34();
+    virtual void vfunc_35();
+    virtual void vfunc_36();
+    virtual void vfunc_37();
+    virtual void vfunc_38();
+    virtual void vfunc_39();
+    virtual void vfunc_40();
+    virtual void vfunc_41();
+    virtual void vfunc_42();
+    virtual void vfunc_43();
+    virtual void vfunc_44();
+    virtual void vfunc_45();
+    virtual void vfunc_46();
+    virtual void vfunc_47();
+    virtual void vfunc_48();
+    virtual void vfunc_49();
+    virtual void vfunc_50();
+    virtual void vfunc_51();
+    virtual void vfunc_52();
+    virtual void vfunc_53();
+    virtual void vfunc_54();
+    virtual void vfunc_55();
+    virtual void vfunc_56();
+    virtual void __stdcall vfunc_57(int, int);
+    virtual void vfunc_58();
+    virtual void vfunc_59();
+    virtual void vfunc_60();
+    virtual void vfunc_61();
+    virtual void vfunc_62();
+    virtual void vfunc_63();
+    virtual void vfunc_64();
+    virtual void vfunc_65();
+    virtual void vfunc_66();
+    virtual void __stdcall vfunc_67(int, int, int);
+    virtual void vfunc_68();
+    virtual void __stdcall vfunc_69(int, int, int);
+};
+
+struct Object9
+{
+    virtual void vfunc_00();
+    virtual void vfunc_01();
+    virtual void vfunc_02();
+    virtual void vfunc_03();
+    virtual void vfunc_04();
+    virtual void vfunc_05();
+    virtual void vfunc_06();
+    virtual void vfunc_07();
+    virtual void vfunc_08();
+    virtual void vfunc_09();
+    virtual void vfunc_10();
+    virtual void vfunc_11();
+    virtual void vfunc_12();
+    virtual void vfunc_13();
+    virtual void vfunc_14();
+    virtual void vfunc_15();
+    virtual void vfunc_16();
+    virtual void vfunc_17();
+    virtual void vfunc_18();
+    virtual void vfunc_19();
+    virtual void vfunc_20();
+    virtual void vfunc_21();
+    virtual void vfunc_22();
+    virtual void vfunc_23();
+    virtual void vfunc_24();
+    virtual void vfunc_25();
+    virtual void vfunc_26();
+    virtual void vfunc_27();
+    virtual void vfunc_28();
+    virtual void vfunc_29();
+    virtual void vfunc_30();
+    virtual void vfunc_31();
+    virtual void vfunc_32();
+    virtual void vfunc_33();
+    virtual void vfunc_34();
+    virtual void vfunc_35();
+    virtual void vfunc_36();
+    virtual void vfunc_37();
+    virtual void vfunc_38();
+    virtual void vfunc_39();
+    virtual void vfunc_40();
+    virtual void vfunc_41();
+    virtual void vfunc_42();
+    virtual void vfunc_43();
+    virtual void vfunc_44();
+    virtual void vfunc_45();
+    virtual void vfunc_46();
+    virtual void vfunc_47();
+    virtual void vfunc_48();
+    virtual void vfunc_49();
+    virtual void vfunc_50();
+    virtual void vfunc_51();
+    virtual void vfunc_52();
+    virtual void vfunc_53();
+    virtual void vfunc_54();
+    virtual void vfunc_55();
+    virtual void vfunc_56();
+    virtual void __stdcall vfunc_57(int, int);
+    virtual void vfunc_58();
+    virtual void vfunc_59();
+    virtual void vfunc_60();
+    virtual void vfunc_61();
+    virtual void vfunc_62();
+    virtual void vfunc_63();
+    virtual void vfunc_64();
+    virtual void vfunc_65();
+    virtual void vfunc_66();
+    virtual void __stdcall vfunc_67(int, int, int);
+};
+
+class Class_0065CCB0
+{
+public:
+    void sub_0065CCB0();
+    char m_pad00[0xCC];
+    unsigned char m_FieldCC; // +0xCC
+    unsigned char m_FieldCD; // +0xCD
+    char m_padCE[0x2];
+    int m_FieldD0; // +0xD0
+    int m_FieldD4; // +0xD4
+    int m_FieldD8; // +0xD8
+    int m_FieldDC; // +0xDC
+    int m_FieldE0; // +0xE0
+    int m_FieldE4; // +0xE4
+    int m_FieldE8; // +0xE8
+    int m_FieldEC; // +0xEC
+    int m_FieldF0; // +0xF0
+    int m_FieldF4; // +0xF4
+    int m_FieldF8; // +0xF8
+    int m_FieldFC; // +0xFC
+    int m_Field100; // +0x100
+    int m_Field104; // +0x104
+    int m_Field108; // +0x108
+    int m_Field10C; // +0x10C
+    int m_Field110; // +0x110
+    int m_Field114; // +0x114
+    int m_Field118; // +0x118
+    int m_Field11C; // +0x11C
+    int m_Field120; // +0x120
+    int m_Field124; // +0x124
+    int m_Field128; // +0x128
+    Field12C* m_Field12C; // +0x12C
+    int m_Field130; // +0x130
+    int m_Field134; // +0x134
+    int m_Field138; // +0x138
+    char m_pad13C[0x4];
+    int m_Field140; // +0x140
+    int m_Field144; // +0x144
+    char m_pad148[0x10];
+    int m_Field158; // +0x158
+};
+
+void Class_0065CCB0::sub_0065CCB0()
+{
+    int t1;
+
+    t1 = *(int*)(*(int*)(m_Field158 + 540) + 16);
+    ((Object*)*(int*)(*(int*)(m_Field158 + 540) + 16))->vfunc_57(7, m_FieldD8);
+    ((Object2*)t1)->vfunc_57(22, m_FieldDC);
+    ((Object3*)t1)->vfunc_57(27, m_FieldCD);
+    ((Object4*)t1)->vfunc_57(15, m_FieldCC);
+    ((Object5*)t1)->vfunc_57(25, m_FieldD0);
+    ((Object6*)t1)->vfunc_57(24, m_FieldD4);
+    ((Object7*)t1)->vfunc_57(171, m_FieldE8);
+    ((Object8*)t1)->vfunc_57(19, m_FieldE0);
+    ((Object9*)t1)->vfunc_57(20, m_FieldE4);
+    ((Object10*)t1)->vfunc_57(9, m_Field138);
+    ((Object11*)t1)->vfunc_57(137, m_Field140);
+    ((Object12*)t1)->vfunc_57(60, m_Field144);
+    ((Object*)t1)->vfunc_69(0, 1, m_FieldEC);
+    ((Object2*)t1)->vfunc_69(0, 2, m_FieldF0);
+    ((Object3*)t1)->vfunc_69(1, 1, m_FieldF4);
+    ((Object4*)t1)->vfunc_69(1, 2, m_FieldF8);
+    ((Object*)t1)->vfunc_67(0, 2, m_FieldFC);
+    ((Object2*)t1)->vfunc_67(0, 3, m_Field100);
+    ((Object3*)t1)->vfunc_67(1, 2, m_Field104);
+    ((Object4*)t1)->vfunc_67(1, 3, m_Field108);
+    ((Object5*)t1)->vfunc_67(0, 1, m_Field10C);
+    ((Object6*)t1)->vfunc_67(0, 5, m_Field114);
+    ((Object7*)t1)->vfunc_67(0, 6, m_Field118);
+    ((Object8*)t1)->vfunc_67(1, 5, m_Field11C);
+    ((Object9*)t1)->vfunc_67(1, 6, m_Field120);
+    ((Object10*)t1)->vfunc_67(0, 4, m_Field124);
+    ((Object5*)t1)->vfunc_69(0, 6, m_Field130);
+    ((Object6*)t1)->vfunc_69(0, 5, m_Field130);
+    ((Object7*)t1)->vfunc_69(1, 6, m_Field134);
+    ((Object8*)t1)->vfunc_69(1, 5, m_Field134);
+    ((Object11*)t1)->vfunc_67(1, 1, m_Field110);
+    ((Object12*)t1)->vfunc_67(1, 4, m_Field128);
+    ((Object*)t1)->vfunc_107((int)m_Field12C);
+    if (m_Field12C) {
+        m_Field12C->vfunc_02();
+    }
+}
+
 // ============================================================================
 // [VERIFIED] pure3d::d3dExtStaticShadowGen::vfunc_07 (0x0065CF60, 111 B)
 // By: dnb4ever | Flags: /O2 /Ot /Oy /G6 /Gd /GR /EHsc /Zp4
@@ -424236,7 +433460,116 @@ void d3dExtWin32Control::vfunc_05()
 
 }
 
-// [TODO] 0x0065DE80 pure3d::d3dExtWin32Control::vfunc_06 (71 B)
+// ============================================================================
+// [VERIFIED] pure3d::d3dExtWin32Control::vfunc_06 (0x0065DE80, 71 B)
+// By: RRutherrfordd (Founder) | Flags: /O2 /Ot /Oy /G7 /Gd /GR /EHsc /Zp4
+// ============================================================================
+// bin: pc
+// va: 0x0065DE80
+// what: 
+// tool: the portal's starter code (no AI), picked by Claude Opus 5.5
+
+// pure3d::d3dExtWin32Control::vfunc_06 (PC 0x0065DE80, 71 bytes)
+// Starter code written from the disassembly. Names and types are guesses; rename and
+// retype them as you work it out. Calls and globals already use their real addresses.
+
+struct Object
+{
+    virtual void vfunc_00();
+    virtual void vfunc_01();
+    virtual void vfunc_02();
+    virtual void vfunc_03();
+    virtual void vfunc_04();
+    virtual void vfunc_05();
+    virtual void vfunc_06();
+    virtual void vfunc_07();
+    virtual void vfunc_08();
+    virtual void vfunc_09();
+    virtual void vfunc_10();
+    virtual void vfunc_11();
+    virtual void vfunc_12();
+    virtual void vfunc_13();
+    virtual void vfunc_14();
+    virtual void vfunc_15();
+    virtual void vfunc_16();
+    virtual void vfunc_17();
+    virtual void vfunc_18();
+    virtual void vfunc_19();
+    virtual void vfunc_20();
+    virtual void vfunc_21();
+    virtual void vfunc_22();
+    virtual void vfunc_23();
+    virtual void vfunc_24();
+    virtual void vfunc_25();
+    virtual void vfunc_26();
+    virtual void vfunc_27();
+    virtual void vfunc_28();
+    virtual void vfunc_29();
+    virtual void vfunc_30();
+    virtual void vfunc_31();
+    virtual void vfunc_32();
+    virtual void vfunc_33();
+    virtual void vfunc_34();
+    virtual void vfunc_35();
+    virtual void vfunc_36();
+    virtual void vfunc_37();
+    virtual void vfunc_38();
+    virtual void vfunc_39();
+    virtual void vfunc_40();
+    virtual void vfunc_41();
+    virtual void vfunc_42();
+    virtual void vfunc_43();
+    virtual void vfunc_44();
+    virtual void vfunc_45();
+    virtual void vfunc_46();
+    virtual void vfunc_47();
+    virtual void vfunc_48();
+    virtual void vfunc_49();
+    virtual void vfunc_50();
+    virtual void vfunc_51();
+    virtual void vfunc_52();
+    virtual void vfunc_53();
+    virtual void vfunc_54();
+    virtual void vfunc_55();
+    virtual void vfunc_56();
+    virtual void __stdcall vfunc_57(int, int);
+};
+
+extern "C" bool DAT_00830A37;
+
+namespace pure3d {
+
+class d3dExtWin32Control
+{
+public:
+    virtual void vfunc_00();
+    virtual void vfunc_01();
+    virtual void vfunc_02();
+    virtual void vfunc_03();
+    virtual void vfunc_04();
+    virtual void vfunc_05();
+    virtual int vfunc_06();
+    char m_pad04[0xC];
+    int m_Field10; // +0x10
+};
+
+int d3dExtWin32Control::vfunc_06()
+{
+    int t1, t3;
+
+    t1 = *(int*)(m_Field10 + 536);
+    if (*(unsigned char*)(*(int*)(m_Field10 + 536) + 269) != 1) {
+        *(bool*)(t1 + 269) = true;
+        ((Object*)*(int*)(t1 + 4))->vfunc_57(22, 1);
+    }
+    DAT_00830A37 = true;
+    t3 = *(int*)(m_Field10 + 536);
+    *(bool*)(*(int*)(m_Field10 + 536) + 270) = true;
+    return t3;
+}
+
+}
+
 // ============================================================================
 // [VERIFIED] pure3d::d3dExtWin32Control::vfunc_07 (0x0065DED0, 60 B)
 // By: dnb4ever | Flags: /O2 /Ot /Oy /G7 /Gd /GR /EHsc /Zp4
@@ -424460,7 +433793,167 @@ void d3dExtWin32Control::vfunc_18()
 
 }
 
-// [TODO] 0x0065DFD0 pure3d::d3dExtWin32Control::vfunc_19 (107 B)
+// ============================================================================
+// [VERIFIED] pure3d::d3dExtWin32Control::vfunc_19 (0x0065DFD0, 107 B)
+// By: RRutherrfordd (Founder) | Flags: /O2 /Ot /Oy /G7 /Gd /GR /EHsc /Zp4
+// ============================================================================
+// bin: pc
+// va: 0x0065DFD0
+// what: 
+// tool: the portal's starter code (no AI), picked by Claude Opus 5.5
+
+// pure3d::d3dExtWin32Control::vfunc_19 (PC 0x0065DFD0, 107 bytes)
+// Starter code written from the disassembly. Names and types are guesses; rename and
+// retype them as you work it out. Calls and globals already use their real addresses.
+
+struct Object
+{
+    virtual void vfunc_00();
+    virtual void vfunc_01();
+    virtual void vfunc_02();
+    virtual void vfunc_03();
+    virtual void vfunc_04();
+    virtual void vfunc_05();
+    virtual void vfunc_06();
+    virtual void vfunc_07();
+    virtual void vfunc_08();
+    virtual void vfunc_09();
+    virtual void vfunc_10();
+    virtual void vfunc_11();
+    virtual void vfunc_12();
+    virtual void vfunc_13();
+    virtual void vfunc_14();
+    virtual void vfunc_15();
+    virtual void vfunc_16();
+    virtual void vfunc_17();
+    virtual void vfunc_18();
+    virtual void vfunc_19();
+    virtual void vfunc_20();
+    virtual void vfunc_21();
+    virtual void vfunc_22();
+    virtual void vfunc_23();
+    virtual void vfunc_24();
+    virtual void vfunc_25();
+    virtual void vfunc_26();
+    virtual void vfunc_27();
+    virtual void vfunc_28();
+    virtual void vfunc_29();
+    virtual void vfunc_30();
+    virtual void vfunc_31();
+    virtual void vfunc_32();
+    virtual void vfunc_33();
+    virtual void vfunc_34();
+    virtual void vfunc_35();
+    virtual void vfunc_36();
+    virtual void vfunc_37();
+    virtual void vfunc_38();
+    virtual void vfunc_39();
+    virtual void vfunc_40();
+    virtual void vfunc_41();
+    virtual void vfunc_42();
+    virtual void vfunc_43();
+    virtual void vfunc_44();
+    virtual void vfunc_45();
+    virtual void vfunc_46();
+    virtual void vfunc_47();
+    virtual void vfunc_48();
+    virtual void vfunc_49();
+    virtual void vfunc_50();
+    virtual void vfunc_51();
+    virtual void vfunc_52();
+    virtual void vfunc_53();
+    virtual void vfunc_54();
+    virtual void vfunc_55();
+    virtual void vfunc_56();
+    virtual void vfunc_57();
+    virtual void vfunc_58();
+    virtual void vfunc_59();
+    virtual void vfunc_60();
+    virtual void vfunc_61();
+    virtual void vfunc_62();
+    virtual void vfunc_63();
+    virtual void vfunc_64();
+    virtual void vfunc_65();
+    virtual void vfunc_66();
+    virtual void vfunc_67();
+    virtual void vfunc_68();
+    virtual void vfunc_69();
+    virtual void vfunc_70();
+    virtual void vfunc_71();
+    virtual void vfunc_72();
+    virtual void vfunc_73();
+    virtual void vfunc_74();
+    virtual void vfunc_75();
+    virtual void vfunc_76();
+    virtual void vfunc_77();
+    virtual void vfunc_78();
+    virtual void vfunc_79();
+    virtual void vfunc_80();
+    virtual void vfunc_81();
+    virtual void vfunc_82();
+    virtual void vfunc_83();
+    virtual void vfunc_84();
+    virtual void vfunc_85();
+    virtual void vfunc_86();
+    virtual void __stdcall vfunc_87(int);
+    virtual void vfunc_88();
+    virtual void vfunc_89();
+    virtual void vfunc_90();
+    virtual int __stdcall vfunc_91(int, int);
+    virtual void __stdcall vfunc_92(int);
+};
+
+extern "C" void __cdecl sub_005E1BB0(int);
+
+namespace pure3d {
+
+class d3dExtWin32Control
+{
+public:
+    virtual void vfunc_00();
+    virtual void vfunc_01();
+    virtual void vfunc_02();
+    virtual void vfunc_03();
+    virtual void vfunc_04();
+    virtual void vfunc_05();
+    virtual void vfunc_06();
+    virtual void vfunc_07();
+    virtual void vfunc_08();
+    virtual void vfunc_09();
+    virtual void vfunc_10();
+    virtual void vfunc_11();
+    virtual void vfunc_12();
+    virtual void vfunc_13();
+    virtual void vfunc_14();
+    virtual void vfunc_15();
+    virtual void vfunc_16();
+    virtual void vfunc_17();
+    virtual void vfunc_18();
+    virtual void vfunc_19();
+    char m_pad04[0x8];
+    int m_Field0C; // +0x0C
+    int m_Field10; // +0x10
+};
+
+void d3dExtWin32Control::vfunc_19()
+{
+    int r_ebx, r_edi, t3;
+
+    vfunc_17();
+    r_edi = *(int*)(*(int*)(m_Field10 + 540) + 16);
+    ((Object*)r_edi)->vfunc_87(*(int*)(m_Field0C + 32));
+    r_ebx = m_Field0C + 20;
+    t3 = m_Field0C;
+    if (!*(int*)(m_Field0C + 20)) {
+        if (*(unsigned char*)(t3 + 40)) goto L_5B;
+        sub_005E1BB0(((Object*)*(int*)(*(int*)(*(int*)(t3 + 24) + 540) + 16))->vfunc_91(*(int*)(t3 + 36), r_ebx));
+    }
+L_5B:
+    ((Object*)r_edi)->vfunc_92(*(int*)r_ebx);
+}
+
+}
+
 // ============================================================================
 // [VERIFIED] pure3d::d3dExtWin32Control::vfunc_20 (0x0065E040, 5 B)
 // By: RRutherrfordd (Founder) | Flags: /O2 /Ot /Oy /G6 /Gd /GR /EHsc /Zp4
@@ -424853,7 +434346,156 @@ void Class_0065E900::sub_0065E900()
 // [TODO] 0x0065E910 pure3d::d3dExtWin32Control::vfunc_35 (92 B)
 // [TODO] 0x0065E970 pure3d::d3dExtWin32Control::vfunc_36 (105 B)
 // [TODO] 0x0065E9E0 pure3d::d3dExtWin32Control::vfunc_47 (280 B)
-// [TODO] 0x0065EB00 pure3d::d3dExtWin32Control::vfunc_48 (87 B)
+// ============================================================================
+// [VERIFIED] pure3d::d3dExtWin32Control::vfunc_48 (0x0065EB00, 87 B)
+// By: RRutherrfordd (Founder) | Flags: /O2 /Ot /Oy /G6 /Gd /GR /EHsc /Zp4
+// ============================================================================
+// bin: pc
+// va: 0x0065EB00
+// what: 
+// tool: the portal's starter code (no AI), picked by Claude Opus 5.5
+
+// pure3d::d3dExtWin32Control::vfunc_48 (PC 0x0065EB00, 87 bytes)
+// Starter code written from the disassembly. Names and types are guesses; rename and
+// retype them as you work it out. Calls and globals already use their real addresses.
+
+struct Field30
+{
+    virtual void vfunc_00();
+    virtual void vfunc_01();
+    virtual void __stdcall vfunc_02();
+};
+
+struct Field34
+{
+    virtual void vfunc_00();
+    virtual void vfunc_01();
+    virtual void __stdcall vfunc_02();
+};
+
+struct Object
+{
+    virtual void vfunc_00();
+    virtual void vfunc_01();
+    virtual void vfunc_02();
+    virtual void vfunc_03();
+    virtual void vfunc_04();
+    virtual void vfunc_05();
+    virtual void vfunc_06();
+    virtual void vfunc_07();
+    virtual void vfunc_08();
+    virtual void vfunc_09();
+    virtual void vfunc_10();
+    virtual void vfunc_11();
+    virtual void vfunc_12();
+    virtual void vfunc_13();
+    virtual void vfunc_14();
+    virtual void vfunc_15();
+    virtual void vfunc_16();
+    virtual void vfunc_17();
+    virtual void vfunc_18();
+    virtual void vfunc_19();
+    virtual void vfunc_20();
+    virtual void vfunc_21();
+    virtual void vfunc_22();
+    virtual void vfunc_23();
+    virtual void vfunc_24();
+    virtual void vfunc_25();
+    virtual void vfunc_26();
+    virtual void vfunc_27();
+    virtual void vfunc_28();
+    virtual void vfunc_29();
+    virtual void vfunc_30();
+    virtual void vfunc_31();
+    virtual void vfunc_32();
+    virtual void vfunc_33();
+    virtual void vfunc_34();
+    virtual void vfunc_35();
+    virtual void vfunc_36();
+    virtual int __stdcall vfunc_37(int, int);
+    virtual void vfunc_38();
+    virtual int __stdcall vfunc_39(int);
+};
+
+extern "C" void __cdecl sub_005E1BB0(int);
+
+namespace pure3d {
+
+class d3dExtWin32Control
+{
+public:
+    virtual void vfunc_00();
+    virtual void vfunc_01();
+    virtual void vfunc_02();
+    virtual void vfunc_03();
+    virtual void vfunc_04();
+    virtual void vfunc_05();
+    virtual void vfunc_06();
+    virtual void vfunc_07();
+    virtual void vfunc_08();
+    virtual void vfunc_09();
+    virtual void vfunc_10();
+    virtual void vfunc_11();
+    virtual void vfunc_12();
+    virtual void vfunc_13();
+    virtual void vfunc_14();
+    virtual void vfunc_15();
+    virtual void vfunc_16();
+    virtual void vfunc_17();
+    virtual void vfunc_18();
+    virtual void vfunc_19();
+    virtual void vfunc_20();
+    virtual void vfunc_21();
+    virtual void vfunc_22();
+    virtual void vfunc_23();
+    virtual void vfunc_24();
+    virtual void vfunc_25();
+    virtual void vfunc_26();
+    virtual void vfunc_27();
+    virtual void vfunc_28();
+    virtual void vfunc_29();
+    virtual void vfunc_30();
+    virtual void vfunc_31();
+    virtual void vfunc_32();
+    virtual void vfunc_33();
+    virtual void vfunc_34();
+    virtual void vfunc_35();
+    virtual void vfunc_36();
+    virtual void vfunc_37();
+    virtual void vfunc_38();
+    virtual void vfunc_39();
+    virtual void vfunc_40();
+    virtual void vfunc_41();
+    virtual void vfunc_42();
+    virtual void vfunc_43();
+    virtual void vfunc_44();
+    virtual void vfunc_45();
+    virtual void vfunc_46();
+    virtual void vfunc_47();
+    virtual void vfunc_48();
+    char m_pad04[0xC];
+    int m_Field10; // +0x10
+    char m_pad14[0x4];
+    bool m_Field18; // +0x18
+    char m_pad19[0x17];
+    Field30* m_Field30; // +0x30
+    Field34* m_Field34; // +0x34
+};
+
+void d3dExtWin32Control::vfunc_48()
+{
+    int t2;
+
+    t2 = *(int*)(*(int*)(m_Field10 + 540) + 16);
+    sub_005E1BB0(((Object*)*(int*)(*(int*)(m_Field10 + 540) + 16))->vfunc_37(0, (int)m_Field34));
+    sub_005E1BB0(((Object*)t2)->vfunc_39((int)m_Field30));
+    m_Field34->vfunc_02();
+    m_Field30->vfunc_02();
+    m_Field18 = false;
+}
+
+}
+
 // ============================================================================
 // [VERIFIED] pure3d::d3dExtWin32Control::vfunc_23 (0x0065EB60, 8 B)
 // By: RRutherrfordd (Founder) | Flags: /O2 /Ot /Oy /G6 /Gd /GR /EHsc /Zp4
@@ -425336,7 +434978,80 @@ void d3dExtXboxControl::vfunc_48(int a1)
 }
 
 // [TODO] 0x0065EC50 sub_0065EC50 (191 B)
-// [TODO] 0x0065ED10 pure3d::d3dExtWin32Control::vfunc_25 (68 B)
+// ============================================================================
+// [VERIFIED] pure3d::d3dExtWin32Control::vfunc_25 (0x0065ED10, 68 B)
+// By: RRutherrfordd (Founder) | Flags: /O2 /Ot /Oy /G6 /Gd /GR /EHsc /Zp4
+// ============================================================================
+// bin: pc
+// va: 0x0065ED10
+// what: 
+// tool: the portal's starter code (no AI), picked by Claude Opus 5.5
+
+// pure3d::d3dExtWin32Control::vfunc_25 (PC 0x0065ED10, 68 bytes)
+// Starter code written from the disassembly. Names and types are guesses; rename and
+// retype them as you work it out. Calls and globals already use their real addresses.
+
+struct Field10
+{
+    void sub_0064B220(int);
+};
+
+extern "C" bool DAT_007EC4B8;
+extern "C" bool DAT_00830A27;
+extern "C" bool DAT_00830A29;
+
+namespace pure3d {
+
+class d3dExtWin32Control
+{
+public:
+    virtual void vfunc_00();
+    virtual void vfunc_01();
+    virtual void vfunc_02();
+    virtual void vfunc_03();
+    virtual void vfunc_04();
+    virtual void vfunc_05();
+    virtual void vfunc_06();
+    virtual void vfunc_07();
+    virtual void vfunc_08();
+    virtual void vfunc_09();
+    virtual void vfunc_10();
+    virtual void vfunc_11();
+    virtual void vfunc_12();
+    virtual void vfunc_13();
+    virtual void vfunc_14();
+    virtual void vfunc_15();
+    virtual void vfunc_16();
+    virtual void vfunc_17();
+    virtual void vfunc_18();
+    virtual void vfunc_19();
+    virtual void vfunc_20();
+    virtual void vfunc_21();
+    virtual void vfunc_22();
+    virtual void vfunc_23();
+    virtual void vfunc_24();
+    virtual void vfunc_25();
+    void sub_0065E450(int, int);
+    void sub_0065EC50(int);
+    char m_pad04[0xC];
+    Field10* m_Field10; // +0x10
+};
+
+void d3dExtWin32Control::vfunc_25()
+{
+    int t1;
+
+    DAT_007EC4B8 = true;
+    DAT_00830A29 = true;
+    DAT_00830A27 = true;
+    t1 = *(int*)(*(int*)((int)m_Field10 + 540) + 16);
+    sub_0065EC50(*(int*)(*(int*)((int)m_Field10 + 540) + 16));
+    m_Field10->sub_0064B220(1);
+    sub_0065E450(t1, 0);
+}
+
+}
+
 // ============================================================================
 // [VERIFIED] pure3d::d3dExtWin32Control::vfunc_27 (0x0065ED60, 40 B)
 // By: dnb4ever | Flags: /O2 /Ot /Oy /G6 /Gd /GR /EHsc /Zp4
@@ -437709,7 +447424,103 @@ extern "C" void __fastcall sub_00674E00(char* value, int unused, int value2, int
 
 // [TODO] 0x00674E50 sub_00674E50 (81 B)
 // [TODO] 0x00674EB0 sub_00674EB0 (81 B)
-// [TODO] 0x00674F10 pure3d::frontend::Pure3dObject::vfunc_17 (64 B)
+// ============================================================================
+// [VERIFIED] pure3d::frontend::Pure3dObject::vfunc_17 (0x00674F10, 64 B)
+// By: RRutherrfordd (Founder) | Flags: /O2 /Ot /Oy /G7 /Gd /GR /EHsc /Zp4
+// ============================================================================
+// bin: pc
+// va: 0x00674F10
+// what: 
+// tool: the portal's starter code (no AI), picked by Claude Opus 5.5
+
+// pure3d::frontend::Pure3dObject::vfunc_17 (PC 0x00674F10, 64 bytes)
+// Starter code written from the disassembly. Names and types are guesses; rename and
+// retype them as you work it out. Calls and globals already use their real addresses.
+
+struct Field38
+{
+    virtual void vfunc_00();
+    virtual void vfunc_01();
+    virtual void vfunc_02();
+    virtual void vfunc_03();
+    virtual void vfunc_04();
+    virtual void vfunc_05();
+    virtual void vfunc_06();
+    virtual void vfunc_07();
+    virtual void vfunc_08(int, int);
+};
+
+struct Field3C
+{
+    virtual void vfunc_00();
+    virtual void vfunc_01();
+    virtual void vfunc_02();
+    virtual void vfunc_03();
+    virtual void vfunc_04();
+    virtual void vfunc_05();
+    virtual void vfunc_06();
+    virtual void vfunc_07();
+    virtual void vfunc_08(int, int);
+};
+
+struct Field44
+{
+    virtual void vfunc_00();
+    virtual void vfunc_01();
+    virtual void vfunc_02();
+    virtual void vfunc_03();
+    virtual void vfunc_04();
+    virtual void vfunc_05();
+    virtual void vfunc_06();
+    virtual void vfunc_07();
+    virtual void vfunc_08(int, int);
+};
+
+namespace pure3d { namespace frontend {
+
+class Pure3dObject
+{
+public:
+    virtual void vfunc_00();
+    virtual void vfunc_01();
+    virtual void vfunc_02();
+    virtual void vfunc_03();
+    virtual void vfunc_04();
+    virtual void vfunc_05();
+    virtual void vfunc_06();
+    virtual void vfunc_07();
+    virtual void vfunc_08();
+    virtual void vfunc_09();
+    virtual void vfunc_10();
+    virtual void vfunc_11();
+    virtual void vfunc_12();
+    virtual void vfunc_13();
+    virtual void vfunc_14();
+    virtual void vfunc_15();
+    virtual void vfunc_16();
+    virtual void vfunc_17(int a1);
+    char m_pad04[0x34];
+    Field38* m_Field38; // +0x38
+    Field3C* m_Field3C; // +0x3C
+    char m_pad40[0x4];
+    Field44* m_Field44; // +0x44
+};
+
+void Pure3dObject::vfunc_17(int a1)
+{
+    if (m_Field44) {
+        m_Field44->vfunc_08(a1, 0);
+    }
+    if (m_Field38) {
+        m_Field38->vfunc_08(a1, 1);
+    }
+    if (m_Field3C) {
+        m_Field3C->vfunc_08(a1, 1);
+    }
+}
+
+} }
+
 // ============================================================================
 // [VERIFIED] pure3d::d3dExtWin32Control::vfunc_40 (0x00674F50, 5 B)
 // By: RRutherrfordd (Founder) | Flags: /O2 /Ot /Oy /G6 /Gd /GR /EHsc /Zp4
@@ -439248,7 +449059,53 @@ int Class_00678D50::sub_00678D50(char index)
     return 0;
 }
 
-// [TODO] 0x00678D90 sub_00678D90 (62 B)
+// ============================================================================
+// [VERIFIED] sub_00678D90 (0x00678D90, 62 B)
+// By: RRutherrfordd (Founder) | Flags: /O2 /Ot /Oy /G7 /Gd /GR /EHsc /Zp4
+// ============================================================================
+// bin: pc
+// va: 0x00678D90
+// what: 
+// tool: the portal's starter code (no AI), picked by Claude Opus 5.5
+
+// sub_00678D90 (PC 0x00678D90, 62 bytes)
+// Starter code written from the disassembly. Names and types are guesses; rename and
+// retype them as you work it out. Calls and globals already use their real addresses.
+
+extern "C" int __cdecl sub_006DC190(int, int);
+
+class Class_00678D90
+{
+public:
+    int sub_00678D90(int a1);
+    char m_pad00[0x14];
+    int m_Field14; // +0x14
+};
+
+int Class_00678D90::sub_00678D90(int a1)
+{
+    int r_eax, r_ecx, r_edx, t2;
+
+    r_ecx = (int)this;
+    r_eax = a1;
+    r_eax = sub_006DC190(a1, 0);
+    r_ecx = 0;
+    r_edx = (int)(&m_Field14);
+    do {
+        t2 = *(int*)r_edx;
+        if (*(int*)r_edx) {
+            if (*(int*)(t2 + 8) == r_eax) goto L_35;
+        }
+        r_ecx += 1;
+        r_edx += 4;
+    } while (r_ecx < 5);
+    r_eax = 0;
+    return r_eax;
+L_35:
+    r_eax = *(int*)((int)this + (r_ecx * 4) + 20);
+    return r_eax;
+}
+
 // ============================================================================
 // [VERIFIED] sub_00678DD0 (0x00678DD0, 31 B)
 // By: NoahBPeterson | Flags: /O2 /Ot /Oy /G6 /Gd /GR /EHsc /Zp4
@@ -439665,7 +449522,59 @@ void Class_0067A530::sub_0067A530(Item_0067A530* a1)
     a1->v0();
 }
 
-// [TODO] 0x0067A550 sub_0067A550 (56 B)
+// ============================================================================
+// [VERIFIED] sub_0067A550 (0x0067A550, 56 B)
+// By: RRutherrfordd (Founder) | Flags: /O2 /Ot /Oy /G7 /Gd /GR /EHsc /Zp4
+// ============================================================================
+// bin: pc
+// va: 0x0067A550
+// what: 
+// tool: the portal's starter code (no AI), picked by Claude Opus 5.5
+
+// sub_0067A550 (PC 0x0067A550, 56 bytes)
+// Starter code written from the disassembly. Names and types are guesses; rename and
+// retype them as you work it out. Calls and globals already use their real addresses.
+
+struct Object
+{
+    virtual void vfunc_00();
+    virtual void vfunc_01();
+    virtual void vfunc_02();
+    virtual void vfunc_03();
+    virtual void vfunc_04();
+    virtual void vfunc_05();
+    virtual void vfunc_06();
+    virtual void vfunc_07(int);
+};
+
+class Class_0067A550
+{
+public:
+    void sub_0067A550(int a1);
+    char m_pad00[0xC];
+    int m_Field0C; // +0x0C
+    char m_pad10[0x88];
+    char m_Field98; // +0x98
+};
+
+void Class_0067A550::sub_0067A550(int a1)
+{
+    int r_ebp, r_edi, r_esi;
+    char t2;
+
+    r_esi = 0;
+    if (m_Field98 > 0) {
+        r_ebp = a1;
+        r_edi = (int)(&m_Field0C);
+        do {
+            ((Object*)*(int*)r_edi)->vfunc_07(r_ebp);
+            t2 = m_Field98;
+            r_esi += 1;
+            r_edi += 4;
+        } while (r_esi < t2);
+    }
+}
+
 // [TODO] 0x0067A590 sub_0067A590 (195 B)
 // [TODO] 0x0067A660 sub_0067A660 (679 B)
 // [TODO] 0x0067A910 sub_0067A910 (1962 B)
@@ -440027,9 +449936,104 @@ void Class_0067BFD0::sub_0067BFD0(int a1)
     m_Field0C = a1;
 }
 
-// [TODO] 0x0067C000 pure3d::prop::EffectManager::vfunc_09 (62 B)
+// ============================================================================
+// [VERIFIED] pure3d::prop::EffectManager::vfunc_09 (0x0067C000, 62 B)
+// By: RRutherrfordd (Founder) | Flags: /O2 /Ot /Oy /G6 /Gd /GR /EHsc /Zp4
+// ============================================================================
+// bin: pc
+// va: 0x0067C000
+// what: 
+// tool: the portal's starter code (no AI), picked by Claude Opus 5.5
+
+// pure3d::prop::EffectManager::vfunc_09 (PC 0x0067C000, 62 bytes)
+// Starter code written from the disassembly. Names and types are guesses; rename and
+// retype them as you work it out. Calls and globals already use their real addresses.
+
+struct Field18
+{
+    void sub_0067BAF0(int, int, int);
+};
+
+extern "C" int __cdecl sub_006DC350(void);
+extern "C" void __cdecl sub_006DC360(int);
+
+namespace pure3d { namespace prop {
+
+class EffectManager
+{
+public:
+    virtual void vfunc_00();
+    virtual void vfunc_01();
+    virtual void vfunc_02();
+    virtual void vfunc_03();
+    virtual void vfunc_04();
+    virtual void vfunc_05();
+    virtual void vfunc_06();
+    virtual void vfunc_07();
+    virtual void vfunc_08();
+    virtual void vfunc_09(int a1, int a2, int a3);
+    char m_pad04[0xC];
+    int m_Field10; // +0x10
+    char m_pad14[0x4];
+    Field18* m_Field18; // +0x18
+};
+
+void EffectManager::vfunc_09(int a1, int a2, int a3)
+{
+    int t1, t2;
+
+    t1 = m_Field10;
+    t2 = sub_006DC350();
+    sub_006DC360(t1);
+    m_Field18->sub_0067BAF0(a1, a2, a3);
+    sub_006DC360(t2);
+}
+
+} }
+
 // [TODO] 0x0067C040 sub_0067C040 (26 B)
-// [TODO] 0x0067C060 sub_0067C060 (52 B)
+// ============================================================================
+// [VERIFIED] sub_0067C060 (0x0067C060, 52 B)
+// By: RRutherrfordd (Founder) | Flags: /O2 /Ot /Oy /G6 /Gd /GR /EHsc /Zp4
+// ============================================================================
+// bin: pc
+// va: 0x0067C060
+// what: 
+// tool: the portal's starter code (no AI), picked by Claude Opus 5.5
+
+// sub_0067C060 (PC 0x0067C060, 52 bytes)
+// Starter code written from the disassembly. Names and types are guesses; rename and
+// retype them as you work it out. Calls and globals already use their real addresses.
+
+struct Field18
+{
+    void sub_0067BDE0(int);
+};
+
+extern "C" int __cdecl sub_006DC350(void);
+extern "C" void __cdecl sub_006DC360(int);
+
+class Class_0067C060
+{
+public:
+    void sub_0067C060(int a1);
+    char m_pad00[0x10];
+    int m_Field10; // +0x10
+    char m_pad14[0x4];
+    Field18* m_Field18; // +0x18
+};
+
+void Class_0067C060::sub_0067C060(int a1)
+{
+    int t1, t2;
+
+    t1 = m_Field10;
+    t2 = sub_006DC350();
+    sub_006DC360(t1);
+    m_Field18->sub_0067BDE0(a1);
+    sub_006DC360(t2);
+}
+
 // [TODO] 0x0067C0A0 sub_0067C0A0 (109 B)
 // [TODO] 0x0067C110 sub_0067C110 (64 B)
 // [TODO] 0x0067C150 sub_0067C150 (318 B)
@@ -440237,7 +450241,48 @@ void EffectManager::vfunc_08(int a1)
 
 } }
 
-// [TODO] 0x0067CEE0 sub_0067CEE0 (62 B)
+// ============================================================================
+// [VERIFIED] sub_0067CEE0 (0x0067CEE0, 62 B)
+// By: RRutherrfordd (Founder) | Flags: /O2 /Ot /Oy /G6 /Gd /GR /EHsc /Zp4
+// ============================================================================
+// bin: pc
+// va: 0x0067CEE0
+// what: 
+// tool: the portal's starter code (no AI), picked by Claude Opus 5.5
+
+// sub_0067CEE0 (PC 0x0067CEE0, 62 bytes)
+// Starter code written from the disassembly. Names and types are guesses; rename and
+// retype them as you work it out. Calls and globals already use their real addresses.
+
+struct Field18
+{
+    void sub_0067CDE0(int, int, int);
+};
+
+extern "C" int __cdecl sub_006DC350(void);
+extern "C" void __cdecl sub_006DC360(int);
+
+class Class_0067CEE0
+{
+public:
+    void sub_0067CEE0(int a1, int a2, int a3);
+    char m_pad00[0x10];
+    int m_Field10; // +0x10
+    char m_pad14[0x4];
+    Field18* m_Field18; // +0x18
+};
+
+void Class_0067CEE0::sub_0067CEE0(int a1, int a2, int a3)
+{
+    int t1, t2;
+
+    t1 = m_Field10;
+    t2 = sub_006DC350();
+    sub_006DC360(t1);
+    m_Field18->sub_0067CDE0(a1, a2, a3);
+    sub_006DC360(t2);
+}
+
 // ============================================================================
 // [VERIFIED] sub_0067CF20 (0x0067CF20, 63 B)
 // By: RRutherrfordd (Founder) | Flags: /O2 /Ot /Oy /G7 /Gd /GR /EHsc /Zp4
@@ -441474,7 +451519,62 @@ void Class_0067E560::sub_0067E560()
     } while (r_edi);
 }
 
-// [TODO] 0x0067E590 pure3d::View::vfunc_03 (56 B)
+// ============================================================================
+// [VERIFIED] pure3d::View::vfunc_03 (0x0067E590, 56 B)
+// By: RRutherrfordd (Founder) | Flags: /O2 /Ot /Oy /G6 /Gd /GR /EHsc /Zp4
+// ============================================================================
+// bin: pc
+// va: 0x0067E590
+// what: 
+// tool: the portal's starter code (no AI), picked by Claude Opus 5.5
+
+// pure3d::View::vfunc_03 (PC 0x0067E590, 56 bytes)
+// Starter code written from the disassembly. Names and types are guesses; rename and
+// retype them as you work it out. Calls and globals already use their real addresses.
+
+struct Object
+{
+    virtual void vfunc_00();
+    virtual void vfunc_01();
+};
+
+extern "C" char DAT_0073523C[];
+extern "C" char DAT_00769B7C[];
+extern "C" void __cdecl sub_0043CE70(int);
+
+namespace pure3d {
+
+class View
+{
+public:
+    virtual void vfunc_00();
+    virtual void vfunc_01();
+    virtual void vfunc_02();
+    virtual View* vfunc_03(int a1);
+    void sub_0067E560();
+    char m_pad04[0x14];
+    int m_Field18; // +0x18
+};
+
+View* View::vfunc_03(int a1)
+{
+    int t1;
+
+    t1 = m_Field18;
+    *(int*)this = (int)DAT_00769B7C;
+    if (m_Field18) {
+        ((Object*)t1)->vfunc_01();
+    }
+    sub_0067E560();
+    *(int*)this = (int)DAT_0073523C;
+    if (a1 & 1) {
+        sub_0043CE70((int)this);
+    }
+    return this;
+}
+
+}
+
 // [TODO] 0x0067E5D0 sub_0067E5D0 (273 B)
 // ============================================================================
 // [VERIFIED] sub_0067E6F0 (0x0067E6F0, 122 B)
@@ -441747,7 +451847,70 @@ void Class_0067E820::sub_0067E820(bool a1)
 
 // [TODO] 0x0067E850 sub_0067E850 (94 B)
 // [TODO] 0x0067E8B0 sub_0067E8B0 (45 B)
-// [TODO] 0x0067E8E0 sub_0067E8E0 (59 B)
+// ============================================================================
+// [VERIFIED] sub_0067E8E0 (0x0067E8E0, 59 B)
+// By: RRutherrfordd (Founder) | Flags: /O2 /Ot /Oy /G6 /Gd /GR /EHsc /Zp4
+// ============================================================================
+// bin: pc
+// va: 0x0067E8E0
+// what: 
+// tool: the portal's starter code (no AI), picked by Claude Opus 5.5
+
+// sub_0067E8E0 (PC 0x0067E8E0, 59 bytes)
+// Starter code written from the disassembly. Names and types are guesses; rename and
+// retype them as you work it out. Calls and globals already use their real addresses.
+
+struct Object
+{
+    virtual void vfunc_00();
+    virtual void vfunc_01();
+    virtual void vfunc_02();
+    virtual void vfunc_03();
+    virtual void vfunc_04();
+    virtual void vfunc_05();
+    virtual void vfunc_06();
+    virtual void vfunc_07();
+    virtual void vfunc_08();
+    virtual void vfunc_09();
+    virtual void vfunc_10();
+    virtual void vfunc_11();
+    virtual int vfunc_12(int, int);
+};
+
+extern "C" char DAT_00767724[];
+extern "C" char DAT_00769BDC[];
+extern "C" int DAT_0083167C;
+extern "C" void __cdecl sub_006683F0(void);
+
+class Class_0067E8E0
+{
+public:
+    Class_0067E8E0* sub_0067E8E0();
+    int m_Field00; // +0x00
+    char m_pad04[0x8];
+    int m_Field0C; // +0x0C
+    int m_Field10; // +0x10
+    bool m_Field14; // +0x14
+    bool m_Field15; // +0x15
+    unsigned char m_Field16; // +0x16
+};
+
+Class_0067E8E0* Class_0067E8E0::sub_0067E8E0()
+{
+    int t2;
+
+    sub_006683F0();
+    m_Field16 &= 240;
+    m_Field00 = (int)DAT_00769BDC;
+    m_Field10 = 0;
+    m_Field14 = false;
+    m_Field15 = false;
+    t2 = ((Object*)DAT_0083167C)->vfunc_12((int)DAT_00767724, 0);
+    m_Field0C = t2;
+    ((Object*)t2)->vfunc_00();
+    return this;
+}
+
 // ============================================================================
 // [VERIFIED] sub_0067E920 = pure3d::Shader::Shader (0x0067E920, 501 B)
 // By: RRutherrfordd (Founder) | Flags: /O2 /Ot /Oy /G7 /Gd /GR /EHsc /Zp4 | 1 external relocation(s) unchecked
@@ -444282,7 +454445,43 @@ Class_00685FF0* Class_00685FF0::sub_00685FF0(int a1)
 
 // [TODO] 0x00686060 pure3d::DisplayList::vfunc_07 (548 B)
 // [TODO] 0x00686290 pure3d::DisplayList::vfunc_08 (382 B)
-// [TODO] 0x00686410 pure3d::DisplayList::vfunc_09 (49 B)
+// ============================================================================
+// [VERIFIED] pure3d::DisplayList::vfunc_09 (0x00686410, 49 B)
+// By: RRutherrfordd (Founder) | Flags: /O2 /Ot /Oy /G7 /Gd /GR /EHsc /Zp4
+// ============================================================================
+// bin: pc
+// va: 0x00686410
+// what: 
+// tool: Claude Opus 5.5
+// pure3d::DisplayList::vfunc_09 (PC 0x00686410, 49 bytes)
+// Starter code written from the disassembly. Names and types are guesses; rename and
+// retype them as you work it out. Calls and globals already use their real addresses.
+struct Object
+{
+    virtual void vfunc_00(); virtual void vfunc_01(); virtual void vfunc_02(); virtual void vfunc_03();
+    virtual void vfunc_04(); virtual void vfunc_05();
+};
+namespace pure3d {
+class DisplayList
+{
+public:
+    virtual void vfunc_00(); virtual void vfunc_01(); virtual void vfunc_02(); virtual void vfunc_03();
+    virtual void vfunc_04(); virtual void vfunc_05(); virtual void vfunc_06(); virtual void vfunc_07();
+    virtual void vfunc_08(); virtual void vfunc_09();
+    char m_pad04[0x8];
+    unsigned int m_Field0C; // +0x0C
+    char m_pad10[0x8];
+    Object** m_Field18; // +0x18
+};
+void DisplayList::vfunc_09()
+{
+    for (unsigned int i = 0; i < m_Field0C; ++i) {
+        m_Field18[i]->vfunc_04();
+        m_Field18[i]->vfunc_05();
+    }
+}
+}
+
 // [TODO] 0x00686450 sub_00686450 (131 B)
 // [TODO] 0x006864E0 sub_006864E0 (116 B)
 // [TODO] 0x00686560 sub_00686560 (166 B)
@@ -445612,7 +455811,88 @@ void SpriteParticleEmitter::vfunc_10(int a1)
 
 }
 
-// [TODO] 0x00688230 pure3d::SpriteParticleEmitter::vfunc_31 (53 B)
+// ============================================================================
+// [VERIFIED] pure3d::SpriteParticleEmitter::vfunc_31 (0x00688230, 53 B)
+// By: RRutherrfordd (Founder) | Flags: /O2 /Ot /Oy /G7 /Gd /GR /EHsc /Zp4
+// ============================================================================
+// bin: pc
+// va: 0x00688230
+// what: 
+// tool: the portal's starter code (no AI), picked by Claude Opus 5.5
+
+// pure3d::SpriteParticleEmitter::vfunc_31 (PC 0x00688230, 53 bytes)
+// Starter code written from the disassembly. Names and types are guesses; rename and
+// retype them as you work it out. Calls and globals already use their real addresses.
+
+struct Object
+{
+    virtual void vfunc_00();
+    virtual void vfunc_01();
+};
+
+namespace pure3d {
+
+class SpriteParticleEmitter
+{
+public:
+    virtual void vfunc_00();
+    virtual void vfunc_01();
+    virtual void vfunc_02();
+    virtual void vfunc_03();
+    virtual void vfunc_04();
+    virtual void vfunc_05();
+    virtual void vfunc_06();
+    virtual void vfunc_07();
+    virtual void vfunc_08();
+    virtual void vfunc_09();
+    virtual void vfunc_10();
+    virtual void vfunc_11();
+    virtual void vfunc_12();
+    virtual void vfunc_13();
+    virtual void vfunc_14();
+    virtual void vfunc_15();
+    virtual void vfunc_16();
+    virtual void vfunc_17();
+    virtual void vfunc_18();
+    virtual void vfunc_19();
+    virtual void vfunc_20();
+    virtual void vfunc_21();
+    virtual void vfunc_22();
+    virtual void vfunc_23();
+    virtual void vfunc_24();
+    virtual void vfunc_25();
+    virtual void vfunc_26();
+    virtual void vfunc_27();
+    virtual void vfunc_28();
+    virtual void vfunc_29();
+    virtual void vfunc_30();
+    virtual void vfunc_31(int a1);
+    char m_pad04[0x78];
+    int m_Field7C; // +0x7C
+};
+
+void SpriteParticleEmitter::vfunc_31(int a1)
+{
+    int t3;
+
+    if (a1 != m_Field7C) {
+        vfunc_21();
+        if (a1 == m_Field7C) goto L_30;
+        if (a1) {
+            ((Object*)a1)->vfunc_00();
+        }
+        t3 = m_Field7C;
+        if (m_Field7C) {
+            ((Object*)t3)->vfunc_01();
+        }
+        m_Field7C = a1;
+    }
+L_30:
+    ;
+}
+
+}
+
 // ============================================================================
 // [VERIFIED] sub_00688270 (0x00688270, 115 B)
 // By: dnb4ever | Flags: /O2 /Ot /Oy /G7 /Gd /GR /EHsc /Zp4
@@ -449853,7 +460133,72 @@ extern "C" int __fastcall sub_0068D640(char* value, int unused, int value2)
 }
 
 // [TODO] 0x0068D680 sub_0068D680 (199 B)
-// [TODO] 0x0068D750 pure3d::Sprite::vfunc_08 (68 B)
+// ============================================================================
+// [VERIFIED] pure3d::Sprite::vfunc_08 (0x0068D750, 68 B)
+// By: RRutherrfordd (Founder) | Flags: /O2 /Ot /Oy /G7 /Gd /GR /EHsc /Zp4
+// ============================================================================
+// bin: pc
+// va: 0x0068D750
+// what: 
+// tool: the portal's starter code (no AI), picked by Claude Opus 5.5
+
+// pure3d::Sprite::vfunc_08 (PC 0x0068D750, 68 bytes)
+// Starter code written from the disassembly. Names and types are guesses; rename and
+// retype them as you work it out. Calls and globals already use their real addresses.
+
+struct Object
+{
+    virtual void vfunc_00();
+    virtual void vfunc_01();
+    virtual void vfunc_02();
+    virtual void vfunc_03();
+    virtual void vfunc_04();
+    virtual void vfunc_05(int, int);
+};
+
+extern "C" char sub_00584554[];
+
+namespace pure3d {
+
+class Sprite
+{
+public:
+    virtual void vfunc_00();
+    virtual void vfunc_01();
+    virtual void vfunc_02();
+    virtual void vfunc_03();
+    virtual void vfunc_04();
+    virtual void vfunc_05();
+    virtual void vfunc_06();
+    virtual void vfunc_07();
+    virtual void vfunc_08();
+    void sub_0068D680(int);
+    char m_pad04[0x34];
+    int m_Field38; // +0x38
+    char m_pad3C[0x4];
+    int m_Field40; // +0x40
+    int m_Field44; // +0x44
+    char m_pad48[0x51];
+    bool m_Field99; // +0x99
+};
+
+void Sprite::vfunc_08()
+{
+    int r_edi;
+
+    r_edi = 0;
+    if (m_Field38 > 0) {
+        do {
+            ((Object*)*(int*)(m_Field44 + 12))->vfunc_05((int)sub_00584554, *(int*)(*(int*)(m_Field40 + (r_edi * 4)) + 12));
+            m_Field99 = true;
+            sub_0068D680(r_edi);
+            r_edi += 1;
+        } while (r_edi < m_Field38);
+    }
+}
+
+}
+
 // [TODO] 0x0068D7A0 sub_0068D7A0 (225 B)
 // [TODO] 0x0068D890 sub_0068D890 (106 B)
 // [TODO] 0x0068D900 sub_0068D900 (248 B)
@@ -458969,7 +469314,76 @@ void Class_0069E730::sub_0069E730()
 
 // [TODO] 0x0069E760 pure3d::VectorCamera::vfunc_29 (109 B)
 // [TODO] 0x0069E7D0 pure3d::VectorCamera::vfunc_28 (69 B)
-// [TODO] 0x0069E820 pure3d::VectorCamera::vfunc_27 (42 B)
+// ============================================================================
+// [VERIFIED] pure3d::VectorCamera::vfunc_27 (0x0069E820, 42 B)
+// By: RRutherrfordd (Founder) | Flags: /O2 /Ot /Oy /G7 /Gd /GR /EHsc /Zp4
+// ============================================================================
+// bin: pc
+// va: 0x0069E820
+// what: 
+// tool: the portal's starter code (no AI), picked by Claude Opus 5.5
+
+// pure3d::VectorCamera::vfunc_27 (PC 0x0069E820, 42 bytes)
+// Starter code written from the disassembly. Names and types are guesses; rename and
+// retype them as you work it out. Calls and globals already use their real addresses.
+
+struct Field8C
+{
+    void sub_006610F0(int, int);
+};
+
+namespace pure3d {
+
+class VectorCamera
+{
+public:
+    virtual void vfunc_00();
+    virtual void vfunc_01();
+    virtual void vfunc_02();
+    virtual void vfunc_03();
+    virtual void vfunc_04();
+    virtual void vfunc_05();
+    virtual void vfunc_06();
+    virtual void vfunc_07();
+    virtual void vfunc_08();
+    virtual void vfunc_09();
+    virtual void vfunc_10();
+    virtual void vfunc_11();
+    virtual void vfunc_12();
+    virtual void vfunc_13();
+    virtual void vfunc_14();
+    virtual void vfunc_15();
+    virtual void vfunc_16();
+    virtual void vfunc_17();
+    virtual void vfunc_18();
+    virtual void vfunc_19();
+    virtual void vfunc_20();
+    virtual void vfunc_21();
+    virtual void vfunc_22();
+    virtual void vfunc_23();
+    virtual void vfunc_24();
+    virtual void vfunc_25();
+    virtual void vfunc_26();
+    virtual void vfunc_27(int a1, int a2);
+    virtual void vfunc_28();
+    virtual void vfunc_29();
+    virtual void vfunc_30();
+    char m_pad04[0x88];
+    Field8C m_Field8C; // +0x8C
+    char m_pad8D[0x3F];
+    unsigned char m_FieldCC; // +0xCC
+};
+
+void VectorCamera::vfunc_27(int a1, int a2)
+{
+    if (!m_FieldCC) {
+        vfunc_30();
+    }
+    m_Field8C.sub_006610F0(a1, a2);
+}
+
+}
+
 // [TODO] 0x0069E850 sub_0069E850 (140 B)
 // ============================================================================
 // [VERIFIED] sub_0069E8E0 (0x0069E8E0, 34 B)
@@ -459705,11 +470119,2288 @@ int __cdecl sub_0069F8C0(int a1)
 
 // [TODO] 0x0069F8D0 sub_0069F8D0 (116 B)
 // [TODO] 0x0069F950 sub_0069F950 (273 B)
-// [TODO] 0x0069FA70 sub_0069FA70 (97 B)
+// ============================================================================
+// [VERIFIED] sub_0069FA70 (0x0069FA70, 97 B)
+// By: RRutherrfordd (Founder) | Flags: /O2 /Ot /Oy /G7 /Gd /GR /EHsc /Zp4
+// ============================================================================
+// bin: pc
+// va: 0x0069FA70
+// what: 
+// tool: the portal's starter code (no AI), picked by Claude Opus 5.5
+
+// sub_0069FA70 (PC 0x0069FA70, 97 bytes)
+// Starter code written from the disassembly. Names and types are guesses; rename and
+// retype them as you work it out. Calls and globals already use their real addresses.
+
+struct Object
+{
+    virtual void vfunc_00();
+    virtual void vfunc_01();
+    virtual void vfunc_02();
+    virtual void vfunc_03();
+    virtual void vfunc_04();
+    virtual void vfunc_05();
+    virtual void vfunc_06();
+    virtual void vfunc_07();
+    virtual void vfunc_08();
+    virtual void vfunc_09();
+    virtual void vfunc_10();
+    virtual void vfunc_11();
+    virtual void vfunc_12();
+    virtual void vfunc_13();
+    virtual void vfunc_14();
+    virtual void vfunc_15();
+    virtual void vfunc_16();
+    virtual void vfunc_17();
+    virtual void vfunc_18();
+    virtual void vfunc_19();
+    virtual void vfunc_20();
+    virtual void vfunc_21();
+    virtual void vfunc_22();
+    virtual void vfunc_23();
+    virtual void vfunc_24();
+    virtual void vfunc_25();
+    virtual void vfunc_26();
+    virtual void vfunc_27();
+    virtual void vfunc_28();
+    virtual void vfunc_29();
+    virtual void vfunc_30();
+    virtual void vfunc_31();
+    virtual void vfunc_32();
+    virtual void vfunc_33();
+    virtual void vfunc_34();
+    virtual void vfunc_35();
+    virtual void vfunc_36();
+    virtual void vfunc_37();
+    virtual void vfunc_38();
+    virtual void vfunc_39();
+    virtual void vfunc_40();
+    virtual void vfunc_41();
+    virtual void vfunc_42();
+    virtual void vfunc_43();
+    virtual void vfunc_44();
+    virtual void vfunc_45();
+    virtual void vfunc_46();
+    virtual void vfunc_47();
+    virtual void vfunc_48();
+    virtual void vfunc_49();
+    virtual void vfunc_50();
+    virtual void vfunc_51();
+    virtual void vfunc_52();
+    virtual void vfunc_53();
+    virtual void vfunc_54();
+    virtual void vfunc_55();
+    virtual void vfunc_56();
+    virtual void vfunc_57();
+    virtual void vfunc_58();
+    virtual void vfunc_59();
+    virtual void vfunc_60();
+    virtual void vfunc_61();
+    virtual void vfunc_62();
+    virtual void vfunc_63();
+    virtual void vfunc_64();
+    virtual void vfunc_65();
+    virtual void vfunc_66();
+    virtual void vfunc_67();
+    virtual void vfunc_68();
+    virtual void vfunc_69();
+    virtual void vfunc_70();
+    virtual void vfunc_71();
+    virtual void vfunc_72();
+    virtual void vfunc_73();
+    virtual void vfunc_74();
+    virtual void vfunc_75();
+    virtual void vfunc_76();
+    virtual void vfunc_77();
+    virtual void vfunc_78();
+    virtual void vfunc_79();
+    virtual void vfunc_80();
+    virtual void vfunc_81();
+    virtual void vfunc_82();
+    virtual void vfunc_83();
+    virtual void vfunc_84();
+    virtual void vfunc_85();
+    virtual void vfunc_86();
+    virtual void vfunc_87();
+    virtual void vfunc_88();
+    virtual void vfunc_89();
+    virtual void vfunc_90();
+    virtual void vfunc_91();
+    virtual void vfunc_92();
+    virtual void vfunc_93();
+    virtual void vfunc_94();
+    virtual void vfunc_95();
+    virtual void vfunc_96();
+    virtual void vfunc_97();
+    virtual void vfunc_98();
+    virtual void vfunc_99();
+    virtual void vfunc_100();
+    virtual void vfunc_101();
+    virtual void vfunc_102();
+    virtual void vfunc_103();
+    virtual void vfunc_104();
+    virtual void vfunc_105();
+    virtual void __stdcall vfunc_106(int, int);
+};
+
+struct Object2
+{
+    virtual void vfunc_00();
+    virtual void vfunc_01();
+    virtual void vfunc_02();
+    virtual void vfunc_03();
+    virtual void vfunc_04();
+    virtual void vfunc_05();
+    virtual void vfunc_06();
+    virtual void vfunc_07();
+    virtual void vfunc_08();
+    virtual void vfunc_09();
+    virtual void vfunc_10();
+    virtual void vfunc_11();
+    virtual void vfunc_12();
+    virtual void vfunc_13();
+    virtual void vfunc_14();
+    virtual void vfunc_15();
+    virtual void vfunc_16();
+    virtual void vfunc_17();
+    virtual void vfunc_18();
+    virtual void vfunc_19();
+    virtual void vfunc_20();
+    virtual void vfunc_21();
+    virtual void vfunc_22();
+    virtual void vfunc_23();
+    virtual void vfunc_24();
+    virtual void vfunc_25();
+    virtual void vfunc_26();
+    virtual void vfunc_27();
+    virtual void vfunc_28();
+    virtual void vfunc_29();
+    virtual void vfunc_30();
+    virtual void vfunc_31();
+    virtual void vfunc_32();
+    virtual void vfunc_33();
+    virtual void vfunc_34();
+    virtual void vfunc_35();
+    virtual void vfunc_36();
+    virtual void vfunc_37();
+    virtual void vfunc_38();
+    virtual void vfunc_39();
+    virtual void vfunc_40();
+    virtual void vfunc_41();
+    virtual void vfunc_42();
+    virtual void vfunc_43();
+    virtual void vfunc_44();
+    virtual void vfunc_45();
+    virtual void vfunc_46();
+    virtual void vfunc_47();
+    virtual void vfunc_48();
+    virtual void vfunc_49();
+    virtual void vfunc_50();
+    virtual void vfunc_51();
+    virtual void vfunc_52();
+    virtual void vfunc_53();
+    virtual void vfunc_54();
+    virtual void vfunc_55();
+    virtual void vfunc_56();
+    virtual void vfunc_57();
+    virtual void vfunc_58();
+    virtual void vfunc_59();
+    virtual void vfunc_60();
+    virtual void vfunc_61();
+    virtual void vfunc_62();
+    virtual void vfunc_63();
+    virtual void vfunc_64();
+    virtual void vfunc_65();
+    virtual void vfunc_66();
+    virtual void vfunc_67();
+    virtual void vfunc_68();
+    virtual void vfunc_69();
+    virtual void vfunc_70();
+    virtual void vfunc_71();
+    virtual void vfunc_72();
+    virtual void vfunc_73();
+    virtual void vfunc_74();
+    virtual void vfunc_75();
+    virtual void vfunc_76();
+    virtual void vfunc_77();
+    virtual void vfunc_78();
+    virtual void vfunc_79();
+    virtual void vfunc_80();
+    virtual void vfunc_81();
+    virtual void vfunc_82();
+    virtual void vfunc_83();
+    virtual void vfunc_84();
+    virtual void vfunc_85();
+    virtual void vfunc_86();
+    virtual void vfunc_87();
+    virtual void vfunc_88();
+    virtual void vfunc_89();
+    virtual void vfunc_90();
+    virtual void vfunc_91();
+    virtual void vfunc_92();
+    virtual void vfunc_93();
+    virtual void vfunc_94();
+    virtual void vfunc_95();
+    virtual void vfunc_96();
+    virtual void vfunc_97();
+    virtual void vfunc_98();
+    virtual void vfunc_99();
+    virtual void vfunc_100();
+    virtual void vfunc_101();
+    virtual void vfunc_102();
+    virtual void vfunc_103();
+    virtual void vfunc_104();
+    virtual void vfunc_105();
+    virtual int __stdcall vfunc_106(int, int);
+};
+
+extern "C" char DAT_007F4398[];
+extern "C" char DAT_007F4454[];
+extern "C" int DAT_00859C7C;
+
+class Class_0069FA70
+{
+public:
+    int sub_0069FA70();
+    char m_pad00[0x22C];
+    int m_Field22C; // +0x22C
+    int m_Field230; // +0x230
+};
+
+int Class_0069FA70::sub_0069FA70()
+{
+    int r_eax;
+
+    r_eax = DAT_00859C7C;
+    if (r_eax) {
+        if (!m_Field22C) {
+            r_eax = *(int*)(r_eax + 540);
+            r_eax = *(int*)(r_eax + 16);
+            ((Object*)r_eax)->vfunc_106((int)DAT_007F4398, (int)(&m_Field22C));
+            r_eax = DAT_00859C7C;
+        }
+        if (m_Field230) goto L_5F;
+        r_eax = *(int*)(r_eax + 540);
+        r_eax = *(int*)(r_eax + 16);
+        r_eax = ((Object2*)r_eax)->vfunc_106((int)DAT_007F4454, (int)(&m_Field230));
+    }
+L_5F:
+    return r_eax;
+}
+
 // [TODO] 0x0069FAE0 sub_0069FAE0 (933 B)
 // [TODO] 0x0069FE90 sub_0069FE90 (1697 B)
-// [TODO] 0x006A0540 sub_006A0540 (334 B)
-// [TODO] 0x006A0690 sub_006A0690 (521 B)
+// ============================================================================
+// [VERIFIED] sub_006A0540 (0x006A0540, 334 B)
+// By: RRutherrfordd (Founder) | Flags: /O2 /Ot /Oy /G6 /Gd /GR /EHsc /Zp4
+// ============================================================================
+// bin: pc
+// va: 0x006A0540
+// what: 
+// tool: the portal's starter code (no AI), picked by Claude Opus 5.5
+
+// sub_006A0540 (PC 0x006A0540, 334 bytes)
+// Starter code written from the disassembly. Names and types are guesses; rename and
+// retype them as you work it out. Calls and globals already use their real addresses.
+
+struct Object
+{
+    virtual void vfunc_00();
+    virtual void vfunc_01();
+    virtual void vfunc_02();
+    virtual void vfunc_03();
+    virtual void vfunc_04();
+    virtual void vfunc_05();
+    virtual void vfunc_06();
+    virtual void vfunc_07();
+    virtual void vfunc_08();
+    virtual void vfunc_09();
+    virtual void vfunc_10();
+    virtual void vfunc_11();
+    virtual void vfunc_12();
+    virtual void vfunc_13();
+    virtual void vfunc_14();
+    virtual void vfunc_15();
+    virtual void vfunc_16();
+    virtual void vfunc_17();
+    virtual void vfunc_18();
+    virtual void vfunc_19();
+    virtual void vfunc_20();
+    virtual void vfunc_21();
+    virtual void vfunc_22();
+    virtual void vfunc_23();
+    virtual void vfunc_24();
+    virtual void vfunc_25();
+    virtual void vfunc_26();
+    virtual void vfunc_27();
+    virtual void vfunc_28();
+    virtual void vfunc_29();
+    virtual void vfunc_30();
+    virtual void vfunc_31();
+    virtual void vfunc_32();
+    virtual void vfunc_33();
+    virtual void vfunc_34();
+    virtual void vfunc_35();
+    virtual void vfunc_36();
+    virtual void vfunc_37();
+    virtual void vfunc_38();
+    virtual void vfunc_39();
+    virtual void vfunc_40();
+    virtual void vfunc_41();
+    virtual void vfunc_42();
+    virtual void vfunc_43();
+    virtual void vfunc_44();
+    virtual void vfunc_45();
+    virtual void vfunc_46();
+    virtual void vfunc_47();
+    virtual void vfunc_48();
+    virtual void vfunc_49();
+    virtual void vfunc_50();
+    virtual void vfunc_51();
+    virtual void vfunc_52();
+    virtual void vfunc_53();
+    virtual void vfunc_54();
+    virtual void vfunc_55();
+    virtual void vfunc_56();
+    virtual void vfunc_57();
+    virtual void __stdcall vfunc_58(int, int);
+    virtual void vfunc_59();
+    virtual void vfunc_60();
+    virtual void vfunc_61();
+    virtual void vfunc_62();
+    virtual void vfunc_63();
+    virtual void vfunc_64();
+    virtual void vfunc_65();
+    virtual void __stdcall vfunc_66(int, int, int);
+    virtual void vfunc_67();
+    virtual void __stdcall vfunc_68(int, int, int);
+    virtual void vfunc_69();
+    virtual void vfunc_70();
+    virtual void vfunc_71();
+    virtual void vfunc_72();
+    virtual void vfunc_73();
+    virtual void vfunc_74();
+    virtual void vfunc_75();
+    virtual void vfunc_76();
+    virtual void vfunc_77();
+    virtual void vfunc_78();
+    virtual void vfunc_79();
+    virtual void vfunc_80();
+    virtual void vfunc_81();
+    virtual void vfunc_82();
+    virtual void vfunc_83();
+    virtual void vfunc_84();
+    virtual void vfunc_85();
+    virtual void vfunc_86();
+    virtual void vfunc_87();
+    virtual void vfunc_88();
+    virtual void vfunc_89();
+    virtual void vfunc_90();
+    virtual void vfunc_91();
+    virtual void vfunc_92();
+    virtual void __stdcall vfunc_93(int);
+    virtual void vfunc_94();
+    virtual void vfunc_95();
+    virtual void vfunc_96();
+    virtual void vfunc_97();
+    virtual void vfunc_98();
+    virtual void vfunc_99();
+    virtual void vfunc_100();
+    virtual void vfunc_101();
+    virtual void vfunc_102();
+    virtual void vfunc_103();
+    virtual void vfunc_104();
+    virtual void vfunc_105();
+    virtual void vfunc_106();
+    virtual void vfunc_107();
+    virtual void __stdcall vfunc_108(int);
+    virtual void vfunc_109();
+    virtual void vfunc_110();
+    virtual void vfunc_111();
+    virtual void vfunc_112();
+    virtual void vfunc_113();
+    virtual void vfunc_114();
+    virtual void vfunc_115();
+    virtual void vfunc_116();
+    virtual void vfunc_117();
+    virtual void vfunc_118();
+    virtual void vfunc_119();
+    virtual void vfunc_120();
+    virtual void vfunc_121();
+    virtual void vfunc_122();
+    virtual void vfunc_123();
+    virtual void vfunc_124();
+    virtual void vfunc_125();
+    virtual void vfunc_126();
+    virtual void vfunc_127();
+    virtual void vfunc_128();
+    virtual void vfunc_129();
+    virtual void vfunc_130();
+    virtual void vfunc_131();
+    virtual void vfunc_132();
+};
+
+struct Object2
+{
+    virtual void vfunc_00();
+    virtual void vfunc_01();
+    virtual void vfunc_02();
+    virtual void vfunc_03();
+    virtual void vfunc_04();
+    virtual void vfunc_05();
+    virtual void vfunc_06();
+    virtual void vfunc_07();
+    virtual void vfunc_08();
+    virtual void vfunc_09();
+    virtual void vfunc_10();
+    virtual void vfunc_11();
+    virtual void vfunc_12();
+    virtual void vfunc_13();
+    virtual void vfunc_14();
+    virtual void vfunc_15();
+    virtual void vfunc_16();
+    virtual void vfunc_17();
+    virtual void vfunc_18();
+    virtual void vfunc_19();
+    virtual void vfunc_20();
+    virtual void vfunc_21();
+    virtual void vfunc_22();
+    virtual void vfunc_23();
+    virtual void vfunc_24();
+    virtual void vfunc_25();
+    virtual void vfunc_26();
+    virtual void vfunc_27();
+    virtual void vfunc_28();
+    virtual void vfunc_29();
+    virtual void vfunc_30();
+    virtual void vfunc_31();
+    virtual void vfunc_32();
+    virtual void vfunc_33();
+    virtual void vfunc_34();
+    virtual void vfunc_35();
+    virtual void vfunc_36();
+    virtual void vfunc_37();
+    virtual void vfunc_38();
+    virtual void vfunc_39();
+    virtual void vfunc_40();
+    virtual void vfunc_41();
+    virtual void vfunc_42();
+    virtual void vfunc_43();
+    virtual void vfunc_44();
+    virtual void vfunc_45();
+    virtual void vfunc_46();
+    virtual void vfunc_47();
+    virtual void vfunc_48();
+    virtual void vfunc_49();
+    virtual void vfunc_50();
+    virtual void vfunc_51();
+    virtual void vfunc_52();
+    virtual void vfunc_53();
+    virtual void vfunc_54();
+    virtual void vfunc_55();
+    virtual void vfunc_56();
+    virtual void vfunc_57();
+    virtual void __stdcall vfunc_58(int, int);
+    virtual void vfunc_59();
+    virtual void vfunc_60();
+    virtual void vfunc_61();
+    virtual void vfunc_62();
+    virtual void vfunc_63();
+    virtual void vfunc_64();
+    virtual void vfunc_65();
+    virtual void vfunc_66();
+    virtual void vfunc_67();
+    virtual void __stdcall vfunc_68(int, int, int);
+};
+
+struct Object3
+{
+    virtual void vfunc_00();
+    virtual void vfunc_01();
+    virtual void vfunc_02();
+    virtual void vfunc_03();
+    virtual void vfunc_04();
+    virtual void vfunc_05();
+    virtual void vfunc_06();
+    virtual void vfunc_07();
+    virtual void vfunc_08();
+    virtual void vfunc_09();
+    virtual void vfunc_10();
+    virtual void vfunc_11();
+    virtual void vfunc_12();
+    virtual void vfunc_13();
+    virtual void vfunc_14();
+    virtual void vfunc_15();
+    virtual void vfunc_16();
+    virtual void vfunc_17();
+    virtual void vfunc_18();
+    virtual void vfunc_19();
+    virtual void vfunc_20();
+    virtual void vfunc_21();
+    virtual void vfunc_22();
+    virtual void vfunc_23();
+    virtual void vfunc_24();
+    virtual void vfunc_25();
+    virtual void vfunc_26();
+    virtual void vfunc_27();
+    virtual void vfunc_28();
+    virtual void vfunc_29();
+    virtual void vfunc_30();
+    virtual void vfunc_31();
+    virtual void vfunc_32();
+    virtual void vfunc_33();
+    virtual void vfunc_34();
+    virtual void vfunc_35();
+    virtual void vfunc_36();
+    virtual void vfunc_37();
+    virtual void vfunc_38();
+    virtual void vfunc_39();
+    virtual void vfunc_40();
+    virtual void vfunc_41();
+    virtual void vfunc_42();
+    virtual void vfunc_43();
+    virtual void vfunc_44();
+    virtual void vfunc_45();
+    virtual void vfunc_46();
+    virtual void vfunc_47();
+    virtual void vfunc_48();
+    virtual void vfunc_49();
+    virtual void vfunc_50();
+    virtual void vfunc_51();
+    virtual void vfunc_52();
+    virtual void vfunc_53();
+    virtual void vfunc_54();
+    virtual void vfunc_55();
+    virtual void vfunc_56();
+    virtual void vfunc_57();
+    virtual void __stdcall vfunc_58(int, int);
+    virtual void vfunc_59();
+    virtual void vfunc_60();
+    virtual void vfunc_61();
+    virtual void vfunc_62();
+    virtual void vfunc_63();
+    virtual void vfunc_64();
+    virtual void vfunc_65();
+    virtual void vfunc_66();
+    virtual void vfunc_67();
+    virtual void __stdcall vfunc_68(int, int, int);
+};
+
+struct Object4
+{
+    virtual void vfunc_00();
+    virtual void vfunc_01();
+    virtual void vfunc_02();
+    virtual void vfunc_03();
+    virtual void vfunc_04();
+    virtual void vfunc_05();
+    virtual void vfunc_06();
+    virtual void vfunc_07();
+    virtual void vfunc_08();
+    virtual void vfunc_09();
+    virtual void vfunc_10();
+    virtual void vfunc_11();
+    virtual void vfunc_12();
+    virtual void vfunc_13();
+    virtual void vfunc_14();
+    virtual void vfunc_15();
+    virtual void vfunc_16();
+    virtual void vfunc_17();
+    virtual void vfunc_18();
+    virtual void vfunc_19();
+    virtual void vfunc_20();
+    virtual void vfunc_21();
+    virtual void vfunc_22();
+    virtual void vfunc_23();
+    virtual void vfunc_24();
+    virtual void vfunc_25();
+    virtual void vfunc_26();
+    virtual void vfunc_27();
+    virtual void vfunc_28();
+    virtual void vfunc_29();
+    virtual void vfunc_30();
+    virtual void vfunc_31();
+    virtual void vfunc_32();
+    virtual void vfunc_33();
+    virtual void vfunc_34();
+    virtual void vfunc_35();
+    virtual void vfunc_36();
+    virtual void vfunc_37();
+    virtual void vfunc_38();
+    virtual void vfunc_39();
+    virtual void vfunc_40();
+    virtual void vfunc_41();
+    virtual void vfunc_42();
+    virtual void vfunc_43();
+    virtual void vfunc_44();
+    virtual void vfunc_45();
+    virtual void vfunc_46();
+    virtual void vfunc_47();
+    virtual void vfunc_48();
+    virtual void vfunc_49();
+    virtual void vfunc_50();
+    virtual void vfunc_51();
+    virtual void vfunc_52();
+    virtual void vfunc_53();
+    virtual void vfunc_54();
+    virtual void vfunc_55();
+    virtual void vfunc_56();
+    virtual void vfunc_57();
+    virtual void __stdcall vfunc_58(int, int);
+    virtual void vfunc_59();
+    virtual void vfunc_60();
+    virtual void vfunc_61();
+    virtual void vfunc_62();
+    virtual void vfunc_63();
+    virtual void vfunc_64();
+    virtual void vfunc_65();
+    virtual void vfunc_66();
+    virtual void vfunc_67();
+    virtual void __stdcall vfunc_68(int, int, int);
+};
+
+struct Object5
+{
+    virtual void vfunc_00();
+    virtual void vfunc_01();
+    virtual void vfunc_02();
+    virtual void vfunc_03();
+    virtual void vfunc_04();
+    virtual void vfunc_05();
+    virtual void vfunc_06();
+    virtual void vfunc_07();
+    virtual void vfunc_08();
+    virtual void vfunc_09();
+    virtual void vfunc_10();
+    virtual void vfunc_11();
+    virtual void vfunc_12();
+    virtual void vfunc_13();
+    virtual void vfunc_14();
+    virtual void vfunc_15();
+    virtual void vfunc_16();
+    virtual void vfunc_17();
+    virtual void vfunc_18();
+    virtual void vfunc_19();
+    virtual void vfunc_20();
+    virtual void vfunc_21();
+    virtual void vfunc_22();
+    virtual void vfunc_23();
+    virtual void vfunc_24();
+    virtual void vfunc_25();
+    virtual void vfunc_26();
+    virtual void vfunc_27();
+    virtual void vfunc_28();
+    virtual void vfunc_29();
+    virtual void vfunc_30();
+    virtual void vfunc_31();
+    virtual void vfunc_32();
+    virtual void vfunc_33();
+    virtual void vfunc_34();
+    virtual void vfunc_35();
+    virtual void vfunc_36();
+    virtual void vfunc_37();
+    virtual void vfunc_38();
+    virtual void vfunc_39();
+    virtual void vfunc_40();
+    virtual void vfunc_41();
+    virtual void vfunc_42();
+    virtual void vfunc_43();
+    virtual void vfunc_44();
+    virtual void vfunc_45();
+    virtual void vfunc_46();
+    virtual void vfunc_47();
+    virtual void vfunc_48();
+    virtual void vfunc_49();
+    virtual void vfunc_50();
+    virtual void vfunc_51();
+    virtual void vfunc_52();
+    virtual void vfunc_53();
+    virtual void vfunc_54();
+    virtual void vfunc_55();
+    virtual void vfunc_56();
+    virtual void vfunc_57();
+    virtual void vfunc_58();
+    virtual void vfunc_59();
+    virtual void vfunc_60();
+    virtual void vfunc_61();
+    virtual void vfunc_62();
+    virtual void vfunc_63();
+    virtual void vfunc_64();
+    virtual void vfunc_65();
+    virtual void vfunc_66();
+    virtual void vfunc_67();
+    virtual void __stdcall vfunc_68(int, int, int);
+};
+
+struct Object6
+{
+    virtual void vfunc_00();
+    virtual void vfunc_01();
+    virtual void vfunc_02();
+    virtual void vfunc_03();
+    virtual void vfunc_04();
+    virtual void vfunc_05();
+    virtual void vfunc_06();
+    virtual void vfunc_07();
+    virtual void vfunc_08();
+    virtual void vfunc_09();
+    virtual void vfunc_10();
+    virtual void vfunc_11();
+    virtual void vfunc_12();
+    virtual void vfunc_13();
+    virtual void vfunc_14();
+    virtual void vfunc_15();
+    virtual void vfunc_16();
+    virtual void vfunc_17();
+    virtual void vfunc_18();
+    virtual void vfunc_19();
+    virtual void vfunc_20();
+    virtual void vfunc_21();
+    virtual void vfunc_22();
+    virtual void vfunc_23();
+    virtual void vfunc_24();
+    virtual void vfunc_25();
+    virtual void vfunc_26();
+    virtual void vfunc_27();
+    virtual void vfunc_28();
+    virtual void vfunc_29();
+    virtual void vfunc_30();
+    virtual void vfunc_31();
+    virtual void vfunc_32();
+    virtual void vfunc_33();
+    virtual void vfunc_34();
+    virtual void vfunc_35();
+    virtual void vfunc_36();
+    virtual void vfunc_37();
+    virtual void vfunc_38();
+    virtual void vfunc_39();
+    virtual void vfunc_40();
+    virtual void vfunc_41();
+    virtual void vfunc_42();
+    virtual void vfunc_43();
+    virtual void vfunc_44();
+    virtual void vfunc_45();
+    virtual void vfunc_46();
+    virtual void vfunc_47();
+    virtual void vfunc_48();
+    virtual void vfunc_49();
+    virtual void vfunc_50();
+    virtual void vfunc_51();
+    virtual void vfunc_52();
+    virtual void vfunc_53();
+    virtual void vfunc_54();
+    virtual void vfunc_55();
+    virtual void vfunc_56();
+    virtual void vfunc_57();
+    virtual void vfunc_58();
+    virtual void vfunc_59();
+    virtual void vfunc_60();
+    virtual void vfunc_61();
+    virtual void vfunc_62();
+    virtual void vfunc_63();
+    virtual void vfunc_64();
+    virtual void vfunc_65();
+    virtual void vfunc_66();
+    virtual void vfunc_67();
+    virtual void __stdcall vfunc_68(int, int, int);
+};
+
+struct Object7
+{
+    virtual void vfunc_00();
+    virtual void vfunc_01();
+    virtual void vfunc_02();
+    virtual void vfunc_03();
+    virtual void vfunc_04();
+    virtual void vfunc_05();
+    virtual void vfunc_06();
+    virtual void vfunc_07();
+    virtual void vfunc_08();
+    virtual void vfunc_09();
+    virtual void vfunc_10();
+    virtual void vfunc_11();
+    virtual void vfunc_12();
+    virtual void vfunc_13();
+    virtual void vfunc_14();
+    virtual void vfunc_15();
+    virtual void vfunc_16();
+    virtual void vfunc_17();
+    virtual void vfunc_18();
+    virtual void vfunc_19();
+    virtual void vfunc_20();
+    virtual void vfunc_21();
+    virtual void vfunc_22();
+    virtual void vfunc_23();
+    virtual void vfunc_24();
+    virtual void vfunc_25();
+    virtual void vfunc_26();
+    virtual void vfunc_27();
+    virtual void vfunc_28();
+    virtual void vfunc_29();
+    virtual void vfunc_30();
+    virtual void vfunc_31();
+    virtual void vfunc_32();
+    virtual void vfunc_33();
+    virtual void vfunc_34();
+    virtual void vfunc_35();
+    virtual void vfunc_36();
+    virtual void vfunc_37();
+    virtual void vfunc_38();
+    virtual void vfunc_39();
+    virtual void vfunc_40();
+    virtual void vfunc_41();
+    virtual void vfunc_42();
+    virtual void vfunc_43();
+    virtual void vfunc_44();
+    virtual void vfunc_45();
+    virtual void vfunc_46();
+    virtual void vfunc_47();
+    virtual void vfunc_48();
+    virtual void vfunc_49();
+    virtual void vfunc_50();
+    virtual void vfunc_51();
+    virtual void vfunc_52();
+    virtual void vfunc_53();
+    virtual void vfunc_54();
+    virtual void vfunc_55();
+    virtual void vfunc_56();
+    virtual void vfunc_57();
+    virtual void vfunc_58();
+    virtual void vfunc_59();
+    virtual void vfunc_60();
+    virtual void vfunc_61();
+    virtual void vfunc_62();
+    virtual void vfunc_63();
+    virtual void vfunc_64();
+    virtual void vfunc_65();
+    virtual void vfunc_66();
+    virtual void vfunc_67();
+    virtual void __stdcall vfunc_68(int, int, int);
+};
+
+struct Object8
+{
+    virtual void vfunc_00();
+    virtual void vfunc_01();
+    virtual void vfunc_02();
+    virtual void vfunc_03();
+    virtual void vfunc_04();
+    virtual void vfunc_05();
+    virtual void vfunc_06();
+    virtual void vfunc_07();
+    virtual void vfunc_08();
+    virtual void vfunc_09();
+    virtual void vfunc_10();
+    virtual void vfunc_11();
+    virtual void vfunc_12();
+    virtual void vfunc_13();
+    virtual void vfunc_14();
+    virtual void vfunc_15();
+    virtual void vfunc_16();
+    virtual void vfunc_17();
+    virtual void vfunc_18();
+    virtual void vfunc_19();
+    virtual void vfunc_20();
+    virtual void vfunc_21();
+    virtual void vfunc_22();
+    virtual void vfunc_23();
+    virtual void vfunc_24();
+    virtual void vfunc_25();
+    virtual void vfunc_26();
+    virtual void vfunc_27();
+    virtual void vfunc_28();
+    virtual void vfunc_29();
+    virtual void vfunc_30();
+    virtual void vfunc_31();
+    virtual void vfunc_32();
+    virtual void vfunc_33();
+    virtual void vfunc_34();
+    virtual void vfunc_35();
+    virtual void vfunc_36();
+    virtual void vfunc_37();
+    virtual void vfunc_38();
+    virtual void vfunc_39();
+    virtual void vfunc_40();
+    virtual void vfunc_41();
+    virtual void vfunc_42();
+    virtual void vfunc_43();
+    virtual void vfunc_44();
+    virtual void vfunc_45();
+    virtual void vfunc_46();
+    virtual void vfunc_47();
+    virtual void vfunc_48();
+    virtual void vfunc_49();
+    virtual void vfunc_50();
+    virtual void vfunc_51();
+    virtual void vfunc_52();
+    virtual void vfunc_53();
+    virtual void vfunc_54();
+    virtual void vfunc_55();
+    virtual void vfunc_56();
+    virtual void vfunc_57();
+    virtual void vfunc_58();
+    virtual void vfunc_59();
+    virtual void vfunc_60();
+    virtual void vfunc_61();
+    virtual void vfunc_62();
+    virtual void vfunc_63();
+    virtual void vfunc_64();
+    virtual void vfunc_65();
+    virtual void vfunc_66();
+    virtual void vfunc_67();
+    virtual void __stdcall vfunc_68(int, int, int);
+};
+
+struct Object9
+{
+    virtual void vfunc_00();
+    virtual void vfunc_01();
+    virtual void vfunc_02();
+    virtual void vfunc_03();
+    virtual void vfunc_04();
+    virtual void vfunc_05();
+    virtual void vfunc_06();
+    virtual void vfunc_07();
+    virtual void vfunc_08();
+    virtual void vfunc_09();
+    virtual void vfunc_10();
+    virtual void vfunc_11();
+    virtual void vfunc_12();
+    virtual void vfunc_13();
+    virtual void vfunc_14();
+    virtual void vfunc_15();
+    virtual void vfunc_16();
+    virtual void vfunc_17();
+    virtual void vfunc_18();
+    virtual void vfunc_19();
+    virtual void vfunc_20();
+    virtual void vfunc_21();
+    virtual void vfunc_22();
+    virtual void vfunc_23();
+    virtual void vfunc_24();
+    virtual void vfunc_25();
+    virtual void vfunc_26();
+    virtual void vfunc_27();
+    virtual void vfunc_28();
+    virtual void vfunc_29();
+    virtual void vfunc_30();
+    virtual void vfunc_31();
+    virtual void vfunc_32();
+    virtual void vfunc_33();
+    virtual void vfunc_34();
+    virtual void vfunc_35();
+    virtual void vfunc_36();
+    virtual void vfunc_37();
+    virtual void vfunc_38();
+    virtual void vfunc_39();
+    virtual void vfunc_40();
+    virtual void vfunc_41();
+    virtual void vfunc_42();
+    virtual void vfunc_43();
+    virtual void vfunc_44();
+    virtual void vfunc_45();
+    virtual void vfunc_46();
+    virtual void vfunc_47();
+    virtual void vfunc_48();
+    virtual void vfunc_49();
+    virtual void vfunc_50();
+    virtual void vfunc_51();
+    virtual void vfunc_52();
+    virtual void vfunc_53();
+    virtual void vfunc_54();
+    virtual void vfunc_55();
+    virtual void vfunc_56();
+    virtual void vfunc_57();
+    virtual void vfunc_58();
+    virtual void vfunc_59();
+    virtual void vfunc_60();
+    virtual void vfunc_61();
+    virtual void vfunc_62();
+    virtual void vfunc_63();
+    virtual void vfunc_64();
+    virtual void vfunc_65();
+    virtual void vfunc_66();
+    virtual void vfunc_67();
+    virtual void __stdcall vfunc_68(int, int, int);
+};
+
+extern "C" int DAT_00859C7C;
+
+class Class_006A0540
+{
+public:
+    void sub_006A0540();
+    char m_pad00[0x31C];
+    int m_Field31C; // +0x31C
+    char m_pad320[0x8];
+    int m_Field328; // +0x328
+    char m_pad32C[0x8];
+    int m_Field334; // +0x334
+    int m_Field338; // +0x338
+    int m_Field33C; // +0x33C
+    int m_Field340; // +0x340
+    int m_Field344; // +0x344
+    int m_Field348; // +0x348
+    int m_Field34C; // +0x34C
+    int m_Field350; // +0x350
+    int m_Field354; // +0x354
+    char m_pad358[0x4];
+    int m_Field35C; // +0x35C
+    int m_Field360; // +0x360
+    int m_Field364; // +0x364
+    int m_Field368; // +0x368
+};
+
+void Class_006A0540::sub_006A0540()
+{
+    int t1;
+
+    t1 = *(int*)(*(int*)(DAT_00859C7C + 540) + 16);
+    ((Object*)DAT_00859C7C)->vfunc_132();
+    ((Object*)t1)->vfunc_108((int)(&m_Field35C));
+    ((Object*)t1)->vfunc_93((int)(&m_Field360));
+    ((Object*)t1)->vfunc_58(14, (int)(&m_Field31C));
+    ((Object2*)t1)->vfunc_58(28, (int)(&m_Field328));
+    ((Object3*)t1)->vfunc_58(29, (int)(&m_Field334));
+    ((Object4*)t1)->vfunc_58(9, (int)(&m_Field364));
+    ((Object*)t1)->vfunc_68(0, 2, (int)(&m_Field338));
+    ((Object2*)t1)->vfunc_68(0, 6, (int)(&m_Field33C));
+    ((Object3*)t1)->vfunc_68(0, 7, (int)(&m_Field340));
+    ((Object4*)t1)->vfunc_68(0, 10, (int)(&m_Field344));
+    ((Object*)t1)->vfunc_66(0, 26, (int)(&m_Field368));
+    ((Object5*)t1)->vfunc_68(1, 2, (int)(&m_Field348));
+    ((Object6*)t1)->vfunc_68(1, 6, (int)(&m_Field34C));
+    ((Object7*)t1)->vfunc_68(2, 2, (int)(&m_Field350));
+    ((Object8*)t1)->vfunc_68(2, 6, (int)(&m_Field354));
+    ((Object9*)t1)->vfunc_68(2, 7, (int)this + 856);
+}
+
+// ============================================================================
+// [VERIFIED] sub_006A0690 (0x006A0690, 521 B)
+// By: RRutherrfordd (Founder) | Flags: /O2 /Ot /Oy /G7 /Gd /GR /EHsc /Zp4
+// ============================================================================
+// bin: pc
+// va: 0x006A0690
+// what: 
+// tool: the portal's starter code (no AI), picked by Claude Opus 5.5
+
+// sub_006A0690 (PC 0x006A0690, 521 bytes)
+// Starter code written from the disassembly. Names and types are guesses; rename and
+// retype them as you work it out. Calls and globals already use their real addresses.
+
+struct Object
+{
+    virtual void vfunc_00();
+    virtual void vfunc_01();
+    virtual void vfunc_02();
+    virtual void vfunc_03();
+    virtual void vfunc_04();
+    virtual void vfunc_05();
+    virtual void vfunc_06();
+    virtual void vfunc_07();
+    virtual void vfunc_08();
+    virtual void vfunc_09();
+    virtual void vfunc_10();
+    virtual void vfunc_11();
+    virtual void vfunc_12();
+    virtual void vfunc_13();
+    virtual void vfunc_14();
+    virtual void vfunc_15();
+    virtual void vfunc_16();
+    virtual void vfunc_17();
+    virtual void vfunc_18();
+    virtual void vfunc_19();
+    virtual void vfunc_20();
+    virtual void vfunc_21();
+    virtual void vfunc_22();
+    virtual void vfunc_23();
+    virtual void vfunc_24();
+    virtual void vfunc_25();
+    virtual void vfunc_26();
+    virtual void vfunc_27();
+    virtual void vfunc_28();
+    virtual void vfunc_29();
+    virtual void vfunc_30();
+    virtual void vfunc_31();
+    virtual void vfunc_32();
+    virtual void vfunc_33();
+    virtual void vfunc_34();
+    virtual void vfunc_35();
+    virtual void vfunc_36();
+    virtual void vfunc_37();
+    virtual void vfunc_38();
+    virtual void vfunc_39();
+    virtual void vfunc_40();
+    virtual void vfunc_41();
+    virtual void vfunc_42();
+    virtual void vfunc_43();
+    virtual void vfunc_44();
+    virtual void vfunc_45();
+    virtual void vfunc_46();
+    virtual void vfunc_47();
+    virtual void vfunc_48();
+    virtual void vfunc_49();
+    virtual void vfunc_50();
+    virtual void vfunc_51();
+    virtual void vfunc_52();
+    virtual void vfunc_53();
+    virtual void vfunc_54();
+    virtual void vfunc_55();
+    virtual void vfunc_56();
+    virtual void __stdcall vfunc_57(int, int);
+    virtual void vfunc_58();
+    virtual void vfunc_59();
+    virtual void vfunc_60();
+    virtual void vfunc_61();
+    virtual void vfunc_62();
+    virtual void vfunc_63();
+    virtual void vfunc_64();
+    virtual void __stdcall vfunc_65(int, int);
+    virtual void vfunc_66();
+    virtual void __stdcall vfunc_67(int, int, int);
+    virtual void vfunc_68();
+    virtual void __stdcall vfunc_69(int, int, int);
+    virtual void vfunc_70();
+    virtual void vfunc_71();
+    virtual void vfunc_72();
+    virtual void vfunc_73();
+    virtual void vfunc_74();
+    virtual void vfunc_75();
+    virtual void vfunc_76();
+    virtual void vfunc_77();
+    virtual void vfunc_78();
+    virtual void vfunc_79();
+    virtual void vfunc_80();
+    virtual void vfunc_81();
+    virtual void vfunc_82();
+    virtual void vfunc_83();
+    virtual void vfunc_84();
+    virtual void vfunc_85();
+    virtual void vfunc_86();
+    virtual void vfunc_87();
+    virtual void vfunc_88();
+    virtual void vfunc_89();
+    virtual void vfunc_90();
+    virtual void vfunc_91();
+    virtual void __stdcall vfunc_92(int);
+    virtual void vfunc_93();
+    virtual void vfunc_94();
+    virtual void vfunc_95();
+    virtual void vfunc_96();
+    virtual void vfunc_97();
+    virtual void vfunc_98();
+    virtual void vfunc_99();
+    virtual void vfunc_100();
+    virtual void vfunc_101();
+    virtual void vfunc_102();
+    virtual void vfunc_103();
+    virtual void vfunc_104();
+    virtual void vfunc_105();
+    virtual void vfunc_106();
+    virtual void __stdcall vfunc_107(int);
+};
+
+struct Object10
+{
+    virtual void vfunc_00();
+    virtual void vfunc_01();
+    virtual void vfunc_02();
+    virtual void vfunc_03();
+    virtual void vfunc_04();
+    virtual void vfunc_05();
+    virtual void vfunc_06();
+    virtual void vfunc_07();
+    virtual void vfunc_08();
+    virtual void vfunc_09();
+    virtual void vfunc_10();
+    virtual void vfunc_11();
+    virtual void vfunc_12();
+    virtual void vfunc_13();
+    virtual void vfunc_14();
+    virtual void vfunc_15();
+    virtual void vfunc_16();
+    virtual void vfunc_17();
+    virtual void vfunc_18();
+    virtual void vfunc_19();
+    virtual void vfunc_20();
+    virtual void vfunc_21();
+    virtual void vfunc_22();
+    virtual void vfunc_23();
+    virtual void vfunc_24();
+    virtual void vfunc_25();
+    virtual void vfunc_26();
+    virtual void vfunc_27();
+    virtual void vfunc_28();
+    virtual void vfunc_29();
+    virtual void vfunc_30();
+    virtual void vfunc_31();
+    virtual void vfunc_32();
+    virtual void vfunc_33();
+    virtual void vfunc_34();
+    virtual void vfunc_35();
+    virtual void vfunc_36();
+    virtual void vfunc_37();
+    virtual void vfunc_38();
+    virtual void vfunc_39();
+    virtual void vfunc_40();
+    virtual void vfunc_41();
+    virtual void vfunc_42();
+    virtual void vfunc_43();
+    virtual void vfunc_44();
+    virtual void vfunc_45();
+    virtual void vfunc_46();
+    virtual void vfunc_47();
+    virtual void vfunc_48();
+    virtual void vfunc_49();
+    virtual void vfunc_50();
+    virtual void vfunc_51();
+    virtual void vfunc_52();
+    virtual void vfunc_53();
+    virtual void vfunc_54();
+    virtual void vfunc_55();
+    virtual void vfunc_56();
+    virtual void vfunc_57();
+    virtual void vfunc_58();
+    virtual void vfunc_59();
+    virtual void vfunc_60();
+    virtual void vfunc_61();
+    virtual void vfunc_62();
+    virtual void vfunc_63();
+    virtual void vfunc_64();
+    virtual void vfunc_65();
+    virtual void vfunc_66();
+    virtual void vfunc_67();
+    virtual void vfunc_68();
+    virtual void __stdcall vfunc_69(int, int, int);
+};
+
+struct Object11
+{
+    virtual void vfunc_00();
+    virtual void vfunc_01();
+    virtual void vfunc_02();
+    virtual void vfunc_03();
+    virtual void vfunc_04();
+    virtual void vfunc_05();
+    virtual void vfunc_06();
+    virtual void vfunc_07();
+    virtual void vfunc_08();
+    virtual void vfunc_09();
+    virtual void vfunc_10();
+    virtual void vfunc_11();
+    virtual void vfunc_12();
+    virtual void vfunc_13();
+    virtual void vfunc_14();
+    virtual void vfunc_15();
+    virtual void vfunc_16();
+    virtual void vfunc_17();
+    virtual void vfunc_18();
+    virtual void vfunc_19();
+    virtual void vfunc_20();
+    virtual void vfunc_21();
+    virtual void vfunc_22();
+    virtual void vfunc_23();
+    virtual void vfunc_24();
+    virtual void vfunc_25();
+    virtual void vfunc_26();
+    virtual void vfunc_27();
+    virtual void vfunc_28();
+    virtual void vfunc_29();
+    virtual void vfunc_30();
+    virtual void vfunc_31();
+    virtual void vfunc_32();
+    virtual void vfunc_33();
+    virtual void vfunc_34();
+    virtual void vfunc_35();
+    virtual void vfunc_36();
+    virtual void vfunc_37();
+    virtual void vfunc_38();
+    virtual void vfunc_39();
+    virtual void vfunc_40();
+    virtual void vfunc_41();
+    virtual void vfunc_42();
+    virtual void vfunc_43();
+    virtual void vfunc_44();
+    virtual void vfunc_45();
+    virtual void vfunc_46();
+    virtual void vfunc_47();
+    virtual void vfunc_48();
+    virtual void vfunc_49();
+    virtual void vfunc_50();
+    virtual void vfunc_51();
+    virtual void vfunc_52();
+    virtual void vfunc_53();
+    virtual void vfunc_54();
+    virtual void vfunc_55();
+    virtual void vfunc_56();
+    virtual void vfunc_57();
+    virtual void vfunc_58();
+    virtual void vfunc_59();
+    virtual void vfunc_60();
+    virtual void vfunc_61();
+    virtual void vfunc_62();
+    virtual void vfunc_63();
+    virtual void vfunc_64();
+    virtual void vfunc_65();
+    virtual void vfunc_66();
+    virtual void vfunc_67();
+    virtual void vfunc_68();
+    virtual void __stdcall vfunc_69(int, int, int);
+};
+
+struct Object12
+{
+    virtual void vfunc_00();
+    virtual void vfunc_01();
+    virtual void vfunc_02();
+    virtual void vfunc_03();
+    virtual void vfunc_04();
+    virtual void vfunc_05();
+    virtual void vfunc_06();
+    virtual void vfunc_07();
+    virtual void vfunc_08();
+    virtual void vfunc_09();
+    virtual void vfunc_10();
+    virtual void vfunc_11();
+    virtual void vfunc_12();
+    virtual void vfunc_13();
+    virtual void vfunc_14();
+    virtual void vfunc_15();
+    virtual void vfunc_16();
+    virtual void vfunc_17();
+    virtual void vfunc_18();
+    virtual void vfunc_19();
+    virtual void vfunc_20();
+    virtual void vfunc_21();
+    virtual void vfunc_22();
+    virtual void vfunc_23();
+    virtual void vfunc_24();
+    virtual void vfunc_25();
+    virtual void vfunc_26();
+    virtual void vfunc_27();
+    virtual void vfunc_28();
+    virtual void vfunc_29();
+    virtual void vfunc_30();
+    virtual void vfunc_31();
+    virtual void vfunc_32();
+    virtual void vfunc_33();
+    virtual void vfunc_34();
+    virtual void vfunc_35();
+    virtual void vfunc_36();
+    virtual void vfunc_37();
+    virtual void vfunc_38();
+    virtual void vfunc_39();
+    virtual void vfunc_40();
+    virtual void vfunc_41();
+    virtual void vfunc_42();
+    virtual void vfunc_43();
+    virtual void vfunc_44();
+    virtual void vfunc_45();
+    virtual void vfunc_46();
+    virtual void vfunc_47();
+    virtual void vfunc_48();
+    virtual void vfunc_49();
+    virtual void vfunc_50();
+    virtual void vfunc_51();
+    virtual void vfunc_52();
+    virtual void vfunc_53();
+    virtual void vfunc_54();
+    virtual void vfunc_55();
+    virtual void vfunc_56();
+    virtual void vfunc_57();
+    virtual void vfunc_58();
+    virtual void vfunc_59();
+    virtual void vfunc_60();
+    virtual void vfunc_61();
+    virtual void vfunc_62();
+    virtual void vfunc_63();
+    virtual void vfunc_64();
+    virtual void vfunc_65();
+    virtual void vfunc_66();
+    virtual void vfunc_67();
+    virtual void vfunc_68();
+    virtual void __stdcall vfunc_69(int, int, int);
+};
+
+struct Object13
+{
+    virtual void vfunc_00();
+    virtual void vfunc_01();
+    virtual void vfunc_02();
+    virtual void vfunc_03();
+    virtual void vfunc_04();
+    virtual void vfunc_05();
+    virtual void vfunc_06();
+    virtual void vfunc_07();
+    virtual void vfunc_08();
+    virtual void vfunc_09();
+    virtual void vfunc_10();
+    virtual void vfunc_11();
+    virtual void vfunc_12();
+    virtual void vfunc_13();
+    virtual void vfunc_14();
+    virtual void vfunc_15();
+    virtual void vfunc_16();
+    virtual void vfunc_17();
+    virtual void vfunc_18();
+    virtual void vfunc_19();
+    virtual void vfunc_20();
+    virtual void vfunc_21();
+    virtual void vfunc_22();
+    virtual void vfunc_23();
+    virtual void vfunc_24();
+    virtual void vfunc_25();
+    virtual void vfunc_26();
+    virtual void vfunc_27();
+    virtual void vfunc_28();
+    virtual void vfunc_29();
+    virtual void vfunc_30();
+    virtual void vfunc_31();
+    virtual void vfunc_32();
+    virtual void vfunc_33();
+    virtual void vfunc_34();
+    virtual void vfunc_35();
+    virtual void vfunc_36();
+    virtual void vfunc_37();
+    virtual void vfunc_38();
+    virtual void vfunc_39();
+    virtual void vfunc_40();
+    virtual void vfunc_41();
+    virtual void vfunc_42();
+    virtual void vfunc_43();
+    virtual void vfunc_44();
+    virtual void vfunc_45();
+    virtual void vfunc_46();
+    virtual void vfunc_47();
+    virtual void vfunc_48();
+    virtual void vfunc_49();
+    virtual void vfunc_50();
+    virtual void vfunc_51();
+    virtual void vfunc_52();
+    virtual void vfunc_53();
+    virtual void vfunc_54();
+    virtual void vfunc_55();
+    virtual void vfunc_56();
+    virtual void vfunc_57();
+    virtual void vfunc_58();
+    virtual void vfunc_59();
+    virtual void vfunc_60();
+    virtual void vfunc_61();
+    virtual void vfunc_62();
+    virtual void vfunc_63();
+    virtual void vfunc_64();
+    virtual void vfunc_65();
+    virtual void vfunc_66();
+    virtual void vfunc_67();
+    virtual void vfunc_68();
+    virtual void __stdcall vfunc_69(int, int, int);
+};
+
+struct Object14
+{
+    virtual void vfunc_00();
+    virtual void vfunc_01();
+    virtual void vfunc_02();
+    virtual void vfunc_03();
+    virtual void vfunc_04();
+    virtual void vfunc_05();
+    virtual void vfunc_06();
+    virtual void vfunc_07();
+    virtual void vfunc_08();
+    virtual void vfunc_09();
+    virtual void vfunc_10();
+    virtual void vfunc_11();
+    virtual void vfunc_12();
+    virtual void vfunc_13();
+    virtual void vfunc_14();
+    virtual void vfunc_15();
+    virtual void vfunc_16();
+    virtual void vfunc_17();
+    virtual void vfunc_18();
+    virtual void vfunc_19();
+    virtual void vfunc_20();
+    virtual void vfunc_21();
+    virtual void vfunc_22();
+    virtual void vfunc_23();
+    virtual void vfunc_24();
+    virtual void vfunc_25();
+    virtual void vfunc_26();
+    virtual void vfunc_27();
+    virtual void vfunc_28();
+    virtual void vfunc_29();
+    virtual void vfunc_30();
+    virtual void vfunc_31();
+    virtual void vfunc_32();
+    virtual void vfunc_33();
+    virtual void vfunc_34();
+    virtual void vfunc_35();
+    virtual void vfunc_36();
+    virtual void vfunc_37();
+    virtual void vfunc_38();
+    virtual void vfunc_39();
+    virtual void vfunc_40();
+    virtual void vfunc_41();
+    virtual void vfunc_42();
+    virtual void vfunc_43();
+    virtual void vfunc_44();
+    virtual void vfunc_45();
+    virtual void vfunc_46();
+    virtual void vfunc_47();
+    virtual void vfunc_48();
+    virtual void vfunc_49();
+    virtual void vfunc_50();
+    virtual void vfunc_51();
+    virtual void vfunc_52();
+    virtual void vfunc_53();
+    virtual void vfunc_54();
+    virtual void vfunc_55();
+    virtual void vfunc_56();
+    virtual void vfunc_57();
+    virtual void vfunc_58();
+    virtual void vfunc_59();
+    virtual void vfunc_60();
+    virtual void vfunc_61();
+    virtual void vfunc_62();
+    virtual void vfunc_63();
+    virtual void vfunc_64();
+    virtual void vfunc_65();
+    virtual void vfunc_66();
+    virtual void vfunc_67();
+    virtual void vfunc_68();
+    virtual void __stdcall vfunc_69(int, int, int);
+};
+
+struct Object15
+{
+    virtual void vfunc_00();
+    virtual void vfunc_01();
+    virtual void vfunc_02();
+    virtual void vfunc_03();
+    virtual void vfunc_04();
+    virtual void vfunc_05();
+    virtual void vfunc_06();
+    virtual void vfunc_07();
+    virtual void vfunc_08();
+    virtual void vfunc_09();
+    virtual void vfunc_10();
+    virtual void vfunc_11();
+    virtual void vfunc_12();
+    virtual void vfunc_13();
+    virtual void vfunc_14();
+    virtual void vfunc_15();
+    virtual void vfunc_16();
+    virtual void vfunc_17();
+    virtual void vfunc_18();
+    virtual void vfunc_19();
+    virtual void vfunc_20();
+    virtual void vfunc_21();
+    virtual void vfunc_22();
+    virtual void vfunc_23();
+    virtual void vfunc_24();
+    virtual void vfunc_25();
+    virtual void vfunc_26();
+    virtual void vfunc_27();
+    virtual void vfunc_28();
+    virtual void vfunc_29();
+    virtual void vfunc_30();
+    virtual void vfunc_31();
+    virtual void vfunc_32();
+    virtual void vfunc_33();
+    virtual void vfunc_34();
+    virtual void vfunc_35();
+    virtual void vfunc_36();
+    virtual void vfunc_37();
+    virtual void vfunc_38();
+    virtual void vfunc_39();
+    virtual void vfunc_40();
+    virtual void vfunc_41();
+    virtual void vfunc_42();
+    virtual void vfunc_43();
+    virtual void vfunc_44();
+    virtual void vfunc_45();
+    virtual void vfunc_46();
+    virtual void vfunc_47();
+    virtual void vfunc_48();
+    virtual void vfunc_49();
+    virtual void vfunc_50();
+    virtual void vfunc_51();
+    virtual void vfunc_52();
+    virtual void vfunc_53();
+    virtual void vfunc_54();
+    virtual void vfunc_55();
+    virtual void vfunc_56();
+    virtual void vfunc_57();
+    virtual void vfunc_58();
+    virtual void vfunc_59();
+    virtual void vfunc_60();
+    virtual void vfunc_61();
+    virtual void vfunc_62();
+    virtual void vfunc_63();
+    virtual void vfunc_64();
+    virtual void vfunc_65();
+    virtual void vfunc_66();
+    virtual void vfunc_67();
+    virtual void vfunc_68();
+    virtual void __stdcall vfunc_69(int, int, int);
+};
+
+struct Object2
+{
+    virtual void vfunc_00();
+    virtual void vfunc_01();
+    virtual void vfunc_02();
+    virtual void vfunc_03();
+    virtual void vfunc_04();
+    virtual void vfunc_05();
+    virtual void vfunc_06();
+    virtual void vfunc_07();
+    virtual void vfunc_08();
+    virtual void vfunc_09();
+    virtual void vfunc_10();
+    virtual void vfunc_11();
+    virtual void vfunc_12();
+    virtual void vfunc_13();
+    virtual void vfunc_14();
+    virtual void vfunc_15();
+    virtual void vfunc_16();
+    virtual void vfunc_17();
+    virtual void vfunc_18();
+    virtual void vfunc_19();
+    virtual void vfunc_20();
+    virtual void vfunc_21();
+    virtual void vfunc_22();
+    virtual void vfunc_23();
+    virtual void vfunc_24();
+    virtual void vfunc_25();
+    virtual void vfunc_26();
+    virtual void vfunc_27();
+    virtual void vfunc_28();
+    virtual void vfunc_29();
+    virtual void vfunc_30();
+    virtual void vfunc_31();
+    virtual void vfunc_32();
+    virtual void vfunc_33();
+    virtual void vfunc_34();
+    virtual void vfunc_35();
+    virtual void vfunc_36();
+    virtual void vfunc_37();
+    virtual void vfunc_38();
+    virtual void vfunc_39();
+    virtual void vfunc_40();
+    virtual void vfunc_41();
+    virtual void vfunc_42();
+    virtual void vfunc_43();
+    virtual void vfunc_44();
+    virtual void vfunc_45();
+    virtual void vfunc_46();
+    virtual void vfunc_47();
+    virtual void vfunc_48();
+    virtual void vfunc_49();
+    virtual void vfunc_50();
+    virtual void vfunc_51();
+    virtual void vfunc_52();
+    virtual void vfunc_53();
+    virtual void vfunc_54();
+    virtual void vfunc_55();
+    virtual void vfunc_56();
+    virtual void __stdcall vfunc_57(int, int);
+    virtual void vfunc_58();
+    virtual void vfunc_59();
+    virtual void vfunc_60();
+    virtual void vfunc_61();
+    virtual void vfunc_62();
+    virtual void vfunc_63();
+    virtual void vfunc_64();
+    virtual void __stdcall vfunc_65(int, int);
+    virtual void vfunc_66();
+    virtual void __stdcall vfunc_67(int, int, int);
+    virtual void vfunc_68();
+    virtual void __stdcall vfunc_69(int, int, int);
+};
+
+struct Object3
+{
+    virtual void vfunc_00();
+    virtual void vfunc_01();
+    virtual void vfunc_02();
+    virtual void vfunc_03();
+    virtual void vfunc_04();
+    virtual void vfunc_05();
+    virtual void vfunc_06();
+    virtual void vfunc_07();
+    virtual void vfunc_08();
+    virtual void vfunc_09();
+    virtual void vfunc_10();
+    virtual void vfunc_11();
+    virtual void vfunc_12();
+    virtual void vfunc_13();
+    virtual void vfunc_14();
+    virtual void vfunc_15();
+    virtual void vfunc_16();
+    virtual void vfunc_17();
+    virtual void vfunc_18();
+    virtual void vfunc_19();
+    virtual void vfunc_20();
+    virtual void vfunc_21();
+    virtual void vfunc_22();
+    virtual void vfunc_23();
+    virtual void vfunc_24();
+    virtual void vfunc_25();
+    virtual void vfunc_26();
+    virtual void vfunc_27();
+    virtual void vfunc_28();
+    virtual void vfunc_29();
+    virtual void vfunc_30();
+    virtual void vfunc_31();
+    virtual void vfunc_32();
+    virtual void vfunc_33();
+    virtual void vfunc_34();
+    virtual void vfunc_35();
+    virtual void vfunc_36();
+    virtual void vfunc_37();
+    virtual void vfunc_38();
+    virtual void vfunc_39();
+    virtual void vfunc_40();
+    virtual void vfunc_41();
+    virtual void vfunc_42();
+    virtual void vfunc_43();
+    virtual void vfunc_44();
+    virtual void vfunc_45();
+    virtual void vfunc_46();
+    virtual void vfunc_47();
+    virtual void vfunc_48();
+    virtual void vfunc_49();
+    virtual void vfunc_50();
+    virtual void vfunc_51();
+    virtual void vfunc_52();
+    virtual void vfunc_53();
+    virtual void vfunc_54();
+    virtual void vfunc_55();
+    virtual void vfunc_56();
+    virtual void __stdcall vfunc_57(int, int);
+    virtual void vfunc_58();
+    virtual void vfunc_59();
+    virtual void vfunc_60();
+    virtual void vfunc_61();
+    virtual void vfunc_62();
+    virtual void vfunc_63();
+    virtual void vfunc_64();
+    virtual void __stdcall vfunc_65(int, int);
+    virtual void vfunc_66();
+    virtual void vfunc_67();
+    virtual void vfunc_68();
+    virtual void __stdcall vfunc_69(int, int, int);
+};
+
+struct Object4
+{
+    virtual void vfunc_00();
+    virtual void vfunc_01();
+    virtual void vfunc_02();
+    virtual void vfunc_03();
+    virtual void vfunc_04();
+    virtual void vfunc_05();
+    virtual void vfunc_06();
+    virtual void vfunc_07();
+    virtual void vfunc_08();
+    virtual void vfunc_09();
+    virtual void vfunc_10();
+    virtual void vfunc_11();
+    virtual void vfunc_12();
+    virtual void vfunc_13();
+    virtual void vfunc_14();
+    virtual void vfunc_15();
+    virtual void vfunc_16();
+    virtual void vfunc_17();
+    virtual void vfunc_18();
+    virtual void vfunc_19();
+    virtual void vfunc_20();
+    virtual void vfunc_21();
+    virtual void vfunc_22();
+    virtual void vfunc_23();
+    virtual void vfunc_24();
+    virtual void vfunc_25();
+    virtual void vfunc_26();
+    virtual void vfunc_27();
+    virtual void vfunc_28();
+    virtual void vfunc_29();
+    virtual void vfunc_30();
+    virtual void vfunc_31();
+    virtual void vfunc_32();
+    virtual void vfunc_33();
+    virtual void vfunc_34();
+    virtual void vfunc_35();
+    virtual void vfunc_36();
+    virtual void vfunc_37();
+    virtual void vfunc_38();
+    virtual void vfunc_39();
+    virtual void vfunc_40();
+    virtual void vfunc_41();
+    virtual void vfunc_42();
+    virtual void vfunc_43();
+    virtual void vfunc_44();
+    virtual void vfunc_45();
+    virtual void vfunc_46();
+    virtual void vfunc_47();
+    virtual void vfunc_48();
+    virtual void vfunc_49();
+    virtual void vfunc_50();
+    virtual void vfunc_51();
+    virtual void vfunc_52();
+    virtual void vfunc_53();
+    virtual void vfunc_54();
+    virtual void vfunc_55();
+    virtual void vfunc_56();
+    virtual void __stdcall vfunc_57(int, int);
+    virtual void vfunc_58();
+    virtual void vfunc_59();
+    virtual void vfunc_60();
+    virtual void vfunc_61();
+    virtual void vfunc_62();
+    virtual void vfunc_63();
+    virtual void vfunc_64();
+    virtual void __stdcall vfunc_65(int, int);
+    virtual void vfunc_66();
+    virtual void vfunc_67();
+    virtual void vfunc_68();
+    virtual void __stdcall vfunc_69(int, int, int);
+};
+
+struct Object5
+{
+    virtual void vfunc_00();
+    virtual void vfunc_01();
+    virtual void vfunc_02();
+    virtual void vfunc_03();
+    virtual void vfunc_04();
+    virtual void vfunc_05();
+    virtual void vfunc_06();
+    virtual void vfunc_07();
+    virtual void vfunc_08();
+    virtual void vfunc_09();
+    virtual void vfunc_10();
+    virtual void vfunc_11();
+    virtual void vfunc_12();
+    virtual void vfunc_13();
+    virtual void vfunc_14();
+    virtual void vfunc_15();
+    virtual void vfunc_16();
+    virtual void vfunc_17();
+    virtual void vfunc_18();
+    virtual void vfunc_19();
+    virtual void vfunc_20();
+    virtual void vfunc_21();
+    virtual void vfunc_22();
+    virtual void vfunc_23();
+    virtual void vfunc_24();
+    virtual void vfunc_25();
+    virtual void vfunc_26();
+    virtual void vfunc_27();
+    virtual void vfunc_28();
+    virtual void vfunc_29();
+    virtual void vfunc_30();
+    virtual void vfunc_31();
+    virtual void vfunc_32();
+    virtual void vfunc_33();
+    virtual void vfunc_34();
+    virtual void vfunc_35();
+    virtual void vfunc_36();
+    virtual void vfunc_37();
+    virtual void vfunc_38();
+    virtual void vfunc_39();
+    virtual void vfunc_40();
+    virtual void vfunc_41();
+    virtual void vfunc_42();
+    virtual void vfunc_43();
+    virtual void vfunc_44();
+    virtual void vfunc_45();
+    virtual void vfunc_46();
+    virtual void vfunc_47();
+    virtual void vfunc_48();
+    virtual void vfunc_49();
+    virtual void vfunc_50();
+    virtual void vfunc_51();
+    virtual void vfunc_52();
+    virtual void vfunc_53();
+    virtual void vfunc_54();
+    virtual void vfunc_55();
+    virtual void vfunc_56();
+    virtual void vfunc_57();
+    virtual void vfunc_58();
+    virtual void vfunc_59();
+    virtual void vfunc_60();
+    virtual void vfunc_61();
+    virtual void vfunc_62();
+    virtual void vfunc_63();
+    virtual void vfunc_64();
+    virtual void vfunc_65();
+    virtual void vfunc_66();
+    virtual void vfunc_67();
+    virtual void vfunc_68();
+    virtual void __stdcall vfunc_69(int, int, int);
+};
+
+struct Object6
+{
+    virtual void vfunc_00();
+    virtual void vfunc_01();
+    virtual void vfunc_02();
+    virtual void vfunc_03();
+    virtual void vfunc_04();
+    virtual void vfunc_05();
+    virtual void vfunc_06();
+    virtual void vfunc_07();
+    virtual void vfunc_08();
+    virtual void vfunc_09();
+    virtual void vfunc_10();
+    virtual void vfunc_11();
+    virtual void vfunc_12();
+    virtual void vfunc_13();
+    virtual void vfunc_14();
+    virtual void vfunc_15();
+    virtual void vfunc_16();
+    virtual void vfunc_17();
+    virtual void vfunc_18();
+    virtual void vfunc_19();
+    virtual void vfunc_20();
+    virtual void vfunc_21();
+    virtual void vfunc_22();
+    virtual void vfunc_23();
+    virtual void vfunc_24();
+    virtual void vfunc_25();
+    virtual void vfunc_26();
+    virtual void vfunc_27();
+    virtual void vfunc_28();
+    virtual void vfunc_29();
+    virtual void vfunc_30();
+    virtual void vfunc_31();
+    virtual void vfunc_32();
+    virtual void vfunc_33();
+    virtual void vfunc_34();
+    virtual void vfunc_35();
+    virtual void vfunc_36();
+    virtual void vfunc_37();
+    virtual void vfunc_38();
+    virtual void vfunc_39();
+    virtual void vfunc_40();
+    virtual void vfunc_41();
+    virtual void vfunc_42();
+    virtual void vfunc_43();
+    virtual void vfunc_44();
+    virtual void vfunc_45();
+    virtual void vfunc_46();
+    virtual void vfunc_47();
+    virtual void vfunc_48();
+    virtual void vfunc_49();
+    virtual void vfunc_50();
+    virtual void vfunc_51();
+    virtual void vfunc_52();
+    virtual void vfunc_53();
+    virtual void vfunc_54();
+    virtual void vfunc_55();
+    virtual void vfunc_56();
+    virtual void vfunc_57();
+    virtual void vfunc_58();
+    virtual void vfunc_59();
+    virtual void vfunc_60();
+    virtual void vfunc_61();
+    virtual void vfunc_62();
+    virtual void vfunc_63();
+    virtual void vfunc_64();
+    virtual void vfunc_65();
+    virtual void vfunc_66();
+    virtual void vfunc_67();
+    virtual void vfunc_68();
+    virtual void __stdcall vfunc_69(int, int, int);
+};
+
+struct Object7
+{
+    virtual void vfunc_00();
+    virtual void vfunc_01();
+    virtual void vfunc_02();
+    virtual void vfunc_03();
+    virtual void vfunc_04();
+    virtual void vfunc_05();
+    virtual void vfunc_06();
+    virtual void vfunc_07();
+    virtual void vfunc_08();
+    virtual void vfunc_09();
+    virtual void vfunc_10();
+    virtual void vfunc_11();
+    virtual void vfunc_12();
+    virtual void vfunc_13();
+    virtual void vfunc_14();
+    virtual void vfunc_15();
+    virtual void vfunc_16();
+    virtual void vfunc_17();
+    virtual void vfunc_18();
+    virtual void vfunc_19();
+    virtual void vfunc_20();
+    virtual void vfunc_21();
+    virtual void vfunc_22();
+    virtual void vfunc_23();
+    virtual void vfunc_24();
+    virtual void vfunc_25();
+    virtual void vfunc_26();
+    virtual void vfunc_27();
+    virtual void vfunc_28();
+    virtual void vfunc_29();
+    virtual void vfunc_30();
+    virtual void vfunc_31();
+    virtual void vfunc_32();
+    virtual void vfunc_33();
+    virtual void vfunc_34();
+    virtual void vfunc_35();
+    virtual void vfunc_36();
+    virtual void vfunc_37();
+    virtual void vfunc_38();
+    virtual void vfunc_39();
+    virtual void vfunc_40();
+    virtual void vfunc_41();
+    virtual void vfunc_42();
+    virtual void vfunc_43();
+    virtual void vfunc_44();
+    virtual void vfunc_45();
+    virtual void vfunc_46();
+    virtual void vfunc_47();
+    virtual void vfunc_48();
+    virtual void vfunc_49();
+    virtual void vfunc_50();
+    virtual void vfunc_51();
+    virtual void vfunc_52();
+    virtual void vfunc_53();
+    virtual void vfunc_54();
+    virtual void vfunc_55();
+    virtual void vfunc_56();
+    virtual void vfunc_57();
+    virtual void vfunc_58();
+    virtual void vfunc_59();
+    virtual void vfunc_60();
+    virtual void vfunc_61();
+    virtual void vfunc_62();
+    virtual void vfunc_63();
+    virtual void vfunc_64();
+    virtual void vfunc_65();
+    virtual void vfunc_66();
+    virtual void vfunc_67();
+    virtual void vfunc_68();
+    virtual void __stdcall vfunc_69(int, int, int);
+};
+
+struct Object8
+{
+    virtual void vfunc_00();
+    virtual void vfunc_01();
+    virtual void vfunc_02();
+    virtual void vfunc_03();
+    virtual void vfunc_04();
+    virtual void vfunc_05();
+    virtual void vfunc_06();
+    virtual void vfunc_07();
+    virtual void vfunc_08();
+    virtual void vfunc_09();
+    virtual void vfunc_10();
+    virtual void vfunc_11();
+    virtual void vfunc_12();
+    virtual void vfunc_13();
+    virtual void vfunc_14();
+    virtual void vfunc_15();
+    virtual void vfunc_16();
+    virtual void vfunc_17();
+    virtual void vfunc_18();
+    virtual void vfunc_19();
+    virtual void vfunc_20();
+    virtual void vfunc_21();
+    virtual void vfunc_22();
+    virtual void vfunc_23();
+    virtual void vfunc_24();
+    virtual void vfunc_25();
+    virtual void vfunc_26();
+    virtual void vfunc_27();
+    virtual void vfunc_28();
+    virtual void vfunc_29();
+    virtual void vfunc_30();
+    virtual void vfunc_31();
+    virtual void vfunc_32();
+    virtual void vfunc_33();
+    virtual void vfunc_34();
+    virtual void vfunc_35();
+    virtual void vfunc_36();
+    virtual void vfunc_37();
+    virtual void vfunc_38();
+    virtual void vfunc_39();
+    virtual void vfunc_40();
+    virtual void vfunc_41();
+    virtual void vfunc_42();
+    virtual void vfunc_43();
+    virtual void vfunc_44();
+    virtual void vfunc_45();
+    virtual void vfunc_46();
+    virtual void vfunc_47();
+    virtual void vfunc_48();
+    virtual void vfunc_49();
+    virtual void vfunc_50();
+    virtual void vfunc_51();
+    virtual void vfunc_52();
+    virtual void vfunc_53();
+    virtual void vfunc_54();
+    virtual void vfunc_55();
+    virtual void vfunc_56();
+    virtual void vfunc_57();
+    virtual void vfunc_58();
+    virtual void vfunc_59();
+    virtual void vfunc_60();
+    virtual void vfunc_61();
+    virtual void vfunc_62();
+    virtual void vfunc_63();
+    virtual void vfunc_64();
+    virtual void vfunc_65();
+    virtual void vfunc_66();
+    virtual void vfunc_67();
+    virtual void vfunc_68();
+    virtual void __stdcall vfunc_69(int, int, int);
+};
+
+struct Object9
+{
+    virtual void vfunc_00();
+    virtual void vfunc_01();
+    virtual void vfunc_02();
+    virtual void vfunc_03();
+    virtual void vfunc_04();
+    virtual void vfunc_05();
+    virtual void vfunc_06();
+    virtual void vfunc_07();
+    virtual void vfunc_08();
+    virtual void vfunc_09();
+    virtual void vfunc_10();
+    virtual void vfunc_11();
+    virtual void vfunc_12();
+    virtual void vfunc_13();
+    virtual void vfunc_14();
+    virtual void vfunc_15();
+    virtual void vfunc_16();
+    virtual void vfunc_17();
+    virtual void vfunc_18();
+    virtual void vfunc_19();
+    virtual void vfunc_20();
+    virtual void vfunc_21();
+    virtual void vfunc_22();
+    virtual void vfunc_23();
+    virtual void vfunc_24();
+    virtual void vfunc_25();
+    virtual void vfunc_26();
+    virtual void vfunc_27();
+    virtual void vfunc_28();
+    virtual void vfunc_29();
+    virtual void vfunc_30();
+    virtual void vfunc_31();
+    virtual void vfunc_32();
+    virtual void vfunc_33();
+    virtual void vfunc_34();
+    virtual void vfunc_35();
+    virtual void vfunc_36();
+    virtual void vfunc_37();
+    virtual void vfunc_38();
+    virtual void vfunc_39();
+    virtual void vfunc_40();
+    virtual void vfunc_41();
+    virtual void vfunc_42();
+    virtual void vfunc_43();
+    virtual void vfunc_44();
+    virtual void vfunc_45();
+    virtual void vfunc_46();
+    virtual void vfunc_47();
+    virtual void vfunc_48();
+    virtual void vfunc_49();
+    virtual void vfunc_50();
+    virtual void vfunc_51();
+    virtual void vfunc_52();
+    virtual void vfunc_53();
+    virtual void vfunc_54();
+    virtual void vfunc_55();
+    virtual void vfunc_56();
+    virtual void vfunc_57();
+    virtual void vfunc_58();
+    virtual void vfunc_59();
+    virtual void vfunc_60();
+    virtual void vfunc_61();
+    virtual void vfunc_62();
+    virtual void vfunc_63();
+    virtual void vfunc_64();
+    virtual void vfunc_65();
+    virtual void vfunc_66();
+    virtual void vfunc_67();
+    virtual void vfunc_68();
+    virtual void __stdcall vfunc_69(int, int, int);
+};
+
+extern "C" int DAT_00859C7C;
+
+class Class_006A0690
+{
+public:
+    void sub_006A0690();
+    char m_pad00[0x218];
+    int m_Field218; // +0x218
+    char m_pad21C[0x100];
+    int m_Field31C; // +0x31C
+    char m_pad320[0x8];
+    int m_Field328; // +0x328
+    char m_pad32C[0x8];
+    int m_Field334; // +0x334
+    int m_Field338; // +0x338
+    int m_Field33C; // +0x33C
+    int m_Field340; // +0x340
+    int m_Field344; // +0x344
+    int m_Field348; // +0x348
+    int m_Field34C; // +0x34C
+    int m_Field350; // +0x350
+    int m_Field354; // +0x354
+    int m_Field358; // +0x358
+    int m_Field35C; // +0x35C
+    int m_Field360; // +0x360
+    int m_Field364; // +0x364
+    int m_Field368; // +0x368
+};
+
+void Class_006A0690::sub_006A0690()
+{
+    int r_esi;
+
+    r_esi = *(int*)(*(int*)(DAT_00859C7C + 540) + 16);
+    ((Object*)r_esi)->vfunc_92(m_Field360);
+    ((Object*)r_esi)->vfunc_107(m_Field35C);
+    ((Object*)r_esi)->vfunc_57(14, m_Field31C);
+    ((Object2*)r_esi)->vfunc_57(28, m_Field328);
+    ((Object*)r_esi)->vfunc_67(0, 24, 0);
+    ((Object3*)r_esi)->vfunc_57(29, m_Field334);
+    ((Object4*)r_esi)->vfunc_57(9, m_Field364);
+    ((Object*)r_esi)->vfunc_69(0, 2, m_Field338);
+    ((Object2*)r_esi)->vfunc_69(0, 1, m_Field338);
+    ((Object3*)r_esi)->vfunc_69(0, 10, m_Field344);
+    ((Object4*)r_esi)->vfunc_69(0, 6, m_Field33C);
+    ((Object5*)r_esi)->vfunc_69(0, 5, m_Field33C);
+    ((Object6*)r_esi)->vfunc_69(0, 7, m_Field340);
+    ((Object2*)r_esi)->vfunc_67(0, 26, m_Field368);
+    ((Object7*)r_esi)->vfunc_69(1, 2, m_Field348);
+    ((Object8*)r_esi)->vfunc_69(1, 1, m_Field348);
+    ((Object9*)r_esi)->vfunc_69(1, 6, m_Field34C);
+    ((Object10*)r_esi)->vfunc_69(1, 5, m_Field34C);
+    if (m_Field218) {
+        ((Object11*)r_esi)->vfunc_69(2, 2, m_Field350);
+        ((Object12*)r_esi)->vfunc_69(2, 1, m_Field350);
+        ((Object13*)r_esi)->vfunc_69(2, 6, m_Field354);
+        ((Object14*)r_esi)->vfunc_69(2, 5, m_Field354);
+        ((Object15*)r_esi)->vfunc_69(2, 7, m_Field358);
+    }
+    ((Object*)r_esi)->vfunc_65(0, 0);
+    ((Object2*)r_esi)->vfunc_65(1, 0);
+    ((Object3*)r_esi)->vfunc_65(2, 0);
+    ((Object4*)r_esi)->vfunc_65(3, 0);
+}
+
 // ============================================================================
 // [VERIFIED] pure3d::win32OceanRenderer::vfunc_01 (0x006A08A0, 61 B)
 // By: dnb4ever | Flags: /O2 /Ot /Oy /G7 /Gd /GR /EHsc /Zp4
@@ -460986,7 +473677,63 @@ VertexAnimController* VertexAnimController::vfunc_03(int flags)
 
 }
 
-// [TODO] 0x006A1870 pure3d::VertexAnimController::vfunc_07 (64 B)
+// ============================================================================
+// [VERIFIED] pure3d::VertexAnimController::vfunc_07 (0x006A1870, 64 B)
+// By: RRutherrfordd (Founder) | Flags: /O2 /Ot /Oy /G6 /Gd /GR /EHsc /Zp4
+// ============================================================================
+// bin: pc
+// va: 0x006A1870
+// what: 
+// tool: the portal's starter code (no AI), picked by Claude Opus 5.5
+
+// pure3d::VertexAnimController::vfunc_07 (PC 0x006A1870, 64 bytes)
+// Starter code written from the disassembly. Names and types are guesses; rename and
+// retype them as you work it out. Calls and globals already use their real addresses.
+
+struct Object
+{
+    virtual void vfunc_00();
+    virtual void vfunc_01();
+};
+
+extern "C" char DAT_007B9190[];
+extern "C" char DAT_007C0360[];
+extern "C" int __cdecl sub_007027CC(int, int, int, int, int);
+
+namespace pure3d {
+
+class VertexAnimController
+{
+public:
+    virtual void vfunc_00();
+    virtual void vfunc_01();
+    virtual void vfunc_02();
+    virtual void vfunc_03();
+    virtual void vfunc_04();
+    virtual void vfunc_05();
+    virtual void vfunc_06();
+    virtual void vfunc_07(int a1);
+    char m_pad04[0x30];
+    int m_Field34; // +0x34
+};
+
+void VertexAnimController::vfunc_07(int a1)
+{
+    int r_esi, t3;
+
+    r_esi = *(int*)(sub_007027CC(a1, 0, (int)DAT_007B9190, (int)DAT_007C0360, 0) + 96);
+    if (r_esi) {
+        ((Object*)r_esi)->vfunc_00();
+    }
+    t3 = m_Field34;
+    if (m_Field34) {
+        ((Object*)t3)->vfunc_01();
+    }
+    m_Field34 = r_esi;
+}
+
+}
+
 // ============================================================================
 // [VERIFIED] pure3d::CompDrawVisibilityAnimationController::vfunc_28 (0x006A18B0, 36 B)
 // By: dnb4ever | Flags: /O2 /Ot /Oy /G7 /Gd /GR /EHsc /Zp4
@@ -465953,7 +478700,67 @@ HDRConverter* HDRConverter::vfunc_00(int a1)
 }
 
 // [TODO] 0x006A9430 pure3d::HDRConverter::vfunc_01 (306 B)
-// [TODO] 0x006A9570 pure3d::HDRHandler::vfunc_16 (58 B)
+// ============================================================================
+// [VERIFIED] pure3d::HDRHandler::vfunc_16 (0x006A9570, 58 B)
+// By: RRutherrfordd (Founder) | Flags: /O2 /Ot /Oy /G7 /Gd /GR /EHsc /Zp4
+// ============================================================================
+// bin: pc
+// va: 0x006A9570
+// what: 
+// tool: the portal's starter code (no AI), picked by Claude Opus 5.5
+
+// pure3d::HDRHandler::vfunc_16 (PC 0x006A9570, 58 bytes)
+// Starter code written from the disassembly. Names and types are guesses; rename and
+// retype them as you work it out. Calls and globals already use their real addresses.
+
+struct Object
+{
+    void sub_006A95B0();
+};
+
+extern "C" char DAT_0076C4AC[];
+extern "C" int DAT_00859CCC;
+extern "C" unsigned char DAT_00859CD0;
+extern "C" char sub_0072E970[];
+extern "C" void __cdecl sub_0070276E(int);
+
+namespace pure3d {
+
+class HDRHandler
+{
+public:
+    virtual void vfunc_00();
+    virtual void vfunc_01();
+    virtual void vfunc_02();
+    virtual void vfunc_03();
+    virtual void vfunc_04();
+    virtual void vfunc_05();
+    virtual void vfunc_06();
+    virtual void vfunc_07();
+    virtual void vfunc_08();
+    virtual void vfunc_09();
+    virtual void vfunc_10();
+    virtual void vfunc_11();
+    virtual void vfunc_12();
+    virtual void vfunc_13();
+    virtual void vfunc_14();
+    virtual void vfunc_15();
+    virtual void* vfunc_16();
+};
+
+void* HDRHandler::vfunc_16()
+{
+    if (!(DAT_00859CD0 & 1)) {
+        *(int*)&DAT_00859CD0 |= 1;
+        ((Object*)(int)&DAT_00859CCC)->sub_006A95B0();
+        DAT_00859CCC = (int)DAT_0076C4AC;
+        sub_0070276E((int)sub_0072E970);
+    }
+    return &DAT_00859CCC;
+}
+
+}
+
 // ============================================================================
 // [VERIFIED] sub_006A95B0 = pure3d::ImageConverter::ImageConverter (0x006A95B0, 9 B)
 // By: RRutherrfordd (Founder) | Flags: /O2 /Ot /Oy /G6 /Gd /GR /EHsc /Zp4
@@ -466695,7 +479502,60 @@ int ParticlePointGenerator::vfunc_11()
 
 }
 
-// [TODO] 0x006AB860 sub_006AB860 (145 B)
+// ============================================================================
+// [VERIFIED] sub_006AB860 = pure3d::ParticlePlaneGenerator::GeneratorBlendState::GeneratorBlendState (0x006AB860, 145 B)
+// By: RRutherrfordd (Founder) | Flags: /O2 /Ot /Oy /G6 /Gd /GR /EHsc /Zp4
+// ============================================================================
+// bin: pc
+// va: 0x006AB860
+// what: 
+// tool: the portal's starter code (no AI), picked by Claude Opus 5.5
+
+// sub_006AB860 (PC 0x006AB860, 145 bytes)
+// Starter code written from the disassembly. Names and types are guesses; rename and
+// retype them as you work it out. Calls and globals already use their real addresses.
+
+struct Object
+{
+    int sub_0066DF20(int, int);
+};
+
+extern "C" char DAT_0076C78C[];
+extern "C" char sub_00544457[];
+extern "C" char sub_00544748[];
+
+class Class_006AB860
+{
+public:
+    Class_006AB860* sub_006AB860(int a1);
+    int m_Field00; // +0x00
+    int m_Field04; // +0x04
+    int m_Field08; // +0x08
+    int m_Field0C; // +0x0C
+    int m_Field10; // +0x10
+    int m_Field14; // +0x14
+    int m_Field18; // +0x18
+};
+
+Class_006AB860* Class_006AB860::sub_006AB860(int a1)
+{
+    m_Field04 = 0;
+    m_Field00 = (int)DAT_0076C78C;
+    m_Field08 = 0;
+    m_Field0C = 0;
+    m_Field10 = 0;
+    m_Field14 = 0;
+    m_Field18 = 0;
+    if (a1) {
+        m_Field08 = ((Object*)a1)->sub_0066DF20((int)sub_00544457, 0x31544C46);
+        m_Field0C = ((Object*)a1)->sub_0066DF20((int)sub_00544748, 0x31544C46);
+        m_Field10 = ((Object*)a1)->sub_0066DF20(0x50534F48, 0x31544C46);
+        m_Field14 = ((Object*)a1)->sub_0066DF20(0x50534556, 0x31544C46);
+        m_Field18 = ((Object*)a1)->sub_0066DF20(0x41564452, 0x31544C46);
+    }
+    return this;
+}
+
 // [TODO] 0x006AB900 pure3d::ParticlePlaneGenerator::vfunc_08 (1180 B)
 // [TODO] 0x006ABDA0 pure3d::ParticlePlaneGenerator::vfunc_09 (92 B)
 // ============================================================================
@@ -467848,7 +480708,47 @@ void Class_006ADD40::sub_006ADD40() {
     }
 }
 
-// [TODO] 0x006ADDA0 sub_006ADDA0 (54 B)
+// ============================================================================
+// [VERIFIED] sub_006ADDA0 (0x006ADDA0, 54 B)
+// By: RRutherrfordd (Founder) | Flags: /O2 /Ot /Oy /G7 /Gd /GR /EHsc /Zp4
+// ============================================================================
+// bin: pc
+// va: 0x006ADDA0
+// what: 
+// tool: the portal's starter code (no AI), picked by Claude Opus 5.5
+
+// sub_006ADDA0 (PC 0x006ADDA0, 54 bytes)
+// Starter code written from the disassembly. Names and types are guesses; rename and
+// retype them as you work it out. Calls and globals already use their real addresses.
+
+extern "C" void __cdecl sub_006554C0(int);
+extern "C" void __cdecl sub_00655570(int);
+
+class Class_006ADDA0
+{
+public:
+    void sub_006ADDA0();
+    char m_pad00[0x8];
+    int m_Field08; // +0x08
+    int m_Field0C; // +0x0C
+    int m_Field10; // +0x10
+    int m_Field14; // +0x14
+};
+
+void Class_006ADDA0::sub_006ADDA0()
+{
+    if (m_Field0C) {
+        sub_006554C0((int)(&m_Field0C));
+        m_Field0C = 0;
+    }
+    if (m_Field08) {
+        sub_00655570((int)(&m_Field08));
+        m_Field08 = 0;
+    }
+    m_Field10 = 0;
+    m_Field14 = 0;
+}
+
 // [TODO] 0x006ADDE0 sub_006ADDE0 (1151 B)
 // [TODO] 0x006AE260 sub_006AE260 (308 B)
 // ============================================================================
@@ -478228,7 +491128,26 @@ extern "C" void sub_006DE750(int a1, void* a2, void* a3)
 
 // [TODO] 0x006DE7A0 sub_006DE7A0 (123 B)
 // [TODO] 0x006DE820 sub_006DE820 (209 B)
-// [TODO] 0x006DE900 sub_006DE900 (43 B)
+// ============================================================================
+// [VERIFIED] sub_006DE900 (0x006DE900, 43 B)
+// By: RRutherrfordd (Founder) | Flags: /O2 /Ot /Oy /G6 /Gd /GR /EHsc /Zp4
+// What it does: Copies text with a length limit and makes sure the copy ends with a zero.
+// ============================================================================
+// bin: pc
+// va: 0x006DE900
+// what: Copies text with a length limit and makes sure the copy ends with a zero.
+// tool: Claude Opus 5.5
+// sub_006DE900 (PC 0x006DE900, 43 bytes)
+// Starter code written from the disassembly. Names and types are guesses; rename and
+// retype them as you work it out. Calls and globals already use their real addresses.
+extern "C" int DAT_0072F134;
+void __cdecl sub_006DE900(char* a1, unsigned int a2, int a3, int a4)
+{
+    ((void (__cdecl*)(char*, unsigned int, int, int))DAT_0072F134)(a1, a2, a3, a4);
+    if (a2 > 0)
+        a1[a2 - 1] = 0;
+}
+
 // ============================================================================
 // [VERIFIED] sub_006DE930 (0x006DE930, 43 B)
 // By: dnb4ever | Flags: /O2 /Ot /Oy /G6 /Gd /GR /EHsc /Zp4
@@ -478633,7 +491552,26 @@ void __cdecl sub_006DF080(int a1)
     ((void (__stdcall*)(int))DAT_0072F094)(a1);
 }
 
-// [TODO] 0x006DF090 sub_006DF090 (27 B)
+// ============================================================================
+// [VERIFIED] sub_006DF090 (0x006DF090, 27 B)
+// By: RRutherrfordd (Founder) | Flags: /O2 /Ot /Oy /G6 /Gd /GR /EHsc /Zp4
+// ============================================================================
+// bin: pc
+// va: 0x006DF090
+// what: 
+// tool: the portal's starter code (no AI), picked by Claude Opus 5.5
+
+// sub_006DF090 (PC 0x006DF090, 27 bytes)
+// Starter code written from the disassembly. Names and types are guesses; rename and
+// retype them as you work it out. Calls and globals already use their real addresses.
+
+extern "C" int DAT_0072F024;
+
+void __cdecl sub_006DF090(int a1, int a2)
+{
+    *(int*)a1 = ((int (__stdcall*)(int, int, int, int))DAT_0072F024)(0, a2, 32000, 0);
+}
+
 // ============================================================================
 // [VERIFIED] sub_006DF0B0 (0x006DF0B0, 14 B)
 // By: RRutherrfordd (Founder) | Flags: /O2 /Ot /Oy /G6 /Gd /GR /EHsc /Zp4
@@ -478884,7 +491822,43 @@ void __cdecl sub_006DF2E0(void* unused)
 }
 
 // [TODO] 0x006DF310 sub_006DF310 (141 B)
-// [TODO] 0x006DF3A0 sub_006DF3A0 (61 B)
+// ============================================================================
+// [VERIFIED] sub_006DF3A0 (0x006DF3A0, 61 B)
+// By: RRutherrfordd (Founder) | Flags: /O2 /Ot /Oy /G6 /Gd /GR /EHsc /Zp4
+// ============================================================================
+// bin: pc
+// va: 0x006DF3A0
+// what: 
+// tool: the portal's starter code (no AI), picked by Claude Opus 5.5
+
+// sub_006DF3A0 (PC 0x006DF3A0, 61 bytes)
+// Starter code written from the disassembly. Names and types are guesses; rename and
+// retype them as you work it out. Calls and globals already use their real addresses.
+
+extern "C" int DAT_0072F094;
+extern "C" int DAT_0072F098;
+extern "C" int DAT_0072F0B4;
+extern "C" int DAT_0085CDBC;
+extern "C" char DAT_0085CDC4[];
+
+int __cdecl sub_006DF3A0(void)
+{
+    int r_edi, r_esi;
+
+    r_esi = DAT_0085CDBC;
+    ((void (__stdcall*)(int))DAT_0072F094)((int)DAT_0085CDC4);
+    if (!r_esi) goto L_2E;
+    r_edi = DAT_0072F0B4;
+L_20:
+    if (*(int*)(r_esi + 56) != ((int (__cdecl*)(void))r_edi)()) {
+        r_esi = *(int*)r_esi;
+        if (r_esi) goto L_20;
+    }
+L_2E:
+    ((void (__stdcall*)(int))DAT_0072F098)((int)DAT_0085CDC4);
+    return r_esi;
+}
+
 // ============================================================================
 // [VERIFIED] sub_006DF3E0 (0x006DF3E0, 14 B)
 // By: RRutherrfordd (Founder) | Flags: /O2 /Ot /Oy /G6 /Gd /GR /EHsc /Zp4
@@ -503210,7 +516184,44 @@ Class_006EB9B0* Class_006EB9B0::sub_006EB9B0(int a1)
     return this;
 }
 
-// [TODO] 0x006EB9D0 sub_006EB9D0 (41 B)
+// ============================================================================
+// [VERIFIED] sub_006EB9D0 (0x006EB9D0, 41 B)
+// By: RRutherrfordd (Founder) | Flags: /O2 /Ot /Oy /G6 /Gd /GR /EHsc /Zp4
+// ============================================================================
+// bin: pc
+// va: 0x006EB9D0
+// what: 
+// tool: the portal's starter code (no AI), picked by Claude Opus 5.5
+
+// sub_006EB9D0 (PC 0x006EB9D0, 41 bytes)
+// Starter code written from the disassembly. Names and types are guesses; rename and
+// retype them as you work it out. Calls and globals already use their real addresses.
+
+struct Field00
+{
+    void sub_006EB750();
+};
+
+class Class_006EB9D0
+{
+public:
+    Class_006EB9D0* sub_006EB9D0(int a1);
+    void sub_006EB8C0(int);
+    Field00* m_Field00; // +0x00
+    unsigned short m_Field04; // +0x04
+};
+
+Class_006EB9D0* Class_006EB9D0::sub_006EB9D0(int a1)
+{
+    if (a1 != (int)this) {
+        if (m_Field04 == 2) {
+            m_Field00->sub_006EB750();
+        }
+        sub_006EB8C0(a1);
+    }
+    return this;
+}
+
 // [TODO] 0x006EBA00 sub_006EBA00 (94 B)
 // [TODO] 0x006EBA60 sub_006EBA60 (94 B)
 // ============================================================================
@@ -507695,7 +520706,30 @@ int __cdecl sub_006EF990(int a1, int a2)
     return a2;
 }
 
-// [TODO] 0x006EF9A0 sub_006EF9A0 (54 B)
+// ============================================================================
+// [VERIFIED] sub_006EF9A0 (0x006EF9A0, 54 B)
+// By: RRutherrfordd (Founder) | Flags: /O2 /Ot /Oy /G6 /Gd /GR /EHsc /Zp4
+// ============================================================================
+// bin: pc
+// va: 0x006EF9A0
+// what: 
+// tool: the portal's starter code (no AI), picked by Claude Opus 5.5
+
+// sub_006EF9A0 (PC 0x006EF9A0, 54 bytes)
+// Starter code written from the disassembly. Names and types are guesses; rename and
+// retype them as you work it out. Calls and globals already use their real addresses.
+
+bool __cdecl sub_006EF9A0(int a1, int a2, int a3, int a4, int a5, int a6, int a7)
+{
+    *(int*)a5 = *(int*)(a1 + 20) + a2;
+    *(int*)a6 = 1;
+    *(int*)a7 = a3;
+    *(bool*)(a1 + 24) = true;
+    *(int*)(a1 + 28) = a2;
+    *(int*)(a1 + 32) = a3;
+    return true;
+}
+
 // ============================================================================
 // [VERIFIED] sub_006EF9E0 (0x006EF9E0, 35 B)
 // By: RRutherrfordd (Founder) | Flags: /O2 /Ot /Oy /G6 /Gd /GR /EHsc /Zp4
@@ -507840,7 +520874,28 @@ int __cdecl sub_006EFC80(int a1, int a2)
     return *(int*)(a1 + (a2 * 4) + 92);
 }
 
-// [TODO] 0x006EFC90 sub_006EFC90 (27 B)
+// ============================================================================
+// [VERIFIED] sub_006EFC90 (0x006EFC90, 27 B)
+// By: RRutherrfordd (Founder) | Flags: /O2 /Ot /Oy /G6 /Gd /GR /EHsc /Zp4
+// ============================================================================
+// bin: pc
+// va: 0x006EFC90
+// what: 
+// tool: the portal's starter code (no AI), picked by Claude Opus 5.5
+
+// sub_006EFC90 (PC 0x006EFC90, 27 bytes)
+// Starter code written from the disassembly. Names and types are guesses; rename and
+// retype them as you work it out. Calls and globals already use their real addresses.
+
+extern "C" int DAT_0085D134;
+extern "C" void __cdecl sub_006F3AE0(int, int);
+
+void __cdecl sub_006EFC90(int a1)
+{
+    *(int*)(a1 + 24) = 0;
+    sub_006F3AE0(DAT_0085D134, a1);
+}
+
 // ============================================================================
 // [VERIFIED] sub_006EFCB0 (0x006EFCB0, 44 B)
 // By: dnb4ever | Flags: /O2 /Ot /Oy /G6 /Gd /GR /EHsc /Zp4
@@ -524158,7 +537213,69 @@ void Obj::sub_00703A90(Arg* a) {
   ((void(__stdcall*)(void*))(*(void***)o)[12])(o);
 }
 
-// [TODO] 0x00703AE0 pure3d::d3dPrimBuffer::vfunc_07 (48 B)
+// ============================================================================
+// [VERIFIED] pure3d::d3dPrimBuffer::vfunc_07 (0x00703AE0, 48 B)
+// By: RRutherrfordd (Founder) | Flags: /O2 /Ot /Oy /G7 /Gd /GR /EHsc /Zp4
+// ============================================================================
+// bin: pc
+// va: 0x00703AE0
+// what: 
+// tool: the portal's starter code (no AI), picked by Claude Opus 5.5
+
+// pure3d::d3dPrimBuffer::vfunc_07 (PC 0x00703AE0, 48 bytes)
+// Starter code written from the disassembly. Names and types are guesses; rename and
+// retype them as you work it out. Calls and globals already use their real addresses.
+
+struct Field2C
+{
+    virtual void vfunc_00();
+    virtual void vfunc_01();
+    virtual void vfunc_02();
+    virtual void vfunc_03();
+    virtual void vfunc_04();
+    virtual void vfunc_05();
+    virtual void vfunc_06();
+    virtual void vfunc_07();
+    virtual void vfunc_08();
+    virtual void vfunc_09();
+    virtual void vfunc_10();
+    virtual int __stdcall vfunc_11(int, int, int, int);
+};
+
+extern "C" void __cdecl sub_005E1BB0(int);
+
+namespace pure3d {
+
+class d3dPrimBuffer
+{
+public:
+    virtual void vfunc_00();
+    virtual void vfunc_01();
+    virtual void vfunc_02();
+    virtual void vfunc_03();
+    virtual void vfunc_04();
+    virtual void vfunc_05();
+    virtual void vfunc_06();
+    virtual int vfunc_07();
+    char m_pad04[0x1C];
+    int m_Field20; // +0x20
+    char m_pad24[0x8];
+    Field2C* m_Field2C; // +0x2C
+    char m_pad30[0x5];
+    bool m_Field35; // +0x35
+};
+
+int d3dPrimBuffer::vfunc_07()
+{
+    int local_4;
+
+    sub_005E1BB0(m_Field2C->vfunc_11(0, m_Field20 + m_Field20, local_4, 0));
+    m_Field35 = true;
+    return local_4;
+}
+
+}
+
 // ============================================================================
 // [VERIFIED] pure3d::d3dPrimBuffer::vfunc_08 (0x00703B10, 27 B)
 // By: RRutherrfordd (Founder) | Flags: /O2 /Ot /Oy /G6 /Gd /GR /EHsc /Zp4
@@ -526913,7 +540030,287 @@ void Class_00705AC0::sub_00705AC0() {
     }
 }
 
-// [TODO] 0x00705B10 sub_00705B10 (155 B)
+// ============================================================================
+// [VERIFIED] sub_00705B10 = pure3d::d3dLayeredShader::d3dLayeredShader (0x00705B10, 155 B)
+// By: RRutherrfordd (Founder) | Flags: /O2 /Ot /Oy /G6 /Gd /GR /EHsc /Zp4
+// ============================================================================
+// bin: pc
+// va: 0x00705B10
+// what: 
+// tool: the portal's starter code (no AI), picked by Claude Opus 5.5
+
+// sub_00705B10 (PC 0x00705B10, 155 bytes)
+// Starter code written from the disassembly. Names and types are guesses; rename and
+// retype them as you work it out. Calls and globals already use their real addresses.
+
+struct Object
+{
+    virtual void vfunc_00();
+    virtual void vfunc_01();
+    virtual void vfunc_02();
+    virtual void vfunc_03();
+    virtual void vfunc_04();
+    virtual void vfunc_05();
+    virtual void vfunc_06();
+    virtual void vfunc_07();
+    virtual void vfunc_08();
+    virtual void vfunc_09();
+    virtual void vfunc_10();
+    virtual void vfunc_11();
+    virtual void vfunc_12();
+    virtual void vfunc_13();
+    virtual void vfunc_14();
+    virtual void vfunc_15();
+    virtual void vfunc_16();
+    virtual void vfunc_17();
+    virtual void vfunc_18();
+    virtual void vfunc_19();
+    virtual void vfunc_20();
+    virtual void vfunc_21();
+    virtual void vfunc_22();
+    virtual void vfunc_23();
+    virtual void vfunc_24();
+    virtual void vfunc_25();
+    virtual void vfunc_26();
+    virtual void vfunc_27();
+    virtual void vfunc_28();
+    virtual void vfunc_29();
+    virtual void vfunc_30();
+    virtual void vfunc_31();
+    virtual void vfunc_32();
+    virtual void vfunc_33();
+    virtual void vfunc_34();
+    virtual void vfunc_35();
+    virtual void vfunc_36();
+    virtual void vfunc_37();
+    virtual void vfunc_38();
+    virtual void vfunc_39();
+    virtual void vfunc_40();
+    virtual void vfunc_41();
+    virtual void vfunc_42();
+    virtual void vfunc_43();
+    virtual void vfunc_44();
+    virtual void vfunc_45();
+    virtual void vfunc_46();
+    virtual void vfunc_47();
+    virtual void vfunc_48();
+    virtual void vfunc_49();
+    virtual void vfunc_50();
+    virtual void vfunc_51();
+    virtual void vfunc_52();
+    virtual void vfunc_53();
+    virtual void vfunc_54();
+    virtual void vfunc_55();
+    virtual void vfunc_56();
+    virtual void vfunc_57();
+    virtual void vfunc_58();
+    virtual void vfunc_59();
+    virtual void vfunc_60();
+    virtual void vfunc_61();
+    virtual void vfunc_62();
+    virtual void vfunc_63();
+    virtual void vfunc_64();
+    virtual void vfunc_65();
+    virtual void vfunc_66();
+    virtual void vfunc_67();
+    virtual void vfunc_68();
+    virtual void vfunc_69();
+    virtual void vfunc_70();
+    virtual void vfunc_71();
+    virtual void vfunc_72();
+    virtual void vfunc_73();
+    virtual void vfunc_74();
+    virtual void vfunc_75();
+    virtual void vfunc_76();
+    virtual void vfunc_77();
+    virtual void vfunc_78();
+    virtual void vfunc_79();
+    virtual void vfunc_80();
+    virtual void vfunc_81();
+    virtual void vfunc_82();
+    virtual void vfunc_83();
+    virtual void vfunc_84();
+    virtual void vfunc_85();
+    virtual void vfunc_86();
+    virtual void vfunc_87();
+    virtual void vfunc_88();
+    virtual void vfunc_89();
+    virtual void vfunc_90();
+    virtual void vfunc_91();
+    virtual void vfunc_92();
+    virtual void vfunc_93();
+    virtual void vfunc_94();
+    virtual void vfunc_95();
+    virtual void vfunc_96();
+    virtual void vfunc_97();
+    virtual void vfunc_98();
+    virtual void vfunc_99();
+    virtual void vfunc_100();
+    virtual void vfunc_101();
+    virtual void vfunc_102();
+    virtual void vfunc_103();
+    virtual void vfunc_104();
+    virtual void vfunc_105();
+    virtual void __stdcall vfunc_106(int, int);
+};
+
+struct Object2
+{
+    virtual void vfunc_00();
+    virtual void vfunc_01();
+    virtual void vfunc_02();
+    virtual void vfunc_03();
+    virtual void vfunc_04();
+    virtual void vfunc_05();
+    virtual void vfunc_06();
+    virtual void vfunc_07();
+    virtual void vfunc_08();
+    virtual void vfunc_09();
+    virtual void vfunc_10();
+    virtual void vfunc_11();
+    virtual void vfunc_12();
+    virtual void vfunc_13();
+    virtual void vfunc_14();
+    virtual void vfunc_15();
+    virtual void vfunc_16();
+    virtual void vfunc_17();
+    virtual void vfunc_18();
+    virtual void vfunc_19();
+    virtual void vfunc_20();
+    virtual void vfunc_21();
+    virtual void vfunc_22();
+    virtual void vfunc_23();
+    virtual void vfunc_24();
+    virtual void vfunc_25();
+    virtual void vfunc_26();
+    virtual void vfunc_27();
+    virtual void vfunc_28();
+    virtual void vfunc_29();
+    virtual void vfunc_30();
+    virtual void vfunc_31();
+    virtual void vfunc_32();
+    virtual void vfunc_33();
+    virtual void vfunc_34();
+    virtual void vfunc_35();
+    virtual void vfunc_36();
+    virtual void vfunc_37();
+    virtual void vfunc_38();
+    virtual void vfunc_39();
+    virtual void vfunc_40();
+    virtual void vfunc_41();
+    virtual void vfunc_42();
+    virtual void vfunc_43();
+    virtual void vfunc_44();
+    virtual void vfunc_45();
+    virtual void vfunc_46();
+    virtual void vfunc_47();
+    virtual void vfunc_48();
+    virtual void vfunc_49();
+    virtual void vfunc_50();
+    virtual void vfunc_51();
+    virtual void vfunc_52();
+    virtual void vfunc_53();
+    virtual void vfunc_54();
+    virtual void vfunc_55();
+    virtual void vfunc_56();
+    virtual void vfunc_57();
+    virtual void vfunc_58();
+    virtual void vfunc_59();
+    virtual void vfunc_60();
+    virtual void vfunc_61();
+    virtual void vfunc_62();
+    virtual void vfunc_63();
+    virtual void vfunc_64();
+    virtual void vfunc_65();
+    virtual void vfunc_66();
+    virtual void vfunc_67();
+    virtual void vfunc_68();
+    virtual void vfunc_69();
+    virtual void vfunc_70();
+    virtual void vfunc_71();
+    virtual void vfunc_72();
+    virtual void vfunc_73();
+    virtual void vfunc_74();
+    virtual void vfunc_75();
+    virtual void vfunc_76();
+    virtual void vfunc_77();
+    virtual void vfunc_78();
+    virtual void vfunc_79();
+    virtual void vfunc_80();
+    virtual void vfunc_81();
+    virtual void vfunc_82();
+    virtual void vfunc_83();
+    virtual void vfunc_84();
+    virtual void vfunc_85();
+    virtual void vfunc_86();
+    virtual void vfunc_87();
+    virtual void vfunc_88();
+    virtual void vfunc_89();
+    virtual void vfunc_90();
+    virtual void vfunc_91();
+    virtual void vfunc_92();
+    virtual void vfunc_93();
+    virtual void vfunc_94();
+    virtual void vfunc_95();
+    virtual void vfunc_96();
+    virtual void vfunc_97();
+    virtual void vfunc_98();
+    virtual void vfunc_99();
+    virtual void vfunc_100();
+    virtual void vfunc_101();
+    virtual void vfunc_102();
+    virtual void vfunc_103();
+    virtual void vfunc_104();
+    virtual void vfunc_105();
+    virtual void __stdcall vfunc_106(int, int);
+};
+
+extern "C" char DAT_00774B34[];
+extern "C" char DAT_007FBA80[];
+extern "C" char DAT_007FBAE0[];
+extern "C" int DAT_0085D748;
+extern "C" int DAT_0085D74C;
+extern "C" void __stdcall sub_006524F0(int);
+
+class Class_00705B10
+{
+public:
+    Class_00705B10* sub_00705B10(int a1);
+    int m_Field00; // +0x00
+    char m_pad04[0x7C];
+    int m_Field80; // +0x80
+    int m_Field84; // +0x84
+    int m_Field88; // +0x88
+    int m_Field8C; // +0x8C
+    char m_pad90[0x4];
+    bool m_Field94; // +0x94
+    bool m_Field95; // +0x95
+    char m_pad96[0x2];
+    int m_Field98; // +0x98
+    int m_Field9C; // +0x9C
+};
+
+Class_00705B10* Class_00705B10::sub_00705B10(int a1)
+{
+    sub_006524F0(a1);
+    m_Field00 = (int)DAT_00774B34;
+    m_Field80 = 0;
+    m_Field84 = 0;
+    m_Field88 = 4;
+    m_Field8C = 0;
+    m_Field94 = false;
+    m_Field95 = false;
+    m_Field98 = 0;
+    m_Field9C = 0;
+    if (!DAT_0085D748) {
+        ((Object*)*(int*)(*(int*)(a1 + 540) + 16))->vfunc_106((int)DAT_007FBA80, (int)&DAT_0085D748);
+    }
+    if (!DAT_0085D74C) {
+        ((Object2*)*(int*)(*(int*)(a1 + 540) + 16))->vfunc_106((int)DAT_007FBAE0, (int)&DAT_0085D74C);
+    }
+    return this;
+}
+
 // ============================================================================
 // [VERIFIED] pure3d::d3dLayeredShader::vfunc_03 (0x00705BB0, 68 B)
 // By: NoahBPeterson | Flags: /O2 /Ot /Oy /G6 /Gd /GR /EHsc /Zp4
@@ -527631,7 +541028,338 @@ d3dCharacterShader* d3dCharacterShader::vfunc_03(int a1)
 // [TODO] 0x00707980 pure3d::d3dCharacterShader::vfunc_15 (417 B)
 // [TODO] 0x00707B30 sub_00707B30 (593 B)
 // [TODO] 0x00707D90 pure3d::d3dCharacterShader::vfunc_25 (58 B)
-// [TODO] 0x00707DD0 sub_00707DD0 (141 B)
+// ============================================================================
+// [VERIFIED] sub_00707DD0 (0x00707DD0, 141 B)
+// By: RRutherrfordd (Founder) | Flags: /O2 /Ot /Oy /G6 /Gd /GR /EHsc /Zp4
+// ============================================================================
+// bin: pc
+// va: 0x00707DD0
+// what: 
+// tool: the portal's starter code (no AI), picked by Claude Opus 5.5
+
+// sub_00707DD0 (PC 0x00707DD0, 141 bytes)
+// Starter code written from the disassembly. Names and types are guesses; rename and
+// retype them as you work it out. Calls and globals already use their real addresses.
+
+struct Object
+{
+    virtual void vfunc_00();
+    virtual void vfunc_01();
+    virtual void vfunc_02();
+    virtual void vfunc_03();
+    virtual void vfunc_04();
+    virtual void vfunc_05();
+    virtual void vfunc_06();
+    virtual void vfunc_07();
+    virtual void vfunc_08();
+    virtual void vfunc_09();
+    virtual void vfunc_10();
+    virtual void vfunc_11();
+    virtual void vfunc_12();
+    virtual void vfunc_13();
+    virtual void vfunc_14();
+    virtual void vfunc_15();
+    virtual void vfunc_16();
+    virtual void vfunc_17();
+    virtual void vfunc_18();
+    virtual void vfunc_19();
+    virtual void vfunc_20();
+    virtual void vfunc_21();
+    virtual void vfunc_22();
+    virtual void vfunc_23();
+    virtual void vfunc_24();
+    virtual void vfunc_25();
+    virtual void vfunc_26();
+    virtual void vfunc_27();
+    virtual void vfunc_28();
+    virtual void vfunc_29();
+    virtual void vfunc_30();
+    virtual void vfunc_31();
+    virtual void vfunc_32();
+    virtual void vfunc_33();
+    virtual void vfunc_34();
+    virtual void vfunc_35();
+    virtual void vfunc_36();
+    virtual void vfunc_37();
+    virtual void vfunc_38();
+    virtual void vfunc_39();
+    virtual void vfunc_40();
+    virtual void vfunc_41();
+    virtual void vfunc_42();
+    virtual void vfunc_43();
+    virtual void vfunc_44();
+    virtual void vfunc_45();
+    virtual void vfunc_46();
+    virtual void vfunc_47();
+    virtual void vfunc_48();
+    virtual void vfunc_49();
+    virtual void vfunc_50();
+    virtual void vfunc_51();
+    virtual void vfunc_52();
+    virtual void vfunc_53();
+    virtual void vfunc_54();
+    virtual void vfunc_55();
+    virtual void vfunc_56();
+    virtual void vfunc_57();
+    virtual void vfunc_58();
+    virtual void vfunc_59();
+    virtual void vfunc_60();
+    virtual void vfunc_61();
+    virtual void vfunc_62();
+    virtual void vfunc_63();
+    virtual void vfunc_64();
+    virtual void vfunc_65();
+    virtual void vfunc_66();
+    virtual void __stdcall vfunc_67(int, int, int);
+};
+
+struct Object2
+{
+    virtual void vfunc_00();
+    virtual void vfunc_01();
+    virtual void vfunc_02();
+    virtual void vfunc_03();
+    virtual void vfunc_04();
+    virtual void vfunc_05();
+    virtual void vfunc_06();
+    virtual void vfunc_07();
+    virtual void vfunc_08();
+    virtual void vfunc_09();
+    virtual void vfunc_10();
+    virtual void vfunc_11();
+    virtual void vfunc_12();
+    virtual void vfunc_13();
+    virtual void vfunc_14();
+    virtual void vfunc_15();
+    virtual void vfunc_16();
+    virtual void vfunc_17();
+    virtual void vfunc_18();
+    virtual void vfunc_19();
+    virtual void vfunc_20();
+    virtual void vfunc_21();
+    virtual void vfunc_22();
+    virtual void vfunc_23();
+    virtual void vfunc_24();
+    virtual void vfunc_25();
+    virtual void vfunc_26();
+    virtual void vfunc_27();
+    virtual void vfunc_28();
+    virtual void vfunc_29();
+    virtual void vfunc_30();
+    virtual void vfunc_31();
+    virtual void vfunc_32();
+    virtual void vfunc_33();
+    virtual void vfunc_34();
+    virtual void vfunc_35();
+    virtual void vfunc_36();
+    virtual void vfunc_37();
+    virtual void vfunc_38();
+    virtual void vfunc_39();
+    virtual void vfunc_40();
+    virtual void vfunc_41();
+    virtual void vfunc_42();
+    virtual void vfunc_43();
+    virtual void vfunc_44();
+    virtual void vfunc_45();
+    virtual void vfunc_46();
+    virtual void vfunc_47();
+    virtual void vfunc_48();
+    virtual void vfunc_49();
+    virtual void vfunc_50();
+    virtual void vfunc_51();
+    virtual void vfunc_52();
+    virtual void vfunc_53();
+    virtual void vfunc_54();
+    virtual void vfunc_55();
+    virtual void vfunc_56();
+    virtual void vfunc_57();
+    virtual void vfunc_58();
+    virtual void vfunc_59();
+    virtual void vfunc_60();
+    virtual void vfunc_61();
+    virtual void vfunc_62();
+    virtual void vfunc_63();
+    virtual void vfunc_64();
+    virtual void vfunc_65();
+    virtual void vfunc_66();
+    virtual void __stdcall vfunc_67(int, int, int);
+};
+
+struct Object3
+{
+    virtual void vfunc_00();
+    virtual void vfunc_01();
+    virtual void vfunc_02();
+    virtual void vfunc_03();
+    virtual void vfunc_04();
+    virtual void vfunc_05();
+    virtual void vfunc_06();
+    virtual void vfunc_07();
+    virtual void vfunc_08();
+    virtual void vfunc_09();
+    virtual void vfunc_10();
+    virtual void vfunc_11();
+    virtual void vfunc_12();
+    virtual void vfunc_13();
+    virtual void vfunc_14();
+    virtual void vfunc_15();
+    virtual void vfunc_16();
+    virtual void vfunc_17();
+    virtual void vfunc_18();
+    virtual void vfunc_19();
+    virtual void vfunc_20();
+    virtual void vfunc_21();
+    virtual void vfunc_22();
+    virtual void vfunc_23();
+    virtual void vfunc_24();
+    virtual void vfunc_25();
+    virtual void vfunc_26();
+    virtual void vfunc_27();
+    virtual void vfunc_28();
+    virtual void vfunc_29();
+    virtual void vfunc_30();
+    virtual void vfunc_31();
+    virtual void vfunc_32();
+    virtual void vfunc_33();
+    virtual void vfunc_34();
+    virtual void vfunc_35();
+    virtual void vfunc_36();
+    virtual void vfunc_37();
+    virtual void vfunc_38();
+    virtual void vfunc_39();
+    virtual void vfunc_40();
+    virtual void vfunc_41();
+    virtual void vfunc_42();
+    virtual void vfunc_43();
+    virtual void vfunc_44();
+    virtual void vfunc_45();
+    virtual void vfunc_46();
+    virtual void vfunc_47();
+    virtual void vfunc_48();
+    virtual void vfunc_49();
+    virtual void vfunc_50();
+    virtual void vfunc_51();
+    virtual void vfunc_52();
+    virtual void vfunc_53();
+    virtual void vfunc_54();
+    virtual void vfunc_55();
+    virtual void vfunc_56();
+    virtual void vfunc_57();
+    virtual void vfunc_58();
+    virtual void vfunc_59();
+    virtual void vfunc_60();
+    virtual void vfunc_61();
+    virtual void vfunc_62();
+    virtual void vfunc_63();
+    virtual void vfunc_64();
+    virtual void vfunc_65();
+    virtual void vfunc_66();
+    virtual void __stdcall vfunc_67(int, int, int);
+};
+
+struct Object4
+{
+    virtual void vfunc_00();
+    virtual void vfunc_01();
+    virtual void vfunc_02();
+    virtual void vfunc_03();
+    virtual void vfunc_04();
+    virtual void vfunc_05();
+    virtual void vfunc_06();
+    virtual void vfunc_07();
+    virtual void vfunc_08();
+    virtual void vfunc_09();
+    virtual void vfunc_10();
+    virtual void vfunc_11();
+    virtual void vfunc_12();
+    virtual void vfunc_13();
+    virtual void vfunc_14();
+    virtual void vfunc_15();
+    virtual void vfunc_16();
+    virtual void vfunc_17();
+    virtual void vfunc_18();
+    virtual void vfunc_19();
+    virtual void vfunc_20();
+    virtual void vfunc_21();
+    virtual void vfunc_22();
+    virtual void vfunc_23();
+    virtual void vfunc_24();
+    virtual void vfunc_25();
+    virtual void vfunc_26();
+    virtual void vfunc_27();
+    virtual void vfunc_28();
+    virtual void vfunc_29();
+    virtual void vfunc_30();
+    virtual void vfunc_31();
+    virtual void vfunc_32();
+    virtual void vfunc_33();
+    virtual void vfunc_34();
+    virtual void vfunc_35();
+    virtual void vfunc_36();
+    virtual void vfunc_37();
+    virtual void vfunc_38();
+    virtual void vfunc_39();
+    virtual void vfunc_40();
+    virtual void vfunc_41();
+    virtual void vfunc_42();
+    virtual void vfunc_43();
+    virtual void vfunc_44();
+    virtual void vfunc_45();
+    virtual void vfunc_46();
+    virtual void vfunc_47();
+    virtual void vfunc_48();
+    virtual void vfunc_49();
+    virtual void vfunc_50();
+    virtual void vfunc_51();
+    virtual void vfunc_52();
+    virtual void vfunc_53();
+    virtual void vfunc_54();
+    virtual void vfunc_55();
+    virtual void vfunc_56();
+    virtual void vfunc_57();
+    virtual void vfunc_58();
+    virtual void vfunc_59();
+    virtual void vfunc_60();
+    virtual void vfunc_61();
+    virtual void vfunc_62();
+    virtual void vfunc_63();
+    virtual void vfunc_64();
+    virtual void vfunc_65();
+    virtual void vfunc_66();
+    virtual void __stdcall vfunc_67(int, int, int);
+};
+
+class Class_00707DD0
+{
+public:
+    void sub_00707DD0(int a1, int a2, int a3);
+};
+
+void Class_00707DD0::sub_00707DD0(int a1, int a2, int a3)
+{
+    int r_ebx, r_esi;
+
+    r_esi = (int)this;
+    if (*(int*)(r_esi + (a1 * 4) + 100) != a2) {
+        *(int*)(r_esi + (a1 * 4) + 100) = a2;
+        ((Object*)*(int*)(r_esi + 4))->vfunc_67(a1, 1, a2);
+    }
+    r_ebx = a3;
+    if (*(int*)(r_esi + (a1 * 4) + 140) != a3) {
+        *(int*)(r_esi + (a1 * 4) + 140) = a3;
+        ((Object2*)*(int*)(r_esi + 4))->vfunc_67(a1, 2, a3);
+    }
+    if (*(int*)(r_esi + (a1 * 4) + 120) != a2) {
+        *(int*)(r_esi + (a1 * 4) + 120) = a2;
+        ((Object3*)*(int*)(r_esi + 4))->vfunc_67(a1, 4, a2);
+    }
+    if (*(int*)(r_esi + (a1 * 4) + 188) != r_ebx) {
+        *(int*)(r_esi + (a1 * 4) + 188) = r_ebx;
+        r_esi = *(int*)(r_esi + 4);
+        ((Object4*)r_esi)->vfunc_67(a1, 5, r_ebx);
+    }
+}
+
 // ============================================================================
 // [VERIFIED] sub_00707E60 = pure3d::d3dVehicleShader::~d3dVehicleShader (0x00707E60, 57 B)
 // By: dnb4ever | Flags: /O2 /Ot /Oy /G7 /Gd /GR /EHsc /Zp4
@@ -528983,7 +542711,160 @@ void d3dShadowDecalShader::vfunc_14()
 
 }
 
-// [TODO] 0x00709110 sub_00709110 (83 B)
+// ============================================================================
+// [VERIFIED] sub_00709110 = pure3d::d3dShadowDecalShader::d3dShadowDecalShader (0x00709110, 83 B)
+// By: RRutherrfordd (Founder) | Flags: /O2 /Ot /Oy /G7 /Gd /GR /EHsc /Zp4
+// ============================================================================
+// bin: pc
+// va: 0x00709110
+// what: 
+// tool: the portal's starter code (no AI), picked by Claude Opus 5.5
+
+// sub_00709110 (PC 0x00709110, 83 bytes)
+// Starter code written from the disassembly. Names and types are guesses; rename and
+// retype them as you work it out. Calls and globals already use their real addresses.
+
+struct Object
+{
+    virtual void vfunc_00();
+    virtual void vfunc_01();
+    virtual void vfunc_02();
+    virtual void vfunc_03();
+    virtual void vfunc_04();
+    virtual void vfunc_05();
+    virtual void vfunc_06();
+    virtual void vfunc_07();
+    virtual void vfunc_08();
+    virtual void vfunc_09();
+    virtual void vfunc_10();
+    virtual void vfunc_11();
+    virtual void vfunc_12();
+    virtual void vfunc_13();
+    virtual void vfunc_14();
+    virtual void vfunc_15();
+    virtual void vfunc_16();
+    virtual void vfunc_17();
+    virtual void vfunc_18();
+    virtual void vfunc_19();
+    virtual void vfunc_20();
+    virtual void vfunc_21();
+    virtual void vfunc_22();
+    virtual void vfunc_23();
+    virtual void vfunc_24();
+    virtual void vfunc_25();
+    virtual void vfunc_26();
+    virtual void vfunc_27();
+    virtual void vfunc_28();
+    virtual void vfunc_29();
+    virtual void vfunc_30();
+    virtual void vfunc_31();
+    virtual void vfunc_32();
+    virtual void vfunc_33();
+    virtual void vfunc_34();
+    virtual void vfunc_35();
+    virtual void vfunc_36();
+    virtual void vfunc_37();
+    virtual void vfunc_38();
+    virtual void vfunc_39();
+    virtual void vfunc_40();
+    virtual void vfunc_41();
+    virtual void vfunc_42();
+    virtual void vfunc_43();
+    virtual void vfunc_44();
+    virtual void vfunc_45();
+    virtual void vfunc_46();
+    virtual void vfunc_47();
+    virtual void vfunc_48();
+    virtual void vfunc_49();
+    virtual void vfunc_50();
+    virtual void vfunc_51();
+    virtual void vfunc_52();
+    virtual void vfunc_53();
+    virtual void vfunc_54();
+    virtual void vfunc_55();
+    virtual void vfunc_56();
+    virtual void vfunc_57();
+    virtual void vfunc_58();
+    virtual void vfunc_59();
+    virtual void vfunc_60();
+    virtual void vfunc_61();
+    virtual void vfunc_62();
+    virtual void vfunc_63();
+    virtual void vfunc_64();
+    virtual void vfunc_65();
+    virtual void vfunc_66();
+    virtual void vfunc_67();
+    virtual void vfunc_68();
+    virtual void vfunc_69();
+    virtual void vfunc_70();
+    virtual void vfunc_71();
+    virtual void vfunc_72();
+    virtual void vfunc_73();
+    virtual void vfunc_74();
+    virtual void vfunc_75();
+    virtual void vfunc_76();
+    virtual void vfunc_77();
+    virtual void vfunc_78();
+    virtual void vfunc_79();
+    virtual void vfunc_80();
+    virtual void vfunc_81();
+    virtual void vfunc_82();
+    virtual void vfunc_83();
+    virtual void vfunc_84();
+    virtual void vfunc_85();
+    virtual void vfunc_86();
+    virtual void vfunc_87();
+    virtual void vfunc_88();
+    virtual void vfunc_89();
+    virtual void vfunc_90();
+    virtual void vfunc_91();
+    virtual void vfunc_92();
+    virtual void vfunc_93();
+    virtual void vfunc_94();
+    virtual void vfunc_95();
+    virtual void vfunc_96();
+    virtual void vfunc_97();
+    virtual void vfunc_98();
+    virtual void vfunc_99();
+    virtual void vfunc_100();
+    virtual void vfunc_101();
+    virtual void vfunc_102();
+    virtual void vfunc_103();
+    virtual void vfunc_104();
+    virtual void vfunc_105();
+    virtual void __stdcall vfunc_106(int, int);
+};
+
+extern "C" char DAT_00774E1C[];
+extern "C" char DAT_007FC810[];
+extern "C" int DAT_0085D780;
+extern "C" void __stdcall sub_006524F0(int);
+
+class Class_00709110
+{
+public:
+    Class_00709110* sub_00709110(int a1);
+    void sub_00652650(int);
+    int m_Field00; // +0x00
+    char m_pad04[0x7C];
+    int m_Field80; // +0x80
+};
+
+Class_00709110* Class_00709110::sub_00709110(int a1)
+{
+    int t3;
+
+    sub_006524F0(a1);
+    m_Field00 = (int)DAT_00774E1C;
+    m_Field80 = 0;
+    sub_00652650(2);
+    t3 = *(int*)(*(int*)(a1 + 540) + 16);
+    if (!DAT_0085D780) {
+        ((Object*)t3)->vfunc_106((int)DAT_007FC810, (int)&DAT_0085D780);
+    }
+    return this;
+}
+
 // ============================================================================
 // [VERIFIED] pure3d::d3dShadowDecalShader::vfunc_03 (0x00709170, 53 B)
 // By: NoahBPeterson | Flags: /O2 /Ot /Oy /G6 /Gd /GR /EHsc /Zp4
@@ -529530,7 +543411,34 @@ void __cdecl sub_00719800(void)
     DAT_007FCF48.sub_00437510(11, (int)sub_00401000, 0);
 }
 
-// [TODO] 0x00719820 sub_00719820 (43 B)
+// ============================================================================
+// [VERIFIED] sub_00719820 (0x00719820, 43 B)
+// By: RRutherrfordd (Founder) | Flags: /O2 /Ot /Oy /G6 /Gd /GR /EHsc /Zp4
+// ============================================================================
+// bin: pc
+// va: 0x00719820
+// what: 
+// tool: the portal's starter code (no AI), picked by Claude Opus 5.5
+
+// sub_00719820 (PC 0x00719820, 43 bytes)
+// Starter code written from the disassembly. Names and types are guesses; rename and
+// retype them as you work it out. Calls and globals already use their real addresses.
+
+extern "C" int DAT_0072F050;
+extern "C" int DAT_0072F054;
+extern "C" char DAT_0072F354[];
+extern "C" int DAT_007FCF4C;
+extern "C" int DAT_007FCF50;
+extern "C" char sub_0072C700[];
+extern "C" void __cdecl sub_0070276E(int);
+
+void __cdecl sub_00719820(void)
+{
+    DAT_007FCF50 = ((int (__stdcall*)(int, int, int))DAT_0072F050)(0, 0, (int)DAT_0072F354);
+    DAT_007FCF4C = ((int (__cdecl*)(void))DAT_0072F054)();
+    sub_0070276E((int)sub_0072C700);
+}
+
 // ============================================================================
 // [VERIFIED] sub_00719850 (0x00719850, 20 B)
 // By: RRutherrfordd (Founder) | Flags: /O2 /Ot /Oy /G6 /Gd /GR /EHsc /Zp4
@@ -556813,8 +570721,72 @@ void __cdecl sub_00722EF0(void)
     sub_0070276E(sub_0072D730);
 }
 
-// [TODO] 0x00722F20 sub_00722F20 (48 B)
-// [TODO] 0x00722F50 sub_00722F50 (48 B)
+// ============================================================================
+// [VERIFIED] sub_00722F20 (0x00722F20, 48 B)
+// By: RRutherrfordd (Founder) | Flags: /O2 /Ot /Oy /G6 /Gd /GR /EHsc /Zp4
+// ============================================================================
+// bin: pc
+// va: 0x00722F20
+// what: 
+// tool: the portal's starter code (no AI), picked by Claude Opus 5.5
+
+// sub_00722F20 (PC 0x00722F20, 48 bytes)
+// Starter code written from the disassembly. Names and types are guesses; rename and
+// retype them as you work it out. Calls and globals already use their real addresses.
+
+struct Object
+{
+    void sub_005935A0(int, int, int, int, int);
+};
+
+extern "C" char DAT_0074A634[];
+extern "C" char DAT_007BC3D8[];
+extern "C" int DAT_007BC448;
+extern "C" Object DAT_00827348;
+extern "C" char sub_006484B0[];
+extern "C" char sub_006E7EA0[];
+extern "C" char sub_0072D710[];
+extern "C" void __cdecl sub_0070276E(int);
+
+void __cdecl sub_00722F20(void)
+{
+    DAT_00827348.sub_005935A0((int)DAT_0074A634, (int)DAT_007BC3D8, DAT_007BC448, (int)sub_006E7EA0, (int)sub_006484B0);
+    sub_0070276E((int)sub_0072D710);
+}
+
+// ============================================================================
+// [VERIFIED] sub_00722F50 (0x00722F50, 48 B)
+// By: RRutherrfordd (Founder) | Flags: /O2 /Ot /Oy /G6 /Gd /GR /EHsc /Zp4
+// ============================================================================
+// bin: pc
+// va: 0x00722F50
+// what: 
+// tool: the portal's starter code (no AI), picked by Claude Opus 5.5
+
+// sub_00722F50 (PC 0x00722F50, 48 bytes)
+// Starter code written from the disassembly. Names and types are guesses; rename and
+// retype them as you work it out. Calls and globals already use their real addresses.
+
+struct Object
+{
+    void sub_005935D0(int, int, int, int, int);
+};
+
+extern "C" char DAT_0074A634[];
+extern "C" char DAT_007BC3D8[];
+extern "C" int DAT_007BC448;
+extern "C" Object DAT_0082735C;
+extern "C" char sub_006484B0[];
+extern "C" char sub_006E7EA0[];
+extern "C" char sub_0072D720[];
+extern "C" void __cdecl sub_0070276E(int);
+
+void __cdecl sub_00722F50(void)
+{
+    DAT_0082735C.sub_005935D0((int)DAT_0074A634, (int)DAT_007BC3D8, DAT_007BC448, (int)sub_006E7EA0, (int)sub_006484B0);
+    sub_0070276E((int)sub_0072D720);
+}
+
 // ============================================================================
 // [VERIFIED] sub_00722F80 (0x00722F80, 37 B)
 // By: RRutherrfordd (Founder) | Flags: /O2 /Ot /Oy /G6 /Gd /GR /EHsc /Zp4
@@ -580138,8 +594110,50 @@ void __cdecl sub_0072CA60(void)
     DAT_0080C7D4.sub_00558290();
 }
 
-// [TODO] 0x0072CA70 sub_0072CA70 (20 B)
-// [TODO] 0x0072CA90 sub_0072CA90 (20 B)
+// ============================================================================
+// [VERIFIED] sub_0072CA70 (0x0072CA70, 20 B)
+// By: RRutherrfordd (Founder) | Flags: /O2 /Ot /Oy /G6 /Gd /GR /EHsc /Zp4
+// ============================================================================
+// bin: pc
+// va: 0x0072CA70
+// what: 
+// tool: the portal's starter code (no AI), picked by Claude Opus 5.5
+
+// sub_0072CA70 (PC 0x0072CA70, 20 bytes)
+// Starter code written from the disassembly. Names and types are guesses; rename and
+// retype them as you work it out. Calls and globals already use their real addresses.
+
+extern "C" char DAT_0080CFD8[];
+extern "C" char sub_0043D6E0[];
+extern "C" void __stdcall sub_0070290D(int, int, int, int);
+
+void __cdecl sub_0072CA70(void)
+{
+    sub_0070290D((int)DAT_0080CFD8, 72, 103, (int)sub_0043D6E0);
+}
+
+// ============================================================================
+// [VERIFIED] sub_0072CA90 (0x0072CA90, 20 B)
+// By: RRutherrfordd (Founder) | Flags: /O2 /Ot /Oy /G6 /Gd /GR /EHsc /Zp4
+// ============================================================================
+// bin: pc
+// va: 0x0072CA90
+// what: 
+// tool: the portal's starter code (no AI), picked by Claude Opus 5.5
+
+// sub_0072CA90 (PC 0x0072CA90, 20 bytes)
+// Starter code written from the disassembly. Names and types are guesses; rename and
+// retype them as you work it out. Calls and globals already use their real addresses.
+
+extern "C" char DAT_0080C8D0[];
+extern "C" char sub_0043D6E0[];
+extern "C" void __stdcall sub_0070290D(int, int, int, int);
+
+void __cdecl sub_0072CA90(void)
+{
+    sub_0070290D((int)DAT_0080C8D0, 72, 25, (int)sub_0043D6E0);
+}
+
 // ============================================================================
 // [VERIFIED] sub_0072CAB0 (0x0072CAB0, 10 B)
 // By: RRutherrfordd (Founder) | Flags: /O2 /Ot /Oy /G6 /Gd /GR /EHsc /Zp4
@@ -580650,7 +594664,28 @@ void __cdecl sub_0072CC50(void)
     DAT_00811E3C.sub_00558290();
 }
 
-// [TODO] 0x0072CC60 sub_0072CC60 (23 B)
+// ============================================================================
+// [VERIFIED] sub_0072CC60 (0x0072CC60, 23 B)
+// By: RRutherrfordd (Founder) | Flags: /O2 /Ot /Oy /G6 /Gd /GR /EHsc /Zp4
+// ============================================================================
+// bin: pc
+// va: 0x0072CC60
+// what: 
+// tool: the portal's starter code (no AI), picked by Claude Opus 5.5
+
+// sub_0072CC60 (PC 0x0072CC60, 23 bytes)
+// Starter code written from the disassembly. Names and types are guesses; rename and
+// retype them as you work it out. Calls and globals already use their real addresses.
+
+extern "C" char DAT_00816F48[];
+extern "C" char sub_00494240[];
+extern "C" void __stdcall sub_0070290D(int, int, int, int);
+
+void __cdecl sub_0072CC60(void)
+{
+    sub_0070290D((int)DAT_00816F48, 288, 32, (int)sub_00494240);
+}
+
 // ============================================================================
 // [VERIFIED] sub_0072CC80 (0x0072CC80, 40 B)
 // By: RRutherrfordd (Founder) | Flags: /O2 /Ot /Oy /G6 /Gd /GR /EHsc /Zp4
@@ -580749,7 +594784,28 @@ void __cdecl sub_0072CCD0(void)
     DAT_0081CC0C.sub_006EBBD0();
 }
 
-// [TODO] 0x0072CCE0 sub_0072CCE0 (20 B)
+// ============================================================================
+// [VERIFIED] sub_0072CCE0 (0x0072CCE0, 20 B)
+// By: RRutherrfordd (Founder) | Flags: /O2 /Ot /Oy /G6 /Gd /GR /EHsc /Zp4
+// ============================================================================
+// bin: pc
+// va: 0x0072CCE0
+// what: 
+// tool: the portal's starter code (no AI), picked by Claude Opus 5.5
+
+// sub_0072CCE0 (PC 0x0072CCE0, 20 bytes)
+// Starter code written from the disassembly. Names and types are guesses; rename and
+// retype them as you work it out. Calls and globals already use their real addresses.
+
+extern "C" char DAT_0081CC98[];
+extern "C" char sub_004A1570[];
+extern "C" void __stdcall sub_0070290D(int, int, int, int);
+
+void __cdecl sub_0072CCE0(void)
+{
+    sub_0070290D((int)DAT_0081CC98, 76, 2, (int)sub_004A1570);
+}
+
 // ============================================================================
 // [VERIFIED] sub_0072CD00 (0x0072CD00, 10 B)
 // By: RRutherrfordd (Founder) | Flags: /O2 /Ot /Oy /G6 /Gd /GR /EHsc /Zp4

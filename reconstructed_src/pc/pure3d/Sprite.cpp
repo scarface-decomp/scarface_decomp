@@ -1,8 +1,8 @@
 // ============================================================================
-// SCARFACE: THE WORLD IS YOURS — Retail PC Scarface.exe v1.00.2, pure3d/Sprite.cpp (11 verified)
+// SCARFACE: THE WORLD IS YOURS — Retail PC Scarface.exe v1.00.2, pure3d/Sprite.cpp (12 verified)
 // GENERATED from reports/verified_registry.json by portal/tools/registry_outputs.py. Do not edit.
-// PROGRESS: 11 of 17 functions matched (64.71%). NOT COMPLETE YET.
-// The 6 still to do are listed in their place in Original_Binary_Order_PC_1002.cpp as "// [TODO] address name (size)"
+// PROGRESS: 12 of 17 functions matched (70.59%). NOT COMPLETE YET.
+// The 5 still to do are listed in their place in Original_Binary_Order_PC_1002.cpp as "// [TODO] address name (size)"
 // lines, so you can see what is missing and where; matched ones are the C++ itself.
 // Every [VERIFIED] block compiled byte-for-byte with Microsoft (R) 32-bit C/C++ Optimizing Compiler Version 13.10.3052 for 80x86.
 // Blocks marked 'excerpt' are cut from the named source file and are built from that file;
@@ -372,6 +372,72 @@ bool Sprite::vfunc_12()
         return m_Field44->m_Flag2;
     }
     return false;
+}
+
+}
+
+// ============================================================================
+// [VERIFIED] pure3d::Sprite::vfunc_08 (0x0068D750, 68 B)
+// By: RRutherrfordd (Founder) | Flags: /O2 /Ot /Oy /G7 /Gd /GR /EHsc /Zp4
+// ============================================================================
+// bin: pc
+// va: 0x0068D750
+// what: 
+// tool: the portal's starter code (no AI), picked by Claude Opus 5.5
+
+// pure3d::Sprite::vfunc_08 (PC 0x0068D750, 68 bytes)
+// Starter code written from the disassembly. Names and types are guesses; rename and
+// retype them as you work it out. Calls and globals already use their real addresses.
+
+struct Object
+{
+    virtual void vfunc_00();
+    virtual void vfunc_01();
+    virtual void vfunc_02();
+    virtual void vfunc_03();
+    virtual void vfunc_04();
+    virtual void vfunc_05(int, int);
+};
+
+extern "C" char sub_00584554[];
+
+namespace pure3d {
+
+class Sprite
+{
+public:
+    virtual void vfunc_00();
+    virtual void vfunc_01();
+    virtual void vfunc_02();
+    virtual void vfunc_03();
+    virtual void vfunc_04();
+    virtual void vfunc_05();
+    virtual void vfunc_06();
+    virtual void vfunc_07();
+    virtual void vfunc_08();
+    void sub_0068D680(int);
+    char m_pad04[0x34];
+    int m_Field38; // +0x38
+    char m_pad3C[0x4];
+    int m_Field40; // +0x40
+    int m_Field44; // +0x44
+    char m_pad48[0x51];
+    bool m_Field99; // +0x99
+};
+
+void Sprite::vfunc_08()
+{
+    int r_edi;
+
+    r_edi = 0;
+    if (m_Field38 > 0) {
+        do {
+            ((Object*)*(int*)(m_Field44 + 12))->vfunc_05((int)sub_00584554, *(int*)(*(int*)(m_Field40 + (r_edi * 4)) + 12));
+            m_Field99 = true;
+            sub_0068D680(r_edi);
+            r_edi += 1;
+        } while (r_edi < m_Field38);
+    }
 }
 
 }
