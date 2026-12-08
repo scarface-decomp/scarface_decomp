@@ -215,3 +215,31 @@ def test_packet_gives_a_lead_from_the_streaming_bug_report(monkeypatch, tmp_path
     monkeypatch.setattr(A, "_RECOMP_LEADS", None)
     monkeypatch.setattr(A, "ROOT", tmp_path / "nothing here")
     assert A.recomp_lead("xb", 0x93590) == ""
+
+
+def test_packet_says_what_a_pc_functions_exception_frame_holds(monkeypatch, tmp_path):
+    (tmp_path / "reports").mkdir()
+    (tmp_path / "reports" / "eh_frames_pc.json").write_text(json.dumps({"functions": {"0x00401000": {
+        "frame": "0x00730000", "states": 4, "objects": [
+            {"state": 0, "back_to": -1, "kind": "local", "at": "-0x24", "calls": "0x00402000", "what": "Foo::~Foo"},
+            {"state": 1, "back_to": 0, "kind": "pointer", "at": "-0x10", "member": 0x18, "calls": "0x00403000",
+             "what": "Bar::~Bar"},
+            {"state": 2, "back_to": 1, "kind": "delete", "at": "-0x14", "calls": "0x00404000", "what": "OperatorDelete"},
+            {"state": 3, "back_to": -1, "kind": "static", "guard": "0x00800000", "bit": 1}],
+        "try": [{"states": [0, 1], "catch": ["..."]}]}}}))
+    monkeypatch.setattr(A, "ROOT", tmp_path)
+    monkeypatch.setattr(A, "_EH_FRAMES", None)
+    lead = A.eh_lead("pc", 0x00401000)
+    assert "4 clean-up state(s)" in lead and "ebp-0x24 destroyed by Foo::~Foo" in lead
+    assert "+0x18 of [ebp-0x10]" in lead and "freed by OperatorDelete" in lead and "guard DAT_00800000, bit 1" in lead
+    assert "catches ..." in lead
+    assert A.eh_lead("pc", 0x00401010) == "" and A.eh_lead("xb", 0x00401000) == ""
+
+
+def test_the_exception_frames_file_points_at_listed_pc_functions():
+    root = Path(__file__).resolve().parents[2]
+    d = json.loads((root / "reports" / "eh_frames_pc.json").read_text(encoding="utf-8"))
+    assert len(d["functions"]) > 2000
+    for k, e in d["functions"].items():
+        assert 0x401000 <= int(k, 16) < 0x72F000
+        assert e["states"] == len(e["objects"]) and [o["state"] for o in e["objects"]] == list(range(e["states"]))
