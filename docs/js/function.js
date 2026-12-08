@@ -7,6 +7,8 @@
   // The list of rebuilt functions (portal/tools/registry_outputs.py): beside this page, or in the repository's docs/.
   // It has no code; each function links to its own lines on GitHub.
   var SITE = ['', RAW + 'docs/'];
+  // On the live site, GitHub only: Cloudflare can keep an old copy of a file the site no longer deploys (docs/README.md).
+  if (!/^(localhost|127\.0\.0\.1|\[::1\]|)$/.test(location.hostname)) { SOURCES = [RAW + 'reports/']; SITE = [RAW + 'docs/']; }
   // ps2pause, ps2exotics, ...: the PS2 program's code overlays (portal/tools/ps2_overlay.py)
   var BIN = { xb: 'Xbox', pc: 'PC 1.00.2', proto: 'Xbox prototype (April 2006)', ps2: 'PS2',
               ps2pause: 'PS2 pause menu', ps2exotics: 'PS2 exotics shop', ps2modals: 'PS2 business screens',

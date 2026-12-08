@@ -2,6 +2,8 @@
 (function () {
   'use strict';
   var BASES = ['', 'https://raw.githubusercontent.com/scarface-decomp/scarface_decomp/main/docs/'];
+  // On the live site, GitHub only: Cloudflare can keep an old copy of a file the site no longer deploys (docs/README.md).
+  if (!/^(localhost|127\.0\.0\.1|\[::1\]|)$/.test(location.hostname)) BASES = BASES.slice(1);
   var PAGE = 200;
   var $ = function (id) { return document.getElementById(id); };
   var fmt = function (n) { return Number(n || 0).toLocaleString('en-US'); };

@@ -5,6 +5,8 @@
   var REPO = 'scarface-decomp/scarface_decomp', BRANCH = 'main';
   var RAW = 'https://raw.githubusercontent.com/' + REPO + '/' + BRANCH + '/';
   var SITE = ['', RAW + 'docs/'];
+  // On the live site, GitHub only: Cloudflare can keep an old copy of a file the site no longer deploys (docs/README.md).
+  if (!/^(localhost|127\.0\.0\.1|\[::1\]|)$/.test(location.hostname)) SITE = [RAW + 'docs/'];
   var ORDER = ['pc', 'xb', 'proto', 'ps2'];     // the PC game, the main target, first
   var TAB = { xb: 'Xbox', pc: 'PC 1.00.2', proto: 'Xbox prototype', ps2: 'PS2' };
   // the versions the portal's agent.py works on; the PS2 game is worked on through decomp.me
