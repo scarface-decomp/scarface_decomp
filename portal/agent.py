@@ -359,22 +359,27 @@ _CLASS_HINTS = None
 
 
 def class_hint(b: str, va: int) -> str:
-    """What reports/class_hints_xb.json says about an Xbox function with no class of its own ("" for none):
-    a lead from published research, to check against the code."""
+    """What reports/class_hints_<pc|xb>.json says about a function with no class of its own ("" for none):
+    a lead from published research (scarface-p3d's coverage table), to check against the code."""
     global _CLASS_HINTS
-    if b != "xb":
+    if b not in ("pc", "xb"):
         return ""
     if _CLASS_HINTS is None:
-        try:
-            rows = json.loads((ROOT / "reports" / "class_hints_xb.json").read_text(encoding="utf-8")).get("hints", [])
-            _CLASS_HINTS = {int(r[0], 16): r for r in rows}
-        except (OSError, ValueError, IndexError):
-            _CLASS_HINTS = {}
-    r = _CLASS_HINTS.get(va)
+        _CLASS_HINTS = {}
+        for which in ("pc", "xb"):
+            try:
+                rows = json.loads((ROOT / "reports" / f"class_hints_{which}.json").read_text(encoding="utf-8")).get("hints", [])
+                _CLASS_HINTS[which] = {int(r[0], 16): r for r in rows}
+            except (OSError, ValueError, IndexError):
+                _CLASS_HINTS[which] = {}
+    r = _CLASS_HINTS.get(b, {}).get(va)
     if not r:
         return ""
     how = {"vtable": "it is in that class's virtual table", "ctor/vtref": "it writes that class's virtual table pointer",
            "callers": "everything that calls it is a method of that class, so it may be a helper and not a member"}
+    if b == "pc":
+        return (f"scarface-p3d's coverage table attributes it to {r[1]} ({r[3]}): {how.get(r[2], r[2])}. "
+                "Check it against the code.")
     return (f"its PC twin ({r[3]}) is attributed to {r[1]} by scarface-p3d's coverage table: "
             f"{how.get(r[2], r[2])}. Check it against the code.")
 

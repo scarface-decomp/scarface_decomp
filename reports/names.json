@@ -551,15 +551,10 @@
       "by": "hnr-src-2003: the 2003 Hit & Run reference pack (reader: Claude for RRutherrfordd), checked against the PC 1.00.2 code",
       "why": "The 2003 engine's own source of ``, compiled unchanged with the project's compiler, gives exactly the bytes of the PC function 0x0072AC60; where that source refers to `void d3dShader::SetTwoSided(int)`, the PC function refers to this address (at +0x4E), and no other 2003 name meets here. The class is the one the game's type information calls pure3d::d3dShader."
     },
-    "pc:0x006525C0": {
-      "name": "sim::PhysicsJoint::UpdateForPhysicsProperties",
-      "by": "hnr-src-2003: the 2003 Hit & Run reference pack (reader: Claude for RRutherrfordd), checked against the PC 1.00.2 code",
-      "why": "The 2003 engine's own source of `void sim::PhysicsJoint::SetParentObject(sim::ArticulatedPhysicsObject *)`, compiled unchanged with the project's compiler, gives exactly the bytes of the PC function 0x00652650; where that source refers to `void sim::PhysicsJoint::UpdateForPhysicsProperties(void)`, the PC function refers to this address (at +0x8), and no other 2003 name meets here. The name is the 2003 one as it is."
-    },
     "pc:0x00652650": {
-      "name": "sim::PhysicsJoint::SetParentObject",
-      "by": "hnr-src-2003: the 2003 Hit & Run reference pack (reader: Claude for RRutherrfordd), checked against the PC 1.00.2 code",
-      "why": "The 2003 engine's own source of `void sim::PhysicsJoint::SetParentObject(sim::ArticulatedPhysicsObject *)`, compiled unchanged with the project's compiler, gives exactly this function's 15 bytes (addresses aside), and no other PC function has those bytes. The name is the 2003 one as it is; Scarface's type information has no class to check its namespace against. The argument types are that declaration's, not checked one by one here."
+      "name": "pure3d::d3dSimpleShader::SetBlendMode",
+      "by": "scarface-p3d by aap (published research, MIT; its author worked with leaked source at hand), checked against the PC 1.00.2 code by Claude for RRutherrfordd, 2026-12-08",
+      "why": "Its only caller is the constructor at 0x00709110, which stores pure3d::d3dShadowDecalShader's vtable, so it is a shader setting, not the physics-joint method the earlier masked-address match gave. The name is the one scarface-p3d gives it. Corrects the earlier name `sim::PhysicsJoint::SetParentObject`."
     },
     "pc:0x006526F0": {
       "name": "pure3d::d3dShader::EnableLighting",
@@ -792,14 +787,14 @@
       "why": "It stores the vtable 0x00768BD4, whose type information names pure3d::Entity, clears the reference count at +0x04 and the name key at +0x08 and returns this: the default constructor. The constructors of the fight factories (0x00410CD0 and its look-alikes) call it first on the object they build."
     },
     "pc:0x006684D0": {
-      "name": "tAnimatedObjectFrameController::Clone",
-      "by": "hnr-src-2003: the 2003 Hit & Run reference pack (reader: Claude for RRutherrfordd), checked against the PC 1.00.2 code",
-      "why": "The 2003 engine's own source of `virtual tFrameController * tAnimatedObjectFrameController::Clone(void)`, compiled unchanged with the project's compiler, gives exactly this function's 31 bytes (addresses aside), and no other PC function has those bytes. The name is the 2003 one as it is; the class has no type information in Scarface. The argument types are that declaration's, not checked one by one here."
+      "name": "CreatePose",
+      "by": "scarface-p3d by aap (published research, MIT; its author worked with leaked source at hand), checked against the PC 1.00.2 code by Claude for RRutherrfordd, 2026-12-08",
+      "why": "It allocates an object and runs pure3d::Pose::Pose (0x00669A20) on it; its callers are Pose's copy and the composite-drawable loader. The earlier name (a frame controller's Clone) came from a masked-address match, which the Pose constructor rules out. The name is the one scarface-p3d gives it. Corrects the earlier name `tAnimatedObjectFrameController::Clone`."
     },
     "pc:0x00669A20": {
-      "name": "tAnimatedObjectFrameController::tAnimatedObjectFrameController",
-      "by": "hnr-src-2003: the 2003 Hit & Run reference pack (reader: Claude for RRutherrfordd), checked against the PC 1.00.2 code",
-      "why": "The 2003 engine's own source of `virtual tFrameController * tAnimatedObjectFrameController::Clone(void)`, compiled unchanged with the project's compiler, gives exactly the bytes of the PC function 0x006684D0; where that source refers to `tAnimatedObjectFrameController::tAnimatedObjectFrameController(tAnimatedObjectFrameController *)`, the PC function refers to this address (at +0x15), and no other 2003 name meets here. The name is the 2003 one as it is."
+      "name": "pure3d::Pose::Pose",
+      "by": "the game's run-time type information (the vtable this constructor stores at offset 0), checked by Claude for RRutherrfordd, 2026-12-08",
+      "why": "It stores the vtable whose type information names pure3d::Pose at offset 0 of `this`, so it is Pose's constructor. The earlier name came from a 2003 function whose compiled bytes match with the addresses masked, which only shows the same shape, not the same class. Corrects the earlier name `tAnimatedObjectFrameController::tAnimatedObjectFrameController`."
     },
     "pc:0x00669F30": {
       "name": "pure3d::SimpleFrameController::SimpleFrameController",
@@ -1012,9 +1007,9 @@
       "why": "The 2003 engine's own source of `void ConvertImage32To32(pddiColour *, unsigned int *, pddiLockInfo *)`, compiled unchanged with the project's compiler, gives exactly this function's 259 bytes (addresses aside), and no other PC function has those bytes. A free function: the 2003 name as it is. The argument types are that declaration's, not checked one by one here."
     },
     "pc:0x006AC670": {
-      "name": "choreo::LocomotionDriver::LocomotionDriver",
-      "by": "hnr-src-2003: the 2003 Hit & Run reference pack (reader: Claude for RRutherrfordd), checked against the PC 1.00.2 code",
-      "why": "The 2003 engine's own source of `choreo::LocomotionDriver * choreo::Locomotion::NewLocomotionDriver(void)`, compiled unchanged with the project's compiler, gives exactly the bytes of the PC function 0x006AC7F0; where that source refers to `choreo::LocomotionDriver::LocomotionDriver(choreo::Locomotion *)`, the PC function refers to this address (at +0x15), and no other 2003 name meets here. The name is the 2003 one as it is."
+      "name": "pure3d::ParticlePointGenerator::ParticlePointGenerator",
+      "by": "the game's run-time type information (the vtable this constructor stores at offset 0), checked by Claude for RRutherrfordd, 2026-12-08",
+      "why": "It stores pure3d::ParticleGenerator's vtable and then pure3d::ParticlePointGenerator's at offset 0 of `this` (base first, then its own), so it is ParticlePointGenerator's constructor. The earlier name came from a masked-address match through another function. Corrects the earlier name `choreo::LocomotionDriver::LocomotionDriver`."
     },
     "pc:0x006AE5C0": {
       "name": "tColourOffset::tColourOffset",
@@ -2066,25 +2061,15 @@
       "by": "hnr-src-2003: the 2003 Hit & Run reference pack (reader: Claude for RRutherrfordd), checked against the PC 1.00.2 code",
       "why": "The class has a twin in the 2003 engine, and the function in this slot of its vtable is near-identical code to the 2003 one of that name (addresses aside), compared on PC 1.00.2. The 2003 declaration is `void SetIndices(unsigned short*, int)`; the argument types are that declaration's, not checked one by one here."
     },
-    "pc:0x007044D0": {
-      "name": "AllocPointSpriteShader",
-      "by": "hnr-src-2003: the 2003 Hit & Run reference pack (reader: Claude for RRutherrfordd), checked against the PC 1.00.2 code",
-      "why": "The 2003 engine's own source of `pddiBaseShader * AllocPointSpriteShader(pddiRenderContext *, char const *, char const *)`, compiled unchanged with the project's compiler, gives exactly this function's 33 bytes (addresses aside), and no other PC function has those bytes. A free function: the 2003 name as it is. The argument types are that declaration's, not checked one by one here."
-    },
-    "pc:0x00704560": {
-      "name": "AllocProjectedTextureShader",
-      "by": "hnr-src-2003: the 2003 Hit & Run reference pack (reader: Claude for RRutherrfordd), checked against the PC 1.00.2 code",
-      "why": "The 2003 engine's own source of `pddiBaseShader * AllocProjectedTextureShader(pddiRenderContext *, char const *, char const *)`, compiled unchanged with the project's compiler, gives exactly this function's 33 bytes (addresses aside), and no other PC function has those bytes. A free function: the 2003 name as it is. The argument types are that declaration's, not checked one by one here."
-    },
     "pc:0x00704770": {
       "name": "d3dShaderSetup",
       "by": "hnr-src-2003: the 2003 Hit & Run reference pack (reader: Claude for RRutherrfordd), checked against the PC 1.00.2 code",
       "why": "The 2003 engine's own source of `d3dDevice::d3dDevice(IDirect3D8 *)`, compiled unchanged with the project's compiler, gives exactly the bytes of the PC function 0x00703560; where that source refers to `void d3dShaderSetup(IDirect3D8 *)`, the PC function refers to this address (at +0x22), and no other 2003 name meets here. A free function: the 2003 name as it is."
     },
     "pc:0x007048E0": {
-      "name": "pure3d::d3dPointSpriteShader::d3dPointSpriteShader",
-      "by": "hnr-src-2003: the 2003 Hit & Run reference pack (reader: Claude for RRutherrfordd), checked against the PC 1.00.2 code",
-      "why": "The 2003 engine's own source of `pddiBaseShader * AllocPointSpriteShader(pddiRenderContext *, char const *, char const *)`, compiled unchanged with the project's compiler, gives exactly the bytes of the PC function 0x007044D0; where that source refers to `d3dPointSpriteShader::d3dPointSpriteShader(d3dContext *)`, the PC function refers to this address (at +0x19), and no other 2003 name meets here. The class is the one the game's type information calls pure3d::d3dPointSpriteShader."
+      "name": "pure3d::d3dErrorShader::d3dErrorShader",
+      "by": "the game's run-time type information (the vtable this constructor stores at offset 0), checked by Claude for RRutherrfordd, 2026-12-08",
+      "why": "It stores the vtable whose type information names pure3d::d3dErrorShader at offset 0 of `this`. The earlier name came from a masked-address match through 0x007044D0. Corrects the earlier name `pure3d::d3dPointSpriteShader::d3dPointSpriteShader`."
     },
     "pc:0x007050D0": {
       "name": "DebugConsole::SetPointerInputCallback",
@@ -2097,9 +2082,9 @@
       "why": "The 2003 engine's own source of `virtual void DebugConsole::SetKeyboardInputCallback(IRadDebugConsoleKeyboardInputCallback *)`, compiled unchanged with the project's compiler, gives exactly this function's 13 bytes (addresses aside), and no other PC function has those bytes. The name is the 2003 one as it is; the class has no type information in Scarface. The argument types are that declaration's, not checked one by one here."
     },
     "pc:0x007050F0": {
-      "name": "d3dProjectedTextureShader::d3dProjectedTextureShader",
-      "by": "hnr-src-2003: the 2003 Hit & Run reference pack (reader: Claude for RRutherrfordd), checked against the PC 1.00.2 code",
-      "why": "The 2003 engine's own source of `pddiBaseShader * AllocProjectedTextureShader(pddiRenderContext *, char const *, char const *)`, compiled unchanged with the project's compiler, gives exactly the bytes of the PC function 0x00704560; where that source refers to `d3dProjectedTextureShader::d3dProjectedTextureShader(d3dContext *)`, the PC function refers to this address (at +0x19), and no other 2003 name meets here. The name is the 2003 one as it is."
+      "name": "pure3d::d3dPointSpriteShader::d3dPointSpriteShader",
+      "by": "the game's run-time type information (the vtable this constructor stores at offset 0), checked by Claude for RRutherrfordd, 2026-12-08",
+      "why": "It stores the vtable whose type information names pure3d::d3dPointSpriteShader at offset 0 of `this`. The earlier name came from a masked-address match through 0x00704560. Corrects the earlier name `d3dProjectedTextureShader::d3dProjectedTextureShader`."
     },
     "pc:0x00705470": {
       "name": "pure3d::d3dSimpleShader::SetMultiCBVBlendMode",
@@ -48039,9 +48024,9 @@
       "why": "it allocates a new Item from `arg`, stores it in the next free slot of the item array, and records that slot index as the current group's first item if the group had none (-1). (suggested by claude-fable-5-2)"
     },
     "pc:0x0059C400": {
-      "name": "Class_sub_0059C400::Class_sub_0059C400",
-      "by": "RRutherrfordd (Founder)",
-      "why": "It calls the base constructor at 0x00444D00, stores the vtable 0x0074C79C, constructs the member at +0x24 and returns this, so it is this class's constructor. (suggested by claude-fable-5-2)"
+      "name": "FireTemplate::FireTemplate",
+      "by": "the game's run-time type information (the vtable this constructor stores at offset 0), checked by Claude for RRutherrfordd, 2026-12-08",
+      "why": "It calls the base constructor, then stores the vtable 0x0074C79C, whose type information names FireTemplate, at offset 0 of `this`. Corrects the earlier name `Class_sub_0059C400::Class_sub_0059C400`."
     },
     "pc:0x006A1830": {
       "name": "pure3d::VertexAnimController::ScalarDeletingDestructor",
@@ -48114,9 +48099,9 @@
       "why": "it makes ten (name, entry) registration calls and then adds thirteen newly created handler objects to the one registry object through the same member function (suggested by claude-fable-5-2)"
     },
     "pc:0x0067E920": {
-      "name": "Class_0067E920::Class_0067E920",
-      "by": "RRutherrfordd (Founder)",
-      "why": "it calls the base constructor sub_006683F0 on `this`, installs its own vtable, fills in the members and returns `this`, so it is this class's constructor taking (name, arg2). (suggested by claude-fable-5-2)"
+      "name": "pure3d::Shader::Shader",
+      "by": "the game's run-time type information (the vtable this constructor stores at offset 0), checked by Claude for RRutherrfordd, 2026-12-08",
+      "why": "It calls the base constructor (pure3d::Entity's), then stores the vtable whose type information names pure3d::Shader at offset 0 of `this`. Corrects the earlier name `Class_0067E920::Class_0067E920`."
     },
     "pc:0x0040B270": {
       "name": "Script::SetMaxNPCTwoHandedWeaponUpperBodyTwistAngles",
@@ -62304,9 +62289,9 @@
       "why": "it returns false for a null or empty string or one that case-insensitively equals any of three fixed strings, and true otherwise (suggested by claude-fable-5-2)"
     },
     "pc:0x004F0780": {
-      "name": "Class_sub_004F0780::Class_sub_004F0780",
-      "by": "RRutherrfordd (Founder)",
-      "why": "it returns `this` in eax, runs under an exception frame guarding the base sub-object, and does nothing but give every member its initial value, so it is the class's constructor. (suggested by claude-fable-5-2)"
+      "name": "PauseManager::PauseManager",
+      "by": "the game's run-time type information (the vtable this constructor stores at offset 0), checked by Claude for RRutherrfordd, 2026-12-08",
+      "why": "It stores the vtable whose type information names PauseManager at offset 0 of `this` and gives every member its starting value. Corrects the earlier name `Class_sub_004F0780::Class_sub_004F0780`."
     },
     "pc:0x00512D50": {
       "name": "Class_00512D50::ForwardCachedLookupPair",
@@ -63442,6 +63427,751 @@
       "name": "ReleaseHeldObjectAndDestroy",
       "by": "RRutherrfordd (Founder)",
       "why": "It is a destructor (EH frame, vtable at +0x00 reset to 0x0073E7E8) that calls Release (vtable slot 1) on the pointer at +0x08 if it is non-null and then nulls it. (suggested by claude-fable-5-2)"
+    },
+    "pc:0x0040FEC0": {
+      "name": "pure3d::Entity::SetName",
+      "by": "scarface-p3d by aap (published research, MIT; its author worked with leaked source at hand), the class checked against the game's run-time type information by Claude for RRutherrfordd, 2026-12-08",
+      "why": "Slot 6 of the vtable whose type information names pure3d::Entity; the method name is scarface-p3d's, the class is the game's own."
+    },
+    "pc:0x00414E10": {
+      "name": "pure3d::pddiObject::Release",
+      "by": "scarface-p3d by aap (published research, MIT; its author worked with leaked source at hand), the class checked against the game's run-time type information by Claude for RRutherrfordd, 2026-12-08",
+      "why": "Slot 1 of the vtable whose type information names pure3d::pddiObject; the method name is scarface-p3d's, the class is the game's own."
+    },
+    "pc:0x0043F710": {
+      "name": "NISManager::NISManager",
+      "by": "scarface-p3d by aap (published research, MIT; its author worked with leaked source at hand), the class checked against the game's run-time type information by Claude for RRutherrfordd, 2026-12-08",
+      "why": "It stores the vtable whose type information names NISManager at offset 0 of `this`, so it is that class's constructor (scarface-p3d calls it NISManager::ctor)."
+    },
+    "pc:0x0045D360": {
+      "name": "renderer::Display_List::Display",
+      "by": "scarface-p3d by aap (published research, MIT; its author worked with leaked source at hand), the class checked against the game's run-time type information by Claude for RRutherrfordd, 2026-12-08",
+      "why": "Slot 7 of the vtable whose type information names renderer::Display_List; the method name is scarface-p3d's, the class is the game's own."
+    },
+    "pc:0x00465100": {
+      "name": "pure3d::TargaHandler::GetExtension",
+      "by": "scarface-p3d by aap (published research, MIT; its author worked with leaked source at hand), the class checked against the game's run-time type information by Claude for RRutherrfordd, 2026-12-08",
+      "why": "Slot 7 of the vtable whose type information names pure3d::TargaHandler; the method name is scarface-p3d's, the class is the game's own."
+    },
+    "pc:0x0046D130": {
+      "name": "pure3d::Entity::Clone",
+      "by": "scarface-p3d by aap (published research, MIT; its author worked with leaked source at hand), the class checked against the game's run-time type information by Claude for RRutherrfordd, 2026-12-08",
+      "why": "Slot 5 of the vtable whose type information names pure3d::Entity; the method name is scarface-p3d's, the class is the game's own."
+    },
+    "pc:0x0046D780": {
+      "name": "renderer::DecalPrimitive::DecalPrimitive",
+      "by": "scarface-p3d by aap (published research, MIT; its author worked with leaked source at hand), the class checked against the game's run-time type information by Claude for RRutherrfordd, 2026-12-08",
+      "why": "It stores the vtable whose type information names renderer::DecalPrimitive at offset 0 of `this`, so it is that class's constructor (scarface-p3d calls it renderer::DecalPrimitive::ctor)."
+    },
+    "pc:0x0046F2E0": {
+      "name": "renderer::InstancePrimitive::InstancePrimitive",
+      "by": "scarface-p3d by aap (published research, MIT; its author worked with leaked source at hand), the class checked against the game's run-time type information by Claude for RRutherrfordd, 2026-12-08",
+      "why": "It stores the vtable whose type information names renderer::InstancePrimitive at offset 0 of `this`, so it is that class's constructor (scarface-p3d calls it renderer::InstancePrimitive::ctor)."
+    },
+    "pc:0x00470820": {
+      "name": "renderer::OceanPrimitive::OceanPrimitive",
+      "by": "scarface-p3d by aap (published research, MIT; its author worked with leaked source at hand), the class checked against the game's run-time type information by Claude for RRutherrfordd, 2026-12-08",
+      "why": "It stores the vtable whose type information names renderer::OceanPrimitive at offset 0 of `this`, so it is that class's constructor (scarface-p3d calls it renderer::OceanPrimitive::ctor)."
+    },
+    "pc:0x00479370": {
+      "name": "renderer::VehiclePrimitive::VehiclePrimitive",
+      "by": "scarface-p3d by aap (published research, MIT; its author worked with leaked source at hand), the class checked against the game's run-time type information by Claude for RRutherrfordd, 2026-12-08",
+      "why": "It stores the vtable whose type information names renderer::VehiclePrimitive at offset 0 of `this`, so it is that class's constructor (scarface-p3d calls it renderer::VehiclePrimitive::ctor)."
+    },
+    "pc:0x0047AF60": {
+      "name": "renderer::WakePrimitive::WakePrimitive",
+      "by": "scarface-p3d by aap (published research, MIT; its author worked with leaked source at hand), the class checked against the game's run-time type information by Claude for RRutherrfordd, 2026-12-08",
+      "why": "It stores the vtable whose type information names renderer::WakePrimitive at offset 0 of `this`, so it is that class's constructor (scarface-p3d calls it renderer::WakePrimitive::ctor)."
+    },
+    "pc:0x0047FDF0": {
+      "name": "ResourceManager::ResourceList::ResourceList",
+      "by": "scarface-p3d by aap (published research, MIT; its author worked with leaked source at hand), the class checked against the game's run-time type information by Claude for RRutherrfordd, 2026-12-08",
+      "why": "It stores the vtable whose type information names ResourceManager::ResourceList at offset 0 of `this`, so it is that class's constructor (scarface-p3d calls it ResourceManager::ResourceList::ctor)."
+    },
+    "pc:0x0049B9E0": {
+      "name": "SoundManager::SoundFlowClient::SoundFlowClient",
+      "by": "scarface-p3d by aap (published research, MIT; its author worked with leaked source at hand), the class checked against the game's run-time type information by Claude for RRutherrfordd, 2026-12-08",
+      "why": "It stores the vtable whose type information names SoundManager::SoundFlowClient at offset 0 of `this`, so it is that class's constructor (scarface-p3d calls it SoundManager::SoundFlowClient::ctor)."
+    },
+    "pc:0x004B5340": {
+      "name": "StreamManagerFlowClient::StreamManagerFlowClient",
+      "by": "scarface-p3d by aap (published research, MIT; its author worked with leaked source at hand), the class checked against the game's run-time type information by Claude for RRutherrfordd, 2026-12-08",
+      "why": "It stores the vtable whose type information names StreamManagerFlowClient at offset 0 of `this`, so it is that class's constructor (scarface-p3d calls it StreamManagerFlowClient::ctor)."
+    },
+    "pc:0x004EC520": {
+      "name": "CVManager::CVManager",
+      "by": "scarface-p3d by aap (published research, MIT; its author worked with leaked source at hand), the class checked against the game's run-time type information by Claude for RRutherrfordd, 2026-12-08",
+      "why": "It stores the vtable whose type information names CVManager at offset 0 of `this`, so it is that class's constructor (scarface-p3d calls it CVManager::ctor)."
+    },
+    "pc:0x0064B650": {
+      "name": "pure3d::d3dContext::DrawPrimBuf",
+      "by": "scarface-p3d by aap (published research, MIT; its author worked with leaked source at hand), the class checked against the game's run-time type information by Claude for RRutherrfordd, 2026-12-08",
+      "why": "Slot 34 of the vtable whose type information names pure3d::d3dContext; the method name is scarface-p3d's, the class is the game's own."
+    },
+    "pc:0x006524F0": {
+      "name": "pure3d::d3dShader::d3dShader",
+      "by": "scarface-p3d by aap (published research, MIT; its author worked with leaked source at hand), the class checked against the game's run-time type information by Claude for RRutherrfordd, 2026-12-08",
+      "why": "It stores the vtable whose type information names pure3d::d3dShader at offset 0 of `this`, so it is that class's constructor (scarface-p3d calls it pure3d::d3dShader::ctor)."
+    },
+    "pc:0x00652820": {
+      "name": "pure3d::pddiBaseShader::SetTexture",
+      "by": "scarface-p3d by aap (published research, MIT; its author worked with leaked source at hand), the class checked against the game's run-time type information by Claude for RRutherrfordd, 2026-12-08",
+      "why": "Slot 5 of the vtable whose type information names pure3d::pddiBaseShader; the method name is scarface-p3d's, the class is the game's own."
+    },
+    "pc:0x00652880": {
+      "name": "pure3d::pddiBaseShader::SetInt",
+      "by": "scarface-p3d by aap (published research, MIT; its author worked with leaked source at hand), the class checked against the game's run-time type information by Claude for RRutherrfordd, 2026-12-08",
+      "why": "Slot 6 of the vtable whose type information names pure3d::pddiBaseShader; the method name is scarface-p3d's, the class is the game's own."
+    },
+    "pc:0x006528E0": {
+      "name": "pure3d::pddiBaseShader::SetFloat",
+      "by": "scarface-p3d by aap (published research, MIT; its author worked with leaked source at hand), the class checked against the game's run-time type information by Claude for RRutherrfordd, 2026-12-08",
+      "why": "Slot 7 of the vtable whose type information names pure3d::pddiBaseShader; the method name is scarface-p3d's, the class is the game's own."
+    },
+    "pc:0x00652940": {
+      "name": "pure3d::pddiBaseShader::SetColour",
+      "by": "scarface-p3d by aap (published research, MIT; its author worked with leaked source at hand), the class checked against the game's run-time type information by Claude for RRutherrfordd, 2026-12-08",
+      "why": "Slot 8 of the vtable whose type information names pure3d::pddiBaseShader; the method name is scarface-p3d's, the class is the game's own."
+    },
+    "pc:0x006529A0": {
+      "name": "pure3d::pddiBaseShader::SetVector",
+      "by": "scarface-p3d by aap (published research, MIT; its author worked with leaked source at hand), the class checked against the game's run-time type information by Claude for RRutherrfordd, 2026-12-08",
+      "why": "Slot 9 of the vtable whose type information names pure3d::pddiBaseShader; the method name is scarface-p3d's, the class is the game's own."
+    },
+    "pc:0x00652A00": {
+      "name": "pure3d::pddiBaseShader::SetMatrix",
+      "by": "scarface-p3d by aap (published research, MIT; its author worked with leaked source at hand), the class checked against the game's run-time type information by Claude for RRutherrfordd, 2026-12-08",
+      "why": "Slot 10 of the vtable whose type information names pure3d::pddiBaseShader; the method name is scarface-p3d's, the class is the game's own."
+    },
+    "pc:0x00652B60": {
+      "name": "pure3d::pddiBaseShader::SetMaterial",
+      "by": "scarface-p3d by aap (published research, MIT; its author worked with leaked source at hand), the class checked against the game's run-time type information by Claude for RRutherrfordd, 2026-12-08",
+      "why": "Slot 12 of the vtable whose type information names pure3d::pddiBaseShader; the method name is scarface-p3d's, the class is the game's own."
+    },
+    "pc:0x00654130": {
+      "name": "pure3d::d3dDisplay::d3dDisplay",
+      "by": "scarface-p3d by aap (published research, MIT; its author worked with leaked source at hand), the class checked against the game's run-time type information by Claude for RRutherrfordd, 2026-12-08",
+      "why": "It stores the vtable whose type information names pure3d::d3dDisplay at offset 0 of `this`, so it is that class's constructor (scarface-p3d calls it pure3d::d3dDisplay::ctor)."
+    },
+    "pc:0x00655960": {
+      "name": "pure3d::d3dTexture::d3dTexture",
+      "by": "scarface-p3d by aap (published research, MIT; its author worked with leaked source at hand), the class checked against the game's run-time type information by Claude for RRutherrfordd, 2026-12-08",
+      "why": "It stores the vtable whose type information names pure3d::d3dTexture at offset 0 of `this`, so it is that class's constructor (scarface-p3d calls it pure3d::d3dTexture::ctor)."
+    },
+    "pc:0x0065ACC0": {
+      "name": "pure3d::pddiBaseContext::pddiBaseContext",
+      "by": "scarface-p3d by aap (published research, MIT; its author worked with leaked source at hand), the class checked against the game's run-time type information by Claude for RRutherrfordd, 2026-12-08",
+      "why": "It stores the vtable whose type information names pure3d::pddiBaseContext at offset 0 of `this`, so it is that class's constructor (scarface-p3d calls it pure3d::pddiBaseContext::ctor)."
+    },
+    "pc:0x0065AF30": {
+      "name": "pure3d::d3dFBEffectsShader::d3dFBEffectsShader",
+      "by": "scarface-p3d by aap (published research, MIT; its author worked with leaked source at hand), the class checked against the game's run-time type information by Claude for RRutherrfordd, 2026-12-08",
+      "why": "It stores the vtable whose type information names pure3d::d3dFBEffectsShader at offset 0 of `this`, so it is that class's constructor (scarface-p3d calls it pure3d::d3dFBEffectsShader::ctor)."
+    },
+    "pc:0x0065BD30": {
+      "name": "pure3d::d3dSimpleShader::d3dSimpleShader",
+      "by": "scarface-p3d by aap (published research, MIT; its author worked with leaked source at hand), the class checked against the game's run-time type information by Claude for RRutherrfordd, 2026-12-08",
+      "why": "It stores the vtable whose type information names pure3d::d3dSimpleShader at offset 0 of `this`, so it is that class's constructor (scarface-p3d calls it pure3d::d3dSimpleShader::ctor)."
+    },
+    "pc:0x0065BE70": {
+      "name": "pure3d::d3dSimpleShader::SetPass",
+      "by": "scarface-p3d by aap (published research, MIT; its author worked with leaked source at hand), the class checked against the game's run-time type information by Claude for RRutherrfordd, 2026-12-08",
+      "why": "Slot 15 of the vtable whose type information names pure3d::d3dSimpleShader; the method name is scarface-p3d's, the class is the game's own."
+    },
+    "pc:0x0065FD50": {
+      "name": "pure3d::d3dSimpleCBVLitShader::d3dSimpleCBVLitShader",
+      "by": "scarface-p3d by aap (published research, MIT; its author worked with leaked source at hand), the class checked against the game's run-time type information by Claude for RRutherrfordd, 2026-12-08",
+      "why": "It stores the vtable whose type information names pure3d::d3dSimpleCBVLitShader at offset 0 of `this`, so it is that class's constructor (scarface-p3d calls it pure3d::d3dSimpleCBVLitShader::ctor)."
+    },
+    "pc:0x00668900": {
+      "name": "pure3d::SkeletonLoader::SkeletonLoader",
+      "by": "scarface-p3d by aap (published research, MIT; its author worked with leaked source at hand), the class checked against the game's run-time type information by Claude for RRutherrfordd, 2026-12-08",
+      "why": "It stores the vtable whose type information names pure3d::SkeletonLoader at offset 0 of `this`, so it is that class's constructor (scarface-p3d calls it pure3d::SkeletonLoader::ctor)."
+    },
+    "pc:0x00668C40": {
+      "name": "pure3d::Skeleton::Skeleton",
+      "by": "scarface-p3d by aap (published research, MIT; its author worked with leaked source at hand), the class checked against the game's run-time type information by Claude for RRutherrfordd, 2026-12-08",
+      "why": "It stores the vtable whose type information names pure3d::Skeleton at offset 0 of `this`, so it is that class's constructor (scarface-p3d calls it pure3d::Skeleton::ctor)."
+    },
+    "pc:0x00668EC0": {
+      "name": "pure3d::SkeletonLoader::LoadObject",
+      "by": "scarface-p3d by aap (published research, MIT; its author worked with leaked source at hand), the class checked against the game's run-time type information by Claude for RRutherrfordd, 2026-12-08",
+      "why": "Slot 6 of the vtable whose type information names pure3d::SkeletonLoader; the method name is scarface-p3d's, the class is the game's own."
+    },
+    "pc:0x00669530": {
+      "name": "pure3d::Pose::Update",
+      "by": "scarface-p3d by aap (published research, MIT; its author worked with leaked source at hand), the class checked against the game's run-time type information by Claude for RRutherrfordd, 2026-12-08",
+      "why": "Slot 6 of the vtable whose type information names pure3d::Pose; the method name is scarface-p3d's, the class is the game's own."
+    },
+    "pc:0x00669560": {
+      "name": "pure3d::Pose::UpdateMatrices",
+      "by": "scarface-p3d by aap (published research, MIT; its author worked with leaked source at hand), the class checked against the game's run-time type information by Claude for RRutherrfordd, 2026-12-08",
+      "why": "Slot 7 of the vtable whose type information names pure3d::Pose; the method name is scarface-p3d's, the class is the game's own."
+    },
+    "pc:0x00669680": {
+      "name": "pure3d::Pose::UpdateFromSkeleton",
+      "by": "scarface-p3d by aap (published research, MIT; its author worked with leaked source at hand), the class checked against the game's run-time type information by Claude for RRutherrfordd, 2026-12-08",
+      "why": "Slot 11 of the vtable whose type information names pure3d::Pose; the method name is scarface-p3d's, the class is the game's own."
+    },
+    "pc:0x006698E0": {
+      "name": "pure3d::Pose::GetMatrix",
+      "by": "scarface-p3d by aap (published research, MIT; its author worked with leaked source at hand), the class checked against the game's run-time type information by Claude for RRutherrfordd, 2026-12-08",
+      "why": "Slot 8 of the vtable whose type information names pure3d::Pose; the method name is scarface-p3d's, the class is the game's own."
+    },
+    "pc:0x006699C0": {
+      "name": "pure3d::Pose::GetPosition",
+      "by": "scarface-p3d by aap (published research, MIT; its author worked with leaked source at hand), the class checked against the game's run-time type information by Claude for RRutherrfordd, 2026-12-08",
+      "why": "Slot 4 of the vtable whose type information names pure3d::Pose; the method name is scarface-p3d's, the class is the game's own."
+    },
+    "pc:0x006699D0": {
+      "name": "pure3d::Pose::SetPosition",
+      "by": "scarface-p3d by aap (published research, MIT; its author worked with leaked source at hand), the class checked against the game's run-time type information by Claude for RRutherrfordd, 2026-12-08",
+      "why": "Slot 5 of the vtable whose type information names pure3d::Pose; the method name is scarface-p3d's, the class is the game's own."
+    },
+    "pc:0x00669A00": {
+      "name": "pure3d::Pose::SetFlag1",
+      "by": "scarface-p3d by aap (published research, MIT; its author worked with leaked source at hand), the class checked against the game's run-time type information by Claude for RRutherrfordd, 2026-12-08",
+      "why": "Slot 9 of the vtable whose type information names pure3d::Pose; the method name is scarface-p3d's, the class is the game's own."
+    },
+    "pc:0x00669A10": {
+      "name": "pure3d::Pose::ClearFlag1",
+      "by": "scarface-p3d by aap (published research, MIT; its author worked with leaked source at hand), the class checked against the game's run-time type information by Claude for RRutherrfordd, 2026-12-08",
+      "why": "Slot 10 of the vtable whose type information names pure3d::Pose; the method name is scarface-p3d's, the class is the game's own."
+    },
+    "pc:0x006736E0": {
+      "name": "core::ControllerInputPointDirectInput::GetSomeValue",
+      "by": "scarface-p3d by aap (published research, MIT; its author worked with leaked source at hand), the class checked against the game's run-time type information by Claude for RRutherrfordd, 2026-12-08",
+      "why": "Slot 7 of the vtable whose type information names core::ControllerInputPointDirectInput; the method name is scarface-p3d's, the class is the game's own."
+    },
+    "pc:0x00677950": {
+      "name": "pure3d::frontend::ProjectLoader::Loader",
+      "by": "scarface-p3d by aap (published research, MIT; its author worked with leaked source at hand), the class checked against the game's run-time type information by Claude for RRutherrfordd, 2026-12-08",
+      "why": "Slot 6 of the vtable whose type information names pure3d::frontend::ProjectLoader; the method name is scarface-p3d's, the class is the game's own."
+    },
+    "pc:0x0067EBB0": {
+      "name": "pure3d::ShaderLoader::ShaderLoader",
+      "by": "scarface-p3d by aap (published research, MIT; its author worked with leaked source at hand), the class checked against the game's run-time type information by Claude for RRutherrfordd, 2026-12-08",
+      "why": "It stores the vtable whose type information names pure3d::ShaderLoader at offset 0 of `this`, so it is that class's constructor (scarface-p3d calls it pure3d::ShaderLoader::ctor)."
+    },
+    "pc:0x0067EBD0": {
+      "name": "pure3d::ShaderLoader::LoadObject",
+      "by": "scarface-p3d by aap (published research, MIT; its author worked with leaked source at hand), the class checked against the game's run-time type information by Claude for RRutherrfordd, 2026-12-08",
+      "why": "Slot 6 of the vtable whose type information names pure3d::ShaderLoader; the method name is scarface-p3d's, the class is the game's own."
+    },
+    "pc:0x00680770": {
+      "name": "pure3d::ShadowMeshImpl::ShadowMeshImpl",
+      "by": "scarface-p3d by aap (published research, MIT; its author worked with leaked source at hand), the class checked against the game's run-time type information by Claude for RRutherrfordd, 2026-12-08",
+      "why": "It stores the vtable whose type information names pure3d::ShadowMeshImpl at offset 0 of `this`, so it is that class's constructor (scarface-p3d calls it pure3d::ShadowMeshImpl::ctor)."
+    },
+    "pc:0x00680F30": {
+      "name": "pure3d::ShadowMeshLoader::ShadowMeshLoader",
+      "by": "scarface-p3d by aap (published research, MIT; its author worked with leaked source at hand), the class checked against the game's run-time type information by Claude for RRutherrfordd, 2026-12-08",
+      "why": "It stores the vtable whose type information names pure3d::ShadowMeshLoader at offset 0 of `this`, so it is that class's constructor (scarface-p3d calls it pure3d::ShadowMeshLoader::ctor)."
+    },
+    "pc:0x00683B70": {
+      "name": "pure3d::DrawableContainer::DrawableContainer",
+      "by": "scarface-p3d by aap (published research, MIT; its author worked with leaked source at hand), the class checked against the game's run-time type information by Claude for RRutherrfordd, 2026-12-08",
+      "why": "It stores the vtable whose type information names pure3d::DrawableContainer at offset 0 of `this`, so it is that class's constructor (scarface-p3d calls it pure3d::DrawableContainer::ctor)."
+    },
+    "pc:0x00685F70": {
+      "name": "pure3d::DrawablePrimitive::DrawablePrimitive",
+      "by": "scarface-p3d by aap (published research, MIT; its author worked with leaked source at hand), the class checked against the game's run-time type information by Claude for RRutherrfordd, 2026-12-08",
+      "why": "It stores the vtable whose type information names pure3d::DrawablePrimitive at offset 0 of `this`, so it is that class's constructor (scarface-p3d calls it DrawablePrimitive::ctor)."
+    },
+    "pc:0x00686640": {
+      "name": "pure3d::ParticleEmitter::ParticleEmitter",
+      "by": "scarface-p3d by aap (published research, MIT; its author worked with leaked source at hand), the class checked against the game's run-time type information by Claude for RRutherrfordd, 2026-12-08",
+      "why": "It stores the vtable whose type information names pure3d::ParticleEmitter at offset 0 of `this`, so it is that class's constructor (scarface-p3d calls it pure3d::ParticleEmitter::ctor)."
+    },
+    "pc:0x00688860": {
+      "name": "pure3d::SpriteParticleEmitter::SpriteParticleEmitter",
+      "by": "scarface-p3d by aap (published research, MIT; its author worked with leaked source at hand), the class checked against the game's run-time type information by Claude for RRutherrfordd, 2026-12-08",
+      "why": "It stores the vtable whose type information names pure3d::SpriteParticleEmitter at offset 0 of `this`, so it is that class's constructor (scarface-p3d calls it pure3d::SpriteParticleEmitter::ctor)."
+    },
+    "pc:0x0068B580": {
+      "name": "pure3d::ImageHandler::ImageHandler",
+      "by": "scarface-p3d by aap (published research, MIT; its author worked with leaked source at hand), the class checked against the game's run-time type information by Claude for RRutherrfordd, 2026-12-08",
+      "why": "It stores the vtable whose type information names pure3d::ImageHandler at offset 0 of `this`, so it is that class's constructor (scarface-p3d calls it pure3d::ImageHandler::ctor)."
+    },
+    "pc:0x0068B5C0": {
+      "name": "pure3d::PNGHandler::GetExtension",
+      "by": "scarface-p3d by aap (published research, MIT; its author worked with leaked source at hand), the class checked against the game's run-time type information by Claude for RRutherrfordd, 2026-12-08",
+      "why": "Slot 7 of the vtable whose type information names pure3d::PNGHandler; the method name is scarface-p3d's, the class is the game's own."
+    },
+    "pc:0x0068B5D0": {
+      "name": "pure3d::RawImageHandler::GetExtension",
+      "by": "scarface-p3d by aap (published research, MIT; its author worked with leaked source at hand), the class checked against the game's run-time type information by Claude for RRutherrfordd, 2026-12-08",
+      "why": "Slot 7 of the vtable whose type information names pure3d::RawImageHandler; the method name is scarface-p3d's, the class is the game's own."
+    },
+    "pc:0x0068C930": {
+      "name": "pure3d::ImageLoader::Load",
+      "by": "scarface-p3d by aap (published research, MIT; its author worked with leaked source at hand), the class checked against the game's run-time type information by Claude for RRutherrfordd, 2026-12-08",
+      "why": "Slot 6 of the vtable whose type information names pure3d::ImageLoader; the method name is scarface-p3d's, the class is the game's own."
+    },
+    "pc:0x0068E6F0": {
+      "name": "pure3d::SpriteLoader::SpriteLoader",
+      "by": "scarface-p3d by aap (published research, MIT; its author worked with leaked source at hand), the class checked against the game's run-time type information by Claude for RRutherrfordd, 2026-12-08",
+      "why": "It stores the vtable whose type information names pure3d::SpriteLoader at offset 0 of `this`, so it is that class's constructor (scarface-p3d calls it pure3d::SpriteLoader::ctor)."
+    },
+    "pc:0x0068E7E0": {
+      "name": "pure3d::Sprite::Sprite",
+      "by": "scarface-p3d by aap (published research, MIT; its author worked with leaked source at hand), the class checked against the game's run-time type information by Claude for RRutherrfordd, 2026-12-08",
+      "why": "It stores the vtable whose type information names pure3d::Sprite at offset 0 of `this`, so it is that class's constructor (scarface-p3d calls it pure3d::Sprite::ctor)."
+    },
+    "pc:0x0068E910": {
+      "name": "pure3d::SpriteLoader::LoadObject",
+      "by": "scarface-p3d by aap (published research, MIT; its author worked with leaked source at hand), the class checked against the game's run-time type information by Claude for RRutherrfordd, 2026-12-08",
+      "why": "Slot 6 of the vtable whose type information names pure3d::SpriteLoader; the method name is scarface-p3d's, the class is the game's own."
+    },
+    "pc:0x00693990": {
+      "name": "pure3d::CompositeDrawable::Display",
+      "by": "scarface-p3d by aap (published research, MIT; its author worked with leaked source at hand), the class checked against the game's run-time type information by Claude for RRutherrfordd, 2026-12-08",
+      "why": "Slot 10 of the vtable whose type information names pure3d::CompositeDrawable; the method name is scarface-p3d's, the class is the game's own."
+    },
+    "pc:0x00693D80": {
+      "name": "pure3d::CompositeDrawable::SetShaderCallback",
+      "by": "scarface-p3d by aap (published research, MIT; its author worked with leaked source at hand), the class checked against the game's run-time type information by Claude for RRutherrfordd, 2026-12-08",
+      "why": "Slot 15 of the vtable whose type information names pure3d::CompositeDrawable; the method name is scarface-p3d's, the class is the game's own."
+    },
+    "pc:0x00693DE0": {
+      "name": "pure3d::CompositeDrawable::ReleaseShaderCallback",
+      "by": "scarface-p3d by aap (published research, MIT; its author worked with leaked source at hand), the class checked against the game's run-time type information by Claude for RRutherrfordd, 2026-12-08",
+      "why": "Slot 16 of the vtable whose type information names pure3d::CompositeDrawable; the method name is scarface-p3d's, the class is the game's own."
+    },
+    "pc:0x006940B0": {
+      "name": "pure3d::CompositeDrawable::CalcBounds",
+      "by": "scarface-p3d by aap (published research, MIT; its author worked with leaked source at hand), the class checked against the game's run-time type information by Claude for RRutherrfordd, 2026-12-08",
+      "why": "Slot 14 of the vtable whose type information names pure3d::CompositeDrawable; the method name is scarface-p3d's, the class is the game's own."
+    },
+    "pc:0x00694230": {
+      "name": "pure3d::CompositeDrawableLoader::CompositeDrawableLoader",
+      "by": "scarface-p3d by aap (published research, MIT; its author worked with leaked source at hand), the class checked against the game's run-time type information by Claude for RRutherrfordd, 2026-12-08",
+      "why": "It stores the vtable whose type information names pure3d::CompositeDrawableLoader at offset 0 of `this`, so it is that class's constructor (scarface-p3d calls it pure3d::CompositeDrawableLoader::ctor)."
+    },
+    "pc:0x006942C0": {
+      "name": "pure3d::CompositeDrawable::ActiveControllerList::ActiveControllerList",
+      "by": "scarface-p3d by aap (published research, MIT; its author worked with leaked source at hand), the class checked against the game's run-time type information by Claude for RRutherrfordd, 2026-12-08",
+      "why": "It stores the vtable whose type information names pure3d::CompositeDrawable::ActiveControllerList at offset 0 of `this`, so it is that class's constructor (scarface-p3d calls it pure3d::CompositeDrawable::ActiveControllerList::ctor)."
+    },
+    "pc:0x00694710": {
+      "name": "pure3d::CompositeDrawable::ActivePrimitiveList::ActivePrimitiveList",
+      "by": "scarface-p3d by aap (published research, MIT; its author worked with leaked source at hand), the class checked against the game's run-time type information by Claude for RRutherrfordd, 2026-12-08",
+      "why": "It stores the vtable whose type information names pure3d::CompositeDrawable::ActivePrimitiveList at offset 0 of `this`, so it is that class's constructor (scarface-p3d calls it pure3d::CompositeDrawable::ActivePrimitiveList::ctor)."
+    },
+    "pc:0x00694A50": {
+      "name": "pure3d::CompositeDrawable::Clone",
+      "by": "scarface-p3d by aap (published research, MIT; its author worked with leaked source at hand), the class checked against the game's run-time type information by Claude for RRutherrfordd, 2026-12-08",
+      "why": "Slot 5 of the vtable whose type information names pure3d::CompositeDrawable; the method name is scarface-p3d's, the class is the game's own."
+    },
+    "pc:0x00694A70": {
+      "name": "pure3d::CompositeDrawableLoader::LoadObject",
+      "by": "scarface-p3d by aap (published research, MIT; its author worked with leaked source at hand), the class checked against the game's run-time type information by Claude for RRutherrfordd, 2026-12-08",
+      "why": "Slot 6 of the vtable whose type information names pure3d::CompositeDrawableLoader; the method name is scarface-p3d's, the class is the game's own."
+    },
+    "pc:0x006951D0": {
+      "name": "pure3d::PolySkinLoader::PolySkinLoader",
+      "by": "scarface-p3d by aap (published research, MIT; its author worked with leaked source at hand), the class checked against the game's run-time type information by Claude for RRutherrfordd, 2026-12-08",
+      "why": "It stores the vtable whose type information names pure3d::PolySkinLoader at offset 0 of `this`, so it is that class's constructor (scarface-p3d calls it pure3d::PolySkinLoader::ctor)."
+    },
+    "pc:0x006954F0": {
+      "name": "pure3d::PolySkinLoader::Load",
+      "by": "scarface-p3d by aap (published research, MIT; its author worked with leaked source at hand), the class checked against the game's run-time type information by Claude for RRutherrfordd, 2026-12-08",
+      "why": "Slot 6 of the vtable whose type information names pure3d::PolySkinLoader; the method name is scarface-p3d's, the class is the game's own."
+    },
+    "pc:0x00697660": {
+      "name": "pure3d::BillboardObject::Display",
+      "by": "scarface-p3d by aap (published research, MIT; its author worked with leaked source at hand), the class checked against the game's run-time type information by Claude for RRutherrfordd, 2026-12-08",
+      "why": "Slot 10 of the vtable whose type information names pure3d::BillboardObject; the method name is scarface-p3d's, the class is the game's own."
+    },
+    "pc:0x00698830": {
+      "name": "pure3d::BillboardQuadGroup::BillboardQuadGroup",
+      "by": "scarface-p3d by aap (published research, MIT; its author worked with leaked source at hand), the class checked against the game's run-time type information by Claude for RRutherrfordd, 2026-12-08",
+      "why": "It stores the vtable whose type information names pure3d::BillboardQuadGroup at offset 0 of `this`, so it is that class's constructor (scarface-p3d calls it pure3d::BillboardQuadGroup::ctor)."
+    },
+    "pc:0x00698BE0": {
+      "name": "pure3d::BillboardCutOffQuadGroup::BillboardCutOffQuadGroup",
+      "by": "scarface-p3d by aap (published research, MIT; its author worked with leaked source at hand), the class checked against the game's run-time type information by Claude for RRutherrfordd, 2026-12-08",
+      "why": "It stores the vtable whose type information names pure3d::BillboardCutOffQuadGroup at offset 0 of `this`, so it is that class's constructor (scarface-p3d calls it pure3d::BillboardCutOffQuadGroup::ctor)."
+    },
+    "pc:0x006993D0": {
+      "name": "pure3d::BillboardObjectLoader::Loader",
+      "by": "scarface-p3d by aap (published research, MIT; its author worked with leaked source at hand), the class checked against the game's run-time type information by Claude for RRutherrfordd, 2026-12-08",
+      "why": "Slot 6 of the vtable whose type information names pure3d::BillboardObjectLoader; the method name is scarface-p3d's, the class is the game's own."
+    },
+    "pc:0x00699870": {
+      "name": "pure3d::ImageFontLoader::Loader",
+      "by": "scarface-p3d by aap (published research, MIT; its author worked with leaked source at hand), the class checked against the game's run-time type information by Claude for RRutherrfordd, 2026-12-08",
+      "why": "Slot 6 of the vtable whose type information names pure3d::ImageFontLoader; the method name is scarface-p3d's, the class is the game's own."
+    },
+    "pc:0x0069AA20": {
+      "name": "pure3d::TextureFontLoader::Loader",
+      "by": "scarface-p3d by aap (published research, MIT; its author worked with leaked source at hand), the class checked against the game's run-time type information by Claude for RRutherrfordd, 2026-12-08",
+      "why": "Slot 6 of the vtable whose type information names pure3d::TextureFontLoader; the method name is scarface-p3d's, the class is the game's own."
+    },
+    "pc:0x0069B8B0": {
+      "name": "pure3d::LocatorLoader::Load",
+      "by": "scarface-p3d by aap (published research, MIT; its author worked with leaked source at hand), the class checked against the game's run-time type information by Claude for RRutherrfordd, 2026-12-08",
+      "why": "Slot 6 of the vtable whose type information names pure3d::LocatorLoader; the method name is scarface-p3d's, the class is the game's own."
+    },
+    "pc:0x0069BA60": {
+      "name": "pure3d::LocatorLoader::LocatorLoader",
+      "by": "scarface-p3d by aap (published research, MIT; its author worked with leaked source at hand), the class checked against the game's run-time type information by Claude for RRutherrfordd, 2026-12-08",
+      "why": "It stores the vtable whose type information names pure3d::LocatorLoader at offset 0 of `this`, so it is that class's constructor (scarface-p3d calls it pure3d::LocatorLoader::ctor)."
+    },
+    "pc:0x0069C4E0": {
+      "name": "pure3d::TextureLoader::TextureLoader",
+      "by": "scarface-p3d by aap (published research, MIT; its author worked with leaked source at hand), the class checked against the game's run-time type information by Claude for RRutherrfordd, 2026-12-08",
+      "why": "It stores the vtable whose type information names pure3d::TextureLoader at offset 0 of `this`, so it is that class's constructor (scarface-p3d calls it pure3d::TextureLoader::ctor)."
+    },
+    "pc:0x0069C5A0": {
+      "name": "pure3d::TextureLoader::LoadObject",
+      "by": "scarface-p3d by aap (published research, MIT; its author worked with leaked source at hand), the class checked against the game's run-time type information by Claude for RRutherrfordd, 2026-12-08",
+      "why": "Slot 6 of the vtable whose type information names pure3d::TextureLoader; the method name is scarface-p3d's, the class is the game's own."
+    },
+    "pc:0x0069C610": {
+      "name": "pure3d::Geometry::Display",
+      "by": "scarface-p3d by aap (published research, MIT; its author worked with leaked source at hand), the class checked against the game's run-time type information by Claude for RRutherrfordd, 2026-12-08",
+      "why": "Slot 10 of the vtable whose type information names pure3d::Geometry; the method name is scarface-p3d's, the class is the game's own."
+    },
+    "pc:0x0069C720": {
+      "name": "pure3d::GeometryLoader::GeometryLoader",
+      "by": "scarface-p3d by aap (published research, MIT; its author worked with leaked source at hand), the class checked against the game's run-time type information by Claude for RRutherrfordd, 2026-12-08",
+      "why": "It stores the vtable whose type information names pure3d::GeometryLoader at offset 0 of `this`, so it is that class's constructor (scarface-p3d calls it pure3d::GeometryLoader::ctor)."
+    },
+    "pc:0x0069C7B0": {
+      "name": "pure3d::GeometryLoader::LoadObject",
+      "by": "scarface-p3d by aap (published research, MIT; its author worked with leaked source at hand), the class checked against the game's run-time type information by Claude for RRutherrfordd, 2026-12-08",
+      "why": "Slot 6 of the vtable whose type information names pure3d::GeometryLoader; the method name is scarface-p3d's, the class is the game's own."
+    },
+    "pc:0x0069CDF0": {
+      "name": "pure3d::DrawableHierarchy::DrawableHierarchy",
+      "by": "scarface-p3d by aap (published research, MIT; its author worked with leaked source at hand), the class checked against the game's run-time type information by Claude for RRutherrfordd, 2026-12-08",
+      "why": "It stores the vtable whose type information names pure3d::DrawableHierarchy at offset 0 of `this`, so it is that class's constructor (scarface-p3d calls it pure3d::DrawableHierarchy::ctor)."
+    },
+    "pc:0x006A46B0": {
+      "name": "pure3d::PrimGroup::SetFade",
+      "by": "scarface-p3d by aap (published research, MIT; its author worked with leaked source at hand), the class checked against the game's run-time type information by Claude for RRutherrfordd, 2026-12-08",
+      "why": "Slot 14 of the vtable whose type information names pure3d::PrimGroup; the method name is scarface-p3d's, the class is the game's own."
+    },
+    "pc:0x006A46D0": {
+      "name": "pure3d::PrimGroup::SetCTNT",
+      "by": "scarface-p3d by aap (published research, MIT; its author worked with leaked source at hand), the class checked against the game's run-time type information by Claude for RRutherrfordd, 2026-12-08",
+      "why": "Slot 15 of the vtable whose type information names pure3d::PrimGroup; the method name is scarface-p3d's, the class is the game's own."
+    },
+    "pc:0x006A46F0": {
+      "name": "pure3d::PrimGroup::GetShader",
+      "by": "scarface-p3d by aap (published research, MIT; its author worked with leaked source at hand), the class checked against the game's run-time type information by Claude for RRutherrfordd, 2026-12-08",
+      "why": "Slot 9 of the vtable whose type information names pure3d::PrimGroup; the method name is scarface-p3d's, the class is the game's own."
+    },
+    "pc:0x006A4990": {
+      "name": "pure3d::PrimGroupLoader::PrimGroupLoader",
+      "by": "scarface-p3d by aap (published research, MIT; its author worked with leaked source at hand), the class checked against the game's run-time type information by Claude for RRutherrfordd, 2026-12-08",
+      "why": "It stores the vtable whose type information names pure3d::PrimGroupLoader at offset 0 of `this`, so it is that class's constructor (scarface-p3d calls it pure3d::PrimGroupLoader::ctor)."
+    },
+    "pc:0x006A4C60": {
+      "name": "pure3d::PrimGroup::SetShader",
+      "by": "scarface-p3d by aap (published research, MIT; its author worked with leaked source at hand), the class checked against the game's run-time type information by Claude for RRutherrfordd, 2026-12-08",
+      "why": "Slot 10 of the vtable whose type information names pure3d::PrimGroup; the method name is scarface-p3d's, the class is the game's own."
+    },
+    "pc:0x006A4CD0": {
+      "name": "pure3d::PrimGroupSkinnedOptimized::PrimGroupSkinnedOptimized",
+      "by": "scarface-p3d by aap (published research, MIT; its author worked with leaked source at hand), the class checked against the game's run-time type information by Claude for RRutherrfordd, 2026-12-08",
+      "why": "It stores the vtable whose type information names pure3d::PrimGroupSkinnedOptimized at offset 0 of `this`, so it is that class's constructor (scarface-p3d calls it pure3d::PrimGroupSkinnedOptimized::ctor)."
+    },
+    "pc:0x006A4F00": {
+      "name": "pure3d::PrimGroupStreamed::PrimGroupStreamed",
+      "by": "scarface-p3d by aap (published research, MIT; its author worked with leaked source at hand), the class checked against the game's run-time type information by Claude for RRutherrfordd, 2026-12-08",
+      "why": "It stores the vtable whose type information names pure3d::PrimGroupStreamed at offset 0 of `this`, so it is that class's constructor (scarface-p3d calls it pure3d::PrimGroupStreamed::ctor)."
+    },
+    "pc:0x006A5280": {
+      "name": "pure3d::PrimGroupSkinnedPC::PrimGroupSkinnedPC",
+      "by": "scarface-p3d by aap (published research, MIT; its author worked with leaked source at hand), the class checked against the game's run-time type information by Claude for RRutherrfordd, 2026-12-08",
+      "why": "It stores the vtable whose type information names pure3d::PrimGroupSkinnedPC at offset 0 of `this`, so it is that class's constructor (scarface-p3d calls it pure3d::PrimGroupSkinnedPC::ctor)."
+    },
+    "pc:0x006A8500": {
+      "name": "pure3d::PNGHandler::Func2",
+      "by": "scarface-p3d by aap (published research, MIT; its author worked with leaked source at hand), the class checked against the game's run-time type information by Claude for RRutherrfordd, 2026-12-08",
+      "why": "Slot 9 of the vtable whose type information names pure3d::PNGHandler; the method name is scarface-p3d's, the class is the game's own."
+    },
+    "pc:0x006A8890": {
+      "name": "pure3d::PNGHandler::ReadFile",
+      "by": "scarface-p3d by aap (published research, MIT; its author worked with leaked source at hand), the class checked against the game's run-time type information by Claude for RRutherrfordd, 2026-12-08",
+      "why": "Slot 10 of the vtable whose type information names pure3d::PNGHandler; the method name is scarface-p3d's, the class is the game's own."
+    },
+    "pc:0x006B7400": {
+      "name": "pure3d::VertexList::VertexList",
+      "by": "scarface-p3d by aap (published research, MIT; its author worked with leaked source at hand), the class checked against the game's run-time type information by Claude for RRutherrfordd, 2026-12-08",
+      "why": "It stores the vtable whose type information names pure3d::VertexList at offset 0 of `this`, so it is that class's constructor (scarface-p3d calls it pure3d::VertexList::ctor)."
+    },
+    "pc:0x006DCC90": {
+      "name": "core::ControllerDirectInput::GetTypeString",
+      "by": "scarface-p3d by aap (published research, MIT; its author worked with leaked source at hand), the class checked against the game's run-time type information by Claude for RRutherrfordd, 2026-12-08",
+      "why": "Slot 6 of the vtable whose type information names core::ControllerDirectInput; the method name is scarface-p3d's, the class is the game's own."
+    },
+    "pc:0x006DCE40": {
+      "name": "core::ControllerOutputPointDirectInput::ControllerOutputPointDirectInput",
+      "by": "scarface-p3d by aap (published research, MIT; its author worked with leaked source at hand), the class checked against the game's run-time type information by Claude for RRutherrfordd, 2026-12-08",
+      "why": "It stores the vtable whose type information names core::ControllerOutputPointDirectInput at offset 0 of `this`, so it is that class's constructor (scarface-p3d calls it ControllerOutputPointDirectInput::ctor)."
+    },
+    "pc:0x006DD140": {
+      "name": "core::ControllerInputPointDirectInput::ControllerInputPointDirectInput",
+      "by": "scarface-p3d by aap (published research, MIT; its author worked with leaked source at hand), the class checked against the game's run-time type information by Claude for RRutherrfordd, 2026-12-08",
+      "why": "It stores the vtable whose type information names core::ControllerInputPointDirectInput at offset 0 of `this`, so it is that class's constructor (scarface-p3d calls it ControllerInputPointDirectInput::ctor)."
+    },
+    "pc:0x006DD240": {
+      "name": "core::ControllerInputPointDirectInput::ApplyInput",
+      "by": "scarface-p3d by aap (published research, MIT; its author worked with leaked source at hand), the class checked against the game's run-time type information by Claude for RRutherrfordd, 2026-12-08",
+      "why": "Slot 15 of the vtable whose type information names core::ControllerInputPointDirectInput; the method name is scarface-p3d's, the class is the game's own."
+    },
+    "pc:0x006DD390": {
+      "name": "core::ControllerInputPointDirectInput::SomethingWithFoo",
+      "by": "scarface-p3d by aap (published research, MIT; its author worked with leaked source at hand), the class checked against the game's run-time type information by Claude for RRutherrfordd, 2026-12-08",
+      "why": "Slot 16 of the vtable whose type information names core::ControllerInputPointDirectInput; the method name is scarface-p3d's, the class is the game's own."
+    },
+    "pc:0x006DD7B0": {
+      "name": "core::ControllerDirectInput::ControllerDirectInput",
+      "by": "scarface-p3d by aap (published research, MIT; its author worked with leaked source at hand), the class checked against the game's run-time type information by Claude for RRutherrfordd, 2026-12-08",
+      "why": "It stores the vtable whose type information names core::ControllerDirectInput at offset 0 of `this`, so it is that class's constructor (scarface-p3d calls it ControllerDirectInput::ctor)."
+    },
+    "pc:0x006DE070": {
+      "name": "core::ControllerDirectInput::GetData",
+      "by": "scarface-p3d by aap (published research, MIT; its author worked with leaked source at hand), the class checked against the game's run-time type information by Claude for RRutherrfordd, 2026-12-08",
+      "why": "Slot 19 of the vtable whose type information names core::ControllerDirectInput; the method name is scarface-p3d's, the class is the game's own."
+    },
+    "pc:0x006DE3C0": {
+      "name": "core::ControllerSystemDirectInput::ControllerSystemDirectInput",
+      "by": "scarface-p3d by aap (published research, MIT; its author worked with leaked source at hand), the class checked against the game's run-time type information by Claude for RRutherrfordd, 2026-12-08",
+      "why": "It stores the vtable whose type information names core::ControllerSystemDirectInput at offset 0 of `this`, so it is that class's constructor (scarface-p3d calls it ControllerSystemDirectInput::ctor)."
+    },
+    "pc:0x006DE620": {
+      "name": "core::ControllerSystemDirectInput::GetData",
+      "by": "scarface-p3d by aap (published research, MIT; its author worked with leaked source at hand), the class checked against the game's run-time type information by Claude for RRutherrfordd, 2026-12-08",
+      "why": "Slot 9 of the vtable whose type information names core::ControllerSystemDirectInput; the method name is scarface-p3d's, the class is the game's own."
+    },
+    "pc:0x006E9B40": {
+      "name": "content::P3DFileHandler::Load",
+      "by": "scarface-p3d by aap (published research, MIT; its author worked with leaked source at hand), the class checked against the game's run-time type information by Claude for RRutherrfordd, 2026-12-08",
+      "why": "Slot 4 of the vtable whose type information names content::P3DFileHandler; the method name is scarface-p3d's, the class is the game's own."
+    },
+    "pc:0x006EAEE0": {
+      "name": "content::LoadStream::LoadStream",
+      "by": "scarface-p3d by aap (published research, MIT; its author worked with leaked source at hand), the class checked against the game's run-time type information by Claude for RRutherrfordd, 2026-12-08",
+      "why": "It stores the vtable whose type information names content::LoadStream at offset 0 of `this`, so it is that class's constructor (scarface-p3d calls it content::LoadStream::ctor)."
+    },
+    "pc:0x006EB510": {
+      "name": "content::LoadRequest::LoadRequest",
+      "by": "scarface-p3d by aap (published research, MIT; its author worked with leaked source at hand), the class checked against the game's run-time type information by Claude for RRutherrfordd, 2026-12-08",
+      "why": "It stores the vtable whose type information names content::LoadRequest at offset 0 of `this`, so it is that class's constructor (scarface-p3d calls it content::LoadRequest::ctor)."
+    },
+    "pc:0x006EC650": {
+      "name": "om::EntityLoader::EntityLoader",
+      "by": "scarface-p3d by aap (published research, MIT; its author worked with leaked source at hand), the class checked against the game's run-time type information by Claude for RRutherrfordd, 2026-12-08",
+      "why": "It stores the vtable whose type information names om::EntityLoader at offset 0 of `this`, so it is that class's constructor (scarface-p3d calls it om::EntityLoader::ctor)."
+    },
+    "pc:0x00703310": {
+      "name": "pure3d::d3dDevice::NewDisplay",
+      "by": "scarface-p3d by aap (published research, MIT; its author worked with leaked source at hand), the class checked against the game's run-time type information by Claude for RRutherrfordd, 2026-12-08",
+      "why": "Slot 8 of the vtable whose type information names pure3d::d3dDevice; the method name is scarface-p3d's, the class is the game's own."
+    },
+    "pc:0x00703360": {
+      "name": "pure3d::d3dDevice::NewRenderContext",
+      "by": "scarface-p3d by aap (published research, MIT; its author worked with leaked source at hand), the class checked against the game's run-time type information by Claude for RRutherrfordd, 2026-12-08",
+      "why": "Slot 9 of the vtable whose type information names pure3d::d3dDevice; the method name is scarface-p3d's, the class is the game's own."
+    },
+    "pc:0x007033A0": {
+      "name": "pure3d::d3dDevice::NewTexture",
+      "by": "scarface-p3d by aap (published research, MIT; its author worked with leaked source at hand), the class checked against the game's run-time type information by Claude for RRutherrfordd, 2026-12-08",
+      "why": "Slot 10 of the vtable whose type information names pure3d::d3dDevice; the method name is scarface-p3d's, the class is the game's own."
+    },
+    "pc:0x00703460": {
+      "name": "pure3d::d3dDevice::NewPrimBuffer",
+      "by": "scarface-p3d by aap (published research, MIT; its author worked with leaked source at hand), the class checked against the game's run-time type information by Claude for RRutherrfordd, 2026-12-08",
+      "why": "Slot 11 of the vtable whose type information names pure3d::d3dDevice; the method name is scarface-p3d's, the class is the game's own."
+    },
+    "pc:0x00703A00": {
+      "name": "pure3d::d3dPrimBuffer::Lock",
+      "by": "scarface-p3d by aap (published research, MIT; its author worked with leaked source at hand), the class checked against the game's run-time type information by Claude for RRutherrfordd, 2026-12-08",
+      "why": "Slot 4 of the vtable whose type information names pure3d::d3dPrimBuffer; the method name is scarface-p3d's, the class is the game's own."
+    },
+    "pc:0x00703A90": {
+      "name": "pure3d::d3dPrimBuffer::Unlock",
+      "by": "scarface-p3d by aap (published research, MIT; its author worked with leaked source at hand), the class checked against the game's run-time type information by Claude for RRutherrfordd, 2026-12-08",
+      "why": "Slot 5 of the vtable whose type information names pure3d::d3dPrimBuffer; the method name is scarface-p3d's, the class is the game's own."
+    },
+    "pc:0x00703AE0": {
+      "name": "pure3d::d3dPrimBuffer::LockIndexBuffer",
+      "by": "scarface-p3d by aap (published research, MIT; its author worked with leaked source at hand), the class checked against the game's run-time type information by Claude for RRutherrfordd, 2026-12-08",
+      "why": "Slot 7 of the vtable whose type information names pure3d::d3dPrimBuffer; the method name is scarface-p3d's, the class is the game's own."
+    },
+    "pc:0x00703B40": {
+      "name": "pure3d::d3dPrimBuffer::LockMemImage",
+      "by": "scarface-p3d by aap (published research, MIT; its author worked with leaked source at hand), the class checked against the game's run-time type information by Claude for RRutherrfordd, 2026-12-08",
+      "why": "Slot 11 of the vtable whose type information names pure3d::d3dPrimBuffer; the method name is scarface-p3d's, the class is the game's own."
+    },
+    "pc:0x00703B80": {
+      "name": "pure3d::d3dPrimBuffer::UnlockMemImage",
+      "by": "scarface-p3d by aap (published research, MIT; its author worked with leaked source at hand), the class checked against the game's run-time type information by Claude for RRutherrfordd, 2026-12-08",
+      "why": "Slot 12 of the vtable whose type information names pure3d::d3dPrimBuffer; the method name is scarface-p3d's, the class is the game's own."
+    },
+    "pc:0x00703C60": {
+      "name": "pure3d::d3dPrimBuffer::Display",
+      "by": "scarface-p3d by aap (published research, MIT; its author worked with leaked source at hand), the class checked against the game's run-time type information by Claude for RRutherrfordd, 2026-12-08",
+      "why": "Slot 15 of the vtable whose type information names pure3d::d3dPrimBuffer; the method name is scarface-p3d's, the class is the game's own."
+    },
+    "pc:0x00703F80": {
+      "name": "pure3d::d3dPrimBuffer::d3dPrimBuffer",
+      "by": "scarface-p3d by aap (published research, MIT; its author worked with leaked source at hand), the class checked against the game's run-time type information by Claude for RRutherrfordd, 2026-12-08",
+      "why": "It stores the vtable whose type information names pure3d::d3dPrimBuffer at offset 0 of `this`, so it is that class's constructor (scarface-p3d calls it pure3d::d3dPrimBuffer::ctor)."
+    },
+    "pc:0x00704070": {
+      "name": "pure3d::d3dPrimBufferStream::Position",
+      "by": "scarface-p3d by aap (published research, MIT; its author worked with leaked source at hand), the class checked against the game's run-time type information by Claude for RRutherrfordd, 2026-12-08",
+      "why": "Slot 0 of the vtable whose type information names pure3d::d3dPrimBufferStream; the method name is scarface-p3d's, the class is the game's own."
+    },
+    "pc:0x007040A0": {
+      "name": "pure3d::d3dPrimBufferStream::Normal",
+      "by": "scarface-p3d by aap (published research, MIT; its author worked with leaked source at hand), the class checked against the game's run-time type information by Claude for RRutherrfordd, 2026-12-08",
+      "why": "Slot 1 of the vtable whose type information names pure3d::d3dPrimBufferStream; the method name is scarface-p3d's, the class is the game's own."
+    },
+    "pc:0x007041B0": {
+      "name": "pure3d::d3dPrimBufferStream::Colour",
+      "by": "scarface-p3d by aap (published research, MIT; its author worked with leaked source at hand), the class checked against the game's run-time type information by Claude for RRutherrfordd, 2026-12-08",
+      "why": "Slot 11 of the vtable whose type information names pure3d::d3dPrimBufferStream; the method name is scarface-p3d's, the class is the game's own."
+    },
+    "pc:0x007041E0": {
+      "name": "pure3d::d3dPrimBufferStream::TexCoord2",
+      "by": "scarface-p3d by aap (published research, MIT; its author worked with leaked source at hand), the class checked against the game's run-time type information by Claude for RRutherrfordd, 2026-12-08",
+      "why": "Slot 13 of the vtable whose type information names pure3d::d3dPrimBufferStream; the method name is scarface-p3d's, the class is the game's own."
+    },
+    "pc:0x00704210": {
+      "name": "pure3d::d3dPrimBufferStream::Specular",
+      "by": "scarface-p3d by aap (published research, MIT; its author worked with leaked source at hand), the class checked against the game's run-time type information by Claude for RRutherrfordd, 2026-12-08",
+      "why": "Slot 16 of the vtable whose type information names pure3d::d3dPrimBufferStream; the method name is scarface-p3d's, the class is the game's own."
+    },
+    "pc:0x00704230": {
+      "name": "pure3d::d3dPrimBufferStream::Binormal",
+      "by": "scarface-p3d by aap (published research, MIT; its author worked with leaked source at hand), the class checked against the game's run-time type information by Claude for RRutherrfordd, 2026-12-08",
+      "why": "Slot 9 of the vtable whose type information names pure3d::d3dPrimBufferStream; the method name is scarface-p3d's, the class is the game's own."
+    },
+    "pc:0x00704260": {
+      "name": "pure3d::d3dPrimBufferStream::Tangent",
+      "by": "scarface-p3d by aap (published research, MIT; its author worked with leaked source at hand), the class checked against the game's run-time type information by Claude for RRutherrfordd, 2026-12-08",
+      "why": "Slot 10 of the vtable whose type information names pure3d::d3dPrimBufferStream; the method name is scarface-p3d's, the class is the game's own."
+    },
+    "pc:0x00704290": {
+      "name": "pure3d::d3dPrimBufferStream::DeformedPosition",
+      "by": "scarface-p3d by aap (published research, MIT; its author worked with leaked source at hand), the class checked against the game's run-time type information by Claude for RRutherrfordd, 2026-12-08",
+      "why": "Slot 7 of the vtable whose type information names pure3d::d3dPrimBufferStream; the method name is scarface-p3d's, the class is the game's own."
+    },
+    "pc:0x007042C0": {
+      "name": "pure3d::d3dPrimBufferStream::DeformedNormal",
+      "by": "scarface-p3d by aap (published research, MIT; its author worked with leaked source at hand), the class checked against the game's run-time type information by Claude for RRutherrfordd, 2026-12-08",
+      "why": "Slot 8 of the vtable whose type information names pure3d::d3dPrimBufferStream; the method name is scarface-p3d's, the class is the game's own."
+    },
+    "pc:0x007042F0": {
+      "name": "pure3d::d3dPrimBufferStream::SkinIndices",
+      "by": "scarface-p3d by aap (published research, MIT; its author worked with leaked source at hand), the class checked against the game's run-time type information by Claude for RRutherrfordd, 2026-12-08",
+      "why": "Slot 17 of the vtable whose type information names pure3d::d3dPrimBufferStream; the method name is scarface-p3d's, the class is the game's own."
+    },
+    "pc:0x00704330": {
+      "name": "pure3d::d3dPrimBufferStream::SkinWeights",
+      "by": "scarface-p3d by aap (published research, MIT; its author worked with leaked source at hand), the class checked against the game's run-time type information by Claude for RRutherrfordd, 2026-12-08",
+      "why": "Slot 18 of the vtable whose type information names pure3d::d3dPrimBufferStream; the method name is scarface-p3d's, the class is the game's own."
+    },
+    "pc:0x00704470": {
+      "name": "pure3d::d3dPrimBufferStream::Vertex",
+      "by": "scarface-p3d by aap (published research, MIT; its author worked with leaked source at hand), the class checked against the game's run-time type information by Claude for RRutherrfordd, 2026-12-08",
+      "why": "Slot 19 of the vtable whose type information names pure3d::d3dPrimBufferStream; the method name is scarface-p3d's, the class is the game's own."
+    },
+    "pc:0x00704BE0": {
+      "name": "pure3d::d3dReflShader::d3dReflShader",
+      "by": "scarface-p3d by aap (published research, MIT; its author worked with leaked source at hand), the class checked against the game's run-time type information by Claude for RRutherrfordd, 2026-12-08",
+      "why": "It stores the vtable whose type information names pure3d::d3dReflShader at offset 0 of `this`, so it is that class's constructor (scarface-p3d calls it pure3d::d3dReflShader::ctor)."
+    },
+    "pc:0x00705B10": {
+      "name": "pure3d::d3dLayeredShader::d3dLayeredShader",
+      "by": "scarface-p3d by aap (published research, MIT; its author worked with leaked source at hand), the class checked against the game's run-time type information by Claude for RRutherrfordd, 2026-12-08",
+      "why": "It stores the vtable whose type information names pure3d::d3dLayeredShader at offset 0 of `this`, so it is that class's constructor (scarface-p3d calls it pure3d::d3dLayeredShader::ctor)."
+    },
+    "pc:0x00706AE0": {
+      "name": "pure3d::d3dSpecularShader::d3dSpecularShader",
+      "by": "scarface-p3d by aap (published research, MIT; its author worked with leaked source at hand), the class checked against the game's run-time type information by Claude for RRutherrfordd, 2026-12-08",
+      "why": "It stores the vtable whose type information names pure3d::d3dSpecularShader at offset 0 of `this`, so it is that class's constructor (scarface-p3d calls it pure3d::d3dSpecularShader::ctor)."
+    },
+    "pc:0x00707310": {
+      "name": "pure3d::d3dCharacterShader::GetTextureTable",
+      "by": "scarface-p3d by aap (published research, MIT; its author worked with leaked source at hand), the class checked against the game's run-time type information by Claude for RRutherrfordd, 2026-12-08",
+      "why": "Slot 16 of the vtable whose type information names pure3d::d3dCharacterShader; the method name is scarface-p3d's, the class is the game's own."
+    },
+    "pc:0x00707320": {
+      "name": "pure3d::d3dCharacterShader::GetIntTable",
+      "by": "scarface-p3d by aap (published research, MIT; its author worked with leaked source at hand), the class checked against the game's run-time type information by Claude for RRutherrfordd, 2026-12-08",
+      "why": "Slot 17 of the vtable whose type information names pure3d::d3dCharacterShader; the method name is scarface-p3d's, the class is the game's own."
+    },
+    "pc:0x00707330": {
+      "name": "pure3d::d3dCharacterShader::GetFloatTable",
+      "by": "scarface-p3d by aap (published research, MIT; its author worked with leaked source at hand), the class checked against the game's run-time type information by Claude for RRutherrfordd, 2026-12-08",
+      "why": "Slot 18 of the vtable whose type information names pure3d::d3dCharacterShader; the method name is scarface-p3d's, the class is the game's own."
+    },
+    "pc:0x00707340": {
+      "name": "pure3d::d3dCharacterShader::GetColourTable",
+      "by": "scarface-p3d by aap (published research, MIT; its author worked with leaked source at hand), the class checked against the game's run-time type information by Claude for RRutherrfordd, 2026-12-08",
+      "why": "Slot 19 of the vtable whose type information names pure3d::d3dCharacterShader; the method name is scarface-p3d's, the class is the game's own."
+    },
+    "pc:0x007078E0": {
+      "name": "pure3d::d3dCharacterShader::d3dCharacterShader",
+      "by": "scarface-p3d by aap (published research, MIT; its author worked with leaked source at hand), the class checked against the game's run-time type information by Claude for RRutherrfordd, 2026-12-08",
+      "why": "It stores the vtable whose type information names pure3d::d3dCharacterShader at offset 0 of `this`, so it is that class's constructor (scarface-p3d calls it pure3d::d3dCharacterShader::ctor)."
+    },
+    "pc:0x00707980": {
+      "name": "pure3d::d3dCharacterShader::SetPass",
+      "by": "scarface-p3d by aap (published research, MIT; its author worked with leaked source at hand), the class checked against the game's run-time type information by Claude for RRutherrfordd, 2026-12-08",
+      "why": "Slot 15 of the vtable whose type information names pure3d::d3dCharacterShader; the method name is scarface-p3d's, the class is the game's own."
+    },
+    "pc:0x00707EF0": {
+      "name": "pure3d::d3dVehicleShader::GetTextureTable",
+      "by": "scarface-p3d by aap (published research, MIT; its author worked with leaked source at hand), the class checked against the game's run-time type information by Claude for RRutherrfordd, 2026-12-08",
+      "why": "Slot 16 of the vtable whose type information names pure3d::d3dVehicleShader; the method name is scarface-p3d's, the class is the game's own."
+    },
+    "pc:0x00707F00": {
+      "name": "pure3d::d3dVehicleShader::GetIntTable",
+      "by": "scarface-p3d by aap (published research, MIT; its author worked with leaked source at hand), the class checked against the game's run-time type information by Claude for RRutherrfordd, 2026-12-08",
+      "why": "Slot 17 of the vtable whose type information names pure3d::d3dVehicleShader; the method name is scarface-p3d's, the class is the game's own."
+    },
+    "pc:0x00707F10": {
+      "name": "pure3d::d3dVehicleShader::GetFloatTable",
+      "by": "scarface-p3d by aap (published research, MIT; its author worked with leaked source at hand), the class checked against the game's run-time type information by Claude for RRutherrfordd, 2026-12-08",
+      "why": "Slot 18 of the vtable whose type information names pure3d::d3dVehicleShader; the method name is scarface-p3d's, the class is the game's own."
+    },
+    "pc:0x00707F20": {
+      "name": "pure3d::d3dVehicleShader::GetColourTable",
+      "by": "scarface-p3d by aap (published research, MIT; its author worked with leaked source at hand), the class checked against the game's run-time type information by Claude for RRutherrfordd, 2026-12-08",
+      "why": "Slot 19 of the vtable whose type information names pure3d::d3dVehicleShader; the method name is scarface-p3d's, the class is the game's own."
+    },
+    "pc:0x007087B0": {
+      "name": "pure3d::d3dVehicleShader::d3dVehicleShader",
+      "by": "scarface-p3d by aap (published research, MIT; its author worked with leaked source at hand), the class checked against the game's run-time type information by Claude for RRutherrfordd, 2026-12-08",
+      "why": "It stores the vtable whose type information names pure3d::d3dVehicleShader at offset 0 of `this`, so it is that class's constructor (scarface-p3d calls it pure3d::d3dVehicleShader::ctor)."
+    },
+    "pc:0x00709030": {
+      "name": "pure3d::d3dShadowShader::d3dShadowShader",
+      "by": "scarface-p3d by aap (published research, MIT; its author worked with leaked source at hand), the class checked against the game's run-time type information by Claude for RRutherrfordd, 2026-12-08",
+      "why": "It stores the vtable whose type information names pure3d::d3dShadowShader at offset 0 of `this`, so it is that class's constructor (scarface-p3d calls it pure3d::d3dShadowShader::ctor)."
+    },
+    "pc:0x00709110": {
+      "name": "pure3d::d3dShadowDecalShader::d3dShadowDecalShader",
+      "by": "scarface-p3d by aap (published research, MIT; its author worked with leaked source at hand), the class checked against the game's run-time type information by Claude for RRutherrfordd, 2026-12-08",
+      "why": "It stores the vtable whose type information names pure3d::d3dShadowDecalShader at offset 0 of `this`, so it is that class's constructor (scarface-p3d calls it pure3d::d3dShadowDecalShader::ctor)."
+    },
+    "pc:0x00709350": {
+      "name": "pure3d::d3dDecalShader::d3dDecalShader",
+      "by": "scarface-p3d by aap (published research, MIT; its author worked with leaked source at hand), the class checked against the game's run-time type information by Claude for RRutherrfordd, 2026-12-08",
+      "why": "It stores the vtable whose type information names pure3d::d3dDecalShader at offset 0 of `this`, so it is that class's constructor (scarface-p3d calls it pure3d::d3dDecalShader::ctor)."
+    },
+    "pc:0x007099B0": {
+      "name": "pure3d::d3dVertexFadeShader::d3dVertexFadeShader",
+      "by": "scarface-p3d by aap (published research, MIT; its author worked with leaked source at hand), the class checked against the game's run-time type information by Claude for RRutherrfordd, 2026-12-08",
+      "why": "It stores the vtable whose type information names pure3d::d3dVertexFadeShader at offset 0 of `this`, so it is that class's constructor (scarface-p3d calls it pure3d::d3dVertexFadeShader::ctor)."
     }
   },
   "members": {
