@@ -62,7 +62,10 @@ the work that needs neither: **writing descriptions** (below).
   matched functions), but their functions aren't queued and `keep` turns them down.
 - `--who` with the person's name (their Discord or GitHub handle) gives them an order of their own near the
   top of the list, so several people's agents don't all start on the same functions.
-- `check` on the untouched starter first: for many small functions it already matches.
+- `check` on the untouched starter first: for many small functions it already matches. With the compiler set up,
+  `packet` compiles each reading of the instructions (whether eax is returned; whether a function that never
+  touches ecx is a member handing its `this` on) and writes the one that comes closest. Direct3D calls
+  (`this` pushed as the first argument) are written as `__stdcall` virtual functions, as COM interfaces are.
 - When the object file holds more than one function (an inline helper, `<math.h>`, `delete`), `check`
   picks the one named `sub_XXXXXXXX` for the address. A template instantiation or a compiler helper
   is picked with `--match` (part of its compiled symbol, e.g. `--match '?$_Sort@'`); a unit built
