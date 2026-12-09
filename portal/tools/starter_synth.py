@@ -2229,8 +2229,10 @@ class Lifter:
                 self.fpu[-1 - i] = res
                 self.fpop()
                 return True
-            if len(ops) == 2 and isinstance(ops[0], FpuReg) and isinstance(ops[1], FpuReg):
-                d, s_ = ops[0].i, ops[1].i
+            if (len(ops) == 2 and isinstance(ops[0], FpuReg) and isinstance(ops[1], FpuReg)) \
+                    or (len(ops) == 1 and isinstance(ops[0], FpuReg)):
+                # fmul st(1) is fmul st(0), st(1)
+                d, s_ = (ops[0].i, ops[1].i) if len(ops) == 2 else (0, ops[0].i)
                 a, b = self.st(d), self.st(s_)
                 if a is None or b is None or len(self.fpu) <= max(d, s_):
                     return False
