@@ -1277,7 +1277,7 @@ class Lifter:
                 keep_ecx = None
                 if x.off not in backward and edges and all(e[0] and e[1] is not None for e in edges) \
                         and all(_same(self, e[1], edges[0][1]) for e in edges) \
-                        and isinstance(edges[0][1], (This, Temp, Arg, FieldAddr, GlobAddr)):
+                        and isinstance(edges[0][1], (This, Temp, Arg, FieldAddr, GlobAddr, Field)):
                     keep_ecx = edges[0][1]
                 if dead and x.off in saved_state:
                     self.depth, self.fpu = saved_state[x.off][0], list(saved_state[x.off][1])
@@ -2915,7 +2915,7 @@ def synthesize(symbol: str, va_label: str, target: bytes, disasm: Sequence[str],
     else:
         lf.has_value = False
         lf.thiscall = lf.is_method
-    return frame_pointer(target, new_expressions(erase_loops(render(lf, symbol, va_label, len(target)))))
+    return frame_pointer(target, string_calls(new_expressions(erase_loops(render(lf, symbol, va_label, len(target))))))
 
 
 _ERASE = re.compile(
@@ -2928,9 +2928,9 @@ _ERASE = re.compile(
 
 
 _NEWCTOR = re.compile(
-    r"(?P<i>[ \t]*)r_eax = (?P<alloc>\w+\([^;\n]*\));\n"
-    r"[ \t]*if \(r_eax\) \{\n"
-    r"[ \t]*r_eax = \(\((?P<T>\w+)\*\)r_eax\)->(?P<ctor>\w+\([^;\n]*\));\n"
+    r"(?P<i>[ \t]*)(?P<v>r_eax|t\d+) = (?P<alloc>\w+\([^;\n]*\));\n"
+    r"[ \t]*if \((?P=v)\) \{\n"
+    r"[ \t]*(?:r_eax|(?P<Y0>r_\w+)) = \(\((?P<T>\w+)\*\)(?P=v)\)->(?P<ctor>\w+\([^;\n]*\));\n"
     r"(?:[ \t]*(?P<Y>r_\w+) = r_eax;\n)?"
     r"[ \t]*\} else \{\n"
     r"[ \t]*(?P<Z>r_\w+) = 0;\n"
@@ -2953,7 +2953,7 @@ def new_expressions(cpp: str) -> str:
                  feed, cpp)
 
     def fix(m):
-        y = m["Y"] or "r_eax"
+        y = m["Y"] or m["Y0"] or "r_eax"
         if m["Z"] != y:
             return m.group(0)
         n[0] += 1
@@ -2961,6 +2961,28 @@ def new_expressions(cpp: str) -> str:
         return (f"{m['i']}int {mem} = {m['alloc']};\n"
                 f"{m['i']}{y} = {mem} ? ((({m['T']}*){mem})->{m['ctor']}) : 0;\n")
     return _NEWCTOR.sub(fix, cpp)
+
+
+_STRLEN = re.compile(
+    r"(?P<i>[ \t]*)(?P<P>r_\w+) = (?P<S>[^;\n]+);\n"
+    r"[ \t]*(?P<Q>r_\w+) = (?P=P) \+ 1;\n"
+    r"[ \t]*do \{\n[ \t]*(?P<T>t\d+) = \*\(bool\*\)(?P=P);\n[ \t]*(?P=P) \+= 1;\n[ \t]*\} while \((?P=T)\);\n"
+    r"[ \t]*(?P=P) -= (?P=Q);\n")
+_STRCPY = re.compile(
+    r"(?P<i>[ \t]*)do \{\n[ \t]*(?P<T>t\d+) = \*\(bool\*\)(?P<S>r_\w+);\n"
+    r"[ \t]*\*\(bool\*\)(?P<D>r_\w+) = \*\(bool\*\)(?P=S);\n"
+    r"[ \t]*(?P=S) \+= 1;\n[ \t]*(?P=D) \+= 1;\n[ \t]*\} while \((?P=T)\);\n")
+
+
+def string_calls(cpp: str) -> str:
+    """The compiler's own strlen / strcpy loops (it expands the <string.h> functions itself): written as the
+    calls, they compile to the same loops; written as loops, to other code (0x0048AAE0)."""
+    out = _STRLEN.sub(lambda m: f"{m['i']}{m['P']} = strlen((const char*)({m['S']}));\n", cpp)
+    out = _STRCPY.sub(lambda m: f"{m['i']}strcpy((char*){m['D']}, (const char*){m['S']});\n", out)
+    if out != cpp and "#include <string.h>" not in out:
+        out = "#include <string.h>\n\n" + out if not out.startswith("//") else re.sub(
+            r"\A((?://[^\n]*\n)+\n?)", lambda m: m.group(1) + "#include <string.h>\n\n", out, count=1)
+    return out
 
 
 def erase_loops(cpp: str) -> str:

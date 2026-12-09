@@ -441,3 +441,13 @@ def test_release_and_clear_gets_a_reading_through_an_inline_template():
            "        ((Object*)t1)->vfunc_01();\n        m_FieldAC = 0;\n    }\n}\n")
     out = SS.release_reading(cpp)
     assert "Release_01(*(Object**)&(m_FieldAC));" in out and "template <class T> inline void Release_01" in out, out
+
+
+def test_the_compilers_own_string_loops_are_written_as_the_calls():
+    import starter_synth as SS
+    cpp = ("    r_eax = a1;\n    r_edx = r_eax + 1;\n    do {\n        t4 = *(bool*)r_eax;\n        r_eax += 1;\n"
+           "    } while (t4);\n    r_eax -= r_edx;\n    do {\n        t9 = *(bool*)r_edx;\n"
+           "        *(bool*)r_eax = *(bool*)r_edx;\n        r_edx += 1;\n        r_eax += 1;\n    } while (t9);\n")
+    out = SS.string_calls(cpp)
+    assert "r_eax = strlen((const char*)(a1));" in out and "strcpy((char*)r_eax, (const char*)r_edx);" in out, out
+    assert out.startswith("#include <string.h>"), out
