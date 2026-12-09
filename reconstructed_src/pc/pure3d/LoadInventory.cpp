@@ -1,13 +1,77 @@
 // ============================================================================
-// SCARFACE: THE WORLD IS YOURS — Retail PC Scarface.exe v1.00.2, pure3d/LoadInventory.cpp (1 verified)
+// SCARFACE: THE WORLD IS YOURS — Retail PC Scarface.exe v1.00.2, pure3d/LoadInventory.cpp (2 verified)
 // GENERATED from reports/verified_registry.json by portal/tools/registry_outputs.py. Do not edit.
-// PROGRESS: 1 of 2 functions matched (50.00%). NOT COMPLETE YET.
-// The 1 still to do are listed in their place in Original_Binary_Order_PC_1002.cpp as "// [TODO] address name (size)"
-// lines, so you can see what is missing and where; matched ones are the C++ itself.
+// PROGRESS: COMPLETE. All 2 functions are matched.
 // Every [VERIFIED] block compiled byte-for-byte with Microsoft (R) 32-bit C/C++ Optimizing Compiler Version 13.10.3052 for 80x86.
 // Blocks marked 'excerpt' are cut from the named source file and are built from that file;
 // every other block compiles on its own. The file as a whole is not one translation unit.
 // ============================================================================
+
+// ============================================================================
+// [VERIFIED] content::LoadInventory::vfunc_04 (0x006E9850, 126 B)
+// By: RRutherrfordd (Founder) | Flags: /O2 /Ot /Oy /G7 /Gd /GR /EHsc /Zp4
+// ============================================================================
+// bin: pc
+// va: 0x006E9850
+// tool: the portal's starter code (no AI), picked by Claude Opus 5.5
+
+// sub_006E9850 (PC 0x006E9850, 126 bytes)
+// Starter code written from the disassembly. Names and types are guesses; rename and
+// retype them as you work it out. Calls and globals already use their real addresses.
+
+struct Field0C
+{
+    virtual void vfunc_00();
+    virtual void vfunc_01();
+    virtual void vfunc_02();
+    virtual void vfunc_03();
+    virtual int vfunc_04(int, int);
+};
+
+struct Object
+{
+    virtual int vfunc_00(int);
+    void sub_006E9280(int);
+    int sub_006E92A0(int);
+    int sub_006E9340();
+};
+
+class Class_006E9850
+{
+public:
+    int sub_006E9850(int a1, int a2);
+    char m_pad00[0x8];
+    int m_Field08; // +0x08
+    Field0C* m_Field0C; // +0x0C
+};
+
+int Class_006E9850::sub_006E9850(int a1, int a2)
+{
+    char local_10[16];
+    int r_ebx, r_esi, t2;
+
+    if (!a2) {
+        return 0;
+    }
+    ((Object*)(int)(&local_10))->sub_006E9280(m_Field08);
+    t2 = ((Object*)(int)(&local_10))->sub_006E92A0(a2);
+    r_ebx = a1;
+    r_esi = t2;
+    if (!r_esi) goto L_60;
+L_40:
+    if (!((Object*)r_ebx)->vfunc_00(r_esi)) {
+        r_esi = ((Object*)(int)(&local_10))->sub_006E9340();
+        if (r_esi) goto L_40;
+        goto L_60;
+    }
+    if (r_esi) goto L_72;
+L_60:
+    if (m_Field0C) {
+        r_esi = m_Field0C->vfunc_04(r_ebx, a2);
+    }
+L_72:
+    return r_esi;
+}
 
 // ============================================================================
 // [VERIFIED] content::LoadInventory::vfunc_03 (0x006E9AE0, 81 B)

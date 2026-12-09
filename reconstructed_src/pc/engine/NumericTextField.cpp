@@ -1,8 +1,8 @@
 // ============================================================================
-// SCARFACE: THE WORLD IS YOURS — Retail PC Scarface.exe v1.00.2, engine/NumericTextField.cpp (3 verified)
+// SCARFACE: THE WORLD IS YOURS — Retail PC Scarface.exe v1.00.2, engine/NumericTextField.cpp (4 verified)
 // GENERATED from reports/verified_registry.json by portal/tools/registry_outputs.py. Do not edit.
-// PROGRESS: 3 of 5 functions matched (60.00%). NOT COMPLETE YET.
-// The 2 still to do are listed in their place in Original_Binary_Order_PC_1002.cpp as "// [TODO] address name (size)"
+// PROGRESS: 4 of 5 functions matched (80.00%). NOT COMPLETE YET.
+// The 1 still to do are listed in their place in Original_Binary_Order_PC_1002.cpp as "// [TODO] address name (size)"
 // lines, so you can see what is missing and where; matched ones are the C++ itself.
 // Every [VERIFIED] block compiled byte-for-byte with Microsoft (R) 32-bit C/C++ Optimizing Compiler Version 13.10.3052 for 80x86.
 // Blocks marked 'excerpt' are cut from the named source file and are built from that file;
@@ -118,5 +118,84 @@ extern "C" int __fastcall sub_005A6D60(char* self, int edx_unused, int a4)
         t1000 = (int)(((il2c_gm0*)((int)(*(int*)((char*)(t1003) + 4))))->*(*(il2c_gp0*)&(*(int*)((char*)(t1007) + 156))))((unsigned int)((int)sub_00437A40((unsigned int)(t1000), (unsigned int)(t1005), (unsigned int)((int)(*(int*)((char*)(t1003) + 28))))), (unsigned int)((int)0), (unsigned int)((int)1));
     }
     return (int)(t1000);
+}
+
+// ============================================================================
+// [VERIFIED] NumericTextField::vfunc_03 (0x005A7240, 142 B)
+// By: RRutherrfordd (Founder) | Flags: /O2 /Ot /Oy /G7 /Gd /GR /EHsc /Zp4
+// ============================================================================
+// bin: pc
+// va: 0x005A7240
+// tool: the portal's starter code (no AI), picked by Claude Opus 5.5
+
+// sub_005A7240 (PC 0x005A7240, 142 bytes)
+// Starter code written from the disassembly. Names and types are guesses; rename and
+// retype them as you work it out. Calls and globals already use their real addresses.
+
+extern "C" int __cdecl sub_004C0CE0(int);
+
+class Class_005A7240
+{
+public:
+    int sub_005A7240(int a1);
+    int sub_005A6DA0();
+    int sub_005A6E10();
+    char m_pad00[0x8];
+    int m_Field08; // +0x08
+    int m_Field0C; // +0x0C
+    int m_Field10; // +0x10
+    unsigned char m_Field14; // +0x14
+    char m_pad15[0x47];
+    int m_Field5C; // +0x5C
+};
+
+int Class_005A7240::sub_005A7240(int a1)
+{
+    int r_eax, r_ebx, r_edi, r_edx, t1;
+    bool t4, t6;
+
+    r_eax = a1;
+    if (m_Field14) {
+        t1 = a1 - m_Field10;
+        m_Field10 = a1;
+        m_Field0C += t1;
+    } else {
+        m_Field10 = r_eax;
+        r_eax -= m_Field08;
+        m_Field0C = r_eax;
+    }
+    if (m_Field0C) {
+        r_eax = sub_005A6DA0();
+        r_edi = r_eax;
+        r_eax = sub_004C0CE0(r_edi);
+        r_edx = r_eax + 1;
+        do {
+            t4 = *(bool*)r_eax;
+            r_eax += 1;
+        } while (t4);
+        r_eax -= r_edx;
+        r_ebx = r_eax;
+        if (r_edi < 0) {
+            r_ebx -= 1;
+        }
+        r_edi = m_Field10;
+        r_eax = sub_004C0CE0(r_edi);
+        r_edx = r_eax + 1;
+        do {
+            t6 = *(bool*)r_eax;
+            r_eax += 1;
+        } while (t6);
+        r_eax -= r_edx;
+        if (r_edi < 0) {
+            r_eax -= 1;
+        }
+        if (r_eax < r_ebx) {
+            r_eax = r_ebx;
+        }
+        m_Field5C = r_eax;
+        r_eax = sub_005A6E10();
+        m_Field14 = (unsigned char)r_eax;
+    }
+    return r_eax;
 }
 

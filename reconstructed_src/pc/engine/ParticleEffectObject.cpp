@@ -1,9 +1,7 @@
 // ============================================================================
-// SCARFACE: THE WORLD IS YOURS — Retail PC Scarface.exe v1.00.2, engine/ParticleEffectObject.cpp (2 verified)
+// SCARFACE: THE WORLD IS YOURS — Retail PC Scarface.exe v1.00.2, engine/ParticleEffectObject.cpp (3 verified)
 // GENERATED from reports/verified_registry.json by portal/tools/registry_outputs.py. Do not edit.
-// PROGRESS: 2 of 3 functions matched (66.67%). NOT COMPLETE YET.
-// The 1 still to do are listed in their place in Original_Binary_Order_PC_1002.cpp as "// [TODO] address name (size)"
-// lines, so you can see what is missing and where; matched ones are the C++ itself.
+// PROGRESS: COMPLETE. All 3 functions are matched.
 // Every [VERIFIED] block compiled byte-for-byte with Microsoft (R) 32-bit C/C++ Optimizing Compiler Version 13.10.3052 for 80x86.
 // Blocks marked 'excerpt' are cut from the named source file and are built from that file;
 // every other block compiles on its own. The file as a whole is not one translation unit.
@@ -30,6 +28,65 @@ public:
 void* ParticleEffectObject::vfunc_00()
 {
     return DAT_0082B014;
+}
+
+// ============================================================================
+// [VERIFIED] ParticleEffectObject::vfunc_04 (0x005EABE0, 141 B)
+// By: RRutherrfordd (Founder) | Flags: /O2 /Ot /Oy /G7 /Gd /GR /EHsc /Zp4
+// ============================================================================
+// bin: pc
+// va: 0x005EABE0
+// tool: the portal's starter code (no AI), picked by Claude Opus 5.5
+
+// sub_005EABE0 (PC 0x005EABE0, 141 bytes)
+// Starter code written from the disassembly. Names and types are guesses; rename and
+// retype them as you work it out. Calls and globals already use their real addresses.
+
+extern "C" char DAT_007B8C70[];
+extern "C" char DAT_007D9BB0[];
+extern "C" void __stdcall sub_004430D0(int);
+extern "C" int __cdecl sub_00444540(int, int);
+extern "C" void __cdecl sub_00462340(int);
+extern "C" int __cdecl sub_00465840(int, int, int);
+extern "C" int __cdecl sub_007027CC(int, int, int, int, int);
+
+class Class_005EABE0
+{
+public:
+    void sub_005EABE0(int a1);
+    char m_pad00[0xA5];
+    unsigned char m_FieldA5; // +0xA5
+    char m_padA6[0x2];
+    int m_FieldA8; // +0xA8
+    char m_padAC[0x4];
+    int m_FieldB0; // +0xB0
+};
+
+void Class_005EABE0::sub_005EABE0(int a1)
+{
+    int r_ebx, r_edi, t2, t6;
+
+    sub_004430D0(a1);
+    r_ebx = 0;
+    t2 = m_FieldB0;
+    if (m_FieldB0) {
+        r_ebx = sub_007027CC(sub_00444540(t2, 0), 0, (int)DAT_007B8C70, (int)DAT_007D9BB0, 0);
+    }
+    r_edi = (int)(&m_FieldA8);
+    if (m_FieldA8) {
+        if (!(m_FieldA5 & 1)) goto L_63;
+        sub_00462340((int)(&m_FieldA8));
+        *(int*)r_edi = 0;
+    }
+L_63:
+    if (r_ebx) {
+        if (*(int*)r_edi) goto L_87;
+        t6 = sub_00465840(*(int*)(r_ebx + 40), *(int*)(r_ebx + 44), 1);
+        m_FieldA5 |= 2;
+        *(int*)r_edi = t6;
+    }
+L_87:
+    ;
 }
 
 // ============================================================================

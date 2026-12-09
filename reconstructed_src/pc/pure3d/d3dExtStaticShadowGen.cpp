@@ -1,8 +1,8 @@
 // ============================================================================
-// SCARFACE: THE WORLD IS YOURS — Retail PC Scarface.exe v1.00.2, pure3d/d3dExtStaticShadowGen.cpp (4 verified)
+// SCARFACE: THE WORLD IS YOURS — Retail PC Scarface.exe v1.00.2, pure3d/d3dExtStaticShadowGen.cpp (5 verified)
 // GENERATED from reports/verified_registry.json by portal/tools/registry_outputs.py. Do not edit.
-// PROGRESS: 4 of 7 functions matched (57.14%). NOT COMPLETE YET.
-// The 3 still to do are listed in their place in Original_Binary_Order_PC_1002.cpp as "// [TODO] address name (size)"
+// PROGRESS: 5 of 7 functions matched (71.43%). NOT COMPLETE YET.
+// The 2 still to do are listed in their place in Original_Binary_Order_PC_1002.cpp as "// [TODO] address name (size)"
 // lines, so you can see what is missing and where; matched ones are the C++ itself.
 // Every [VERIFIED] block compiled byte-for-byte with Microsoft (R) 32-bit C/C++ Optimizing Compiler Version 13.10.3052 for 80x86.
 // Blocks marked 'excerpt' are cut from the named source file and are built from that file;
@@ -101,6 +101,61 @@ void Obj::sub_0065CF60() {
   ((Th*)*(void**)(self + 0x158))->v70(0);
   ((Th*)*(void**)(self + 0x158))->v64(0, 0, 0, 1);
   ((F7)((*(void***)esi)[43]))(esi, 0, 0, 1, 0, 0, 0);
+}
+
+// ============================================================================
+// [VERIFIED] pure3d::d3dExtStaticShadowGen::vfunc_00 (0x0065D0B0, 57 B)
+// By: RRutherrfordd (Founder) | Flags: /O2 /Ot /Oy /G6 /Gd /GR /EHsc /Zp4
+// ============================================================================
+// bin: pc
+// va: 0x0065D0B0
+// tool: the portal's starter code (no AI), picked by Claude Opus 5.5
+
+// sub_0065D0B0 (PC 0x0065D0B0, 57 bytes)
+// Starter code written from the disassembly. Names and types are guesses; rename and
+// retype them as you work it out. Calls and globals already use their real addresses.
+
+struct Field10
+{
+    virtual void vfunc_00();
+    virtual void vfunc_01();
+    virtual void __stdcall vfunc_02();
+};
+
+struct Object
+{
+    virtual void vfunc_00();
+    virtual void vfunc_01();
+};
+
+extern "C" char DAT_007676AC[];
+extern "C" char DAT_007687E4[];
+extern "C" void __cdecl sub_0043CE70(int);
+
+class Class_0065D0B0
+{
+public:
+    Class_0065D0B0* sub_0065D0B0(int a1);
+    int m_Field00; // +0x00
+    char m_pad04[0xC];
+    Field10* m_Field10; // +0x10
+    char m_pad14[0xB0];
+    int m_FieldC4; // +0xC4
+};
+
+Class_0065D0B0* Class_0065D0B0::sub_0065D0B0(int a1)
+{
+    int t1;
+
+    t1 = m_FieldC4;
+    m_Field00 = (int)DAT_007687E4;
+    ((Object*)t1)->vfunc_01();
+    m_Field10->vfunc_02();
+    m_Field00 = (int)DAT_007676AC;
+    if (a1 & 1) {
+        sub_0043CE70((int)this);
+    }
+    return this;
 }
 
 // ============================================================================
