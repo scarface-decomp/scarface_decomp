@@ -1,8 +1,8 @@
 // ============================================================================
-// SCARFACE: THE WORLD IS YOURS — Retail PC Scarface.exe v1.00.2, audio/HalRadicalAdpcmDecodeStream.cpp (5 verified)
+// SCARFACE: THE WORLD IS YOURS — Retail PC Scarface.exe v1.00.2, audio/HalRadicalAdpcmDecodeStream.cpp (6 verified)
 // GENERATED from reports/verified_registry.json by portal/tools/registry_outputs.py. Do not edit.
-// PROGRESS: 5 of 10 functions matched (50.00%). NOT COMPLETE YET.
-// The 5 still to do are listed in their place in Original_Binary_Order_PC_1002.cpp as "// [TODO] address name (size)"
+// PROGRESS: 6 of 10 functions matched (60.00%). NOT COMPLETE YET.
+// The 4 still to do are listed in their place in Original_Binary_Order_PC_1002.cpp as "// [TODO] address name (size)"
 // lines, so you can see what is missing and where; matched ones are the C++ itself.
 // Every [VERIFIED] block compiled byte-for-byte with Microsoft (R) 32-bit C/C++ Optimizing Compiler Version 13.10.3052 for 80x86.
 // Blocks marked 'excerpt' are cut from the named source file and are built from that file;
@@ -139,6 +139,53 @@ unsigned int Outer::sub_006F5520() {
     int ebx = sub_006F13A0((char*)this + 8);
     int ecx = sub_006F13C0((int)((char*)this + 8));
     return (unsigned int)(ebx * edi) / (unsigned int)ecx;
+}
+
+// ============================================================================
+// [VERIFIED] audio::HalRadicalAdpcmDecodeStream::vfunc_04 (0x006F5560, 53 B)
+// By: RRutherrfordd (Founder) | Flags: /O2 /Ot /Oy /G6 /Gd /GR /EHsc /Zp4
+// ============================================================================
+// bin: pc
+// va: 0x006F5560
+// tool: Claude Opus 5.5
+
+// sub_006F5560 (PC 0x006F5560, 53 bytes)
+// Starter code written from the disassembly. Names and types are guesses; rename and
+// retype them as you work it out. Calls and globals already use their real addresses.
+
+struct Object
+{
+    virtual void vfunc_00();
+    virtual void vfunc_01();
+    virtual int vfunc_02();
+    virtual void vfunc_03();
+    virtual int vfunc_04();
+};
+
+extern "C" int __cdecl sub_006F13E0(int, int);
+extern "C" int __cdecl sub_006F1410(int, int);
+
+class Class_006F5560
+{
+public:
+    int sub_006F5560();
+};
+
+int Class_006F5560::sub_006F5560()
+{
+    int r_eax, r_esi;
+
+    r_esi = (int)this;
+    r_eax = ((Object*)*(int*)(r_esi + 4))->vfunc_04();
+    if (r_eax == -1) {
+        r_eax |= r_eax;
+        return r_eax;
+    }
+    r_eax = sub_006F1410(((Object*)*(int*)(r_esi + 4))->vfunc_02(), r_eax);
+    r_eax <<= 5;
+    r_esi += 8;
+    r_eax = sub_006F13E0(r_esi, r_eax);
+    return r_eax;
 }
 
 // ============================================================================

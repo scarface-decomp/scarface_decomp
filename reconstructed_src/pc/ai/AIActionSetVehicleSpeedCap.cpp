@@ -1,9 +1,7 @@
 // ============================================================================
-// SCARFACE: THE WORLD IS YOURS — Retail PC Scarface.exe v1.00.2, ai/AIActionSetVehicleSpeedCap.cpp (2 verified)
+// SCARFACE: THE WORLD IS YOURS — Retail PC Scarface.exe v1.00.2, ai/AIActionSetVehicleSpeedCap.cpp (3 verified)
 // GENERATED from reports/verified_registry.json by portal/tools/registry_outputs.py. Do not edit.
-// PROGRESS: 2 of 3 functions matched (66.67%). NOT COMPLETE YET.
-// The 1 still to do are listed in their place in Original_Binary_Order_PC_1002.cpp as "// [TODO] address name (size)"
-// lines, so you can see what is missing and where; matched ones are the C++ itself.
+// PROGRESS: COMPLETE. All 3 functions are matched.
 // Every [VERIFIED] block compiled byte-for-byte with Microsoft (R) 32-bit C/C++ Optimizing Compiler Version 13.10.3052 for 80x86.
 // Blocks marked 'excerpt' are cut from the named source file and are built from that file;
 // every other block compiles on its own. The file as a whole is not one translation unit.
@@ -51,6 +49,48 @@ void AIActionSetVehicleSpeedCap::vfunc_02()
 {
     void* object = m_Field08->sub_00574010();
     sub_0050EFA0(object)->sub_0054FFC0(m_Field0C);
+}
+
+// ============================================================================
+// [VERIFIED] AIActionSetVehicleSpeedCap::vfunc_07 (0x0052CCB0, 54 B)
+// By: RRutherrfordd (Founder) | Flags: /O2 /Ot /Oy /G6 /Gd /GR /EHsc /Zp4
+// ============================================================================
+// bin: pc
+// va: 0x0052CCB0
+// tool: Claude Opus 5.5
+
+// sub_0052CCB0 (PC 0x0052CCB0, 54 bytes)
+// Starter code written from the disassembly. Names and types are guesses; rename and
+// retype them as you work it out. Calls and globals already use their real addresses.
+
+struct Field08
+{
+    int sub_00574010();
+};
+
+struct Object
+{
+    void sub_0054FFF0(int);
+};
+
+extern "C" bool __cdecl sub_0050EF50(int);
+extern "C" int __cdecl sub_0050EFA0(int);
+
+class Class_0052CCB0
+{
+public:
+    void sub_0052CCB0();
+    char m_pad00[0x8];
+    Field08* m_Field08; // +0x08
+    int m_Field0C; // +0x0C
+};
+
+void Class_0052CCB0::sub_0052CCB0()
+{
+    if (sub_0050EF50(m_Field08->sub_00574010())) {
+        int t = m_Field08->sub_00574010();
+        ((Object*)sub_0050EFA0(t))->sub_0054FFF0(m_Field0C);
+    }
 }
 
 // ============================================================================
