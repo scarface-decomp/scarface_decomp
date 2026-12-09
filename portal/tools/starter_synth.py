@@ -2721,7 +2721,7 @@ def synthesize_variants(symbol: str, va_label: str, target: bytes, disasm: Seque
     return out
 
 
-_STORE = re.compile(r"^([ \t]+)m_Field([0-9A-F]+) = ([^;]*);$")
+_STORE = re.compile(r"^([ \t]+)(?:m_Field(?P<off>[0-9A-F]+)|(?P<arr>local_[0-9A-F]+)\[(?P<idx>\d+)\]) = ([^;]*);$")
 
 
 def member_order(cpp: str) -> str:
@@ -2738,11 +2738,17 @@ def member_order(cpp: str) -> str:
             out.extend(l for _k, l in run)
         run.clear()
 
+    group = None
     for line in lines:
         m = _STORE.match(line)
-        if m and not re.search(r"[\w\]]\s*\(", m.group(3)) and "m_Field" not in m.group(3) and "this" not in m.group(3) \
-                and (not run or run[0][1].startswith(m.group(1)) and len(m.group(1)) == len(run[0][1]) - len(run[0][1].lstrip())):
-            run.append((int(m.group(2), 16), line))
+        rhs = m.group(5) if m else ""
+        g = (m.group(1), m.group("arr")) if m else None
+        if m and not re.search(r"[\w\]]\s*\(", rhs) and "this" not in rhs \
+                and not (m.group("off") and "m_Field" in rhs) and not (m.group("arr") and m.group("arr") in rhs):
+            if run and g != group:
+                close()
+            group = g
+            run.append((int(m.group("off"), 16) if m.group("off") else int(m.group("idx")), line))
             continue
         close()
         out.append(line)
