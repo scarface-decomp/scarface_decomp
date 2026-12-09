@@ -1,9 +1,7 @@
 // ============================================================================
-// SCARFACE: THE WORLD IS YOURS — Retail PC Scarface.exe v1.00.2, engine/AIFullStimulusMonitor.cpp (2 verified)
+// SCARFACE: THE WORLD IS YOURS — Retail PC Scarface.exe v1.00.2, engine/AIFullStimulusMonitor.cpp (3 verified)
 // GENERATED from reports/verified_registry.json by portal/tools/registry_outputs.py. Do not edit.
-// PROGRESS: 2 of 3 functions matched (66.67%). NOT COMPLETE YET.
-// The 1 still to do are listed in their place in Original_Binary_Order_PC_1002.cpp as "// [TODO] address name (size)"
-// lines, so you can see what is missing and where; matched ones are the C++ itself.
+// PROGRESS: COMPLETE. All 3 functions are matched.
 // Every [VERIFIED] block compiled byte-for-byte with Microsoft (R) 32-bit C/C++ Optimizing Compiler Version 13.10.3052 for 80x86.
 // Blocks marked 'excerpt' are cut from the named source file and are built from that file;
 // every other block compiles on its own. The file as a whole is not one translation unit.
@@ -75,4 +73,63 @@ public:
 };
 
 AIFullStimulusMonitor::AIFullStimulusMonitor() {}                  // building one is what makes the compiler write its tables and the thunk
+
+// ============================================================================
+// [VERIFIED] AIFullStimulusMonitor::vfunc_00 (0x00529490, 98 B)
+// By: RRutherrfordd (Founder) | Flags: /O2 /Ot /Oy /G6 /Gd /GR /EHsc /Zp4
+// ============================================================================
+// bin: pc
+// va: 0x00529490
+// tool: the portal's starter code (no AI), picked by Claude Opus 5.5
+
+// sub_00529490 (PC 0x00529490, 98 bytes)
+// Starter code written from the disassembly. Names and types are guesses; rename and
+// retype them as you work it out. Calls and globals already use their real addresses.
+
+struct Field08
+{
+    bool sub_0050C1E0();
+    int sub_0051EBA0();
+};
+
+struct Object
+{
+    void sub_004FAB70(int);
+};
+
+extern "C" int __cdecl sub_0050C530(int, int);
+
+class Class_00529490
+{
+public:
+    void sub_00529490(int a1);
+    char m_pad00[0x8];
+    Field08 m_Field08; // +0x08
+    char m_pad09[0x4F];
+    int m_Field58; // +0x58
+};
+
+void Class_00529490::sub_00529490(int a1)
+{
+    char local_50[80];
+    int r_ebx, r_esi, t2, t3;
+    bool t1;
+
+    if (m_Field58 == 2) goto L_5B;
+    r_esi = (int)(&m_Field08);
+    t1 = m_Field08.sub_0050C1E0();
+    r_ebx = a1;
+    if (!t1) {
+        t2 = m_Field08.sub_0051EBA0();
+        t3 = *(bool*)(t2 + 3) & 15;
+        if (((unsigned char)(*(bool*)(t2 + 3) & 15)) != 10) goto L_3C;
+        if (((unsigned char)(*(bool*)(*(int*)r_ebx + 3) & 15)) != ((unsigned char)t3)) goto L_59;
+    }
+L_3C:
+    ((Object*)r_esi)->sub_004FAB70(sub_0050C530((int)(&local_50), r_ebx));
+    m_Field58 = 0;
+L_59:
+L_5B:
+    ;
+}
 

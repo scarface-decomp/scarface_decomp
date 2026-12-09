@@ -1,8 +1,8 @@
 // ============================================================================
-// SCARFACE: THE WORLD IS YOURS — Retail PC Scarface.exe v1.00.2, core/Win32Drive.cpp (11 verified)
+// SCARFACE: THE WORLD IS YOURS — Retail PC Scarface.exe v1.00.2, core/Win32Drive.cpp (14 verified)
 // GENERATED from reports/verified_registry.json by portal/tools/registry_outputs.py. Do not edit.
-// PROGRESS: 11 of 17 functions matched (64.71%). NOT COMPLETE YET.
-// The 6 still to do are listed in their place in Original_Binary_Order_PC_1002.cpp as "// [TODO] address name (size)"
+// PROGRESS: 14 of 17 functions matched (82.35%). NOT COMPLETE YET.
+// The 3 still to do are listed in their place in Original_Binary_Order_PC_1002.cpp as "// [TODO] address name (size)"
 // lines, so you can see what is missing and where; matched ones are the C++ itself.
 // Every [VERIFIED] block compiled byte-for-byte with Microsoft (R) 32-bit C/C++ Optimizing Compiler Version 13.10.3052 for 80x86.
 // Blocks marked 'excerpt' are cut from the named source file and are built from that file;
@@ -451,5 +451,119 @@ L_42:
     t5 = sub_006E7730(a2, (int)(&local_140), a3);
     m_FieldCC = t5;
     return !t5;
+}
+
+// ============================================================================
+// [VERIFIED] core::Win32Drive::vfunc_17 (0x006E7C90, 108 B)
+// By: RRutherrfordd (Founder) | Flags: /O2 /Ot /Oy /G6 /Gd /GR /EHsc /Zp4
+// ============================================================================
+// bin: pc
+// va: 0x006E7C90
+// tool: the portal's starter code (no AI), picked by Claude Opus 5.5
+
+// sub_006E7C90 (PC 0x006E7C90, 108 bytes)
+// Starter code written from the disassembly. Names and types are guesses; rename and
+// retype them as you work it out. Calls and globals already use their real addresses.
+
+extern "C" int DAT_0072F054;
+extern "C" int DAT_0072F068;
+
+class Class_006E7C90
+{
+public:
+    int sub_006E7C90(int a1);
+    void sub_006E75D0(int, int, int);
+    int sub_006E7670(int);
+    char m_pad00[0xCC];
+    int m_FieldCC; // +0xCC
+};
+
+int Class_006E7C90::sub_006E7C90(int a1)
+{
+    char local_104[260];
+
+    sub_006E75D0(a1, (int)(&local_104), 257);
+    if (((int (__stdcall*)(int, int))DAT_0072F068)((int)(&local_104), 0)) {
+        m_FieldCC = 0;
+        return 1;
+    }
+    m_FieldCC = sub_006E7670(((int (__cdecl*)(void))DAT_0072F054)());
+    return 0;
+}
+
+// ============================================================================
+// [VERIFIED] core::Win32Drive::vfunc_18 (0x006E7D00, 106 B)
+// By: RRutherrfordd (Founder) | Flags: /O2 /Ot /Oy /G6 /Gd /GR /EHsc /Zp4
+// ============================================================================
+// bin: pc
+// va: 0x006E7D00
+// tool: the portal's starter code (no AI), picked by Claude Opus 5.5
+
+// sub_006E7D00 (PC 0x006E7D00, 106 bytes)
+// Starter code written from the disassembly. Names and types are guesses; rename and
+// retype them as you work it out. Calls and globals already use their real addresses.
+
+extern "C" int DAT_0072F054;
+extern "C" int DAT_0072F064;
+
+class Class_006E7D00
+{
+public:
+    int sub_006E7D00(int a1);
+    void sub_006E75D0(int, int, int);
+    int sub_006E7670(int);
+    char m_pad00[0xCC];
+    int m_FieldCC; // +0xCC
+};
+
+int Class_006E7D00::sub_006E7D00(int a1)
+{
+    char local_104[260];
+
+    sub_006E75D0(a1, (int)(&local_104), 257);
+    if (((int (__stdcall*)(int))DAT_0072F064)((int)(&local_104))) {
+        m_FieldCC = 0;
+        return 1;
+    }
+    m_FieldCC = sub_006E7670(((int (__cdecl*)(void))DAT_0072F054)());
+    return 0;
+}
+
+// ============================================================================
+// [VERIFIED] core::Win32Drive::vfunc_19 (0x006E7D70, 106 B)
+// By: RRutherrfordd (Founder) | Flags: /O2 /Ot /Oy /G6 /Gd /GR /EHsc /Zp4
+// ============================================================================
+// bin: pc
+// va: 0x006E7D70
+// tool: the portal's starter code (no AI), picked by Claude Opus 5.5
+
+// sub_006E7D70 (PC 0x006E7D70, 106 bytes)
+// Starter code written from the disassembly. Names and types are guesses; rename and
+// retype them as you work it out. Calls and globals already use their real addresses.
+
+extern "C" int DAT_0072F054;
+extern "C" int DAT_0072F060;
+
+class Class_006E7D70
+{
+public:
+    int sub_006E7D70(int a1);
+    void sub_006E75D0(int, int, int);
+    int sub_006E7670(int);
+    char m_pad00[0xCC];
+    int m_FieldCC; // +0xCC
+};
+
+int Class_006E7D70::sub_006E7D70(int a1)
+{
+    char local_104[260];
+
+    sub_006E75D0(a1, (int)(&local_104), 257);
+    if (((int (__stdcall*)(int))DAT_0072F060)((int)(&local_104))) {
+        m_FieldCC = 0;
+        return 1;
+    }
+    m_FieldCC = sub_006E7670(((int (__cdecl*)(void))DAT_0072F054)());
+    return 0;
 }
 

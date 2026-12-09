@@ -1,13 +1,53 @@
 // ============================================================================
-// SCARFACE: THE WORLD IS YOURS — Retail PC Scarface.exe v1.00.2, audio/SeqEventStopTrack.cpp (4 verified)
+// SCARFACE: THE WORLD IS YOURS — Retail PC Scarface.exe v1.00.2, audio/SeqEventStopTrack.cpp (5 verified)
 // GENERATED from reports/verified_registry.json by portal/tools/registry_outputs.py. Do not edit.
-// PROGRESS: 4 of 5 functions matched (80.00%). NOT COMPLETE YET.
-// The 1 still to do are listed in their place in Original_Binary_Order_PC_1002.cpp as "// [TODO] address name (size)"
-// lines, so you can see what is missing and where; matched ones are the C++ itself.
+// PROGRESS: COMPLETE. All 5 functions are matched.
 // Every [VERIFIED] block compiled byte-for-byte with Microsoft (R) 32-bit C/C++ Optimizing Compiler Version 13.10.3052 for 80x86.
 // Blocks marked 'excerpt' are cut from the named source file and are built from that file;
 // every other block compiles on its own. The file as a whole is not one translation unit.
 // ============================================================================
+
+// ============================================================================
+// [VERIFIED] audio::SeqEventStopTrack::vfunc_01 (0x006F8140, 103 B)
+// By: RRutherrfordd (Founder) | Flags: /O2 /Ot /Oy /G7 /Gd /GR /EHsc /Zp4
+// ============================================================================
+// bin: pc
+// va: 0x006F8140
+// tool: the portal's starter code (no AI), picked by Claude Opus 5.5
+
+// sub_006F8140 (PC 0x006F8140, 103 bytes)
+// Starter code written from the disassembly. Names and types are guesses; rename and
+// retype them as you work it out. Calls and globals already use their real addresses.
+
+extern "C" bool __cdecl sub_006ECBD0(int, int);
+extern "C" bool __cdecl sub_006F3330(int, bool);
+extern "C" bool __cdecl sub_006F33F0(int, int);
+extern "C" bool __stdcall sub_006F5760(int);
+
+class Class_006F8140
+{
+public:
+    int sub_006F8140(int a1);
+    char m_pad00[0x8];
+    int m_Field08; // +0x08
+    int m_Field0C; // +0x0C
+    int m_Field10; // +0x10
+    char m_pad14[0x8];
+    bool m_Field1C; // +0x1C
+};
+
+int Class_006F8140::sub_006F8140(int a1)
+{
+    if (sub_006F5760(a1)) {
+        if (!sub_006F33F0(a1, m_Field08)) goto L_60;
+        if (!sub_006F33F0(a1, m_Field0C)) goto L_60;
+        if (!sub_006ECBD0(a1, (int)(&m_Field10))) goto L_60;
+        if (!sub_006F3330(a1, m_Field1C)) goto L_60;
+        return 1;
+    }
+L_60:
+    return 0;
+}
 
 // ============================================================================
 // [VERIFIED] audio::SeqEventStopTrack::vfunc_00 (0x006F81B0, 103 B)
