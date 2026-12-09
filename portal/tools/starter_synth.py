@@ -1845,6 +1845,16 @@ class Lifter:
         self.stmts.append(SIf(c, f"L_{x.branch:02X}"))
         return True
 
+    def _later_cleanup(self, i: int) -> bool:
+        """Whether an `add esp, N` that takes off at least the pushes now pending comes before the next ret."""
+        need = 4 * len(self.pushes)
+        for y in self.insns[i + 1:]:
+            if y.mn in ("ret", "retn"):
+                return False
+            if y.mn == "add" and isinstance(y.ops[0], Reg) and y.ops[0].parent == "esp" and isinstance(y.ops[1], Imm):
+                return s32(y.ops[1].value) >= need
+        return False
+
     def args_for_call(self, x: Insn) -> Tuple[List[E], bool]:
         """The pushed arguments (first argument first) and whether the caller pops them (cdecl)."""
         i = self.i
@@ -1875,12 +1885,33 @@ class Lifter:
                     and self.insns[k].ops[0].parent in ("ecx", "edx", "eax") and cleanup < len(self.pushes):
                 cleanup += 1
                 k += 1
-        n = len(self.pushes) if cleanup is None else min(cleanup, len(self.pushes))
-        taken = self.pushes[len(self.pushes) - n:] if n else []
+        # pushes an earlier cdecl call already took as its arguments stay on the stack until a later
+        # `add esp` takes them off; they are not this call's
+        kept = getattr(self, "used_pushes", [])          # kept alive, so their ids stay theirs
+        used = {id(p) for p in kept}
+        free = [p for p in self.pushes if id(p) not in used]
+        avail = len(free)
+        n = avail if cleanup is None else min(cleanup, avail)
+        if cleanup is None and avail:
+            popped = callee_pops(getattr(self, "game", ""), x.ext)
+            ecx = self.reg.get("ecx")
+            method = self.ecx_set and ecx is not None and not isinstance(ecx, (Unknown, Num))
+            if popped == 0 and not method and self._later_cleanup(self.i):
+                # (a member function with a plain ret takes no arguments: it would pop them itself)
+                cleanup = n = avail           # cdecl, its clean-up merged into a later `add esp`
+                popped = None
+            if popped is not None:
+                # the callee's own `ret N` says how many of the pushes are its arguments: a value pushed
+                # before a call that takes none belongs to the call after it (`Get()->Put(x)` pushes x first)
+                n = min(popped // 4, avail)
+        taken = free[len(free) - n:] if n else []
         args = [e for _s, e in reversed(taken)]
         if cleanup is None:                                  # the callee pops them
-            self.pushes = self.pushes[:len(self.pushes) - n]
+            gone = {id(p) for p in taken}
+            self.pushes = [p for p in self.pushes if id(p) not in gone]
             self.depth -= 4 * n
+        else:
+            self.used_pushes = kept + list(taken)
         return args, cleanup is not None and n > 0
 
     def do_call(self, x: Insn, tail: bool = False) -> bool:
@@ -2173,6 +2204,16 @@ def inline_temps(stmts: List[S]) -> None:
     for i, st in enumerate(stmts):
         if isinstance(st, SDef) and st.uses == 1 and i + 1 < len(stmts) and _uses_in(stmts[i + 1], st) == 1:
             st.inline = True
+        elif (isinstance(st, SDef) and st.uses == 1 and isinstance(st.value, Call) and i + 2 < len(stmts)
+              and isinstance(stmts[i + 1], SDef) and isinstance(stmts[i + 1].value, Call) and stmts[i + 1].uses == 1
+              and _uses_in(stmts[i + 2], st) == 1 and _uses_in(stmts[i + 2], stmts[i + 1]) == 1):
+            # `obj()->f(g())`: the compiler works out the arguments (g) first, then the object (obj), then calls.
+            # The argument's call came first in the code, so both go into the one call.
+            for e0 in stmts[i + 2].exprs():
+                for node in walk(e0):
+                    if isinstance(node, Call) and isinstance(node.obj, Temp) and node.obj.d is stmts[i + 1] \
+                            and any(isinstance(a, Temp) and a.d is st for a in node.args):
+                        st.inline = True
 
 
 def label_refs(stmts: List[S], out: Optional[Dict[str, int]] = None) -> Dict[str, int]:
@@ -2271,6 +2312,48 @@ def fold_result_returns(stmts: List[S]) -> List[S]:
             out.append(SRet(val, None))
             continue
         out.append(st)
+    return out
+
+
+_GAME_FILES = {"pc": "Scarface.exe"}
+_IMAGES: Dict[str, object] = {}
+_POPS: Dict[Tuple[str, int], Optional[int]] = {}
+
+
+def callee_pops(game: str, ext: Optional[str]) -> Optional[int]:
+    """How many bytes of arguments a function of the game takes off the stack itself (its `ret N`), read
+    from the game's own file; None when the game file is not here or it cannot be told."""
+    if game not in _GAME_FILES or not ext:
+        return None
+    m = re.match(r"sub_([0-9A-Fa-f]{8})$", ext)
+    if not m:
+        return None
+    va = int(m.group(1), 16)
+    if (game, va) in _POPS:
+        return _POPS[(game, va)]
+    out: Optional[int] = None
+    try:
+        if game not in _IMAGES:
+            from pathlib import Path
+            import sys as _sys
+            here = Path(__file__).resolve().parent
+            _sys.path.insert(0, str(here))
+            from sf_binaries import BinaryImage
+            f = here.parents[1] / "binaries" / _GAME_FILES[game]
+            _IMAGES[game] = BinaryImage(f) if f.exists() else None
+        img = _IMAGES[game]
+        code = img.read(va, 4096) if img is not None else None
+        if code:
+            from capstone import Cs, CS_ARCH_X86, CS_MODE_32
+            for ins in Cs(CS_ARCH_X86, CS_MODE_32).disasm(code, va):
+                if ins.mnemonic == "ret":
+                    out = int(ins.op_str, 16) if ins.op_str else 0
+                    break
+                if ins.mnemonic == "jmp" and ins.op_str.startswith("0x"):
+                    break                   # a thunk or a tail call: its ret is elsewhere
+    except Exception:
+        out = None
+    _POPS[(game, va)] = out
     return out
 
 
@@ -2485,6 +2568,7 @@ def synthesize(symbol: str, va_label: str, target: bytes, disasm: Sequence[str],
     lf = Lifter(symbol, va, target, insns)
     lf.flip_value = flip_value
     lf.pass_this = pass_this
+    lf.game = (va_label or "").split(" 0x")[0].strip().lower() if " 0x" in (va_label or "") else ""
     lf.has_vptr = lf.own_slot is not None
     lf.byte_ret = any(x.mn == "mov" and x.ops and isinstance(x.ops[0], Reg) and x.ops[0].name == "al" for x in insns)
     lf.ret_width = result_width(insns)
