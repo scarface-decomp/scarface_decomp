@@ -1368,6 +1368,15 @@ class Lifter:
                 return
 
     def snap_pushes(self, name: str) -> None:
+        # the flags of an earlier test of this register stay with the old value (test al, al; lea eax, [x]; jne)
+        f = self.flags
+        if f is not None and f[0] in ("res", "cmp", "subv", "cmpf") and any(
+                isinstance(x, E) and any(isinstance(e, Var) and e.name == name for e in walk(x)) for x in f[1:]):
+            if f[0] == "subv":
+                f = ("cmp", Bin("+", f[1], f[2]), f[2])
+            self.flush()
+            self.flags = (f[0],) + tuple(self.define(x) if isinstance(x, E) and not isinstance(x, Num) else x
+                                         for x in f[1:])
         for k, (ps, pe) in enumerate(self.pushes):
             if any(isinstance(e, Var) and e.name == name for e in walk(pe)):
                 self.flush()
