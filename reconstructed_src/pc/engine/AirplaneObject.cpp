@@ -1,8 +1,8 @@
 // ============================================================================
-// SCARFACE: THE WORLD IS YOURS — Retail PC Scarface.exe v1.00.2, engine/AirplaneObject.cpp (29 verified)
+// SCARFACE: THE WORLD IS YOURS — Retail PC Scarface.exe v1.00.2, engine/AirplaneObject.cpp (30 verified)
 // GENERATED from reports/verified_registry.json by portal/tools/registry_outputs.py. Do not edit.
-// PROGRESS: 29 of 41 functions matched (70.73%). NOT COMPLETE YET.
-// The 12 still to do are listed in their place in Original_Binary_Order_PC_1002.cpp as "// [TODO] address name (size)"
+// PROGRESS: 30 of 41 functions matched (73.17%). NOT COMPLETE YET.
+// The 11 still to do are listed in their place in Original_Binary_Order_PC_1002.cpp as "// [TODO] address name (size)"
 // lines, so you can see what is missing and where; matched ones are the C++ itself.
 // Every [VERIFIED] block compiled byte-for-byte with Microsoft (R) 32-bit C/C++ Optimizing Compiler Version 13.10.3052 for 80x86.
 // Blocks marked 'excerpt' are cut from the named source file and are built from that file;
@@ -298,6 +298,39 @@ AirplaneObject* AirplaneObject::vfunc_01(int a1)
         sub_0043CE70((int)this);
     }
     return this;
+}
+
+// ============================================================================
+// [VERIFIED] AirplaneObject::vfunc_74 (0x006327C0, 103 B)
+// By: RRutherrfordd (Founder) | Flags: /O2 /Ot /Oy /G6 /Gd /GR /EHsc /Zp4
+// ============================================================================
+// bin: pc
+// va: 0x006327C0
+// tool: the portal's starter code (no AI), picked by Claude Fable 5.2
+
+// sub_006327C0 (PC 0x006327C0, 103 bytes)
+// Starter code written from the disassembly. Names and types are guesses; rename and
+// retype them as you work it out. Calls and globals already use their real addresses.
+// Note: it has a C++ exception frame for 1 object(s) with destructors (reports/eh_frames_pc.json).
+
+class Class_00632440
+{
+public:
+    Class_00632440(int, int);
+    char m_pad00[0x700];
+};
+
+class Class_006327C0
+{
+public:
+    void* sub_006327C0();
+    char m_pad00[0xAC];
+    int m_FieldAC; // +0xAC
+};
+
+void* Class_006327C0::sub_006327C0()
+{
+    return new Class_00632440((int)this, m_FieldAC);
 }
 
 // ============================================================================
