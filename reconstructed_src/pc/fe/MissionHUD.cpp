@@ -1,8 +1,8 @@
 // ============================================================================
-// SCARFACE: THE WORLD IS YOURS — Retail PC Scarface.exe v1.00.2, fe/MissionHUD.cpp (4 verified)
+// SCARFACE: THE WORLD IS YOURS — Retail PC Scarface.exe v1.00.2, fe/MissionHUD.cpp (5 verified)
 // GENERATED from reports/verified_registry.json by portal/tools/registry_outputs.py. Do not edit.
-// PROGRESS: 4 of 7 functions matched (57.14%). NOT COMPLETE YET.
-// The 3 still to do are listed in their place in Original_Binary_Order_PC_1002.cpp as "// [TODO] address name (size)"
+// PROGRESS: 5 of 7 functions matched (71.43%). NOT COMPLETE YET.
+// The 2 still to do are listed in their place in Original_Binary_Order_PC_1002.cpp as "// [TODO] address name (size)"
 // lines, so you can see what is missing and where; matched ones are the C++ itself.
 // Every [VERIFIED] block compiled byte-for-byte with Microsoft (R) 32-bit C/C++ Optimizing Compiler Version 13.10.3052 for 80x86.
 // Blocks marked 'excerpt' are cut from the named source file and are built from that file;
@@ -30,6 +30,48 @@ public:
 void* MissionHUD::vfunc_00()
 {
     return DAT_00828504;
+}
+
+// ============================================================================
+// [VERIFIED] MissionHUD::vfunc_29 (0x005B0000, 78 B)
+// By: RRutherrfordd (Founder) | Flags: /O2 /Ot /Oy /G6 /Gd /GR /EHsc /Zp4
+// ============================================================================
+// bin: pc
+// va: 0x005B0000
+// tool: the portal's starter code (no AI), from the starter fixes in #286
+
+// sub_005B0000 (PC 0x005B0000, 78 bytes)
+// Starter code written from the disassembly. Names and types are guesses; rename and
+// retype them as you work it out. Calls and globals already use their real addresses.
+
+extern "C" char DAT_0074FCA8[];
+extern "C" char DAT_0074FCBC[];
+extern "C" char DAT_0074FCCC[];
+extern "C" char DAT_0074FCDC[];
+extern "C" char DAT_0074FCEC[];
+extern "C" int __cdecl sub_00438F20(int);
+extern "C" void __cdecl sub_005A3870(void);
+
+class Class_005B0000
+{
+public:
+    void sub_005B0000();
+    char m_pad00[0x64];
+    int m_Field64; // +0x64
+    int m_Field68; // +0x68
+    int m_Field6C; // +0x6C
+    int m_Field70; // +0x70
+    int m_Field74; // +0x74
+};
+
+void Class_005B0000::sub_005B0000()
+{
+    sub_005A3870();
+    m_Field64 = sub_00438F20((int)DAT_0074FCEC);
+    m_Field68 = sub_00438F20((int)DAT_0074FCDC);
+    m_Field6C = sub_00438F20((int)DAT_0074FCCC);
+    m_Field70 = sub_00438F20((int)DAT_0074FCBC);
+    m_Field74 = sub_00438F20((int)DAT_0074FCA8);
 }
 
 // ============================================================================

@@ -1,8 +1,8 @@
 // ============================================================================
-// SCARFACE: THE WORLD IS YOURS — Retail PC Scarface.exe v1.00.2, engine/NISResourceLoaderAction.cpp (2 verified)
+// SCARFACE: THE WORLD IS YOURS — Retail PC Scarface.exe v1.00.2, engine/NISResourceLoaderAction.cpp (3 verified)
 // GENERATED from reports/verified_registry.json by portal/tools/registry_outputs.py. Do not edit.
-// PROGRESS: 2 of 4 functions matched (50.00%). NOT COMPLETE YET.
-// The 2 still to do are listed in their place in Original_Binary_Order_PC_1002.cpp as "// [TODO] address name (size)"
+// PROGRESS: 3 of 4 functions matched (75.00%). NOT COMPLETE YET.
+// The 1 still to do are listed in their place in Original_Binary_Order_PC_1002.cpp as "// [TODO] address name (size)"
 // lines, so you can see what is missing and where; matched ones are the C++ itself.
 // Every [VERIFIED] block compiled byte-for-byte with Microsoft (R) 32-bit C/C++ Optimizing Compiler Version 13.10.3052 for 80x86.
 // Blocks marked 'excerpt' are cut from the named source file and are built from that file;
@@ -40,6 +40,106 @@ bool Class_0058FDA0::sub_0058FDA0(int arg0) {
         return true;
     }
     return false;
+}
+
+// ============================================================================
+// [VERIFIED] NISResourceLoaderAction::vfunc_07 (0x00591750, 393 B)
+// By: RRutherrfordd (Founder) | Flags: /O2 /Ot /Oy /G7 /Gd /GR /EHsc /Zp4
+// ============================================================================
+// bin: pc
+// va: 0x00591750
+// tool: the portal's starter code (no AI), from the starter fixes in #286
+
+// sub_00591750 (PC 0x00591750, 393 bytes)
+// Starter code written from the disassembly. Names and types are guesses; rename and
+// retype them as you work it out. Calls and globals already use their real addresses.
+
+struct Object
+{
+    void sub_0043EE40(int);
+    void sub_005F7980(int);
+    int sub_006027F0(int, int);
+    void sub_00604320();
+};
+
+extern "C" int DAT_0072F244;
+extern "C" char DAT_00736508[];
+extern "C" char DAT_007365A0[];
+extern "C" char DAT_0074A380[];
+extern "C" char DAT_0074A39C[];
+extern "C" char DAT_0074A3B0[];
+extern "C" char DAT_0074A3C8[];
+extern "C" int DAT_0080ECF4;
+extern "C" unsigned char DAT_00822C14;
+extern "C" int DAT_0082C020;
+extern "C" char sub_0058FD80[];
+extern "C" char sub_00591710[];
+extern "C" void __cdecl sub_00438CE0(int);
+extern "C" int __cdecl sub_0043CC30(int);
+extern "C" int __cdecl sub_0043CCA0(int);
+extern "C" int __cdecl sub_0043CE20(int, int);
+extern "C" void __cdecl sub_0047F3C0(int, int, int);
+extern "C" int __cdecl sub_0047FCE0(int, int, int);
+extern "C" void __cdecl sub_0047FD90(int, int);
+extern "C" void __cdecl sub_004801D0(int);
+extern "C" int __cdecl sub_005A4810(void);
+extern "C" int __cdecl sub_006DC230(int, int);
+
+class Class_00591750
+{
+public:
+    bool sub_00591750(int a1);
+};
+
+bool Class_00591750::sub_00591750(int a1)
+{
+    int r_ebp, r_edi, r_esi, t4, t9, t18, t25;
+
+    r_esi = (int)this;
+    r_edi = sub_0043CE20(32, 9);
+    if (r_edi) {
+        ((Object*)r_edi + 4)->sub_00604320();
+    } else {
+        r_edi = 0;
+    }
+    t4 = sub_006DC230(*(int*)(r_esi + 8) + 20, 0);
+    r_ebp = DAT_0072F244;
+    *(int*)r_edi = t4;
+    *(int*)(r_edi + 4) = *(int*)(r_esi + 8) + 20;
+    *(int*)(r_edi + 16) = *(int*)(r_esi + 8) + 84;
+    *(int*)(r_edi + 20) = 0;
+    *(int*)(r_edi + 24) = 0;
+    if (DAT_00822C14) {
+        if (((int (__cdecl*)(int, int))r_ebp)(*(int*)(r_esi + 8) + 20, (int)DAT_0074A3C8)) goto L_D9;
+        *(bool*)(r_esi + 16) = true;
+        *(bool*)(r_esi + 17) = false;
+        r_edi = sub_0043CC30((int)DAT_00736508);
+        sub_00438CE0((int)DAT_00736508);
+        t9 = sub_005A4810();
+        r_edi = (unsigned short)((unsigned short)sub_0047FCE0((int)DAT_007365A0, sub_0043CCA0(r_edi), t9));
+        sub_0047F3C0(r_edi, (int)sub_00591710, r_esi);
+        sub_0047FD90(r_edi, (int)DAT_0074A3B0);
+        sub_004801D0(r_edi);
+        return true;
+    }
+L_D9:
+    if (!((int (__cdecl*)(int, int))r_ebp)(*(int*)(r_esi + 8) + 20, (int)DAT_0074A39C)) {
+        *(bool*)(r_esi + 18) = true;
+        *(bool*)(r_esi + 19) = false;
+        r_esi = sub_0043CC30((int)DAT_00736508);
+        sub_00438CE0((int)DAT_00736508);
+        t18 = sub_005A4810();
+        r_esi = (unsigned short)((unsigned short)sub_0047FCE0((int)DAT_007365A0, sub_0043CCA0(r_esi), t18));
+        sub_0047F3C0(r_esi, (int)sub_0058FD80, 0);
+        sub_0047FD90(r_esi, (int)DAT_0074A380);
+        sub_004801D0(r_esi);
+        return true;
+    }
+    ((Object*)DAT_0080ECF4)->sub_0043EE40(r_edi);
+    t25 = ((Object*)DAT_0082C020)->sub_006027F0(*(int*)(r_edi + 16), 2);
+    *(int*)(r_esi + 12) = t25;
+    ((Object*)t25)->sub_005F7980(128);
+    return true;
 }
 
 // ============================================================================

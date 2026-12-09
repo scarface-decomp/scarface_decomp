@@ -1,5 +1,53 @@
 [
   {
+    "time": "2026-12-08 21:07:12",
+    "user": "RRutherrfordd (Founder)",
+    "action": "VERIFIED",
+    "symbol": "76 function(s) submitted by RRutherrfordd (Founder)",
+    "va": "",
+    "bytes": "checked again on import"
+  },
+  {
+    "time": "2026-12-08 21:06:51",
+    "user": "RRutherrfordd (Founder)",
+    "action": "VERIFIED",
+    "symbol": "1 look-alike(s) of sub_0071AA40",
+    "va": "PC 0x0071AA40",
+    "bytes": "same code, own addresses"
+  },
+  {
+    "time": "2026-12-08 21:06:50",
+    "user": "RRutherrfordd (Founder)",
+    "action": "VERIFIED",
+    "symbol": "1 look-alike(s) of sub_00632010",
+    "va": "PC 0x00632010",
+    "bytes": "same code, own addresses"
+  },
+  {
+    "time": "2026-12-08 21:06:47",
+    "user": "RRutherrfordd (Founder)",
+    "action": "VERIFIED",
+    "symbol": "1 look-alike(s) of sub_005874D0",
+    "va": "PC 0x005874D0",
+    "bytes": "same code, own addresses"
+  },
+  {
+    "time": "2026-12-08 21:06:46",
+    "user": "RRutherrfordd (Founder)",
+    "action": "VERIFIED",
+    "symbol": "1 look-alike(s) of AITask_ReactToStaggeredStimInStationaryVehicle::vfunc_37",
+    "va": "PC 0x005128C0",
+    "bytes": "same code, own addresses"
+  },
+  {
+    "time": "2026-12-08 21:06:44",
+    "user": "RRutherrfordd (Founder)",
+    "action": "VERIFIED",
+    "symbol": "1 look-alike(s) of sub_00492150",
+    "va": "PC 0x00492150",
+    "bytes": "same code, own addresses"
+  },
+  {
     "time": "2026-12-08 19:04:23",
     "user": "RRutherrfordd (Founder)",
     "action": "VERIFIED",
@@ -1932,53 +1980,5 @@
     "symbol": "3 look-alike(s) of sub_00439EA0",
     "va": "PC 0x00439EA0",
     "bytes": "same code, own addresses"
-  },
-  {
-    "time": "2026-12-06 21:36:58",
-    "user": "RRutherrfordd (Founder)",
-    "action": "VERIFIED",
-    "symbol": "sub_00439EA0",
-    "va": "PC 0x00439EA0",
-    "bytes": "44/44 B"
-  },
-  {
-    "time": "2026-12-06 21:27:45",
-    "user": "RRutherrfordd (Founder)",
-    "action": "NAMED",
-    "symbol": "pure3d::CameraAnimationController::ScalarDeletingDestructor",
-    "va": "PC 0x0069F4C0",
-    "bytes": "pure3d::CameraAnimationController::vfunc_03"
-  },
-  {
-    "time": "2026-12-06 21:26:41",
-    "user": "RRutherrfordd (Founder)",
-    "action": "VERIFIED",
-    "symbol": "3 look-alike(s) of pure3d::CameraAnimationController::vfunc_03",
-    "va": "PC 0x0069F4C0",
-    "bytes": "same code, own addresses"
-  },
-  {
-    "time": "2026-12-06 21:26:12",
-    "user": "RRutherrfordd (Founder)",
-    "action": "VERIFIED",
-    "symbol": "pure3d::CameraAnimationController::vfunc_03",
-    "va": "PC 0x0069F4C0",
-    "bytes": "63/63 B"
-  },
-  {
-    "time": "2026-12-06 05:44:03",
-    "user": "RRutherrfordd (Founder)",
-    "action": "PARTIAL",
-    "symbol": "sub_0040FF34",
-    "va": "PC 0x0040FF34",
-    "bytes": "2/6 B"
-  },
-  {
-    "time": "2026-12-06 05:43:55",
-    "user": "RRutherrfordd (Founder)",
-    "action": "VERIFIED",
-    "symbol": "pure3d::win32OceanRenderer::vfunc_09",
-    "va": "PC 0x006A0C50",
-    "bytes": "7/7 B"
   }
 ]

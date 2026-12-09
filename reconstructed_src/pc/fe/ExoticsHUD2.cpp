@@ -1,8 +1,8 @@
 // ============================================================================
-// SCARFACE: THE WORLD IS YOURS — Retail PC Scarface.exe v1.00.2, fe/ExoticsHUD2.cpp (18 verified)
+// SCARFACE: THE WORLD IS YOURS — Retail PC Scarface.exe v1.00.2, fe/ExoticsHUD2.cpp (19 verified)
 // GENERATED from reports/verified_registry.json by portal/tools/registry_outputs.py. Do not edit.
-// PROGRESS: 18 of 29 functions matched (62.07%). NOT COMPLETE YET.
-// The 11 still to do are listed in their place in Original_Binary_Order_PC_1002.cpp as "// [TODO] address name (size)"
+// PROGRESS: 19 of 29 functions matched (65.52%). NOT COMPLETE YET.
+// The 10 still to do are listed in their place in Original_Binary_Order_PC_1002.cpp as "// [TODO] address name (size)"
 // lines, so you can see what is missing and where; matched ones are the C++ itself.
 // Every [VERIFIED] block compiled byte-for-byte with Microsoft (R) 32-bit C/C++ Optimizing Compiler Version 13.10.3052 for 80x86.
 // Blocks marked 'excerpt' are cut from the named source file and are built from that file;
@@ -94,6 +94,170 @@ public:
 void* ExoticsHUD2::vfunc_00()
 {
     return DAT_00827C6C;
+}
+
+// ============================================================================
+// [VERIFIED] ExoticsHUD2::vfunc_29 (0x0059E390, 293 B)
+// By: RRutherrfordd (Founder) | Flags: /O2 /Ot /Oy /G6 /Gd /GR /EHsc /Zp4
+// ============================================================================
+// bin: pc
+// va: 0x0059E390
+// tool: the portal's starter code (no AI), from the starter fixes in #286
+
+// sub_0059E390 (PC 0x0059E390, 293 bytes)
+// Starter code written from the disassembly. Names and types are guesses; rename and
+// retype them as you work it out. Calls and globals already use their real addresses.
+
+struct Field78
+{
+    virtual void vfunc_00();
+    virtual void vfunc_01();
+    virtual void vfunc_02();
+    virtual void vfunc_03();
+    virtual void vfunc_04();
+    virtual void vfunc_05();
+    virtual void vfunc_06();
+    virtual void vfunc_07();
+    virtual void vfunc_08();
+    virtual void vfunc_09();
+    virtual void vfunc_10();
+    virtual void vfunc_11();
+    virtual void vfunc_12();
+    virtual void vfunc_13();
+    virtual void vfunc_14();
+    virtual void vfunc_15();
+    virtual void vfunc_16();
+    virtual void vfunc_17(int);
+    void sub_00438190(int);
+};
+
+struct Field84
+{
+    virtual void vfunc_00();
+    virtual void vfunc_01();
+    virtual void vfunc_02();
+    virtual void vfunc_03();
+    virtual void vfunc_04();
+    virtual void vfunc_05();
+    virtual void vfunc_06();
+    virtual void vfunc_07();
+    virtual void vfunc_08();
+    virtual void vfunc_09();
+    virtual void vfunc_10();
+    virtual void vfunc_11();
+    virtual void vfunc_12();
+    virtual void vfunc_13();
+    virtual void vfunc_14();
+    virtual void vfunc_15();
+    virtual void vfunc_16();
+    virtual void vfunc_17(int);
+};
+
+struct Field88
+{
+    virtual void vfunc_00();
+    virtual void vfunc_01();
+    virtual void vfunc_02();
+    virtual void vfunc_03();
+    virtual void vfunc_04();
+    virtual void vfunc_05();
+    virtual void vfunc_06();
+    virtual void vfunc_07();
+    virtual void vfunc_08();
+    virtual void vfunc_09();
+    virtual void vfunc_10();
+    virtual void vfunc_11();
+    virtual void vfunc_12();
+    virtual void vfunc_13();
+    virtual void vfunc_14();
+    virtual void vfunc_15();
+    virtual void vfunc_16();
+    virtual void vfunc_17(int);
+};
+
+struct Field8C
+{
+    virtual void vfunc_00();
+    virtual void vfunc_01();
+    virtual void vfunc_02();
+    virtual void vfunc_03();
+    virtual void vfunc_04();
+    virtual void vfunc_05();
+    virtual void vfunc_06();
+    virtual void vfunc_07();
+    virtual void vfunc_08();
+    virtual void vfunc_09();
+    virtual void vfunc_10();
+    virtual void vfunc_11();
+    virtual void vfunc_12();
+    virtual void vfunc_13();
+    virtual void vfunc_14();
+    virtual void vfunc_15();
+    virtual void vfunc_16();
+    virtual void vfunc_17(int);
+};
+
+extern "C" char DAT_0074CD00[];
+extern "C" char DAT_0074CD18[];
+extern "C" char DAT_0074CD30[];
+extern "C" char DAT_0074CD48[];
+extern "C" char DAT_0074CD60[];
+extern "C" char DAT_0074CD74[];
+extern "C" char DAT_0074CD84[];
+extern "C" char DAT_0074CD94[];
+extern "C" char DAT_0074CDA0[];
+extern "C" char DAT_0074CDB0[];
+extern "C" char DAT_0074CDBC[];
+extern "C" char DAT_0074CDCC[];
+extern "C" char DAT_0074CDD8[];
+extern "C" char DAT_0074CDE8[];
+extern "C" int __cdecl sub_00438F20(int);
+extern "C" void __cdecl sub_005A3870(void);
+
+class Class_0059E390
+{
+public:
+    void sub_0059E390();
+    char m_pad00[0x78];
+    Field78* m_Field78; // +0x78
+    char m_pad7C[0x4];
+    int m_Field80; // +0x80
+    Field84* m_Field84; // +0x84
+    Field88* m_Field88; // +0x88
+    Field8C* m_Field8C; // +0x8C
+    int m_Field90; // +0x90
+    int m_Field94; // +0x94
+    int m_Field98; // +0x98
+    int m_Field9C; // +0x9C
+    int m_FieldA0; // +0xA0
+    int m_FieldA4; // +0xA4
+    int m_FieldA8; // +0xA8
+    int m_FieldAC; // +0xAC
+    int m_FieldB0; // +0xB0
+};
+
+void Class_0059E390::sub_0059E390()
+{
+    sub_005A3870();
+    m_Field90 = sub_00438F20((int)DAT_0074CDE8);
+    m_Field94 = sub_00438F20((int)DAT_0074CDD8);
+    m_Field98 = sub_00438F20((int)DAT_0074CDCC);
+    m_Field9C = sub_00438F20((int)DAT_0074CDBC);
+    m_FieldA0 = sub_00438F20((int)DAT_0074CDB0);
+    m_FieldA4 = sub_00438F20((int)DAT_0074CDA0);
+    m_FieldA8 = sub_00438F20((int)DAT_0074CD94);
+    m_FieldB0 = sub_00438F20((int)DAT_0074CD84);
+    m_FieldAC = sub_00438F20((int)DAT_0074CD74);
+    m_Field78 = (Field78*)sub_00438F20((int)DAT_0074CD60);
+    m_Field84 = (Field84*)sub_00438F20((int)DAT_0074CD48);
+    m_Field88 = (Field88*)sub_00438F20((int)DAT_0074CD30);
+    m_Field8C = (Field8C*)sub_00438F20((int)DAT_0074CD18);
+    m_Field80 = sub_00438F20((int)DAT_0074CD00);
+    m_Field78->sub_00438190(0);
+    m_Field78->vfunc_17(1);
+    m_Field84->vfunc_17(0);
+    m_Field88->vfunc_17(0);
+    m_Field8C->vfunc_17(0);
 }
 
 // ============================================================================

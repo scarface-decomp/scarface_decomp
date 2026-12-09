@@ -1,8 +1,8 @@
 // ============================================================================
-// SCARFACE: THE WORLD IS YOURS — Retail PC Scarface.exe v1.00.2, fe/PauseMenuPageSerialize.cpp (4 verified)
+// SCARFACE: THE WORLD IS YOURS — Retail PC Scarface.exe v1.00.2, fe/PauseMenuPageSerialize.cpp (5 verified)
 // GENERATED from reports/verified_registry.json by portal/tools/registry_outputs.py. Do not edit.
-// PROGRESS: 4 of 9 functions matched (44.44%). NOT COMPLETE YET.
-// The 5 still to do are listed in their place in Original_Binary_Order_PC_1002.cpp as "// [TODO] address name (size)"
+// PROGRESS: 5 of 9 functions matched (55.56%). NOT COMPLETE YET.
+// The 4 still to do are listed in their place in Original_Binary_Order_PC_1002.cpp as "// [TODO] address name (size)"
 // lines, so you can see what is missing and where; matched ones are the C++ itself.
 // Every [VERIFIED] block compiled byte-for-byte with Microsoft (R) 32-bit C/C++ Optimizing Compiler Version 13.10.3052 for 80x86.
 // Blocks marked 'excerpt' are cut from the named source file and are built from that file;
@@ -30,6 +30,54 @@ public:
 void* PauseMenuPageSerialize::vfunc_00()
 {
     return DAT_0082AB78;
+}
+
+// ============================================================================
+// [VERIFIED] PauseMenuPageSerialize::vfunc_45 (0x005E5650, 92 B)
+// By: RRutherrfordd (Founder) | Flags: /O2 /Ot /Oy /G6 /Gd /GR /EHsc /Zp4
+// ============================================================================
+// bin: pc
+// va: 0x005E5650
+// tool: the portal's starter code (no AI), from the starter fixes in #286
+
+// sub_005E5650 (PC 0x005E5650, 92 bytes)
+// Starter code written from the disassembly. Names and types are guesses; rename and
+// retype them as you work it out. Calls and globals already use their real addresses.
+
+struct Object
+{
+    void sub_00485130();
+    void sub_005DA7F0(int);
+    void sub_005DACC0(int);
+};
+
+extern "C" int __cdecl sub_00484EA0(void);
+extern "C" int __cdecl sub_005D9BA0(void);
+extern "C" bool __stdcall sub_005E1CE0(int);
+
+class Class_005E5650
+{
+public:
+    bool sub_005E5650(int a1);
+    char m_pad00[0x80];
+    int m_Field80; // +0x80
+    bool m_Field84; // +0x84
+    char m_pad85[0x7];
+    int m_Field8C; // +0x8C
+};
+
+bool Class_005E5650::sub_005E5650(int a1)
+{
+    if (sub_005E1CE0(a1)) {
+        return true;
+    }
+    ((Object*)sub_00484EA0())->sub_00485130();
+    m_Field84 = false;
+    m_Field80 = 0;
+    m_Field8C = -1;
+    ((Object*)sub_005D9BA0())->sub_005DA7F0(0);
+    ((Object*)sub_005D9BA0())->sub_005DACC0(1);
+    return false;
 }
 
 // ============================================================================

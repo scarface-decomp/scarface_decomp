@@ -1,8 +1,8 @@
 // ============================================================================
-// SCARFACE: THE WORLD IS YOURS — Retail PC Scarface.exe v1.00.2, fe/GameOverHUD.cpp (11 verified)
+// SCARFACE: THE WORLD IS YOURS — Retail PC Scarface.exe v1.00.2, fe/GameOverHUD.cpp (12 verified)
 // GENERATED from reports/verified_registry.json by portal/tools/registry_outputs.py. Do not edit.
-// PROGRESS: 11 of 15 functions matched (73.33%). NOT COMPLETE YET.
-// The 4 still to do are listed in their place in Original_Binary_Order_PC_1002.cpp as "// [TODO] address name (size)"
+// PROGRESS: 12 of 15 functions matched (80.00%). NOT COMPLETE YET.
+// The 3 still to do are listed in their place in Original_Binary_Order_PC_1002.cpp as "// [TODO] address name (size)"
 // lines, so you can see what is missing and where; matched ones are the C++ itself.
 // Every [VERIFIED] block compiled byte-for-byte with Microsoft (R) 32-bit C/C++ Optimizing Compiler Version 13.10.3052 for 80x86.
 // Blocks marked 'excerpt' are cut from the named source file and are built from that file;
@@ -303,6 +303,113 @@ void GameOverHUD::vfunc_51()
 
     t1 = DAT_00822C18;
     ((Object*)t1)->sub_004F1CD0(sub_0049BE20((int)DAT_0073DB90));
+}
+
+// ============================================================================
+// [VERIFIED] GameOverHUD::vfunc_29 (0x005A14C0, 265 B)
+// By: RRutherrfordd (Founder) | Flags: /O2 /Ot /Oy /G6 /Gd /GR /EHsc /Zp4
+// ============================================================================
+// bin: pc
+// va: 0x005A14C0
+// tool: the portal's starter code (no AI), from the starter fixes in #286
+
+// sub_005A14C0 (PC 0x005A14C0, 265 bytes)
+// Starter code written from the disassembly. Names and types are guesses; rename and
+// retype them as you work it out. Calls and globals already use their real addresses.
+
+struct Object
+{
+    virtual void vfunc_00();
+    virtual void vfunc_01();
+    virtual void vfunc_02();
+    virtual void vfunc_03();
+    virtual void vfunc_04();
+    virtual void vfunc_05();
+    virtual void vfunc_06();
+    virtual void vfunc_07(int, int, int);
+    int sub_005A6CE0();
+};
+
+extern "C" char DAT_0072FC64[];
+extern "C" char DAT_0074C928[];
+extern "C" char DAT_0074D724[];
+extern "C" char DAT_0074D730[];
+extern "C" char DAT_0074D73C[];
+extern "C" char DAT_0074D748[];
+extern "C" char DAT_0074D758[];
+extern "C" char DAT_0074D75C[];
+extern "C" char DAT_0074D76C[];
+extern "C" char DAT_0074D77C[];
+extern "C" char DAT_0074D78C[];
+extern "C" char DAT_0074D794[];
+extern "C" char DAT_0074D7A0[];
+extern "C" char DAT_0074D7AC[];
+extern "C" int DAT_007D3F14;
+extern "C" int __cdecl sub_00438F20(int);
+extern "C" int __cdecl sub_0043CC30(int);
+extern "C" int __cdecl sub_0043CE20(int, int);
+extern "C" void __cdecl sub_005A3870(void);
+
+class Class_005A14C0
+{
+public:
+    void sub_005A14C0();
+    char m_pad00[0x6C];
+    int m_Field6C; // +0x6C
+    int m_Field70; // +0x70
+    int m_Field74; // +0x74
+    int m_Field78; // +0x78
+    int m_Field7C; // +0x7C
+    int m_Field80; // +0x80
+    int m_Field84; // +0x84
+    int m_Field88; // +0x88
+    int m_Field8C; // +0x8C
+    int m_Field90; // +0x90
+    int m_Field94; // +0x94
+};
+
+void Class_005A14C0::sub_005A14C0()
+{
+    int r_eax, r_edi;
+
+    sub_005A3870();
+    r_eax = sub_00438F20((int)DAT_0074D7AC);
+    m_Field6C = r_eax;
+    r_eax = sub_00438F20((int)DAT_0074D7A0);
+    m_Field70 = r_eax;
+    r_eax = sub_00438F20((int)DAT_0074D794);
+    m_Field88 = r_eax;
+    r_eax = sub_00438F20((int)DAT_0074D78C);
+    m_Field8C = r_eax;
+    r_eax = sub_00438F20((int)DAT_0074D77C);
+    m_Field74 = r_eax;
+    r_eax = sub_00438F20((int)DAT_0074D76C);
+    m_Field78 = r_eax;
+    r_eax = DAT_007D3F14;
+    r_eax = sub_0043CC30(r_eax);
+    r_edi = r_eax;
+    r_eax = sub_0043CE20(96, r_edi);
+    if (r_eax) {
+        r_eax = ((Object*)r_eax)->sub_005A6CE0();
+    } else {
+        r_eax = 0;
+    }
+    m_Field90 = r_eax;
+    ((Object*)r_eax)->vfunc_07((int)DAT_0074D75C, (int)DAT_0074C928, (int)DAT_0072FC64);
+    r_eax = sub_0043CE20(96, r_edi);
+    if (r_eax) {
+        r_eax = ((Object*)r_eax)->sub_005A6CE0();
+    } else {
+        r_eax = 0;
+    }
+    m_Field94 = r_eax;
+    ((Object*)r_eax)->vfunc_07((int)DAT_0074D748, (int)DAT_0072FC64, (int)DAT_0074D758);
+    r_eax = sub_00438F20((int)DAT_0074D73C);
+    m_Field84 = r_eax;
+    r_eax = sub_00438F20((int)DAT_0074D730);
+    m_Field7C = r_eax;
+    r_eax = sub_00438F20((int)DAT_0074D724);
+    m_Field80 = r_eax;
 }
 
 // ============================================================================

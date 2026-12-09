@@ -1,8 +1,8 @@
 // ============================================================================
-// SCARFACE: THE WORLD IS YOURS — Retail PC Scarface.exe v1.00.2, engine/ActiveWheeledVehicleObject.cpp (6 verified)
+// SCARFACE: THE WORLD IS YOURS — Retail PC Scarface.exe v1.00.2, engine/ActiveWheeledVehicleObject.cpp (7 verified)
 // GENERATED from reports/verified_registry.json by portal/tools/registry_outputs.py. Do not edit.
-// PROGRESS: 6 of 17 functions matched (35.29%). NOT COMPLETE YET.
-// The 11 still to do are listed in their place in Original_Binary_Order_PC_1002.cpp as "// [TODO] address name (size)"
+// PROGRESS: 7 of 17 functions matched (41.18%). NOT COMPLETE YET.
+// The 10 still to do are listed in their place in Original_Binary_Order_PC_1002.cpp as "// [TODO] address name (size)"
 // lines, so you can see what is missing and where; matched ones are the C++ itself.
 // Every [VERIFIED] block compiled byte-for-byte with Microsoft (R) 32-bit C/C++ Optimizing Compiler Version 13.10.3052 for 80x86.
 // Blocks marked 'excerpt' are cut from the named source file and are built from that file;
@@ -200,6 +200,70 @@ extern "C" void __fastcall sub_00633A20(char* value, int unused, int value2)
     ((C_006337A0*)(int)value)->sub_006337A0((unsigned int)value2);
     ((C_004e60d0*)ptr)->sub_004E60D0((unsigned int)value2);
     return;
+}
+
+// ============================================================================
+// [VERIFIED] ActiveWheeledVehicleObject::vfunc_16 (0x0063A960, 63 B)
+// By: RRutherrfordd (Founder) | Flags: /O2 /Ot /Oy /G7 /Gd /GR /EHsc /Zp4
+// ============================================================================
+// bin: pc
+// va: 0x0063A960
+// tool: the portal's starter code (no AI), from the starter fixes in #286
+
+// sub_0063A960 (PC 0x0063A960, 63 bytes)
+// Starter code written from the disassembly. Names and types are guesses; rename and
+// retype them as you work it out. Calls and globals already use their real addresses.
+
+extern "C" char DAT_007646A8[];
+extern "C" int __cdecl sub_0049B8C0(int);
+extern "C" int __cdecl sub_004A1140(int);
+
+class Class_0063A960
+{
+public:
+    virtual void vfunc_00();
+    virtual void vfunc_01();
+    virtual void vfunc_02();
+    virtual void vfunc_03();
+    virtual void vfunc_04();
+    virtual void vfunc_05();
+    virtual void vfunc_06();
+    virtual void vfunc_07();
+    virtual void vfunc_08();
+    virtual void vfunc_09();
+    virtual void vfunc_10();
+    virtual void vfunc_11();
+    virtual void vfunc_12();
+    virtual void vfunc_13();
+    virtual void vfunc_14();
+    virtual void vfunc_15();
+    virtual void vfunc_16();
+    virtual int vfunc_17();
+    int sub_0063A960();
+    char m_pad04[0x8];
+    int m_Field0C; // +0x0C
+    char m_pad10[0x4];
+    int m_Field14; // +0x14
+    int m_Field18; // +0x18
+};
+
+int Class_0063A960::sub_0063A960()
+{
+    int r_eax;
+
+    r_eax = m_Field0C;
+    r_eax = *(int*)(r_eax + 208);
+    if (r_eax) {
+        if (m_Field18) goto L_3D;
+        r_eax = sub_004A1140(r_eax);
+        m_Field18 = r_eax;
+        r_eax = sub_0049B8C0((int)DAT_007646A8);
+        m_Field14 = r_eax;
+        if (!m_Field18) goto L_3D;
+        return vfunc_17();
+    }
+L_3D:
+    return r_eax;
 }
 
 // ============================================================================

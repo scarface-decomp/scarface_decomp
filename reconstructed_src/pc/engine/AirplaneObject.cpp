@@ -1,8 +1,8 @@
 // ============================================================================
-// SCARFACE: THE WORLD IS YOURS — Retail PC Scarface.exe v1.00.2, engine/AirplaneObject.cpp (21 verified)
+// SCARFACE: THE WORLD IS YOURS — Retail PC Scarface.exe v1.00.2, engine/AirplaneObject.cpp (23 verified)
 // GENERATED from reports/verified_registry.json by portal/tools/registry_outputs.py. Do not edit.
-// PROGRESS: 21 of 41 functions matched (51.22%). NOT COMPLETE YET.
-// The 20 still to do are listed in their place in Original_Binary_Order_PC_1002.cpp as "// [TODO] address name (size)"
+// PROGRESS: 23 of 41 functions matched (56.10%). NOT COMPLETE YET.
+// The 18 still to do are listed in their place in Original_Binary_Order_PC_1002.cpp as "// [TODO] address name (size)"
 // lines, so you can see what is missing and where; matched ones are the C++ itself.
 // Every [VERIFIED] block compiled byte-for-byte with Microsoft (R) 32-bit C/C++ Optimizing Compiler Version 13.10.3052 for 80x86.
 // Blocks marked 'excerpt' are cut from the named source file and are built from that file;
@@ -778,6 +778,81 @@ int AirplaneObject::vfunc_64()
         r_eax = ((Object*)r_eax)->vfunc_29((int)this);
     }
 L_2F:
+    return r_eax;
+}
+
+// ============================================================================
+// [VERIFIED] AirplaneObject::vfunc_69 (0x00637D50, 64 B)
+// By: RRutherrfordd (Founder) | Flags: /O2 /Ot /Oy /G6 /Gd /GR /EHsc /Zp4
+// ============================================================================
+// bin: pc
+// va: 0x00637D50
+// tool: the portal's starter code (no AI), from the starter fixes in #286
+
+// sub_00637D50 (PC 0x00637D50, 64 bytes)
+// Starter code written from the disassembly. Names and types are guesses; rename and
+// retype them as you work it out. Calls and globals already use their real addresses.
+
+struct FieldC4
+{
+    void sub_00636CA0(int);
+};
+
+extern "C" char DAT_0073A488[];
+extern "C" void __cdecl sub_00492520(int, int, int, int);
+extern "C" int __cdecl sub_004C0CE0(int);
+
+class Class_00637D50
+{
+public:
+    void sub_00637D50(int a1);
+    bool sub_004444E0(int);
+    char m_pad00[0xC4];
+    FieldC4* m_FieldC4; // +0xC4
+};
+
+void Class_00637D50::sub_00637D50(int a1)
+{
+    m_FieldC4->sub_00636CA0(a1);
+    if (sub_004444E0(22)) {
+        sub_00492520((int)this, 2, (int)DAT_0073A488, sub_004C0CE0(*(int*)(a1 + 16)));
+    }
+}
+
+// ============================================================================
+// [VERIFIED] AirplaneObject::vfunc_70 (0x00637D90, 48 B)
+// By: RRutherrfordd (Founder) | Flags: /O2 /Ot /Oy /G6 /Gd /GR /EHsc /Zp4
+// ============================================================================
+// bin: pc
+// va: 0x00637D90
+// tool: the portal's starter code (no AI), from the starter fixes in #286
+
+// sub_00637D90 (PC 0x00637D90, 48 bytes)
+// Starter code written from the disassembly. Names and types are guesses; rename and
+// retype them as you work it out. Calls and globals already use their real addresses.
+
+extern "C" char DAT_0073A474[];
+extern "C" int __stdcall sub_004444E0(int);
+extern "C" int __cdecl sub_00492520(int, int, int, int);
+extern "C" int __cdecl sub_004C0CE0(int);
+
+class Class_00637D90
+{
+public:
+    int sub_00637D90(int a1);
+};
+
+int Class_00637D90::sub_00637D90(int a1)
+{
+    int r_eax;
+
+    r_eax = sub_004444E0(23);
+    if ((unsigned char)r_eax) {
+        r_eax = a1;
+        r_eax = *(int*)(r_eax + 16);
+        r_eax = sub_004C0CE0(r_eax);
+        r_eax = sub_00492520((int)this, 2, (int)DAT_0073A474, r_eax);
+    }
     return r_eax;
 }
 
