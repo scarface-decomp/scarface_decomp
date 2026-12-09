@@ -1,8 +1,8 @@
 // ============================================================================
-// SCARFACE: THE WORLD IS YOURS — Retail PC Scarface.exe v1.00.2, engine/ScatteredEnemyCharacterGeneratorSpawnObject.cpp (4 verified)
+// SCARFACE: THE WORLD IS YOURS — Retail PC Scarface.exe v1.00.2, engine/ScatteredEnemyCharacterGeneratorSpawnObject.cpp (5 verified)
 // GENERATED from reports/verified_registry.json by portal/tools/registry_outputs.py. Do not edit.
-// PROGRESS: 4 of 6 functions matched (66.67%). NOT COMPLETE YET.
-// The 2 still to do are listed in their place in Original_Binary_Order_PC_1002.cpp as "// [TODO] address name (size)"
+// PROGRESS: 5 of 6 functions matched (83.33%). NOT COMPLETE YET.
+// The 1 still to do are listed in their place in Original_Binary_Order_PC_1002.cpp as "// [TODO] address name (size)"
 // lines, so you can see what is missing and where; matched ones are the C++ itself.
 // Every [VERIFIED] block compiled byte-for-byte with Microsoft (R) 32-bit C/C++ Optimizing Compiler Version 13.10.3052 for 80x86.
 // Blocks marked 'excerpt' are cut from the named source file and are built from that file;
@@ -92,6 +92,46 @@ public:
 float ScatteredEnemyCharacterGeneratorSpawnObject::vfunc_39(int a1, int a2)
 {
     return m_FieldA4;
+}
+
+// ============================================================================
+// [VERIFIED] ScatteredEnemyCharacterGeneratorSpawnObject::vfunc_42 (0x005FE7C0, 58 B)
+// By: RRutherrfordd (Founder) | Flags: /O2 /Ot /Oy /G7 /Gd /GR /EHsc /Zp4
+// ============================================================================
+// bin: pc
+// va: 0x005FE7C0
+// tool: the portal's starter code (no AI), from the starter fixes in #281 and #283
+
+// sub_005FE7C0 (PC 0x005FE7C0, 58 bytes)
+// Starter code written from the disassembly. Names and types are guesses; rename and
+// retype them as you work it out. Calls and globals already use their real addresses.
+
+class Class_005FE7C0
+{
+public:
+    bool sub_005FE7C0();
+};
+
+bool Class_005FE7C0::sub_005FE7C0()
+{
+    int r_eax, r_ecx, r_edx;
+
+    r_ecx = (int)this;
+    if (*(unsigned char*)(r_ecx + 202)) {
+        r_edx = *(int*)(r_ecx + 172);
+        r_eax = 0;
+        if (r_edx <= 0) goto L_32;
+        r_ecx += 120;
+        do {
+            if (*(unsigned char*)(*(int*)r_ecx + 22) & 127) goto L_36;
+            r_eax += 1;
+            r_ecx += 4;
+        } while (r_eax < r_edx);
+    }
+L_32:
+    return false;
+L_36:
+    return true;
 }
 
 // ============================================================================
