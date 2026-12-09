@@ -1260,13 +1260,25 @@ class Lifter:
         self.calls_made = 0
         self.local_size = 0
         saved_state: Dict[int, Tuple[int, List[E]]] = {}
+        # ecx on each edge into a label: `mov ecx, esi; je L` with a member call at L on either side keeps this
+        ecx_in: Dict[int, List[Tuple[bool, Optional[E]]]] = {}
+        push_in: Dict[int, list] = {}
+        backward = {y.branch for y in ins if y.branch is not None and y.branch <= y.off}
         dead = False
         for i, x in enumerate(ins):
             if x.off in self.targets:
+                edges = ecx_in.get(x.off, []) + ([] if dead else [(self.ecx_set, self.reg.get("ecx"))])
+                keep_ecx = None
+                if x.off not in backward and edges and all(e[0] and e[1] is not None for e in edges) \
+                        and all(isinstance(e[1], This) or _same(self, e[1], edges[0][1]) for e in edges) \
+                        and isinstance(edges[0][1], This):
+                    keep_ecx = edges[0][1]
                 if dead and x.off in saved_state:
                     self.depth, self.fpu = saved_state[x.off][0], list(saved_state[x.off][1])
                 if dead:
-                    self.pushes = []
+                    # arguments pushed before the jump are still on the stack here (`push edi; je L` with a call
+                    # taking edi on both sides)
+                    self.pushes = list(push_in.get(x.off, []))
                 self.stmts.append(SLabel(f"L_{x.off:02X}"))
                 self.var_val = {}
                 for r in R32:
@@ -1276,6 +1288,9 @@ class Lifter:
                         reg[r] = None
                 self.flags = self.flags if not dead else None
                 self.last_call = None
+                if keep_ecx is not None and "ecx" not in self.vars:
+                    reg["ecx"] = keep_ecx
+                    self.ecx_set = True
                 dead = False
             if dead:
                 continue
@@ -1292,6 +1307,9 @@ class Lifter:
             self.written |= reads_writes(x, False)[1]
             if x.branch is not None:
                 saved_state.setdefault(x.branch, (self.depth, list(self.fpu)))
+                ecx_in.setdefault(x.branch, []).append((self.ecx_set, self.reg.get("ecx")))
+                if x.mn != "jmp" and x.branch > x.off:
+                    push_in.setdefault(x.branch, list(self.pushes))
             if x.mn in ("ret", "retn") or x.mn == "jmp":
                 dead = True
 

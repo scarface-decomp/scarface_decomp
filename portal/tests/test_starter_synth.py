@@ -398,3 +398,11 @@ def test_a_run_of_member_stores_gets_a_reading_in_member_order():
     import starter_synth as SS
     cpp = "    m_Field18 = a4;\n    m_Field08 = 0;\n    m_Field0C = (int)a3;\n    m_Field04 = f(1);\n"
     assert SS.member_order(cpp) == "    m_Field08 = 0;\n    m_Field0C = (int)a3;\n    m_Field18 = a4;\n    m_Field04 = f(1);\n"
+
+
+def test_this_in_ecx_and_a_pushed_argument_carry_over_a_jump(tmp_path):
+    """`mov ecx, esi; push edi; je L` sets up both sides: the call at L is a member call with that argument."""
+    code = (bytes.fromhex("56 57 8B F1 8B 7C 24 0C 8B 46 08 85 C0 8B CE 57 74 07") + call(0x12, OTHER)
+            + bytes.fromhex("EB 05") + call(0x19, OTHER + 0x40) + bytes.fromhex("5F 5E C2 04 00"))
+    cpp = starter(image_with(tmp_path, code), code, "Foo::vfunc_05")
+    assert "sub_00011140(a1)" in cpp and 'extern "C" void __cdecl sub_00011140' not in cpp, cpp
