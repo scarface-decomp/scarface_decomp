@@ -554,3 +554,26 @@ def test_memory_kept_for_the_frame_is_a_new_expression(tmp_path, monkeypatch):
     assert "return new Class_00011120();" in cpp and "char m_pad00[0xC];" in cpp, cpp
     assert "static void* operator new(unsigned int n) { return (void*)sub_00011100(n); }" in cpp, cpp
     assert "local_10" not in cpp and "if (" not in cpp, cpp
+
+
+def test_new_with_a_class_s_own_operators(tmp_path, monkeypatch):
+    """The frame frees the memory through a function of its own: the class's operator delete, declared in a
+    base class named for that function's address; its operator new is inline and calls the allocator."""
+    code = (EH_HEAD + bytes.fromhex("51 6A 0C") + call(0x18, OTHER) + bytes.fromhex("83 C4 04 89 04 24 85 C0 C7 44 24 0C 00 00 00 00 74 16 8B C8")
+            + call(0x31, OTHER + 0x20) + bytes.fromhex("8B 4C 24 04") + EH_TAIL + bytes.fromhex("8B 4C 24 04 33 C0") + EH_TAIL)
+    cpp = eh_starter(tmp_path, monkeypatch, code, [{"kind": "pointer", "at": "-0x10", "then": "call", "state": 0,
+                                                    "back_to": -1, "calls": f"0x{OTHER + 0x40:08X}"}])
+    assert "class Class_00011140" in cpp and "static void operator delete(void* p);" in cpp, cpp
+    assert "static void* operator new(unsigned int n) { return (void*)sub_00011100(n); }" in cpp, cpp
+    assert "class Class_00011120 : public Class_00011140" in cpp and "return new Class_00011120();" in cpp, cpp
+
+
+def test_a_destructor_hands_nothing_back(tmp_path, monkeypatch):
+    """The same frame as a constructor's, but nothing in eax at the end and its vtable first: a destructor."""
+    code = (EH_HEAD + bytes.fromhex("51 56 8B F1 89 74 24 04 C7 06") + struct.pack("<I", DATA)
+            + bytes.fromhex("C7 44 24 10 00 00 00 00") + call(0x2B, OTHER) + bytes.fromhex("8B CE C7 44 24 10 FF FF FF FF")
+            + call(0x3A, OTHER + 0x60) + bytes.fromhex("8B 4C 24 08 5E") + EH_TAIL)
+    cpp = eh_starter(tmp_path, monkeypatch, code, [{"kind": "pointer", "at": "-0x10", "state": 0, "back_to": -1,
+                                                    "calls": f"0x{OTHER + 0x60:08X}"}])
+    assert "Class_00011000::~Class_00011000()" in cpp and "class Class_00011000 : public Class_00011160" in cpp, cpp
+    assert "~Class_00011160();" in cpp and "sub_00011160" not in cpp and "DAT_00030000" not in cpp, cpp

@@ -1159,7 +1159,7 @@ class Lifter:
         self.eh_state = -1
         self.eh_local: Dict[str, dict] = {}     # local name -> its object in the frame's record
         self.eh_types: Dict[str, dict] = {}     # class name -> what is known of it
-        self.eh_new_slots: Set[int] = set()     # where memory from `new` waits while its constructor runs
+        self.eh_new_slots: Dict[int, int] = {}  # where memory from `new` waits while its constructor runs -> what frees it
         self.eh_news: Dict[str, dict] = {}      # class name -> its new-expression's allocator and size
         self.eh_args: Dict[int, dict] = {}      # argument number -> a class object passed by value
         self.cdtor: Optional[str] = None        # "ctor" / "dtor": a constructor or destructor with a frame
@@ -1259,7 +1259,7 @@ class Lifter:
             self.note("it has a C++ exception frame" + (
                 f" for {len(objs)} object(s) with destructors (reports/eh_frames_pc.json)" if objs else
                 ": something in it has a destructor, and the code must build the same things in the same order"))
-            ptr = [o for o in objs if o.get("kind") == "pointer" and "at" in o]
+            ptr = [o for o in objs if o.get("kind") == "pointer" and "at" in o and not o.get("then")]
             if ptr and len(ptr) == len(objs) and len({o["at"] for o in ptr}) == 1 and not self.names["template"] \
                     and not getattr(self, "no_cdtor", False):
                 # every object is `this` or a member of it: a constructor (it only builds them) or a destructor
@@ -1267,7 +1267,7 @@ class Lifter:
                 ends = {int(o["calls"], 16) for o in ptr if "calls" in o}
                 called = {int(x.ext[4:], 16) for x in ins if x.mn == "call" and x.ext
                           and re.fullmatch(r"sub_[0-9A-Fa-f]{8}", x.ext)}
-                self.cdtor = "dtor" if ends & called else "ctor"
+                self.cdtor = "dtor" if ends & called else "?"
         written: Set[str] = set()
         saved: Set[str] = set()
         for x in ins:                        # mark register saves/restores so they are not uses
@@ -1320,6 +1320,14 @@ class Lifter:
         self.succ = succ
         self.preds = [[p for p in range(len(blocks)) if b in succ[p]] for b in range(len(blocks))]
         self.has_value = self._has_value()
+        if self.cdtor == "?":
+            # names.json may say which it is; else a constructor hands `this` back in eax and a destructor
+            # hands back nothing
+            m = re.fullmatch(r"(?:.*::)?(\w+)::(~?)(\w+)", name_at(getattr(self, "game", ""), self.va))
+            if m and m.group(1) == m.group(3):
+                self.cdtor = "dtor" if m.group(2) else "ctor"
+            else:
+                self.cdtor = "ctor" if self._value_guess() else "dtor"
         rw = [reads_writes(x, self.has_value) for x in ins]
         live_in = [set() for _ in blocks]
         changed = True
@@ -1824,7 +1832,7 @@ class Lifter:
                         and self.stmts[-1].lhs.name == v.name and isinstance(self.stmts[-1].rhs, Temp):
                     d = self.stmts[-1].rhs.d
                 if d is not None and isinstance(d.value, Call):
-                    d.eh_new = True                  # memory from operator new, kept for the clean-up code
+                    d.eh_new = self.eh_new_slots[slot]   # memory from operator new, kept for the clean-up code
                     return True
             elif slot is not None and slot == self.eh_ptr_slot and self.cdtor:
                 v = self.get_reg(ops[1])
@@ -2052,9 +2060,11 @@ class Lifter:
                             # in an argument's place: a class passed by value (the callee destroys it), or a
                             # local the compiler put where a parameter it no longer needs was
                             self.eh_local[f"a{slot // 4}"] = dict(o, built=False, slot=slot)
-                    if o.get("kind") == "delete" and "at" in o:
-                        self.eh_new_slots.add(self.eh_state_slot + 4 + int(o["at"], 16))
-                    if self.cdtor and o.get("kind") == "pointer":
+                    if o.get("then") == "call" and "at" in o and "member" not in o and "calls" in o:
+                        # the clean-up hands the pointer kept there to a function: memory from `new`, freed
+                        # when the constructor throws (the game's operator delete or a library's own)
+                        self.eh_new_slots[self.eh_state_slot + 4 + int(o["at"], 16)] = int(o["calls"], 16)
+                    if self.cdtor and o.get("kind") == "pointer" and not o.get("then"):
                         self.eh_ptr_slot = self.eh_state_slot + 4 + int(o["at"], 16)
                         if "member" in o:
                             self.eh_members[int(o["member"])] = dict(o, built=False)
@@ -4009,8 +4019,9 @@ def render(lf: Lifter, symbol: str, va_label: str, n: int) -> str:
         out += ext + [""]
     for name in sorted(n for n in lf.eh_types if lf.eh_types[n].get("guard")):
         out += eh_class_decl(lf, name, lf.eh_types[name]) + [""]     # its inline bodies call the functions above
+    bases_done: Set[int] = set()
     for name in sorted(lf.eh_news):
-        out += eh_new_decl(name, lf.eh_news[name]) + [""]
+        out += eh_new_decl(name, lf.eh_news[name], bases_done) + [""]
 
     sig_ret = ctype(rt)
     if not is_method:
@@ -4124,7 +4135,7 @@ def eh_new_fold(lf, stmts: List[S]) -> List[S]:
             if st.other:
                 st.other = eh_new_fold(lf, st.other)
         got = None
-        if isinstance(st, SDef) and getattr(st, "eh_new", False) and i + 1 < len(stmts):
+        if isinstance(st, SDef) and getattr(st, "eh_new", None) and i + 1 < len(stmts):
             k = i + 1
             while k < len(stmts) and isinstance(stmts[k], SAssign) and isinstance(stmts[k].lhs, Var) \
                     and isinstance(stmts[k].rhs, Temp) and stmts[k].rhs.d is st:
@@ -4133,6 +4144,10 @@ def eh_new_fold(lf, stmts: List[S]) -> List[S]:
                 got = _new_at(lf, st, stmts, k)
         if got:
             new_stmts, upto = got
+            drop = getattr(lf, "eh_new_drop", None)
+            if drop is not None:
+                out[:] = [x for x in out if x is not drop]
+                lf.eh_new_drop = None
             out += new_stmts
             i = upto
             continue
@@ -4148,6 +4163,8 @@ def _new_at(lf, d: SDef, stmts: List[S], k: int):
             and alloc.callee.kind == "func" and alloc.args and isinstance(alloc.args[0], Num)):
         return None
     cond = blk.cond
+    if isinstance(cond, Cmp) and cond.op == "!=" and isinstance(cond.a, Var) and isinstance(cond.b, Num) and cond.b.v == 0:
+        cond = cond.a
     if isinstance(cond, Var):                # if (r_eax): the copy
         prev = stmts[k - 1]
         if not (isinstance(prev, SAssign) and isinstance(prev.lhs, Var) and prev.lhs.name == cond.name):
@@ -4167,16 +4184,31 @@ def _new_at(lf, d: SDef, stmts: List[S], k: int):
     cls = f"Class_{m.group(1).upper()}"
     rest = blk.body[1:]
     other = [x for x in (blk.other or [])]
-    expr = NewExpr(cls, c.value, [])
+    made = cls
+    vt = None
+    if rest and isinstance(rest[0], SAssign) and rest[0].op == "=" and isinstance(rest[0].lhs, Deref) \
+            and is_obj(rest[0].lhs.addr) and isinstance(rest[0].rhs, GlobAddr) and not c.uses:
+        # the constructor's call, then a vtable into the object: the constructor of a class derived from
+        # that one, written in its class (`Derived() {}`), so the compiler put it here
+        vt = rest[0].rhs.sym
+        rest = rest[1:]
+        made = f"Derived_{m.group(1).upper()}"
+    expr = NewExpr(made, c.value, [])
 
     def zero(x, lhs=None):
         return isinstance(x, SAssign) and x.op == "=" and isinstance(x.rhs, Num) and x.rhs.v == 0 \
             and (lhs is None or _same(lf, x.lhs, lhs))
     res: Optional[List[S]] = None
     upto = k + 1
-    if not rest and blk.kind == "if" and not c.uses:
+    if not rest and blk.kind == "if" and not c.uses and vt is None:
         nd = SDef(c.name, expr)
         res = [nd]
+    elif not rest and vt is not None and isinstance(cond, Var) and blk.kind == "ifelse" and len(other) == 1 \
+            and zero(other[0], cond):
+        res = [SAssign(cond, expr)]
+        k0 = k - 1                           # r = Alloc(n) before it: the same variable
+        if isinstance(stmts[k0], SAssign) and isinstance(stmts[k0].lhs, Var) and stmts[k0].lhs.name == cond.name:
+            lf.eh_new_drop = stmts[k0]
     elif len(rest) == 1 and isinstance(rest[0], SAssign) and rest[0].op == "=" and isinstance(rest[0].rhs, Temp) \
             and rest[0].rhs.d is c and blk.kind == "ifelse" and len(other) == 1 and zero(other[0], rest[0].lhs):
         res = [SAssign(rest[0].lhs, expr)]
@@ -4191,7 +4223,7 @@ def _new_at(lf, d: SDef, stmts: List[S], k: int):
     if len(alloc.args) != 1:
         return None
     lf.eh_news.setdefault(cls, {"ctor": int(m.group(1), 16), "types": types, "alloc": alloc.callee.name,
-                                "size": alloc.args[0].v})
+                                "size": alloc.args[0].v, "free": d.eh_new, "derived": vt is not None})
     own = lf.structs.get(c.value.callee.owner or "")
     if own:
         own["methods"].pop(c.value.callee.name, None)    # the constructor is the class's now, not a method
@@ -4200,14 +4232,27 @@ def _new_at(lf, d: SDef, stmts: List[S], k: int):
     return res, upto
 
 
-def eh_new_decl(cls: str, n: dict) -> List[str]:
+def eh_new_decl(cls: str, n: dict, done: Set[int]) -> List[str]:
     """The class a new-expression makes, named for its constructor's address. The game's own operator new
-    (0x0043CE00) and operator delete are the global ones, which need no declaration; another allocator is
-    the class's own operator new, written inline so that the call carries the allocator's address."""
-    lines = [f"class {cls}", "{", "public:", f"    {cls}({', '.join(ctype(t) for t in n['types'])});"]
-    if n["alloc"] != "sub_0043CE00":
-        lines.append(f"    static void* operator new(unsigned int n) {{ return (void*){n['alloc']}(n); }}")
-    lines += [f"    char m_pad00[0x{max(1, n['size']):X}];", "};"]
+    (0x0043CE00) and operator delete (0x0043CE70) are the global ones, which need no declaration. Another
+    pair is a class's own: a base class named for where its operator delete is (the clean-up code calls it
+    as a function, and that name is how the checker finds it), with an inline operator new that calls on."""
+    lines: List[str] = []
+    base = ""
+    if (n["alloc"], n["free"]) != ("sub_0043CE00", 0x0043CE70):
+        base = f"Class_{n['free']:08X}"
+        if n["free"] not in done:
+            done.add(n["free"])
+            lines += [f"class {base}", "{", "public:",
+                      f"    static void* operator new(unsigned int n) {{ return (void*){n['alloc']}(n); }}",
+                      "    static void operator delete(void* p);", "};", ""]
+    lines += [f"class {cls}" + (f" : public {base}" if base else ""), "{", "public:",
+              f"    {cls}({', '.join(ctype(t) for t in n['types'])});"]
+    if n["derived"]:
+        lines += ["    virtual void vfunc_00();", f"    char m_pad04[0x{max(1, n['size'] - 4):X}];", "};", "",
+                  f"class Derived_{cls[6:]} : public {cls}", "{", "public:", f"    Derived_{cls[6:]}() {{}}", "};"]
+    else:
+        lines += [f"    char m_pad00[0x{max(1, n['size']):X}];", "};"]
     return lines
 
 
