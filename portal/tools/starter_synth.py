@@ -1037,6 +1037,8 @@ class Lifter:
             f["kind"] = kind
         elif f["size"] == size and f["kind"] == "bool" and kind in ("char", "uchar"):
             f["kind"] = kind
+        elif f["size"] == size and (f["kind"], kind) in (("ushort", "short"), ("uchar", "char")):
+            f["kind"] = kind                      # read with movsx somewhere: the member is signed
 
     def use_global(self, sym: str, form: str, size: int = 4, kind: str = "int") -> None:
         """form: address (only its address is used), object (used as `this`), scalar or array."""
