@@ -793,6 +793,12 @@ class SSwitch(S):
         return [self.expr]
 
 
+class SCase(S):
+    """`case v:` lines (values) or `default:` (values is None) inside a switch block."""
+    def __init__(self, values: Optional[List[int]]):
+        self.values = values
+
+
 class SLabel(S):
     def __init__(self, name: str):
         self.name = name
@@ -1581,6 +1587,8 @@ class Lifter:
     # ---- one instruction ----
     def step(self, x: Insn) -> bool:
         mn, ops = x.mn, x.ops
+        if getattr(x, "skip", False):
+            return True
         if not x.ok:
             return False
         if mn in ("nop", "int3", "align", "fnop"):
@@ -1632,6 +1640,11 @@ class Lifter:
                     slot = self.stack_slot(src) if src.base in ("esp", "ebp") else None
                     if slot is not None and slot >= 4:
                         self.arg_types.setdefault(slot // 4, "bool")
+                if mn in ("movzx", "movsx") and size in (1, 2) and src.base in ("esp", "ebp"):
+                    slot = self.stack_slot(src)          # an argument read as a byte or a word is that narrow
+                    if slot is not None and slot >= 4 and slot % 4 == 0:
+                        self.arg_types.setdefault(slot // 4, {(1, False): "uchar", (1, True): "char",
+                                                               (2, False): "ushort", (2, True): "short"}[(size, mn == "movsx")])
                 val = self.mem(src, fk if size == 1 else kind, fk)
             else:
                 val = self.value(src)
@@ -1688,7 +1701,12 @@ class Lifter:
                 if self.stmts and isinstance(self.stmts[-1], SIf):
                     default = self.stmts.pop().label        # the range check (cmp idx, N; ja default) is the switch's own
                 self.flush()
-                self.stmts.append(SSwitch(idx, [(k, f"L_{t:02X}") for k, t in enumerate(x.table)], default))
+                base = 0
+                if isinstance(idx, Bin) and idx.op == "+" and isinstance(idx.b, Num) and not isinstance(idx.a, Var):
+                    base, idx = -s32(idx.b.v), idx.a      # switch (c) { case 32: ... }: the compiler took 32 off
+                # cases in the order of the code they go to: the compiler lays the bodies out in source order
+                cases = sorted(((k + base, t) for k, t in enumerate(x.table)), key=lambda c: (c[1], c[0]))
+                self.stmts.append(SSwitch(idx, [(k, f"L_{t:02X}") for k, t in cases], default))
                 return True
             if isinstance(ops[0], Mem) and ops[0].index is not None and not ops[0].sym:
                 self.stmts.append(SComment(f"TODO: switch statement ({x.text}, a jump table)"))
@@ -2628,6 +2646,40 @@ def _first_ret(code: bytes, va: int, span: int) -> Optional[int]:
     return None
 
 
+def switch_bodies(stmts: List[S]) -> List[S]:
+    """A switch whose case labels are only the switch's: the code at each label goes into the switch as that
+    case's body, in the order of the code (the compiler lays case bodies out in source order). The default
+    stays a label after the switch."""
+    for i, st in enumerate(stmts):
+        if not isinstance(st, SSwitch):
+            continue
+        refs = label_refs(stmts)
+        pos = {s.name: k for k, s in enumerate(stmts) if isinstance(s, SLabel)}
+        labs: Dict[str, List[int]] = {}
+        for v, lab in st.cases:
+            if lab != st.default:
+                labs.setdefault(lab, []).append(v)
+        if not labs or any(lab not in pos or pos[lab] <= i or refs.get(lab, 0) != len(vs) for lab, vs in labs.items()):
+            continue
+        order = sorted(labs, key=lambda lab: pos[lab])
+        if pos[order[0]] != i + 1:
+            continue
+        dpos = pos.get(st.default) if st.default else None
+        if st.default and (dpos is None or dpos < pos[order[-1]]):
+            continue
+        body: List[S] = []
+        for k, lab in enumerate(order):
+            end = pos[order[k + 1]] if k + 1 < len(order) else (dpos if dpos is not None else len(stmts))
+            body.append(SCase(sorted(labs[lab])))
+            body.extend(stmts[pos[lab] + 1:end])
+        rest = stmts[dpos:] if dpos is not None else []
+        if st.default:
+            body.extend([SCase(None), SGoto(st.default)])
+        blk = SBlock("switch", st.expr, body)
+        return stmts[:i] + [blk] + switch_bodies(rest)
+    return stmts
+
+
 def jump_tables(insns: List[Insn], target: bytes, va: Optional[int]) -> List[Insn]:
     """`cmp eax, N; ja D; jmp [eax*4+table]` with the table inside the function's own bytes: the jump gets
     its N+1 targets (x.table) and the table's bytes, which follow the code, are not read as instructions."""
@@ -2644,16 +2696,33 @@ def jump_tables(insns: List[Insn], target: bytes, va: Optional[int]) -> List[Ins
         if not (x.off < table < len(target)):
             continue
         n = None
-        for y in insns[max(0, i - 3):i]:
+        for y in insns[max(0, i - 4):i]:
             if y.mn == "cmp" and len(y.ops) == 2 and isinstance(y.ops[1], Imm):
                 n = y.ops[1].value + 1
-        if n is None or n > 256 or table + 4 * n > len(target):
+        if n is None or n > 256:
             continue
-        offs = [struct.unpack_from("<I", target, table + 4 * k)[0] - va for k in range(n)]
+        # a sparse switch: movzx eax, byte ptr [eax+bytes]; jmp [eax*4+table] (each case value picks a target)
+        prev = insns[i - 1] if i else None
+        bytes_at = None
+        if prev is not None and prev.mn == "movzx" and len(prev.ops) == 2 and isinstance(prev.ops[1], Mem) \
+                and prev.ops[1].size == 1 and prev.ops[1].index is None and prev.ops[1].base is not None:
+            b = struct.unpack_from("<I", target, prev.off + prev.size - 4)[0] - va
+            if x.off < b < len(target) and b + n <= len(target):
+                bytes_at = b
+        if bytes_at is not None:
+            idx = list(target[bytes_at:bytes_at + n])
+            if table + 4 * (max(idx) + 1) > len(target):
+                continue
+            offs = [struct.unpack_from("<I", target, table + 4 * k)[0] - va for k in idx]
+            prev.skip = True                    # the switch reads the case value itself
+        else:
+            if table + 4 * n > len(target):
+                continue
+            offs = [struct.unpack_from("<I", target, table + 4 * k)[0] - va for k in range(n)]
         if not all(0 <= o < table for o in offs):
             continue
         x.table = offs
-        cut = min(cut, table)
+        cut = min(cut, table, bytes_at if bytes_at is not None else table)
     if cut == len(target):
         return insns
     return [x for x in insns if x.off < cut]
@@ -2855,6 +2924,13 @@ def synthesize_variants(symbol: str, va_label: str, target: bytes, disasm: Seque
             continue
         if code not in out:
             out.append(code)
+    if out and "    switch (" in out[0]:
+        try:                                # the switch with its cases as gotos, as before
+            code = synthesize(symbol, va_label, target, disasm, relocs, switch_goto=True)
+            if code not in out:
+                out.append(code)
+        except Exception:
+            pass
     if out:
         ordered = member_order(out[0])
         if ordered not in out:
@@ -2968,7 +3044,7 @@ def member_order(cpp: str) -> str:
 
 
 def synthesize(symbol: str, va_label: str, target: bytes, disasm: Sequence[str], relocs=None,
-               flip_value: bool = False, pass_this: bool = False) -> str:
+               flip_value: bool = False, pass_this: bool = False, switch_goto: bool = False) -> str:
     m = re.search(r"0x([0-9A-Fa-f]+)", va_label or "")
     va = int(m.group(1), 16) if m else None
     thunk = adjustor_thunk(target, va)
@@ -2980,6 +3056,7 @@ def synthesize(symbol: str, va_label: str, target: bytes, disasm: Sequence[str],
     lf = Lifter(symbol, va, target, insns)
     lf.flip_value = flip_value
     lf.pass_this = pass_this
+    lf.switch_goto = switch_goto
     lf.game = (va_label or "").split(" 0x")[0].strip().lower() if " 0x" in (va_label or "") else ""
     lf.has_vptr = lf.own_slot is not None
     lf.byte_ret = any(x.mn == "mov" and x.ops and isinstance(x.ops[0], Reg) and x.ops[0].name == "al" for x in insns)
@@ -3139,6 +3216,8 @@ def render(lf: Lifter, symbol: str, va_label: str, n: int) -> str:
     lf.local_alias = {m: txt for m, (txt, _n) in lf.local_groups.items()}
     rt, _fl = Renderer(lf).ret_type()
     stmts = structure(stmts)
+    if not getattr(lf, "switch_goto", False):
+        stmts = switch_bodies(stmts)
     stmts = merge_store_returns(stmts, lf)
     # Fields: lay out the class (offsets are what matter; types are guesses).
     has_vptr = is_method and (lf.has_vptr or bool(lf.struct("@self")["virtuals"]))
@@ -3379,6 +3458,15 @@ def render_body(lf: Lifter, stmts: List[S], rt: str) -> List[str]:
                     lines.append(f"{ind}return {conv(lf, v, rt)};")
             elif isinstance(s, SComment):
                 lines.append(f"{ind}// {s.text}")
+            elif isinstance(s, SCase):
+                if s.values is None:
+                    lines.append(f"{ind[:-4]}default:")
+                for v in s.values or []:
+                    lines.append(f"{ind[:-4]}case {v}:")
+            elif isinstance(s, SBlock) and s.kind == "switch":
+                lines.append(f"{ind}switch ({s.cond.r(lf)}) {{")
+                emit(s.body, ind + "    ", False)
+                lines.append(f"{ind}}}")
             elif isinstance(s, SBlock):
                 if s.kind == "do":
                     lines.append(f"{ind}do {{")

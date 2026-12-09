@@ -163,6 +163,9 @@ They cannot match until something else is fixed. Skip them and say why in one wo
   (0x005542D0, 0x0054BC40). A table entry that goes where the default goes is a case in the source too: write it
   as `case 4: case 5: goto done;` with `done:` after the switch, or the compiler drops it and the table shrinks
   (0x00555190). A result set to 0 before the `cmp` is `int r = 0; switch ... return r;` (0x00537F40).
+  Case bodies come out in the order they are written, so write them in the order of the game's code
+  (0x006FE310); `movzx eax, byte ptr [eax+bytes]; jmp [eax*4+table]` is a sparse switch, written the same way
+  (0x004092D0, 0x004BC080).
 - **`shr ecx, 1Dh; and ecx, 1`** and `or byte ptr [x+13h], 20h` on the same dword are one bit of a bitfield
   (`unsigned int m_Flag : 1` at bit 29), compared and set as a member (0x004B2110).
 - Addresses that are not on a 16-byte boundary, and anything your function list does not have.
