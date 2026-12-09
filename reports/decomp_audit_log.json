@@ -1,5 +1,13 @@
 [
   {
+    "time": "2026-12-09 13:59:15",
+    "user": "RRutherrfordd (Founder)",
+    "action": "VERIFIED",
+    "symbol": "7 function(s) submitted by RRutherrfordd (Founder)",
+    "va": "",
+    "bytes": "checked again on import"
+  },
+  {
     "time": "2026-12-09 13:22:32",
     "user": "RRutherrfordd (Founder)",
     "action": "VERIFIED",
@@ -1976,13 +1984,5 @@
     "symbol": "sub_002304D0",
     "va": "0x002304D0",
     "bytes": "17/17 B"
-  },
-  {
-    "time": "2026-12-06 22:43:26",
-    "user": "RRutherrfordd (Founder)",
-    "action": "VERIFIED",
-    "symbol": "GameLoadingManager::vfunc_03",
-    "va": "0x0022B3D0",
-    "bytes": "67/67 B"
   }
 ]

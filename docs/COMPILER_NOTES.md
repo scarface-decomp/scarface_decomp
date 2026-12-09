@@ -175,7 +175,10 @@ They cannot match until something else is fixed. Skip them and say why in one wo
   expression: the compiler pushes Put's arguments before it calls Get. Split into `r = Get(); r->Put(0);` it
   calls Get first (0x004F1590). The same for `call f; push eax; call g` with g's other arguments pushed
   before f: `g(f(), x)` (0x005DEB50). A pushed value read from memory before a call that is not part of the
-  expression is read into a local first: `int v = m_Field10; Get(m_Field160)->Put(v);` (0x00510990).
+  expression is read into a local first: `int v = m_Field10; Get(m_Field160)->Put(v);` (0x00510990). The other
+  way round, a call made before such a read stays a statement: `int t = A(); B(t)->Put(m_Field0C);`
+  (0x0052CCB0). A script command returns what it calls (`return f(argv[1], argv[2], atoi(argv[3]));`): as a
+  `void` the registers come out different (0x00493070).
 - **`mov eax,[x]; mov ecx,[y]; cmp ecx,eax; jge; mov eax,ecx`** (both loaded, then compared) is an inline
   function taking its arguments by value, `static inline int Min(int a, int b) { return a < b ? a : b; }`;
   written as `a < b ? a : b` in place it compares with memory (0x0054C110).
