@@ -143,6 +143,14 @@ They cannot match until something else is fixed. Skip them and say why in one wo
 - **Two vtables stored to one slot** with nothing read between (constructors and destructors of classes
   with an inlined base): the compiler removes the first store, the game keeps it.
 - **SSE code** (`movss`, `comiss`): needs the `/arch:SSE` flag row; ask before building.
+- **x87 compares, `je`/`jne` against `jp`/`jnp`** after `fnstsw ax; test ah, 41h`: MSVC writes `a > b` with je/jne
+  and `a <= b` with jp/jnp, so the two are not each other's opposite in the bytes. A jne that skips a block is
+  `if (a > b) {...}`; a jnp is `if (!(a <= b)) {...}`, and a jne to a label is `if (!(a > b)) goto`. The starter
+  now keeps the operator the jump came with (0x00577750, 0x0043E950).
+- **Small things worth trying first on a near miss**: an argument only read as `cmp byte ptr [esp+N], 0` is a
+  `bool`; `mov eax, [x]; or eax, [x+4]` is an `__int64` member tested for zero; a call whose `edx` is stored right
+  after it returns an `__int64`; `mov eax, [x]; and al, 3Fh; cmp al, 2` is a 6-bit bitfield; stores to one object
+  that come out in another order are often written in member order in the source (0x006E7390).
 - Addresses that are not on a 16-byte boundary, and anything your function list does not have.
 
 ## Open puzzles (solving one unlocks a group)
