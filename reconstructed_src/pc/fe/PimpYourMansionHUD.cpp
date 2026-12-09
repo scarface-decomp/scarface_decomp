@@ -1,13 +1,145 @@
 // ============================================================================
-// SCARFACE: THE WORLD IS YOURS — Retail PC Scarface.exe v1.00.2, fe/PimpYourMansionHUD.cpp (9 verified)
+// SCARFACE: THE WORLD IS YOURS — Retail PC Scarface.exe v1.00.2, fe/PimpYourMansionHUD.cpp (10 verified)
 // GENERATED from reports/verified_registry.json by portal/tools/registry_outputs.py. Do not edit.
-// PROGRESS: 9 of 11 functions matched (81.82%). NOT COMPLETE YET.
-// The 2 still to do are listed in their place in Original_Binary_Order_PC_1002.cpp as "// [TODO] address name (size)"
+// PROGRESS: 10 of 11 functions matched (90.91%). NOT COMPLETE YET.
+// The 1 still to do are listed in their place in Original_Binary_Order_PC_1002.cpp as "// [TODO] address name (size)"
 // lines, so you can see what is missing and where; matched ones are the C++ itself.
 // Every [VERIFIED] block compiled byte-for-byte with Microsoft (R) 32-bit C/C++ Optimizing Compiler Version 13.10.3052 for 80x86.
 // Blocks marked 'excerpt' are cut from the named source file and are built from that file;
 // every other block compiles on its own. The file as a whole is not one translation unit.
 // ============================================================================
+
+// ============================================================================
+// [VERIFIED] PimpYourMansionHUD::vfunc_45 (0x005B8040, 166 B)
+// By: RRutherrfordd (Founder) | Flags: /O2 /Ot /Oy /G7 /Gd /GR /EHsc /Zp4
+// ============================================================================
+// bin: pc
+// va: 0x005B8040
+// tool: the portal's starter code (no AI), picked by Claude Opus 5.5
+
+// sub_005B8040 (PC 0x005B8040, 166 bytes)
+// Starter code written from the disassembly. Names and types are guesses; rename and
+// retype them as you work it out. Calls and globals already use their real addresses.
+
+struct Object
+{
+    virtual void vfunc_00(int);
+    virtual void vfunc_01();
+    virtual void vfunc_02();
+    virtual void vfunc_03();
+    virtual void vfunc_04();
+    virtual void vfunc_05();
+    virtual void vfunc_06();
+    virtual void vfunc_07();
+    virtual void vfunc_08();
+    virtual void vfunc_09();
+    virtual void vfunc_10();
+    virtual void vfunc_11();
+    virtual void vfunc_12();
+    virtual void vfunc_13();
+    virtual void vfunc_14();
+    virtual void vfunc_15();
+    virtual void vfunc_16();
+    virtual void vfunc_17();
+    virtual void vfunc_18();
+    virtual void vfunc_19();
+    virtual void vfunc_20();
+    virtual void vfunc_21();
+    virtual void vfunc_22();
+    virtual void vfunc_23();
+    virtual void vfunc_24();
+    virtual void vfunc_25();
+    virtual void vfunc_26();
+    virtual void vfunc_27();
+    virtual void vfunc_28();
+    virtual void vfunc_29();
+    virtual void vfunc_30();
+    virtual void vfunc_31();
+    virtual void vfunc_32();
+    virtual void vfunc_33();
+    virtual void vfunc_34();
+    virtual void vfunc_35();
+    virtual void vfunc_36();
+    virtual void vfunc_37();
+    virtual void vfunc_38();
+    virtual void vfunc_39();
+    virtual void vfunc_40();
+    virtual void vfunc_41();
+    virtual void vfunc_42();
+    virtual void vfunc_43();
+    virtual void vfunc_44();
+    virtual void vfunc_45();
+    virtual void vfunc_46();
+    virtual void vfunc_47();
+    virtual void vfunc_48();
+    virtual void vfunc_49();
+    virtual void vfunc_50();
+    virtual void vfunc_51();
+    virtual void vfunc_52();
+    virtual void vfunc_53();
+    virtual void vfunc_54();
+    virtual void vfunc_55();
+    virtual void vfunc_56();
+    virtual void vfunc_57();
+    virtual void vfunc_58();
+    virtual void vfunc_59();
+    virtual void vfunc_60();
+    virtual void vfunc_61();
+    virtual void vfunc_62(int, int);
+    void sub_005E1BB0();
+};
+
+extern "C" char DAT_007515B4[];
+extern "C" char DAT_007515DC[];
+extern "C" int DAT_00825A78;
+extern "C" void __cdecl sub_0043CE70(int);
+extern "C" void __cdecl sub_004922D0(int, int, int, int, int);
+extern "C" bool __stdcall sub_005A44F0(int);
+
+class Class_005B8040
+{
+public:
+    bool sub_005B8040(int a1);
+    char m_pad00[0x60];
+    unsigned char m_Field60; // +0x60
+    char m_pad61[0xB];
+    int m_Field6C; // +0x6C
+    int m_Field70; // +0x70
+    int m_Field74; // +0x74
+};
+
+bool Class_005B8040::sub_005B8040(int a1)
+{
+    int t2, t4, t6, t11;
+
+    if (sub_005A44F0(a1)) {
+        return true;
+    }
+    t2 = m_Field6C;
+    if (m_Field6C) {
+        ((Object*)t2)->vfunc_00(1);
+        m_Field6C = 0;
+    }
+    t4 = m_Field74;
+    if (m_Field74) {
+        ((Object*)t4)->vfunc_00(1);
+        m_Field74 = 0;
+    }
+    t6 = m_Field70;
+    if (m_Field70) {
+        ((Object*)t6)->sub_005E1BB0();
+        sub_0043CE70(t6);
+        m_Field70 = 0;
+    }
+    m_Field60 &= 254;
+    sub_004922D0((int)DAT_007515DC, 0, 0, 0, -1);
+    sub_004922D0((int)DAT_007515B4, 0, 0, 0, -1);
+    t11 = DAT_00825A78;
+    if (DAT_00825A78) {
+        ((Object*)t11)->vfunc_62(0, 1);
+    }
+    return false;
+}
 
 // ============================================================================
 // [VERIFIED] PimpYourMansionHUD::vfunc_00 (0x005B9520, 11 B)
