@@ -1,8 +1,8 @@
 // ============================================================================
-// SCARFACE: THE WORLD IS YOURS — Retail PC Scarface.exe v1.00.2, pure3d/d3dContext.cpp (97 verified)
+// SCARFACE: THE WORLD IS YOURS — Retail PC Scarface.exe v1.00.2, pure3d/d3dContext.cpp (98 verified)
 // GENERATED from reports/verified_registry.json by portal/tools/registry_outputs.py. Do not edit.
-// PROGRESS: 97 of 122 functions matched (79.51%). NOT COMPLETE YET.
-// The 25 still to do are listed in their place in Original_Binary_Order_PC_1002.cpp as "// [TODO] address name (size)"
+// PROGRESS: 98 of 122 functions matched (80.33%). NOT COMPLETE YET.
+// The 24 still to do are listed in their place in Original_Binary_Order_PC_1002.cpp as "// [TODO] address name (size)"
 // lines, so you can see what is missing and where; matched ones are the C++ itself.
 // Every [VERIFIED] block compiled byte-for-byte with Microsoft (R) 32-bit C/C++ Optimizing Compiler Version 13.10.3052 for 80x86.
 // Blocks marked 'excerpt' are cut from the named source file and are built from that file;
@@ -13786,6 +13786,78 @@ pure3d::d3dContext_Matrix* pure3d::d3dContext::sub_0065A190()
     d3dContext_MatrixStack* stack = m_Field124[0];
     m_Field8C.sub_006614D0(&stack->m_Field0C[stack->m_Field08], &m_Field4C);
     return &m_Field8C;
+}
+
+// ============================================================================
+// [VERIFIED] pure3d::d3dContext::vfunc_99 (0x0065A1C0, 259 B)
+// By: RRutherrfordd (Founder) | Flags: /O2 /Ot /Oy /G7 /Gd /GR /EHsc /Zp4
+// ============================================================================
+// bin: pc
+// va: 0x0065A1C0
+// tool: the portal's starter code (no AI), picked by Claude Opus 5.5
+
+// sub_0065A1C0 (PC 0x0065A1C0, 259 bytes)
+// Starter code written from the disassembly. Names and types are guesses; rename and
+// retype them as you work it out. Calls and globals already use their real addresses.
+
+struct Object
+{
+    virtual void vfunc_00(int);
+};
+
+class Class_0065A1C0
+{
+public:
+    void sub_0065A1C0(bool a1);
+    char m_pad00[0x138];
+    int m_Field138; // +0x138
+    int m_Field13C; // +0x13C
+    int m_Field140; // +0x140
+    int m_Field144; // +0x144
+    int m_Field148; // +0x148
+    int m_Field14C; // +0x14C
+    int m_Field150; // +0x150
+    int m_Field154; // +0x154
+    int m_Field158; // +0x158
+    int m_Field15C; // +0x15C
+};
+
+void Class_0065A1C0::sub_0065A1C0(bool a1)
+{
+    int r_edi, t1, t3, t5, t7, t9;
+
+    r_edi = 0;
+    r_edi |= -1;
+    if (a1 & 1) {
+        *(int*)(m_Field13C + 8) += r_edi;
+        t1 = *(int*)(m_Field13C + 12) + (((*(int*)(m_Field13C + 8) * 8) - *(int*)(m_Field13C + 8)) * 4);
+        m_Field150 = *(int*)(m_Field13C + 12) + (((*(int*)(m_Field13C + 8) * 8) - *(int*)(m_Field13C + 8)) * 4);
+        ((Object*)t1)->vfunc_00((int)this);
+    }
+    if (a1 & 2) {
+        *(int*)(m_Field138 + 8) += r_edi;
+        t3 = *(int*)(m_Field138 + 12) + (((((*(int*)(m_Field138 + 8) * 8) - *(int*)(m_Field138 + 8)) + ((*(int*)(m_Field138 + 8) * 8) - *(int*)(m_Field138 + 8))) - *(int*)(m_Field138 + 8)) * 4);
+        m_Field14C = *(int*)(m_Field138 + 12) + (((((*(int*)(m_Field138 + 8) * 8) - *(int*)(m_Field138 + 8)) + ((*(int*)(m_Field138 + 8) * 8) - *(int*)(m_Field138 + 8))) - *(int*)(m_Field138 + 8)) * 4);
+        ((Object*)t3)->vfunc_00((int)this);
+    }
+    if (a1 & 4) {
+        *(int*)(m_Field140 + 8) += r_edi;
+        t5 = *(int*)(m_Field140 + 12) + (((((*(int*)(m_Field140 + 8) << 6) - *(int*)(m_Field140 + 8)) + ((*(int*)(m_Field140 + 8) << 6) - *(int*)(m_Field140 + 8)) + ((*(int*)(m_Field140 + 8) << 6) - *(int*)(m_Field140 + 8)) + ((*(int*)(m_Field140 + 8) << 6) - *(int*)(m_Field140 + 8))) - *(int*)(m_Field140 + 8)) * 4);
+        m_Field154 = *(int*)(m_Field140 + 12) + (((((*(int*)(m_Field140 + 8) << 6) - *(int*)(m_Field140 + 8)) + ((*(int*)(m_Field140 + 8) << 6) - *(int*)(m_Field140 + 8)) + ((*(int*)(m_Field140 + 8) << 6) - *(int*)(m_Field140 + 8)) + ((*(int*)(m_Field140 + 8) << 6) - *(int*)(m_Field140 + 8))) - *(int*)(m_Field140 + 8)) * 4);
+        ((Object*)t5)->vfunc_00((int)this);
+    }
+    if (a1 & 8) {
+        *(int*)(m_Field144 + 8) += r_edi;
+        t7 = *(int*)(m_Field144 + 12) + ((*(int*)(m_Field144 + 8) + (*(int*)(m_Field144 + 8) * 4)) * 4);
+        m_Field158 = *(int*)(m_Field144 + 12) + ((*(int*)(m_Field144 + 8) + (*(int*)(m_Field144 + 8) * 4)) * 4);
+        ((Object*)t7)->vfunc_00((int)this);
+    }
+    if (a1 & 16) {
+        *(int*)(m_Field148 + 8) += r_edi;
+        t9 = *(int*)(m_Field148 + 12) + ((*(int*)(m_Field148 + 8) + (*(int*)(m_Field148 + 8) * 8)) * 4);
+        m_Field15C = *(int*)(m_Field148 + 12) + ((*(int*)(m_Field148 + 8) + (*(int*)(m_Field148 + 8) * 8)) * 4);
+        ((Object*)t9)->vfunc_00((int)this);
+    }
 }
 
 // ============================================================================

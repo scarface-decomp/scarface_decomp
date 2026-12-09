@@ -1,8 +1,8 @@
 // ============================================================================
-// SCARFACE: THE WORLD IS YOURS — Retail PC Scarface.exe v1.00.2, fe/HUDLoadingScreen.cpp (3 verified)
+// SCARFACE: THE WORLD IS YOURS — Retail PC Scarface.exe v1.00.2, fe/HUDLoadingScreen.cpp (4 verified)
 // GENERATED from reports/verified_registry.json by portal/tools/registry_outputs.py. Do not edit.
-// PROGRESS: 3 of 7 functions matched (42.86%). NOT COMPLETE YET.
-// The 4 still to do are listed in their place in Original_Binary_Order_PC_1002.cpp as "// [TODO] address name (size)"
+// PROGRESS: 4 of 7 functions matched (57.14%). NOT COMPLETE YET.
+// The 3 still to do are listed in their place in Original_Binary_Order_PC_1002.cpp as "// [TODO] address name (size)"
 // lines, so you can see what is missing and where; matched ones are the C++ itself.
 // Every [VERIFIED] block compiled byte-for-byte with Microsoft (R) 32-bit C/C++ Optimizing Compiler Version 13.10.3052 for 80x86.
 // Blocks marked 'excerpt' are cut from the named source file and are built from that file;
@@ -122,5 +122,216 @@ public:
 void* HUDLoadingScreen::vfunc_00()
 {
     return DAT_00829E5C;
+}
+
+// ============================================================================
+// [VERIFIED] HUDLoadingScreen::vfunc_44 (0x005D65A0, 223 B)
+// By: RRutherrfordd (Founder) | Flags: /O2 /Ot /Oy /G7 /Gd /GR /EHsc /Zp4
+// ============================================================================
+// bin: pc
+// va: 0x005D65A0
+// tool: Claude Opus 5.5
+
+// sub_005D65A0 (PC 0x005D65A0, 223 bytes)
+// Starter code written from the disassembly. Names and types are guesses; rename and
+// retype them as you work it out. Calls and globals already use their real addresses.
+
+struct Field7C
+{
+    virtual void vfunc_00();
+    virtual void vfunc_01();
+    virtual void vfunc_02();
+    virtual void vfunc_03();
+    virtual void vfunc_04();
+    virtual void vfunc_05();
+    virtual void vfunc_06();
+    virtual void vfunc_07();
+    virtual void vfunc_08();
+    virtual void vfunc_09();
+    virtual void vfunc_10();
+    virtual void vfunc_11();
+    virtual void vfunc_12();
+    virtual void vfunc_13();
+    virtual void vfunc_14();
+    virtual void vfunc_15();
+    virtual void vfunc_16();
+    virtual void vfunc_17();
+    virtual void vfunc_18();
+    virtual void vfunc_19();
+    virtual void vfunc_20();
+    virtual void vfunc_21();
+    virtual void vfunc_22();
+    virtual void vfunc_23();
+    virtual void vfunc_24();
+    virtual void vfunc_25();
+    virtual void vfunc_26();
+    virtual void vfunc_27();
+    virtual void vfunc_28();
+    virtual void vfunc_29(int);
+    virtual void vfunc_30();
+    virtual void vfunc_31(int, int, int);
+};
+
+struct Field80
+{
+    virtual void vfunc_00();
+    virtual void vfunc_01();
+    virtual void vfunc_02();
+    virtual void vfunc_03();
+    virtual void vfunc_04();
+    virtual void vfunc_05();
+    virtual void vfunc_06();
+    virtual void vfunc_07();
+    virtual void vfunc_08();
+    virtual void vfunc_09();
+    virtual void vfunc_10();
+    virtual void vfunc_11();
+    virtual void vfunc_12();
+    virtual void vfunc_13();
+    virtual void vfunc_14();
+    virtual void vfunc_15();
+    virtual void vfunc_16();
+    virtual void vfunc_17();
+    virtual void vfunc_18();
+    virtual void vfunc_19();
+    virtual void vfunc_20();
+    virtual void vfunc_21();
+    virtual void vfunc_22();
+    virtual void vfunc_23();
+    virtual void vfunc_24();
+    virtual void vfunc_25();
+    virtual void vfunc_26();
+    virtual void vfunc_27();
+    virtual void vfunc_28();
+    virtual void vfunc_29();
+    virtual void vfunc_30();
+    virtual void vfunc_31(int, int, int);
+};
+
+struct Field84
+{
+    virtual void vfunc_00();
+    virtual void vfunc_01();
+    virtual void vfunc_02();
+    virtual void vfunc_03();
+    virtual void vfunc_04();
+    virtual void vfunc_05();
+    virtual void vfunc_06();
+    virtual void vfunc_07();
+    virtual void vfunc_08();
+    virtual void vfunc_09();
+    virtual void vfunc_10();
+    virtual void vfunc_11();
+    virtual void vfunc_12();
+    virtual void vfunc_13();
+    virtual void vfunc_14();
+    virtual void vfunc_15();
+    virtual void vfunc_16();
+    virtual void vfunc_17();
+    virtual void vfunc_18();
+    virtual void vfunc_19();
+    virtual void vfunc_20();
+    virtual void vfunc_21();
+    virtual void vfunc_22();
+    virtual void vfunc_23();
+    virtual void vfunc_24();
+    virtual void vfunc_25();
+    virtual void vfunc_26();
+    virtual void vfunc_27();
+    virtual void vfunc_28();
+    virtual void vfunc_29(int);
+};
+
+struct Object
+{
+    virtual void vfunc_00();
+    virtual void vfunc_01();
+    virtual void vfunc_02();
+    virtual void vfunc_03();
+    virtual void vfunc_04();
+    virtual void vfunc_05();
+    virtual void vfunc_06();
+    virtual void vfunc_07();
+    virtual void vfunc_08();
+    virtual void vfunc_09();
+    virtual void vfunc_10();
+    virtual void vfunc_11();
+    virtual void vfunc_12();
+    virtual void vfunc_13();
+    virtual void vfunc_14();
+    virtual void vfunc_15();
+    virtual void vfunc_16();
+    virtual void vfunc_17();
+    virtual void vfunc_18();
+    virtual void vfunc_19();
+    virtual void vfunc_20();
+    virtual void vfunc_21();
+    virtual void vfunc_22();
+    virtual void vfunc_23();
+    virtual void vfunc_24();
+    virtual void vfunc_25();
+    virtual void vfunc_26();
+    virtual void vfunc_27();
+    virtual void vfunc_28();
+    virtual void vfunc_29(int);
+    virtual void vfunc_30();
+    virtual void vfunc_31(int, int, int);
+    void sub_005A5B60(int, int);
+    void sub_005D7DB0(int);
+};
+
+extern "C" int DAT_00827508;
+extern "C" int DAT_00829E88;
+extern "C" void __cdecl sub_0042CBB0(void);
+extern "C" bool __stdcall sub_005A3D20(int);
+
+class Class_005D65A0
+{
+public:
+    bool sub_005D65A0(int a1);
+    void sub_005D62E0(int);
+    char m_pad00[0x70];
+    int m_Field70; // +0x70
+    char m_pad74[0x8];
+    Field7C* m_Field7C; // +0x7C
+    Field80* m_Field80; // +0x80
+    Field84* m_Field84; // +0x84
+    char m_pad88[0x4];
+    int m_Field8C; // +0x8C
+    int m_Field90; // +0x90
+};
+
+bool Class_005D65A0::sub_005D65A0(int a1)
+{
+    int r_ebx, r_esi;
+    Field80* t5;
+
+    if (sub_005A3D20(a1)) {
+        return true;
+    }
+    m_Field7C->vfunc_29(0);
+    m_Field7C->vfunc_31(118, 13, 13);
+    m_Field84->vfunc_29(0);
+    t5 = m_Field80;
+    m_Field8C = 0;
+    m_Field90 = 0;
+    if (m_Field80) {
+        ((Object*)(int)t5)->vfunc_29(0);
+        m_Field80->vfunc_31(98, 13, 13);
+    }
+    r_esi = (int)(&m_Field70);
+    r_ebx = 3;
+    do {
+        ((Object*)*(int*)r_esi)->vfunc_29(0);
+        ((Object*)*(int*)r_esi)->vfunc_31(98, 13, 13);
+        r_esi += 4;
+        r_ebx -= 1;
+    } while (r_ebx);
+    sub_0042CBB0();
+    ((Object*)DAT_00829E88)->sub_005D7DB0(-1);
+    ((Object*)DAT_00827508)->sub_005A5B60(70, 0);
+    ((Object*)DAT_00827508)->sub_005A5B60(71, 0);
+    sub_005D62E0(0);
+    return false;
 }
 

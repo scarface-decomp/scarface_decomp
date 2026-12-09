@@ -1,13 +1,74 @@
 // ============================================================================
-// SCARFACE: THE WORLD IS YOURS — Retail PC Scarface.exe v1.00.2, fe/BusinessHUD.cpp (8 verified)
+// SCARFACE: THE WORLD IS YOURS — Retail PC Scarface.exe v1.00.2, fe/BusinessHUD.cpp (9 verified)
 // GENERATED from reports/verified_registry.json by portal/tools/registry_outputs.py. Do not edit.
-// PROGRESS: 8 of 11 functions matched (72.73%). NOT COMPLETE YET.
-// The 3 still to do are listed in their place in Original_Binary_Order_PC_1002.cpp as "// [TODO] address name (size)"
+// PROGRESS: 9 of 11 functions matched (81.82%). NOT COMPLETE YET.
+// The 2 still to do are listed in their place in Original_Binary_Order_PC_1002.cpp as "// [TODO] address name (size)"
 // lines, so you can see what is missing and where; matched ones are the C++ itself.
 // Every [VERIFIED] block compiled byte-for-byte with Microsoft (R) 32-bit C/C++ Optimizing Compiler Version 13.10.3052 for 80x86.
 // Blocks marked 'excerpt' are cut from the named source file and are built from that file;
 // every other block compiles on its own. The file as a whole is not one translation unit.
 // ============================================================================
+
+// ============================================================================
+// [VERIFIED] BusinessHUD::vfunc_45 (0x005B1DF0, 128 B)
+// By: RRutherrfordd (Founder) | Flags: /O2 /Ot /Oy /G6 /Gd /GR /EHsc /Zp4
+// ============================================================================
+// bin: pc
+// va: 0x005B1DF0
+// tool: Claude Opus 5.5
+
+// sub_005B1DF0 (PC 0x005B1DF0, 128 bytes)
+// Starter code written from the disassembly. Names and types are guesses; rename and
+// retype them as you work it out. Calls and globals already use their real addresses.
+
+struct Object
+{
+    virtual void vfunc_00(int);
+    void sub_005AAB50(int);
+};
+
+extern "C" char DAT_0075024C[];
+extern "C" char DAT_00750274[];
+extern "C" int DAT_00827514;
+extern "C" void __cdecl sub_004922D0(int, int, int, int, int);
+extern "C" bool __stdcall sub_005A44F0(int);
+
+class Class_005B1DF0
+{
+public:
+    bool sub_005B1DF0(int a1);
+    char m_pad00[0x6C];
+    int m_Field6C; // +0x6C
+    int m_Field70; // +0x70
+    char m_pad74[0xC];
+    int m_Field80; // +0x80
+};
+
+bool Class_005B1DF0::sub_005B1DF0(int a1)
+{
+    int r_ebx, t3, t5;
+
+    if (sub_005A44F0(a1)) {
+        return true;
+    }
+    r_ebx = 0;
+    ((Object*)DAT_00827514)->sub_005AAB50(0);
+    t3 = m_Field6C;
+    m_Field80 = 0;
+    if (m_Field6C) {
+        ((Object*)t3)->vfunc_00(1);
+        m_Field6C = 0;
+    }
+    t5 = m_Field70;
+    if (m_Field70 != r_ebx) {
+        ((Object*)t5)->vfunc_00(1);
+        m_Field70 = r_ebx;
+    }
+    sub_004922D0((int)DAT_00750274, r_ebx, r_ebx, r_ebx, -1);
+    *(unsigned char*)(DAT_00827514 + 356) = (unsigned char)r_ebx;
+    sub_004922D0((int)DAT_0075024C, r_ebx, r_ebx, r_ebx, -1);
+    return false;
+}
 
 // ============================================================================
 // [VERIFIED] BusinessHUD::vfunc_00 (0x005B5650, 48 B)

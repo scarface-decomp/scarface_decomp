@@ -1,8 +1,8 @@
 // ============================================================================
-// SCARFACE: THE WORLD IS YOURS — Retail PC Scarface.exe v1.00.2, engine/AirplaneObject.cpp (28 verified)
+// SCARFACE: THE WORLD IS YOURS — Retail PC Scarface.exe v1.00.2, engine/AirplaneObject.cpp (29 verified)
 // GENERATED from reports/verified_registry.json by portal/tools/registry_outputs.py. Do not edit.
-// PROGRESS: 28 of 41 functions matched (68.29%). NOT COMPLETE YET.
-// The 13 still to do are listed in their place in Original_Binary_Order_PC_1002.cpp as "// [TODO] address name (size)"
+// PROGRESS: 29 of 41 functions matched (70.73%). NOT COMPLETE YET.
+// The 12 still to do are listed in their place in Original_Binary_Order_PC_1002.cpp as "// [TODO] address name (size)"
 // lines, so you can see what is missing and where; matched ones are the C++ itself.
 // Every [VERIFIED] block compiled byte-for-byte with Microsoft (R) 32-bit C/C++ Optimizing Compiler Version 13.10.3052 for 80x86.
 // Blocks marked 'excerpt' are cut from the named source file and are built from that file;
@@ -330,6 +330,95 @@ public:
 unsigned char Class_00636640::sub_00636640()
 {
     return m_FieldE8 | m_Field98;
+}
+
+// ============================================================================
+// [VERIFIED] AirplaneObject::vfunc_08 (0x00636680, 130 B)
+// By: RRutherrfordd (Founder) | Flags: /O2 /Ot /Oy /G7 /Gd /GR /EHsc /Zp4
+// ============================================================================
+// bin: pc
+// va: 0x00636680
+// tool: Claude Opus 5.5
+
+// sub_00636680 (PC 0x00636680, 130 bytes)
+// Starter code written from the disassembly. Names and types are guesses; rename and
+// retype them as you work it out. Calls and globals already use their real addresses.
+
+struct FieldC4
+{
+    virtual void vfunc_00();
+    virtual void vfunc_01(int);
+};
+
+extern "C" void __cdecl sub_00462200(int, float, float);
+extern "C" void __cdecl sub_00462230(int, float, float);
+
+class Class_00636680
+{
+public:
+    virtual void vfunc_00();
+    virtual void vfunc_01();
+    virtual void vfunc_02();
+    virtual void vfunc_03();
+    virtual void vfunc_04();
+    virtual void vfunc_05();
+    virtual void vfunc_06();
+    virtual void vfunc_07();
+    virtual void vfunc_08();
+    virtual void vfunc_09();
+    virtual void vfunc_10();
+    virtual void vfunc_11();
+    virtual void vfunc_12();
+    virtual void vfunc_13();
+    virtual void vfunc_14();
+    virtual void vfunc_15();
+    virtual void vfunc_16();
+    virtual void vfunc_17();
+    virtual void vfunc_18();
+    virtual void vfunc_19();
+    virtual void vfunc_20();
+    virtual void vfunc_21();
+    virtual void vfunc_22();
+    virtual void vfunc_23();
+    virtual void vfunc_24();
+    virtual void vfunc_25();
+    virtual void vfunc_26();
+    virtual void vfunc_27();
+    virtual void vfunc_28();
+    virtual void vfunc_29();
+    virtual void vfunc_30();
+    virtual void vfunc_31();
+    virtual void vfunc_32();
+    virtual void vfunc_33();
+    virtual void vfunc_34();
+    virtual void vfunc_35();
+    virtual void vfunc_36();
+    virtual void vfunc_37();
+    virtual void vfunc_38();
+    virtual int vfunc_39();
+    void sub_00636680(int a1);
+    char m_pad04[0xC0];
+    FieldC4* m_FieldC4; // +0xC4
+    char m_padC8[0x21];
+    unsigned char m_FieldE9; // +0xE9
+    unsigned char m_FieldEA; // +0xEA
+};
+
+void Class_00636680::sub_00636680(int a1)
+{
+    m_FieldC4->vfunc_01(a1);
+    if (m_FieldE9 & 128) {
+        if (!(m_FieldEA & 1)) {
+            sub_00462230(vfunc_39(), 1000.0f, 0.5f);
+            m_FieldEA |= 1;
+        }
+        m_FieldE9 &= 127;
+        return;
+    }
+    if (m_FieldEA & 1) {
+        sub_00462200(vfunc_39(), 1000.0f, 0.0f);
+        m_FieldEA &= 254;
+    }
 }
 
 // ============================================================================

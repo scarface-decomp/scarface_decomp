@@ -1,8 +1,8 @@
 // ============================================================================
-// SCARFACE: THE WORLD IS YOURS — Retail PC Scarface.exe v1.00.2, core/Win32Drive.cpp (10 verified)
+// SCARFACE: THE WORLD IS YOURS — Retail PC Scarface.exe v1.00.2, core/Win32Drive.cpp (11 verified)
 // GENERATED from reports/verified_registry.json by portal/tools/registry_outputs.py. Do not edit.
-// PROGRESS: 10 of 17 functions matched (58.82%). NOT COMPLETE YET.
-// The 7 still to do are listed in their place in Original_Binary_Order_PC_1002.cpp as "// [TODO] address name (size)"
+// PROGRESS: 11 of 17 functions matched (64.71%). NOT COMPLETE YET.
+// The 6 still to do are listed in their place in Original_Binary_Order_PC_1002.cpp as "// [TODO] address name (size)"
 // lines, so you can see what is missing and where; matched ones are the C++ itself.
 // Every [VERIFIED] block compiled byte-for-byte with Microsoft (R) 32-bit C/C++ Optimizing Compiler Version 13.10.3052 for 80x86.
 // Blocks marked 'excerpt' are cut from the named source file and are built from that file;
@@ -408,5 +408,48 @@ L_52:
     return 0;
 }
 
+}
+
+// ============================================================================
+// [VERIFIED] core::Win32Drive::vfunc_20 (0x006E7B70, 137 B)
+// By: RRutherrfordd (Founder) | Flags: /O2 /Ot /Oy /G7 /Gd /GR /EHsc /Zp4
+// ============================================================================
+// bin: pc
+// va: 0x006E7B70
+// tool: Claude Opus 5.5
+
+// sub_006E7B70 (PC 0x006E7B70, 137 bytes)
+// Starter code written from the disassembly. Names and types are guesses; rename and
+// retype them as you work it out. Calls and globals already use their real addresses.
+
+extern "C" int DAT_0072F070;
+extern "C" int DAT_0072F104;
+
+class Class_006E7B70
+{
+public:
+    int sub_006E7B70(int a1, int a2, int a3, bool a4);
+    void sub_006E75D0(int, int, int);
+    int sub_006E7730(int, int, int);
+    char m_pad00[0xCC];
+    int m_FieldCC; // +0xCC
+};
+
+int Class_006E7B70::sub_006E7B70(int a1, int a2, int a3, bool a4)
+{
+    char local_140[320], local_244[260];
+    int t2, t5;
+
+    sub_006E75D0(a1, (int)(&local_244), 257);
+    if (!a4) {
+        t2 = *(int*)a3;
+        if (*(int*)a3 == -1) goto L_42;
+        ((void (__stdcall*)(int))DAT_0072F104)(t2);
+    }
+L_42:
+    *(int*)a3 = ((int (__stdcall*)(int, int))DAT_0072F070)((int)(&local_244), (int)(&local_140));
+    t5 = sub_006E7730(a2, (int)(&local_140), a3);
+    m_FieldCC = t5;
+    return !t5;
 }
 

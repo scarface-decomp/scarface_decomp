@@ -1,8 +1,8 @@
 // ============================================================================
-// SCARFACE: THE WORLD IS YOURS — Retail PC Scarface.exe v1.00.2, engine/AITask_AvoidIncomingCar.cpp (5 verified)
+// SCARFACE: THE WORLD IS YOURS — Retail PC Scarface.exe v1.00.2, engine/AITask_AvoidIncomingCar.cpp (6 verified)
 // GENERATED from reports/verified_registry.json by portal/tools/registry_outputs.py. Do not edit.
-// PROGRESS: 5 of 11 functions matched (45.45%). NOT COMPLETE YET.
-// The 6 still to do are listed in their place in Original_Binary_Order_PC_1002.cpp as "// [TODO] address name (size)"
+// PROGRESS: 6 of 11 functions matched (54.55%). NOT COMPLETE YET.
+// The 5 still to do are listed in their place in Original_Binary_Order_PC_1002.cpp as "// [TODO] address name (size)"
 // lines, so you can see what is missing and where; matched ones are the C++ itself.
 // Every [VERIFIED] block compiled byte-for-byte with Microsoft (R) 32-bit C/C++ Optimizing Compiler Version 13.10.3052 for 80x86.
 // Blocks marked 'excerpt' are cut from the named source file and are built from that file;
@@ -133,6 +133,57 @@ public:
 void AITask_AvoidIncomingCar::vfunc_01()
 {
     ((Object*)(int)this + -108)->sub_0050D6B0();
+}
+
+// ============================================================================
+// [VERIFIED] AITask_AvoidIncomingCar::vfunc_02 (0x0052EEE0, 78 B)
+// By: RRutherrfordd (Founder) | Flags: /O2 /Ot /Oy /G6 /Gd /GR /EHsc /Zp4
+// ============================================================================
+// bin: pc
+// va: 0x0052EEE0
+// tool: the portal's starter code (no AI), picked by Claude Opus 5.5
+
+// sub_0052EEE0 (PC 0x0052EEE0, 78 bytes)
+// Starter code written from the disassembly. Names and types are guesses; rename and
+// retype them as you work it out. Calls and globals already use their real addresses.
+
+struct FieldM6C
+{
+    int sub_0050D6B0();
+};
+
+struct Object
+{
+    void sub_004015D0();
+};
+
+extern "C" char DAT_007B8C70[];
+extern "C" char DAT_007B8CBC[];
+extern "C" int __cdecl sub_00443A30(int, int);
+extern "C" int __cdecl sub_007027CC(int, int, int, int, int);
+
+class Class_0052EEE0
+{
+public:
+    int sub_0052EEE0(int a1);
+};
+
+int Class_0052EEE0::sub_0052EEE0(int a1)
+{
+    int r_eax;
+
+    r_eax = *(int*)((char*)this - 0xC);
+    r_eax = sub_00443A30(r_eax, 0);
+    r_eax = sub_007027CC(r_eax, 0, (int)DAT_007B8C70, (int)DAT_007B8CBC, 0);
+    if (!r_eax) {
+        r_eax = ((FieldM6C*)(int)(((char*)this - 0x6C)))->sub_0050D6B0();
+    }
+    r_eax = *(int*)(r_eax + 16);
+    *(int*)a1 = r_eax;
+    *(int*)(a1 + 16) = 0;
+    ((Object*)a1)->sub_004015D0();
+    r_eax = a1;
+    return r_eax;
 }
 
 // ============================================================================
