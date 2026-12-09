@@ -1,8 +1,8 @@
 // ============================================================================
-// SCARFACE: THE WORLD IS YOURS — Retail PC Scarface.exe v1.00.2, pure3d/d3dContext.cpp (94 verified)
+// SCARFACE: THE WORLD IS YOURS — Retail PC Scarface.exe v1.00.2, pure3d/d3dContext.cpp (97 verified)
 // GENERATED from reports/verified_registry.json by portal/tools/registry_outputs.py. Do not edit.
-// PROGRESS: 94 of 122 functions matched (77.05%). NOT COMPLETE YET.
-// The 28 still to do are listed in their place in Original_Binary_Order_PC_1002.cpp as "// [TODO] address name (size)"
+// PROGRESS: 97 of 122 functions matched (79.51%). NOT COMPLETE YET.
+// The 25 still to do are listed in their place in Original_Binary_Order_PC_1002.cpp as "// [TODO] address name (size)"
 // lines, so you can see what is missing and where; matched ones are the C++ itself.
 // Every [VERIFIED] block compiled byte-for-byte with Microsoft (R) 32-bit C/C++ Optimizing Compiler Version 13.10.3052 for 80x86.
 // Blocks marked 'excerpt' are cut from the named source file and are built from that file;
@@ -4493,6 +4493,54 @@ int d3dContext::vfunc_124()
     return 0;
 }
 
+}
+
+// ============================================================================
+// [VERIFIED] pure3d::d3dContext::vfunc_125 (0x00658D20, 100 B)
+// By: dnb4ever | Flags: /O2 /Ot /Oy /G6 /Gd /GR /EHsc /Zp4
+// What it does: Recomputes two ratio fields from their stored totals, using zero when a divisor is not positive.
+// ============================================================================
+// bin: pc
+// va: 0x00658D20
+// what: Recomputes two ratio fields from their stored totals, using zero when a divisor is not positive.
+// how: read
+// tool: claude-haiku
+extern "C" float DAT_0072F994;
+
+class Class_00658D20
+{
+public:
+    void sub_00658D20();
+    char m_pad00[0x168];
+    float m_Field168; // +0x168
+    char m_pad16C[0x4];
+    float m_Field170; // +0x170
+    char m_pad174[0x4];
+    float m_Field178; // +0x178
+    char m_pad17C[0x10];
+    float m_Field18C; // +0x18C
+    char m_pad190[0x8];
+    float m_Field198; // +0x198
+    char m_pad19C[0x4];
+    float m_Field1A0; // +0x1A0
+    float m_Field1A4; // +0x1A4
+};
+
+void Class_00658D20::sub_00658D20()
+{
+    float t1;
+
+    if (m_Field178 > DAT_0072F994) {
+        t1 = (m_Field170 + m_Field168) / m_Field178;
+    } else {
+        t1 = DAT_0072F994;
+    }
+    m_Field18C = t1;
+    if (m_Field1A0 > DAT_0072F994) {
+        m_Field1A4 = m_Field198 / m_Field1A0;
+        return;
+    }
+    m_Field1A4 = 0.0f;
 }
 
 // ============================================================================
@@ -10140,6 +10188,38 @@ void pure3d::d3dContext::sub_00659980(int light, float a, float b, float c)
 }
 
 // ============================================================================
+// [VERIFIED] pure3d::d3dContext::vfunc_59 (0x006599D0, 106 B)
+// By: dnb4ever | Flags: /O2 /Ot /Oy /G7 /Gd /GR /EHsc /Zp4
+// What it does: Fetches the first three stored values for a slot, zeroing the outputs when the slot is eight or higher.
+// ============================================================================
+// bin: pc
+// va: 0x006599D0
+// what: Fetches the first three stored values for a slot, zeroing the outputs when the slot is eight or higher.
+// how: read
+// tool: glm
+class Class_006599D0
+{
+public:
+    void sub_006599D0(int a1, int* a2, int* a3, int* a4);
+    char m_pad00[0x154];
+    int m_Field154; // +0x154
+};
+
+void Class_006599D0::sub_006599D0(int a1, int* a2, int* a3, int* a4)
+{
+    if (a1 < 8) {
+        int t1 = ((a1 << 5) - a1) << 2;
+        *a2 = *(int*)(m_Field154 + t1 + 92);
+        *a3 = *(int*)(m_Field154 + t1 + 96);
+        *a4 = *(int*)(m_Field154 + t1 + 100);
+    } else {
+        *a4 = 0;
+        *a3 = 0;
+        *a2 = 0;
+    }
+}
+
+// ============================================================================
 // [VERIFIED] pure3d::d3dContext::vfunc_60 (0x00659A40, 78 B)
 // By: RRutherrfordd (Founder) | Flags: /O2 /Ot /Oy /G7 /Gd /GR /EHsc /Zp4
 // What it does: pure3d::d3dContext slot 60: for light n (0 to 7) stores three floats in the block +0x154, then slot 131 with (n, 0) (label: set context light cone).
@@ -10487,6 +10567,40 @@ void pure3d::d3dContext::sub_00659A40(int light, float a, float b, float c)
         m_Field154->m_Field04[light].m_Field6C = c;
         vfunc_131(light, 0);
     }
+}
+
+// ============================================================================
+// [VERIFIED] pure3d::d3dContext::vfunc_61 (0x00659A90, 106 B)
+// By: dnb4ever | Flags: /O2 /Ot /Oy /G7 /Gd /GR /EHsc /Zp4
+// What it does: Fetches the later set of three stored values for a slot, zeroing the outputs when the slot is eight or higher.
+// ============================================================================
+// bin: pc
+// va: 0x00659A90
+// what: Fetches the later set of three stored values for a slot, zeroing the outputs when the slot is eight or higher.
+// how: read
+// tool: claude-haiku
+class Class_00659A90
+{
+public:
+    void sub_00659A90(int a1, int a2, int a3, int a4);
+    char m_pad00[0x154];
+    int m_Field154; // +0x154
+};
+
+void Class_00659A90::sub_00659A90(int a1, int a2, int a3, int a4)
+{
+    int t1;
+
+    if (a1 < 8) {
+        t1 = ((a1 << 5) - a1) << 2;
+        *(int*)a2 = *(int*)(m_Field154 + t1 + 104);
+        *(int*)a3 = *(int*)(m_Field154 + t1 + 108);
+        *(int*)a4 = *(int*)(m_Field154 + t1 + 112);
+        return;
+    }
+    *(int*)a4 = 0;
+    *(int*)a3 = 0;
+    *(int*)a2 = 0;
 }
 
 // ============================================================================

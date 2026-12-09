@@ -1,8 +1,8 @@
 // ============================================================================
-// SCARFACE: THE WORLD IS YOURS — Retail PC Scarface.exe v1.00.2, engine/CharacterObject.cpp (23 verified)
+// SCARFACE: THE WORLD IS YOURS — Retail PC Scarface.exe v1.00.2, engine/CharacterObject.cpp (25 verified)
 // GENERATED from reports/verified_registry.json by portal/tools/registry_outputs.py. Do not edit.
-// PROGRESS: 23 of 35 functions matched (65.71%). NOT COMPLETE YET.
-// The 12 still to do are listed in their place in Original_Binary_Order_PC_1002.cpp as "// [TODO] address name (size)"
+// PROGRESS: 25 of 35 functions matched (71.43%). NOT COMPLETE YET.
+// The 10 still to do are listed in their place in Original_Binary_Order_PC_1002.cpp as "// [TODO] address name (size)"
 // lines, so you can see what is missing and where; matched ones are the C++ itself.
 // Every [VERIFIED] block compiled byte-for-byte with Microsoft (R) 32-bit C/C++ Optimizing Compiler Version 13.10.3052 for 80x86.
 // Blocks marked 'excerpt' are cut from the named source file and are built from that file;
@@ -1394,6 +1394,39 @@ void CharacterObject::vfunc_30(int a1)
 }
 
 // ============================================================================
+// [VERIFIED] CharacterObject::vfunc_35 (0x00575A60, 36 B)
+// By: dnb4ever | Flags: /O2 /Ot /Oy /G6 /Gd /GR /EHsc /Zp4
+// What it does: Copies the vector stored under a fixed id into the given output and returns that output.
+// ============================================================================
+// bin: pc
+// va: 0x00575A60
+// what: Copies the vector stored under a fixed id into the given output and returns that output.
+// how: read
+// tool: x86-msvc71-q27-auto-r001 (fine-tuned local model)
+// verify: python portal/verify.py reports/to_submit/pc_00575A60.cpp --va 0x00575A60 --bin pc --match 'sub_00575A60'
+// origin-what: Copies the three-number vector 0x162600 gives for the given id (by value) into the object it is given and returns that object.
+// origin-how: twin
+// unit: byte twin of xb 0x001669F0 (xb_001669F0): its verified C++ with the addresses renamed (portal/scripts/port_twins.py)
+// origin-tool: Claude Fable 5.2 (from the bytes, by its verified twin) (the xb match), carried over by port_twins.py
+
+struct Vector_00575A60
+{
+    float x;
+    float y;
+    float z;
+};
+
+extern "C" Vector_00575A60* __stdcall sub_00572480(int id);
+
+// Returns the vector with the given id copied into the one given.
+extern "C" Vector_00575A60* __stdcall sub_00575A60(Vector_00575A60* out)
+{
+    Vector_00575A60* in = sub_00572480(0xd);
+    *out = *in;
+    return out;
+}
+
+// ============================================================================
 // [VERIFIED] CharacterObject::vfunc_37 (0x00575A90, 63 B)
 // By: RRutherrfordd (Founder) | Flags: /O2 /Ot /Oy /G6 /Gd /GR /EHsc /Zp4
 // What it does: CharacterObject: false for the object in 0x48A9D8 or when slot 54 says yes for it or for the object 0x166CE0 gives; otherwise true.
@@ -1482,6 +1515,93 @@ bool CharacterObject::vfunc_37()
         return false;
     }
     return true;
+}
+
+// ============================================================================
+// [VERIFIED] CharacterObject::vfunc_38 (0x00575AD0, 141 B)
+// By: dnb4ever | Flags: /O2 /Ot /Oy /G6 /Gd /GR /EHsc /Zp4
+// What it does: Probably applies a timed update: above a threshold it runs a follow-up, otherwise refreshes the linked resource.
+// ============================================================================
+// bin: pc
+// va: 0x00575AD0
+// what: Probably applies a timed update: above a threshold it runs a follow-up, otherwise refreshes the linked resource.
+// how: read
+// tool: claude-haiku
+extern "C" float DAT_0072F994;
+extern "C" void* __cdecl sub_00443A00(int);
+
+class Res {
+public:
+    void sub_00444DE0();
+};
+
+class Sub {
+public:
+    virtual int v0(); virtual int v1(); virtual int v2(); virtual int v3(); virtual int v4();
+    virtual int v5(); virtual int v6(); virtual int v7(); virtual int v8(); virtual int v9();
+    virtual int v10(); virtual int v11(); virtual int v12(); virtual int v13(); virtual int v14();
+    virtual int v15(); virtual int v16(); virtual int v17(); virtual int v18(); virtual int v19();
+    virtual int v20(); virtual int v21(); virtual int v22(); virtual int v23(); virtual int v24();
+    virtual int v25(); virtual int v26(); virtual int v27(); virtual int v28(); virtual int v29();
+    virtual int v30(); virtual int v31(); virtual int v32(); virtual int v33(); virtual int v34();
+    virtual int v35(); virtual int v36(); virtual int v37(); virtual int v38(); virtual int v39();
+    virtual int v40(); virtual int v41(); virtual int v42(); virtual int v43(); virtual int v44();
+    virtual int v45(); virtual int v46(); virtual int v47(); virtual int v48(); virtual int v49();
+    virtual int v50(); virtual int v51(); virtual int v52(); virtual int v53(); virtual int v54();
+    virtual int v55(); virtual int v56(); virtual int v57(); virtual int v58(); virtual int v59();
+    virtual int v60(); virtual int v61(); virtual int v62(); virtual int v63(); virtual int v64();
+    virtual int v65(); virtual int v66(); virtual int v67(); virtual int v68(); virtual int v69();
+    virtual int v70(); virtual int v71(); virtual int v72(); virtual int v73(); virtual int v74();
+    virtual int v75(); virtual int v76(); virtual int v77();
+    virtual bool v78();
+    Res* sub_0060E630();
+};
+
+class Inner {
+public:
+    Sub* sub_0058BA40();
+};
+
+class Class_00575AD0 {
+public:
+    void sub_00575AD0(float arg0);
+    virtual int v0(); virtual int v1(); virtual int v2(); virtual int v3(); virtual int v4();
+    virtual int v5(); virtual int v6(); virtual int v7(); virtual int v8(); virtual int v9();
+    virtual int v10(); virtual int v11(); virtual int v12(); virtual int v13(); virtual int v14();
+    virtual int v15(); virtual int v16(); virtual int v17(); virtual int v18(); virtual int v19();
+    virtual int v20(); virtual int v21(); virtual int v22(); virtual int v23(); virtual int v24();
+    virtual int v25(); virtual int v26(); virtual int v27(); virtual int v28(); virtual int v29();
+    virtual int v30(); virtual int v31(); virtual int v32(); virtual int v33(); virtual int v34();
+    virtual int v35(); virtual int v36(); virtual int v37(); virtual int v38(); virtual int v39();
+    virtual int v40(); virtual int v41(); virtual int v42(); virtual int v43(); virtual int v44();
+    virtual int v45(); virtual int v46(); virtual int v47(); virtual int v48();
+    virtual void v49(float arg0, int arg1, int arg2);
+    virtual bool v50();
+    char pad_04[0x2A8]; /* off 0x4 */
+    Inner unk2AC;       /* off 0x2AC */
+    char pad_2AD[0xCB]; /* off 0x2AD */
+    int unk378;         /* off 0x378 */
+};
+
+void Class_00575AD0::sub_00575AD0(float arg0) {
+    if (arg0 > DAT_0072F994) {
+        if (v50()) return;
+        v49(arg0, 1, 0);
+        return;
+    }
+    Res* res = (Res*)sub_00443A00(unk378);
+    if (!res) {
+        Inner* ptr = &unk2AC;
+        Sub* sub = ptr->sub_0058BA40();
+        if (sub && sub->v78()) {
+            res = sub->sub_0060E630();
+        }
+    }
+    if (res) {
+        res->sub_00444DE0();
+    } else {
+        ((Res*)this)->sub_00444DE0();
+    }
 }
 
 // ============================================================================

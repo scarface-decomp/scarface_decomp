@@ -1,8 +1,8 @@
 // ============================================================================
-// SCARFACE: THE WORLD IS YOURS — Retail PC Scarface.exe v1.00.2, pure3d/ImageFont.cpp (3 verified)
+// SCARFACE: THE WORLD IS YOURS — Retail PC Scarface.exe v1.00.2, pure3d/ImageFont.cpp (5 verified)
 // GENERATED from reports/verified_registry.json by portal/tools/registry_outputs.py. Do not edit.
-// PROGRESS: 3 of 9 functions matched (33.33%). NOT COMPLETE YET.
-// The 6 still to do are listed in their place in Original_Binary_Order_PC_1002.cpp as "// [TODO] address name (size)"
+// PROGRESS: 5 of 9 functions matched (55.56%). NOT COMPLETE YET.
+// The 4 still to do are listed in their place in Original_Binary_Order_PC_1002.cpp as "// [TODO] address name (size)"
 // lines, so you can see what is missing and where; matched ones are the C++ itself.
 // Every [VERIFIED] block compiled byte-for-byte with Microsoft (R) 32-bit C/C++ Optimizing Compiler Version 13.10.3052 for 80x86.
 // Blocks marked 'excerpt' are cut from the named source file and are built from that file;
@@ -140,5 +140,101 @@ int ImageFont::vfunc_16(int a1)
     return a1;
 }
 
+}
+
+// ============================================================================
+// [VERIFIED] pure3d::ImageFont::vfunc_11 (0x00699490, 56 B)
+// By: dnb4ever | Flags: /O2 /Ot /Oy /G6 /Gd /GR /EHsc /Zp4
+// What it does: Computes a text extent from a base value and a per-line step, adding one step for each newline in the string.
+// ============================================================================
+// bin: pc
+// va: 0x00699490
+// what: Computes a text extent from a base value and a per-line step, adding one step for each newline in the string.
+// how: read
+// tool: claude-haiku
+class Class_00699490
+{
+public:
+    int sub_00699490(const unsigned short *s);
+    char m_pad00[0x14];
+    int m_Field14;   // +0x14
+    char m_pad18[0x4];
+    int m_Field1C;   // +0x1C
+};
+
+int Class_00699490::sub_00699490(const unsigned short *s)
+{
+    int r;
+    int k;
+
+    if (!s) {
+        return 0;
+    }
+    r = m_Field14;
+    k = m_Field1C + r;
+    while (*s) {
+        if (*s == 10) {
+            r += k;
+        }
+        s++;
+    }
+    return r;
+}
+
+// ============================================================================
+// [VERIFIED] pure3d::ImageFont::vfunc_03 (0x00699C10, 76 B)
+// By: dnb4ever | Flags: /O2 /Ot /Oy /G6 /Gd /GR /EHsc /Zp4
+// What it does: Resets the sound sequence action by releasing its child and buffer, and frees it when flagged.
+// ============================================================================
+// bin: pc
+// va: 0x00699C10
+// what: Resets the sound sequence action by releasing its child and buffer, and frees it when flagged.
+// how: read
+// tool: gemini-4 (high effort)
+// verify: python portal/verify.py x --match 'vfunc_01@RadSoundSeqAction@'
+extern "C" char DAT_0076B0DC[];
+extern "C" void __cdecl OperatorDelete(void* p);
+extern "C" void __cdecl sub_006E9810(void* p);
+
+struct Child_00699C10
+{
+    virtual void vfunc_00();
+    virtual void vfunc_01();
+};
+
+class RadSoundSeqAction
+{
+public:
+    virtual void vfunc_00();
+    virtual RadSoundSeqAction* vfunc_01(unsigned int flags);
+    void sub_0043D6E0();
+    char m_pad04[0x20];
+    Child_00699C10* m_Field24; // +0x24
+    char m_pad28[0x8];
+    void* m_Field30; // +0x30
+};
+
+struct Unk_00699C10
+{
+    void* volatile vtable; /* off 0x0 */
+    char pad_04[0x20]; /* off 0x4 */
+    Child_00699C10* volatile field_24; /* off 0x24 */
+};
+
+RadSoundSeqAction* RadSoundSeqAction::vfunc_01(unsigned int flags)
+{
+    Unk_00699C10* self = (Unk_00699C10*)this;
+    self->vtable = DAT_0076B0DC;
+    Child_00699C10* ptr = self->field_24;
+    if (ptr) {
+        ptr->vfunc_01();
+        m_Field24 = 0;
+    }
+    if (m_Field30)
+        OperatorDelete((int*)m_Field30 - 1);
+    sub_0043D6E0();
+    if (flags & 1)
+        sub_006E9810(this);
+    return this;
 }
 

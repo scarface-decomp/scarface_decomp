@@ -1,9 +1,7 @@
 // ============================================================================
-// SCARFACE: THE WORLD IS YOURS — Retail PC Scarface.exe v1.00.2, engine/Mod_RequestVocal.cpp (2 verified)
+// SCARFACE: THE WORLD IS YOURS — Retail PC Scarface.exe v1.00.2, engine/Mod_RequestVocal.cpp (3 verified)
 // GENERATED from reports/verified_registry.json by portal/tools/registry_outputs.py. Do not edit.
-// PROGRESS: 2 of 3 functions matched (66.67%). NOT COMPLETE YET.
-// The 1 still to do are listed in their place in Original_Binary_Order_PC_1002.cpp as "// [TODO] address name (size)"
-// lines, so you can see what is missing and where; matched ones are the C++ itself.
+// PROGRESS: COMPLETE. All 3 functions are matched.
 // Every [VERIFIED] block compiled byte-for-byte with Microsoft (R) 32-bit C/C++ Optimizing Compiler Version 13.10.3052 for 80x86.
 // Blocks marked 'excerpt' are cut from the named source file and are built from that file;
 // every other block compiles on its own. The file as a whole is not one translation unit.
@@ -64,5 +62,42 @@ extern "C" void __fastcall sub_00543F10(char* value, int unused, int unused2, in
         *(unsigned char*)((char*)(int)value + 0x10) = 1;
     }
     return;
+}
+
+// ============================================================================
+// [VERIFIED] AICommandMods::Mod_RequestVocal::vfunc_02 (0x00543F40, 55 B)
+// By: dnb4ever | Flags: /O2 /Ot /Oy /G7 /Gd /GR /EHsc /Zp4
+// What it does: Fires a one-time action for this object once the given value reaches its threshold, then returns true.
+// ============================================================================
+// bin: pc
+// va: 0x00543F40
+// what: Fires a one-time action for this object once the given value reaches its threshold, then returns true.
+// how: read
+// tool: claude-haiku
+struct Obj_0053FE00
+{
+    float sub_0053FE00();
+};
+
+class Class_00543F40
+{
+public:
+    bool sub_00543F40(int a1, int a2);
+    void sub_00543C00(int a);
+    char m_pad00[0xC];
+    float m_Field0C;
+    bool m_Field10;
+};
+
+bool Class_00543F40::sub_00543F40(int a1, int a2)
+{
+    if (!m_Field10) {
+        float f = ((Obj_0053FE00*)a1)->sub_0053FE00();
+        if (f >= m_Field0C) {
+            sub_00543C00(a2);
+            m_Field10 = true;
+        }
+    }
+    return true;
 }
 

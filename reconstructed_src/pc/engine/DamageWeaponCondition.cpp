@@ -1,9 +1,7 @@
 // ============================================================================
-// SCARFACE: THE WORLD IS YOURS — Retail PC Scarface.exe v1.00.2, engine/DamageWeaponCondition.cpp (2 verified)
+// SCARFACE: THE WORLD IS YOURS — Retail PC Scarface.exe v1.00.2, engine/DamageWeaponCondition.cpp (3 verified)
 // GENERATED from reports/verified_registry.json by portal/tools/registry_outputs.py. Do not edit.
-// PROGRESS: 2 of 3 functions matched (66.67%). NOT COMPLETE YET.
-// The 1 still to do are listed in their place in Original_Binary_Order_PC_1002.cpp as "// [TODO] address name (size)"
-// lines, so you can see what is missing and where; matched ones are the C++ itself.
+// PROGRESS: COMPLETE. All 3 functions are matched.
 // Every [VERIFIED] block compiled byte-for-byte with Microsoft (R) 32-bit C/C++ Optimizing Compiler Version 13.10.3052 for 80x86.
 // Blocks marked 'excerpt' are cut from the named source file and are built from that file;
 // every other block compiles on its own. The file as a whole is not one translation unit.
@@ -77,5 +75,50 @@ DamageWeaponCondition* DamageWeaponCondition::vfunc_03(int a1)
         sub_006E9810((int)this);
     }
     return this;
+}
+
+// ============================================================================
+// [VERIFIED] DamageWeaponCondition::vfunc_15 (0x005937D0, 53 B)
+// By: dnb4ever | Flags: /O2 /Ot /Oy /G6 /Gd /GR /EHsc /Zp4
+// ============================================================================
+// Same machine code as DirectionalGetHitCondition::vfunc_15 (PC 0x0040FF80), which was matched first;
+// its addresses and names were swapped for this function's.
+// bin: pc
+// va: 0x005937D0
+// what: Finds an object by its key and passes this object's stored value to it, returning whether that worked.
+// how: read
+// tool: x86-msvc71-q27-auto-r001 (fine-tuned local model)
+// Same machine code as sub_000E8370 (0x000E8370), which was matched first;
+// its addresses and names were swapped for this function's.
+// origin-what: Looks up the object's key and, when found, hands the object's value to it, returning whether that worked.
+// origin-tool: Claude Opus 5.5 (transplanted from xb:0x00159200, nearest by portal/tools/similar.py)
+// sub_005937D0 (0x005937D0, 53 bytes)
+
+struct Object
+{
+    bool sub_005718C0(int);
+};
+
+extern "C" int __cdecl sub_00443A00(int);
+
+class Class_005937D0
+{
+public:
+    bool sub_005937D0(int a1, int a2);
+    char m_pad00[0x10];
+    int m_Field10; // +0x10
+};
+
+// Looks the key up and gives the value to the found object; false when there is no key or no object.
+bool Class_005937D0::sub_005937D0(int a1, int a2)
+{
+    bool result = false;
+    if (a1) {
+        int found = sub_00443A00(*(int*)(a1 + 28));
+        if (found) {
+            result = ((Object*)found)->sub_005718C0(m_Field10);
+        }
+    }
+    return result;
 }
 

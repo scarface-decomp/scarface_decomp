@@ -1,8 +1,8 @@
 // ============================================================================
-// SCARFACE: THE WORLD IS YOURS — Retail PC Scarface.exe v1.00.2, engine/Cmd_PlayAnimation.cpp (3 verified)
+// SCARFACE: THE WORLD IS YOURS — Retail PC Scarface.exe v1.00.2, engine/Cmd_PlayAnimation.cpp (4 verified)
 // GENERATED from reports/verified_registry.json by portal/tools/registry_outputs.py. Do not edit.
-// PROGRESS: 3 of 5 functions matched (60.00%). NOT COMPLETE YET.
-// The 2 still to do are listed in their place in Original_Binary_Order_PC_1002.cpp as "// [TODO] address name (size)"
+// PROGRESS: 4 of 5 functions matched (80.00%). NOT COMPLETE YET.
+// The 1 still to do are listed in their place in Original_Binary_Order_PC_1002.cpp as "// [TODO] address name (size)"
 // lines, so you can see what is missing and where; matched ones are the C++ itself.
 // Every [VERIFIED] block compiled byte-for-byte with Microsoft (R) 32-bit C/C++ Optimizing Compiler Version 13.10.3052 for 80x86.
 // Blocks marked 'excerpt' are cut from the named source file and are built from that file;
@@ -81,6 +81,48 @@ int Cmd_PlayAnimation::vfunc_04(int a1, int a2)
     return !m_Field16;
 }
 
+}
+
+// ============================================================================
+// [VERIFIED] AICommands::Cmd_PlayAnimation::vfunc_06 (0x0053C660, 104 B)
+// By: dnb4ever | Flags: /O2 /Ot /Oy /G6 /Gd /GR /EHsc /Zp4
+// What it does: Plays the animation identified by the stored id on the given character and stores its result.
+// ============================================================================
+// bin: pc
+// va: 0x0053C660
+// what: Plays the animation identified by the stored id on the given character and stores its result.
+// how: read
+// tool: claude-haiku
+// verify: python portal/verify.py reports/to_submit/pc_0053C660.cpp --va 0x0053C660 --bin pc --match 'sub_0053C660'
+
+class CharacterObject
+{
+public:
+    int PlayAnimation(int, int, int);
+};
+
+class Class_006ECD80
+{
+public:
+    Class_006ECD80(int a1);
+    ~Class_006ECD80();
+    int m_Field00;
+};
+
+class Class_0053C660
+{
+public:
+    void sub_0053C660(int a1, CharacterObject* a2, int a3);
+    char m_pad00[0x8];
+    int m_Field08;
+    int m_Field0C;
+    int m_Field10;
+};
+
+void Class_0053C660::sub_0053C660(int a1, CharacterObject* a2, int a3)
+{
+    Class_006ECD80 slot(m_Field08);
+    m_Field10 = a2->PlayAnimation((int)&slot, m_Field0C, 0);
 }
 
 // ============================================================================

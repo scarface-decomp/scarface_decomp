@@ -1,8 +1,8 @@
 // ============================================================================
-// SCARFACE: THE WORLD IS YOURS — Retail PC Scarface.exe v1.00.2, fe/PauseMenuPageMain.cpp (5 verified)
+// SCARFACE: THE WORLD IS YOURS — Retail PC Scarface.exe v1.00.2, fe/PauseMenuPageMain.cpp (6 verified)
 // GENERATED from reports/verified_registry.json by portal/tools/registry_outputs.py. Do not edit.
-// PROGRESS: 5 of 7 functions matched (71.43%). NOT COMPLETE YET.
-// The 2 still to do are listed in their place in Original_Binary_Order_PC_1002.cpp as "// [TODO] address name (size)"
+// PROGRESS: 6 of 7 functions matched (85.71%). NOT COMPLETE YET.
+// The 1 still to do are listed in their place in Original_Binary_Order_PC_1002.cpp as "// [TODO] address name (size)"
 // lines, so you can see what is missing and where; matched ones are the C++ itself.
 // Every [VERIFIED] block compiled byte-for-byte with Microsoft (R) 32-bit C/C++ Optimizing Compiler Version 13.10.3052 for 80x86.
 // Blocks marked 'excerpt' are cut from the named source file and are built from that file;
@@ -30,6 +30,40 @@ public:
 void* PauseMenuPageMain::vfunc_00()
 {
     return DAT_0082AA9C;
+}
+
+// ============================================================================
+// [VERIFIED] PauseMenuPageMain::vfunc_29 (0x005E3D40, 55 B)
+// By: dnb4ever | Flags: /O2 /Ot /Oy /G6 /Gd /GR /EHsc /Zp4
+// What it does: Runs setup, then fills six consecutive slots with looked-up objects and returns six.
+// ============================================================================
+// bin: pc
+// va: 0x005E3D40
+// what: Runs setup, then fills six consecutive slots with looked-up objects and returns six.
+// how: read
+// tool: x86-msvc71-q27-auto-r001 (fine-tuned local model)
+extern "C" char DAT_00758B60[];
+extern "C" int __cdecl sub_00438F20(int);
+extern "C" int __cdecl sub_004C0D70(int, int);
+extern "C" void __cdecl sub_005E1BC0(void);
+
+class Class_005E3D40
+{
+public:
+    int sub_005E3D40();
+};
+
+int Class_005E3D40::sub_005E3D40()
+{
+    sub_005E1BC0();
+    int r = 0;
+    int* p = (int*)((char*)this + 0x80);
+    do {
+        *p = sub_00438F20(sub_004C0D70((int)DAT_00758B60, r + 1));
+        r = r + 1;
+        p++;
+    } while (r < 6);
+    return r;
 }
 
 // ============================================================================

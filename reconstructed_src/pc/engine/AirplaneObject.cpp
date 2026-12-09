@@ -1,8 +1,8 @@
 // ============================================================================
-// SCARFACE: THE WORLD IS YOURS — Retail PC Scarface.exe v1.00.2, engine/AirplaneObject.cpp (23 verified)
+// SCARFACE: THE WORLD IS YOURS — Retail PC Scarface.exe v1.00.2, engine/AirplaneObject.cpp (28 verified)
 // GENERATED from reports/verified_registry.json by portal/tools/registry_outputs.py. Do not edit.
-// PROGRESS: 23 of 41 functions matched (56.10%). NOT COMPLETE YET.
-// The 18 still to do are listed in their place in Original_Binary_Order_PC_1002.cpp as "// [TODO] address name (size)"
+// PROGRESS: 28 of 41 functions matched (68.29%). NOT COMPLETE YET.
+// The 13 still to do are listed in their place in Original_Binary_Order_PC_1002.cpp as "// [TODO] address name (size)"
 // lines, so you can see what is missing and where; matched ones are the C++ itself.
 // Every [VERIFIED] block compiled byte-for-byte with Microsoft (R) 32-bit C/C++ Optimizing Compiler Version 13.10.3052 for 80x86.
 // Blocks marked 'excerpt' are cut from the named source file and are built from that file;
@@ -643,6 +643,216 @@ int Class_00637500::sub_00637500()
 }
 
 // ============================================================================
+// [VERIFIED] AirplaneObject::vfunc_49 (0x00637730, 136 B)
+// By: dnb4ever | Flags: /O2 /Ot /Oy /G7 /Gd /GR /EHsc /Zp4
+// What it does: Updates this object, then pushes the update to each of six linked entries that have not already finished.
+// ============================================================================
+// bin: pc
+// va: 0x00637730
+// what: Updates this object, then pushes the update to each of six linked entries that have not already finished.
+// how: read
+// tool: claude-haiku
+extern "C" void* __cdecl sub_00443A00(int);
+
+class Sub {
+public:
+    virtual int v0(); virtual int v1(); virtual int v2(); virtual int v3(); virtual int v4();
+    virtual int v5(); virtual int v6(); virtual int v7(); virtual int v8(); virtual int v9();
+    virtual int v10(); virtual int v11(); virtual int v12(); virtual int v13(); virtual int v14();
+    virtual int v15(); virtual int v16(); virtual int v17(); virtual int v18(); virtual int v19();
+    virtual int v20(); virtual int v21(); virtual int v22(); virtual int v23(); virtual int v24();
+    virtual int v25(); virtual int v26(); virtual int v27(); virtual int v28(); virtual int v29();
+    virtual int v30(); virtual int v31(); virtual int v32(); virtual int v33(); virtual int v34();
+    virtual int v35(); virtual int v36(); virtual int v37(); virtual int v38(); virtual int v39();
+    virtual int v40(); virtual int v41(); virtual int v42(); virtual int v43(); virtual int v44();
+    virtual int v45(); virtual int v46(); virtual int v47(); virtual int v48();
+    virtual void v49(int a, int b, int c);
+    virtual bool v50();
+};
+
+class Item {
+public:
+    char pad[0x624];
+    Sub* arr[6];
+};
+
+class Obj {
+public:
+    void sub_00637730(int p, int b, bool c);
+    void sub_00442E70(int a, int b, int c);
+    virtual int v0(); virtual int v1(); virtual int v2(); virtual int v3(); virtual int v4();
+    virtual int v5(); virtual int v6(); virtual int v7(); virtual int v8(); virtual int v9();
+    virtual int v10(); virtual int v11(); virtual int v12(); virtual int v13(); virtual int v14();
+    virtual int v15(); virtual int v16(); virtual int v17(); virtual int v18(); virtual int v19();
+    virtual int v20(); virtual int v21(); virtual int v22(); virtual int v23(); virtual int v24();
+    virtual int v25(); virtual int v26(); virtual int v27(); virtual int v28(); virtual int v29();
+    virtual int v30(); virtual int v31(); virtual int v32(); virtual int v33(); virtual int v34();
+    virtual int v35(); virtual int v36(); virtual int v37(); virtual int v38(); virtual int v39();
+    virtual int v40(); virtual int v41(); virtual int v42(); virtual int v43(); virtual int v44();
+    virtual int v45(); virtual int v46(); virtual int v47(); virtual int v48(); virtual int v49();
+    virtual int v50();
+    virtual void v51(int b);
+    char pad0[0xA8];
+    int m_Field_AC;
+    char pad1[0x14];
+    Item* m_Field_C4;
+};
+
+void Obj::sub_00637730(int p, int b, bool c) {
+    sub_00442E70(p, 0, 1);
+    v51(b);
+    if (!c && m_Field_AC != 0) {
+        Item* it = m_Field_C4;
+        if (it) {
+            for (int k = 0; k < 6; k++) {
+                Sub* s = (Sub*)sub_00443A00((int)it->arr[k]);
+                if (s) {
+                    if (!s->v50()) {
+                        s->v49(p, b, 1);
+                    }
+                }
+            }
+        }
+    }
+}
+
+// ============================================================================
+// [VERIFIED] AirplaneObject::vfunc_55 (0x006377C0, 51 B)
+// By: dnb4ever | Flags: /O2 /Ot /Oy /G7 /Gd /GR /EHsc /Zp4
+// What it does: Passes a value from the argument's record to the attached handler when one is present.
+// ============================================================================
+// bin: pc
+// va: 0x006377C0
+// what: Passes a value from the argument's record to the attached handler when one is present.
+// how: read
+// tool: x86-msvc71-q27-auto-r001 (fine-tuned local model)
+// verify: python portal/verify.py reports/to_submit/pc_006377C0.cpp --va 0x006377C0 --bin pc --match 'sub_006377C0' --flags '/O2 /Ot /Oy /G7 /Gd /GR /EHsc /Zp4'
+// unit: same source as xb 0x00217A90 (sub_00217A90): its verified C++ with the addresses renamed (portal/scripts/port_twins.py)
+// origin-tool: the portal's starter code (no AI) (the xb match), carried over by port_twins.py
+
+struct Unk_006377C0_2 {
+    int unk00; /* off 0x0 */
+};
+
+struct Unk_006377C0 {
+    char pad_00[0x24];     /* off 0x0 */
+    Unk_006377C0_2 *unk24; /* off 0x24 */
+};
+
+struct Unk_006377C0_3 {
+    void sub_004D3EB0(int arg0);
+};
+
+struct Unk_006377C0_4 {
+    char pad_00[0x48];    /* off 0x0 */
+    Unk_006377C0_3 unk48; /* off 0x48 */
+};
+
+class Class_006377C0 {
+  public:
+    void sub_006377C0(int arg0);
+    char m_pad00[0xAC];        /* off 0x0 */
+    int m_FieldAC;             /* off 0xac */
+    char m_padB0[0x14];        /* off 0xb0 */
+    Unk_006377C0_4 *m_FieldC4; /* off 0xc4 */
+};
+
+void Class_006377C0::sub_006377C0(int arg0) {
+    int value = ((Unk_006377C0 *)arg0)->unk24->unk00;
+
+    if (m_FieldAC && m_FieldC4) {
+        m_FieldC4->unk48.sub_004D3EB0(value);
+    } else {
+        ((Unk_006377C0_3 *)0)->sub_004D3EB0(value);
+    }
+}
+
+// ============================================================================
+// [VERIFIED] AirplaneObject::vfunc_56 (0x00637800, 51 B)
+// By: dnb4ever | Flags: /O2 /Ot /Oy /G7 /Gd /GR /EHsc /Zp4
+// What it does: Passes a value from the argument's record to the attached handler when one is present.
+// ============================================================================
+// bin: pc
+// va: 0x00637800
+// what: Passes a value from the argument's record to the attached handler when one is present.
+// how: read
+// tool: x86-msvc71-q27-auto-r001 (fine-tuned local model)
+// verify: python portal/verify.py reports/to_submit/pc_00637800.cpp --va 0x00637800 --bin pc --match 'sub_00637800' --flags '/O2 /Ot /Oy /G7 /Gd /GR /EHsc /Zp4'
+// unit: same source as xb 0x002184A0 (sub_002184A0): its verified C++ with the addresses renamed (portal/scripts/port_twins.py)
+// origin-tool: the portal's starter code (no AI) (the xb match), carried over by port_twins.py
+
+struct Unk_00637800_2 {
+    int unk00; /* off 0x0 */
+};
+
+struct Unk_00637800 {
+    char pad_00[0x24];     /* off 0x0 */
+    Unk_00637800_2 *unk24; /* off 0x24 */
+};
+
+struct Unk_00637800_3 {
+    void sub_004D2CE0(int arg0);
+};
+
+struct Unk_00637800_4 {
+    char pad_00[0x48];    /* off 0x0 */
+    Unk_00637800_3 unk48; /* off 0x48 */
+};
+
+class Class_00637800 {
+  public:
+    void sub_00637800(int arg0);
+    char m_pad00[0xAC];        /* off 0x0 */
+    int m_FieldAC;             /* off 0xac */
+    char m_padB0[0x14];        /* off 0xb0 */
+    Unk_00637800_4 *m_FieldC4; /* off 0xc4 */
+};
+
+void Class_00637800::sub_00637800(int arg0) {
+    int value = ((Unk_00637800 *)arg0)->unk24->unk00;
+
+    if (m_FieldAC && m_FieldC4) {
+        m_FieldC4->unk48.sub_004D2CE0(value);
+    } else {
+        ((Unk_00637800_3 *)0)->sub_004D2CE0(value);
+    }
+}
+
+// ============================================================================
+// [VERIFIED] AirplaneObject::vfunc_05 (0x00637840, 57 B)
+// By: dnb4ever | Flags: /O2 /Ot /Oy /G7 /Gd /GR /EHsc /Zp4
+// What it does: Initializes the base, then passes one flag bit to the attached sub-object when active.
+// ============================================================================
+// bin: pc
+// va: 0x00637840
+// what: Initializes the base, then passes one flag bit to the attached sub-object when active.
+// how: read
+// tool: x86-msvc71-q27-auto-r001 (fine-tuned local model)
+extern "C" void __stdcall sub_00442CA0(int);
+
+struct FieldC4 {
+    void sub_00636DB0(unsigned char);
+};
+
+class Class_00637840 {
+  public:
+    void sub_00637840(int arg0);
+    char m_pad00[0xA5];      /* off 0x00 */
+    unsigned char m_FieldA5; /* off 0xA5 */
+    char m_padA6[0x6];       /* off 0xA6 */
+    int m_FieldAC;           /* off 0xAC */
+    char m_padB0[0x14];      /* off 0xB0 */
+    FieldC4 *m_FieldC4;      /* off 0xC4 */
+};
+
+void Class_00637840::sub_00637840(int arg0) {
+    sub_00442CA0(arg0);
+    if (m_FieldAC && m_FieldC4) {
+        m_FieldC4->sub_00636DB0((unsigned char)((m_FieldA5 >> 1) & 1));
+    }
+}
+
+// ============================================================================
 // [VERIFIED] AirplaneObject::vfunc_64 (0x00637880, 48 B)
 // By: RRutherrfordd (Founder) | Flags: /O2 /Ot /Oy /G7 /Gd /GR /EHsc /Zp4
 // ============================================================================
@@ -1195,6 +1405,41 @@ bool AirplaneObject::vfunc_54()
         }
     }
     return m_FlagA5_2;
+}
+
+// ============================================================================
+// [VERIFIED] AirplaneObject::vfunc_53 (0x00638370, 71 B)
+// By: dnb4ever | Flags: /O2 /Ot /Oy /G7 /Gd /GR /EHsc /Zp4
+// What it does: Stores a new flag value and tells the manager about the change, sending plus one or minus one.
+// ============================================================================
+// bin: pc
+// va: 0x00638370
+// what: Stores a new flag value and tells the manager about the change, sending plus one or minus one.
+// how: read
+// tool: gemini-4 (high effort)
+struct Object
+{
+    void sub_004E8AF0(int, int);
+};
+
+extern "C" Object* DAT_00822AF8;
+
+class Class_00638370
+{
+public:
+    void sub_00638370(bool a1);
+    char m_pad00[0xA5];
+    unsigned char m_b0 : 1;
+    unsigned char m_b1 : 1;
+    unsigned char m_b2 : 1;
+};
+
+void Class_00638370::sub_00638370(bool a1)
+{
+    if (m_b2 != a1) {
+        m_b2 = a1;
+        DAT_00822AF8->sub_004E8AF0(1, m_b2 ? 1 : -1);
+    }
 }
 
 // ============================================================================

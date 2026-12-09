@@ -1,8 +1,8 @@
 // ============================================================================
-// SCARFACE: THE WORLD IS YOURS — Retail PC Scarface.exe v1.00.2, engine/VehicleSpawnObject.cpp (7 verified)
+// SCARFACE: THE WORLD IS YOURS — Retail PC Scarface.exe v1.00.2, engine/VehicleSpawnObject.cpp (8 verified)
 // GENERATED from reports/verified_registry.json by portal/tools/registry_outputs.py. Do not edit.
-// PROGRESS: 7 of 10 functions matched (70.00%). NOT COMPLETE YET.
-// The 3 still to do are listed in their place in Original_Binary_Order_PC_1002.cpp as "// [TODO] address name (size)"
+// PROGRESS: 8 of 10 functions matched (80.00%). NOT COMPLETE YET.
+// The 2 still to do are listed in their place in Original_Binary_Order_PC_1002.cpp as "// [TODO] address name (size)"
 // lines, so you can see what is missing and where; matched ones are the C++ itself.
 // Every [VERIFIED] block compiled byte-for-byte with Microsoft (R) 32-bit C/C++ Optimizing Compiler Version 13.10.3052 for 80x86.
 // Blocks marked 'excerpt' are cut from the named source file and are built from that file;
@@ -179,6 +179,46 @@ void VehicleSpawnObject::vfunc_13()
             r_ebx += 1;
         } while (r_ebx < r_edi);
     }
+}
+
+// ============================================================================
+// [VERIFIED] VehicleSpawnObject::vfunc_51 (0x00605060, 85 B)
+// By: dnb4ever | Flags: /O2 /Ot /Oy /G7 /Gd /GR /EHsc /Zp4
+// What it does: Returns true when the counter is below its limit, unless the current object's category bits block it.
+// ============================================================================
+// bin: pc
+// va: 0x00605060
+// what: Returns true when the counter is below its limit, unless the current object's category bits block it.
+// how: read
+// tool: gemini-4 (high effort)
+struct Obj
+{
+    char m_pad00[0x1F];
+    unsigned char m_Field1F;
+};
+
+extern "C" bool DAT_007DCD80;
+extern "C" bool DAT_007DCD81;
+extern "C" int DAT_0082C038;
+extern "C" int DAT_007DCD7C;
+
+class Class_00605060
+{
+public:
+    bool sub_00605060();
+    char m_pad00[0xAC];
+    Obj** m_FieldAC; // +0xAC
+};
+
+bool Class_00605060::sub_00605060()
+{
+    if (!DAT_007DCD80 && *m_FieldAC && ((*m_FieldAC)->m_Field1F & 0xf0) == 0x40) {
+        return false;
+    }
+    if (!DAT_007DCD81 && *m_FieldAC && ((*m_FieldAC)->m_Field1F & 0xf0) == 0x20) {
+        return false;
+    }
+    return DAT_0082C038 < DAT_007DCD7C;
 }
 
 // ============================================================================

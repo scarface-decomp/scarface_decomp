@@ -1,13 +1,90 @@
 // ============================================================================
-// SCARFACE: THE WORLD IS YOURS — Retail PC Scarface.exe v1.00.2, engine/GenericBarMeter.cpp (4 verified)
+// SCARFACE: THE WORLD IS YOURS — Retail PC Scarface.exe v1.00.2, engine/GenericBarMeter.cpp (6 verified)
 // GENERATED from reports/verified_registry.json by portal/tools/registry_outputs.py. Do not edit.
-// PROGRESS: 4 of 8 functions matched (50.00%). NOT COMPLETE YET.
-// The 4 still to do are listed in their place in Original_Binary_Order_PC_1002.cpp as "// [TODO] address name (size)"
+// PROGRESS: 6 of 8 functions matched (75.00%). NOT COMPLETE YET.
+// The 2 still to do are listed in their place in Original_Binary_Order_PC_1002.cpp as "// [TODO] address name (size)"
 // lines, so you can see what is missing and where; matched ones are the C++ itself.
 // Every [VERIFIED] block compiled byte-for-byte with Microsoft (R) 32-bit C/C++ Optimizing Compiler Version 13.10.3052 for 80x86.
 // Blocks marked 'excerpt' are cut from the named source file and are built from that file;
 // every other block compiles on its own. The file as a whole is not one translation unit.
 // ============================================================================
+
+// ============================================================================
+// [VERIFIED] GenericBarMeter::vfunc_12 (0x005A24E0, 146 B)
+// By: dnb4ever | Flags: /O2 /Ot /Oy /G7 /Gd /GR /EHsc /Zp4
+// What it does: Looks up two associated objects and passes them the stored coordinate pairs, returning true when the first one resolves.
+// ============================================================================
+// bin: pc
+// va: 0x005A24E0
+// what: Looks up two associated objects and passes them the stored coordinate pairs, returning true when the first one resolves.
+// how: read
+// tool: claude-haiku
+extern "C" void* __cdecl sub_00438F20(int a1);
+
+struct VA
+{
+    virtual void d00() = 0; virtual void d01() = 0; virtual void d02() = 0; virtual void d03() = 0;
+    virtual void d04() = 0; virtual void d05() = 0; virtual void d06() = 0; virtual void d07() = 0;
+    virtual void d08() = 0; virtual void d09() = 0; virtual void d10() = 0; virtual void d11() = 0;
+    virtual void d12() = 0; virtual void d13() = 0; virtual void d14() = 0; virtual void d15() = 0;
+    virtual void d16() = 0; virtual void d17() = 0; virtual void d18() = 0; virtual void d19() = 0;
+    virtual void d20() = 0; virtual void d21() = 0; virtual void d22() = 0; virtual void d23() = 0;
+    virtual void d24() = 0; virtual void d25() = 0; virtual void d26() = 0; virtual void d27() = 0;
+    virtual void d28() = 0; virtual void d29() = 0; virtual void d30() = 0; virtual void d31() = 0;
+    virtual void d32() = 0; virtual void d33() = 0;
+    virtual void slot34(void* a, void* b) = 0;
+    virtual void d35() = 0;
+    virtual void slot36(void* a, void* b) = 0;
+};
+
+struct VB
+{
+    virtual void d00() = 0; virtual void d01() = 0; virtual void d02() = 0; virtual void d03() = 0;
+    virtual void d04() = 0; virtual void d05() = 0; virtual void d06() = 0; virtual void d07() = 0;
+    virtual void d08() = 0; virtual void d09() = 0; virtual void d10() = 0; virtual void d11() = 0;
+    virtual void d12() = 0; virtual void d13() = 0; virtual void d14() = 0; virtual void d15() = 0;
+    virtual void d16() = 0; virtual void d17() = 0; virtual void d18() = 0; virtual void d19() = 0;
+    virtual void d20() = 0; virtual void d21() = 0; virtual void d22() = 0; virtual void d23() = 0;
+    virtual void d24() = 0; virtual void d25() = 0; virtual void d26() = 0; virtual void d27() = 0;
+    virtual void d28() = 0; virtual void d29() = 0; virtual void d30() = 0; virtual void d31() = 0;
+    virtual void d32() = 0;
+    virtual void slot33(unsigned short a, unsigned short b) = 0;
+    virtual void d34() = 0;
+    virtual void slot35(unsigned short a, unsigned short b) = 0;
+};
+
+class Class_005A24E0
+{
+public:
+    bool sub_005A24E0(int a1, int a2);
+    char m_pad00[0x10];
+    void* m_Field10;
+    void* m_Field14;
+    unsigned short m_Field18;
+    unsigned short m_Field1A;
+    unsigned short m_Field1C;
+    unsigned short m_Field1E;
+};
+
+bool Class_005A24E0::sub_005A24E0(int a1, int a2)
+{
+    if (a1 != 0) {
+        m_Field10 = sub_00438F20(a1);
+        if (m_Field10 != 0) {
+            ((VA*)m_Field10)->slot34(&m_Field1C, &m_Field1E);
+            ((VA*)m_Field10)->slot36(&m_Field18, &m_Field1A);
+        }
+    }
+    if (a2 != 0) {
+        m_Field14 = sub_00438F20(a2);
+        if (m_Field14 != 0 && m_Field10 != 0) {
+            ((VB*)m_Field14)->slot33(m_Field1C, m_Field1E);
+            ((VB*)m_Field14)->slot35(m_Field18, m_Field1A);
+        }
+    }
+    if (m_Field10 != 0) return true;
+    return false;
+}
 
 // ============================================================================
 // [VERIFIED] GenericBarMeter::vfunc_08 (0x005A2580, 43 B)
@@ -133,6 +210,48 @@ void GenericBarMeter::vfunc_11(int a1, int a2, int a3)
     if (m_Field10) {
         m_Field10->vfunc_31(a1, a2, a3);
     }
+}
+
+// ============================================================================
+// [VERIFIED] GenericBarMeter::vfunc_01 (0x005A2A70, 92 B)
+// By: dnb4ever | Flags: /O2 /Ot /Oy /G7 /Gd /GR /EHsc /Zp4
+// What it does: Probably clamps the requested value to its allowed range and updates a smoothed offset from the previous value.
+// ============================================================================
+// bin: pc
+// va: 0x005A2A70
+// what: Probably clamps the requested value to its allowed range and updates a smoothed offset from the previous value.
+// how: read
+// tool: gemini-4 (high effort)
+extern "C" float DAT_0072F994;
+extern "C" float DAT_007D3F4C;
+
+class Class_005A2A70
+{
+public:
+    void sub_005A2A70(float a1);
+    char m_pad00[0x4];
+    float m_Field04; // +0x04
+    float m_Field08; // +0x08
+    char m_pad0C[0x14];
+    float m_Field20; // +0x20
+    float m_Field24; // +0x24
+    bool m_Field28; // +0x28
+};
+
+void Class_005A2A70::sub_005A2A70(float a1)
+{
+    if (!(a1 >= DAT_0072F994 && a1 <= m_Field08))
+    {
+        a1 = (a1 > m_Field08) ? m_Field08 : DAT_0072F994;
+    }
+    if (m_Field28)
+    {
+        float f = m_Field24;
+        m_Field24 = 0.0f;
+        m_Field04 += (f / DAT_007D3F4C) * m_Field20;
+    }
+    m_Field28 = true;
+    m_Field20 = a1 - m_Field04;
 }
 
 // ============================================================================

@@ -1,8 +1,8 @@
 // ============================================================================
-// SCARFACE: THE WORLD IS YOURS — Retail PC Scarface.exe v1.00.2, engine/ActiveBoatObject.cpp (6 verified)
+// SCARFACE: THE WORLD IS YOURS — Retail PC Scarface.exe v1.00.2, engine/ActiveBoatObject.cpp (9 verified)
 // GENERATED from reports/verified_registry.json by portal/tools/registry_outputs.py. Do not edit.
-// PROGRESS: 6 of 15 functions matched (40.00%). NOT COMPLETE YET.
-// The 9 still to do are listed in their place in Original_Binary_Order_PC_1002.cpp as "// [TODO] address name (size)"
+// PROGRESS: 9 of 15 functions matched (60.00%). NOT COMPLETE YET.
+// The 6 still to do are listed in their place in Original_Binary_Order_PC_1002.cpp as "// [TODO] address name (size)"
 // lines, so you can see what is missing and where; matched ones are the C++ itself.
 // Every [VERIFIED] block compiled byte-for-byte with Microsoft (R) 32-bit C/C++ Optimizing Compiler Version 13.10.3052 for 80x86.
 // Blocks marked 'excerpt' are cut from the named source file and are built from that file;
@@ -208,6 +208,148 @@ void Cls00633D80::sub_00633D80(int a1)
     }
     int e = ((GlobalObj*)DAT_0082e2dc)->sub_004BF5D0(*(int*)DAT_0082e2e0) + 0x24;
     ((Sub24*)(void*)e)->sub_004CE530(a1, esi);
+}
+
+// ============================================================================
+// [VERIFIED] ActiveBoatObject::vfunc_16 (0x0063AB90, 77 B)
+// By: dnb4ever | Flags: /O2 /Ot /Oy /G7 /Gd /GR /EHsc /Zp4
+// What it does: Once, resolves the stored value into a handle and name, then runs the follow-up step when the handle is valid.
+// ============================================================================
+// bin: pc
+// va: 0x0063AB90
+// what: Once, resolves the stored value into a handle and name, then runs the follow-up step when the handle is valid.
+// how: read
+// tool: gemini-4 (high effort)
+extern "C" const char DAT_0073E278[];
+extern "C" int __cdecl sub_0049E030(int*);
+extern "C" int __cdecl sub_0049B8C0(const char*);
+
+class Class_0063AB90
+{
+public:
+    char m_pad00[0xD0];
+    int m_FieldD0;
+};
+
+class Class_0063AB90_2
+{
+public:
+    virtual void vfunc_00();
+    virtual void vfunc_01();
+    virtual void vfunc_02();
+    virtual void vfunc_03();
+    virtual void vfunc_04();
+    virtual void vfunc_05();
+    virtual void vfunc_06();
+    virtual void vfunc_07();
+    virtual void vfunc_08();
+    virtual void vfunc_09();
+    virtual void vfunc_10();
+    virtual void sub_0063AB90();
+    virtual void vfunc_12();
+    virtual void vfunc_13();
+    virtual void vfunc_14();
+    virtual void vfunc_15();
+    virtual void vfunc_16();
+    virtual void vfunc_17();
+    char m_pad04[0x8];
+    Class_0063AB90* m_Field0C;
+    int m_Field10;
+    int m_Field14;
+    int m_Field18;
+};
+
+void Class_0063AB90_2::sub_0063AB90()
+{
+    if (m_Field0C->m_FieldD0 && !m_Field18) {
+        int source = m_Field0C->m_FieldD0;
+        m_Field18 = sub_0049E030(&source);
+        m_Field14 = sub_0049B8C0(DAT_0073E278);
+        if (m_Field18) {
+            vfunc_17();
+        }
+    }
+}
+
+// ============================================================================
+// [VERIFIED] ActiveBoatObject::vfunc_11 (0x0063ABE0, 101 B)
+// By: dnb4ever | Flags: /O2 /Ot /Oy /G7 /Gd /GR /EHsc /Zp4
+// What it does: Probably sends an update built from the argument's lookups and this object's position to the attached handle when set.
+// ============================================================================
+// bin: pc
+// va: 0x0063ABE0
+// what: Probably sends an update built from the argument's lookups and this object's position to the attached handle when set.
+// how: read
+// tool: model not recorded
+struct C426FE0 { unsigned char sub_00426FE0(); };
+struct C426E50 { int sub_00426E50(int* p); };
+struct C426DF0 { int sub_00426DF0(); };
+struct Class_00636EF0 { int sub_00636EF0(); };
+
+extern "C" int* __cdecl sub_00421DA0(int v);
+extern "C" void __cdecl sub_0049DF70(int a1, int a2, int a3, int a4, int a5);
+
+class Class_0063ABE0 {
+  public:
+    char m_pad00[0x18];
+    volatile int m_Field18;
+    void sub_0063ABE0(int a1);
+};
+
+void Class_0063ABE0::sub_0063ABE0(int a1) {
+    if (m_Field18) {
+        int v = (int)((C426FE0*)a1)->sub_00426FE0();
+        if (v < 0) return;
+        register int* p = sub_00421DA0(v);
+        if (p == 0) return;
+        int buf[3];
+        int t = ((Class_00636EF0*)this)->sub_00636EF0();
+        sub_0049DF70(m_Field18, p[9], (((C426DF0*)a1)->sub_00426DF0()), (((C426E50*)a1)->sub_00426E50(buf)), t);
+    }
+}
+
+// ============================================================================
+// [VERIFIED] ActiveBoatObject::vfunc_13 (0x0063ACC0, 76 B)
+// By: dnb4ever | Flags: /O2 /Ot /Oy /G7 /Gd /GR /EHsc /Zp4
+// What it does: Forwards the three arguments and the current vector to the attached handle when one is set.
+// ============================================================================
+// bin: pc
+// va: 0x0063ACC0
+// what: Forwards the three arguments and the current vector to the attached handle when one is set.
+// how: read
+// tool: x86-msvc71-q27-auto-r001 (fine-tuned local model)
+// verify: python portal/verify.py reports/to_submit/pc_0063ACC0.cpp --va 0x0063ACC0 --bin pc --match 'vfunc_00@MultiController@audio@@|vfunc_00@MultiController@audio@' --flags '/O2 /Ot /Oy /G7 /Gd /GR /EHsc /Zp4'
+// origin-what: Passes the three values at +0x18 (through 0x220750) and its arguments to 0x86F00 of the object at +0x18, when there is one.
+// origin-how: twin
+// unit: same source as xb 0x0021CC30 (audio::MultiController::vfunc_00): its verified C++ with the addresses renamed (portal/scripts/port_twins.py)
+// origin-tool: Claude Opus 5.5 (from the bytes) (the xb match), carried over by port_twins.py
+
+extern "C" char DAT_007646B4[];
+extern "C" int __cdecl sub_00636EF0(void);
+extern "C" void __cdecl sub_0049DF70(int, int, int, int, int);
+
+namespace audio {
+
+class MultiController
+{
+public:
+    virtual void vfunc_00(int a1, int a2, int a3);
+    char m_pad04[0x14];
+    int m_Field18; // +0x18
+};
+
+void MultiController::vfunc_00(int a1, int a2, int a3)
+{
+    if (m_Field18) {
+        int* p = (int*)sub_00636EF0();
+        int v[3];
+        v[0] = p[0];
+        v[1] = p[1];
+        v[2] = p[2];
+        sub_0049DF70(m_Field18, (int)DAT_007646B4, a1, a2, (int)v);
+    }
+}
+
 }
 
 // ============================================================================

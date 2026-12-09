@@ -1,13 +1,48 @@
 // ============================================================================
-// SCARFACE: THE WORLD IS YOURS — Retail PC Scarface.exe v1.00.2, fe/PauseMenu.cpp (6 verified)
+// SCARFACE: THE WORLD IS YOURS — Retail PC Scarface.exe v1.00.2, fe/PauseMenu.cpp (7 verified)
 // GENERATED from reports/verified_registry.json by portal/tools/registry_outputs.py. Do not edit.
-// PROGRESS: 6 of 8 functions matched (75.00%). NOT COMPLETE YET.
-// The 2 still to do are listed in their place in Original_Binary_Order_PC_1002.cpp as "// [TODO] address name (size)"
+// PROGRESS: 7 of 8 functions matched (87.50%). NOT COMPLETE YET.
+// The 1 still to do are listed in their place in Original_Binary_Order_PC_1002.cpp as "// [TODO] address name (size)"
 // lines, so you can see what is missing and where; matched ones are the C++ itself.
 // Every [VERIFIED] block compiled byte-for-byte with Microsoft (R) 32-bit C/C++ Optimizing Compiler Version 13.10.3052 for 80x86.
 // Blocks marked 'excerpt' are cut from the named source file and are built from that file;
 // every other block compiles on its own. The file as a whole is not one translation unit.
 // ============================================================================
+
+// ============================================================================
+// [VERIFIED] PauseMenu::vfunc_29 (0x005E14C0, 54 B)
+// By: dnb4ever | Flags: /O2 /Ot /Oy /G6 /Gd /GR /EHsc /Zp4
+// What it does: Runs setup, then fills eight slots with looked-up objects from consecutive table entries.
+// ============================================================================
+// bin: pc
+// va: 0x005E14C0
+// what: Runs setup, then fills eight slots with looked-up objects from consecutive table entries.
+// how: read
+// tool: claude-haiku
+extern "C" char DAT_00757650[];
+extern "C" void * __cdecl sub_004C0D70(int fmt, int n);
+extern "C" int __cdecl sub_00438F20(void *p);
+
+class Class_005E14C0
+{
+public:
+    void sub_005E14C0(void);
+    void sub_005A3870(void);
+    char m_pad00[0x7C];
+    int m_Field7C[8];
+};
+
+void Class_005E14C0::sub_005E14C0(void)
+{
+    int i;
+
+    sub_005A3870();
+    i = 0;
+    do {
+        m_Field7C[i] = sub_00438F20(sub_004C0D70((int)DAT_00757650, i + 1));
+        i++;
+    } while (i < 8);
+}
 
 // ============================================================================
 // [VERIFIED] PauseMenu::vfunc_35 (0x005E1500, 107 B)

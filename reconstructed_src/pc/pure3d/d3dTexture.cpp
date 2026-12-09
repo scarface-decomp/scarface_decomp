@@ -1,8 +1,8 @@
 // ============================================================================
-// SCARFACE: THE WORLD IS YOURS — Retail PC Scarface.exe v1.00.2, pure3d/d3dTexture.cpp (9 verified)
+// SCARFACE: THE WORLD IS YOURS — Retail PC Scarface.exe v1.00.2, pure3d/d3dTexture.cpp (10 verified)
 // GENERATED from reports/verified_registry.json by portal/tools/registry_outputs.py. Do not edit.
-// PROGRESS: 9 of 12 functions matched (75.00%). NOT COMPLETE YET.
-// The 3 still to do are listed in their place in Original_Binary_Order_PC_1002.cpp as "// [TODO] address name (size)"
+// PROGRESS: 10 of 12 functions matched (83.33%). NOT COMPLETE YET.
+// The 2 still to do are listed in their place in Original_Binary_Order_PC_1002.cpp as "// [TODO] address name (size)"
 // lines, so you can see what is missing and where; matched ones are the C++ itself.
 // Every [VERIFIED] block compiled byte-for-byte with Microsoft (R) 32-bit C/C++ Optimizing Compiler Version 13.10.3052 for 80x86.
 // Blocks marked 'excerpt' are cut from the named source file and are built from that file;
@@ -241,6 +241,59 @@ int d3dTexture::vfunc_08()
     return m_FieldE0;
 }
 
+}
+
+// ============================================================================
+// [VERIFIED] pure3d::d3dTexture::vfunc_14 (0x006561A0, 52 B)
+// By: dnb4ever | Flags: /O2 /Ot /Oy /G7 /Gd /GR /EHsc /Zp4
+// What it does: Forwards the argument to the first available of two handlers, when the primary slot is empty.
+// ============================================================================
+// bin: pc
+// va: 0x006561A0
+// what: Forwards the argument to the first available of two handlers, when the primary slot is empty.
+// how: read
+// tool: x86-msvc71-q27-auto-r001 (fine-tuned local model)
+struct Unk_006561A0 {
+    virtual void vfunc_00();
+    virtual void vfunc_01();
+    virtual void vfunc_02();
+    virtual void vfunc_03();
+    virtual void vfunc_04();
+    virtual void vfunc_05();
+    virtual void vfunc_06();
+    virtual void vfunc_07();
+    virtual void vfunc_08();
+    virtual void vfunc_09();
+    virtual void vfunc_10();
+    virtual void vfunc_11();
+    virtual void vfunc_12();
+    virtual void vfunc_13();
+    virtual void vfunc_14();
+    virtual void vfunc_15();
+    virtual void vfunc_16();
+    virtual void vfunc_17();
+    virtual void vfunc_18();
+    virtual void vfunc_19();
+    virtual void vfunc_20(int, int);
+};
+
+class Class_006561A0 {
+  public:
+    void sub_006561A0(int arg0);
+    char m_pad00[0x10]; /* off 0x0 */
+    int m_Field10;      /* off 0x10 */
+    int m_Field14;      /* off 0x14 */
+    int m_Field18;      /* off 0x18 */
+};
+
+void Class_006561A0::sub_006561A0(int arg0) {
+    if (!m_Field10) {
+        if (m_Field14) {
+            ((Unk_006561A0 *)m_Field14)->vfunc_20(m_Field14, arg0);
+        } else if (m_Field18) {
+            ((Unk_006561A0 *)m_Field18)->vfunc_20(m_Field18, arg0);
+        }
+    }
 }
 
 // ============================================================================

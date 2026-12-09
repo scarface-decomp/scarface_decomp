@@ -1,8 +1,8 @@
 // ============================================================================
-// SCARFACE: THE WORLD IS YOURS — Retail PC Scarface.exe v1.00.2, engine/BroadPhaseDetectorSweepAndPrune.cpp (5 verified)
+// SCARFACE: THE WORLD IS YOURS — Retail PC Scarface.exe v1.00.2, engine/BroadPhaseDetectorSweepAndPrune.cpp (6 verified)
 // GENERATED from reports/verified_registry.json by portal/tools/registry_outputs.py. Do not edit.
-// PROGRESS: 5 of 14 functions matched (35.71%). NOT COMPLETE YET.
-// The 9 still to do are listed in their place in Original_Binary_Order_PC_1002.cpp as "// [TODO] address name (size)"
+// PROGRESS: 6 of 14 functions matched (42.86%). NOT COMPLETE YET.
+// The 8 still to do are listed in their place in Original_Binary_Order_PC_1002.cpp as "// [TODO] address name (size)"
 // lines, so you can see what is missing and where; matched ones are the C++ itself.
 // Every [VERIFIED] block compiled byte-for-byte with Microsoft (R) 32-bit C/C++ Optimizing Compiler Version 13.10.3052 for 80x86.
 // Blocks marked 'excerpt' are cut from the named source file and are built from that file;
@@ -96,6 +96,49 @@ bool Peer::sub_006CD800(const char* t, int a2) {
   buf.sub_006C7050(t);
   this->sub_006CD450(&buf, a2);
   return *((bool*)((char*)&buf + 0x2C));
+}
+
+// ============================================================================
+// [VERIFIED] ravenphysics::BroadPhaseDetectorSweepAndPrune::vfunc_14 (0x006CD890, 89 B)
+// By: dnb4ever | Flags: /O2 /Ot /Oy /G7 /Gd /GR /EHsc /Zp4
+// What it does: Returns true when the variable volume check passes for the given values, finalizing the local state when it does.
+// ============================================================================
+// bin: pc
+// va: 0x006CD890
+// what: Returns true when the variable volume check passes for the given values, finalizing the local state when it does.
+// how: read
+// tool: gemini-4 (high effort)
+// verify: python portal/verify.py x --match 'vfunc_00@SeqEventVarVolume@audio@'
+struct LocalObj
+{
+    void sub_006C6D90(int a1, int a2);
+    void sub_006C6E40();
+    char pad00[0x2C];
+    bool m_Field2C;
+    char pad2D[0x5B];
+};
+
+namespace audio {
+
+class SeqEventVarVolume
+{
+public:
+    virtual bool vfunc_00(int a1, int a2, int a3);
+    void sub_006CD450(LocalObj*, int);
+};
+
+bool SeqEventVarVolume::vfunc_00(int a1, int a2, int a3)
+{
+    LocalObj local;
+    local.sub_006C6D90(a1, a2);
+    sub_006CD450(&local, a3);
+    if (local.m_Field2C) {
+        local.sub_006C6E40();
+        return true;
+    }
+    return false;
+}
+
 }
 
 // ============================================================================

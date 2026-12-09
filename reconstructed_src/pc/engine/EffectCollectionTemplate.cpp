@@ -1,9 +1,7 @@
 // ============================================================================
-// SCARFACE: THE WORLD IS YOURS — Retail PC Scarface.exe v1.00.2, engine/EffectCollectionTemplate.cpp (3 verified)
+// SCARFACE: THE WORLD IS YOURS — Retail PC Scarface.exe v1.00.2, engine/EffectCollectionTemplate.cpp (4 verified)
 // GENERATED from reports/verified_registry.json by portal/tools/registry_outputs.py. Do not edit.
-// PROGRESS: 3 of 4 functions matched (75.00%). NOT COMPLETE YET.
-// The 1 still to do are listed in their place in Original_Binary_Order_PC_1002.cpp as "// [TODO] address name (size)"
-// lines, so you can see what is missing and where; matched ones are the C++ itself.
+// PROGRESS: COMPLETE. All 4 functions are matched.
 // Every [VERIFIED] block compiled byte-for-byte with Microsoft (R) 32-bit C/C++ Optimizing Compiler Version 13.10.3052 for 80x86.
 // Blocks marked 'excerpt' are cut from the named source file and are built from that file;
 // every other block compiles on its own. The file as a whole is not one translation unit.
@@ -108,5 +106,49 @@ EffectCollectionTemplate* EffectCollectionTemplate::vfunc_01(int a1)
         sub_0043CE70((int)this);
     }
     return this;
+}
+
+// ============================================================================
+// [VERIFIED] EffectCollectionTemplate::vfunc_10 (0x00630E60, 64 B)
+// By: dnb4ever | Flags: /O2 /Ot /Oy /G7 /Gd /GR /EHsc /Zp4
+// What it does: Marks this entry as set and, if the manager exists, forwards its looked-up code, announcing the name first when present.
+// ============================================================================
+// bin: pc
+// va: 0x00630E60
+// what: Marks this entry as set and, if the manager exists, forwards its looked-up code, announcing the name first when present.
+// how: read
+// tool: gemini-4 (high effort)
+class Class_0067BFD0
+{
+public:
+    void sub_0067BFD0(int);
+};
+
+extern "C" int __cdecl sub_0047E700(unsigned short);
+extern "C" void __cdecl sub_0047E710(const char*);
+extern "C" Class_0067BFD0* __cdecl sub_0067BA30(void);
+
+class Class_00630E60
+{
+public:
+    void sub_00630E60();
+    char m_pad00[0x20];
+    unsigned short m_Field20; // +0x20
+    bool m_Field22;           // +0x22
+    char m_pad23[0x1];
+    const char* m_Field24;    // +0x24
+};
+
+void Class_00630E60::sub_00630E60()
+{
+    m_Field22 = true;
+    Class_0067BFD0* obj = sub_0067BA30();
+    if (obj) {
+        if (m_Field24 && *m_Field24) {
+            sub_0047E710(m_Field24);
+        }
+        register unsigned short s = m_Field20;
+        obj->sub_0067BFD0(sub_0047E700(s));
+    }
 }
 

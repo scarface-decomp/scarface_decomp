@@ -1,8 +1,8 @@
 // ============================================================================
-// SCARFACE: THE WORLD IS YOURS — Retail PC Scarface.exe v1.00.2, core/BlendFrameController.cpp (13 verified)
+// SCARFACE: THE WORLD IS YOURS — Retail PC Scarface.exe v1.00.2, core/BlendFrameController.cpp (14 verified)
 // GENERATED from reports/verified_registry.json by portal/tools/registry_outputs.py. Do not edit.
-// PROGRESS: 13 of 19 functions matched (68.42%). NOT COMPLETE YET.
-// The 6 still to do are listed in their place in Original_Binary_Order_PC_1002.cpp as "// [TODO] address name (size)"
+// PROGRESS: 14 of 19 functions matched (73.68%). NOT COMPLETE YET.
+// The 5 still to do are listed in their place in Original_Binary_Order_PC_1002.cpp as "// [TODO] address name (size)"
 // lines, so you can see what is missing and where; matched ones are the C++ itself.
 // Every [VERIFIED] block compiled byte-for-byte with Microsoft (R) 32-bit C/C++ Optimizing Compiler Version 13.10.3052 for 80x86.
 // Blocks marked 'excerpt' are cut from the named source file and are built from that file;
@@ -468,6 +468,46 @@ float BlendFrameController::vfunc_15()
     return DAT_0072F994;
 }
 
+}
+
+// ============================================================================
+// [VERIFIED] pure3d::BlendFrameController::vfunc_17 (0x0066A310, 66 B)
+// By: dnb4ever | Flags: /O2 /Ot /Oy /G7 /Gd /GR /EHsc /Zp4
+// What it does: Returns the two values of the last entry in the array, or zeros when the array is empty.
+// ============================================================================
+// bin: pc
+// va: 0x0066A310
+// what: Returns the two values of the last entry in the array, or zeros when the array is empty.
+// how: read
+// tool: x86-msvc71-q27-auto-r001 (fine-tuned local model)
+// Same machine code as sub_00244F30 (Proto 0x00244F30), which was matched first;
+// its addresses and names were swapped for this function's.
+// origin-what: Returns the last entry's two values from the object's array, or zeroes both when the array is empty.
+// origin-how: lifted from the prototype Xbox machine code by c2scope's il2c_lift (cl 13.10.3052) and made readable by its tidy64; calls and globals renamed to sub_/DAT_; checked by the compiler
+// origin-tool: c2scope il2c_lift + tidy64 (programs, no AI); what line by claude-opus-5-5
+
+extern "C" int __fastcall sub_0066A310(char* value, int unused, int obj, int obj2)
+{
+    int value2;
+    int value3;
+    int value4;
+    int value5;
+    int result = *(unsigned int*)((char*)(int)value + 0x1c);
+    if ((unsigned int)result > 0) {
+        value2 = result + -1;
+        value3 = value2 + (value2 << 1);
+        value4 = (value3 << 1) << 1;
+        value5 = value4 - value2;
+        result = (int)value + value5 * 4;
+        *(int*)obj = *(int*)((char*)result + 0x24);
+        result = *(int*)((char*)result + 0x28);
+        *(int*)obj2 = result;
+        return result;
+    }
+    *(int*)obj = 0;
+    result = obj2;
+    *(int*)result = 0;
+    return result;
 }
 
 // ============================================================================

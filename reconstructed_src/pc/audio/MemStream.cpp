@@ -1,8 +1,8 @@
 // ============================================================================
-// SCARFACE: THE WORLD IS YOURS — Retail PC Scarface.exe v1.00.2, audio/MemStream.cpp (3 verified)
+// SCARFACE: THE WORLD IS YOURS — Retail PC Scarface.exe v1.00.2, audio/MemStream.cpp (4 verified)
 // GENERATED from reports/verified_registry.json by portal/tools/registry_outputs.py. Do not edit.
-// PROGRESS: 3 of 7 functions matched (42.86%). NOT COMPLETE YET.
-// The 4 still to do are listed in their place in Original_Binary_Order_PC_1002.cpp as "// [TODO] address name (size)"
+// PROGRESS: 4 of 7 functions matched (57.14%). NOT COMPLETE YET.
+// The 3 still to do are listed in their place in Original_Binary_Order_PC_1002.cpp as "// [TODO] address name (size)"
 // lines, so you can see what is missing and where; matched ones are the C++ itself.
 // Every [VERIFIED] block compiled byte-for-byte with Microsoft (R) 32-bit C/C++ Optimizing Compiler Version 13.10.3052 for 80x86.
 // Blocks marked 'excerpt' are cut from the named source file and are built from that file;
@@ -84,6 +84,51 @@ bool Class_004979E0::sub_004979E0(int a1)
     }
     m_Field04 = ((a1 != t1) - 1) & 2;
     return true;
+}
+
+// ============================================================================
+// [VERIFIED] MemStream::vfunc_02 (0x00497AA0, 124 B)
+// By: dnb4ever | Flags: /O2 /Ot /Oy /G7 /Gd /GR /EHsc /Zp4
+// What it does: Copies bytes into the stream buffer, truncating at capacity and updating the state, and returns whether all bytes fit.
+// ============================================================================
+// bin: pc
+// va: 0x00497AA0
+// what: Copies bytes into the stream buffer, truncating at capacity and updating the state, and returns whether all bytes fit.
+// how: read
+// tool: claude-haiku
+extern "C" void* __cdecl memcpy(void* dst, const void* src, unsigned int n);
+
+struct Stream
+{
+    virtual void v00() = 0;
+    virtual void v01() = 0;
+    virtual void v02() = 0;
+    virtual bool v03(int a) = 0;
+    bool sub_00497AA0(unsigned int n, char* src);
+    int m_Field04;
+    int m_Field08;
+    char* m_Field0C;
+    int m_Field10;
+    int m_Field14;
+};
+
+bool Stream::sub_00497AA0(unsigned int n, char* src)
+{
+    if (n == 0) return true;
+    if (!v03(1)) {
+        m_Field04 = 3;
+        return false;
+    }
+    bool ok = true;
+    unsigned int cnt = n;
+    if (n + m_Field14 > (unsigned int)m_Field08) {
+        ok = false;
+        cnt = (unsigned int)m_Field08 - m_Field14;
+    }
+    memcpy(m_Field0C + m_Field14, src, cnt);
+    m_Field14 += cnt;
+    m_Field04 = (m_Field14 == m_Field08) ? 2 : 0;
+    return ok;
 }
 
 // ============================================================================

@@ -1,8 +1,8 @@
 // ============================================================================
-// SCARFACE: THE WORLD IS YOURS — Retail PC Scarface.exe v1.00.2, fe/IntimidationHUD.cpp (6 verified)
+// SCARFACE: THE WORLD IS YOURS — Retail PC Scarface.exe v1.00.2, fe/IntimidationHUD.cpp (7 verified)
 // GENERATED from reports/verified_registry.json by portal/tools/registry_outputs.py. Do not edit.
-// PROGRESS: 6 of 11 functions matched (54.55%). NOT COMPLETE YET.
-// The 5 still to do are listed in their place in Original_Binary_Order_PC_1002.cpp as "// [TODO] address name (size)"
+// PROGRESS: 7 of 11 functions matched (63.64%). NOT COMPLETE YET.
+// The 4 still to do are listed in their place in Original_Binary_Order_PC_1002.cpp as "// [TODO] address name (size)"
 // lines, so you can see what is missing and where; matched ones are the C++ itself.
 // Every [VERIFIED] block compiled byte-for-byte with Microsoft (R) 32-bit C/C++ Optimizing Compiler Version 13.10.3052 for 80x86.
 // Blocks marked 'excerpt' are cut from the named source file and are built from that file;
@@ -229,6 +229,88 @@ IntimidationHUD* IntimidationHUD::vfunc_01(int a1)
         sub_0043CE70((int)this);
     }
     return this;
+}
+
+// ============================================================================
+// [VERIFIED] IntimidationHUD::vfunc_45 (0x005A89E0, 185 B)
+// By: dnb4ever | Flags: /O2 /Ot /Oy /G7 /Gd /GR /EHsc /Zp4
+// What it does: Deactivates this HUD element, resetting its state and notifying related managers, returning true if already handled.
+// ============================================================================
+// bin: pc
+// va: 0x005A89E0
+// what: Deactivates this HUD element, resetting its state and notifying related managers, returning true if already handled.
+// how: read
+// tool: claude-haiku
+extern "C" char DAT_0074ee04[];
+extern "C" char* DAT_008251a8;
+extern "C" void* __stdcall sub_00430570(int, float);
+namespace Con {
+  int __cdecl evaluate(char*, int, int, int, int);
+}
+
+struct Ent44 {
+  virtual void v00() = 0; virtual void v01() = 0; virtual void v02() = 0; virtual void v03() = 0;
+  virtual void v04() = 0; virtual void v05() = 0; virtual void v06() = 0; virtual void v07() = 0;
+  virtual void v08() = 0; virtual void v09() = 0; virtual void v10() = 0; virtual void v11() = 0;
+  virtual void v12() = 0; virtual void v13() = 0; virtual void v14() = 0; virtual void v15() = 0;
+  virtual void v16() = 0; virtual void v17() = 0; virtual void v18() = 0; virtual void v19() = 0;
+  virtual void v20() = 0; virtual void v21() = 0; virtual void v22() = 0; virtual void v23() = 0;
+  virtual void v24() = 0; virtual void v25() = 0; virtual void v26() = 0; virtual void v27() = 0;
+  virtual void v28() = 0; virtual void v29() = 0; virtual void v30() = 0; virtual void v31() = 0;
+  virtual void v32(int) = 0;
+};
+
+struct Sub4b8 {
+  void sub_004BF5B0(int);
+};
+
+struct Mgr {
+  bool sub_0055F0C0();
+  void sub_00560E90(int);
+};
+
+struct Obj431 {
+  void sub_00431110();
+};
+
+struct HUDElement2 {
+  char p0[0x44];
+  Ent44* p44;
+  char p48[0x60 - 0x48];
+  unsigned char b60;
+  char p61[0xc8 - 0x61];
+  int fc8;
+  int fcc;
+  char pd0[0x414 - 0xd0];
+  int* p414;
+  char p418[0x424 - 0x418];
+  int f424;
+  char p428[0x4b8 - 0x428];
+  Sub4b8 s4b8;
+  bool DeactivateElement(int);
+  float sub_005B7140(int, int);
+  bool sub_005A89E0(int arg);
+};
+
+bool HUDElement2::sub_005A89E0(int arg) {
+  if (DeactivateElement(arg)) return true;
+  Ent44* e = p44;
+  b60 &= 0xfe;
+  fcc = 6;
+  fc8 = -1;
+  e->v32(0);
+  f424 = 0;
+  s4b8.sub_004BF5B0(0);
+  Mgr* m = (Mgr*)DAT_008251a8;
+  if (m) {
+    if (m->sub_0055F0C0()) m->sub_00560E90(0);
+  }
+  Con::evaluate(DAT_0074ee04, 0, 0, 0, -1);
+  if (*p414 == 8) {
+    Obj431* o = (Obj431*)sub_00430570(0xdd, sub_005B7140(4, 0));
+    o->sub_00431110();
+  }
+  return false;
 }
 
 // ============================================================================

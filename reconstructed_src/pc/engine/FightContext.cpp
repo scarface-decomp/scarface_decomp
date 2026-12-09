@@ -1,8 +1,8 @@
 // ============================================================================
-// SCARFACE: THE WORLD IS YOURS — Retail PC Scarface.exe v1.00.2, engine/FightContext.cpp (7 verified)
+// SCARFACE: THE WORLD IS YOURS — Retail PC Scarface.exe v1.00.2, engine/FightContext.cpp (8 verified)
 // GENERATED from reports/verified_registry.json by portal/tools/registry_outputs.py. Do not edit.
-// PROGRESS: 7 of 9 functions matched (77.78%). NOT COMPLETE YET.
-// The 2 still to do are listed in their place in Original_Binary_Order_PC_1002.cpp as "// [TODO] address name (size)"
+// PROGRESS: 8 of 9 functions matched (88.89%). NOT COMPLETE YET.
+// The 1 still to do are listed in their place in Original_Binary_Order_PC_1002.cpp as "// [TODO] address name (size)"
 // lines, so you can see what is missing and where; matched ones are the C++ itself.
 // Every [VERIFIED] block compiled byte-for-byte with Microsoft (R) 32-bit C/C++ Optimizing Compiler Version 13.10.3052 for 80x86.
 // Blocks marked 'excerpt' are cut from the named source file and are built from that file;
@@ -290,6 +290,47 @@ FightContext* FightContext::vfunc_03(int a1)
         sub_0043CE70((int)this);
     }
     return this;
+}
+
+// ============================================================================
+// [VERIFIED] FightContext::vfunc_08 (0x00434CC0, 96 B)
+// By: dnb4ever | Flags: /O2 /Ot /Oy /G7 /Gd /GR /EHsc /Zp4
+// What it does: Returns the first non-empty result found by looking up each item in the object's list, or 0 if none.
+// ============================================================================
+// bin: pc
+// va: 0x00434CC0
+// what: Returns the first non-empty result found by looking up each item in the object's list, or 0 if none.
+// how: read
+// tool: x86-msvc71-r001 (fine-tuned local model)
+// verify: python portal/verify.py reports/to_submit/pc_00434CC0.cpp --va 0x00434CC0 --bin pc --match 'sub_00434CC0'
+// unit: byte twin of xb 0x00021A20 (sub_00021A20): its verified C++ with the addresses renamed (portal/scripts/port_twins.py)
+// origin-tool: Claude Opus 5.5 (the xb match), carried over by port_twins.py
+
+extern "C" char DAT_007BA5B4[];
+extern "C" char DAT_007BD480[];
+extern "C" char DAT_007BD4AC[];
+extern "C" char DAT_007BD4C8[];
+extern "C" int __cdecl sub_007027CC(int, int, int, int, int);
+
+struct Unk_00434CC0 {
+    char pad_00[0x2C]; /* off 0x0 */
+    int unk2C;         /* off 0x2C */
+    int *unk30;        /* off 0x30 */
+};
+
+int __stdcall sub_00434CC0(int arg0) {
+    Unk_00434CC0 *obj = (Unk_00434CC0 *)sub_007027CC(arg0, 0, (int)DAT_007BD4AC, (int)DAT_007BD4C8, 0);
+    if (obj != 0) {
+        int count = obj->unk2C;
+        for (int i = 0; i < count; i++) {
+            int ptr = obj->unk30[i];
+            int result = sub_007027CC(ptr, 0, (int)DAT_007BA5B4, (int)DAT_007BD480, 0);
+            if (result != 0) {
+                return result;
+            }
+        }
+    }
+    return 0;
 }
 
 // ============================================================================

@@ -1,9 +1,7 @@
 // ============================================================================
-// SCARFACE: THE WORLD IS YOURS — Retail PC Scarface.exe v1.00.2, engine/Mod_DestroyObject.cpp (2 verified)
+// SCARFACE: THE WORLD IS YOURS — Retail PC Scarface.exe v1.00.2, engine/Mod_DestroyObject.cpp (3 verified)
 // GENERATED from reports/verified_registry.json by portal/tools/registry_outputs.py. Do not edit.
-// PROGRESS: 2 of 3 functions matched (66.67%). NOT COMPLETE YET.
-// The 1 still to do are listed in their place in Original_Binary_Order_PC_1002.cpp as "// [TODO] address name (size)"
-// lines, so you can see what is missing and where; matched ones are the C++ itself.
+// PROGRESS: COMPLETE. All 3 functions are matched.
 // Every [VERIFIED] block compiled byte-for-byte with Microsoft (R) 32-bit C/C++ Optimizing Compiler Version 13.10.3052 for 80x86.
 // Blocks marked 'excerpt' are cut from the named source file and are built from that file;
 // every other block compiles on its own. The file as a whole is not one translation unit.
@@ -99,5 +97,49 @@ bool Self::sub_005437D0(int a1, Arg* a2)
         e->sub_004FF6C0(r, m0c, m14);
     }
     return true;
+}
+
+// ============================================================================
+// [VERIFIED] AICommandMods::Mod_DestroyObject::vfunc_03 (0x00543830, 62 B)
+// By: dnb4ever | Flags: /O2 /Ot /Oy /G6 /Gd /GR /EHsc /Zp4
+// What it does: Looks up the entry for this object's stored id and passes the resolved value to the given manager.
+// ============================================================================
+// bin: pc
+// va: 0x00543830
+// what: Looks up the entry for this object's stored id and passes the resolved value to the given manager.
+// how: read
+// tool: claude-haiku
+extern "C" char DAT_007B8C70[];
+extern "C" char DAT_007B8CBC[];
+extern "C" int __cdecl sub_00443A30(int, int);
+extern "C" int __cdecl sub_007027CC(int, int, int, int, int);
+
+class Mgr_A_00543830
+{
+public:
+    int sub_00574010();
+};
+
+class Mgr_B_00543830
+{
+public:
+    void sub_004FB760(int);
+};
+
+class Class_00543830
+{
+public:
+    void sub_00543830(int a1, int a2);
+    char m_pad00[0x10];
+    int m_Field10; // +0x10
+};
+
+void Class_00543830::sub_00543830(int a1, int a2)
+{
+    int t1 = ((Mgr_A_00543830*)a2)->sub_00574010();
+    int t2 = m_Field10;
+    int r = sub_00443A30(t2, 0);
+    int r2 = sub_007027CC(r, 0, (int)DAT_007B8C70, (int)DAT_007B8CBC, 0);
+    ((Mgr_B_00543830*)t1)->sub_004FB760(r2);
 }
 

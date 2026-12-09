@@ -1,8 +1,8 @@
 // ============================================================================
-// SCARFACE: THE WORLD IS YOURS — Retail PC Scarface.exe v1.00.2, fe/PauseMenuPageRewards.cpp (6 verified)
+// SCARFACE: THE WORLD IS YOURS — Retail PC Scarface.exe v1.00.2, fe/PauseMenuPageRewards.cpp (8 verified)
 // GENERATED from reports/verified_registry.json by portal/tools/registry_outputs.py. Do not edit.
-// PROGRESS: 6 of 12 functions matched (50.00%). NOT COMPLETE YET.
-// The 6 still to do are listed in their place in Original_Binary_Order_PC_1002.cpp as "// [TODO] address name (size)"
+// PROGRESS: 8 of 12 functions matched (66.67%). NOT COMPLETE YET.
+// The 4 still to do are listed in their place in Original_Binary_Order_PC_1002.cpp as "// [TODO] address name (size)"
 // lines, so you can see what is missing and where; matched ones are the C++ itself.
 // Every [VERIFIED] block compiled byte-for-byte with Microsoft (R) 32-bit C/C++ Optimizing Compiler Version 13.10.3052 for 80x86.
 // Blocks marked 'excerpt' are cut from the named source file and are built from that file;
@@ -115,6 +115,59 @@ bool PauseMenuPageRewards::vfunc_45(int a1)
         m_Field7C = 0;
     }
     return false;
+}
+
+// ============================================================================
+// [VERIFIED] PauseMenuPageRewards::vfunc_63 (0x005E4C10, 90 B)
+// By: dnb4ever | Flags: /O2 /Ot /Oy /G6 /Gd /GR /EHsc /Zp4
+// What it does: Plays a sound when the state is one and the looked-up name for the current item is empty or excluded.
+// ============================================================================
+// bin: pc
+// va: 0x005E4C10
+// what: Plays a sound when the state is one and the looked-up name for the current item is empty or excluded.
+// how: read
+// tool: claude-haiku
+struct Field68
+{
+    virtual void vfunc_00();
+    virtual void vfunc_01();
+    virtual void vfunc_02();
+    virtual void vfunc_03();
+    virtual void vfunc_04();
+    virtual void vfunc_05();
+    virtual void vfunc_06();
+    virtual int vfunc_07();
+};
+
+extern "C" char DAT_007503C8[];
+extern "C" char DAT_00759218[];
+extern "C" char DAT_00759238[];
+extern "C" void __cdecl FrontendPlaySound(int);
+extern "C" bool __cdecl IsNonEmptyNonExcludedName(int);
+extern "C" int __cdecl sub_00491A70(int, int);
+extern "C" int __fastcall sub_005DBF70(void*);
+
+class Class_005E4C10
+{
+public:
+    void sub_005E4C10();
+    char m_pad00[0x68];
+    Field68* m_Field68; // +0x68
+    char m_pad6C[0x14];
+    int m_Field80; // +0x80
+};
+
+void Class_005E4C10::sub_005E4C10()
+{
+    if (m_Field80 == 1) {
+        if (sub_005DBF70(m_Field68) > 0) {
+            int t2 = m_Field68->vfunc_07();
+            if (!IsNonEmptyNonExcludedName(sub_00491A70((int)DAT_00759238, *(int*)(t2 + 8)))) {
+                sub_00491A70((int)DAT_00759218, *(int*)(t2 + 8));
+                FrontendPlaySound((int)DAT_007503C8);
+            }
+        }
+    }
 }
 
 // ============================================================================
@@ -279,6 +332,82 @@ void sub_005E4DB0_Obj::sub_005E4DB0()
     }
     ((DS7c*)*(int*)(s + 0x7c))->sub_005C5320();
     FrontendPlaySound((int)DAT_0074d020);
+}
+
+// ============================================================================
+// [VERIFIED] PauseMenuPageRewards::vfunc_62 (0x005E4F70, 147 B)
+// By: dnb4ever | Flags: /O2 /Ot /Oy /G7 /Gd /GR /EHsc /Zp4
+// What it does: Probably updates the text for the current state and triggers a follow-up when a looked-up name is non-empty.
+// ============================================================================
+// bin: pc
+// va: 0x005E4F70
+// what: Probably updates the text for the current state and triggers a follow-up when a looked-up name is non-empty.
+// how: read
+// tool: claude-haiku
+extern "C" char DAT_00759098[];
+extern "C" char DAT_00759238[];
+extern "C" char DAT_00759278[];
+extern "C" int __cdecl sub_00491A70(char *, int);
+extern "C" bool __cdecl IsNonEmptyNonExcludedName(int);
+
+struct Obj_005E4F70
+{
+    char pad[8];
+    int m_Field8;
+};
+
+class VA_005E4F70
+{
+public:
+    virtual void v0();
+    virtual void v1();
+    virtual void v2();
+    virtual void v3(int, char *);
+    virtual void v4();
+    virtual void v5(int, char *);
+    virtual void v6();
+    virtual Obj_005E4F70 *v7();
+};
+
+class Class_005DBF70
+{
+public:
+    int sub_005DBF70();
+};
+
+class Class_005C5320
+{
+public:
+    void sub_005C5320();
+};
+
+class Class_005E4F70
+{
+public:
+    void sub_005E4F70();
+    char m_pad00[0x68];
+    int m_Field68;
+    char m_pad6C[0x10];
+    int m_Field7C;
+    int m_Field80;
+};
+
+void Class_005E4F70::sub_005E4F70()
+{
+    if (m_Field7C == 0) return;
+    if (m_Field68 == 0) return;
+    ((VA_005E4F70 *)m_Field68)->v5(0, DAT_00759098);
+    if (m_Field80 == 1) {
+        if (((Class_005DBF70 *)m_Field68)->sub_005DBF70() > 0) {
+            Obj_005E4F70 *o = ((VA_005E4F70 *)m_Field68)->v7();
+            if (IsNonEmptyNonExcludedName(sub_00491A70(DAT_00759238, o->m_Field8))) {
+                sub_00491A70(DAT_00759278, o->m_Field8);
+                ((Class_005C5320 *)m_Field68)->sub_005C5320();
+            }
+        }
+    } else if (m_Field80 == 2) {
+        ((VA_005E4F70 *)m_Field7C)->v3(0, DAT_00759098);
+    }
 }
 
 // ============================================================================

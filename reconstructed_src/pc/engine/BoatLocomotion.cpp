@@ -1,8 +1,8 @@
 // ============================================================================
-// SCARFACE: THE WORLD IS YOURS — Retail PC Scarface.exe v1.00.2, engine/BoatLocomotion.cpp (4 verified)
+// SCARFACE: THE WORLD IS YOURS — Retail PC Scarface.exe v1.00.2, engine/BoatLocomotion.cpp (5 verified)
 // GENERATED from reports/verified_registry.json by portal/tools/registry_outputs.py. Do not edit.
-// PROGRESS: 4 of 7 functions matched (57.14%). NOT COMPLETE YET.
-// The 3 still to do are listed in their place in Original_Binary_Order_PC_1002.cpp as "// [TODO] address name (size)"
+// PROGRESS: 5 of 7 functions matched (71.43%). NOT COMPLETE YET.
+// The 2 still to do are listed in their place in Original_Binary_Order_PC_1002.cpp as "// [TODO] address name (size)"
 // lines, so you can see what is missing and where; matched ones are the C++ itself.
 // Every [VERIFIED] block compiled byte-for-byte with Microsoft (R) 32-bit C/C++ Optimizing Compiler Version 13.10.3052 for 80x86.
 // Blocks marked 'excerpt' are cut from the named source file and are built from that file;
@@ -128,6 +128,57 @@ BoatLocomotion* BoatLocomotion::vfunc_00(int a1)
         sub_0043CE70((int)this);
     }
     return this;
+}
+
+// ============================================================================
+// [VERIFIED] BoatLocomotion::vfunc_02 (0x004C72C0, 78 B)
+// By: dnb4ever | Flags: /O2 /Ot /Oy /G7 /Gd /GR /EHsc /Zp4
+// What it does: Calls a shared helper, then forwards two derived values and a flag to a sub-handler when both are present.
+// ============================================================================
+// bin: pc
+// va: 0x004C72C0
+// what: Calls a shared helper, then forwards two derived values and a flag to a sub-handler when both are present.
+// how: read
+// tool: x86-msvc71-q27-auto-r001 (fine-tuned local model)
+struct Unk_004C72C0 {
+    char pad_00[0x34];  /* off 0x00 */
+    int unk34;          /* off 0x34 */
+    char pad_38[0x4F5]; /* off 0x38 */
+    bool unk52D;        /* off 0x52D */
+};
+
+struct Field0C {
+    void sub_004E03D0(int, int, bool);
+};
+
+struct Field08 {
+    int sub_004C6B70();
+    int sub_004C6C20();
+};
+
+extern "C" void __stdcall sub_00438400(int);
+
+class Class_004C72C0 {
+  public:
+    void sub_004C72C0(int arg0);
+    char m_pad00[0x4];       /* off 0x00 */
+    Unk_004C72C0 *m_Field04; /* off 0x04 */
+    Field08 *m_Field08;      /* off 0x08 */
+    Field0C m_Field0C;       /* off 0x0C */
+};
+
+void Class_004C72C0::sub_004C72C0(int arg0) {
+    int value1;
+    int value2;
+
+    sub_00438400(arg0);
+    if (m_Field04 && m_Field08) {
+        value1 = m_Field08->sub_004C6B70();
+        value2 = m_Field08->sub_004C6C20();
+        if (value1 && value2) {
+            m_Field0C.sub_004E03D0((int)&m_Field04->unk34, value2, m_Field04->unk52D);
+        }
+    }
 }
 
 // ============================================================================

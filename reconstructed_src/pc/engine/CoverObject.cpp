@@ -1,8 +1,8 @@
 // ============================================================================
-// SCARFACE: THE WORLD IS YOURS — Retail PC Scarface.exe v1.00.2, engine/CoverObject.cpp (4 verified)
+// SCARFACE: THE WORLD IS YOURS — Retail PC Scarface.exe v1.00.2, engine/CoverObject.cpp (5 verified)
 // GENERATED from reports/verified_registry.json by portal/tools/registry_outputs.py. Do not edit.
-// PROGRESS: 4 of 6 functions matched (66.67%). NOT COMPLETE YET.
-// The 2 still to do are listed in their place in Original_Binary_Order_PC_1002.cpp as "// [TODO] address name (size)"
+// PROGRESS: 5 of 6 functions matched (83.33%). NOT COMPLETE YET.
+// The 1 still to do are listed in their place in Original_Binary_Order_PC_1002.cpp as "// [TODO] address name (size)"
 // lines, so you can see what is missing and where; matched ones are the C++ itself.
 // Every [VERIFIED] block compiled byte-for-byte with Microsoft (R) 32-bit C/C++ Optimizing Compiler Version 13.10.3052 for 80x86.
 // Blocks marked 'excerpt' are cut from the named source file and are built from that file;
@@ -186,5 +186,62 @@ void CoverObject::vfunc_32(int a1)
 {
     vfunc_30(a1 + 32);
     sub_00442090(a1);
+}
+
+// ============================================================================
+// [VERIFIED] CoverObject::vfunc_13 (0x0051C7D0, 113 B)
+// By: dnb4ever | Flags: /O2 /Ot /Oy /G7 /Gd /GR /EHsc /Zp4
+// What it does: Probably flags this object and, when it has a linked target, passes the matching sub-entry to one of two handlers.
+// ============================================================================
+// bin: pc
+// va: 0x0051C7D0
+// what: Probably flags this object and, when it has a linked target, passes the matching sub-entry to one of two handlers.
+// how: read
+// tool: x86-msvc71-q27-auto-r001 (fine-tuned local model)
+// Same machine code as sub_001120C0 (0x001120C0), which was matched first;
+// its addresses and names were swapped for this function's.
+// sub_0051C7D0 (0x0051C7D0, 113 bytes)
+// Starter code written from the disassembly. Names and types are guesses; rename and
+// retype them as you work it out. Calls and globals already use their real addresses.
+
+extern "C" char DAT_007B8C70[];
+extern "C" char DAT_007BA6C8[];
+extern "C" char DAT_007C94BC[];
+extern "C" int __cdecl sub_004447B0(int);
+extern "C" int __cdecl sub_007027CC(int, int, int, int, int);
+
+class Class_0051C7D0
+{
+public:
+    void sub_0051C7D0();
+    void sub_0051C6B0(int);
+    void sub_0051C710(int);
+    char m_pad00[0x1E];
+    unsigned char m_Field1E; // +0x1E
+    char m_pad1F[0x59];
+    unsigned char m_Field78; // +0x78
+    char m_pad79[0x7];
+    int m_Field80; // +0x80
+};
+
+void Class_0051C7D0::sub_0051C7D0()
+{
+    int t1, t3;
+
+    t1 = m_Field80;
+    m_Field1E |= 2;
+    if (!m_Field80) goto L_6F;
+    if (!(m_Field78 & 1)) {
+        t3 = sub_007027CC(sub_004447B0(t1), 0, (int)DAT_007B8C70, (int)DAT_007BA6C8, 0);
+        if (!t3) goto L_6F;
+        sub_0051C6B0(t3);
+        return;
+    }
+    t3 = sub_007027CC(sub_004447B0(t1), 0, (int)DAT_007B8C70, (int)DAT_007C94BC, 0);
+    if (t3) {
+        sub_0051C710(t3);
+    }
+L_6F:
+    ;
 }
 

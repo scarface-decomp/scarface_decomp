@@ -1,8 +1,8 @@
 // ============================================================================
-// SCARFACE: THE WORLD IS YOURS — Retail PC Scarface.exe v1.00.2, pure3d/d3dVehicleShader.cpp (15 verified)
+// SCARFACE: THE WORLD IS YOURS — Retail PC Scarface.exe v1.00.2, pure3d/d3dVehicleShader.cpp (16 verified)
 // GENERATED from reports/verified_registry.json by portal/tools/registry_outputs.py. Do not edit.
-// PROGRESS: 15 of 20 functions matched (75.00%). NOT COMPLETE YET.
-// The 5 still to do are listed in their place in Original_Binary_Order_PC_1002.cpp as "// [TODO] address name (size)"
+// PROGRESS: 16 of 20 functions matched (80.00%). NOT COMPLETE YET.
+// The 4 still to do are listed in their place in Original_Binary_Order_PC_1002.cpp as "// [TODO] address name (size)"
 // lines, so you can see what is missing and where; matched ones are the C++ itself.
 // Every [VERIFIED] block compiled byte-for-byte with Microsoft (R) 32-bit C/C++ Optimizing Compiler Version 13.10.3052 for 80x86.
 // Blocks marked 'excerpt' are cut from the named source file and are built from that file;
@@ -97,6 +97,40 @@ void* d3dVehicleShader::vfunc_04()
     return DAT_007331B0;
 }
 
+}
+
+// ============================================================================
+// [VERIFIED] pure3d::d3dVehicleShader::vfunc_36 (0x00707EB0, 35 B)
+// By: dnb4ever | Flags: /O2 /Ot /Oy /G6 /Gd /GR /EHsc /Zp4
+// ============================================================================
+// Same machine code as pure3d::d3dExtWin32Control::vfunc_52 (PC 0x0065EC10), which was matched first;
+// its addresses and names were swapped for this function's.
+// bin: pc
+// va: 0x00707EB0
+// what: Returns a copy of the stored three-component vector.
+// how: read
+// tool: x86-msvc71-q27-auto-r001 (fine-tuned local model)
+// verify: python portal/verify.py reports/to_submit/pc_00707EB0.cpp --va 0x00707EB0 --bin pc --match 'sub_00707EB0'
+// origin-what: Returns a copy of a three-number vector kept in a global.
+// origin-how: twin
+// unit: byte twin of xb 0x00275830 (sub_00275830): its verified C++ with the addresses renamed (portal/scripts/port_twins.py)
+// origin-tool: Claude Opus 5.5 (the xb match), carried over by port_twins.py
+
+// sub_00707EB0 (0x00275830, 35 bytes)
+
+struct Struct_00707EB0
+{
+    float m_Field00; // +0x00
+    float m_Field04; // +0x04
+    float m_Field08; // +0x08
+};
+
+extern "C" Struct_00707EB0 DAT_007EC4F0;
+
+// Returns the global by value.
+extern "C" Struct_00707EB0 __stdcall sub_00707EB0(void)
+{
+    return DAT_007EC4F0;
 }
 
 // ============================================================================

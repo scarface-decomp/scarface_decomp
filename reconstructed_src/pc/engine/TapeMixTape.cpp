@@ -1,9 +1,7 @@
 // ============================================================================
-// SCARFACE: THE WORLD IS YOURS — Retail PC Scarface.exe v1.00.2, engine/TapeMixTape.cpp (5 verified)
+// SCARFACE: THE WORLD IS YOURS — Retail PC Scarface.exe v1.00.2, engine/TapeMixTape.cpp (6 verified)
 // GENERATED from reports/verified_registry.json by portal/tools/registry_outputs.py. Do not edit.
-// PROGRESS: 5 of 6 functions matched (83.33%). NOT COMPLETE YET.
-// The 1 still to do are listed in their place in Original_Binary_Order_PC_1002.cpp as "// [TODO] address name (size)"
-// lines, so you can see what is missing and where; matched ones are the C++ itself.
+// PROGRESS: COMPLETE. All 6 functions are matched.
 // Every [VERIFIED] block compiled byte-for-byte with Microsoft (R) 32-bit C/C++ Optimizing Compiler Version 13.10.3052 for 80x86.
 // Blocks marked 'excerpt' are cut from the named source file and are built from that file;
 // every other block compiles on its own. The file as a whole is not one translation unit.
@@ -30,6 +28,39 @@ public:
 void* TapeMixTape::vfunc_00()
 {
     return DAT_0082B750;
+}
+
+// ============================================================================
+// [VERIFIED] TapeMixTape::vfunc_00 (0x005F1580, 84 B)
+// By: dnb4ever | Flags: /O2 /Ot /Oy /G7 /Gd /GR /EHsc /Zp4
+// What it does: Returns how many of the twelve stored values are zero or positive.
+// ============================================================================
+// bin: pc
+// va: 0x005F1580
+// what: Returns how many of the twelve stored values are zero or positive.
+// how: read
+// tool: x86-msvc71-q27-auto-r001 (fine-tuned local model)
+// verify: python portal/verify.py reports/to_submit/pc_005F1580.cpp --va 0x005F1580 --bin pc --match 'sub_005F1580' --flags '/O2 /Ot /Oy /G7 /Gd /GR /EHsc /Zp4'
+// unit: same source as xb 0x001D7C70 (sub_001D7C70): its verified C++ with the addresses renamed (portal/scripts/port_twins.py)
+// origin-tool: Claude Opus 5.5 (the xb match), carried over by port_twins.py
+
+class Class_005F1580 {
+  public:
+    int sub_005F1580();
+    char m_pad00[0x4];   /* off 0x00 */
+    short m_Field04[12]; /* off 0x04 */
+};
+
+int Class_005F1580::sub_005F1580() {
+    int result = 0;
+    int i;
+
+    for (i = 0; i < 12; i++) {
+        if (m_Field04[i] >= 0) {
+            result++;
+        }
+    }
+    return result;
 }
 
 // ============================================================================

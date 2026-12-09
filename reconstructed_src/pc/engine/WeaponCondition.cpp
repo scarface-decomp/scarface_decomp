@@ -1,9 +1,7 @@
 // ============================================================================
-// SCARFACE: THE WORLD IS YOURS — Retail PC Scarface.exe v1.00.2, engine/WeaponCondition.cpp (2 verified)
+// SCARFACE: THE WORLD IS YOURS — Retail PC Scarface.exe v1.00.2, engine/WeaponCondition.cpp (3 verified)
 // GENERATED from reports/verified_registry.json by portal/tools/registry_outputs.py. Do not edit.
-// PROGRESS: 2 of 3 functions matched (66.67%). NOT COMPLETE YET.
-// The 1 still to do are listed in their place in Original_Binary_Order_PC_1002.cpp as "// [TODO] address name (size)"
-// lines, so you can see what is missing and where; matched ones are the C++ itself.
+// PROGRESS: COMPLETE. All 3 functions are matched.
 // Every [VERIFIED] block compiled byte-for-byte with Microsoft (R) 32-bit C/C++ Optimizing Compiler Version 13.10.3052 for 80x86.
 // Blocks marked 'excerpt' are cut from the named source file and are built from that file;
 // every other block compiles on its own. The file as a whole is not one translation unit.
@@ -77,5 +75,44 @@ WeaponCondition* WeaponCondition::vfunc_03(int a1)
         sub_006E9810((int)this);
     }
     return this;
+}
+
+// ============================================================================
+// [VERIFIED] WeaponCondition::vfunc_15 (0x00593770, 55 B)
+// By: dnb4ever | Flags: /O2 /Ot /Oy /G6 /Gd /GR /EHsc /Zp4
+// What it does: Returns true when the state reported by the object referenced by the given record matches this object's stored value.
+// ============================================================================
+// bin: pc
+// va: 0x00593770
+// what: Returns true when the state reported by the object referenced by the given record matches this object's stored value.
+// how: read
+// tool: claude-haiku
+extern "C" int __cdecl sub_00443A00(int);
+
+class Ref_00572CC0
+{
+public:
+    int sub_00572CC0();
+    int pad;
+};
+
+class Class_00593770
+{
+public:
+    bool sub_00593770(int a1, int a2);
+    char m_pad00[0x10];
+    int m_Field10;
+};
+
+bool Class_00593770::sub_00593770(int a1, int a2)
+{
+    bool bl = false;
+    if (a1) {
+        int t1 = sub_00443A00(*(int*)(a1 + 0x1c));
+        if (t1) {
+            bl = (((Ref_00572CC0*)t1)->sub_00572CC0() == m_Field10);
+        }
+    }
+    return bl;
 }
 

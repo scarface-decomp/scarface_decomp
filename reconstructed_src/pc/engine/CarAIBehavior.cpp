@@ -1,8 +1,8 @@
 // ============================================================================
-// SCARFACE: THE WORLD IS YOURS — Retail PC Scarface.exe v1.00.2, engine/CarAIBehavior.cpp (3 verified)
+// SCARFACE: THE WORLD IS YOURS — Retail PC Scarface.exe v1.00.2, engine/CarAIBehavior.cpp (4 verified)
 // GENERATED from reports/verified_registry.json by portal/tools/registry_outputs.py. Do not edit.
-// PROGRESS: 3 of 10 functions matched (30.00%). NOT COMPLETE YET.
-// The 7 still to do are listed in their place in Original_Binary_Order_PC_1002.cpp as "// [TODO] address name (size)"
+// PROGRESS: 4 of 10 functions matched (40.00%). NOT COMPLETE YET.
+// The 6 still to do are listed in their place in Original_Binary_Order_PC_1002.cpp as "// [TODO] address name (size)"
 // lines, so you can see what is missing and where; matched ones are the C++ itself.
 // Every [VERIFIED] block compiled byte-for-byte with Microsoft (R) 32-bit C/C++ Optimizing Compiler Version 13.10.3052 for 80x86.
 // Blocks marked 'excerpt' are cut from the named source file and are built from that file;
@@ -62,6 +62,59 @@ public:
 void CarAIBehavior::vfunc_32()
 {
     sub_00447FF0();
+}
+
+// ============================================================================
+// [VERIFIED] CarAIBehavior::vfunc_33 (0x0054C160, 90 B)
+// By: dnb4ever | Flags: /O2 /Ot /Oy /G7 /Gd /GR /EHsc /Zp4
+// What it does: Returns a yes or no result for the current state, with fixed answers for low states and a child check for two others.
+// ============================================================================
+// bin: pc
+// va: 0x0054C160
+// what: Returns a yes or no result for the current state, with fixed answers for low states and a child check for two others.
+// how: read
+// tool: gemini-4 (high effort)
+struct Obj_0054C160
+{
+    bool sub_00637470();
+};
+
+struct Field94
+{
+    Obj_0054C160* sub_00636650();
+};
+
+class Class_0054C160
+{
+public:
+    int sub_0054C160();
+    char m_pad00[0x94];
+    Field94* m_Field94; // +0x94
+    char m_pad98[0x10];
+    int m_FieldA8; // +0xA8
+};
+
+int Class_0054C160::sub_0054C160()
+{
+    int res = 1;
+    switch (m_FieldA8)
+    {
+    case 0:
+    case 1:
+    case 2:
+        return 1;
+    case 3:
+    case 4:
+    case 5:
+    case 6:
+    case 7:
+        return 0;
+    case 8:
+    case 9:
+        res = !m_Field94->sub_00636650()->sub_00637470();
+        break;
+    }
+    return res;
 }
 
 // ============================================================================

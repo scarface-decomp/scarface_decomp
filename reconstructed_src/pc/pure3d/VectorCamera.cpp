@@ -1,8 +1,8 @@
 // ============================================================================
-// SCARFACE: THE WORLD IS YOURS — Retail PC Scarface.exe v1.00.2, pure3d/VectorCamera.cpp (10 verified)
+// SCARFACE: THE WORLD IS YOURS — Retail PC Scarface.exe v1.00.2, pure3d/VectorCamera.cpp (17 verified)
 // GENERATED from reports/verified_registry.json by portal/tools/registry_outputs.py. Do not edit.
-// PROGRESS: 10 of 21 functions matched (47.62%). NOT COMPLETE YET.
-// The 11 still to do are listed in their place in Original_Binary_Order_PC_1002.cpp as "// [TODO] address name (size)"
+// PROGRESS: 17 of 21 functions matched (80.95%). NOT COMPLETE YET.
+// The 4 still to do are listed in their place in Original_Binary_Order_PC_1002.cpp as "// [TODO] address name (size)"
 // lines, so you can see what is missing and where; matched ones are the C++ itself.
 // Every [VERIFIED] block compiled byte-for-byte with Microsoft (R) 32-bit C/C++ Optimizing Compiler Version 13.10.3052 for 80x86.
 // Blocks marked 'excerpt' are cut from the named source file and are built from that file;
@@ -296,6 +296,255 @@ int Class_0069E3E0::sub_0069E3E0(int a1)
 }
 
 // ============================================================================
+// [VERIFIED] pure3d::VectorCamera::vfunc_19 (0x0069E400, 146 B)
+// By: dnb4ever | Flags: /O2 /Ot /Oy /G6 /Gd /GR /EHsc /Zp4
+// What it does: Returns true when the point lies inside the object's bounding limits and all of its side planes.
+// ============================================================================
+// bin: pc
+// va: 0x0069E400
+// what: Returns true when the point lies inside the object's bounding limits and all of its side planes.
+// how: read
+// tool: claude-haiku
+class Class_0069E400 {
+public:
+    bool sub_0069E400(float* a1, float a2);
+    char m_pad00[0x1C];
+    float m_1C;
+    float m_20;
+    char m_pad24[0x8];
+    float m_2C;
+    float m_30;
+    float m_34;
+    float m_38;
+    float m_3C;
+    float m_40;
+    float m_44;
+    float m_48;
+};
+
+bool Class_0069E400::sub_0069E400(float* a1, float a2) {
+    if (a2 + a1[2] < m_1C) return false;
+    if (a1[2] - a2 > m_20) return false;
+    if (m_2C * a1[0] + m_30 * a1[2] > a2) return false;
+    if (m_34 * a1[0] + m_38 * a1[2] > a2) return false;
+    if (m_40 * a1[2] + m_3C * a1[1] > a2) return false;
+    if (m_48 * a1[2] + m_44 * a1[1] > a2) return false;
+    return true;
+}
+
+// ============================================================================
+// [VERIFIED] pure3d::VectorCamera::vfunc_18 (0x0069E4A0, 153 B)
+// By: dnb4ever | Flags: /O2 /Ot /Oy /G6 /Gd /GR /EHsc /Zp4
+// What it does: Checks whether a point is within the object's extents and side planes, returning true only if it passes every test.
+// ============================================================================
+// bin: pc
+// va: 0x0069E4A0
+// what: Checks whether a point is within the object's extents and side planes, returning true only if it passes every test.
+// how: read
+// tool: claude-haiku
+// Scarface sub_0069E4A0 attempt
+#define F(T, o) (*(T*)((char*)this + (o)))
+
+class Self {
+public:
+  bool sub_0069E4A0(float* p);
+};
+
+bool Self::sub_0069E4A0(float* p) {
+  float t = p[3];
+  if (t + p[2] < F(float, 0x1c)) return false;
+  if (p[2] - t > F(float, 0x20)) return false;
+  if (F(float, 0x30) * p[2] + F(float, 0x2c) * p[0] > t) return false;
+  if (F(float, 0x38) * p[2] + F(float, 0x34) * p[0] > t) return false;
+  if (F(float, 0x40) * p[2] + F(float, 0x3c) * p[1] > t) return false;
+  if (F(float, 0x48) * p[2] + F(float, 0x44) * p[1] > t) return false;
+  return true;
+}
+
+// ============================================================================
+// [VERIFIED] pure3d::VectorCamera::vfunc_20 (0x0069E540, 57 B)
+// By: dnb4ever | Flags: /O2 /Ot /Oy /G7 /Gd /GR /EHsc /Zp4
+// What it does: Fetches a vector from the sub-object for the input and passes it to the virtual handler, initializing first if needed.
+// ============================================================================
+// bin: pc
+// va: 0x0069E540
+// what: Fetches a vector from the sub-object for the input and passes it to the virtual handler, initializing first if needed.
+// how: read
+// tool: claude-haiku
+// sub_0069E540 (0x0069E540, 57 bytes)
+
+struct Vec3_0069E540 { int x, y, z; };
+
+class Sub4C_0069E540
+{
+public:
+    void sub_006610F0(int a1, Vec3_0069E540* a2);
+    char m_pad[0x80];
+};
+
+class Class_0069E540
+{
+public:
+    virtual void vfunc_00();
+    virtual void vfunc_01();
+    virtual void vfunc_02();
+    virtual void vfunc_03();
+    virtual void vfunc_04();
+    virtual void vfunc_05();
+    virtual void vfunc_06();
+    virtual void vfunc_07();
+    virtual void vfunc_08();
+    virtual void vfunc_09();
+    virtual void vfunc_10();
+    virtual void vfunc_11();
+    virtual void vfunc_12();
+    virtual void vfunc_13();
+    virtual void vfunc_14();
+    virtual void vfunc_15();
+    virtual void vfunc_16();
+    virtual void vfunc_17(Vec3_0069E540*);
+    virtual void vfunc_18();
+    virtual void vfunc_19();
+    virtual void vfunc_20();
+    virtual void vfunc_21();
+    virtual void vfunc_22();
+    virtual void vfunc_23();
+    virtual void vfunc_24();
+    virtual void vfunc_25();
+    virtual void vfunc_26();
+    virtual void vfunc_27();
+    virtual void vfunc_28();
+    virtual void vfunc_29();
+    virtual void vfunc_30();
+    void sub_0069E540(int a1);
+    char m_pad04[0x48];
+    Sub4C_0069E540 m_Field4C; // +0x4C
+    bool m_FieldCC; // +0xCC
+};
+
+void Class_0069E540::sub_0069E540(int a1)
+{
+    Vec3_0069E540 local;
+
+    if (!m_FieldCC) {
+        vfunc_30();
+    }
+    m_Field4C.sub_006610F0(a1, &local);
+    vfunc_17(&local);
+}
+
+// ============================================================================
+// [VERIFIED] pure3d::VectorCamera::vfunc_22 (0x0069E580, 62 B)
+// By: dnb4ever | Flags: /O2 /Ot /Oy /G7 /Gd /GR /EHsc /Zp4
+// What it does: Fetches a vector for the input and passes it with a second value to the virtual handler, initializing first if needed.
+// ============================================================================
+// bin: pc
+// va: 0x0069E580
+// what: Fetches a vector for the input and passes it with a second value to the virtual handler, initializing first if needed.
+// how: read
+// tool: claude-haiku
+class Sub4C
+{
+public:
+    void sub_006610F0(int, int);
+    int m_Field00;
+};
+
+class Class_0069E580
+{
+public:
+    virtual void vfunc_00();
+    virtual void vfunc_01();
+    virtual void vfunc_02();
+    virtual void vfunc_03();
+    virtual void vfunc_04();
+    virtual void vfunc_05();
+    virtual void vfunc_06();
+    virtual void vfunc_07();
+    virtual void vfunc_08();
+    virtual void vfunc_09();
+    virtual void vfunc_10();
+    virtual void vfunc_11();
+    virtual void vfunc_12();
+    virtual void vfunc_13();
+    virtual void vfunc_14();
+    virtual void vfunc_15();
+    virtual void vfunc_16();
+    virtual void vfunc_17();
+    virtual void vfunc_18();
+    virtual void vfunc_19(int, int);
+    virtual void vfunc_20();
+    virtual void vfunc_21();
+    virtual void vfunc_22();
+    virtual void vfunc_23();
+    virtual void vfunc_24();
+    virtual void vfunc_25();
+    virtual void vfunc_26();
+    virtual void vfunc_27();
+    virtual void vfunc_28();
+    virtual void vfunc_29();
+    virtual void vfunc_30();
+    void sub_0069E580(int a1, int a2);
+    char m_pad04[0x48];
+    Sub4C m_Field4C; // +0x4C
+    char m_pad50[0x7C];
+    bool m_FieldCC; // +0xCC
+};
+
+void Class_0069E580::sub_0069E580(int a1, int a2)
+{
+    struct { int x, y, z; } local_4;
+
+    if (!m_FieldCC) {
+        vfunc_30();
+    }
+    m_Field4C.sub_006610F0(a1, (int)(&local_4));
+    vfunc_19((int)(&local_4), a2);
+}
+
+// ============================================================================
+// [VERIFIED] pure3d::VectorCamera::vfunc_21 (0x0069E5C0, 57 B)
+// By: dnb4ever | Flags: /O2 /Ot /Oy /G7 /Gd /GR /EHsc /Zp4
+// What it does: Fetches a four-value result for the input and passes it to the virtual handler, initializing first if needed.
+// ============================================================================
+// bin: pc
+// va: 0x0069E5C0
+// what: Fetches a four-value result for the input and passes it to the virtual handler, initializing first if needed.
+// how: read
+// tool: claude-haiku
+class Sub_0069E5C0
+{
+public:
+    void sub_006611F0(int a, int *p);
+};
+
+class Class_0069E5C0
+{
+public:
+    virtual void v00(void); virtual void v01(void); virtual void v02(void); virtual void v03(void); virtual void v04(void); virtual void v05(void); virtual void v06(void); virtual void v07(void); virtual void v08(void); virtual void v09(void);
+    virtual void v10(void); virtual void v11(void); virtual void v12(void); virtual void v13(void); virtual void v14(void); virtual void v15(void); virtual void v16(void); virtual void v17(void);
+    virtual void vfunc_18(int *p);
+    virtual void v19(void); virtual void v20(void); virtual void v21(void); virtual void v22(void); virtual void v23(void); virtual void v24(void); virtual void v25(void); virtual void v26(void); virtual void v27(void); virtual void v28(void); virtual void v29(void);
+    virtual void vfunc_30(void);
+    void sub_0069E5C0(int a1);
+    char m_pad04[0x48];
+    int m_Field4C; // +0x4C
+    char m_pad50[0x7C];
+    bool m_FieldCC; // +0xCC
+};
+
+void Class_0069E5C0::sub_0069E5C0(int a1)
+{
+    int local[4];
+
+    if (!m_FieldCC) {
+        vfunc_30();
+    }
+    ((Sub_0069E5C0*)((char*)this + 0x4C))->sub_006611F0(a1, local);
+    vfunc_18(local);
+}
+
+// ============================================================================
 // [VERIFIED] pure3d::VectorCamera::vfunc_23 (0x0069E600, 140 B)
 // By: dnb4ever | Flags: /O2 /Ot /Oy /G6 /Gd /GR /EHsc /Zp4
 // What it does: Computes a bit mask describing which side of a set of limits the given point lies on.
@@ -443,6 +692,60 @@ extern "C" void __fastcall sub_0069E6D0(Self* s, int unused) {
 }
 
 // ============================================================================
+// [VERIFIED] pure3d::VectorCamera::vfunc_28 (0x0069E7D0, 69 B)
+// By: dnb4ever | Flags: /O2 /Ot /Oy /G6 /Gd /GR /EHsc /Zp4
+// What it does: Splits an input into two values through a virtual query and passes each one to a virtual handler with its own parameter.
+// ============================================================================
+// bin: pc
+// va: 0x0069E7D0
+// what: Splits an input into two values through a virtual query and passes each one to a virtual handler with its own parameter.
+// how: read
+// tool: claude-haiku
+class Class_0069E7D0
+{
+public:
+    virtual void vfunc_00();
+    virtual void vfunc_01();
+    virtual void vfunc_02();
+    virtual void vfunc_03();
+    virtual void vfunc_04();
+    virtual void vfunc_05();
+    virtual void vfunc_06();
+    virtual void vfunc_07();
+    virtual void vfunc_08();
+    virtual void vfunc_09();
+    virtual void vfunc_10();
+    virtual void vfunc_11();
+    virtual void vfunc_12();
+    virtual void vfunc_13();
+    virtual void vfunc_14();
+    virtual void vfunc_15();
+    virtual void vfunc_16();
+    virtual void vfunc_17();
+    virtual void vfunc_18();
+    virtual void vfunc_19();
+    virtual void vfunc_20();
+    virtual void vfunc_21();
+    virtual void vfunc_22();
+    virtual void vfunc_23();
+    virtual void vfunc_24();
+    virtual void vfunc_25();
+    virtual void vfunc_26();
+    virtual void vfunc_27(int* p, int v);
+    virtual void vfunc_28();
+    virtual void vfunc_29(int a, int* p, int* q);
+    void sub_0069E7D0(int a1, int a2, int a3);
+};
+
+void Class_0069E7D0::sub_0069E7D0(int a1, int a2, int a3)
+{
+    int l[6];
+    vfunc_29(a1, &l[0], &l[3]);
+    vfunc_27(&l[0], a2);
+    vfunc_27(&l[3], a3);
+}
+
+// ============================================================================
 // [VERIFIED] pure3d::VectorCamera::vfunc_27 (0x0069E820, 42 B)
 // By: RRutherrfordd (Founder) | Flags: /O2 /Ot /Oy /G7 /Gd /GR /EHsc /Zp4
 // ============================================================================
@@ -510,5 +813,44 @@ void VectorCamera::vfunc_27(int a1, int a2)
     m_Field8C.sub_006610F0(a1, a2);
 }
 
+}
+
+// ============================================================================
+// [VERIFIED] pure3d::VectorCamera::vfunc_25 (0x0069EA90, 65 B)
+// By: dnb4ever | Flags: /O2 /Ot /Oy /G7 /Gd /GR /EHsc /Zp4
+// What it does: Copies the 64-byte input through two stored blocks, sets a ready flag, applies the block's update, and bumps a counter.
+// ============================================================================
+// bin: pc
+// va: 0x0069EA90
+// what: Copies the 64-byte input through two stored blocks, sets a ready flag, applies the block's update, and bumps a counter.
+// how: read
+// tool: claude-haiku
+extern "C" void* memcpy(void* dst, const void* src, unsigned int n);
+
+struct Blob_0069EA90
+{
+    int v[16];
+    void sub_00660F70();
+};
+
+class Class_0069EA90
+{
+public:
+    void sub_0069EA90(Blob_0069EA90* a1);
+    char m_pad00[0x4C];
+    Blob_0069EA90 m_Field4C;
+    Blob_0069EA90 m_Field8C;
+    bool m_FieldCC;
+    char m_padCD[0xB];
+    int m_FieldD8;
+};
+
+void Class_0069EA90::sub_0069EA90(Blob_0069EA90* a1)
+{
+    memcpy(&m_Field8C, a1, 64);
+    memcpy(&m_Field4C, &m_Field8C, 64);
+    m_FieldCC = true;
+    m_Field4C.sub_00660F70();
+    m_FieldD8 += 1;
 }
 

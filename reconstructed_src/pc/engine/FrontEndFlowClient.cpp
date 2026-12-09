@@ -1,8 +1,8 @@
 // ============================================================================
-// SCARFACE: THE WORLD IS YOURS — Retail PC Scarface.exe v1.00.2, engine/FrontEndFlowClient.cpp (2 verified)
+// SCARFACE: THE WORLD IS YOURS — Retail PC Scarface.exe v1.00.2, engine/FrontEndFlowClient.cpp (3 verified)
 // GENERATED from reports/verified_registry.json by portal/tools/registry_outputs.py. Do not edit.
-// PROGRESS: 2 of 4 functions matched (50.00%). NOT COMPLETE YET.
-// The 2 still to do are listed in their place in Original_Binary_Order_PC_1002.cpp as "// [TODO] address name (size)"
+// PROGRESS: 3 of 4 functions matched (75.00%). NOT COMPLETE YET.
+// The 1 still to do are listed in their place in Original_Binary_Order_PC_1002.cpp as "// [TODO] address name (size)"
 // lines, so you can see what is missing and where; matched ones are the C++ itself.
 // Every [VERIFIED] block compiled byte-for-byte with Microsoft (R) 32-bit C/C++ Optimizing Compiler Version 13.10.3052 for 80x86.
 // Blocks marked 'excerpt' are cut from the named source file and are built from that file;
@@ -52,6 +52,50 @@ int Class_00438FD0::sub_00438FD0(int a1, int a2)
         sub_004889E0(DAT_00735D54);
         Con::evaluate(DAT_00735D34, 0, 0, 0, -1);
         m_Field04 = 0;
+    }
+    return 1;
+}
+
+// ============================================================================
+// [VERIFIED] FrontEndFlowClient::vfunc_03 (0x00439110, 95 B)
+// By: dnb4ever | Flags: /O2 /Ot /Oy /G7 /Gd /GR /EHsc /Zp4
+// What it does: Probably advances a two-step startup sequence each time it is called and returns a status code of 1 or 2.
+// ============================================================================
+// bin: pc
+// va: 0x00439110
+// what: Probably advances a two-step startup sequence each time it is called and returns a status code of 1 or 2.
+// how: read
+// tool: gemini-4 (high effort)
+extern "C" char DAT_00735D9C[];
+extern "C" char DAT_00735D54[];
+extern "C" unsigned char DAT_0080C288;
+extern "C" int DAT_007BD9C8;
+extern "C" void __cdecl sub_004922D0(int, int, int, int, int);
+extern "C" void __cdecl sub_00488A30(int);
+extern "C" void __cdecl sub_004B8210(int);
+
+class Class_00439110
+{
+public:
+    int sub_00439110(int a1, int a2);
+    char m_pad00[0x4];
+    int m_Field04; // +0x04
+};
+
+int Class_00439110::sub_00439110(int a1, int a2)
+{
+    if (!DAT_0080C288) {
+        if (m_Field04 == 0) {
+            sub_004922D0((int)DAT_00735D9C, 0, 0, 0, -1);
+            sub_00488A30((int)DAT_00735D54);
+            sub_004B8210(DAT_007BD9C8);
+            m_Field04 = m_Field04 + 1;
+        }
+        if (m_Field04 == 1) {
+            m_Field04 = 0;
+        } else {
+            return 2;
+        }
     }
     return 1;
 }

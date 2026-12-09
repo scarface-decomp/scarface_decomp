@@ -1,13 +1,118 @@
 // ============================================================================
-// SCARFACE: THE WORLD IS YOURS — Retail PC Scarface.exe v1.00.2, core/ControllerDirectInput.cpp (8 verified)
+// SCARFACE: THE WORLD IS YOURS — Retail PC Scarface.exe v1.00.2, core/ControllerDirectInput.cpp (11 verified)
 // GENERATED from reports/verified_registry.json by portal/tools/registry_outputs.py. Do not edit.
-// PROGRESS: 8 of 20 functions matched (40.00%). NOT COMPLETE YET.
-// The 12 still to do are listed in their place in Original_Binary_Order_PC_1002.cpp as "// [TODO] address name (size)"
+// PROGRESS: 11 of 20 functions matched (55.00%). NOT COMPLETE YET.
+// The 9 still to do are listed in their place in Original_Binary_Order_PC_1002.cpp as "// [TODO] address name (size)"
 // lines, so you can see what is missing and where; matched ones are the C++ itself.
 // Every [VERIFIED] block compiled byte-for-byte with Microsoft (R) 32-bit C/C++ Optimizing Compiler Version 13.10.3052 for 80x86.
 // Blocks marked 'excerpt' are cut from the named source file and are built from that file;
 // every other block compiles on its own. The file as a whole is not one translation unit.
 // ============================================================================
+
+// ============================================================================
+// [VERIFIED] core::ControllerDirectInput::vfunc_06 (0x006DCC90, 76 B)
+// By: dnb4ever | Flags: /O2 /Ot /Oy /G6 /Gd /GR /EHsc /Zp4
+// What it does: Returns a name string for the object's type code, with a default string for unlisted codes.
+// ============================================================================
+// bin: pc
+// va: 0x006DCC90
+// what: Returns a name string for the object's type code, with a default string for unlisted codes.
+// how: read
+// tool: gemini-4 (high effort)
+extern "C" char DAT_007333CC[];
+extern "C" char DAT_007333D8[];
+extern "C" char DAT_00771628[];
+extern "C" char DAT_00771620[];
+
+class Class_006DCC90
+{
+public:
+    const char* sub_006DCC90();
+    char m_pad00[0x3C];
+    int m_Field3C; // +0x3C
+};
+
+const char* Class_006DCC90::sub_006DCC90()
+{
+    switch (m_Field3C & 0xFF)
+    {
+    case 18:
+        return DAT_007333CC;
+    case 20:
+    case 21:
+    case 23:
+    case 24:
+        return DAT_007333D8;
+    case 19:
+        return DAT_00771628;
+    default:
+        return DAT_00771620;
+    }
+}
+
+// ============================================================================
+// [VERIFIED] core::ControllerDirectInput::vfunc_18 (0x006DCDD0, 97 B)
+// By: dnb4ever | Flags: /O2 /Ot /Oy /G7 /Gd /GR /EHsc /Zp4
+// What it does: Sets the controller's input buffer time to 1023 after releasing the device, when the feature flag is on.
+// ============================================================================
+// bin: pc
+// va: 0x006DCDD0
+// what: Sets the controller's input buffer time to 1023 after releasing the device, when the feature flag is on.
+// how: read
+// tool: gemini-4 (high effort)
+// verify: python portal/verify.py x --match 'iSetBufferTime@ControllerDirectInput@core@' --flags "/O2 /Ot /Oy /G7 /Gd /GR /EHsc /Zp4"
+struct DIPROPHEADER {
+    unsigned long dwSize;
+    unsigned long dwHeaderSize;
+    unsigned long dwObj;
+    unsigned long dwHow;
+};
+
+struct DIPROPDWORD {
+    DIPROPHEADER diph;
+    unsigned long dwData;
+};
+
+struct IDirectInputDevice8 {
+    virtual long __stdcall v0();
+    virtual long __stdcall v1();
+    virtual long __stdcall v2();
+    virtual long __stdcall v3();
+    virtual long __stdcall v4();
+    virtual long __stdcall v5();
+    virtual long __stdcall SetProperty(const void* rguidProp, const DIPROPHEADER* pdiph);
+    virtual long __stdcall v7();
+    virtual long __stdcall Unacquire();
+};
+
+namespace core {
+
+class ControllerDirectInput {
+public:
+    void iSetBufferTime(int a1, int a2);
+    char m_pad00[0x260];
+    IDirectInputDevice8* m_Field260; // +0x260
+    int m_Field264;                  // +0x264
+};
+
+void ControllerDirectInput::iSetBufferTime(int a1, int a2)
+{
+    if (m_Field264) {
+        IDirectInputDevice8* dev = m_Field260;
+        if (dev) {
+            dev->Unacquire();
+            DIPROPDWORD dipdw;
+            dipdw.diph.dwSize = sizeof(DIPROPDWORD);
+            dipdw.diph.dwHeaderSize = sizeof(DIPROPHEADER);
+            dipdw.diph.dwObj = 0;
+            dipdw.diph.dwHow = 0;
+            dipdw.dwData = 0x3ff;
+            m_Field260->SetProperty((const void*)1, &dipdw.diph);
+        }
+    }
+}
+
+}
 
 // ============================================================================
 // [VERIFIED] core::ControllerDirectInput::vfunc_05 (0x006DDC80, 7 B)
@@ -41,6 +146,47 @@ void* ControllerDirectInput::vfunc_05()
 {
     return &m_Field144;
 }
+}
+
+// ============================================================================
+// [VERIFIED] core::ControllerDirectInput::vfunc_09 (0x006DDC90, 117 B)
+// By: dnb4ever | Flags: /O2 /Ot /Oy /G7 /Gd /GR /EHsc /Zp4
+// What it does: Counts how many nodes in the linked list have a name matching the given string.
+// ============================================================================
+// bin: pc
+// va: 0x006DDC90
+// what: Counts how many nodes in the linked list have a name matching the given string.
+// how: read
+// tool: glm
+extern "C" int __cdecl strcmp(const char*, const char*);
+
+struct Node
+{
+    virtual void v0()=0; virtual void v1()=0; virtual void v2()=0;
+    virtual void v3()=0; virtual void v4()=0;
+    virtual const char* name()=0;
+    char pad[0x170];
+    Node* next;
+};
+
+class Obj
+{
+public:
+    int sub_006DDC90(char* s);
+    char pad[0x264];
+    Node* head;
+};
+
+int Obj::sub_006DDC90(char* s)
+{
+    int count = 0;
+    if (s) {
+        for (Node* n = head; n; n = n->next) {
+            if (strcmp(s, n->name()) == 0)
+                count++;
+        }
+    }
+    return count;
 }
 
 // ============================================================================

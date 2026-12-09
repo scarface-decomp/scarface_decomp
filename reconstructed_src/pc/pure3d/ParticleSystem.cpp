@@ -1,8 +1,8 @@
 // ============================================================================
-// SCARFACE: THE WORLD IS YOURS — Retail PC Scarface.exe v1.00.2, pure3d/ParticleSystem.cpp (6 verified)
+// SCARFACE: THE WORLD IS YOURS — Retail PC Scarface.exe v1.00.2, pure3d/ParticleSystem.cpp (7 verified)
 // GENERATED from reports/verified_registry.json by portal/tools/registry_outputs.py. Do not edit.
-// PROGRESS: 6 of 9 functions matched (66.67%). NOT COMPLETE YET.
-// The 3 still to do are listed in their place in Original_Binary_Order_PC_1002.cpp as "// [TODO] address name (size)"
+// PROGRESS: 7 of 9 functions matched (77.78%). NOT COMPLETE YET.
+// The 2 still to do are listed in their place in Original_Binary_Order_PC_1002.cpp as "// [TODO] address name (size)"
 // lines, so you can see what is missing and where; matched ones are the C++ itself.
 // Every [VERIFIED] block compiled byte-for-byte with Microsoft (R) 32-bit C/C++ Optimizing Compiler Version 13.10.3052 for 80x86.
 // Blocks marked 'excerpt' are cut from the named source file and are built from that file;
@@ -248,6 +248,53 @@ extern "C" int __fastcall sub_0067D990(char* value, int unused, int value2)
     value2 = value3;
     return (int)((C_00683630*)(int)value)->sub_00683630((unsigned int)value2);
     return result;
+}
+
+// ============================================================================
+// [VERIFIED] pure3d::ParticleSystem::vfunc_03 (0x0067DBF0, 88 B)
+// By: dnb4ever | Flags: /O2 /Ot /Oy /G6 /Gd /GR /EHsc /Zp4
+// What it does: Destroys the object by releasing its two held sub-objects, then frees it when the flag is set.
+// ============================================================================
+// bin: pc
+// va: 0x0067DBF0
+// what: Destroys the object by releasing its two held sub-objects, then frees it when the flag is set.
+// how: read
+// tool: claude-haiku
+extern "C" char DAT_00769AE4[];
+extern "C" void __cdecl sub_006E9810(int);
+
+struct Object {
+    virtual void vfunc_00();
+    virtual void vfunc_01();
+};
+
+class Class_0067DBF0 {
+public:
+    Class_0067DBF0* sub_0067DBF0(int a1);
+    void sub_00683D30();
+    volatile int m_Field00;
+    char m_pad04[0x94];
+    Object* volatile m_Field98;
+    Object* volatile m_Field9C;
+};
+
+Class_0067DBF0* Class_0067DBF0::sub_0067DBF0(int a1) {
+    m_Field00 = (int)&DAT_00769AE4;
+    Object* t1 = m_Field98;
+    if (t1) {
+        t1->vfunc_01();
+        m_Field98 = 0;
+    }
+    Object* t3 = m_Field9C;
+    if (t3) {
+        t3->vfunc_01();
+        m_Field9C = 0;
+    }
+    sub_00683D30();
+    if (a1 & 1) {
+        sub_006E9810((int)this);
+    }
+    return this;
 }
 
 // ============================================================================

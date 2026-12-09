@@ -1,8 +1,8 @@
 // ============================================================================
-// SCARFACE: THE WORLD IS YOURS — Retail PC Scarface.exe v1.00.2, engine/ActiveAirplaneObject.cpp (7 verified)
+// SCARFACE: THE WORLD IS YOURS — Retail PC Scarface.exe v1.00.2, engine/ActiveAirplaneObject.cpp (9 verified)
 // GENERATED from reports/verified_registry.json by portal/tools/registry_outputs.py. Do not edit.
-// PROGRESS: 7 of 15 functions matched (46.67%). NOT COMPLETE YET.
-// The 8 still to do are listed in their place in Original_Binary_Order_PC_1002.cpp as "// [TODO] address name (size)"
+// PROGRESS: 9 of 15 functions matched (60.00%). NOT COMPLETE YET.
+// The 6 still to do are listed in their place in Original_Binary_Order_PC_1002.cpp as "// [TODO] address name (size)"
 // lines, so you can see what is missing and where; matched ones are the C++ itself.
 // Every [VERIFIED] block compiled byte-for-byte with Microsoft (R) 32-bit C/C++ Optimizing Compiler Version 13.10.3052 for 80x86.
 // Blocks marked 'excerpt' are cut from the named source file and are built from that file;
@@ -357,5 +357,141 @@ L_95:
     m_Field650 = r_edi;
 L_9B:
     ;
+}
+
+// ============================================================================
+// [VERIFIED] ActiveAirplaneObject::vfunc_07 (0x0063A030, 72 B)
+// By: dnb4ever | Flags: /O2 /Ot /Oy /G7 /Gd /GR /EHsc /Zp4
+// What it does: Runs the update step and, when its target is valid, performs cleanup and notifies its sub-objects.
+// ============================================================================
+// bin: pc
+// va: 0x0063A030
+// what: Runs the update step and, when its target is valid, performs cleanup and notifies its sub-objects.
+// how: read
+// tool: x86-msvc71-q27-auto-r001 (fine-tuned local model)
+// verify: python portal/verify.py reports/to_submit/pc_0063A030.cpp --va 0x0063A030 --bin pc --match 'sub_0063A030' --flags '/O2 /Ot /Oy /G7 /Gd /GR /EHsc /Zp4'
+// unit: same source as xb 0x0021B000 (sub_0021B000): its verified C++ with the addresses renamed (portal/scripts/port_twins.py)
+// origin-tool: the portal's starter code (no AI) (the xb match), carried over by port_twins.py
+
+struct Unk_0063A030 {
+    char pad_00[0x9C]; /* off 0x00 */
+    int unk9C;         /* off 0x9C */
+};
+
+struct Field10 {
+    virtual void vfunc_00();
+    virtual void vfunc_01();
+    virtual void vfunc_02();
+    virtual void vfunc_03();
+    virtual void vfunc_04();
+    virtual void vfunc_05();
+    virtual void vfunc_06();
+    virtual void vfunc_07();
+    virtual void vfunc_08();
+};
+
+struct Field48 {
+    void sub_004D39C0();
+};
+
+extern "C" int __cdecl sub_00443A00(int);
+extern "C" void __cdecl sub_00637420(void);
+
+class Class_0063A030 {
+  public:
+    void sub_0063A030();
+    void sub_006392F0();
+    char m_pad00[0xC];       /* off 0x00 */
+    Unk_0063A030 *m_Field0C; /* off 0x0C */
+    Field10 *m_Field10;      /* off 0x10 */
+    char m_pad14[0x30];      /* off 0x14 */
+    bool m_Field44;          /* off 0x44 */
+    char m_pad45[0x3];       /* off 0x45 */
+    Field48 m_Field48;       /* off 0x48 */
+};
+
+void Class_0063A030::sub_0063A030() {
+    sub_00637420();
+    if (m_Field0C && sub_00443A00(m_Field0C->unk9C)) {
+        sub_006392F0();
+        if (m_Field10) {
+            m_Field10->vfunc_08();
+        }
+        if (m_Field44) {
+            m_Field48.sub_004D39C0();
+        }
+    }
+}
+
+// ============================================================================
+// [VERIFIED] ActiveAirplaneObject::vfunc_16 (0x0063A900, 86 B)
+// By: dnb4ever | Flags: /O2 /Ot /Oy /G7 /Gd /GR /EHsc /Zp4
+// What it does: Creates a handle for the stored value once, looks up its name, and runs the follow-up step on success.
+// ============================================================================
+// bin: pc
+// va: 0x0063A900
+// what: Creates a handle for the stored value once, looks up its name, and runs the follow-up step on success.
+// how: read
+// tool: gemini-4 (high effort)
+struct SubObj_0C
+{
+    char m_pad00[0xD0];
+    int m_FieldD0; // +0xD0
+};
+
+struct Arg_0049C970
+{
+    int m_00;
+    unsigned char m_04;
+};
+
+extern "C" char DAT_007646A0[];
+extern "C" int __cdecl sub_0049C970(Arg_0049C970*);
+extern "C" int __cdecl sub_0049B8C0(const char*);
+
+class Class_0063A900
+{
+public:
+    virtual void v00();
+    virtual void v01();
+    virtual void v02();
+    virtual void v03();
+    virtual void v04();
+    virtual void v05();
+    virtual void v06();
+    virtual void v07();
+    virtual void v08();
+    virtual void v09();
+    virtual void v10();
+    virtual void v11();
+    virtual void v12();
+    virtual void v13();
+    virtual void v14();
+    virtual void v15();
+    virtual void v16();
+    virtual void v17();
+
+    void sub_0063A900();
+    char m_pad04[0x8];
+    SubObj_0C* m_Field0C; // +0x0C
+    int m_Field10;        // +0x10
+    int m_Field14;        // +0x14
+    int m_Field18;        // +0x18
+};
+
+void Class_0063A900::sub_0063A900()
+{
+    if (m_Field0C->m_FieldD0 && !m_Field18)
+    {
+        Arg_0049C970 arg;
+        arg.m_00 = m_Field0C->m_FieldD0;
+        arg.m_04 = 0;
+        m_Field18 = sub_0049C970(&arg);
+        m_Field14 = sub_0049B8C0(DAT_007646A0);
+        if (m_Field18)
+        {
+            v17();
+        }
+    }
 }
 

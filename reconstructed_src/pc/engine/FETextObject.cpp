@@ -1,8 +1,8 @@
 // ============================================================================
-// SCARFACE: THE WORLD IS YOURS — Retail PC Scarface.exe v1.00.2, engine/FETextObject.cpp (9 verified)
+// SCARFACE: THE WORLD IS YOURS — Retail PC Scarface.exe v1.00.2, engine/FETextObject.cpp (11 verified)
 // GENERATED from reports/verified_registry.json by portal/tools/registry_outputs.py. Do not edit.
-// PROGRESS: 9 of 12 functions matched (75.00%). NOT COMPLETE YET.
-// The 3 still to do are listed in their place in Original_Binary_Order_PC_1002.cpp as "// [TODO] address name (size)"
+// PROGRESS: 11 of 12 functions matched (91.67%). NOT COMPLETE YET.
+// The 1 still to do are listed in their place in Original_Binary_Order_PC_1002.cpp as "// [TODO] address name (size)"
 // lines, so you can see what is missing and where; matched ones are the C++ itself.
 // Every [VERIFIED] block compiled byte-for-byte with Microsoft (R) 32-bit C/C++ Optimizing Compiler Version 13.10.3052 for 80x86.
 // Blocks marked 'excerpt' are cut from the named source file and are built from that file;
@@ -488,6 +488,131 @@ extern "C" void __fastcall sub_00437CB0(char* value, int unused, int value2, int
         }
     }
     return;
+}
+
+// ============================================================================
+// [VERIFIED] FETextObject::vfunc_40 (0x00438550, 55 B)
+// By: dnb4ever | Flags: /O2 /Ot /Oy /G7 /Gd /GR /EHsc /Zp4
+// What it does: Advances to the next item in a list, wrapping to the first at the end, and notifies the component if flagged.
+// ============================================================================
+// bin: pc
+// va: 0x00438550
+// what: Advances to the next item in a list, wrapping to the first at the end, and notifies the component if flagged.
+// how: read
+// tool: claude-haiku
+// sub_00438550 (0x00438550, 55 bytes)
+
+struct Field20_00438550
+{
+    virtual void vfunc_00();
+    virtual void vfunc_01();
+    virtual void vfunc_02();
+    virtual void vfunc_03();
+    virtual void vfunc_04();
+    virtual void vfunc_05();
+    virtual void vfunc_06();
+    virtual void vfunc_07();
+    virtual void vfunc_08();
+};
+
+class Obj28_00438550
+{
+public:
+    void sub_00673960(int a1);
+    char m_pad00[0x38];
+    int m_Field38; // +0x38
+    int m_Field3C; // +0x3C
+    char m_pad40[0x10];
+    short m_Field50; // +0x50
+};
+
+class Class_00438550
+{
+public:
+    void sub_00438550();
+    char m_pad00[0x20];
+    Field20_00438550* m_Field20; // +0x20
+    bool m_Field24; // +0x24
+    char m_pad25[0x3];
+    Obj28_00438550* m_Field28; // +0x28
+    int m_Field2C; // +0x2C
+};
+
+void Class_00438550::sub_00438550()
+{
+    Obj28_00438550* p = m_Field28;
+    int n = p->m_Field50 + 1;
+    int cnt = (p->m_Field3C - p->m_Field38) >> 2;
+    if (n >= cnt) {
+        n = 0;
+    }
+    p->sub_00673960(n);
+    if (m_Field24) {
+        m_Field20->vfunc_08();
+    }
+    m_Field2C = n;
+}
+
+// ============================================================================
+// [VERIFIED] FETextObject::vfunc_41 (0x00438590, 54 B)
+// By: dnb4ever | Flags: /O2 /Ot /Oy /G7 /Gd /GR /EHsc /Zp4
+// What it does: Steps back to the previous item in a list, wrapping to the last one, and notifies the component if flagged.
+// ============================================================================
+// bin: pc
+// va: 0x00438590
+// what: Steps back to the previous item in a list, wrapping to the last one, and notifies the component if flagged.
+// how: read
+// tool: claude-haiku
+class Vfn_00438590
+{
+public:
+    virtual void vfunc_00(void);
+    virtual void vfunc_01(void);
+    virtual void vfunc_02(void);
+    virtual void vfunc_03(void);
+    virtual void vfunc_04(void);
+    virtual void vfunc_05(void);
+    virtual void vfunc_06(void);
+    virtual void vfunc_07(void);
+    virtual void vfunc_08(void);
+};
+
+struct Obj_00438590
+{
+    void sub_00673960(int n);
+    char pad00[0x38];
+    int m_Field38;
+    int m_Field3C;
+    char pad40[0x10];
+    short m_Field50;
+};
+
+class Class_00438590
+{
+public:
+    void sub_00438590(void);
+    char m_pad00[0x20];
+    Vfn_00438590 *m_Field20; // +0x20
+    bool m_Field24;          // +0x24
+    char m_pad25[0x3];
+    Obj_00438590 *m_Field28; // +0x28
+    int m_Field2C;           // +0x2C
+};
+
+void Class_00438590::sub_00438590(void)
+{
+    int n;
+    Obj_00438590 *b = m_Field28;
+    n = b->m_Field50 - 1;
+    if (n < 0) {
+        n = (b->m_Field3C - b->m_Field38) >> 2;
+        n = n - 1;
+    }
+    b->sub_00673960(n);
+    if (m_Field24) {
+        m_Field20->vfunc_08();
+    }
+    m_Field2C = n;
 }
 
 // ============================================================================

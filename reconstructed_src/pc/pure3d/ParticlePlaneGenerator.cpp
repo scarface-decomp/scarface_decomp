@@ -1,13 +1,57 @@
 // ============================================================================
-// SCARFACE: THE WORLD IS YOURS — Retail PC Scarface.exe v1.00.2, pure3d/ParticlePlaneGenerator.cpp (4 verified)
+// SCARFACE: THE WORLD IS YOURS — Retail PC Scarface.exe v1.00.2, pure3d/ParticlePlaneGenerator.cpp (5 verified)
 // GENERATED from reports/verified_registry.json by portal/tools/registry_outputs.py. Do not edit.
-// PROGRESS: 4 of 7 functions matched (57.14%). NOT COMPLETE YET.
-// The 3 still to do are listed in their place in Original_Binary_Order_PC_1002.cpp as "// [TODO] address name (size)"
+// PROGRESS: 5 of 7 functions matched (71.43%). NOT COMPLETE YET.
+// The 2 still to do are listed in their place in Original_Binary_Order_PC_1002.cpp as "// [TODO] address name (size)"
 // lines, so you can see what is missing and where; matched ones are the C++ itself.
 // Every [VERIFIED] block compiled byte-for-byte with Microsoft (R) 32-bit C/C++ Optimizing Compiler Version 13.10.3052 for 80x86.
 // Blocks marked 'excerpt' are cut from the named source file and are built from that file;
 // every other block compiles on its own. The file as a whole is not one translation unit.
 // ============================================================================
+
+// ============================================================================
+// [VERIFIED] pure3d::ParticlePlaneGenerator::vfunc_09 (0x006ABDA0, 92 B)
+// By: dnb4ever | Flags: /O2 /Ot /Oy /G7 /Gd /GR /EHsc /Zp4
+// What it does: Stores the value into one of five fields chosen by the index, ignoring out-of-range indexes.
+// ============================================================================
+// bin: pc
+// va: 0x006ABDA0
+// what: Stores the value into one of five fields chosen by the index, ignoring out-of-range indexes.
+// how: read
+// tool: claude-haiku
+class Class_006ABDA0
+{
+public:
+    void sub_006ABDA0(int index, int value);
+
+    char m_pad00[0x44];
+    int m_Field44; // +0x44
+    int m_Field48; // +0x48
+    int m_Field4C; // +0x4C
+    int m_Field50; // +0x50
+    int m_Field54; // +0x54
+};
+
+void Class_006ABDA0::sub_006ABDA0(int index, int value)
+{
+    switch (index) {
+    case 4:
+        m_Field44 = value;
+        break;
+    case 5:
+        m_Field48 = value;
+        break;
+    case 1:
+        m_Field4C = value;
+        break;
+    case 2:
+        m_Field50 = value;
+        break;
+    case 3:
+        m_Field54 = value;
+        break;
+    }
+}
 
 // ============================================================================
 // [VERIFIED] pure3d::ParticlePlaneGenerator::vfunc_10 (0x006ABE00, 80 B)

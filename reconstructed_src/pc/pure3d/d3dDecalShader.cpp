@@ -1,9 +1,7 @@
 // ============================================================================
-// SCARFACE: THE WORLD IS YOURS — Retail PC Scarface.exe v1.00.2, pure3d/d3dDecalShader.cpp (3 verified)
+// SCARFACE: THE WORLD IS YOURS — Retail PC Scarface.exe v1.00.2, pure3d/d3dDecalShader.cpp (4 verified)
 // GENERATED from reports/verified_registry.json by portal/tools/registry_outputs.py. Do not edit.
-// PROGRESS: 3 of 4 functions matched (75.00%). NOT COMPLETE YET.
-// The 1 still to do are listed in their place in Original_Binary_Order_PC_1002.cpp as "// [TODO] address name (size)"
-// lines, so you can see what is missing and where; matched ones are the C++ itself.
+// PROGRESS: COMPLETE. All 4 functions are matched.
 // Every [VERIFIED] block compiled byte-for-byte with Microsoft (R) 32-bit C/C++ Optimizing Compiler Version 13.10.3052 for 80x86.
 // Blocks marked 'excerpt' are cut from the named source file and are built from that file;
 // every other block compiles on its own. The file as a whole is not one translation unit.
@@ -39,6 +37,74 @@ void* d3dDecalShader::vfunc_04()
     return DAT_00769C24;
 }
 
+}
+
+// ============================================================================
+// [VERIFIED] pure3d::d3dDecalShader::vfunc_15 (0x00709380, 171 B)
+// By: dnb4ever | Flags: /O2 /Ot /Oy /G7 /Gd /GR /EHsc /Zp4
+// What it does: Updates the object's state from the argument and pushes any changed settings to its linked object through virtual calls.
+// ============================================================================
+// bin: pc
+// va: 0x00709380
+// what: Updates the object's state from the argument and pushes any changed settings to its linked object through virtual calls.
+// how: read
+// tool: claude-haiku
+// verify: python portal/verify.py reports/to_submit/pc_00709380.cpp --va 0x00709380 --bin pc --match 'sub_00709380@Obj'
+extern "C" int DAT_007ec920;
+extern "C" unsigned char DAT_008315ac;
+
+typedef void (__stdcall *FN)(void*, int, int);
+
+struct X;
+
+struct Obj {
+    char p0[0x14];
+    X* f14;
+    int f18;
+    void sub_00709380(int a);
+    void sub_0065BE70(int a);
+};
+
+struct X {
+    char p0[0x4];
+    void* f4;
+    char p8[0x5c - 0x8];
+    unsigned char b5c;
+    char p5d[0x60 - 0x5d];
+    int f60;
+    char p64[0x118 - 0x64];
+    int f118;
+};
+
+static inline void callv(void* o, int a, int b) {
+    void** vt = *(void***)o;
+    ((FN)vt[57])(o, a, b);
+}
+
+void Obj::sub_00709380(int a) {
+    sub_0065BE70(a);
+    if (f18 == 1) {
+        X* x = f14;
+        if (x->b5c != 1) {
+            x->b5c = 1;
+            callv(x->f4, 15, 1);
+        }
+        if (x->b5c != 0) {
+            if (x->f60 != 7) {
+                x->f60 = 7;
+                callv(x->f4, 0x19, DAT_007ec920);
+            }
+            if (x->b5c != 0 && x->f118 != 0) {
+                x->f118 = 0;
+                callv(x->f4, 0x18, 0);
+            }
+        }
+    }
+    X* y = f14;
+    if (DAT_008315ac != 0) {
+        DAT_008315ac = 0;
+        callv(y->f4, 0x1d, 0);
+    }
 }
 
 // ============================================================================

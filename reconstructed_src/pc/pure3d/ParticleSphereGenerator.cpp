@@ -1,8 +1,8 @@
 // ============================================================================
-// SCARFACE: THE WORLD IS YOURS — Retail PC Scarface.exe v1.00.2, pure3d/ParticleSphereGenerator.cpp (5 verified)
+// SCARFACE: THE WORLD IS YOURS — Retail PC Scarface.exe v1.00.2, pure3d/ParticleSphereGenerator.cpp (6 verified)
 // GENERATED from reports/verified_registry.json by portal/tools/registry_outputs.py. Do not edit.
-// PROGRESS: 5 of 7 functions matched (71.43%). NOT COMPLETE YET.
-// The 2 still to do are listed in their place in Original_Binary_Order_PC_1002.cpp as "// [TODO] address name (size)"
+// PROGRESS: 6 of 7 functions matched (85.71%). NOT COMPLETE YET.
+// The 1 still to do are listed in their place in Original_Binary_Order_PC_1002.cpp as "// [TODO] address name (size)"
 // lines, so you can see what is missing and where; matched ones are the C++ itself.
 // Every [VERIFIED] block compiled byte-for-byte with Microsoft (R) 32-bit C/C++ Optimizing Compiler Version 13.10.3052 for 80x86.
 // Blocks marked 'excerpt' are cut from the named source file and are built from that file;
@@ -144,6 +144,59 @@ int ParticleSphereGenerator::vfunc_11()
     return 0x3F800000;
 }
 
+}
+
+// ============================================================================
+// [VERIFIED] pure3d::ParticleSphereGenerator::vfunc_07 (0x006AC590, 135 B)
+// By: dnb4ever | Flags: /O2 /Ot /Oy /G7 /Gd /GR /EHsc /Zp4
+// What it does: Updates two output values from the first pair of array entries, using a blend helper or each entry's method by mode.
+// ============================================================================
+// bin: pc
+// va: 0x006AC590
+// what: Updates two output values from the first pair of array entries, using a blend helper or each entry's method by mode.
+// how: read
+// tool: claude-haiku
+extern "C" float __cdecl sub_00670320(int, int, int, int);
+
+struct Sub3 {
+    void sub_0066F280(int a, float* out);
+};
+
+struct Item {
+    char p[8];
+    int f8;
+    int fc;
+};
+
+struct S {
+    char p0[0xc];
+    unsigned char b0c;
+    char p1[0x14 - 0x0d];
+    int f14;
+    int f18;
+    int f1c;
+    int pad20;
+    Item** arr;
+    char p2[0x30 - 0x28];
+    float f30;
+    float f34;
+
+    void sub_006AC590(int a);
+};
+
+void S::sub_006AC590(int a) {
+    if ((unsigned)f18 <= 0)
+        return;
+    if (b0c == 1) {
+        Item* p = arr[f1c];
+        Item* q = arr[f1c + 1];
+        f30 = sub_00670320(p->f8, q->f8, f14, a);
+        f34 = sub_00670320(p->fc, q->fc, f14, a);
+    } else {
+        Item* p = arr[f1c];
+        ((Sub3*)(void*)p->f8)->sub_0066F280(a, &f30);
+        ((Sub3*)(void*)p->fc)->sub_0066F280(a, &f34);
+    }
 }
 
 // ============================================================================

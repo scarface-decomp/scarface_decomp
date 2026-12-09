@@ -1,8 +1,8 @@
 // ============================================================================
-// SCARFACE: THE WORLD IS YOURS — Retail PC Scarface.exe v1.00.2, core/MemoryPool.cpp (8 verified)
+// SCARFACE: THE WORLD IS YOURS — Retail PC Scarface.exe v1.00.2, core/MemoryPool.cpp (11 verified)
 // GENERATED from reports/verified_registry.json by portal/tools/registry_outputs.py. Do not edit.
-// PROGRESS: 8 of 12 functions matched (66.67%). NOT COMPLETE YET.
-// The 4 still to do are listed in their place in Original_Binary_Order_PC_1002.cpp as "// [TODO] address name (size)"
+// PROGRESS: 11 of 12 functions matched (91.67%). NOT COMPLETE YET.
+// The 1 still to do are listed in their place in Original_Binary_Order_PC_1002.cpp as "// [TODO] address name (size)"
 // lines, so you can see what is missing and where; matched ones are the C++ itself.
 // Every [VERIFIED] block compiled byte-for-byte with Microsoft (R) 32-bit C/C++ Optimizing Compiler Version 13.10.3052 for 80x86.
 // Blocks marked 'excerpt' are cut from the named source file and are built from that file;
@@ -105,6 +105,46 @@ void Class_006DC660::sub_006DC660(int* a1, int* a2, int* a3)
     if (a3 != 0) {
         *a3 += m_Field28;
     }
+}
+
+// ============================================================================
+// [VERIFIED] core::MemoryPool::vfunc_10 (0x006DC6D0, 142 B)
+// By: dnb4ever | Flags: /O2 /Ot /Oy /G7 /Gd /GR /EHsc /Zp4
+// What it does: Fills four output values from the child query, adjusting them by the object's stride and offsets, and returns true.
+// ============================================================================
+// bin: pc
+// va: 0x006DC6D0
+// what: Fills four output values from the child query, adjusting them by the object's stride and offsets, and returns true.
+// how: read
+// tool: claude-haiku
+struct Child {
+    virtual void v0() = 0; virtual void v1() = 0; virtual void v2() = 0; virtual void v3() = 0; virtual void v4() = 0;
+    virtual void v5() = 0; virtual void v6() = 0; virtual void v7() = 0; virtual void v8() = 0; virtual void v9() = 0;
+    virtual void v10(int*, int*, int*, int*) = 0;
+};
+
+struct Obj {
+    int pad0[7];
+    int stride;
+    int f20;
+    int f24;
+    int f28;
+    int f2c;
+    Child* child;
+    bool sub_006DC6D0(int* a1, int* a2, int* a3, int* a4);
+};
+
+bool Obj::sub_006DC6D0(int* a1, int* a2, int* a3, int* a4) {
+    if (a1) *a1 = 0;
+    if (a2) *a2 = 0;
+    if (a3) *a3 = 0;
+    if (a4) *a4 = 0;
+    if (child) child->v10(a1, a2, a3, a4);
+    if (a1) *a1 += (f20 - f28) * stride;
+    if (a2) *a2 = stride;
+    if (a3) *a3 += f28;
+    if (a4) *a4 += f2c * stride;
+    return true;
 }
 
 // ============================================================================
@@ -287,6 +327,99 @@ public:
 };
 
 MemoryPool::MemoryPool() {}                  // building one is what makes the compiler write its tables and the thunk
+}
+
+// ============================================================================
+// [VERIFIED] core::MemoryPool::vfunc_05 (0x006DC890, 57 B)
+// By: dnb4ever | Flags: /O2 /Ot /Oy /G7 /Gd /GR /EHsc /Zp4
+// What it does: Returns an index to the free list when it falls in the managed range, otherwise passes it to the fallback handler.
+// ============================================================================
+// bin: pc
+// va: 0x006DC890
+// what: Returns an index to the free list when it falls in the managed range, otherwise passes it to the fallback handler.
+// how: read
+// tool: x86-msvc71-r001 (fine-tuned local model)
+struct Unk_006DC890 {
+    virtual void vfunc_00();
+    virtual void vfunc_01();
+    virtual void vfunc_02();
+    virtual void vfunc_03();
+    virtual void vfunc_04();
+    virtual void vfunc_05(int);
+};
+
+class Class_006DC890 {
+  public:
+    void sub_006DC890(int arg0);
+    char m_pad00[0x10];      // +0x00
+    int m_Field10;           // +0x10
+    char m_pad14[0x4];       // +0x14
+    int m_Field18;           // +0x18
+    int m_Field1C;           // +0x1C
+    int m_Field20;           // +0x20
+    char m_pad24[0x4];       // +0x24
+    int m_Field28;           // +0x28
+    char m_pad2C[0x4];       // +0x2C
+    Unk_006DC890 *m_Field30; // +0x30
+};
+
+void Class_006DC890::sub_006DC890(int arg0) {
+    unsigned int value = (unsigned int)m_Field18;
+    if ((unsigned int)arg0 >= value && (unsigned int)arg0 < (unsigned int)(m_Field20 * m_Field1C + value)) {
+        *(int *)arg0 = m_Field10;
+        m_Field28 -= 1;
+        m_Field10 = arg0;
+        return;
+    }
+    if (m_Field30) {
+        Unk_006DC890 *ptr = m_Field30;
+        ptr->vfunc_05(arg0);
+    }
+}
+
+// ============================================================================
+// [VERIFIED] core::MemoryPool::vfunc_06 (0x006DC8D0, 54 B)
+// By: dnb4ever | Flags: /O2 /Ot /Oy /G7 /Gd /GR /EHsc /Zp4
+// What it does: Returns true when the index is in the managed range, otherwise defers to the fallback check.
+// ============================================================================
+// bin: pc
+// va: 0x006DC8D0
+// what: Returns true when the index is in the managed range, otherwise defers to the fallback check.
+// how: read
+// tool: claude-haiku
+struct Field30_006DC8D0
+{
+    virtual void vfunc_00();
+    virtual void vfunc_01();
+    virtual void vfunc_02();
+    virtual void vfunc_03();
+    virtual void vfunc_04();
+    virtual void vfunc_05();
+    virtual bool vfunc_06(int);
+};
+
+class Class_006DC8D0
+{
+public:
+    bool sub_006DC8D0(int a1);
+    char m_pad00[0x18];
+    int m_Field18; // +0x18
+    int m_Field1C; // +0x1C
+    int m_Field20; // +0x20
+    char m_pad24[0xC];
+    Field30_006DC8D0* m_Field30; // +0x30
+};
+
+bool Class_006DC8D0::sub_006DC8D0(int a1)
+{
+    if ((unsigned int)a1 >= (unsigned int)m_Field18 &&
+        (unsigned int)a1 < (unsigned int)(m_Field20 * m_Field1C + m_Field18)) {
+        return true;
+    }
+    if (m_Field30) {
+        return m_Field30->vfunc_06(a1);
+    }
+    return false;
 }
 
 // ============================================================================

@@ -1,13 +1,57 @@
 // ============================================================================
-// SCARFACE: THE WORLD IS YOURS — Retail PC Scarface.exe v1.00.2, fe/BusinessDetailHUD.cpp (4 verified)
+// SCARFACE: THE WORLD IS YOURS — Retail PC Scarface.exe v1.00.2, fe/BusinessDetailHUD.cpp (6 verified)
 // GENERATED from reports/verified_registry.json by portal/tools/registry_outputs.py. Do not edit.
-// PROGRESS: 4 of 8 functions matched (50.00%). NOT COMPLETE YET.
-// The 4 still to do are listed in their place in Original_Binary_Order_PC_1002.cpp as "// [TODO] address name (size)"
+// PROGRESS: 6 of 8 functions matched (75.00%). NOT COMPLETE YET.
+// The 2 still to do are listed in their place in Original_Binary_Order_PC_1002.cpp as "// [TODO] address name (size)"
 // lines, so you can see what is missing and where; matched ones are the C++ itself.
 // Every [VERIFIED] block compiled byte-for-byte with Microsoft (R) 32-bit C/C++ Optimizing Compiler Version 13.10.3052 for 80x86.
 // Blocks marked 'excerpt' are cut from the named source file and are built from that file;
 // every other block compiles on its own. The file as a whole is not one translation unit.
 // ============================================================================
+
+// ============================================================================
+// [VERIFIED] BusinessDetailHUD::vfunc_45 (0x005B2340, 148 B)
+// By: dnb4ever | Flags: /O2 /Ot /Oy /G6 /Gd /GR /EHsc /Zp4
+// What it does: Deactivates this HUD element after clearing related flags and running cleanup commands; returns true if already handled.
+// ============================================================================
+// bin: pc
+// va: 0x005B2340
+// what: Deactivates this HUD element after clearing related flags and running cleanup commands; returns true if already handled.
+// how: read
+// tool: claude-haiku
+extern "C" bool __cdecl IsNonEmptyNonExcludedName(int v);
+extern "C" char DAT_00750334[];
+extern "C" char DAT_0074FFC4[];
+extern "C" char DAT_0075030C[];
+extern "C" char DAT_00827508[];
+extern "C" char DAT_00827514[];
+
+struct Con { static int evaluate(int, int, int, int, int); };
+class Mgr { public: void sub_005AAB50(int v); };
+
+class HUDElement2 {
+public:
+    bool DeactivateElement(int a);
+    bool sub_005B2340(int a1);
+};
+
+bool HUDElement2::sub_005B2340(int a1)
+{
+    bool bl = IsNonEmptyNonExcludedName(Con::evaluate((int)DAT_00750334, 0, 0, 0, -1));
+    if (!bl) {
+        *(unsigned char*)(*(char**)DAT_00827508 + 0x59) &= 0xdf;
+    }
+    if (this->DeactivateElement(a1)) {
+        return true;
+    }
+    ((Mgr*)*(int*)DAT_00827514)->sub_005AAB50(0);
+    if (!bl) {
+        Con::evaluate((int)DAT_0074FFC4, 0, 0, 0, -1);
+    }
+    Con::evaluate((int)DAT_0075030C, 0, 0, 0, -1);
+    *(unsigned char*)(*(char**)DAT_00827514 + 0x164) = 0;
+    return false;
+}
 
 // ============================================================================
 // [VERIFIED] BusinessDetailHUD::vfunc_00 (0x005C2C80, 6 B)
@@ -183,6 +227,41 @@ void Class_005C2D50::sub_005C2D50(int a1, int a2)
         m_Field05 = *(int*)(a2 + 8) > 0;
         ((Target_005C2D50*)((char*)this - 100))->vfunc_36(1, 1);
     }
+}
+
+// ============================================================================
+// [VERIFIED] BusinessDetailHUD::vfunc_36 (0x005C2D90, 80 B)
+// By: dnb4ever | Flags: /O2 /Ot /Oy /G6 /Gd /GR /EHsc /Zp4
+// What it does: Returns true when the base handler consumes the input; otherwise posts a message if the named entry is set.
+// ============================================================================
+// bin: pc
+// va: 0x005C2D90
+// what: Returns true when the base handler consumes the input; otherwise posts a message if the named entry is set.
+// how: read
+// tool: claude-haiku
+struct Con
+{
+    static int evaluate(int, int, int, int, int);
+};
+
+extern "C" char DAT_00750334[];
+extern "C" int DAT_00827508;
+extern "C" bool __stdcall sub_005A42F0(int, int);
+extern "C" bool __cdecl IsNonEmptyNonExcludedName(int);
+
+class Class_005A69F0 { public: bool sub_005A69F0(int); };
+
+extern "C" bool __stdcall sub_005C2D90(int a1, int a2)
+{
+    if (sub_005A42F0(a1, a2)) {
+        return true;
+    }
+    if ((char)a1) {
+        if (IsNonEmptyNonExcludedName(Con::evaluate((int)DAT_00750334, 0, 0, 0, -1))) {
+            ((Class_005A69F0*)DAT_00827508)->sub_005A69F0(34);
+        }
+    }
+    return false;
 }
 
 // ============================================================================

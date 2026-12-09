@@ -1,9 +1,7 @@
 // ============================================================================
-// SCARFACE: THE WORLD IS YOURS — Retail PC Scarface.exe v1.00.2, engine/HelicopterAIBehavior.cpp (4 verified)
+// SCARFACE: THE WORLD IS YOURS — Retail PC Scarface.exe v1.00.2, engine/HelicopterAIBehavior.cpp (5 verified)
 // GENERATED from reports/verified_registry.json by portal/tools/registry_outputs.py. Do not edit.
-// PROGRESS: 4 of 5 functions matched (80.00%). NOT COMPLETE YET.
-// The 1 still to do are listed in their place in Original_Binary_Order_PC_1002.cpp as "// [TODO] address name (size)"
-// lines, so you can see what is missing and where; matched ones are the C++ itself.
+// PROGRESS: COMPLETE. All 5 functions are matched.
 // Every [VERIFIED] block compiled byte-for-byte with Microsoft (R) 32-bit C/C++ Optimizing Compiler Version 13.10.3052 for 80x86.
 // Blocks marked 'excerpt' are cut from the named source file and are built from that file;
 // every other block compiles on its own. The file as a whole is not one translation unit.
@@ -133,6 +131,50 @@ HelicopterAIBehavior* HelicopterAIBehavior::vfunc_01(int a1)
         sub_0043CE70((int)this);
     }
     return this;
+}
+
+// ============================================================================
+// [VERIFIED] HelicopterAIBehavior::vfunc_37 (0x005569E0, 65 B)
+// By: dnb4ever | Flags: /O2 /Ot /Oy /G6 /Gd /GR /EHsc /Zp4
+// What it does: Links this object to its counterpart, reads its values, derives two offset fields, and triggers the linked update.
+// ============================================================================
+// bin: pc
+// va: 0x005569E0
+// what: Links this object to its counterpart, reads its values, derives two offset fields, and triggers the linked update.
+// how: read
+// tool: claude-haiku
+extern "C" int __cdecl sub_00443A00(int);
+
+struct Obj_005569E0
+{
+    int sub_00636650();
+    int sub_00636740();
+    void sub_004D15F0();
+};
+
+class Class_005569E0
+{
+public:
+    void sub_005569E0();
+    char m_pad00[0x20];
+    int m_Field20;
+    char m_pad24[0x10];
+    int m_Field34;
+    int m_Field38;
+    int m_Field3C;
+    int m_Field40;
+    int m_Field44;
+};
+
+void Class_005569E0::sub_005569E0()
+{
+    m_Field34 = sub_00443A00(m_Field20);
+    m_Field3C = ((Obj_005569E0*)m_Field34)->sub_00636650();
+    int t2 = ((Obj_005569E0*)m_Field34)->sub_00636740();
+    m_Field40 = m_Field3C + 1632;
+    m_Field44 = m_Field40 + 8;
+    m_Field38 = t2;
+    ((Obj_005569E0*)t2)->sub_004D15F0();
 }
 
 // ============================================================================
