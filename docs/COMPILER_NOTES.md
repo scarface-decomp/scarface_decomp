@@ -171,6 +171,18 @@ They cannot match until something else is fixed. Skip them and say why in one wo
   one address: call the second through another type, `((Alias_X*)this)->sub_X()`, so the compiler cannot
   merge them (0x00484C10). Cases that fill one struct come out right through a small inline setter
   (`p->Set(0.0f, m_A, m_B, 0.0f)`), not member by member (0x0069E270).
+- **Calls in one expression.** `push 0; call Get; mov ecx, eax; call Put` is `Get()->Put(0)` written in one
+  expression: the compiler pushes Put's arguments before it calls Get. Split into `r = Get(); r->Put(0);` it
+  calls Get first (0x004F1590). The same for `call f; push eax; call g` with g's other arguments pushed
+  before f: `g(f(), x)` (0x005DEB50). A pushed value read from memory before a call that is not part of the
+  expression is read into a local first: `int v = m_Field10; Get(m_Field160)->Put(v);` (0x00510990).
+- **`mov eax,[x]; mov ecx,[y]; cmp ecx,eax; jge; mov eax,ecx`** (both loaded, then compared) is an inline
+  function taking its arguments by value, `static inline int Min(int a, int b) { return a < b ? a : b; }`;
+  written as `a < b ? a : b` in place it compares with memory (0x0054C110).
+- **A loop over a vector followed by `last = first`** re-reads `first` on the empty path: write the loop as a
+  `for` and the store after it, not the store in both branches (0x005FDD00).
+- **`delete[]` of objects with a destructor, inlined without `__ehvec_dtor`**: the loop is in the source,
+  `T* p = a + n; while (--n >= 0) (--p)->~T();` then the free of `(int*)a - 1` (0x0069A930).
 - **`shr ecx, 1Dh; and ecx, 1`** and `or byte ptr [x+13h], 20h` on the same dword are one bit of a bitfield
   (`unsigned int m_Flag : 1` at bit 29), compared and set as a member (0x004B2110).
 - Addresses that are not on a 16-byte boundary, and anything your function list does not have.

@@ -1,13 +1,54 @@
 // ============================================================================
-// SCARFACE: THE WORLD IS YOURS — Retail PC Scarface.exe v1.00.2, engine/AITask_AvoidIncomingCar.cpp (6 verified)
+// SCARFACE: THE WORLD IS YOURS — Retail PC Scarface.exe v1.00.2, engine/AITask_AvoidIncomingCar.cpp (7 verified)
 // GENERATED from reports/verified_registry.json by portal/tools/registry_outputs.py. Do not edit.
-// PROGRESS: 6 of 11 functions matched (54.55%). NOT COMPLETE YET.
-// The 5 still to do are listed in their place in Original_Binary_Order_PC_1002.cpp as "// [TODO] address name (size)"
+// PROGRESS: 7 of 11 functions matched (63.64%). NOT COMPLETE YET.
+// The 4 still to do are listed in their place in Original_Binary_Order_PC_1002.cpp as "// [TODO] address name (size)"
 // lines, so you can see what is missing and where; matched ones are the C++ itself.
 // Every [VERIFIED] block compiled byte-for-byte with Microsoft (R) 32-bit C/C++ Optimizing Compiler Version 13.10.3052 for 80x86.
 // Blocks marked 'excerpt' are cut from the named source file and are built from that file;
 // every other block compiles on its own. The file as a whole is not one translation unit.
 // ============================================================================
+
+// ============================================================================
+// [VERIFIED] AITask_AvoidIncomingCar::vfunc_49 (0x0052ECA0, 41 B)
+// By: RRutherrfordd (Founder) | Flags: /O2 /Ot /Oy /G6 /Gd /GR /EHsc /Zp4
+// ============================================================================
+// bin: pc
+// va: 0x0052ECA0
+// tool: the portal's starter code (no AI), picked by Claude Opus 5.5
+
+// sub_0052ECA0 (PC 0x0052ECA0, 41 bytes)
+// Starter code written from the disassembly. Names and types are guesses; rename and
+// retype them as you work it out. Calls and globals already use their real addresses.
+
+struct Object
+{
+    void sub_004FA500(int);
+};
+
+extern "C" void __cdecl sub_00511EC0(int);
+
+class Class_0052ECA0
+{
+public:
+    void sub_0052ECA0();
+    int sub_0050D6C0();
+    char m_pad00[0x6C];
+    int m_Field6C; // +0x6C
+};
+
+void Class_0052ECA0::sub_0052ECA0()
+{
+    int r_eax;
+
+    if (this) {
+        r_eax = (int)(&m_Field6C);
+    } else {
+        r_eax = 0;
+    }
+    sub_00511EC0(r_eax);
+    ((Object*)sub_0050D6C0())->sub_004FA500(10);
+}
 
 // ============================================================================
 // [VERIFIED] AITask_AvoidIncomingCar::vfunc_50 (0x0052ECD0, 25 B)
