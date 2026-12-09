@@ -1,8 +1,8 @@
 // ============================================================================
-// SCARFACE: THE WORLD IS YOURS — Retail PC Scarface.exe v1.00.2, pure3d/VectorCamera.cpp (17 verified)
+// SCARFACE: THE WORLD IS YOURS — Retail PC Scarface.exe v1.00.2, pure3d/VectorCamera.cpp (18 verified)
 // GENERATED from reports/verified_registry.json by portal/tools/registry_outputs.py. Do not edit.
-// PROGRESS: 17 of 21 functions matched (80.95%). NOT COMPLETE YET.
-// The 4 still to do are listed in their place in Original_Binary_Order_PC_1002.cpp as "// [TODO] address name (size)"
+// PROGRESS: 18 of 21 functions matched (85.71%). NOT COMPLETE YET.
+// The 3 still to do are listed in their place in Original_Binary_Order_PC_1002.cpp as "// [TODO] address name (size)"
 // lines, so you can see what is missing and where; matched ones are the C++ itself.
 // Every [VERIFIED] block compiled byte-for-byte with Microsoft (R) 32-bit C/C++ Optimizing Compiler Version 13.10.3052 for 80x86.
 // Blocks marked 'excerpt' are cut from the named source file and are built from that file;
@@ -83,6 +83,72 @@ int VectorCamera::vfunc_08(int a1, int a2)
     t1 = m_Field14;
     *(int*)a2 = m_Field14;
     return t1;
+}
+
+}
+
+// ============================================================================
+// [VERIFIED] pure3d::VectorCamera::vfunc_13 (0x0069E270, 252 B)
+// By: RRutherrfordd (Founder) | Flags: /O2 /Ot /Oy /G7 /Gd /GR /EHsc /Zp4
+// ============================================================================
+// bin: pc
+// va: 0x0069E270
+// tool: Claude Opus 5.5
+
+struct Plane
+{
+    __forceinline void Set(float a, float b, float c, float d) { x = a; y = b; z = c; w = d; }
+    float x, y, z, w;
+};
+
+namespace pure3d {
+
+class VectorCamera
+{
+public:
+    void vfunc_13(int a1, Plane* a2);
+    char m_pad00[0x1C];
+    float m_Field1C; // +0x1C
+    float m_Field20; // +0x20
+    char m_pad24[0x8];
+    float m_Field2C; // +0x2C
+    float m_Field30; // +0x30
+    float m_Field34; // +0x34
+    float m_Field38; // +0x38
+    float m_Field3C; // +0x3C
+    float m_Field40; // +0x40
+    float m_Field44; // +0x44
+    float m_Field48; // +0x48
+};
+
+void VectorCamera::vfunc_13(int a1, Plane* a2)
+{
+    switch (a1) {
+    case 1:
+        a2->x = 0.0f;
+        a2->y = 0.0f;
+        a2->z = -1.0f;
+        a2->w = m_Field1C;
+        break;
+    case 2:
+        a2->x = 0.0f;
+        a2->y = 0.0f;
+        a2->z = 1.0f;
+        a2->w = -m_Field20;
+        break;
+    case 4:
+        a2->Set(0.0f, m_Field3C, m_Field40, 0.0f);
+        break;
+    case 8:
+        a2->Set(0.0f, m_Field44, m_Field48, 0.0f);
+        break;
+    case 16:
+        a2->Set(m_Field2C, 0.0f, m_Field30, 0.0f);
+        break;
+    case 32:
+        a2->Set(m_Field34, 0.0f, m_Field38, 0.0f);
+        break;
+    }
 }
 
 }

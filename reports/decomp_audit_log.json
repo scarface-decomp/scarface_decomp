@@ -1,5 +1,13 @@
 [
   {
+    "time": "2026-12-09 11:24:47",
+    "user": "RRutherrfordd (Founder)",
+    "action": "VERIFIED",
+    "symbol": "15 function(s) submitted by RRutherrfordd (Founder)",
+    "va": "",
+    "bytes": "checked again on import"
+  },
+  {
     "time": "2026-12-09 09:56:46",
     "user": "RRutherrfordd (Founder)",
     "action": "VERIFIED",
@@ -1976,13 +1984,5 @@
     "symbol": "TriggeredSpawnObject::vfunc_39",
     "va": "0x001EA860",
     "bytes": "35/35 B"
-  },
-  {
-    "time": "2026-12-06 22:43:20",
-    "user": "RRutherrfordd (Founder)",
-    "action": "VERIFIED",
-    "symbol": "sub_00154550",
-    "va": "0x00154550",
-    "bytes": "17/17 B"
   }
 ]

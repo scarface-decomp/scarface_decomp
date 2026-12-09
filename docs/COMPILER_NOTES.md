@@ -165,7 +165,12 @@ They cannot match until something else is fixed. Skip them and say why in one wo
   (0x00555190). A result set to 0 before the `cmp` is `int r = 0; switch ... return r;` (0x00537F40).
   Case bodies come out in the order they are written, so write them in the order of the game's code
   (0x006FE310); `movzx eax, byte ptr [eax+bytes]; jmp [eax*4+table]` is a sparse switch, written the same way
-  (0x004092D0, 0x004BC080).
+  (0x004092D0, 0x004BC080). An explicit case that does what the default does still keeps its own entry
+  when the table gives it one: write the case as well as the default (0x00586460). Two cases with the same
+  code that stay separate in the game (`jmp sub_X` twice) called two functions the linker later folded into
+  one address: call the second through another type, `((Alias_X*)this)->sub_X()`, so the compiler cannot
+  merge them (0x00484C10). Cases that fill one struct come out right through a small inline setter
+  (`p->Set(0.0f, m_A, m_B, 0.0f)`), not member by member (0x0069E270).
 - **`shr ecx, 1Dh; and ecx, 1`** and `or byte ptr [x+13h], 20h` on the same dword are one bit of a bitfield
   (`unsigned int m_Flag : 1` at bit 29), compared and set as a member (0x004B2110).
 - Addresses that are not on a 16-byte boundary, and anything your function list does not have.
