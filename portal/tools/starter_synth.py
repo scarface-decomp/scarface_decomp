@@ -1301,6 +1301,9 @@ class Lifter:
             return
         if r in self.vars:
             v = Var("r_" + r)
+            # An argument pushed from this register before (push eax; mov eax, [eax+0Ch]; call) keeps the old
+            # value: take it into a temporary first.
+            self.snap_pushes(v.name)
             self.stmts.append(SAssign(v, val))
             self.reg[r] = v
             self.var_val[r] = val if isinstance(val, (This, Arg, Num, GlobAddr, FieldAddr)) else None
@@ -1308,6 +1311,12 @@ class Lifter:
             self.reg[r] = val
         if r == "ecx":
             self.ecx_set = True
+
+    def snap_pushes(self, name: str) -> None:
+        for k, (ps, pe) in enumerate(self.pushes):
+            if any(isinstance(e, Var) and e.name == name for e in walk(pe)):
+                self.flush()
+                self.pushes[k] = (ps, self.define(pe))
 
     def get_reg(self, op: Reg) -> E:
         v = self.reg.get(op.parent)
@@ -1814,6 +1823,7 @@ class Lifter:
             self.flags = ("res", new)
         if isinstance(dst, Reg) and dst.parent in self.vars:
             self.flush()
+            self.snap_pushes("r_" + dst.parent)
             self.stmts.append(SAssign(Var("r_" + dst.parent), src, op + "="))
             if mn != "sub":
                 self.flags = ("res", Var("r_" + dst.parent))
