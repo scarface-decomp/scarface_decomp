@@ -451,3 +451,18 @@ def test_the_compilers_own_string_loops_are_written_as_the_calls():
     out = SS.string_calls(cpp)
     assert "r_eax = strlen((const char*)(a1));" in out and "strcpy((char*)r_eax, (const char*)r_edx);" in out, out
     assert out.startswith("#include <string.h>"), out
+
+
+def test_a_jump_table_is_a_switch(tmp_path):
+    """cmp eax, 3; ja D; jmp [eax*4+table], with the table after the code: a switch, and the table's bytes are
+    not read as instructions."""
+    table = FN + 0x30
+    code = bytearray(bytes.fromhex("8B 44 24 04 83 F8 03 77 1F FF 24 85") + struct.pack("<I", table)
+                     + bytes.fromhex("B8 01 00 00 00 C2 04 00 B8 02 00 00 00 C2 04 00 B8 03 00 00 00 C2 04 00"
+                                     "B8 04 00 00 00 C2 04 00"))
+    code += b"\x90" * (0x30 - len(code))
+    for t in (0x28, 0x10, 0x18, 0x20):
+        code += struct.pack("<I", FN + t)
+    code = bytes(code)
+    cpp = starter(image_with(tmp_path, code), code, "sub_00011000")
+    assert "switch (a1) {" in cpp and "case 3:" in cpp and "default:" in cpp and "TODO" not in cpp, cpp

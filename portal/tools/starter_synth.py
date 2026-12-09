@@ -784,6 +784,15 @@ class SGoto(S):
         self.label = label
 
 
+class SSwitch(S):
+    """switch (expr) { case k: goto L; ... default: goto D; } from a jump table."""
+    def __init__(self, expr: E, cases: List[Tuple[int, str]], default: Optional[str]):
+        self.expr, self.cases, self.default = expr, cases, default
+
+    def exprs(self):
+        return [self.expr]
+
+
 class SLabel(S):
     def __init__(self, name: str):
         self.name = name
@@ -1088,6 +1097,9 @@ class Lifter:
         for i, x in enumerate(ins):
             if x.branch is not None and x.branch in self.index:
                 leaders.add(self.index[x.branch])
+            for t in getattr(x, "table", None) or []:
+                if t in self.index:
+                    leaders.add(self.index[t])
             if x.mn.startswith("j") or x.mn in ("ret", "retn"):
                 if i + 1 < len(ins):
                     leaders.add(i + 1)
@@ -1104,7 +1116,9 @@ class Lifter:
         for bi, (s, e) in enumerate(blocks):
             last = ins[e - 1]
             out = []
-            if last.mn in ("ret", "retn") or (last.mn == "jmp" and last.branch is None):
+            if getattr(last, "table", None):
+                out = sorted({self.block_of[self.index[t]] for t in last.table if t in self.index})
+            elif last.mn in ("ret", "retn") or (last.mn == "jmp" and last.branch is None):
                 pass
             elif last.mn == "jmp":
                 if last.branch in self.index:
@@ -1160,6 +1174,8 @@ class Lifter:
             elif len(ws) == 1 and self.block_of.get(ws[0]) == 0 and self._stable_def(ins[ws[0]], ws[0]):
                 stable.add(reg)
         self.targets = {x.branch for x in ins if x.branch is not None and x.branch in self.index}
+        for x in ins:
+            self.targets |= {t for t in (getattr(x, "table", None) or []) if t in self.index}
         self.vars = set()
         for bi in range(0, len(blocks)):
             if ins[blocks[bi][0]].off in self.targets:
@@ -1665,6 +1681,14 @@ class Lifter:
                     return False
                 self.flush()
                 self.stmts.append(SGoto(f"L_{x.branch:02X}"))
+                return True
+            if getattr(x, "table", None) and isinstance(ops[0], Mem) and ops[0].index:
+                idx = self.get_reg(Reg(ops[0].index))
+                default = None
+                if self.stmts and isinstance(self.stmts[-1], SIf):
+                    default = self.stmts.pop().label        # the range check (cmp idx, N; ja default) is the switch's own
+                self.flush()
+                self.stmts.append(SSwitch(idx, [(k, f"L_{t:02X}") for k, t in enumerate(x.table)], default))
                 return True
             if isinstance(ops[0], Mem) and ops[0].index is not None and not ops[0].sym:
                 self.stmts.append(SComment(f"TODO: switch statement ({x.text}, a jump table)"))
@@ -2381,6 +2405,9 @@ def label_refs(stmts: List[S], out: Optional[Dict[str, int]] = None) -> Dict[str
     for st in stmts:
         if isinstance(st, (SIf, SGoto)):
             out[st.label] = out.get(st.label, 0) + 1
+        if isinstance(st, SSwitch):
+            for lab in [c[1] for c in st.cases] + ([st.default] if st.default else []):
+                out[lab] = out.get(lab, 0) + 1
         if isinstance(st, SBlock):
             label_refs(st.body, out)
             label_refs(st.other, out)
@@ -2403,7 +2430,7 @@ def structure(stmts: List[S]) -> List[S]:
                 changed = True
                 continue
             out.append(st)
-            if isinstance(st, (SRet, SGoto)):
+            if isinstance(st, (SRet, SGoto)) or (isinstance(st, SSwitch) and st.default):
                 dead = True
         stmts = out
         for i, st in enumerate(stmts):
@@ -2583,6 +2610,37 @@ def _first_ret(code: bytes, va: int, span: int) -> Optional[int]:
                 todo.append(int(op, 16))
             at += ins.size
     return None
+
+
+def jump_tables(insns: List[Insn], target: bytes, va: Optional[int]) -> List[Insn]:
+    """`cmp eax, N; ja D; jmp [eax*4+table]` with the table inside the function's own bytes: the jump gets
+    its N+1 targets (x.table) and the table's bytes, which follow the code, are not read as instructions."""
+    if va is None:
+        return insns
+    cut = len(target)
+    for i, x in enumerate(insns):
+        if x.mn != "jmp" or not x.ops or not isinstance(x.ops[0], Mem):
+            continue
+        m = x.ops[0]
+        if m.index is None or m.base is not None or getattr(m, "scale", 4) != 4 or x.size < 7:
+            continue
+        table = struct.unpack_from("<I", target, x.off + x.size - 4)[0] - va
+        if not (x.off < table < len(target)):
+            continue
+        n = None
+        for y in insns[max(0, i - 3):i]:
+            if y.mn == "cmp" and len(y.ops) == 2 and isinstance(y.ops[1], Imm):
+                n = y.ops[1].value + 1
+        if n is None or n > 256 or table + 4 * n > len(target):
+            continue
+        offs = [struct.unpack_from("<I", target, table + 4 * k)[0] - va for k in range(n)]
+        if not all(0 <= o < table for o in offs):
+            continue
+        x.table = offs
+        cut = min(cut, table)
+    if cut == len(target):
+        return insns
+    return [x for x in insns if x.off < cut]
 
 
 def merge_store_returns(stmts: List[S], cx) -> List[S]:
@@ -2901,6 +2959,7 @@ def synthesize(symbol: str, va_label: str, target: bytes, disasm: Sequence[str],
     if thunk:
         return render_thunk(symbol, va_label, va, len(target), *thunk)
     insns = parse_disasm(disasm)
+    insns = jump_tables(insns, target, va)
     attach_relocs(insns, target, va, relocs)
     lf = Lifter(symbol, va, target, insns)
     lf.flip_value = flip_value
@@ -3273,6 +3332,15 @@ def render_body(lf: Lifter, stmts: List[S], rt: str) -> List[str]:
                 lines.append(f"{ind}if ({s.cond.r(lf)}) goto {s.label};")
             elif isinstance(s, SGoto):
                 lines.append(f"{ind}goto {s.label};")
+            elif isinstance(s, SSwitch):
+                lines.append(f"{ind}switch ({s.expr.r(lf)}) {{")
+                for v, lab in s.cases:
+                    lines.append(f"{ind}case {v}:")
+                    lines.append(f"{ind}    goto {lab};")
+                if s.default:
+                    lines.append(f"{ind}default:")
+                    lines.append(f"{ind}    goto {s.default};")
+                lines.append(f"{ind}}}")
             elif isinstance(s, SLabel):
                 lines.append(f"{s.name}:")
                 # A label needs a statement after it: comments are none, and neither is the closing return of
