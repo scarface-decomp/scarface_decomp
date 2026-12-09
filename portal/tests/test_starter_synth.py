@@ -398,3 +398,46 @@ def test_a_run_of_member_stores_gets_a_reading_in_member_order():
     import starter_synth as SS
     cpp = "    m_Field18 = a4;\n    m_Field08 = 0;\n    m_Field0C = (int)a3;\n    m_Field04 = f(1);\n"
     assert SS.member_order(cpp) == "    m_Field08 = 0;\n    m_Field0C = (int)a3;\n    m_Field18 = a4;\n    m_Field04 = f(1);\n"
+
+
+def test_this_in_ecx_and_a_pushed_argument_carry_over_a_jump(tmp_path):
+    """`mov ecx, esi; push edi; je L` sets up both sides: the call at L is a member call with that argument."""
+    code = (bytes.fromhex("56 57 8B F1 8B 7C 24 0C 8B 46 08 85 C0 8B CE 57 74 07") + call(0x12, OTHER)
+            + bytes.fromhex("EB 05") + call(0x19, OTHER + 0x40) + bytes.fromhex("5F 5E C2 04 00"))
+    cpp = starter(image_with(tmp_path, code), code, "Foo::vfunc_05")
+    assert "sub_00011140(a1)" in cpp and 'extern "C" void __cdecl sub_00011140' not in cpp, cpp
+
+
+def test_new_with_a_constructor_is_one_conditional_expression():
+    import starter_synth as SS
+    cpp = ("    r_eax = DAT_007D43EC;\n    r_eax = sub_0043CE20(72, r_eax);\n    if (r_eax) {\n"
+           "        r_eax = ((Object*)r_eax)->sub_005AE110(1, 2);\n        r_esi = r_eax;\n    } else {\n"
+           "        r_esi = 0;\n    }\n")
+    out = SS.new_expressions(cpp)
+    assert "int mem1 = sub_0043CE20(72, DAT_007D43EC);" in out, out
+    assert "r_esi = mem1 ? (((Object*)mem1)->sub_005AE110(1, 2)) : 0;" in out, out
+
+
+def test_a_member_call_on_an_address_inside_an_object_casts_the_whole_address(tmp_path):
+    """lea ecx, [eax+0A8h]; call: `((Object*)(r + 168))->f()`, never `((Object*)r + 168)` (pointer arithmetic)."""
+    code = (bytes.fromhex("8B 44 24 04 8D 88 A8 00 00 00") + call(10, OTHER) + bytes.fromhex("C3"))
+    cpp = starter(image_with(tmp_path, code), code, "sub_00011000")
+    assert "*)a1 + " not in cpp and "+ 168" not in cpp.replace("(a1 + 168)", ""), cpp
+
+
+def test_a_member_returning_this_after_a_call_gets_a_stand_in_reading():
+    import starter_synth as SS
+    cpp = ('extern "C" void __cdecl sub_004C5110(void);\n\nclass Class_004C5B50\n{\npublic:\n'
+           '    int sub_004C5B50();\n    int m_Field00; // +0x00\n};\n\nint Class_004C5B50::sub_004C5B50()\n{\n'
+           '    m_Field00 = 1;\n    sub_004C5110();\n    return 0;\n}\n')
+    out = SS.standin_reading(cpp)
+    assert "__declspec(noinline) void Class_004C5B50::sub_004C5110()" in out and "return this;" in out, out
+    assert "Class_004C5B50* sub_004C5B50();" in out and 'extern "C" void __cdecl sub_004C5110' not in out, out
+
+
+def test_release_and_clear_gets_a_reading_through_an_inline_template():
+    import starter_synth as SS
+    cpp = ("class C\n{\n    int m_FieldAC;\n};\n\nvoid C::f()\n{\n    t1 = m_FieldAC;\n    if (m_FieldAC) {\n"
+           "        ((Object*)t1)->vfunc_01();\n        m_FieldAC = 0;\n    }\n}\n")
+    out = SS.release_reading(cpp)
+    assert "Release_01(*(Object**)&(m_FieldAC));" in out and "template <class T> inline void Release_01" in out, out

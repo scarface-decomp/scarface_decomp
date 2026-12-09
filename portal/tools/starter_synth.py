@@ -1024,7 +1024,10 @@ class Lifter:
             return f"{obj.sym}."
         if obj.t(self) == "ptr:" + owner:
             return f"{par(self, obj)}->"
-        return f"(({owner}*){conv(self, obj, 'int')})->"
+        inner = conv(self, obj, 'int')
+        if not obj.atomic:
+            inner = f"({inner})"                # (Object*)(r_eax + 168), not (Object*)r_eax + 168
+        return f"(({owner}*){inner})->"
 
     def use_field(self, off: int, size: int, kind: str) -> None:
         f = self.fields.get(off)
@@ -1034,6 +1037,8 @@ class Lifter:
             f["kind"] = kind
         elif f["size"] == size and f["kind"] == "bool" and kind in ("char", "uchar"):
             f["kind"] = kind
+        elif f["size"] == size and (f["kind"], kind) in (("ushort", "short"), ("uchar", "char")):
+            f["kind"] = kind                      # read with movsx somewhere: the member is signed
 
     def use_global(self, sym: str, form: str, size: int = 4, kind: str = "int") -> None:
         """form: address (only its address is used), object (used as `this`), scalar or array."""
@@ -1260,13 +1265,26 @@ class Lifter:
         self.calls_made = 0
         self.local_size = 0
         saved_state: Dict[int, Tuple[int, List[E]]] = {}
+        self.narrow_push: Dict[int, Tuple[E, str]] = {}
+        # ecx on each edge into a label: `mov ecx, esi; je L` with a member call at L on either side keeps this
+        ecx_in: Dict[int, List[Tuple[bool, Optional[E]]]] = {}
+        push_in: Dict[int, list] = {}
+        backward = {y.branch for y in ins if y.branch is not None and y.branch <= y.off}
         dead = False
         for i, x in enumerate(ins):
             if x.off in self.targets:
+                edges = ecx_in.get(x.off, []) + ([] if dead else [(self.ecx_set, self.reg.get("ecx"))])
+                keep_ecx = None
+                if x.off not in backward and edges and all(e[0] and e[1] is not None for e in edges) \
+                        and all(isinstance(e[1], This) or _same(self, e[1], edges[0][1]) for e in edges) \
+                        and isinstance(edges[0][1], This):
+                    keep_ecx = edges[0][1]
                 if dead and x.off in saved_state:
                     self.depth, self.fpu = saved_state[x.off][0], list(saved_state[x.off][1])
                 if dead:
-                    self.pushes = []
+                    # arguments pushed before the jump are still on the stack here (`push edi; je L` with a call
+                    # taking edi on both sides)
+                    self.pushes = list(push_in.get(x.off, []))
                 self.stmts.append(SLabel(f"L_{x.off:02X}"))
                 self.var_val = {}
                 for r in R32:
@@ -1276,6 +1294,9 @@ class Lifter:
                         reg[r] = None
                 self.flags = self.flags if not dead else None
                 self.last_call = None
+                if keep_ecx is not None and "ecx" not in self.vars:
+                    reg["ecx"] = keep_ecx
+                    self.ecx_set = True
                 dead = False
             if dead:
                 continue
@@ -1292,6 +1313,9 @@ class Lifter:
             self.written |= reads_writes(x, False)[1]
             if x.branch is not None:
                 saved_state.setdefault(x.branch, (self.depth, list(self.fpu)))
+                ecx_in.setdefault(x.branch, []).append((self.ecx_set, self.reg.get("ecx")))
+                if x.mn != "jmp" and x.branch > x.off:
+                    push_in.setdefault(x.branch, list(self.pushes))
             if x.mn in ("ret", "retn") or x.mn == "jmp":
                 dead = True
 
@@ -1329,7 +1353,32 @@ class Lifter:
                 changed.add(st.lhs.name)
         return None
 
+    def drop_dead_load(self, name: str, src: E) -> None:
+        """`r_eax = *(int*)r_edi;` that only fetched the vtable for the call being written: the call clobbers eax,
+        so nothing else reads it. Left in, it makes the compiler pick other registers."""
+        if name not in ("r_eax", "r_edx"):
+            return
+        for k in range(len(self.stmts) - 1, -1, -1):
+            st = self.stmts[k]
+            if isinstance(st, SAssign) and isinstance(st.lhs, Var) and st.lhs.name == name and st.rhs is src:
+                later = self.stmts[k + 1:]
+                if any(isinstance(e, Var) and e.name == name for t in later for x in t.exprs() for e in walk(x)):
+                    return
+                if any(isinstance(e, Var) and e.name == name for _s, pe in self.pushes for e in walk(pe)):
+                    return
+                del self.stmts[k]
+                return
+
     def snap_pushes(self, name: str) -> None:
+        # the flags of an earlier test of this register stay with the old value (test al, al; lea eax, [x]; jne)
+        f = self.flags
+        if f is not None and f[0] in ("res", "cmp", "subv", "cmpf") and any(
+                isinstance(x, E) and any(isinstance(e, Var) and e.name == name for e in walk(x)) for x in f[1:]):
+            if f[0] == "subv":
+                f = ("cmp", Bin("+", f[1], f[2]), f[2])
+            self.flush()
+            self.flags = (f[0],) + tuple(self.define(x) if isinstance(x, E) and not isinstance(x, Num) else x
+                                         for x in f[1:])
         for k, (ps, pe) in enumerate(self.pushes):
             if any(isinstance(e, Var) and e.name == name for e in walk(pe)):
                 self.flush()
@@ -1723,6 +1772,18 @@ class Lifter:
             v = self.value(op)
         if v is None:
             return False
+        if isinstance(op, Reg) and op.size == 4:
+            # mov cx, word ptr [x]; push ecx: only the low part was loaded, so the parameter is that narrow
+            # (a short or a char argument; one taken as int would be loaded with movsx / movzx)
+            for k in range(self.i - 1, max(-1, self.i - 12), -1):
+                y = self.insns[k]
+                if op.parent in reads_writes(y, False)[1]:
+                    if y.mn == "mov" and isinstance(y.ops[0], Reg) and y.ops[0].size in (1, 2) \
+                            and not y.ops[0].high and isinstance(y.ops[1], Mem):
+                        t = v.t(self)
+                        if t in ("short", "ushort", "char", "uchar", "bool"):
+                            self.narrow_push[id(v)] = (v, t)
+                    break
         if isinstance(op, Reg) and op.parent == "ecx":
             self.ecx_set = False
         self.depth += 4
@@ -2039,7 +2100,10 @@ class Lifter:
         elif isinstance(op, Mem) and op.base and op.index is None and not op.sym:
             vt = self.reg_val(op.base)
             if isinstance(vt, Var):
-                vt = self.var_source(vt.name) or vt
+                src = self.var_source(vt.name)
+                if src is not None:
+                    self.drop_dead_load(vt.name, src)
+                    vt = src
             if isinstance(vt, Temp) and not vt.d.inline:
                 vt = vt.d.value
             obj: Optional[E] = None
@@ -2087,7 +2151,8 @@ class Lifter:
             call = Call(c, None, args, self.get_reg(op))
         if call is None:
             return False
-        call.callee.note_args([a.t(self) if a.t(self) in ("float", "double") else "int" for a in args])
+        call.callee.note_args([a.t(self) if a.t(self) in ("float", "double") else
+                               (self.narrow_push[id(a)][1] if id(a) in self.narrow_push else "int") for a in args])
         self.flush()
         self.calls_made += 1
         d = self.define(call).d
@@ -2211,8 +2276,10 @@ class Lifter:
                 self.fpu[-1 - i] = res
                 self.fpop()
                 return True
-            if len(ops) == 2 and isinstance(ops[0], FpuReg) and isinstance(ops[1], FpuReg):
-                d, s_ = ops[0].i, ops[1].i
+            if (len(ops) == 2 and isinstance(ops[0], FpuReg) and isinstance(ops[1], FpuReg)) \
+                    or (len(ops) == 1 and isinstance(ops[0], FpuReg)):
+                # fmul st(1) is fmul st(0), st(1)
+                d, s_ = (ops[0].i, ops[1].i) if len(ops) == 2 else (0, ops[0].i)
                 a, b = self.st(d), self.st(s_)
                 if a is None or b is None or len(self.fpu) <= max(d, s_):
                     return False
@@ -2718,7 +2785,76 @@ def synthesize_variants(symbol: str, va_label: str, target: bytes, disasm: Seque
         ordered = member_order(out[0])
         if ordered not in out:
             out.append(ordered)       # stores written in member order: the compiler schedules them
+        released = release_reading(out[0])
+        if released and released not in out:
+            out.append(released)
+        if any(re.search(r"\| call 0x[0-9a-f]+$", a) and re.search(r"\| mov eax, ecx$", b)
+               for a, b in zip(disasm, list(disasm)[1:])):
+            kept = standin_reading(out[0])
+            if kept and kept not in out:
+                out.append(kept)
     return out
+
+
+_REL_T = re.compile(r"(?P<i>[ \t]*)(?P<t>t\d+) = (?P<X>[^;\n]+);\n(?P=i)if \((?P=X)\) \{\n"
+                    r"[ \t]*(?:r_eax = )?\(\((?P<T>\w+)\*\)(?:\(int\))?(?P=t)\)->vfunc_(?P<n>\d+)\(\);\n"
+                    r"[ \t]*(?P=X) = 0;\n(?P=i)\}\n")
+_REL_P = re.compile(r"(?P<i>[ \t]*)if \((?P<X>[^;\n]+)\) \{\n[ \t]*(?:r_eax = )?(?P=X)->vfunc_(?P<n>\d+)\(\);\n"
+                    r"[ \t]*(?P=X) = 0;\n(?P=i)\}\n")
+
+
+def release_reading(cpp: str) -> Optional[str]:
+    """`if (p) { p->vfunc_01(); p = 0; }`, the game's release-and-clear, written through an inline template as
+    its source does: in a destructor the vtable store then stays first and the registers fall as the game's do
+    (0x0069ED30, 0x0067C470, 0x0066E5F0, 0x0066AD80)."""
+    slots = set()
+
+    def one(m, typed):
+        slots.add(m["n"])
+        x = m["X"]
+        arg = f"*({m['T']}**)&({x})" if typed else x
+        return f"{m['i']}Release_{m['n']}({arg});\n"
+    out = _REL_T.sub(lambda m: one(m, True), cpp)
+    out = _REL_P.sub(lambda m: one(m, False), out)
+    if not slots:
+        return None
+    helpers = "".join(f"template <class T> inline void Release_{n}(T*& p)\n{{\n    if (p) {{\n        p->vfunc_{n}();\n"
+                      f"        p = 0;\n    }}\n}}\n\n" for n in sorted(slots))
+    m = list(re.finditer(r"\n(?=[A-Za-z_][\w:<>\* ]* [\w:~]+\([^;{\n]*\)\n\{)", out))
+    if not m:
+        return None
+    at = m[-1].start() + 1
+    return out[:at] + helpers + out[at:]
+
+
+def standin_reading(cpp: str) -> Optional[str]:
+    """`call f; mov eax, ecx; ret`: a member that returns this after calling another member that leaves ecx
+    alone, which the compiler only knew because f's body was in the same file, above. The reading gives f a
+    stand-in body that touches no register but its own store (see docs/COMPILER_NOTES.md, Solved)."""
+    m = re.search(r"\nclass (\w+)\s*\{", cpp)
+    if not m:
+        return None
+    cls = m.group(1)
+    me = re.search(r"\n(?:int|void|bool) %s::(\w+)\(\)\n\{" % cls, cpp)
+    if not me:
+        return None
+    meth = me.group(1)
+    for c in re.findall(r'extern "C" \w+ __cdecl (sub_[0-9A-F]{8})\(void\);\n', cpp):
+        if not re.search(r"\n    %s\(\);\n    return [^;]*;\n\}" % c, cpp):
+            continue
+        field = re.search(r"\n    (?:int|float|char|short|bool|unsigned char|unsigned short) (m_Field\w+);", cpp)
+        if not field:
+            return None
+        s = re.sub(r'extern "C" \w+ __cdecl %s\(void\);\n' % c, "", cpp)
+        s = re.sub(r"(\n    )(?:int|void|bool) %s\(\);" % meth, r"\1%s* %s();\1void %s();" % (cls, meth, c), s, count=1)
+        stand = (f"// Stand-in for {c}, not its real code: the game's source has the callee's body above this\n"
+                 f"// function, so the compiler knew it leaves ecx alone (`call; mov eax, ecx`). Any body that does the\n"
+                 f"// same will do until {c} itself is matched.\n"
+                 f"__declspec(noinline) void {cls}::{c}()\n{{\n    {field.group(1)} = 0;\n}}\n\n")
+        s = re.sub(r"\n(?:int|void|bool) %s::%s\(\)\n" % (cls, meth), lambda _m: "\n" + stand + f"{cls}* {cls}::{meth}()\n", s, count=1)
+        s = re.sub(r"    return [^;]+;\n\}\s*$", "    return this;\n}\n", s)
+        return s
+    return None
 
 
 _STORE = re.compile(r"^([ \t]+)(?:m_Field(?P<off>[0-9A-F]+)|(?P<arr>local_[0-9A-F]+)\[(?P<idx>\d+)\]) = ([^;]*);$")
@@ -2779,7 +2915,7 @@ def synthesize(symbol: str, va_label: str, target: bytes, disasm: Sequence[str],
     else:
         lf.has_value = False
         lf.thiscall = lf.is_method
-    return frame_pointer(target, erase_loops(render(lf, symbol, va_label, len(target))))
+    return frame_pointer(target, new_expressions(erase_loops(render(lf, symbol, va_label, len(target)))))
 
 
 _ERASE = re.compile(
@@ -2789,6 +2925,42 @@ _ERASE = re.compile(
     r"[ \t]*\*\(int\*\)\((?P=D) \+ (?P=S)\) = (?P=T);\n"
     r"[ \t]*(?P=S) \+= 4;\n"
     r"(?P<end>[ \t]*\} while \((?P=S) != r_\w+\);\n)")
+
+
+_NEWCTOR = re.compile(
+    r"(?P<i>[ \t]*)r_eax = (?P<alloc>\w+\([^;\n]*\));\n"
+    r"[ \t]*if \(r_eax\) \{\n"
+    r"[ \t]*r_eax = \(\((?P<T>\w+)\*\)r_eax\)->(?P<ctor>\w+\([^;\n]*\));\n"
+    r"(?:[ \t]*(?P<Y>r_\w+) = r_eax;\n)?"
+    r"[ \t]*\} else \{\n"
+    r"[ \t]*(?P<Z>r_\w+) = 0;\n"
+    r"[ \t]*\}\n")
+
+
+def new_expressions(cpp: str) -> str:
+    """`p = operator new(n); if (p) p = p->Ctor(...); else p = 0;`: the game's `new T(...)`. Written with one
+    register variable for both, the compiler keeps the allocation and the object in one register and picks
+    the others around it; a separate temporary and a conditional expression compile as the game's code does."""
+    n = [0]
+    # r_eax = DAT_007D43EC; r_eax = sub_0043CE20(72, r_eax); if (r_eax) ...: the first value only feeds the call
+    eax = re.compile(r"\br_eax\b")
+
+    def feed(m):
+        if len(eax.findall(m[4])) != 1:
+            return m.group(0)
+        return m[1] + "r_eax = " + m[3] + "(" + eax.sub(m[2], m[4], count=1) + ");\n"
+    cpp = re.sub(r"([ \t]*)r_eax = ([^;\n()]+);\n[ \t]*r_eax = (\w+)\(([^;\n]*)\);\n(?=[ \t]*if \(r_eax\) \{\n)",
+                 feed, cpp)
+
+    def fix(m):
+        y = m["Y"] or "r_eax"
+        if m["Z"] != y:
+            return m.group(0)
+        n[0] += 1
+        mem = f"mem{n[0]}"
+        return (f"{m['i']}int {mem} = {m['alloc']};\n"
+                f"{m['i']}{y} = {mem} ? ((({m['T']}*){mem})->{m['ctor']}) : 0;\n")
+    return _NEWCTOR.sub(fix, cpp)
 
 
 def erase_loops(cpp: str) -> str:
