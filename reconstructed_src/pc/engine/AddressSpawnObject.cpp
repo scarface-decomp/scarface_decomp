@@ -1,8 +1,8 @@
 // ============================================================================
-// SCARFACE: THE WORLD IS YOURS — Retail PC Scarface.exe v1.00.2, engine/AddressSpawnObject.cpp (8 verified)
+// SCARFACE: THE WORLD IS YOURS — Retail PC Scarface.exe v1.00.2, engine/AddressSpawnObject.cpp (9 verified)
 // GENERATED from reports/verified_registry.json by portal/tools/registry_outputs.py. Do not edit.
-// PROGRESS: 8 of 18 functions matched (44.44%). NOT COMPLETE YET.
-// The 10 still to do are listed in their place in Original_Binary_Order_PC_1002.cpp as "// [TODO] address name (size)"
+// PROGRESS: 9 of 18 functions matched (50.00%). NOT COMPLETE YET.
+// The 9 still to do are listed in their place in Original_Binary_Order_PC_1002.cpp as "// [TODO] address name (size)"
 // lines, so you can see what is missing and where; matched ones are the C++ itself.
 // Every [VERIFIED] block compiled byte-for-byte with Microsoft (R) 32-bit C/C++ Optimizing Compiler Version 13.10.3052 for 80x86.
 // Blocks marked 'excerpt' are cut from the named source file and are built from that file;
@@ -59,6 +59,43 @@ AddressSpawnObject* AddressSpawnObject::vfunc_01(int a1)
         sub_0043CE70((int)this);
     }
     return this;
+}
+
+// ============================================================================
+// [VERIFIED] AddressSpawnObject::vfunc_52 (0x005F1E80, 64 B)
+// By: RRutherrfordd (Founder) | Flags: /O2 /Ot /Oy /G7 /Gd /GR /EHsc /Zp4
+// ============================================================================
+// bin: pc
+// va: 0x005F1E80
+// tool: the portal's starter code (no AI), picked by Claude Opus 5.5
+
+// sub_005F1E80 (PC 0x005F1E80, 64 bytes)
+// Starter code written from the disassembly. Names and types are guesses; rename and
+// retype them as you work it out. Calls and globals already use their real addresses.
+
+extern "C" float DAT_0072F994;
+
+class Class_005F1E80
+{
+public:
+    int sub_005F1E80();
+    char m_pad00[0xDC];
+    float m_FieldDC; // +0xDC
+    char m_padE0[0x14];
+    int m_FieldF4; // +0xF4
+    char m_padF8[0x120];
+    float m_Field218; // +0x218
+};
+
+int Class_005F1E80::sub_005F1E80()
+{
+    if (!(m_FieldDC < DAT_0072F994)) {
+        if (m_Field218 < (m_FieldDC * m_FieldDC)) goto L_3A;
+        if (m_FieldF4 > 0) goto L_3A;
+        return 0;
+    }
+L_3A:
+    return 1;
 }
 
 // ============================================================================

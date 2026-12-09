@@ -1,8 +1,8 @@
 // ============================================================================
-// SCARFACE: THE WORLD IS YOURS — Retail PC Scarface.exe v1.00.2, pure3d/d3dDisplay.cpp (25 verified)
+// SCARFACE: THE WORLD IS YOURS — Retail PC Scarface.exe v1.00.2, pure3d/d3dDisplay.cpp (26 verified)
 // GENERATED from reports/verified_registry.json by portal/tools/registry_outputs.py. Do not edit.
-// PROGRESS: 25 of 28 functions matched (89.29%). NOT COMPLETE YET.
-// The 3 still to do are listed in their place in Original_Binary_Order_PC_1002.cpp as "// [TODO] address name (size)"
+// PROGRESS: 26 of 28 functions matched (92.86%). NOT COMPLETE YET.
+// The 2 still to do are listed in their place in Original_Binary_Order_PC_1002.cpp as "// [TODO] address name (size)"
 // lines, so you can see what is missing and where; matched ones are the C++ itself.
 // Every [VERIFIED] block compiled byte-for-byte with Microsoft (R) 32-bit C/C++ Optimizing Compiler Version 13.10.3052 for 80x86.
 // Blocks marked 'excerpt' are cut from the named source file and are built from that file;
@@ -864,6 +864,68 @@ public:
 float Class_00653550::sub_00653550()
 {
     return m_Field214 / m_Field218;
+}
+
+// ============================================================================
+// [VERIFIED] pure3d::d3dDisplay::vfunc_31 (0x00653FF0, 138 B)
+// By: RRutherrfordd (Founder) | Flags: /O2 /Ot /Oy /G7 /Gd /GR /EHsc /Zp4
+// ============================================================================
+// bin: pc
+// va: 0x00653FF0
+// tool: the portal's starter code (no AI), picked by Claude Opus 5.5
+
+// sub_00653FF0 (PC 0x00653FF0, 138 bytes)
+// Starter code written from the disassembly. Names and types are guesses; rename and
+// retype them as you work it out. Calls and globals already use their real addresses.
+
+struct Field0C
+{
+    virtual void vfunc_00();
+    virtual void vfunc_01();
+    virtual void vfunc_02();
+    virtual void vfunc_03();
+    virtual void vfunc_04();
+    virtual void vfunc_05();
+    virtual int __stdcall vfunc_06(int, int);
+    virtual void __stdcall vfunc_07(int, int, int, int);
+    virtual void __stdcall vfunc_08(int, int);
+};
+
+class Class_00653FF0
+{
+public:
+    int sub_00653FF0(int a1, int a2);
+    char m_pad00[0xC];
+    Field0C* m_Field0C; // +0x0C
+};
+
+int Class_00653FF0::sub_00653FF0(int a1, int a2)
+{
+    int local_10[4], r_ebp, r_ebx, r_edi;
+
+    m_Field0C->vfunc_08(0, (int)(&local_10[0]));
+    r_ebx = 0;
+    r_ebp = m_Field0C->vfunc_06(0, 22);
+    r_edi = 0;
+    if ((unsigned int)r_ebp <= (unsigned int)0) goto L_7E;
+L_30:
+    m_Field0C->vfunc_07(0, 22, r_edi, (int)(&local_10[0]));
+    if (local_10[0] == a1) {
+        if (local_10[1] != a2) goto L_77;
+        if (local_10[3] != 22) goto L_77;
+        if (!r_ebx) {
+            r_ebx = local_10[2];
+            goto L_77;
+        }
+        if ((unsigned int)r_ebx >= (unsigned int)60) goto L_77;
+        if ((unsigned int)local_10[2] <= (unsigned int)r_ebx) goto L_77;
+        r_ebx = local_10[2];
+    }
+L_77:
+    r_edi += 1;
+    if ((unsigned int)r_edi < (unsigned int)r_ebp) goto L_30;
+L_7E:
+    return r_ebx;
 }
 
 // ============================================================================
