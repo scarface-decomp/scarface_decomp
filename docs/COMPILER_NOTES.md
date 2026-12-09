@@ -124,9 +124,22 @@ They cannot match until something else is fixed. Skip them and say why in one wo
   (`ret`, `xor eax,eax; ret`) as a function of its own. If a conditional jump goes to the entry's end or
   past it, the entry is one of these: neither half can match.
 - **Register arguments.** A callee that reads EAX, EDX or EDI it was never given on the stack, and the
-  functions that call it. They need whole-program optimisation the portal does not run.
-- **Call-and-return to a callee without arguments** (`call f; ret` with nothing between): every spelling
-  tried turns it into a jump.
+  functions that call it. They need whole-program optimisation (/GL, link /LTCG). `--flags "... /GL"` checks a
+  file that way (`portal/tools/ltcg_verify.py`: compiled with /GL, linked with /LTCG into a DLL, the function read
+  back and compared like any other). On Linux it needs a wibo newer than 1.2.0 (link.exe calls `lstrcmpiA`);
+  on Windows it runs as it is. Calls to functions the file does not define follow the usual conventions there:
+  put a callee's body in the file when the caller depends on how it uses registers.
+
+## Solved (December 2026)
+
+- **A call and then a register the call should have changed** (`call f; mov eax, ecx; ret` in a member that
+  returns `this`): the callee never touches ecx, and the compiler knew, because the callee's body was in the
+  same source file, above the caller. Put the callee's body in your file (its matched C++, or anything that
+  leaves the same registers alone, marked `__declspec(noinline)` if it is small) and it matches without any
+  special flag (0x004CF4E0).
+- **Call-and-return to a callee without arguments** (`call f; ret` with nothing between): the value pushed
+  before `f` was not `f`'s argument but the next call's: `Get()->Put(x)` pushes x, calls Get, then Put. The
+  starter now reads each callee's own `ret N` from the game to tell whose arguments the pushes are.
 - **Two vtables stored to one slot** with nothing read between (constructors and destructors of classes
   with an inlined base): the compiler removes the first store, the game keeps it.
 - **SSE code** (`movss`, `comiss`): needs the `/arch:SSE` flag row; ask before building.

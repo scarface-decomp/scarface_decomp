@@ -1417,13 +1417,13 @@ def allowed_flags(own: str, asked: str) -> str:
     """'' when the flags asked for are the function's own flags, fewer of them, /G7 in place of /G6, or
     /arch:SSE added (a unit built without /EHsc, say) or /TC added (a C library); otherwise why not. Nothing else may reach the compiler from a submission."""
     words = str(asked).split()
-    ok = set(str(own).split()) | {SSE_FLAG, C_FLAG}
+    ok = set(str(own).split()) | {SSE_FLAG, C_FLAG, "/GL"}     # /GL: link-time code generation, as the PC game was built
     if "/G6" in ok:
         ok.add("/G7")           # the other processor tuning: some PC functions only match with it (flag_options)
     if not words or len(set(words)) != len(words) or any(w not in ok for w in words) \
             or ("/G6" in words and "/G7" in words):
         return (f"flags: only the function's own flags ({own}), fewer of them, /G7 in place of /G6, "
-                f"{SSE_FLAG} or {C_FLAG}.")
+                f"{SSE_FLAG}, {C_FLAG} or /GL.")
     return ""
 
 
@@ -1450,7 +1450,13 @@ def verify_submission(cpp_code: str, target: bytes, flags: str, match_substr: st
                       fn_va: Optional[int] = None, image=None, known_symbols: Optional[Dict[str, int]] = None,
                       include_dirs: Optional[Sequence[Path]] = None, bin_dir: Optional[Path] = None,
                       known_names: Optional[Dict[str, int]] = None) -> dict:
-    """Returns {"ok": False, "compiler_error": ...} or {"ok": True, ...CompareResult fields, compiled_sym, compiled_hex}."""
+    """Returns {"ok": False, "compiler_error": ...} or {"ok": True, ...CompareResult fields, compiled_sym, compiled_hex}.
+    Flags with /GL: built the way the PC game was, with link-time code generation (ltcg_verify.py)."""
+    if "/GL" in flags.split():
+        import ltcg_verify
+        return ltcg_verify.verify_ltcg(cpp_code, target, flags, match_substr, fn_va=fn_va, image=image,
+                                       known_symbols=known_symbols, include_dirs=include_dirs, bin_dir=bin_dir,
+                                       known_names=known_names)
     lost = image.unrestored_in(fn_va, len(target)) if fn_va is not None and hasattr(image, "unrestored_in") else []
     if lost:
         return {"ok": False, "compiler_error":
