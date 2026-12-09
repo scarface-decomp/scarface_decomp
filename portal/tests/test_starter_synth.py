@@ -379,3 +379,16 @@ def test_an_x87_compare_taken_on_parity_keeps_its_own_operator(tmp_path):
             + bytes.fromhex("DF E0 F6 C4 41 7B 05") + call(0x13, OTHER) + bytes.fromhex("C3"))
     cpp = starter(image_with(tmp_path, code), code, "sub_00011000")
     assert "!(" in cpp and "<=" in cpp, cpp
+
+
+def test_an_inlined_vector_erase_walks_two_pointers():
+    """`sub edx, edi` then `mov [edx+eax], ebx` in the loop is `*d++ = *s++` in the source."""
+    import starter_synth as SS
+    cpp = ("    r_eax = r_edi;\n    r_edx = r_esi;\n    r_edx -= r_edi;\n    do {\n        r_ebx = *(int*)r_eax;\n"
+           "        *(int*)(r_edx + r_eax) = r_ebx;\n        r_eax += 4;\n    } while (r_eax != r_ecx);\n"
+           "    r_edx = 0;\n")
+    out = SS.erase_loops(cpp)
+    assert "*(int*)r_edx = r_ebx;" in out and "r_edx -= r_edi" not in out, out
+    # the offset is read after the loop: left alone
+    kept = cpp.replace("    r_edx = 0;\n", "    m = r_edx;\n")
+    assert SS.erase_loops(kept) == kept

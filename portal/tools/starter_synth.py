@@ -1312,6 +1312,23 @@ class Lifter:
         if r == "ecx":
             self.ecx_set = True
 
+    def var_source(self, name: str) -> Optional[E]:
+        """What a register variable was last set to in straight-line code, when nothing it reads has been
+        set since (`r_ecx = *(int*)r_esi; r_eax = *(int*)r_ecx; call [eax+48h]` is a virtual call on r_ecx)."""
+        changed = set()
+        for st in reversed(self.stmts):
+            if isinstance(st, (SLabel, SBlock, SIf, SGoto, SRet)):
+                return None
+            if isinstance(st, SAssign) and isinstance(st.lhs, Var):
+                if st.lhs.name == name:
+                    if st.op != "=" or not isinstance(st.rhs, Deref):
+                        return None
+                    if any(isinstance(e, Var) and e.name in changed for e in walk(st.rhs)):
+                        return None
+                    return st.rhs
+                changed.add(st.lhs.name)
+        return None
+
     def snap_pushes(self, name: str) -> None:
         for k, (ps, pe) in enumerate(self.pushes):
             if any(isinstance(e, Var) and e.name == name for e in walk(pe)):
@@ -2001,6 +2018,8 @@ class Lifter:
             call = Call(c, None, args, Glob(op.sym, 4, "int"))
         elif isinstance(op, Mem) and op.base and op.index is None and not op.sym:
             vt = self.reg_val(op.base)
+            if isinstance(vt, Var):
+                vt = self.var_source(vt.name) or vt
             if isinstance(vt, Temp) and not vt.d.inline:
                 vt = vt.d.value
             obj: Optional[E] = None
@@ -2701,7 +2720,33 @@ def synthesize(symbol: str, va_label: str, target: bytes, disasm: Sequence[str],
     else:
         lf.has_value = False
         lf.thiscall = lf.is_method
-    return frame_pointer(target, render(lf, symbol, va_label, len(target)))
+    return frame_pointer(target, erase_loops(render(lf, symbol, va_label, len(target))))
+
+
+_ERASE = re.compile(
+    r"(?P<i>[ \t]*)(?P<D>r_\w+) -= (?P<X>r_\w+);\n"
+    r"(?P<j>[ \t]*)do \{\n"
+    r"(?P<k>[ \t]*)(?P<T>r_\w+) = \*\(int\*\)(?P<S>r_\w+);\n"
+    r"[ \t]*\*\(int\*\)\((?P=D) \+ (?P=S)\) = (?P=T);\n"
+    r"[ \t]*(?P=S) \+= 4;\n"
+    r"(?P<end>[ \t]*\} while \((?P=S) != r_\w+\);\n)")
+
+
+def erase_loops(cpp: str) -> str:
+    """The copy loop of an inlined vector erase (`sub edx, edi; mov ebx, [eax]; mov [edx+eax], ebx; add eax, 4`)
+    is a second pointer walking with the first in the source (`*d++ = *s++`): the compiler turned it into
+    one offset. Written with the offset, the loop compiles to other registers."""
+    def fix(m):
+        if m["X"] != m["S"] and f"{m['S']} = {m['X']};" not in cpp[max(0, m.start() - 300):m.start()]:
+            return m.group(0)                  # the walk must start where the offset was taken
+        rest = cpp[m.end():]
+        nxt = re.search(r"\b%s\b(\s*[-+*/&|^]?=(?!=))?" % m["D"], rest)
+        if nxt and not (nxt.group(1) and nxt.group(1).strip() == "="):
+            return m.group(0)                  # the offset is read after the loop: leave it
+        k = m["k"]
+        return (f"{m['j']}do {{\n{k}{m['T']} = *(int*){m['S']};\n{k}*(int*){m['D']} = {m['T']};\n"
+                f"{k}{m['D']} += 4;\n{k}{m['S']} += 4;\n{m['end']}")
+    return _ERASE.sub(fix, cpp)
 
 
 FRAME_PRAGMA = '#pragma optimize("y", off)'
