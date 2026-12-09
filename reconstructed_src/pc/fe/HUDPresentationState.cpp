@@ -1,8 +1,8 @@
 // ============================================================================
-// SCARFACE: THE WORLD IS YOURS — Retail PC Scarface.exe v1.00.2, fe/HUDPresentationState.cpp (3 verified)
+// SCARFACE: THE WORLD IS YOURS — Retail PC Scarface.exe v1.00.2, fe/HUDPresentationState.cpp (4 verified)
 // GENERATED from reports/verified_registry.json by portal/tools/registry_outputs.py. Do not edit.
-// PROGRESS: 3 of 10 functions matched (30.00%). NOT COMPLETE YET.
-// The 7 still to do are listed in their place in Original_Binary_Order_PC_1002.cpp as "// [TODO] address name (size)"
+// PROGRESS: 4 of 10 functions matched (40.00%). NOT COMPLETE YET.
+// The 6 still to do are listed in their place in Original_Binary_Order_PC_1002.cpp as "// [TODO] address name (size)"
 // lines, so you can see what is missing and where; matched ones are the C++ itself.
 // Every [VERIFIED] block compiled byte-for-byte with Microsoft (R) 32-bit C/C++ Optimizing Compiler Version 13.10.3052 for 80x86.
 // Blocks marked 'excerpt' are cut from the named source file and are built from that file;
@@ -50,6 +50,45 @@ int HUDPresentationState::vfunc_05()
         m_Field08 = 3;
     }
     return r_eax;
+}
+
+// ============================================================================
+// [VERIFIED] HUDPresentationState::vfunc_07 (0x004F2980, 63 B)
+// By: dnb4ever | Flags: /O2 /Ot /Oy /G7 /Gd /GR /EHsc /Zp4
+// What it does: Probably checks if a counter reached its target, and if so shows a message, sets state 5 and starts a follow-up.
+// ============================================================================
+// bin: pc
+// va: 0x004F2980
+// what: Probably checks if a counter reached its target, and if so shows a message, sets state 5 and starts a follow-up.
+// how: read
+// tool: x86-msvc71-q27-auto-r001 (fine-tuned local model)
+struct Unk_004F2980 {
+    char m_pad00[0x14]; // +0x00
+    int m_Field14;      // +0x14
+    int m_Field18;      // +0x18
+};
+
+extern "C" char DAT_0073DC2C[];
+extern "C" Unk_004F2980 *DAT_00822C18;
+extern "C" void __cdecl sub_0047F310(int);
+extern "C" void __cdecl sub_005ADDC0(int);
+extern "C" void __cdecl sub_004922D0(const char *, int, int, int, int);
+
+class Class_004F2980 {
+  public:
+    void sub_004F2980();
+    char m_pad00[0x8]; // +0x00
+    int m_Field08;     // +0x08
+};
+
+void Class_004F2980::sub_004F2980() {
+    Unk_004F2980 *ptr = DAT_00822C18;
+    if (ptr->m_Field14 == ptr->m_Field18) {
+        sub_0047F310(0x40A00000);
+        sub_004922D0(DAT_0073DC2C, 0, 0, 0, -1);
+        m_Field08 = 5;
+        sub_005ADDC0(1);
+    }
 }
 
 // ============================================================================

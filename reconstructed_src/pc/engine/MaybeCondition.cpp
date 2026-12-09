@@ -1,9 +1,7 @@
 // ============================================================================
-// SCARFACE: THE WORLD IS YOURS — Retail PC Scarface.exe v1.00.2, engine/MaybeCondition.cpp (2 verified)
+// SCARFACE: THE WORLD IS YOURS — Retail PC Scarface.exe v1.00.2, engine/MaybeCondition.cpp (3 verified)
 // GENERATED from reports/verified_registry.json by portal/tools/registry_outputs.py. Do not edit.
-// PROGRESS: 2 of 3 functions matched (66.67%). NOT COMPLETE YET.
-// The 1 still to do are listed in their place in Original_Binary_Order_PC_1002.cpp as "// [TODO] address name (size)"
-// lines, so you can see what is missing and where; matched ones are the C++ itself.
+// PROGRESS: COMPLETE. All 3 functions are matched.
 // Every [VERIFIED] block compiled byte-for-byte with Microsoft (R) 32-bit C/C++ Optimizing Compiler Version 13.10.3052 for 80x86.
 // Blocks marked 'excerpt' are cut from the named source file and are built from that file;
 // every other block compiles on its own. The file as a whole is not one translation unit.
@@ -42,6 +40,53 @@ int MaybeCondition::vfunc_08(int a1)
     return *(int*)(DAT_0083087C + (a1 * 4));
 }
 
+}
+
+// ============================================================================
+// [VERIFIED] fight::MaybeCondition::vfunc_15 (0x00648550, 74 B)
+// By: dnb4ever | Flags: /O2 /Ot /Oy /G6 /Gd /GR /EHsc /Zp4
+// What it does: Returns 1 when the scaled current time is below the stored threshold, otherwise 0.
+// ============================================================================
+// bin: pc
+// va: 0x00648550
+// what: Returns 1 when the scaled current time is below the stored threshold, otherwise 0.
+// how: read
+// tool: x86-msvc71-r001 (fine-tuned local model)
+// Same machine code as sub_00227930 (0x00227930), which was matched first;
+// its addresses and names were swapped for this function's.
+// origin-what: 
+// origin-tool: the portal's starter code (no AI)
+
+// sub_00648550 (0x00648550, 74 bytes)
+// Starter code written from the disassembly. Names and types are guesses; rename and
+// retype them as you work it out. Calls and globals already use their real addresses.
+
+extern "C" int DAT_007EBAB8;
+extern "C" float DAT_0072F994;
+extern "C" int DAT_00830870;
+extern "C" float DAT_0072FA40;
+
+class Class_00648550
+{
+public:
+    int sub_00648550(int a1, int a2);
+    char m_pad00[0x10];
+    float m_Field10; // +0x10
+};
+
+int Class_00648550::sub_00648550(int a1, int a2)
+{
+    float t1;
+
+    if (!DAT_007EBAB8) {
+        t1 = DAT_0072F994;
+    } else {
+        t1 = ((float (__cdecl*)(int, int))DAT_007EBAB8)(a1, DAT_00830870);
+    }
+    if (t1 * DAT_0072FA40 < m_Field10) {
+        return 1;
+    }
+    return 0;
 }
 
 // ============================================================================

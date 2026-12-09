@@ -1,8 +1,8 @@
 // ============================================================================
-// SCARFACE: THE WORLD IS YOURS — Retail PC Scarface.exe v1.00.2, engine/AITask_DealerAttractTony.cpp (4 verified)
+// SCARFACE: THE WORLD IS YOURS — Retail PC Scarface.exe v1.00.2, engine/AITask_DealerAttractTony.cpp (5 verified)
 // GENERATED from reports/verified_registry.json by portal/tools/registry_outputs.py. Do not edit.
-// PROGRESS: 4 of 8 functions matched (50.00%). NOT COMPLETE YET.
-// The 4 still to do are listed in their place in Original_Binary_Order_PC_1002.cpp as "// [TODO] address name (size)"
+// PROGRESS: 5 of 8 functions matched (62.50%). NOT COMPLETE YET.
+// The 3 still to do are listed in their place in Original_Binary_Order_PC_1002.cpp as "// [TODO] address name (size)"
 // lines, so you can see what is missing and where; matched ones are the C++ itself.
 // Every [VERIFIED] block compiled byte-for-byte with Microsoft (R) 32-bit C/C++ Optimizing Compiler Version 13.10.3052 for 80x86.
 // Blocks marked 'excerpt' are cut from the named source file and are built from that file;
@@ -155,6 +155,53 @@ int AITask_DealerAttractTony::vfunc_53()
 {
     static int id = sub_004920B0("gDealerAverageDelayBetweenAttracts", 0);
     return id;
+}
+
+// ============================================================================
+// [VERIFIED] AITask_DealerAttractTony::vfunc_45 (0x005320F0, 50 B)
+// By: dnb4ever | Flags: /O2 /Ot /Oy /G6 /Gd /GR /EHsc /Zp4
+// What it does: Returns true when a looked-up record's value matches the value this object reports.
+// ============================================================================
+// bin: pc
+// va: 0x005320F0
+// what: Returns true when a looked-up record's value matches the value this object reports.
+// how: read
+// tool: claude-haiku
+extern "C" void* __cdecl sub_0050D6B0();
+
+struct Ptr_00571660
+{
+    int* sub_00571660();
+    int m_pad;
+};
+
+class Cls_005320F0
+{
+public:
+    bool sub_005320F0();
+    virtual int v0(); virtual int v1(); virtual int v2(); virtual int v3(); virtual int v4();
+    virtual int v5(); virtual int v6(); virtual int v7(); virtual int v8(); virtual int v9();
+    virtual int v10(); virtual int v11(); virtual int v12(); virtual int v13(); virtual int v14();
+    virtual int v15(); virtual int v16(); virtual int v17(); virtual int v18(); virtual int v19();
+    virtual int v20(); virtual int v21(); virtual int v22(); virtual int v23(); virtual int v24();
+    virtual int v25(); virtual int v26(); virtual int v27(); virtual int v28(); virtual int v29();
+    virtual int v30(); virtual int v31(); virtual int v32(); virtual int v33(); virtual int v34();
+    virtual int v35(); virtual int v36(); virtual int v37(); virtual int v38(); virtual int v39();
+    virtual int v40(); virtual int v41(); virtual int v42(); virtual int v43(); virtual int v44();
+    virtual int v45(); virtual int v46(); virtual int v47(); virtual int v48(); virtual int v49();
+    virtual int v50(); virtual int v51(); virtual int v52(); virtual int v53(); virtual int v54();
+};
+
+bool Cls_005320F0::sub_005320F0()
+{
+    bool bl = false;
+    Ptr_00571660* p = (Ptr_00571660*)sub_0050D6B0();
+    int* rec = p->sub_00571660();
+    if (rec != 0) {
+        int edi = rec[2];
+        bl = (edi == v54());
+    }
+    return bl;
 }
 
 // ============================================================================

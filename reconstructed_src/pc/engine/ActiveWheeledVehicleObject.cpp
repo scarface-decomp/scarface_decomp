@@ -1,8 +1,8 @@
 // ============================================================================
-// SCARFACE: THE WORLD IS YOURS — Retail PC Scarface.exe v1.00.2, engine/ActiveWheeledVehicleObject.cpp (7 verified)
+// SCARFACE: THE WORLD IS YOURS — Retail PC Scarface.exe v1.00.2, engine/ActiveWheeledVehicleObject.cpp (8 verified)
 // GENERATED from reports/verified_registry.json by portal/tools/registry_outputs.py. Do not edit.
-// PROGRESS: 7 of 17 functions matched (41.18%). NOT COMPLETE YET.
-// The 10 still to do are listed in their place in Original_Binary_Order_PC_1002.cpp as "// [TODO] address name (size)"
+// PROGRESS: 8 of 17 functions matched (47.06%). NOT COMPLETE YET.
+// The 9 still to do are listed in their place in Original_Binary_Order_PC_1002.cpp as "// [TODO] address name (size)"
 // lines, so you can see what is missing and where; matched ones are the C++ itself.
 // Every [VERIFIED] block compiled byte-for-byte with Microsoft (R) 32-bit C/C++ Optimizing Compiler Version 13.10.3052 for 80x86.
 // Blocks marked 'excerpt' are cut from the named source file and are built from that file;
@@ -264,6 +264,44 @@ int Class_0063A960::sub_0063A960()
     }
 L_3D:
     return r_eax;
+}
+
+// ============================================================================
+// [VERIFIED] ActiveWheeledVehicleObject::vfunc_13 (0x0063AA90, 81 B)
+// By: dnb4ever | Flags: /O2 /Ot /Oy /G7 /Gd /GR /EHsc /Zp4
+// What it does: Sends this object's position with the given arguments to its attached handle when one is set.
+// ============================================================================
+// bin: pc
+// va: 0x0063AA90
+// what: Sends this object's position with the given arguments to its attached handle when one is set.
+// how: read
+// tool: gemini-4 (high effort)
+struct Vec3
+{
+    int x;
+    int y;
+    int z;
+};
+
+extern "C" char DAT_007646B4[];
+extern "C" Vec3* __fastcall sub_00636EF0(void*);
+extern "C" void __cdecl sub_004A02F0(int, int, int, int, Vec3*, int);
+
+class Class_0063AA90
+{
+public:
+    void sub_0063AA90(int a1, int a2, int a3);
+    char m_pad00[0x18];
+    int m_Field18; // +0x18
+};
+
+void Class_0063AA90::sub_0063AA90(int a1, int a2, int a3)
+{
+    if (m_Field18)
+    {
+        Vec3 v = *sub_00636EF0(this);
+        sub_004A02F0(m_Field18, (int)DAT_007646B4, a1, a2, &v, a3);
+    }
 }
 
 // ============================================================================

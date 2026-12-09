@@ -1,8 +1,8 @@
 // ============================================================================
-// SCARFACE: THE WORLD IS YOURS — Retail PC Scarface.exe v1.00.2, engine/ActiveHelicopterObject.cpp (5 verified)
+// SCARFACE: THE WORLD IS YOURS — Retail PC Scarface.exe v1.00.2, engine/ActiveHelicopterObject.cpp (8 verified)
 // GENERATED from reports/verified_registry.json by portal/tools/registry_outputs.py. Do not edit.
-// PROGRESS: 5 of 12 functions matched (41.67%). NOT COMPLETE YET.
-// The 7 still to do are listed in their place in Original_Binary_Order_PC_1002.cpp as "// [TODO] address name (size)"
+// PROGRESS: 8 of 12 functions matched (66.67%). NOT COMPLETE YET.
+// The 4 still to do are listed in their place in Original_Binary_Order_PC_1002.cpp as "// [TODO] address name (size)"
 // lines, so you can see what is missing and where; matched ones are the C++ itself.
 // Every [VERIFIED] block compiled byte-for-byte with Microsoft (R) 32-bit C/C++ Optimizing Compiler Version 13.10.3052 for 80x86.
 // Blocks marked 'excerpt' are cut from the named source file and are built from that file;
@@ -167,5 +167,172 @@ extern "C" void __fastcall sub_00634920(char* value, int unused)
         }
     }
     return;
+}
+
+// ============================================================================
+// [VERIFIED] ActiveHelicopterObject::vfunc_06 (0x006349D0, 88 B)
+// By: dnb4ever | Flags: /O2 /Ot /Oy /G7 /Gd /GR /EHsc /Zp4
+// What it does: Clears a pending flag and runs its follow-up step when the check passes and the status bits are set.
+// ============================================================================
+// bin: pc
+// va: 0x006349D0
+// what: Clears a pending flag and runs its follow-up step when the check passes and the status bits are set.
+// how: read
+// tool: x86-msvc71-q27-auto-r001 (fine-tuned local model)
+// verify: python portal/verify.py reports/to_submit/pc_006349D0.cpp --va 0x006349D0 --bin pc --match 'sub_006349D0' --flags '/O2 /Ot /Oy /G7 /Gd /GR /EHsc /Zp4'
+
+struct Unk_006349D0 {
+    char pad_00[0x100]; /* off 0x000 */
+    int unk100;         /* off 0x100 */
+};
+
+struct Object {
+    void sub_00443E60();
+};
+
+extern "C" bool __stdcall sub_00637100(int);
+
+class Class_006349D0 {
+  public:
+    bool sub_006349D0(int arg0);
+    Object *sub_004D1690();
+    void sub_006392F0();
+    char m_pad00[0x48];     /* off 0x000 */
+    Unk_006349D0 m_Field48; /* off 0x048 */
+    char m_pad14C[0x59C];   /* off 0x14C */
+    bool m_Field6E8;        /* off 0x6E8 */
+};
+
+bool Class_006349D0::sub_006349D0(int arg0) {
+    bool result;
+    Object *obj;
+    Unk_006349D0 *subObj;
+
+    result = sub_00637100(arg0);
+    if (!result || !m_Field6E8) {
+        return result;
+    }
+    obj = sub_004D1690();
+    if (obj) {
+        subObj = &m_Field48;
+        if (subObj && (subObj->unk100 & 3)) {
+            m_Field6E8 = false;
+            sub_006392F0();
+            obj->sub_00443E60();
+        }
+    }
+    return result;
+}
+
+// ============================================================================
+// [VERIFIED] ActiveHelicopterObject::vfunc_16 (0x0063ADB0, 86 B)
+// By: dnb4ever | Flags: /O2 /Ot /Oy /G7 /Gd /GR /EHsc /Zp4
+// What it does: Resolves the stored value into a handle with the flag set, names it, and runs the follow-up step on success.
+// ============================================================================
+// bin: pc
+// va: 0x0063ADB0
+// what: Resolves the stored value into a handle with the flag set, names it, and runs the follow-up step on success.
+// how: read
+// tool: gemini-4 (high effort)
+extern "C" char DAT_007646A0[];
+
+struct Arg_0063ADB0
+{
+    int m_00;
+    bool m_04;
+};
+
+struct Field0C
+{
+    char m_pad[0xD0];
+    int m_D0;
+};
+
+extern "C" int __cdecl sub_0049B8C0(const char*);
+extern "C" int __cdecl sub_0049C970(Arg_0063ADB0*);
+
+class Class_0063ADB0
+{
+public:
+    virtual void vfunc_00();
+    virtual void vfunc_01();
+    virtual void vfunc_02();
+    virtual void vfunc_03();
+    virtual void vfunc_04();
+    virtual void vfunc_05();
+    virtual void vfunc_06();
+    virtual void vfunc_07();
+    virtual void vfunc_08();
+    virtual void vfunc_09();
+    virtual void vfunc_10();
+    virtual void vfunc_11();
+    virtual void vfunc_12();
+    virtual void vfunc_13();
+    virtual void vfunc_14();
+    virtual void vfunc_15();
+    virtual void vfunc_16();
+    virtual void vfunc_17();
+    void sub_0063ADB0();
+    char m_pad04[0x8];
+    Field0C* m_Field0C; // +0x0C
+    int m_Field10; // +0x10
+    int m_Field14; // +0x14
+    int m_Field18; // +0x18
+};
+
+void Class_0063ADB0::sub_0063ADB0()
+{
+    if (m_Field0C->m_D0 && !m_Field18)
+    {
+        Arg_0063ADB0 arg;
+        arg.m_00 = m_Field0C->m_D0;
+        arg.m_04 = true;
+        m_Field18 = sub_0049C970(&arg);
+        m_Field14 = sub_0049B8C0(DAT_007646A0);
+        if (m_Field18)
+            vfunc_17();
+    }
+}
+
+// ============================================================================
+// [VERIFIED] ActiveHelicopterObject::vfunc_17 (0x0063B290, 148 B)
+// By: dnb4ever | Flags: /O2 /Ot /Oy /G7 /Gd /GR /EHsc /Zp4
+// What it does: Sends this object's member data and current position to the sound system when it has members and a track.
+// ============================================================================
+// bin: pc
+// va: 0x0063B290
+// what: Sends this object's member data and current position to the sound system when it has members and a track.
+// how: read
+// tool: glm
+extern "C" char DAT_007646A0[];
+extern "C" int __cdecl sub_0049B8C0(char*);
+extern "C" void __cdecl sub_0049AED0(int, void*, void*, void*, int, char, int, int, int, int, int, float, int, char);
+
+class C63 {
+public:
+    char p0[0x14];
+    int track;
+    int count;
+    char p1[0x2c];
+    char members[0x230];
+    void sub_0063B290();
+    void* sub_00636EF0();
+};
+
+void C63::sub_0063B290()
+{
+    char* m = members;
+    if (count == 0)
+        return;
+    if (m == 0)
+        return;
+    if (track < 0)
+        track = sub_0049B8C0(DAT_007646A0);
+    int v[3];
+    int* p = (int*)sub_00636EF0();
+    v[0] = p[0]; v[1] = p[1]; v[2] = p[2];
+    sub_0049AED0(count, m + 0x64, v, m + 0x54, *(int*)(m + 0x1ac),
+                 m[0x180] & 1, 0, 0, 0, 0, 0,
+                 -*(float*)(m + 0x228), -1, m[0x1b4]);
 }
 

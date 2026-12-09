@@ -1,9 +1,7 @@
 // ============================================================================
-// SCARFACE: THE WORLD IS YOURS — Retail PC Scarface.exe v1.00.2, engine/BoatAITask.cpp (3 verified)
+// SCARFACE: THE WORLD IS YOURS — Retail PC Scarface.exe v1.00.2, engine/BoatAITask.cpp (4 verified)
 // GENERATED from reports/verified_registry.json by portal/tools/registry_outputs.py. Do not edit.
-// PROGRESS: 3 of 4 functions matched (75.00%). NOT COMPLETE YET.
-// The 1 still to do are listed in their place in Original_Binary_Order_PC_1002.cpp as "// [TODO] address name (size)"
-// lines, so you can see what is missing and where; matched ones are the C++ itself.
+// PROGRESS: COMPLETE. All 4 functions are matched.
 // Every [VERIFIED] block compiled byte-for-byte with Microsoft (R) 32-bit C/C++ Optimizing Compiler Version 13.10.3052 for 80x86.
 // Blocks marked 'excerpt' are cut from the named source file and are built from that file;
 // every other block compiles on its own. The file as a whole is not one translation unit.
@@ -116,5 +114,38 @@ BoatAITask* BoatAITask::vfunc_01(int a1)
         sub_0043CE70((int)this);
     }
     return this;
+}
+
+// ============================================================================
+// [VERIFIED] BoatAITask::vfunc_29 (0x00557DD0, 59 B)
+// By: dnb4ever | Flags: /O2 /Ot /Oy /G6 /Gd /GR /EHsc /Zp4
+// What it does: Applies the given target to this object, storing a link and copying a value from the target into a second field.
+// ============================================================================
+// bin: pc
+// va: 0x00557DD0
+// what: Applies the given target to this object, storing a link and copying a value from the target into a second field.
+// how: read
+// tool: claude-haiku
+class Mgr_00559380 { public: void sub_00559380(int); };
+class Mem_004BF5B0 { public: void sub_004BF5B0(int); };
+
+class Class_00557DD0
+{
+public:
+    void sub_00557DD0(int a1);
+    char m_pad00[0x28];
+    int m_Field28; // +0x28
+    int m_Field2C; // +0x2C
+};
+
+void Class_00557DD0::sub_00557DD0(int a1)
+{
+    ((Mgr_00559380*)this)->sub_00559380(a1);
+    ((Mem_004BF5B0*)&m_Field28)->sub_004BF5B0(a1);
+    if (a1) {
+        ((Mem_004BF5B0*)&m_Field2C)->sub_004BF5B0(*(int*)(a1 + 0xcc));
+        return;
+    }
+    ((Mem_004BF5B0*)&m_Field2C)->sub_004BF5B0(0);
 }
 

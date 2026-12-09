@@ -918,3 +918,23 @@ def test_state_sends_source_names_not_their_text(S, monkeypatch, tmp_path):
     monkeypatch.setattr(S, "RECON_DIR", tmp_path)
     assert S.list_sources(names_only=True) == {"b.h": "", "pc/a.cpp": ""}
     assert S.list_sources()["pc/a.cpp"].startswith("int a()")
+
+
+def test_an_import_picks_the_function_its_files_verify_line_names(S, monkeypatch):
+    """A destructor's file holds the base class's destructor too; its '// verify: ... --match' line says which one
+    is the function, and an import checks it the same way the Verify button does."""
+    t = {"id": "pc_00401000", "bin": "pc", "fva_int": 0x401000, "va": "0x00401000", "symbol": "sub_00401000",
+         "status": "UNCLAIMED", "size": 4, "flags": "/O2", "lookalike_group": ""}
+    reg = {"entries": {}}
+    monkeypatch.setattr(S, "REGISTRY", reg)
+    monkeypatch.setattr(S, "ALL_TASKS", [t])
+    for name in ("save_overlay", "save_registry", "append_audit"):
+        monkeypatch.setattr(S, name, lambda *a, **k: None)
+    monkeypatch.setattr(S, "queue_port", lambda *a, **k: 0)
+    seen = []
+    monkeypatch.setattr(S, "run_verify", lambda tv, code: seen.append(tv.get("match_substr")) or
+                        {"ok": True, "verified": True, "matched_bytes": 4, "total_bytes": 4, "flags": "/O2"})
+    code = "// bin: pc\n// va: 0x00401000\n// verify: python portal/verify.py x --match '??1Class_00401000@@UAE@XZ'\n\nint a;"
+    st = S.import_submission({"format": S.SUBMISSION_FORMAT, "submitted_by": "Cy",
+                              "entries": {"pc:0x00401000": {"code": code, "verified_by": "Cy"}}}, "Founder")
+    assert st["added"] == 1 and seen == ["??1Class_00401000@@UAE@XZ"] and t["match_substr"] == "??1Class_00401000@@UAE@XZ"

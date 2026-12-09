@@ -1,13 +1,62 @@
 // ============================================================================
-// SCARFACE: THE WORLD IS YOURS — Retail PC Scarface.exe v1.00.2, pure3d/Sprite.cpp (12 verified)
+// SCARFACE: THE WORLD IS YOURS — Retail PC Scarface.exe v1.00.2, pure3d/Sprite.cpp (13 verified)
 // GENERATED from reports/verified_registry.json by portal/tools/registry_outputs.py. Do not edit.
-// PROGRESS: 12 of 17 functions matched (70.59%). NOT COMPLETE YET.
-// The 5 still to do are listed in their place in Original_Binary_Order_PC_1002.cpp as "// [TODO] address name (size)"
+// PROGRESS: 13 of 17 functions matched (76.47%). NOT COMPLETE YET.
+// The 4 still to do are listed in their place in Original_Binary_Order_PC_1002.cpp as "// [TODO] address name (size)"
 // lines, so you can see what is missing and where; matched ones are the C++ itself.
 // Every [VERIFIED] block compiled byte-for-byte with Microsoft (R) 32-bit C/C++ Optimizing Compiler Version 13.10.3052 for 80x86.
 // Blocks marked 'excerpt' are cut from the named source file and are built from that file;
 // every other block compiles on its own. The file as a whole is not one translation unit.
 // ============================================================================
+
+// ============================================================================
+// [VERIFIED] pure3d::frontend::Sprite::vfunc_19 (0x00675970, 95 B)
+// By: dnb4ever | Flags: /O2 /Ot /Oy /G7 /Gd /GR /EHsc /Zp4
+// What it does: Rotates this object's transform about the given axis by an angle in degrees and marks it as updated.
+// ============================================================================
+// bin: pc
+// va: 0x00675970
+// what: Rotates this object's transform about the given axis by an angle in degrees and marks it as updated.
+// how: read
+// tool: gemini-4 (high effort)
+namespace math
+{
+    struct Vector3
+    {
+        float x, y, z;
+    };
+
+    class Matrix
+    {
+    public:
+        void Identity();
+        void sub_006616D0(const Vector3& axis, float angle);
+        void sub_006614D0(const Matrix& a, const Matrix& b);
+        float m[4][4];
+    };
+}
+
+class Class_00675970
+{
+public:
+    void sub_00675970(float x, float y, float z, float angle);
+    char m_pad00[0x48];
+    math::Matrix m_Matrix48; // +0x48
+    unsigned int m_Flags88;  // +0x88
+};
+
+void Class_00675970::sub_00675970(float x, float y, float z, float angle)
+{
+    math::Matrix mat;
+    mat.Identity();
+    math::Vector3 axis;
+    axis.x = x;
+    axis.y = y;
+    axis.z = z;
+    mat.sub_006616D0(axis, angle * (3.14159265358979323846f / 180.0f));
+    m_Matrix48.sub_006614D0(m_Matrix48, mat);
+    m_Flags88 |= 0x80000;
+}
 
 // ============================================================================
 // [VERIFIED] pure3d::frontend::Sprite::vfunc_16 (0x006759D0, 20 B)

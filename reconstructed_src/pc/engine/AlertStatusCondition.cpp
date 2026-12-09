@@ -1,9 +1,7 @@
 // ============================================================================
-// SCARFACE: THE WORLD IS YOURS — Retail PC Scarface.exe v1.00.2, engine/AlertStatusCondition.cpp (2 verified)
+// SCARFACE: THE WORLD IS YOURS — Retail PC Scarface.exe v1.00.2, engine/AlertStatusCondition.cpp (3 verified)
 // GENERATED from reports/verified_registry.json by portal/tools/registry_outputs.py. Do not edit.
-// PROGRESS: 2 of 3 functions matched (66.67%). NOT COMPLETE YET.
-// The 1 still to do are listed in their place in Original_Binary_Order_PC_1002.cpp as "// [TODO] address name (size)"
-// lines, so you can see what is missing and where; matched ones are the C++ itself.
+// PROGRESS: COMPLETE. All 3 functions are matched.
 // Every [VERIFIED] block compiled byte-for-byte with Microsoft (R) 32-bit C/C++ Optimizing Compiler Version 13.10.3052 for 80x86.
 // Blocks marked 'excerpt' are cut from the named source file and are built from that file;
 // every other block compiles on its own. The file as a whole is not one translation unit.
@@ -77,5 +75,41 @@ AlertStatusCondition* AlertStatusCondition::vfunc_03(int a1)
         sub_006E9810((int)this);
     }
     return this;
+}
+
+// ============================================================================
+// [VERIFIED] AlertStatusCondition::vfunc_15 (0x00410620, 72 B)
+// By: dnb4ever | Flags: /O2 /Ot /Oy /G6 /Gd /GR /EHsc /Zp4
+// What it does: Returns true when the stored value equals the lookup result for the given object's type name.
+// ============================================================================
+// bin: pc
+// va: 0x00410620
+// what: Returns true when the stored value equals the lookup result for the given object's type name.
+// how: read
+// tool: gemini-4 (high effort)
+extern "C" const char* DAT_007B9130[];
+extern "C" int __cdecl sub_00443A00(int);
+extern "C" int __cdecl sub_006683B0(const char*);
+
+class Class_00410620
+{
+public:
+    bool sub_00410620(int a1, int a2);
+    char m_pad00[0x10];
+    int m_Field10; // +0x10
+};
+
+bool Class_00410620::sub_00410620(int a1, int a2)
+{
+    bool res = false;
+    if (a1) {
+        int t = sub_00443A00(*(int*)(a1 + 0x1C));
+        if (t) {
+            int idx = *(int*)(t + 0xAC);
+            int v = m_Field10;
+            res = (v == sub_006683B0(DAT_007B9130[idx]));
+        }
+    }
+    return res;
 }
 

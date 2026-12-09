@@ -1,8 +1,8 @@
 // ============================================================================
-// SCARFACE: THE WORLD IS YOURS — Retail PC Scarface.exe v1.00.2, fe/HUDTimer.cpp (10 verified)
+// SCARFACE: THE WORLD IS YOURS — Retail PC Scarface.exe v1.00.2, fe/HUDTimer.cpp (11 verified)
 // GENERATED from reports/verified_registry.json by portal/tools/registry_outputs.py. Do not edit.
-// PROGRESS: 10 of 12 functions matched (83.33%). NOT COMPLETE YET.
-// The 2 still to do are listed in their place in Original_Binary_Order_PC_1002.cpp as "// [TODO] address name (size)"
+// PROGRESS: 11 of 12 functions matched (91.67%). NOT COMPLETE YET.
+// The 1 still to do are listed in their place in Original_Binary_Order_PC_1002.cpp as "// [TODO] address name (size)"
 // lines, so you can see what is missing and where; matched ones are the C++ itself.
 // Every [VERIFIED] block compiled byte-for-byte with Microsoft (R) 32-bit C/C++ Optimizing Compiler Version 13.10.3052 for 80x86.
 // Blocks marked 'excerpt' are cut from the named source file and are built from that file;
@@ -209,6 +209,48 @@ void HUDTimer::vfunc_30(int a1)
     m_Field80 = *(int*)(*(int*)(a1 + 4) + 8);
     a1 = a1;
     sub_005A3A80(a1);
+}
+
+// ============================================================================
+// [VERIFIED] HUDTimer::vfunc_31 (0x005CEAC0, 68 B)
+// By: dnb4ever | Flags: /O2 /Ot /Oy /G6 /Gd /GR /EHsc /Zp4
+// What it does: Probably looks up an object, writes a stored field into it, and saves the pointer before a follow-up call.
+// ============================================================================
+// bin: pc
+// va: 0x005CEAC0
+// what: Probably looks up an object, writes a stored field into it, and saves the pointer before a follow-up call.
+// how: read
+// tool: x86-msvc71-q27-auto-r001 (fine-tuned local model)
+extern "C" int __cdecl sub_0043CE20(int, int);
+
+struct Obj_005CEAC0
+{
+    int sub_005CE9F0();
+};
+
+class Class_005CEAC0
+{
+public:
+    void sub_005CEAC0();
+    void sub_005A40D0();
+    char m_pad00[0x4C];
+    int m_Field4C;
+    char m_pad50[0x30];
+    int m_Field80;
+};
+
+void Class_005CEAC0::sub_005CEAC0()
+{
+    int r = sub_0043CE20(12, 7);
+    int* p;
+    if (r) {
+        p = (int*)((Obj_005CEAC0*)r)->sub_005CE9F0();
+    } else {
+        p = (int*)0;
+    }
+    p[2] = m_Field80;
+    m_Field4C = (int)p;
+    sub_005A40D0();
 }
 
 // ============================================================================

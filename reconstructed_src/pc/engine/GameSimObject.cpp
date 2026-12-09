@@ -1,13 +1,87 @@
 // ============================================================================
-// SCARFACE: THE WORLD IS YOURS — Retail PC Scarface.exe v1.00.2, engine/GameSimObject.cpp (13 verified)
+// SCARFACE: THE WORLD IS YOURS — Retail PC Scarface.exe v1.00.2, engine/GameSimObject.cpp (16 verified)
 // GENERATED from reports/verified_registry.json by portal/tools/registry_outputs.py. Do not edit.
-// PROGRESS: 13 of 19 functions matched (68.42%). NOT COMPLETE YET.
-// The 6 still to do are listed in their place in Original_Binary_Order_PC_1002.cpp as "// [TODO] address name (size)"
+// PROGRESS: 16 of 19 functions matched (84.21%). NOT COMPLETE YET.
+// The 3 still to do are listed in their place in Original_Binary_Order_PC_1002.cpp as "// [TODO] address name (size)"
 // lines, so you can see what is missing and where; matched ones are the C++ itself.
 // Every [VERIFIED] block compiled byte-for-byte with Microsoft (R) 32-bit C/C++ Optimizing Compiler Version 13.10.3052 for 80x86.
 // Blocks marked 'excerpt' are cut from the named source file and are built from that file;
 // every other block compiles on its own. The file as a whole is not one translation unit.
 // ============================================================================
+
+// ============================================================================
+// [VERIFIED] GameSimObject::vfunc_42 (0x00442D20, 43 B)
+// By: dnb4ever | Flags: /O2 /Ot /Oy /G6 /Gd /GR /EHsc /Zp4
+// What it does: Forwards the given value to the attached target object's handler when one is present.
+// ============================================================================
+// bin: pc
+// va: 0x00442D20
+// what: Forwards the given value to the attached target object's handler when one is present.
+// how: read
+// tool: x86-msvc71-q27-auto-r001 (fine-tuned local model)
+// verify: python portal/verify.py reports/to_submit/pc_00442D20.cpp --va 0x00442D20 --bin pc --match 'sub_00442D20'
+// unit: byte twin of xb 0x0002A1C0 (sub_0002A1C0): its verified C++ with the addresses renamed (portal/scripts/port_twins.py)
+// origin-tool: Claude Opus 5.5 (the xb match), carried over by port_twins.py
+
+// sub_00442D20 (0x0002A1C0, 43 bytes)
+// Starter code written from the disassembly. Names and types are guesses; rename and
+// retype them as you work it out. Calls and globals already use their real addresses.
+
+extern "C" int __cdecl sub_00420760(int, int);
+
+class Class_00442D20
+{
+public:
+    virtual void vfunc_00();
+    virtual void vfunc_01();
+    virtual void vfunc_02();
+    virtual void vfunc_03();
+    virtual void vfunc_04();
+    virtual void vfunc_05();
+    virtual void vfunc_06();
+    virtual void vfunc_07();
+    virtual void vfunc_08();
+    virtual void vfunc_09();
+    virtual void vfunc_10();
+    virtual void vfunc_11();
+    virtual void vfunc_12();
+    virtual void vfunc_13();
+    virtual void vfunc_14();
+    virtual void vfunc_15();
+    virtual void vfunc_16();
+    virtual void vfunc_17();
+    virtual void vfunc_18();
+    virtual void vfunc_19();
+    virtual void vfunc_20();
+    virtual void vfunc_21();
+    virtual void vfunc_22();
+    virtual void vfunc_23();
+    virtual void vfunc_24();
+    virtual void vfunc_25();
+    virtual void vfunc_26();
+    virtual void vfunc_27();
+    virtual void vfunc_28();
+    virtual void vfunc_29();
+    virtual void vfunc_30();
+    virtual void vfunc_31();
+    virtual void vfunc_32();
+    virtual void vfunc_33();
+    virtual void vfunc_34();
+    virtual void vfunc_35();
+    virtual void vfunc_36();
+    virtual void vfunc_37();
+    virtual void vfunc_38();
+    virtual void vfunc_39();
+    virtual int vfunc_40();
+    void sub_00442D20(int a1);
+};
+
+void Class_00442D20::sub_00442D20(int a1)
+{
+    if (vfunc_40()) {
+        sub_00420760(vfunc_40(), a1);
+    }
+}
 
 // ============================================================================
 // [VERIFIED] GameSimObject::vfunc_43 (0x00442D50, 40 B)
@@ -157,6 +231,150 @@ float GameSimObject::vfunc_47()
         return sub_004623A0(object);
     }
     return 3.402823466e+38f;
+}
+
+// ============================================================================
+// [VERIFIED] GameSimObject::vfunc_49 (0x00442E70, 43 B)
+// By: dnb4ever | Flags: /O2 /Ot /Oy /G6 /Gd /GR /EHsc /Zp4
+// What it does: Passes the first argument to the attached target when the object has one.
+// ============================================================================
+// bin: pc
+// va: 0x00442E70
+// what: Passes the first argument to the attached target when the object has one.
+// how: read
+// tool: model not recorded
+// verify: python portal/verify.py reports/to_submit/pc_00442E70.cpp --va 0x00442E70 --bin pc --match 'sub_00442E70'
+// unit: byte twin of xb 0x0002A1C0 (sub_0002A1C0): its verified C++ with the addresses renamed (portal/scripts/port_twins.py)
+// origin-tool: Claude Opus 5.5 (the xb match), carried over by port_twins.py
+
+// sub_00442E70 (0x0002A1C0, 43 bytes)
+// Starter code written from the disassembly. Names and types are guesses; rename and
+// retype them as you work it out. Calls and globals already use their real addresses.
+
+extern "C" int __cdecl sub_004622C0(int, int);
+
+class Class_00442E70 {
+  public:
+    virtual void vfunc_00();
+    virtual void vfunc_01();
+    virtual void vfunc_02();
+    virtual void vfunc_03();
+    virtual void vfunc_05();
+    virtual void vfunc_04();
+    virtual void vfunc_06();
+    virtual void vfunc_07();
+    virtual void vfunc_09();
+    virtual void vfunc_08();
+    virtual void vfunc_10();
+    virtual void vfunc_13();
+    virtual void vfunc_11();
+    virtual void vfunc_12();
+    virtual void vfunc_15();
+    virtual void vfunc_14();
+    virtual void vfunc_16();
+    virtual void vfunc_17();
+    virtual void vfunc_18();
+    virtual void vfunc_19();
+    virtual void vfunc_20();
+    virtual void vfunc_22();
+    virtual void vfunc_23();
+    virtual void vfunc_21();
+    virtual void vfunc_24();
+    virtual void vfunc_25();
+    virtual void vfunc_27();
+    virtual void vfunc_26();
+    virtual void vfunc_28();
+    virtual void vfunc_29();
+    virtual void vfunc_30();
+    virtual void vfunc_32();
+    virtual void vfunc_31();
+    virtual void vfunc_33();
+    virtual void vfunc_34();
+    virtual void vfunc_35();
+    virtual void vfunc_36();
+    virtual void vfunc_37();
+    virtual void vfunc_38();
+    virtual int vfunc_40();
+    virtual void vfunc_39();
+    void sub_00442E70(int a1, int a2, int a3);
+};
+
+void Class_00442E70::sub_00442E70(int a1, int a2, int a3) {
+    if (vfunc_40()) {
+        sub_004622C0(vfunc_40(), a1);
+    }
+}
+
+// ============================================================================
+// [VERIFIED] GameSimObject::vfunc_52 (0x00442EA0, 43 B)
+// By: dnb4ever | Flags: /O2 /Ot /Oy /G6 /Gd /GR /EHsc /Zp4
+// What it does: Passes the given value to the attached target when the object has one.
+// ============================================================================
+// bin: pc
+// va: 0x00442EA0
+// what: Passes the given value to the attached target when the object has one.
+// how: read
+// tool: model not recorded
+// verify: python portal/verify.py reports/to_submit/pc_00442EA0.cpp --va 0x00442EA0 --bin pc --match 'sub_00442EA0'
+// unit: byte twin of xb 0x0002A280 (sub_0002A280): its verified C++ with the addresses renamed (portal/scripts/port_twins.py)
+// origin-tool: Claude Opus 5.5 (the xb match), carried over by port_twins.py
+
+// sub_00442EA0 (0x0002A280, 43 bytes)
+// Starter code written from the disassembly. Names and types are guesses; rename and
+// retype them as you work it out. Calls and globals already use their real addresses.
+
+extern "C" void __cdecl sub_00462290(int, int);
+
+class Class_00442EA0 {
+  public:
+    virtual void vfunc_00();
+    virtual void vfunc_01();
+    virtual void vfunc_02();
+    virtual void vfunc_03();
+    virtual void vfunc_04();
+    virtual void vfunc_05();
+    virtual void vfunc_06();
+    virtual void vfunc_08();
+    virtual void vfunc_07();
+    virtual void vfunc_09();
+    virtual void vfunc_10();
+    virtual void vfunc_11();
+    virtual void vfunc_12();
+    virtual void vfunc_13();
+    virtual void vfunc_14();
+    virtual void vfunc_15();
+    virtual void vfunc_16();
+    virtual void vfunc_17();
+    virtual void vfunc_18();
+    virtual void vfunc_19();
+    virtual void vfunc_20();
+    virtual void vfunc_21();
+    virtual void vfunc_22();
+    virtual void vfunc_23();
+    virtual void vfunc_24();
+    virtual void vfunc_25();
+    virtual void vfunc_26();
+    virtual void vfunc_27();
+    virtual void vfunc_28();
+    virtual void vfunc_29();
+    virtual void vfunc_30();
+    virtual void vfunc_31();
+    virtual void vfunc_32();
+    virtual void vfunc_33();
+    virtual void vfunc_34();
+    virtual void vfunc_35();
+    virtual void vfunc_36();
+    virtual void vfunc_37();
+    virtual void vfunc_38();
+    virtual int vfunc_40();
+    virtual void vfunc_39();
+    void sub_00442EA0(int a1);
+};
+
+void Class_00442EA0::sub_00442EA0(int a1) {
+    if (vfunc_40()) {
+        sub_00462290(vfunc_40(), a1);
+    }
 }
 
 // ============================================================================

@@ -1,8 +1,8 @@
 // ============================================================================
-// SCARFACE: THE WORLD IS YOURS — Retail PC Scarface.exe v1.00.2, pure3d/d3dExtWin32Control.cpp (27 verified)
+// SCARFACE: THE WORLD IS YOURS — Retail PC Scarface.exe v1.00.2, pure3d/d3dExtWin32Control.cpp (33 verified)
 // GENERATED from reports/verified_registry.json by portal/tools/registry_outputs.py. Do not edit.
-// PROGRESS: 27 of 43 functions matched (62.79%). NOT COMPLETE YET.
-// The 16 still to do are listed in their place in Original_Binary_Order_PC_1002.cpp as "// [TODO] address name (size)"
+// PROGRESS: 33 of 43 functions matched (76.74%). NOT COMPLETE YET.
+// The 10 still to do are listed in their place in Original_Binary_Order_PC_1002.cpp as "// [TODO] address name (size)"
 // lines, so you can see what is missing and where; matched ones are the C++ itself.
 // Every [VERIFIED] block compiled byte-for-byte with Microsoft (R) 32-bit C/C++ Optimizing Compiler Version 13.10.3052 for 80x86.
 // Blocks marked 'excerpt' are cut from the named source file and are built from that file;
@@ -36,6 +36,107 @@ int d3dExtWin32Control::vfunc_01(int a1)
     return a1;
 }
 
+}
+
+// ============================================================================
+// [VERIFIED] pure3d::d3dExtWin32Control::vfunc_08 (0x0065DDC0, 72 B)
+// By: dnb4ever | Flags: /O2 /Ot /Oy /G7 /Gd /GR /EHsc /Zp4
+// What it does: Stops the current audio and starts one of two sound routes based on the flag, marking which is active.
+// ============================================================================
+// bin: pc
+// va: 0x0065DDC0
+// what: Stops the current audio and starts one of two sound routes based on the flag, marking which is active.
+// how: read
+// tool: claude-haiku
+extern "C" char DAT_00830A34[];
+extern "C" char DAT_00830A35[];
+
+class Snd
+{
+public:
+    virtual void v0(); virtual void v1(); virtual void v2(); virtual void v3(); virtual void v4();
+    virtual void v5(); virtual void v6(); virtual void v7(); virtual void v8(); virtual void v9();
+    virtual void v10();
+    virtual void v11(); virtual void v12(); virtual void v13(); virtual void v14(); virtual void v15();
+    virtual void v16(); virtual void v17(); virtual void v18(); virtual void v19(); virtual void v20();
+    virtual void v21(); virtual void v22(); virtual void v23(); virtual void v24(); virtual void v25();
+    virtual void v26(); virtual void v27(); virtual void v28(); virtual void v29(); virtual void v30();
+    virtual void v31(); virtual void v32(); virtual void v33(); virtual void v34(); virtual void v35();
+    virtual void v36(); virtual void v37(); virtual void v38(); virtual void v39(); virtual void v40();
+    virtual void v41(); virtual void v42(); virtual void v43(); virtual void v44(); virtual void v45();
+    virtual void v46(); virtual void v47(); virtual void v48(); virtual void v49(); virtual void v50();
+    virtual void v51(); virtual void v52(); virtual void v53(); virtual void v54(); virtual void v55();
+    virtual void v56(); virtual void v57(); virtual void v58(); virtual void v59(); virtual void v60();
+    virtual void v61(); virtual void v62(); virtual void v63();
+    virtual void v64(int, int, int, int);
+};
+
+class Cls : public Snd
+{
+public:
+    void sub_0065DDC0(int flag);
+    char m_pad04[0xC];
+    Snd* m_10;
+};
+
+void Cls::sub_0065DDC0(int flag)
+{
+    v10();
+    if (flag == 0) {
+        m_10->v64(1, 1, 1, 0);
+        DAT_00830A34[0] = 1;
+    } else {
+        m_10->v64(0, 0, 0, 1);
+        DAT_00830A35[0] = 1;
+    }
+}
+
+// ============================================================================
+// [VERIFIED] pure3d::d3dExtWin32Control::vfunc_09 (0x0065DE10, 69 B)
+// By: dnb4ever | Flags: /O2 /Ot /Oy /G7 /Gd /GR /EHsc /Zp4
+// What it does: Stops the current audio, clears the matching active flag, and on the first route also runs the extra helper.
+// ============================================================================
+// bin: pc
+// va: 0x0065DE10
+// what: Stops the current audio, clears the matching active flag, and on the first route also runs the extra helper.
+// how: read
+// tool: claude-haiku
+extern "C" unsigned char DAT_00830A34;
+extern "C" unsigned char DAT_00830A35;
+extern "C" void __cdecl sub_00652BC0(void);
+
+struct VT_0065DE10
+{
+    virtual void vfunc_00(); virtual void vfunc_01(); virtual void vfunc_02(); virtual void vfunc_03(); virtual void vfunc_04(); virtual void vfunc_05(); virtual void vfunc_06(); virtual void vfunc_07();
+    virtual void vfunc_08(); virtual void vfunc_09(); virtual void vfunc_10(); virtual void vfunc_11(); virtual void vfunc_12(); virtual void vfunc_13(); virtual void vfunc_14(); virtual void vfunc_15();
+    virtual void vfunc_16(); virtual void vfunc_17(); virtual void vfunc_18(); virtual void vfunc_19(); virtual void vfunc_20(); virtual void vfunc_21(); virtual void vfunc_22(); virtual void vfunc_23();
+    virtual void vfunc_24(); virtual void vfunc_25(); virtual void vfunc_26(); virtual void vfunc_27(); virtual void vfunc_28(); virtual void vfunc_29(); virtual void vfunc_30(); virtual void vfunc_31();
+    virtual void vfunc_32(); virtual void vfunc_33(); virtual void vfunc_34(); virtual void vfunc_35(); virtual void vfunc_36(); virtual void vfunc_37(); virtual void vfunc_38(); virtual void vfunc_39();
+    virtual void vfunc_40(); virtual void vfunc_41(); virtual void vfunc_42(); virtual void vfunc_43(); virtual void vfunc_44(); virtual void vfunc_45(); virtual void vfunc_46(); virtual void vfunc_47();
+    virtual void vfunc_48(); virtual void vfunc_49(); virtual void vfunc_50(); virtual void vfunc_51(); virtual void vfunc_52(); virtual void vfunc_53(); virtual void vfunc_54(); virtual void vfunc_55();
+    virtual void vfunc_56(); virtual void vfunc_57(); virtual void vfunc_58(); virtual void vfunc_59(); virtual void vfunc_60(); virtual void vfunc_61(); virtual void vfunc_62(); virtual void vfunc_63();
+    virtual void vfunc_64(int a, int b, int c, int d);
+};
+
+class Class_0065DE10 : public VT_0065DE10
+{
+public:
+    void sub_0065DE10(int a1);
+    char m_pad04[0x0C];
+    VT_0065DE10* m_Field10;
+};
+
+void Class_0065DE10::sub_0065DE10(int a1)
+{
+    vfunc_11();
+    if (a1 == 0) {
+        m_Field10->vfunc_64(1, 1, 1, 1);
+        DAT_00830A34 = 0;
+        sub_00652BC0();
+    } else {
+        m_Field10->vfunc_64(1, 1, 1, 1);
+        DAT_00830A35 = 0;
+    }
 }
 
 // ============================================================================
@@ -959,6 +1060,67 @@ void Class_0065E900::sub_0065E900()
 }
 
 // ============================================================================
+// [VERIFIED] pure3d::d3dExtWin32Control::vfunc_35 (0x0065E910, 92 B)
+// By: dnb4ever | Flags: /O2 /Ot /Oy /G7 /Gd /GR /EHsc /Zp4
+// What it does: Switches the audio route for the flag, updating the matching active flags.
+// ============================================================================
+// bin: pc
+// va: 0x0065E910
+// what: Switches the audio route for the flag, updating the matching active flags.
+// how: read
+// tool: glm
+extern "C" char DAT_00830A32[];
+extern "C" char DAT_00830A33[];
+
+class Snd
+{
+public:
+    virtual void v0(); virtual void v1(); virtual void v2(); virtual void v3(); virtual void v4();
+    virtual void v5(); virtual void v6(); virtual void v7(); virtual void v8(); virtual void v9();
+    virtual void v10();
+    virtual void v11(); virtual void v12(); virtual void v13(); virtual void v14(); virtual void v15();
+    virtual void v16(); virtual void v17(); virtual void v18(); virtual void v19(); virtual void v20();
+    virtual void v21(); virtual void v22(); virtual void v23(); virtual void v24(); virtual void v25();
+    virtual void v26(); virtual void v27(); virtual void v28(); virtual void v29(); virtual void v30();
+    virtual void v31(); virtual void v32(); virtual void v33(); virtual void v34(); virtual void v35();
+    virtual void v36(); virtual void v37(); virtual void v38(); virtual void v39(); virtual void v40();
+    virtual void v41(); virtual void v42(); virtual void v43(); virtual void v44(); virtual void v45();
+    virtual void v46(); virtual void v47(); virtual void v48(); virtual void v49(); virtual void v50();
+    virtual void v51(); virtual void v52(); virtual void v53(); virtual void v54(); virtual void v55();
+    virtual void v56(); virtual void v57(); virtual void v58(); virtual void v59(); virtual void v60();
+    virtual void v61(); virtual void v62(); virtual void v63();
+    virtual void v64(int, int, int, int);
+    virtual void v65();
+    virtual void v66();
+    virtual void v67();
+    virtual void v68();
+    virtual void v69();
+    virtual void v70(int);
+};
+
+class Cls : public Snd
+{
+public:
+    void sub_0065E910(int flag);
+    char m_pad04[0xC];
+    Snd* m_10;
+};
+
+void Cls::sub_0065E910(int flag)
+{
+    v4();
+    if (flag == 0) {
+        m_10->v64(1, 1, 1, 0);
+        DAT_00830A32[0] = 1;
+    } else {
+        m_10->v64(0, 0, 0, 1);
+        m_10->v70(0);
+        DAT_00830A32[0] = 0;
+        DAT_00830A33[0] = 1;
+    }
+}
+
+// ============================================================================
 // [VERIFIED] pure3d::d3dExtWin32Control::vfunc_48 (0x0065EB00, 87 B)
 // By: RRutherrfordd (Founder) | Flags: /O2 /Ot /Oy /G6 /Gd /GR /EHsc /Zp4
 // ============================================================================
@@ -1510,6 +1672,39 @@ void __stdcall sub_0065EBE0(bool value)
 }
 
 // ============================================================================
+// [VERIFIED] pure3d::d3dExtWin32Control::vfunc_52 (0x0065EC10, 35 B)
+// By: dnb4ever | Flags: /O2 /Ot /Oy /G6 /Gd /GR /EHsc /Zp4
+// What it does: Returns a copy of the stored three-component vector.
+// ============================================================================
+// bin: pc
+// va: 0x0065EC10
+// what: Returns a copy of the stored three-component vector.
+// how: read
+// tool: x86-msvc71-q27-auto-r001 (fine-tuned local model)
+// verify: python portal/verify.py reports/to_submit/pc_0065EC10.cpp --va 0x0065EC10 --bin pc --match 'sub_0065EC10'
+// origin-what: Returns a copy of a three-number vector kept in a global.
+// origin-how: twin
+// unit: byte twin of xb 0x00275830 (sub_00275830): its verified C++ with the addresses renamed (portal/scripts/port_twins.py)
+// origin-tool: Claude Opus 5.5 (the xb match), carried over by port_twins.py
+
+// sub_0065EC10 (0x00275830, 35 bytes)
+
+struct Struct_0065EC10
+{
+    float m_Field00; // +0x00
+    float m_Field04; // +0x04
+    float m_Field08; // +0x08
+};
+
+extern "C" Struct_0065EC10 DAT_00830A44;
+
+// Returns the global by value.
+extern "C" Struct_0065EC10 __stdcall sub_0065EC10(void)
+{
+    return DAT_00830A44;
+}
+
+// ============================================================================
 // [VERIFIED] pure3d::d3dExtWin32Control::vfunc_53 (0x0065EC40, 10 B)
 // By: RRutherrfordd (Founder) | Flags: /O2 /Ot /Oy /G6 /Gd /GR /EHsc /Zp4
 // ============================================================================
@@ -1760,6 +1955,105 @@ void Self_0065ED90::sub_0065ED90(int a) {
         m10->v64(1, 1, 1, 0);
     }
     sub_0065EC50(m10->m21c->m10);
+}
+
+// ============================================================================
+// [VERIFIED] pure3d::d3dExtWin32Control::vfunc_29 (0x0065EE00, 75 B)
+// By: dnb4ever | Flags: /O2 /Ot /Oy /G6 /Gd /GR /EHsc /Zp4
+// What it does: Probably resets three state flags, then applies the stored value through two helper calls.
+// ============================================================================
+// bin: pc
+// va: 0x0065EE00
+// what: Probably resets three state flags, then applies the stored value through two helper calls.
+// how: read
+// tool: claude-haiku
+extern "C" bool DAT_007EC4B8;
+extern "C" bool DAT_00830A30;
+extern "C" bool DAT_00830A29;
+extern "C" bool DAT_00830A27;
+
+struct Unk_0065EE00_2 {
+    char pad_00[0x10]; /* off 0x0 */
+    int unk10;         /* off 0x10 */
+};
+
+class Unk_0065EE00 {
+  public:
+    void sub_0064B220(int);
+    char pad_00[0x21C];     /* off 0x0 */
+    Unk_0065EE00_2 *unk21C; /* off 0x21C */
+};
+
+class Class_0065EE00 {
+  public:
+    void sub_0065EE00();
+    void sub_0065EC50(int);
+    void sub_0065E450(int, int);
+    char m_pad00[0x10];      /* off 0x0 */
+    Unk_0065EE00 *m_Field10; /* off 0x10 */
+};
+
+void Class_0065EE00::sub_0065EE00() {
+    DAT_007EC4B8 = false;
+    DAT_00830A30 = false;
+    DAT_00830A29 = true;
+    DAT_00830A27 = true;
+    int value = m_Field10->unk21C->unk10;
+    sub_0065EC50(value);
+    m_Field10->sub_0064B220(1);
+    sub_0065E450(value, 0);
+}
+
+// ============================================================================
+// [VERIFIED] pure3d::d3dExtWin32Control::vfunc_04 (0x0065EF40, 83 B)
+// By: dnb4ever | Flags: /O2 /Ot /Oy /G6 /Gd /GR /EHsc /Zp4
+// What it does: Probably clears one state flag, sets three others, then applies the stored value through helper calls.
+// ============================================================================
+// bin: pc
+// va: 0x0065EF40
+// what: Probably clears one state flag, sets three others, then applies the stored value through helper calls.
+// how: read
+// tool: gemini-4 (high effort)
+extern "C" bool DAT_00830A25;
+extern "C" bool DAT_00830A26;
+extern "C" bool DAT_00830A27;
+extern "C" bool DAT_00830A29;
+
+struct Field21C
+{
+    char pad[0x10];
+    int m_Field10;
+};
+
+struct Field10
+{
+    void sub_0064B220(int);
+    char pad[0x21C];
+    Field21C* m_Field21C;
+};
+
+class Class_0065EF40
+{
+public:
+    void sub_0065EF40();
+    void sub_0065E080(int);
+    void sub_0065EC50(int);
+    void sub_0065E450(int, int);
+    char m_pad00[0x10];
+    Field10* m_Field10; // +0x10
+};
+
+void Class_0065EF40::sub_0065EF40()
+{
+    DAT_00830A25 = false;
+    DAT_00830A27 = true;
+    DAT_00830A26 = true;
+    DAT_00830A29 = true;
+    int t2 = m_Field10->m_Field21C->m_Field10;
+    sub_0065E080(t2);
+    sub_0065EC50(t2);
+    m_Field10->sub_0064B220(1);
+    sub_0065E450(t2, 1);
 }
 
 // ============================================================================

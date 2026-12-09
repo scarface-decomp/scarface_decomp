@@ -1,8 +1,8 @@
 // ============================================================================
-// SCARFACE: THE WORLD IS YOURS — Retail PC Scarface.exe v1.00.2, engine/AITask_ChallengeTony.cpp (4 verified)
+// SCARFACE: THE WORLD IS YOURS — Retail PC Scarface.exe v1.00.2, engine/AITask_ChallengeTony.cpp (5 verified)
 // GENERATED from reports/verified_registry.json by portal/tools/registry_outputs.py. Do not edit.
-// PROGRESS: 4 of 7 functions matched (57.14%). NOT COMPLETE YET.
-// The 3 still to do are listed in their place in Original_Binary_Order_PC_1002.cpp as "// [TODO] address name (size)"
+// PROGRESS: 5 of 7 functions matched (71.43%). NOT COMPLETE YET.
+// The 2 still to do are listed in their place in Original_Binary_Order_PC_1002.cpp as "// [TODO] address name (size)"
 // lines, so you can see what is missing and where; matched ones are the C++ itself.
 // Every [VERIFIED] block compiled byte-for-byte with Microsoft (R) 32-bit C/C++ Optimizing Compiler Version 13.10.3052 for 80x86.
 // Blocks marked 'excerpt' are cut from the named source file and are built from that file;
@@ -73,6 +73,63 @@ void AITask_ChallengeTony::vfunc_38()
 {
     sub_00443A00(m_Field20);
     m_Field4C = 0;
+}
+
+// ============================================================================
+// [VERIFIED] AITask_ChallengeTony::vfunc_37 (0x0050E090, 85 B)
+// By: dnb4ever | Flags: /O2 /Ot /Oy /G6 /Gd /GR /EHsc /Zp4
+// What it does: Probably builds a target record from a global id, sends it to a manager, and triggers the resulting action.
+// ============================================================================
+// bin: pc
+// va: 0x0050E090
+// what: Probably builds a target record from a global id, sends it to a manager, and triggers the resulting action.
+// how: read
+// tool: gemini-4 (high effort)
+struct Target
+{
+    void sub_004015D0();
+    int m_Id;
+    float m_x, m_y, m_z;
+    int m_Callback;
+};
+
+struct Object577040
+{
+    void sub_00577040(int, int);
+};
+
+struct ObjectFB550
+{
+    void sub_004FB550();
+};
+
+struct Global825A78
+{
+    char m_pad00[0x10];
+    int m_Field10;
+};
+
+extern "C" Global825A78* DAT_00825A78;
+extern "C" Object577040* __cdecl sub_00443A00(int);
+
+class Class_0050E090
+{
+public:
+    void sub_0050E090();
+    ObjectFB550* sub_0050D6C0(Target*, int);
+    char m_pad00[0x20];
+    int m_Field20; // +0x20
+};
+
+void Class_0050E090::sub_0050E090()
+{
+    Object577040* obj = sub_00443A00(m_Field20);
+    obj->sub_00577040(3, 1);
+    Target t;
+    t.m_Id = DAT_00825A78->m_Field10;
+    t.m_Callback = 0;
+    t.sub_004015D0();
+    sub_0050D6C0(&t, 1)->sub_004FB550();
 }
 
 // ============================================================================

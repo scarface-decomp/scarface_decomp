@@ -1,8 +1,8 @@
 // ============================================================================
-// SCARFACE: THE WORLD IS YOURS — Retail PC Scarface.exe v1.00.2, engine/GameObject.cpp (9 verified)
+// SCARFACE: THE WORLD IS YOURS — Retail PC Scarface.exe v1.00.2, engine/GameObject.cpp (10 verified)
 // GENERATED from reports/verified_registry.json by portal/tools/registry_outputs.py. Do not edit.
-// PROGRESS: 9 of 11 functions matched (81.82%). NOT COMPLETE YET.
-// The 2 still to do are listed in their place in Original_Binary_Order_PC_1002.cpp as "// [TODO] address name (size)"
+// PROGRESS: 10 of 11 functions matched (90.91%). NOT COMPLETE YET.
+// The 1 still to do are listed in their place in Original_Binary_Order_PC_1002.cpp as "// [TODO] address name (size)"
 // lines, so you can see what is missing and where; matched ones are the C++ itself.
 // Every [VERIFIED] block compiled byte-for-byte with Microsoft (R) 32-bit C/C++ Optimizing Compiler Version 13.10.3052 for 80x86.
 // Blocks marked 'excerpt' are cut from the named source file and are built from that file;
@@ -335,6 +335,55 @@ public:
 Vector_004420C0 Class_004420C0::sub_004420C0()
 {
     return m_Field64;
+}
+
+// ============================================================================
+// [VERIFIED] GameObject::vfunc_31 (0x00442250, 80 B)
+// By: dnb4ever | Flags: /O2 /Ot /Oy /G7 /Gd /GR /EHsc /Zp4
+// What it does: Stores the new value and notifies the handler with the current position when it changes by more than a tolerance.
+// ============================================================================
+// bin: pc
+// va: 0x00442250
+// what: Stores the new value and notifies the handler with the current position when it changes by more than a tolerance.
+// how: read
+// tool: claude-haiku
+extern "C" float DAT_007367A0;
+
+struct Vec_00442250
+{
+    float x;
+    float y;
+    float z;
+};
+
+class Class_00442250
+{
+public:
+    void sub_00442250(float a1);
+    virtual void v0(); virtual void v1(); virtual void v2(); virtual void v3(); virtual void v4();
+    virtual void v5(); virtual void v6(); virtual void v7(); virtual void v8(); virtual void v9();
+    virtual void v10(); virtual void v11(); virtual void v12(); virtual void v13(); virtual void v14();
+    virtual void v15(); virtual void v16(); virtual void v17(); virtual void v18(); virtual void v19();
+    virtual void v20(); virtual void v21(); virtual void v22(); virtual void v23(); virtual void v24();
+    virtual void v25(); virtual void v26(); virtual void v27(); virtual void v28(); virtual void v29();
+    virtual void v30(Vec_00442250* p);
+    char m_pad04[0x2c];
+    float m_Field30; // +0x30
+    char m_pad34[0x20];
+    Vec_00442250 m_Field54; // +0x54
+};
+
+void Class_00442250::sub_00442250(float a1)
+{
+    float d;
+    d = a1 - m_Field30;
+    *(unsigned int*)&d &= 0x7fffffffu;
+    if (d <= DAT_007367A0) {
+        return;
+    }
+    Vec_00442250 v = m_Field54;
+    m_Field30 = a1;
+    v30(&v);
 }
 
 // ============================================================================

@@ -1,8 +1,8 @@
 // ============================================================================
-// SCARFACE: THE WORLD IS YOURS — Retail PC Scarface.exe v1.00.2, fe/ExoticsHUD2.cpp (19 verified)
+// SCARFACE: THE WORLD IS YOURS — Retail PC Scarface.exe v1.00.2, fe/ExoticsHUD2.cpp (20 verified)
 // GENERATED from reports/verified_registry.json by portal/tools/registry_outputs.py. Do not edit.
-// PROGRESS: 19 of 29 functions matched (65.52%). NOT COMPLETE YET.
-// The 10 still to do are listed in their place in Original_Binary_Order_PC_1002.cpp as "// [TODO] address name (size)"
+// PROGRESS: 20 of 29 functions matched (68.97%). NOT COMPLETE YET.
+// The 9 still to do are listed in their place in Original_Binary_Order_PC_1002.cpp as "// [TODO] address name (size)"
 // lines, so you can see what is missing and where; matched ones are the C++ itself.
 // Every [VERIFIED] block compiled byte-for-byte with Microsoft (R) 32-bit C/C++ Optimizing Compiler Version 13.10.3052 for 80x86.
 // Blocks marked 'excerpt' are cut from the named source file and are built from that file;
@@ -1219,6 +1219,59 @@ public:
 void ExoticsHUD2::vfunc_51()
 {
     sub_0049B6A0(sub_0049BE20((int)DAT_0073E070), 500, 0, 0);
+}
+
+// ============================================================================
+// [VERIFIED] ExoticsHUD2::vfunc_53 (0x005A3ED0, 112 B)
+// By: dnb4ever | Flags: /O2 /Ot /Oy /G7 /Gd /GR /EHsc /Zp4
+// What it does: Advances this object's state machine by one step, forwarding the argument to the active slot and changing state.
+// ============================================================================
+// bin: pc
+// va: 0x005A3ED0
+// what: Advances this object's state machine by one step, forwarding the argument to the active slot and changing state.
+// how: read
+// tool: model not recorded
+extern "C" unsigned char __fastcall sub_0041F630(void* p);
+
+class Obj {
+public:
+    virtual void v0();
+    virtual void v1(int a);
+};
+
+class Foo {
+public:
+    void sub_005A39F0();
+    void fn(int arg);
+};
+
+void Foo::fn(int arg)
+{
+    int* self = (int*)this;
+    int s = self[8];
+    if (s <= -2)
+        return;
+    if (3 <= s)
+        return;
+    int k = self[9];
+    volatile int* slot = &self[11 + s + 3 * k];
+    if (*slot != 0) {
+        Obj* o = (Obj*)*slot;
+        o->v1(arg);
+        int s2 = self[8];
+        if (s2 == 1)
+            return;
+        int k2 = self[9];
+        if (sub_0041F630((void*)self[11 + s2 + 3 * k2]))
+            return;
+    }
+    int s3 = self[8];
+    if (s3 == 0) {
+        self[8] = 1;
+        return;
+    }
+    if (s3 == 2)
+        this->sub_005A39F0();
 }
 
 // ============================================================================

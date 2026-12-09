@@ -1,8 +1,8 @@
 // ============================================================================
-// SCARFACE: THE WORLD IS YOURS — Retail PC Scarface.exe v1.00.2, fe/HUDScreenFX.cpp (6 verified)
+// SCARFACE: THE WORLD IS YOURS — Retail PC Scarface.exe v1.00.2, fe/HUDScreenFX.cpp (7 verified)
 // GENERATED from reports/verified_registry.json by portal/tools/registry_outputs.py. Do not edit.
-// PROGRESS: 6 of 9 functions matched (66.67%). NOT COMPLETE YET.
-// The 3 still to do are listed in their place in Original_Binary_Order_PC_1002.cpp as "// [TODO] address name (size)"
+// PROGRESS: 7 of 9 functions matched (77.78%). NOT COMPLETE YET.
+// The 2 still to do are listed in their place in Original_Binary_Order_PC_1002.cpp as "// [TODO] address name (size)"
 // lines, so you can see what is missing and where; matched ones are the C++ itself.
 // Every [VERIFIED] block compiled byte-for-byte with Microsoft (R) 32-bit C/C++ Optimizing Compiler Version 13.10.3052 for 80x86.
 // Blocks marked 'excerpt' are cut from the named source file and are built from that file;
@@ -65,6 +65,65 @@ void Obj_005CC0B0::sub_005CC0B0()
     }
     ((Obj_005CC0B0_Inner*)m_88)->sub_004073F0();
     ((Obj_005CC0B0_Inner*)m_88)->sub_005DBE20((int)m_84, 7);
+}
+
+// ============================================================================
+// [VERIFIED] HUDScreenFX::vfunc_45 (0x005CC260, 171 B)
+// By: dnb4ever | Flags: /O2 /Ot /Oy /G7 /Gd /GR /EHsc /Zp4
+// What it does: Deactivates this HUD element, clearing its flags and counters and resetting two global handlers unless already handled.
+// ============================================================================
+// bin: pc
+// va: 0x005CC260
+// what: Deactivates this HUD element, clearing its flags and counters and resetting two global handlers unless already handled.
+// how: read
+// tool: claude-haiku
+extern "C" void* __stdcall sub_00430570(int, void*);
+extern "C" char DAT_00828908;
+extern "C" char DAT_00828920;
+
+struct X {
+    void sub_004309D0();
+};
+
+struct G2 {
+    void sub_004C0E70();
+};
+
+struct HUDElement2 {
+    char p0[0x60];
+    unsigned char f60;
+    char p1[0x6c - 0x61];
+    int f6c;
+    int f70;
+    int f74;
+    char p2[0x94 - 0x78];
+    int f94;
+    int f98;
+    int f9c;
+
+    bool DeactivateElement(int a);
+    bool sub_005CC260(int a);
+};
+
+bool HUDElement2::sub_005CC260(int a) {
+    if (DeactivateElement(a))
+        return true;
+    void* p = this ? (char*)this + 0x64 : 0;
+    ((X*)sub_00430570(0xc6, p))->sub_004309D0();
+    p = this ? (char*)this + 0x64 : 0;
+    ((X*)sub_00430570(0xce, p))->sub_004309D0();
+    p = this ? (char*)this + 0x64 : 0;
+    ((X*)sub_00430570(0xcf, p))->sub_004309D0();
+    f60 = f60 & 0xfe;
+    f6c = 0;
+    f70 = 0;
+    f74 = 0;
+    f94 = 0;
+    f98 = 0;
+    f9c = 0;
+    ((G2*)&DAT_00828908)->sub_004C0E70();
+    ((G2*)&DAT_00828920)->sub_004C0E70();
+    return false;
 }
 
 // ============================================================================

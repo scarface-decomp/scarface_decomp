@@ -1,8 +1,8 @@
 // ============================================================================
-// SCARFACE: THE WORLD IS YOURS — Retail PC Scarface.exe v1.00.2, ai/AIActionThenIfComplete.cpp (2 verified)
+// SCARFACE: THE WORLD IS YOURS — Retail PC Scarface.exe v1.00.2, ai/AIActionThenIfComplete.cpp (3 verified)
 // GENERATED from reports/verified_registry.json by portal/tools/registry_outputs.py. Do not edit.
-// PROGRESS: 2 of 4 functions matched (50.00%). NOT COMPLETE YET.
-// The 2 still to do are listed in their place in Original_Binary_Order_PC_1002.cpp as "// [TODO] address name (size)"
+// PROGRESS: 3 of 4 functions matched (75.00%). NOT COMPLETE YET.
+// The 1 still to do are listed in their place in Original_Binary_Order_PC_1002.cpp as "// [TODO] address name (size)"
 // lines, so you can see what is missing and where; matched ones are the C++ itself.
 // Every [VERIFIED] block compiled byte-for-byte with Microsoft (R) 32-bit C/C++ Optimizing Compiler Version 13.10.3052 for 80x86.
 // Blocks marked 'excerpt' are cut from the named source file and are built from that file;
@@ -35,6 +35,53 @@ public:
 void AIActionThenIfComplete::vfunc_05()
 {
     m_Field10 &= 254;
+}
+
+// ============================================================================
+// [VERIFIED] AIActionThenIfComplete::vfunc_03 (0x0052BB00, 68 B)
+// By: dnb4ever | Flags: /O2 /Ot /Oy /G7 /Gd /GR /EHsc /Zp4
+// What it does: Probably returns a state code for this object, advancing it through a handshake and reporting the final status.
+// ============================================================================
+// bin: pc
+// va: 0x0052BB00
+// what: Probably returns a state code for this object, advancing it through a handshake and reporting the final status.
+// how: read
+// tool: claude-haiku
+class Vt_0052BB00
+{
+public:
+    virtual void vfunc_00();
+    virtual int vfunc_01();
+};
+
+extern "C" void __fastcall sub_00529510(int);
+extern "C" int __fastcall sub_00529520(int);
+
+class Class_0052BB00
+{
+public:
+    int sub_0052BB00();
+    char m_pad00[0x8];
+    int m_Field08;
+    Vt_0052BB00* m_Field0C;
+    unsigned char m_Field10;
+};
+
+int Class_0052BB00::sub_0052BB00()
+{
+    int r = 1;
+    if (!(m_Field10 & 1)) {
+        r = sub_00529520(m_Field08);
+        if (r == 2) {
+            m_Field10 |= 1;
+            sub_00529510(m_Field08);
+            r = m_Field0C->vfunc_01();
+        }
+    }
+    if ((m_Field10 & 1) && r == 1) {
+        return sub_00529520((int)m_Field0C);
+    }
+    return r;
 }
 
 // ============================================================================

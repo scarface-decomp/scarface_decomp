@@ -2802,7 +2802,13 @@ def import_submission(bundle: dict, importer: str) -> dict:
             if not code.strip() or len(code) > 200_000:
                 st["failed"].append({"symbol": t["symbol"], "reason": "no code"})
                 continue
-            res = run_verify(t, code)
+            # the file's own '// verify: ... --match ... --flags ...' line picks the function and flags, as on
+            # the Verify button (a destructor's file holds the base class's too)
+            tv, bad = submission_task(t, {"cpp_code": code})
+            if bad:
+                st["failed"].append({"symbol": t["symbol"], "reason": bad[:200]})
+                continue
+            res = run_verify(tv, code)
             if not (res.get("ok") and res.get("verified")):
                 why = (res.get("compiler_error") or res.get("error") or "").strip().splitlines()
                 st["failed"].append({"symbol": t["symbol"], "reason": why[0][:200] if why else
@@ -2812,7 +2818,9 @@ def import_submission(bundle: dict, importer: str) -> dict:
                 if t["status"] == "VERIFIED":
                     st["already"] += 1
                     continue
-                record_verified(t, code, who, tool, res, write=False, what=clean_what(e.get("what")))
+                record_verified(tv, code, who, tool, res, write=False, what=clean_what(e.get("what")))
+                if tv is not t:
+                    t["match_substr"] = tv.get("match_substr", "")
                 REGISTRY["entries"][task_key(t)].update(imported_by=importer, imported_at=stamp())
                 if REGISTRY["entries"][task_key(t)].get("what") and e.get("what_by"):
                     REGISTRY["entries"][task_key(t)]["what_by"] = str(e["what_by"])[:64]

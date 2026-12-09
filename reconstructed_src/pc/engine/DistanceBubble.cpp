@@ -1,8 +1,8 @@
 // ============================================================================
-// SCARFACE: THE WORLD IS YOURS — Retail PC Scarface.exe v1.00.2, engine/DistanceBubble.cpp (5 verified)
+// SCARFACE: THE WORLD IS YOURS — Retail PC Scarface.exe v1.00.2, engine/DistanceBubble.cpp (6 verified)
 // GENERATED from reports/verified_registry.json by portal/tools/registry_outputs.py. Do not edit.
-// PROGRESS: 5 of 8 functions matched (62.50%). NOT COMPLETE YET.
-// The 3 still to do are listed in their place in Original_Binary_Order_PC_1002.cpp as "// [TODO] address name (size)"
+// PROGRESS: 6 of 8 functions matched (75.00%). NOT COMPLETE YET.
+// The 2 still to do are listed in their place in Original_Binary_Order_PC_1002.cpp as "// [TODO] address name (size)"
 // lines, so you can see what is missing and where; matched ones are the C++ itself.
 // Every [VERIFIED] block compiled byte-for-byte with Microsoft (R) 32-bit C/C++ Optimizing Compiler Version 13.10.3052 for 80x86.
 // Blocks marked 'excerpt' are cut from the named source file and are built from that file;
@@ -325,5 +325,102 @@ public:
 unsigned char DistanceBubble::vfunc_35(int a1, int, int)
 {
     return sub_005A3AF0(a1, 1, 0) != 0;
+}
+
+// ============================================================================
+// [VERIFIED] DistanceBubble::vfunc_30 (0x005C26E0, 148 B)
+// By: dnb4ever | Flags: /O2 /Ot /Oy /G6 /Gd /GR /EHsc /Zp4
+// What it does: Loads the stats for one of four entry kinds into this object and reports whether that kind is enabled.
+// ============================================================================
+// bin: pc
+// va: 0x005C26E0
+// what: Loads the stats for one of four entry kinds into this object and reports whether that kind is enabled.
+// how: read
+// tool: claude-haiku
+extern "C" float __cdecl sub_0063F170(int);
+extern "C" bool __cdecl sub_0063F180(int);
+
+struct V3_005C26E0 {
+    int x;
+    int y;
+    int z;
+};
+
+extern "C" V3_005C26E0* __cdecl sub_0063F140(V3_005C26E0*, int);
+
+class Class_005C26E0
+{
+public:
+    virtual void v00() = 0;
+    virtual void v01() = 0;
+    virtual void v02() = 0;
+    virtual void v03() = 0;
+    virtual void v04() = 0;
+    virtual void v05() = 0;
+    virtual void v06() = 0;
+    virtual void v07() = 0;
+    virtual void v08() = 0;
+    virtual void v09() = 0;
+    virtual void v10() = 0;
+    virtual void v11() = 0;
+    virtual void v12() = 0;
+    virtual void v13() = 0;
+    virtual void v14() = 0;
+    virtual void v15() = 0;
+    virtual void v16() = 0;
+    virtual void v17() = 0;
+    virtual void v18() = 0;
+    virtual void v19() = 0;
+    virtual void v20() = 0;
+    virtual void v21() = 0;
+    virtual void v22() = 0;
+    virtual void v23() = 0;
+    virtual void v24() = 0;
+    virtual void v25() = 0;
+    virtual void v26() = 0;
+    virtual void v27() = 0;
+    virtual void v28() = 0;
+    virtual void v29() = 0;
+    virtual void v30() = 0;
+    virtual void v31() = 0;
+    virtual void v32() = 0;
+    virtual void v33() = 0;
+    virtual void v34() = 0;
+    virtual void v35() = 0;
+    virtual void v36() = 0;
+    virtual void v37(bool, int) = 0;
+    void sub_005A3A80(int* a1);
+    void sub_005C26E0(int* a1);
+    char pad[0x68];
+    int m_6c;
+    int m_70;
+    int m_74;
+    float m_78;
+};
+
+void Class_005C26E0::sub_005C26E0(int* a1)
+{
+    V3_005C26E0 local;
+    int m;
+    int kind;
+    V3_005C26E0* p;
+    bool b;
+
+    this->sub_005A3A80(a1);
+    kind = *a1;
+    switch (kind) {
+    case 0x25: m = 0; break;
+    case 0x26: m = 1; break;
+    case 0x27: m = 2; break;
+    case 0x28: m = 3; break;
+    default: return;
+    }
+    p = sub_0063F140(&local, m);
+    m_6c = p->x;
+    m_70 = p->y;
+    m_74 = p->z;
+    m_78 = sub_0063F170(m);
+    b = sub_0063F180(m);
+    this->v37(b, 0);
 }
 

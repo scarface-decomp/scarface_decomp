@@ -1,8 +1,8 @@
 // ============================================================================
-// SCARFACE: THE WORLD IS YOURS — Retail PC Scarface.exe v1.00.2, pure3d/StateProp.cpp (9 verified)
+// SCARFACE: THE WORLD IS YOURS — Retail PC Scarface.exe v1.00.2, pure3d/StateProp.cpp (10 verified)
 // GENERATED from reports/verified_registry.json by portal/tools/registry_outputs.py. Do not edit.
-// PROGRESS: 9 of 13 functions matched (69.23%). NOT COMPLETE YET.
-// The 4 still to do are listed in their place in Original_Binary_Order_PC_1002.cpp as "// [TODO] address name (size)"
+// PROGRESS: 10 of 13 functions matched (76.92%). NOT COMPLETE YET.
+// The 3 still to do are listed in their place in Original_Binary_Order_PC_1002.cpp as "// [TODO] address name (size)"
 // lines, so you can see what is missing and where; matched ones are the C++ itself.
 // Every [VERIFIED] block compiled byte-for-byte with Microsoft (R) 32-bit C/C++ Optimizing Compiler Version 13.10.3052 for 80x86.
 // Blocks marked 'excerpt' are cut from the named source file and are built from that file;
@@ -457,6 +457,70 @@ int StateProp::vfunc_05()
 }
 
 } }
+
+// ============================================================================
+// [VERIFIED] pure3d::prop::StateProp::vfunc_15 (0x0069D950, 50 B)
+// By: dnb4ever | Flags: /O2 /Ot /Oy /G6 /Gd /GR /EHsc /Zp4
+// What it does: Swaps in a new held object, releasing the old one, and notifies a sub-object of the change.
+// ============================================================================
+// bin: pc
+// va: 0x0069D950
+// what: Swaps in a new held object, releasing the old one, and notifies a sub-object of the change.
+// how: read
+// tool: claude-haiku
+extern "C" void _ReadWriteBarrier(void);
+
+struct Field98_0069D950
+{
+    virtual void vfunc_00();
+    virtual void vfunc_01();
+    virtual void vfunc_02();
+    virtual void vfunc_03();
+    virtual void vfunc_04();
+    virtual void vfunc_05();
+    virtual void vfunc_06();
+    virtual void vfunc_07();
+    virtual void vfunc_08();
+    virtual void vfunc_09();
+    virtual void vfunc_10();
+    virtual void vfunc_11();
+    virtual void vfunc_12();
+    virtual void vfunc_13();
+    virtual void vfunc_14();
+    virtual void vfunc_15(int);
+};
+
+struct Object_0069D950
+{
+    virtual void vfunc_00();
+    virtual void vfunc_01();
+};
+
+class Class_0069D950
+{
+public:
+    void sub_0069D950(int a1);
+    char m_pad00[0xC];
+    int m_Field0C; // +0x0C
+    char m_pad10[0x88];
+    Field98_0069D950 *m_Field98; // +0x98
+};
+
+void Class_0069D950::sub_0069D950(int a1)
+{
+    int t2;
+
+    if (a1) {
+        ((Object_0069D950*)a1)->vfunc_00();
+    }
+    t2 = m_Field0C;
+    if (t2) {
+        ((Object_0069D950*)t2)->vfunc_01();
+    }
+    m_Field0C = a1;
+    _ReadWriteBarrier();
+    m_Field98->vfunc_15(a1);
+}
 
 // ============================================================================
 // [VERIFIED] pure3d::prop::StateProp::vfunc_03 (0x0069DEE0, 30 B)

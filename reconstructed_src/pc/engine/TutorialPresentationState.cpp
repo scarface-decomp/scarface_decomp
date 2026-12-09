@@ -1,8 +1,8 @@
 // ============================================================================
-// SCARFACE: THE WORLD IS YOURS — Retail PC Scarface.exe v1.00.2, engine/TutorialPresentationState.cpp (5 verified)
+// SCARFACE: THE WORLD IS YOURS — Retail PC Scarface.exe v1.00.2, engine/TutorialPresentationState.cpp (7 verified)
 // GENERATED from reports/verified_registry.json by portal/tools/registry_outputs.py. Do not edit.
-// PROGRESS: 5 of 8 functions matched (62.50%). NOT COMPLETE YET.
-// The 3 still to do are listed in their place in Original_Binary_Order_PC_1002.cpp as "// [TODO] address name (size)"
+// PROGRESS: 7 of 8 functions matched (87.50%). NOT COMPLETE YET.
+// The 1 still to do are listed in their place in Original_Binary_Order_PC_1002.cpp as "// [TODO] address name (size)"
 // lines, so you can see what is missing and where; matched ones are the C++ itself.
 // Every [VERIFIED] block compiled byte-for-byte with Microsoft (R) 32-bit C/C++ Optimizing Compiler Version 13.10.3052 for 80x86.
 // Blocks marked 'excerpt' are cut from the named source file and are built from that file;
@@ -53,6 +53,49 @@ extern "C" void __fastcall sub_004F2430(void* self, int unused) {
 }
 
 // ============================================================================
+// [VERIFIED] TutorialPresentationState::vfunc_04 (0x004F3440, 80 B)
+// By: dnb4ever | Flags: /O2 /Ot /Oy /G7 /Gd /GR /EHsc /Zp4
+// What it does: When two counters match, shows a message, sets a display and sets the state to 2.
+// ============================================================================
+// bin: pc
+// va: 0x004F3440
+// what: When two counters match, shows a message, sets a display and sets the state to 2.
+// how: read
+// tool: x86-msvc71-q27-auto-r001 (fine-tuned local model)
+extern "C" char DAT_0073DF70[];
+extern "C" int DAT_007BE340;
+extern "C" int DAT_007C7D54;
+extern "C" int DAT_007C7D80;
+extern "C" int DAT_00822C18;
+extern "C" void __cdecl sub_0043D650(int, int, int, int);
+extern "C" void __cdecl sub_004922D0(int, int, int, int, int);
+extern "C" void __cdecl sub_005E1BB0(int);
+
+struct Unk_004F3440 {
+    char pad_00[0x14]; /* off 0x00 */
+    int unk14;         /* off 0x14 */
+    int unk18;         /* off 0x18 */
+};
+
+class Class_004F3440 {
+  public:
+    void sub_004F3440();
+    char m_pad00[0x8]; /* off 0x00 */
+    int m_Field08;     /* off 0x08 */
+};
+
+void Class_004F3440::sub_004F3440() {
+    Unk_004F3440 *ptr = (Unk_004F3440 *)DAT_00822C18;
+
+    if (ptr->unk14 == ptr->unk18) {
+        sub_005E1BB0(16);
+        sub_0043D650(DAT_007C7D54, DAT_007BE340, DAT_007C7D80, 16);
+        sub_004922D0((int)DAT_0073DF70, 0, 0, 0, -1);
+        m_Field08 = 2;
+    }
+}
+
+// ============================================================================
 // [VERIFIED] TutorialPresentationState::vfunc_05 (0x004F3490, 46 B)
 // By: RRutherrfordd (Founder) | Flags: /O2 /Ot /Oy /G7 /Gd /GR /EHsc /Zp4
 // ============================================================================
@@ -95,6 +138,51 @@ int TutorialPresentationState::vfunc_05()
         m_Field08 = 3;
     }
     return r_eax;
+}
+
+// ============================================================================
+// [VERIFIED] TutorialPresentationState::vfunc_06 (0x004F34C0, 93 B)
+// By: dnb4ever | Flags: /O2 /Ot /Oy /G7 /Gd /GR /EHsc /Zp4
+// What it does: When two counters match, shows a message with a summed value and sets the state to 4.
+// ============================================================================
+// bin: pc
+// va: 0x004F34C0
+// what: When two counters match, shows a message with a summed value and sets the state to 4.
+// how: read
+// tool: gemini-4 (high effort)
+// verify: python portal/verify.py x --flags "/O2 /Ot /Oy /G7 /Gd /GR /EHsc /Zp4" --match ?sub_004F34C0@Class_004F34C0@@QAEXXZ
+
+struct Unk_004F34C0 {
+    char pad_00[0x14]; /* off 0x0 */
+    int unk14;         /* off 0x14 */
+    int unk18;         /* off 0x18 */
+};
+
+extern "C" char DAT_0073DFAC[];
+extern "C" int DAT_007BE330;
+extern "C" int DAT_007BE334;
+extern "C" int DAT_007BE338;
+extern "C" int DAT_007BE33C;
+extern "C" int DAT_007C7D68;
+extern "C" int DAT_007C7D80;
+extern "C" Unk_004F34C0 *DAT_00822C18;
+extern "C" void __cdecl sub_0043D650(int, int, int, int);
+extern "C" void __cdecl sub_004922D0(const char *, int, int, int, int);
+
+class Class_004F34C0 {
+  public:
+    void sub_004F34C0();
+    char m_pad00[0x8]; /* off 0x0 */
+    int m_Field08;     /* off 0x8 */
+};
+
+void Class_004F34C0::sub_004F34C0() {
+    Unk_004F34C0 *ptr = DAT_00822C18;
+    if (ptr->unk14 == ptr->unk18) {
+        sub_0043D650(DAT_007C7D68, DAT_007BE338 + DAT_007BE33C + DAT_007BE330 + DAT_007BE334, DAT_007C7D80, 16);
+        sub_004922D0(DAT_0073DFAC, 0, 0, 0, -1);
+        m_Field08 = 4;
+    }
 }
 
 // ============================================================================

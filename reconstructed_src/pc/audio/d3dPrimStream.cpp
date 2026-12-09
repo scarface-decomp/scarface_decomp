@@ -1,8 +1,8 @@
 // ============================================================================
-// SCARFACE: THE WORLD IS YOURS — Retail PC Scarface.exe v1.00.2, audio/d3dPrimStream.cpp (7 verified)
+// SCARFACE: THE WORLD IS YOURS — Retail PC Scarface.exe v1.00.2, audio/d3dPrimStream.cpp (8 verified)
 // GENERATED from reports/verified_registry.json by portal/tools/registry_outputs.py. Do not edit.
-// PROGRESS: 7 of 12 functions matched (58.33%). NOT COMPLETE YET.
-// The 5 still to do are listed in their place in Original_Binary_Order_PC_1002.cpp as "// [TODO] address name (size)"
+// PROGRESS: 8 of 12 functions matched (66.67%). NOT COMPLETE YET.
+// The 4 still to do are listed in their place in Original_Binary_Order_PC_1002.cpp as "// [TODO] address name (size)"
 // lines, so you can see what is missing and where; matched ones are the C++ itself.
 // Every [VERIFIED] block compiled byte-for-byte with Microsoft (R) 32-bit C/C++ Optimizing Compiler Version 13.10.3052 for 80x86.
 // Blocks marked 'excerpt' are cut from the named source file and are built from that file;
@@ -285,5 +285,45 @@ void Class_00657B10::sub_00657B10(int a1, int a2)
     ((d3dBasePrimStream*)this)->NextVertex();
 }
 
+}
+
+// ============================================================================
+// [VERIFIED] pure3d::d3dPrimStream::vfunc_10 (0x00657BD0, 73 B)
+// By: dnb4ever | Flags: /O2 /Ot /Oy /G6 /Gd /GR /EHsc /Zp4
+// What it does: Writes two vertex positions and a texture coordinate into the primitive stream, then advances to the next vertex.
+// ============================================================================
+// bin: pc
+// va: 0x00657BD0
+// what: Writes two vertex positions and a texture coordinate into the primitive stream, then advances to the next vertex.
+// how: read
+// tool: gemini-4 (high effort)
+struct Vec3 { int x, y, z; };
+struct Vec2 { int u, v; };
+
+namespace pure3d {
+    class d3dBasePrimStream {
+    public:
+        void NextVertex();
+        void sub_00657BD0(Vec3* v1, Vec3* v2, Vec2* v3);
+        char m_pad00[0x8];
+        Vec3* m_Field08; // +0x08
+        Vec3* m_Field0C; // +0x0C
+        int m_Field10;   // +0x10
+        Vec2* m_Field14; // +0x14
+    };
+}
+
+void pure3d::d3dBasePrimStream::sub_00657BD0(Vec3* v1, Vec3* v2, Vec2* v3)
+{
+    Vec3* ptr = m_Field08;
+    ptr->x = v1->x;
+    ptr->y = v1->y;
+    ptr->z = v1->z;
+    Vec3* ptr2 = m_Field0C;
+    ptr2->x = v2->x;
+    ptr2->y = v2->y;
+    ptr2->z = v2->z;
+    *m_Field14 = *v3;
+    NextVertex();
 }
 

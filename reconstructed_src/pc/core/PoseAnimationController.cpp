@@ -1,9 +1,7 @@
 // ============================================================================
-// SCARFACE: THE WORLD IS YOURS — Retail PC Scarface.exe v1.00.2, core/PoseAnimationController.cpp (7 verified)
+// SCARFACE: THE WORLD IS YOURS — Retail PC Scarface.exe v1.00.2, core/PoseAnimationController.cpp (8 verified)
 // GENERATED from reports/verified_registry.json by portal/tools/registry_outputs.py. Do not edit.
-// PROGRESS: 7 of 8 functions matched (87.50%). NOT COMPLETE YET.
-// The 1 still to do are listed in their place in Original_Binary_Order_PC_1002.cpp as "// [TODO] address name (size)"
-// lines, so you can see what is missing and where; matched ones are the C++ itself.
+// PROGRESS: COMPLETE. All 8 functions are matched.
 // Every [VERIFIED] block compiled byte-for-byte with Microsoft (R) 32-bit C/C++ Optimizing Compiler Version 13.10.3052 for 80x86.
 // Blocks marked 'excerpt' are cut from the named source file and are built from that file;
 // every other block compiles on its own. The file as a whole is not one translation unit.
@@ -232,6 +230,63 @@ extern "C" void __fastcall sub_0066DBF0(char* self, int edx_unused)
     t1013 = (int)(t1002);
     ((C_0066D270*)(t1013))->sub_0066D270((unsigned int)(t1010));
     return;
+}
+
+// ============================================================================
+// [VERIFIED] pure3d::PoseAnimationController::vfunc_03 (0x0066DD60, 80 B)
+// By: dnb4ever | Flags: /O2 /Ot /Oy /G6 /Gd /GR /EHsc /Zp4
+// What it does: Releases the held reference and buffer, then tears down the object and frees it when asked.
+// ============================================================================
+// bin: pc
+// va: 0x0066DD60
+// what: Releases the held reference and buffer, then tears down the object and frees it when asked.
+// how: read
+// tool: gemini-4 (high effort)
+// verify: python portal/verify.py reports/to_submit/pc_0066DD60.cpp --va 0x0066DD60 --bin pc --match 'vfunc_01@StatePropSpawnObject@'
+extern "C" char DAT_00769114[];   // this class's vtable
+extern "C" void __cdecl OperatorDelete(void* p);
+extern "C" void __cdecl sub_006E9810(void* p);
+
+class Object
+{
+public:
+    virtual void vfunc_00();
+    virtual void vfunc_01();     // +0x04: drops a reference
+};
+
+// Drops the reference p holds and clears it.
+template <class T> inline void Release(T*& p)
+{
+    if (p) {
+        p->vfunc_01();
+        p = 0;
+    }
+}
+
+class StatePropSpawnObject
+{
+public:
+    virtual void vfunc_00();
+    virtual StatePropSpawnObject* vfunc_01(unsigned int flags);
+    void sub_0066A7C0();         // the base class teardown
+    char m_pad04[0x30];
+    Object* m_Field34;           // +0x34
+    void* m_Field38;             // +0x38
+};
+
+StatePropSpawnObject* StatePropSpawnObject::vfunc_01(unsigned int flags)
+{
+    *(int*)this = (int)DAT_00769114;
+    Release(m_Field34);
+    if (m_Field38) {
+        OperatorDelete(m_Field38);
+        m_Field38 = 0;
+    }
+    sub_0066A7C0();
+    if (flags & 1) {
+        sub_006E9810(this);
+    }
+    return this;
 }
 
 // ============================================================================

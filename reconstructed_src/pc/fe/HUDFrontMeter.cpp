@@ -1,8 +1,8 @@
 // ============================================================================
-// SCARFACE: THE WORLD IS YOURS — Retail PC Scarface.exe v1.00.2, fe/HUDFrontMeter.cpp (4 verified)
+// SCARFACE: THE WORLD IS YOURS — Retail PC Scarface.exe v1.00.2, fe/HUDFrontMeter.cpp (5 verified)
 // GENERATED from reports/verified_registry.json by portal/tools/registry_outputs.py. Do not edit.
-// PROGRESS: 4 of 8 functions matched (50.00%). NOT COMPLETE YET.
-// The 4 still to do are listed in their place in Original_Binary_Order_PC_1002.cpp as "// [TODO] address name (size)"
+// PROGRESS: 5 of 8 functions matched (62.50%). NOT COMPLETE YET.
+// The 3 still to do are listed in their place in Original_Binary_Order_PC_1002.cpp as "// [TODO] address name (size)"
 // lines, so you can see what is missing and where; matched ones are the C++ itself.
 // Every [VERIFIED] block compiled byte-for-byte with Microsoft (R) 32-bit C/C++ Optimizing Compiler Version 13.10.3052 for 80x86.
 // Blocks marked 'excerpt' are cut from the named source file and are built from that file;
@@ -135,6 +135,92 @@ bool HUDFrontMeter::vfunc_45(int a1)
     }
     sub_004A4500((int)DAT_0075427C);
     return false;
+}
+
+// ============================================================================
+// [VERIFIED] HUDFrontMeter::vfunc_00 (0x005C70D0, 98 B)
+// By: dnb4ever | Flags: /O2 /Ot /Oy /G7 /Gd /GR /EHsc /Zp4
+// What it does: Handles two specific command codes by playing a sound or setting a state, and passes other codes to the base handler.
+// ============================================================================
+// bin: pc
+// va: 0x005C70D0
+// what: Handles two specific command codes by playing a sound or setting a state, and passes other codes to the base handler.
+// how: read
+// tool: gemini-4 (high effort)
+struct Obj_005C70D0
+{
+    virtual void d0();
+    virtual void d1();
+    virtual void d2();
+    virtual void d3();
+    virtual void d4();
+    virtual void d5();
+    virtual void d6();
+    virtual void d7();
+    virtual void d8();
+    virtual void d9();
+    virtual void d10();
+    virtual void d11();
+    virtual void d12();
+    virtual void d13();
+    virtual void d14();
+    virtual void d15();
+    virtual void d16();
+    virtual void d17();
+    virtual void d18();
+    virtual void d19();
+    virtual void d20();
+    virtual void d21();
+    virtual void d22();
+    virtual void d23();
+    virtual void d24();
+    virtual void d25();
+    virtual void d26();
+    virtual void d27();
+    virtual void d28();
+    virtual void d29();
+    virtual void d30();
+    virtual void d31();
+    virtual void d32();
+    virtual void d33();
+    virtual void d34();
+    virtual void d35();
+    virtual void v36(bool a, int b);
+};
+
+struct Arg_005C70D0
+{
+    char m_pad00[0x8];
+    int m_Field08;
+};
+
+extern "C" char DAT_0075427C[];
+extern "C" char DAT_00754288[];
+extern "C" void __cdecl sub_004A4500(const char*);
+
+class Class_005C70D0
+{
+public:
+    void sub_005C70D0(int a1, Arg_005C70D0* a2);
+    void sub_005C6480(int a1, Arg_005C70D0* a2);
+};
+
+void Class_005C70D0::sub_005C70D0(int a1, Arg_005C70D0* a2)
+{
+    if (a1 == 0x89) {
+        Obj_005C70D0* o = (Obj_005C70D0*)((char*)this - 0x64);
+        o->v36(a2->m_Field08 > 0, 1);
+        return;
+    }
+    if (a1 == 0xe0) {
+        if (a2->m_Field08 > 0) {
+            sub_004A4500(DAT_00754288);
+        } else {
+            sub_004A4500(DAT_0075427C);
+        }
+        return;
+    }
+    sub_005C6480(a1, a2);
 }
 
 // ============================================================================

@@ -1,9 +1,7 @@
 // ============================================================================
-// SCARFACE: THE WORLD IS YOURS — Retail PC Scarface.exe v1.00.2, engine/AITask_ProvokeAnotherPed.cpp (9 verified)
+// SCARFACE: THE WORLD IS YOURS — Retail PC Scarface.exe v1.00.2, engine/AITask_ProvokeAnotherPed.cpp (10 verified)
 // GENERATED from reports/verified_registry.json by portal/tools/registry_outputs.py. Do not edit.
-// PROGRESS: 9 of 10 functions matched (90.00%). NOT COMPLETE YET.
-// The 1 still to do are listed in their place in Original_Binary_Order_PC_1002.cpp as "// [TODO] address name (size)"
-// lines, so you can see what is missing and where; matched ones are the C++ itself.
+// PROGRESS: COMPLETE. All 10 functions are matched.
 // Every [VERIFIED] block compiled byte-for-byte with Microsoft (R) 32-bit C/C++ Optimizing Compiler Version 13.10.3052 for 80x86.
 // Blocks marked 'excerpt' are cut from the named source file and are built from that file;
 // every other block compiles on its own. The file as a whole is not one translation unit.
@@ -622,5 +620,50 @@ public:
 void AITask_ProvokeAnotherPed::vfunc_59()
 {
     sub_00533460();
+}
+
+// ============================================================================
+// [VERIFIED] AITask_ProvokeAnotherPed::vfunc_53 (0x005335D0, 81 B)
+// By: dnb4ever | Flags: /O2 /Ot /Oy /G6 /Gd /GR /EHsc /Zp4
+// What it does: Returns false only when the two objects differ in their key field and a numeric setting read as text does not match.
+// ============================================================================
+// bin: pc
+// va: 0x005335D0
+// what: Returns false only when the two objects differ in their key field and a numeric setting read as text does not match.
+// how: read
+// tool: gemini-4 (high effort)
+extern "C" __declspec(dllimport) int __cdecl atoi(const char*);
+extern "C" char DAT_00743A40[];
+
+struct ObjB0
+{
+    char m_pad00[0x10];
+    int m_Field10; // +0x10
+    char m_pad14[0x9C];
+    int m_FieldB0; // +0xB0
+};
+
+struct Object
+{
+    const char* sub_00444310(const char*, int);
+};
+
+class Class_005335D0
+{
+public:
+    int sub_005335D0(ObjB0* a1);
+    ObjB0* sub_0050D6B0();
+    Object* sub_0050D6C0();
+};
+
+int Class_005335D0::sub_005335D0(ObjB0* a1)
+{
+    if (sub_0050D6B0()->m_FieldB0 != a1->m_FieldB0) {
+        int t2 = a1->m_Field10;
+        if (atoi(sub_0050D6C0()->sub_00444310(DAT_00743A40, 0)) != t2) {
+            return 0;
+        }
+    }
+    return 1;
 }
 

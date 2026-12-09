@@ -1,8 +1,8 @@
 // ============================================================================
-// SCARFACE: THE WORLD IS YOURS — Retail PC Scarface.exe v1.00.2, pure3d/Pose.cpp (7 verified)
+// SCARFACE: THE WORLD IS YOURS — Retail PC Scarface.exe v1.00.2, pure3d/Pose.cpp (8 verified)
 // GENERATED from reports/verified_registry.json by portal/tools/registry_outputs.py. Do not edit.
-// PROGRESS: 7 of 9 functions matched (77.78%). NOT COMPLETE YET.
-// The 2 still to do are listed in their place in Original_Binary_Order_PC_1002.cpp as "// [TODO] address name (size)"
+// PROGRESS: 8 of 9 functions matched (88.89%). NOT COMPLETE YET.
+// The 1 still to do are listed in their place in Original_Binary_Order_PC_1002.cpp as "// [TODO] address name (size)"
 // lines, so you can see what is missing and where; matched ones are the C++ itself.
 // Every [VERIFIED] block compiled byte-for-byte with Microsoft (R) 32-bit C/C++ Optimizing Compiler Version 13.10.3052 for 80x86.
 // Blocks marked 'excerpt' are cut from the named source file and are built from that file;
@@ -291,5 +291,64 @@ void Pose::vfunc_10()
     m_Field1D &= 254;
 }
 
+}
+
+// ============================================================================
+// [VERIFIED] pure3d::Pose::vfunc_03 (0x00669BF0, 90 B)
+// By: dnb4ever | Flags: /O2 /Ot /Oy /G6 /Gd /GR /EHsc /Zp4
+// What it does: Resets this object's fields, releases any owned buffers, and frees the object when requested.
+// ============================================================================
+// bin: pc
+// va: 0x00669BF0
+// what: Resets this object's fields, releases any owned buffers, and frees the object when requested.
+// how: read
+// tool: x86-msvc71-q27-auto-r001 (fine-tuned local model)
+extern "C" char DAT_00768CFC[];
+extern "C" char DAT_0073523C[];
+extern "C" void __cdecl OperatorDelete(void* p);
+
+struct Obj_00669BF0 {
+    virtual void v0();
+    virtual void v1();
+};
+
+class Class_00669BF0 {
+public:
+    volatile unsigned m_vptr;
+    char m_pad04[4];
+    Obj_00669BF0* volatile m_field08;
+    int m_field0C;
+    int m_field10;
+    int m_field14;
+    int m_field18;
+    unsigned char m_field1C;
+    char m_pad1D[3];
+    void* m_field20;
+    Class_00669BF0* sub_00669BF0(unsigned int flags);
+};
+
+Class_00669BF0* Class_00669BF0::sub_00669BF0(unsigned int flags)
+{
+    m_vptr = (unsigned)DAT_00768CFC;
+    Obj_00669BF0* p = m_field08;
+    if (p != 0) {
+        p->v1();
+        m_field08 = 0;
+    }
+    void* q = m_field20;
+    if (q != 0) {
+        OperatorDelete(q);
+    }
+    m_field08 = 0;
+    m_field1C = 0;
+    m_field14 = 0;
+    m_field18 = 0;
+    m_field10 = 0;
+    m_field20 = 0;
+    m_vptr = (unsigned)DAT_0073523C;
+    if (flags & 1) {
+        OperatorDelete(this);
+    }
+    return this;
 }
 

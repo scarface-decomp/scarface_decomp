@@ -1,8 +1,8 @@
 // ============================================================================
-// SCARFACE: THE WORLD IS YOURS — Retail PC Scarface.exe v1.00.2, engine/GenericP3DMeter.cpp (6 verified)
+// SCARFACE: THE WORLD IS YOURS — Retail PC Scarface.exe v1.00.2, engine/GenericP3DMeter.cpp (7 verified)
 // GENERATED from reports/verified_registry.json by portal/tools/registry_outputs.py. Do not edit.
-// PROGRESS: 6 of 8 functions matched (75.00%). NOT COMPLETE YET.
-// The 2 still to do are listed in their place in Original_Binary_Order_PC_1002.cpp as "// [TODO] address name (size)"
+// PROGRESS: 7 of 8 functions matched (87.50%). NOT COMPLETE YET.
+// The 1 still to do are listed in their place in Original_Binary_Order_PC_1002.cpp as "// [TODO] address name (size)"
 // lines, so you can see what is missing and where; matched ones are the C++ itself.
 // Every [VERIFIED] block compiled byte-for-byte with Microsoft (R) 32-bit C/C++ Optimizing Compiler Version 13.10.3052 for 80x86.
 // Blocks marked 'excerpt' are cut from the named source file and are built from that file;
@@ -249,6 +249,54 @@ GenericP3DMeter* GenericP3DMeter::vfunc_00(int a1)
         sub_0043CE70((int)this);
     }
     return this;
+}
+
+// ============================================================================
+// [VERIFIED] GenericP3DMeter::vfunc_01 (0x005A28A0, 92 B)
+// By: dnb4ever | Flags: /O2 /Ot /Oy /G7 /Gd /GR /EHsc /Zp4
+// What it does: Probably clamps the given value into a range and updates this object's smoothed offset from it.
+// ============================================================================
+// bin: pc
+// va: 0x005A28A0
+// what: Probably clamps the given value into a range and updates this object's smoothed offset from it.
+// how: read
+// tool: gemini-4 (high effort)
+extern "C" float DAT_0072F994;
+extern "C" float DAT_007D3F4C;
+
+class Class_005A28A0
+{
+public:
+    void sub_005A28A0(float a1);
+    char m_pad00[0x4];
+    float m_Field04; // +0x04
+    float m_Field08; // +0x08
+    char m_pad0C[0xC];
+    float m_Field18; // +0x18
+    float m_Field1C; // +0x1C
+    bool m_Field20; // +0x20
+};
+
+void Class_005A28A0::sub_005A28A0(float a1)
+{
+    if (a1 >= 0.0f && a1 <= m_Field08)
+    {
+    }
+    else
+    {
+        if (a1 > m_Field08)
+            a1 = m_Field08;
+        else
+            a1 = 0.0f;
+    }
+    if (m_Field20)
+    {
+        float f = m_Field1C;
+        m_Field1C = 0.0f;
+        m_Field04 += (f / DAT_007D3F4C) * m_Field18;
+    }
+    m_Field20 = true;
+    m_Field18 = a1 - m_Field04;
 }
 
 // ============================================================================

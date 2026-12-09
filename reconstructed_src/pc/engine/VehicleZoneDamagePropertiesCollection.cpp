@@ -1,9 +1,7 @@
 // ============================================================================
-// SCARFACE: THE WORLD IS YOURS — Retail PC Scarface.exe v1.00.2, engine/VehicleZoneDamagePropertiesCollection.cpp (2 verified)
+// SCARFACE: THE WORLD IS YOURS — Retail PC Scarface.exe v1.00.2, engine/VehicleZoneDamagePropertiesCollection.cpp (3 verified)
 // GENERATED from reports/verified_registry.json by portal/tools/registry_outputs.py. Do not edit.
-// PROGRESS: 2 of 3 functions matched (66.67%). NOT COMPLETE YET.
-// The 1 still to do are listed in their place in Original_Binary_Order_PC_1002.cpp as "// [TODO] address name (size)"
-// lines, so you can see what is missing and where; matched ones are the C++ itself.
+// PROGRESS: COMPLETE. All 3 functions are matched.
 // Every [VERIFIED] block compiled byte-for-byte with Microsoft (R) 32-bit C/C++ Optimizing Compiler Version 13.10.3052 for 80x86.
 // Blocks marked 'excerpt' are cut from the named source file and are built from that file;
 // every other block compiles on its own. The file as a whole is not one translation unit.
@@ -59,5 +57,54 @@ VehicleZoneDamagePropertiesCollection* VehicleZoneDamagePropertiesCollection::vf
         sub_0043CE70((int)this);
     }
     return this;
+}
+
+// ============================================================================
+// [VERIFIED] VehicleZoneDamagePropertiesCollection::vfunc_04 (0x0062C190, 79 B)
+// By: dnb4ever | Flags: /O2 /Ot /Oy /G7 /Gd /GR /EHsc /Zp4
+// What it does: Walks 30 slots and, for each filled slot, sends a computed value from its lookup to the paired object.
+// ============================================================================
+// bin: pc
+// va: 0x0062C190
+// what: Walks 30 slots and, for each filled slot, sends a computed value from its lookup to the paired object.
+// how: read
+// tool: claude-haiku
+extern "C" char DAT_007B8C70[];
+extern "C" char DAT_007E917C[];
+extern "C" void __stdcall sub_004444D0(int);
+extern "C" int __cdecl sub_004447B0(int);
+extern "C" int __cdecl sub_007027CC(int, int, int, int, int);
+
+struct Object_0062C190
+{
+    void sub_004BF5B0(int);
+};
+
+class Class_0062C190
+{
+public:
+    void sub_0062C190(int a1);
+    char m_pad00[0x20];
+};
+
+void Class_0062C190::sub_0062C190(int a1)
+{
+    char* esi;
+    int edi;
+    int t2;
+    int t3;
+
+    sub_004444D0(a1);
+    esi = (char*)this + 0x20;
+    edi = 30;
+    do {
+        t2 = *(int*)esi;
+        if (t2) {
+            t3 = sub_004447B0(t2);
+            ((Object_0062C190*)(esi + 4))->sub_004BF5B0(sub_007027CC(t3, 0, (int)DAT_007B8C70, (int)DAT_007E917C, 0));
+        }
+        esi += 8;
+        edi -= 1;
+    } while (edi);
 }
 

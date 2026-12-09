@@ -1,8 +1,8 @@
 // ============================================================================
-// SCARFACE: THE WORLD IS YOURS — Retail PC Scarface.exe v1.00.2, engine/FireObject.cpp (4 verified)
+// SCARFACE: THE WORLD IS YOURS — Retail PC Scarface.exe v1.00.2, engine/FireObject.cpp (5 verified)
 // GENERATED from reports/verified_registry.json by portal/tools/registry_outputs.py. Do not edit.
-// PROGRESS: 4 of 6 functions matched (66.67%). NOT COMPLETE YET.
-// The 2 still to do are listed in their place in Original_Binary_Order_PC_1002.cpp as "// [TODO] address name (size)"
+// PROGRESS: 5 of 6 functions matched (83.33%). NOT COMPLETE YET.
+// The 1 still to do are listed in their place in Original_Binary_Order_PC_1002.cpp as "// [TODO] address name (size)"
 // lines, so you can see what is missing and where; matched ones are the C++ itself.
 // Every [VERIFIED] block compiled byte-for-byte with Microsoft (R) 32-bit C/C++ Optimizing Compiler Version 13.10.3052 for 80x86.
 // Blocks marked 'excerpt' are cut from the named source file and are built from that file;
@@ -30,6 +30,48 @@ public:
 void* FireObject::vfunc_00()
 {
     return DAT_0082749C;
+}
+
+// ============================================================================
+// [VERIFIED] FireObject::vfunc_29 (0x0059BE10, 80 B)
+// By: dnb4ever | Flags: /O2 /Ot /Oy /G7 /Gd /GR /EHsc /Zp4
+// What it does: Stores a three-value vector in this object and notifies its secondary component when the linked object has a flag set.
+// ============================================================================
+// bin: pc
+// va: 0x0059BE10
+// what: Stores a three-value vector in this object and notifies its secondary component when the linked object has a flag set.
+// how: read
+// tool: glm
+// verify: python portal/verify.py x --flags "/O2 /Ot /Oy /G7 /Gd /GR /EHsc /Zp4"
+extern "C" int* __cdecl sub_00443A00(int);
+
+struct F74 {
+    void sub_00435F30(void*);
+};
+
+class C59 {
+public:
+    void m(const int* a1);
+    char p0[0x34];
+    int f34;
+    char p38[0x2c];
+    int f64, f68, f6c;
+    char p70[4];
+    F74 f74;
+    char p78[0x14];
+    int f8c;
+};
+
+void C59::m(const int* a1)
+{
+    int* d = (int*)((char*)this + 0x64);
+    d[0] = a1[0];
+    d[1] = a1[1];
+    d[2] = a1[2];
+    if (sub_00443A00(f8c) != 0) {
+        if (*(char*)((char*)sub_00443A00(f8c) + 0x22) != 0)
+            f74.sub_00435F30(&f34);
+    }
 }
 
 // ============================================================================

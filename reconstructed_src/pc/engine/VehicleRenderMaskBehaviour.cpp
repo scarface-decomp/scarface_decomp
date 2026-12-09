@@ -1,9 +1,7 @@
 // ============================================================================
-// SCARFACE: THE WORLD IS YOURS — Retail PC Scarface.exe v1.00.2, engine/VehicleRenderMaskBehaviour.cpp (2 verified)
+// SCARFACE: THE WORLD IS YOURS — Retail PC Scarface.exe v1.00.2, engine/VehicleRenderMaskBehaviour.cpp (3 verified)
 // GENERATED from reports/verified_registry.json by portal/tools/registry_outputs.py. Do not edit.
-// PROGRESS: 2 of 3 functions matched (66.67%). NOT COMPLETE YET.
-// The 1 still to do are listed in their place in Original_Binary_Order_PC_1002.cpp as "// [TODO] address name (size)"
-// lines, so you can see what is missing and where; matched ones are the C++ itself.
+// PROGRESS: COMPLETE. All 3 functions are matched.
 // Every [VERIFIED] block compiled byte-for-byte with Microsoft (R) 32-bit C/C++ Optimizing Compiler Version 13.10.3052 for 80x86.
 // Blocks marked 'excerpt' are cut from the named source file and are built from that file;
 // every other block compiles on its own. The file as a whole is not one translation unit.
@@ -76,5 +74,74 @@ void Class_004DBC80::sub_004DBC80()
     }
 L_32:
     ;
+}
+
+// ============================================================================
+// [VERIFIED] VehicleRenderMaskBehaviour::vfunc_03 (0x004DBCC0, 139 B)
+// By: dnb4ever | Flags: /O2 /Ot /Oy /G7 /Gd /GR /EHsc /Zp4
+// What it does: Updates a sub-object's value from a linked entry, forwarding the result to a handler when all pointers are present.
+// ============================================================================
+// bin: pc
+// va: 0x004DBCC0
+// what: Updates a sub-object's value from a linked entry, forwarding the result to a handler when all pointers are present.
+// how: read
+// tool: claude-haiku
+// sub_004DBCC0 (PC 0x004DBCC0, 139 bytes)
+
+extern "C" int __cdecl sub_00443A00(int);
+extern "C" void __cdecl sub_00462370(int, int);
+
+class VX_004DBCC0
+{
+public:
+    virtual void v0(); virtual void v1(); virtual void v2(); virtual void v3(); virtual void v4();
+    virtual void v5(); virtual void v6(); virtual void v7(); virtual void v8(); virtual void v9();
+    virtual void v10(); virtual void v11(); virtual void v12(); virtual void v13(); virtual void v14();
+    virtual void v15(); virtual void v16(); virtual void v17(); virtual void v18(); virtual void v19();
+    virtual void v20(); virtual void v21(); virtual void v22(); virtual void v23(); virtual void v24();
+    virtual void v25(); virtual void v26(); virtual void v27(); virtual void v28(); virtual void v29();
+    virtual void v30(); virtual void v31(); virtual void v32(); virtual void v33(); virtual void v34();
+    virtual void v35(); virtual void v36(); virtual void v37(); virtual void v38();
+    virtual void* v39();   // +0x9C
+};
+
+class Class_004DA940 { public: float sub_004DA940(); };
+class Class_00473D40 { public: void sub_00473D40(float f); };
+
+class Class_004DBCC0
+{
+public:
+    void sub_004DBCC0(int unused);
+    char m_pad00[8];
+    int m_Field08;  // +0x08
+    int m_Field0C;  // +0x0C
+};
+
+void Class_004DBCC0::sub_004DBCC0(int unused)
+{
+    if (m_Field0C) {
+        if (sub_00443A00(m_Field08)) {
+            int b = sub_00443A00(m_Field08);
+            sub_00462370(m_Field0C, b + 0x34);
+        }
+    }
+    int a = sub_00443A00(m_Field08);
+    if (!a)
+        return;
+    int c = sub_00443A00(m_Field08);
+    if (!c)
+        return;
+    int w = (int)((VX_004DBCC0*)c)->v39();
+    if (!w)
+        return;
+    int w4 = *(int*)(w + 4);
+    if (!w4)
+        return;
+    if (!m_Field0C)
+        return;
+    int q = *(int*)(m_Field0C + 4);
+    if (!q)
+        return;
+    ((Class_00473D40*)q)->sub_00473D40(((Class_004DA940*)w4)->sub_004DA940());
 }
 

@@ -1,8 +1,8 @@
 // ============================================================================
-// SCARFACE: THE WORLD IS YOURS — Retail PC Scarface.exe v1.00.2, fe/BusinessHUD.cpp (7 verified)
+// SCARFACE: THE WORLD IS YOURS — Retail PC Scarface.exe v1.00.2, fe/BusinessHUD.cpp (8 verified)
 // GENERATED from reports/verified_registry.json by portal/tools/registry_outputs.py. Do not edit.
-// PROGRESS: 7 of 11 functions matched (63.64%). NOT COMPLETE YET.
-// The 4 still to do are listed in their place in Original_Binary_Order_PC_1002.cpp as "// [TODO] address name (size)"
+// PROGRESS: 8 of 11 functions matched (72.73%). NOT COMPLETE YET.
+// The 3 still to do are listed in their place in Original_Binary_Order_PC_1002.cpp as "// [TODO] address name (size)"
 // lines, so you can see what is missing and where; matched ones are the C++ itself.
 // Every [VERIFIED] block compiled byte-for-byte with Microsoft (R) 32-bit C/C++ Optimizing Compiler Version 13.10.3052 for 80x86.
 // Blocks marked 'excerpt' are cut from the named source file and are built from that file;
@@ -54,6 +54,60 @@ void Class_005B5650::sub_005B5650()
             s->sub_005B4270();
             s->sub_005B4E40();
         }
+    }
+}
+
+// ============================================================================
+// [VERIFIED] BusinessHUD::vfunc_01 (0x005B5680, 48 B)
+// By: dnb4ever | Flags: /O2 /Ot /Oy /G7 /Gd /GR /EHsc /Zp4
+// What it does: Toggles this entry when its enabled bit is set, notifying its owner and refreshing two related states.
+// ============================================================================
+// bin: pc
+// va: 0x005B5680
+// what: Toggles this entry when its enabled bit is set, notifying its owner and refreshing two related states.
+// how: read
+// tool: x86-msvc71-q27-auto-r001 (fine-tuned local model)
+// verify: python portal/verify.py reports/to_submit/pc_005B5680.cpp --va 0x005B5680 --bin pc --match 'sub_005B5680' --flags '/O2 /Ot /Oy /G7 /Gd /GR /EHsc /Zp4'
+// unit: same source as xb 0x001B3E30 (sub_001B3E30): its verified C++ with the addresses renamed (portal/scripts/port_twins.py)
+// origin-tool: Claude Opus 5.5 (the xb match), carried over by port_twins.py
+
+// sub_005B5680 (0x001B3E30, 48 bytes)
+
+struct Object {
+    virtual void vfunc_00();
+    virtual void vfunc_01();
+    virtual void vfunc_02();
+    virtual void vfunc_03(int, int);
+    void sub_005B4270();
+    void sub_005B4E40();
+};
+
+struct Unk_005B5680 {
+    char pad_00[0x60];   /* off 0x00 */
+    unsigned char unk60; /* off 0x60 */
+    char pad_61[0xB];    /* off 0x61 */
+    Object *unk6C;       /* off 0x6C */
+    void sub_005B4270();
+    void sub_005B4E40();
+};
+
+extern "C" char DAT_0074FDA4[]; // "toggle"
+
+class Class_005B5680 {
+  public:
+    void sub_005B5680();
+    char m_pad00[0x4]; /* off 0x00 */
+    int m_Field04;     /* off 0x04 */
+};
+
+void Class_005B5680::sub_005B5680() {
+    Unk_005B5680 *ptr = (Unk_005B5680 *)((char *)this - 0x68);
+
+    if (m_Field04 && (ptr->unk60 & 0x10)) {
+        Object *obj = ptr->unk6C;
+        obj->vfunc_03(0, (int)DAT_0074FDA4);
+        ptr->sub_005B4270();
+        ptr->sub_005B4E40();
     }
 }
 

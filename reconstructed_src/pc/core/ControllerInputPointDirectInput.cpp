@@ -1,8 +1,8 @@
 // ============================================================================
-// SCARFACE: THE WORLD IS YOURS — Retail PC Scarface.exe v1.00.2, core/ControllerInputPointDirectInput.cpp (10 verified)
+// SCARFACE: THE WORLD IS YOURS — Retail PC Scarface.exe v1.00.2, core/ControllerInputPointDirectInput.cpp (11 verified)
 // GENERATED from reports/verified_registry.json by portal/tools/registry_outputs.py. Do not edit.
-// PROGRESS: 10 of 14 functions matched (71.43%). NOT COMPLETE YET.
-// The 4 still to do are listed in their place in Original_Binary_Order_PC_1002.cpp as "// [TODO] address name (size)"
+// PROGRESS: 11 of 14 functions matched (78.57%). NOT COMPLETE YET.
+// The 3 still to do are listed in their place in Original_Binary_Order_PC_1002.cpp as "// [TODO] address name (size)"
 // lines, so you can see what is missing and where; matched ones are the C++ itself.
 // Every [VERIFIED] block compiled byte-for-byte with Microsoft (R) 32-bit C/C++ Optimizing Compiler Version 13.10.3052 for 80x86.
 // Blocks marked 'excerpt' are cut from the named source file and are built from that file;
@@ -140,6 +140,54 @@ void ControllerInputPointDirectInput::SetTolerance(float tolerance)
         m_Field20 = tolerance;
     }
 }
+}
+
+// ============================================================================
+// [VERIFIED] core::ControllerInputPointDirectInput::vfunc_16 (0x006DD390, 73 B)
+// By: dnb4ever | Flags: /O2 /Ot /Oy /G6 /Gd /GR /EHsc /Zp4
+// What it does: Updates the object's time delta from the new value, resetting the accumulated state when the mode requires it.
+// ============================================================================
+// bin: pc
+// va: 0x006DD390
+// what: Updates the object's time delta from the new value, resetting the accumulated state when the mode requires it.
+// how: read
+// tool: gemini-4 (high effort)
+extern "C" float DAT_0072F994;
+
+class Class_006DD390
+{
+public:
+    void sub_006DD390(int a1);
+    char m_pad00[0x14];
+    float m_Field14; // +0x14
+    int m_Field18;   // +0x18
+    int m_Field1C;   // +0x1C
+    char m_pad20[0x24];
+    unsigned char m_Field44; // +0x44
+};
+
+void Class_006DD390::sub_006DD390(int a1)
+{
+    if (m_Field44 == 1)
+    {
+        if (m_Field1C != a1)
+        {
+            if (m_Field14 == DAT_0072F994)
+            {
+                m_Field18 = a1 - m_Field1C;
+            }
+            else
+            {
+                m_Field14 = 0.0f;
+                m_Field18 = 0;
+                m_Field1C = a1;
+            }
+        }
+    }
+    else
+    {
+        m_Field18 = a1 - m_Field1C;
+    }
 }
 
 // ============================================================================

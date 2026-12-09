@@ -1,8 +1,8 @@
 // ============================================================================
-// SCARFACE: THE WORLD IS YOURS — Retail PC Scarface.exe v1.00.2, engine/BoatAITask_CallForBoat.cpp (3 verified)
+// SCARFACE: THE WORLD IS YOURS — Retail PC Scarface.exe v1.00.2, engine/BoatAITask_CallForBoat.cpp (4 verified)
 // GENERATED from reports/verified_registry.json by portal/tools/registry_outputs.py. Do not edit.
-// PROGRESS: 3 of 5 functions matched (60.00%). NOT COMPLETE YET.
-// The 2 still to do are listed in their place in Original_Binary_Order_PC_1002.cpp as "// [TODO] address name (size)"
+// PROGRESS: 4 of 5 functions matched (80.00%). NOT COMPLETE YET.
+// The 1 still to do are listed in their place in Original_Binary_Order_PC_1002.cpp as "// [TODO] address name (size)"
 // lines, so you can see what is missing and where; matched ones are the C++ itself.
 // Every [VERIFIED] block compiled byte-for-byte with Microsoft (R) 32-bit C/C++ Optimizing Compiler Version 13.10.3052 for 80x86.
 // Blocks marked 'excerpt' are cut from the named source file and are built from that file;
@@ -149,5 +149,60 @@ void BoatAITask_CallForBoat::vfunc_31()
         *(bool*)(r_eax + 116) = false;
     }
     sub_0054B140();
+}
+
+// ============================================================================
+// [VERIFIED] BoatAITask_CallForBoat::vfunc_30 (0x0054BAD0, 77 B)
+// By: dnb4ever | Flags: /O2 /Ot /Oy /G6 /Gd /GR /EHsc /Zp4
+// What it does: Activates the linked object, copies this entry's four settings into it, sets its flag, and sets a fixed value.
+// ============================================================================
+// bin: pc
+// va: 0x0054BAD0
+// what: Activates the linked object, copies this entry's four settings into it, sets its flag, and sets a fixed value.
+// how: read
+// tool: gemini-4 (high effort)
+struct Object
+{
+    void sub_00548970(int);
+    char m_pad00[0x28];
+    float m_Field28; // +0x28
+    char m_pad2C[0x30];
+    int m_Field5C; // +0x5C
+    int m_Field60; // +0x60
+    int m_Field64; // +0x64
+    int m_Field68; // +0x68
+    char m_pad6C[0x8];
+    bool m_Field74; // +0x74
+};
+
+extern "C" Object* __cdecl sub_00443A00(int);
+
+class Class_0054BAD0
+{
+public:
+    void sub_0054BAD0();
+    void sub_005E1BB0();
+    void sub_0054B340();
+    char m_pad00[0x2C];
+    int m_Field2C; // +0x2C
+    char m_pad30[0x4];
+    int m_Field34; // +0x34
+    int m_Field38; // +0x38
+    int m_Field3C; // +0x3C
+    int m_Field40; // +0x40
+};
+
+void Class_0054BAD0::sub_0054BAD0()
+{
+    sub_005E1BB0();
+    Object* t2 = sub_00443A00(m_Field2C);
+    sub_0054B340();
+    t2->sub_00548970(1);
+    t2->m_Field5C = m_Field34;
+    t2->m_Field60 = m_Field38;
+    t2->m_Field64 = m_Field3C;
+    t2->m_Field68 = m_Field40;
+    t2->m_Field74 = true;
+    t2->m_Field28 = 35.0f;
 }
 

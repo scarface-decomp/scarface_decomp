@@ -1,8 +1,8 @@
 // ============================================================================
-// SCARFACE: THE WORLD IS YOURS — Retail PC Scarface.exe v1.00.2, audio/GlobalVehicleSound.cpp (7 verified)
+// SCARFACE: THE WORLD IS YOURS — Retail PC Scarface.exe v1.00.2, audio/GlobalVehicleSound.cpp (8 verified)
 // GENERATED from reports/verified_registry.json by portal/tools/registry_outputs.py. Do not edit.
-// PROGRESS: 7 of 9 functions matched (77.78%). NOT COMPLETE YET.
-// The 2 still to do are listed in their place in Original_Binary_Order_PC_1002.cpp as "// [TODO] address name (size)"
+// PROGRESS: 8 of 9 functions matched (88.89%). NOT COMPLETE YET.
+// The 1 still to do are listed in their place in Original_Binary_Order_PC_1002.cpp as "// [TODO] address name (size)"
 // lines, so you can see what is missing and where; matched ones are the C++ itself.
 // Every [VERIFIED] block compiled byte-for-byte with Microsoft (R) 32-bit C/C++ Optimizing Compiler Version 13.10.3052 for 80x86.
 // Blocks marked 'excerpt' are cut from the named source file and are built from that file;
@@ -42,6 +42,43 @@ public:
 int GlobalVehicleSound::vfunc_12()
 {
     return DAT_00811D80;
+}
+
+// ============================================================================
+// [VERIFIED] GlobalVehicleSound::vfunc_03 (0x00481790, 61 B)
+// By: dnb4ever | Flags: /O2 /Ot /Oy /G6 /Gd /GR /EHsc /Zp4
+// What it does: Runs a setup step and, when the flag bit is set, sends the stored pointer plus an offset to a handler, returning itself.
+// ============================================================================
+// bin: pc
+// va: 0x00481790
+// what: Runs a setup step and, when the flag bit is set, sends the stored pointer plus an offset to a handler, returning itself.
+// how: read
+// tool: claude-haiku
+extern "C" int DAT_00811D80;
+extern "C" void __cdecl sub_004817D0(void);
+extern "C" void __cdecl sub_006EE890(int, int);
+
+class Class_00481790
+{
+public:
+    int sub_00481790(int a1);
+};
+
+int Class_00481790::sub_00481790(int a1)
+{
+    int t;
+
+    sub_004817D0();
+    if (a1 & 1) {
+        t = DAT_00811D80;
+        if (t) {
+            t = t + 4;
+        } else {
+            t = 0;
+        }
+        sub_006EE890(t, (int)this);
+    }
+    return (int)this;
 }
 
 // ============================================================================

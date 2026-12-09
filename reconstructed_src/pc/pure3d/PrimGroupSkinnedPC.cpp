@@ -1,9 +1,7 @@
 // ============================================================================
-// SCARFACE: THE WORLD IS YOURS — Retail PC Scarface.exe v1.00.2, pure3d/PrimGroupSkinnedPC.cpp (2 verified)
+// SCARFACE: THE WORLD IS YOURS — Retail PC Scarface.exe v1.00.2, pure3d/PrimGroupSkinnedPC.cpp (4 verified)
 // GENERATED from reports/verified_registry.json by portal/tools/registry_outputs.py. Do not edit.
-// PROGRESS: 2 of 4 functions matched (50.00%). NOT COMPLETE YET.
-// The 2 still to do are listed in their place in Original_Binary_Order_PC_1002.cpp as "// [TODO] address name (size)"
-// lines, so you can see what is missing and where; matched ones are the C++ itself.
+// PROGRESS: COMPLETE. All 4 functions are matched.
 // Every [VERIFIED] block compiled byte-for-byte with Microsoft (R) 32-bit C/C++ Optimizing Compiler Version 13.10.3052 for 80x86.
 // Blocks marked 'excerpt' are cut from the named source file and are built from that file;
 // every other block compiles on its own. The file as a whole is not one translation unit.
@@ -103,5 +101,103 @@ void Self::sub_006A4910()
     m4c->f6();
     int val = m38 ? m38->m0c : 0;
     DAT_00831684->f34(val, m4c);
+}
+
+// ============================================================================
+// [VERIFIED] pure3d::PrimGroupSkinnedPC::vfunc_05 (0x006A5300, 79 B)
+// By: dnb4ever | Flags: /O2 /Ot /Oy /G6 /Gd /GR /EHsc /Zp4
+// What it does: Creates a 92-byte copy of this audio event with its child reference transferred, returning null if allocation fails.
+// ============================================================================
+// bin: pc
+// va: 0x006A5300
+// what: Creates a 92-byte copy of this audio event with its child reference transferred, returning null if allocation fails.
+// how: read
+// tool: x86-msvc71-q27-auto-r001 (fine-tuned local model)
+struct Unk_006A5300_2 {
+    virtual void vfunc_00();
+    virtual void vfunc_01();
+};
+
+struct Unk_006A5300 {
+    void sub_006A4D10(int);
+    int m_Field00;             // +0x00
+    char m_pad04[0x54];        // +0x04
+    Unk_006A5300_2 *m_Field58; // +0x58
+};
+
+extern "C" char DAT_0076C20C[];
+extern "C" int __cdecl sub_006E97D0(int);
+
+namespace audio {
+
+class SeqEventLogicOr {
+  public:
+    virtual void vfunc_00();
+    virtual int vfunc_01();
+};
+
+int SeqEventLogicOr::vfunc_01() {
+    Unk_006A5300 *ptr = (Unk_006A5300 *)sub_006E97D0(92);
+    if (ptr) {
+        ptr->sub_006A4D10((int)this);
+        ptr->m_Field00 = (int)DAT_0076C20C;
+        ptr->m_Field58 = 0;
+        Unk_006A5300 *self = (Unk_006A5300 *)this;
+        Unk_006A5300_2 *field0 = self->m_Field58;
+        if (field0) {
+            field0->vfunc_00();
+        }
+        Unk_006A5300_2 *field1 = ptr->m_Field58;
+        if (field1) {
+            field1->vfunc_01();
+        }
+        ptr->m_Field58 = field0;
+        return (int)ptr;
+    }
+    return 0;
+}
+
+} // namespace audio
+
+// ============================================================================
+// [VERIFIED] pure3d::PrimGroupSkinnedPC::vfunc_03 (0x006A60C0, 57 B)
+// By: dnb4ever | Flags: /O2 /Ot /Oy /G6 /Gd /GR /EHsc /Zp4
+// What it does: Resets the object by releasing its held sub-object and running the base reset, freeing the object when flagged.
+// ============================================================================
+// bin: pc
+// va: 0x006A60C0
+// what: Resets the object by releasing its held sub-object and running the base reset, freeing the object when flagged.
+// how: read
+// tool: x86-msvc71-q27-auto-r001 (fine-tuned local model)
+extern "C" char DAT_0076C20C[];
+extern "C" void __cdecl sub_006E9810(void*);
+
+struct Iface_006A60C0 {
+    virtual void v0();
+    virtual void v1();
+};
+
+class Class_006A60C0 {
+public:
+    volatile unsigned m_vptr;
+    char m_pad04[0x54];
+    Iface_006A60C0* volatile m_Field58;
+    Class_006A60C0* sub_006A60C0(unsigned flags);
+    void sub_006A4D80();
+};
+
+Class_006A60C0* Class_006A60C0::sub_006A60C0(unsigned flags)
+{
+    m_vptr = (unsigned)DAT_0076C20C;
+    Iface_006A60C0* p = m_Field58;
+    if (p != 0) {
+        p->v1();
+        m_Field58 = 0;
+    }
+    sub_006A4D80();
+    if (flags & 1) {
+        sub_006E9810(this);
+    }
+    return this;
 }
 

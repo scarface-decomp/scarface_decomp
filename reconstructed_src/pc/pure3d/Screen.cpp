@@ -1,8 +1,8 @@
 // ============================================================================
-// SCARFACE: THE WORLD IS YOURS — Retail PC Scarface.exe v1.00.2, pure3d/Screen.cpp (2 verified)
+// SCARFACE: THE WORLD IS YOURS — Retail PC Scarface.exe v1.00.2, pure3d/Screen.cpp (3 verified)
 // GENERATED from reports/verified_registry.json by portal/tools/registry_outputs.py. Do not edit.
-// PROGRESS: 2 of 4 functions matched (50.00%). NOT COMPLETE YET.
-// The 2 still to do are listed in their place in Original_Binary_Order_PC_1002.cpp as "// [TODO] address name (size)"
+// PROGRESS: 3 of 4 functions matched (75.00%). NOT COMPLETE YET.
+// The 1 still to do are listed in their place in Original_Binary_Order_PC_1002.cpp as "// [TODO] address name (size)"
 // lines, so you can see what is missing and where; matched ones are the C++ itself.
 // Every [VERIFIED] block compiled byte-for-byte with Microsoft (R) 32-bit C/C++ Optimizing Compiler Version 13.10.3052 for 80x86.
 // Blocks marked 'excerpt' are cut from the named source file and are built from that file;
@@ -82,5 +82,65 @@ Class_006A3160* Class_006A3160::sub_006A3160(unsigned char a1)
         sub_006E9810(this);
     }
     return this;
+}
+
+// ============================================================================
+// [VERIFIED] pure3d::frontend::Screen::vfunc_08 (0x006A3300, 55 B)
+// By: dnb4ever | Flags: /O2 /Ot /Oy /G7 /Gd /GR /EHsc /Zp4
+// What it does: Copies a flag into each object in the list and then calls its update method.
+// ============================================================================
+// bin: pc
+// va: 0x006A3300
+// what: Copies a flag into each object in the list and then calls its update method.
+// how: read
+// tool: x86-msvc71-q27-auto-r001 (fine-tuned local model)
+// origin-what: 
+// origin-tool: the portal's starter code (no AI)
+
+// sub_006A3300 (PC 0x006A3300, 55 bytes)
+// Starter code written from the disassembly. Names and types are guesses; rename and
+// retype them as you work it out. Calls and globals already use their real addresses.
+
+struct Object
+{
+    virtual void vfunc_00();
+    virtual void vfunc_01();
+    virtual void vfunc_02();
+    virtual void vfunc_03();
+    virtual void vfunc_04();
+    virtual void vfunc_05();
+    virtual void vfunc_06();
+    virtual void vfunc_07();
+    virtual int vfunc_08();
+};
+
+class Class_006A3300
+{
+public:
+    void sub_006A3300();
+    char m_pad00[0x11];
+    bool m_Field11; // +0x11
+    char m_pad12[0x2];
+    int m_Field14; // +0x14
+    int m_Field18; // +0x18
+};
+
+void Class_006A3300::sub_006A3300()
+{
+    int r_eax, r_edi, t1;
+
+    r_eax = m_Field18;
+    r_eax -= m_Field14;
+    r_edi = 0;
+    if ((r_eax & -4) > 0) {
+        do {
+            t1 = *(int*)(m_Field14 + (r_edi * 4));
+            r_eax = *(int*)*(int*)(m_Field14 + (r_edi * 4));
+            *(bool*)(t1 + 17) = m_Field11;
+            r_eax = ((Object*)t1)->vfunc_08();
+            r_edi += 1;
+        } while (r_edi < ((m_Field18 - m_Field14) >> 2));
+    }
+    return;
 }
 

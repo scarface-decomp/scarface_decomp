@@ -1,9 +1,7 @@
 // ============================================================================
-// SCARFACE: THE WORLD IS YOURS — Retail PC Scarface.exe v1.00.2, pure3d/EffectManager.cpp (3 verified)
+// SCARFACE: THE WORLD IS YOURS — Retail PC Scarface.exe v1.00.2, pure3d/EffectManager.cpp (4 verified)
 // GENERATED from reports/verified_registry.json by portal/tools/registry_outputs.py. Do not edit.
-// PROGRESS: 3 of 4 functions matched (75.00%). NOT COMPLETE YET.
-// The 1 still to do are listed in their place in Original_Binary_Order_PC_1002.cpp as "// [TODO] address name (size)"
-// lines, so you can see what is missing and where; matched ones are the C++ itself.
+// PROGRESS: COMPLETE. All 4 functions are matched.
 // Every [VERIFIED] block compiled byte-for-byte with Microsoft (R) 32-bit C/C++ Optimizing Compiler Version 13.10.3052 for 80x86.
 // Blocks marked 'excerpt' are cut from the named source file and are built from that file;
 // every other block compiles on its own. The file as a whole is not one translation unit.
@@ -63,6 +61,57 @@ void EffectManager::vfunc_09(int a1, int a2, int a3)
 }
 
 } }
+
+// ============================================================================
+// [VERIFIED] pure3d::prop::EffectManager::vfunc_03 (0x0067C9D0, 76 B)
+// By: dnb4ever | Flags: /O2 /Ot /Oy /G6 /Gd /GR /EHsc /Zp4
+// What it does: Tears down the object by releasing its two held sub-objects and freeing it when the low flag bit is set.
+// ============================================================================
+// bin: pc
+// va: 0x0067C9D0
+// what: Tears down the object by releasing its two held sub-objects and freeing it when the low flag bit is set.
+// how: read
+// tool: claude-haiku
+extern "C" char DAT_0076990C[];
+extern "C" void __cdecl sub_006E9810(void*);
+
+struct Obj
+{
+    virtual void v0();
+    virtual void v1();
+};
+
+class Cls
+{
+public:
+    Cls* sub_0067C9D0(int a1);
+    void sub_0043D6E0();
+    volatile int m_vt;
+    char m_pad04[0x8];
+    Obj* volatile m_0C;
+    char m_pad10[0x8];
+    Obj* volatile m_18;
+};
+
+Cls* Cls::sub_0067C9D0(int a1)
+{
+    m_vt = (int)DAT_0076990C;
+    Obj* t = m_0C;
+    if (t) {
+        t->v1();
+        m_0C = 0;
+    }
+    Obj* u = m_18;
+    if (u) {
+        u->v1();
+        m_18 = 0;
+    }
+    sub_0043D6E0();
+    if (a1 & 1) {
+        sub_006E9810(this);
+    }
+    return this;
+}
 
 // ============================================================================
 // [VERIFIED] pure3d::prop::EffectManager::vfunc_07 (0x0067CE70, 35 B)

@@ -1,8 +1,8 @@
 // ============================================================================
-// SCARFACE: THE WORLD IS YOURS — Retail PC Scarface.exe v1.00.2, core/CompDrawVisibilityAnimationController.cpp (4 verified)
+// SCARFACE: THE WORLD IS YOURS — Retail PC Scarface.exe v1.00.2, core/CompDrawVisibilityAnimationController.cpp (5 verified)
 // GENERATED from reports/verified_registry.json by portal/tools/registry_outputs.py. Do not edit.
-// PROGRESS: 4 of 6 functions matched (66.67%). NOT COMPLETE YET.
-// The 2 still to do are listed in their place in Original_Binary_Order_PC_1002.cpp as "// [TODO] address name (size)"
+// PROGRESS: 5 of 6 functions matched (83.33%). NOT COMPLETE YET.
+// The 1 still to do are listed in their place in Original_Binary_Order_PC_1002.cpp as "// [TODO] address name (size)"
 // lines, so you can see what is missing and where; matched ones are the C++ itself.
 // Every [VERIFIED] block compiled byte-for-byte with Microsoft (R) 32-bit C/C++ Optimizing Compiler Version 13.10.3052 for 80x86.
 // Blocks marked 'excerpt' are cut from the named source file and are built from that file;
@@ -30,6 +30,52 @@ bool __stdcall sub_006A18B0(Unk_006A18B0 *arg0) {
         return arg0->unk18 == 0x53495650;
     }
     return false;
+}
+
+// ============================================================================
+// [VERIFIED] pure3d::CompDrawVisibilityAnimationController::vfunc_03 (0x006A1A10, 77 B)
+// By: dnb4ever | Flags: /O2 /Ot /Oy /G6 /Gd /GR /EHsc /Zp4
+// What it does: Resets the object by freeing its two buffers, running the base cleanup, and freeing the object itself when flagged.
+// ============================================================================
+// bin: pc
+// va: 0x006A1A10
+// what: Resets the object by freeing its two buffers, running the base cleanup, and freeing the object itself when flagged.
+// how: read
+// tool: gemini-4 (high effort)
+extern "C" char DAT_0076B904[];
+extern "C" void __cdecl OperatorDelete(void*);
+extern "C" void __cdecl sub_006E9810(void*);
+extern "C" void _ReadWriteBarrier(void);
+
+class Class_006A1A10
+{
+public:
+    Class_006A1A10* sub_006A1A10(int a1);
+    void sub_0066A7C0();
+    int m_Field00; // +0x00
+    char m_pad04[0x30];
+    int m_Field34; // +0x34
+    void* m_Field38; // +0x38
+    char m_pad3C[0x8];
+    void* m_Field44; // +0x44
+};
+
+Class_006A1A10* Class_006A1A10::sub_006A1A10(int a1)
+{
+    m_Field00 = (int)DAT_0076B904;
+    m_Field34 = 0;
+    _ReadWriteBarrier();
+    if (m_Field44) {
+        OperatorDelete(m_Field44);
+    }
+    if (m_Field38) {
+        OperatorDelete(m_Field38);
+    }
+    sub_0066A7C0();
+    if (a1 & 1) {
+        sub_006E9810(this);
+    }
+    return this;
 }
 
 // ============================================================================

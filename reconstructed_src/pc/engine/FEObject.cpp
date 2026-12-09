@@ -1,8 +1,8 @@
 // ============================================================================
-// SCARFACE: THE WORLD IS YOURS — Retail PC Scarface.exe v1.00.2, engine/FEObject.cpp (10 verified)
+// SCARFACE: THE WORLD IS YOURS — Retail PC Scarface.exe v1.00.2, engine/FEObject.cpp (12 verified)
 // GENERATED from reports/verified_registry.json by portal/tools/registry_outputs.py. Do not edit.
-// PROGRESS: 10 of 13 functions matched (76.92%). NOT COMPLETE YET.
-// The 3 still to do are listed in their place in Original_Binary_Order_PC_1002.cpp as "// [TODO] address name (size)"
+// PROGRESS: 12 of 13 functions matched (92.31%). NOT COMPLETE YET.
+// The 1 still to do are listed in their place in Original_Binary_Order_PC_1002.cpp as "// [TODO] address name (size)"
 // lines, so you can see what is missing and where; matched ones are the C++ itself.
 // Every [VERIFIED] block compiled byte-for-byte with Microsoft (R) 32-bit C/C++ Optimizing Compiler Version 13.10.3052 for 80x86.
 // Blocks marked 'excerpt' are cut from the named source file and are built from that file;
@@ -165,6 +165,55 @@ void FEObject::vfunc_36(int a1, int a2)
     m_Field20->sub_006735F0((int)(&local_8), (int)(&local_4));
     *(unsigned short*)a1 = (unsigned short)local_8;
     *(unsigned short*)a2 = (unsigned short)local_4;
+}
+
+// ============================================================================
+// [VERIFIED] FEObject::vfunc_33 (0x00437930, 83 B)
+// By: dnb4ever | Flags: /O2 /Ot /Oy /G7 /Gd /GR /EHsc /Zp4
+// What it does: Stores a new pair of 16-bit values when they differ from the current ones and notifies the component if flagged.
+// ============================================================================
+// bin: pc
+// va: 0x00437930
+// what: Stores a new pair of 16-bit values when they differ from the current ones and notifies the component if flagged.
+// how: read
+// tool: gemini-4 (high effort)
+struct Field20
+{
+    virtual void vfunc_00();
+    virtual void vfunc_01();
+    virtual void vfunc_02();
+    virtual void vfunc_03();
+    virtual void vfunc_04();
+    virtual void vfunc_05();
+    virtual void vfunc_06();
+    virtual void vfunc_07();
+    virtual void vfunc_08();
+    void sub_00673720(int, int);
+    void sub_00673740(int*, int*);
+};
+
+class Class_00437930
+{
+public:
+    void sub_00437930(short a1, short a2);
+    char m_pad00[0x20];
+    Field20* m_Field20; // +0x20
+    bool m_Field24;     // +0x24
+};
+
+void Class_00437930::sub_00437930(short a1, short a2)
+{
+    int local_4, local_8;
+
+    m_Field20->sub_00673740(&local_4, &local_8);
+    if (local_4 != a1 || local_8 != a2)
+    {
+        m_Field20->sub_00673720(a1, a2);
+        if (m_Field24)
+        {
+            m_Field20->vfunc_08();
+        }
+    }
 }
 
 // ============================================================================
@@ -517,6 +566,52 @@ public:
 void FEObject::vfunc_30(int a1)
 {
     *(unsigned char*)a1 = m_Field20->vfunc_10();
+}
+
+// ============================================================================
+// [VERIFIED] FEObject::vfunc_31 (0x00438360, 65 B)
+// By: dnb4ever | Flags: /O2 /Ot /Oy /G7 /Gd /GR /EHsc /Zp4
+// What it does: Packs three byte values into one signed value and updates the component when it differs, notifying if flagged.
+// ============================================================================
+// bin: pc
+// va: 0x00438360
+// what: Packs three byte values into one signed value and updates the component when it differs, notifying if flagged.
+// how: read
+// tool: claude-haiku
+// sub_00438360 (0x00438360, 65 bytes)
+
+class Unk_00438360 {
+  public:
+    virtual void vfunc_00();
+    virtual void vfunc_01();
+    virtual void vfunc_02();
+    virtual void vfunc_03();
+    virtual void vfunc_04();
+    virtual void vfunc_05();
+    virtual void vfunc_06();
+    virtual void vfunc_07();
+    virtual void vfunc_08();
+    void sub_006735E0(int arg0);
+    char m_pad04[0x10]; /* off 0x04 */
+    int m_Field14;      /* off 0x14 */
+};
+
+class Class_00438360 {
+  public:
+    void sub_00438360(unsigned char arg0, unsigned char arg1, unsigned char arg2);
+    char m_pad00[0x20];      /* off 0x00 */
+    Unk_00438360 *m_Field20; /* off 0x20 */
+    bool m_Field24;          /* off 0x24 */
+};
+
+void Class_00438360::sub_00438360(unsigned char arg0, unsigned char arg1, unsigned char arg2) {
+    int value = ((((arg0 | -256) << 8) | arg1) << 8) | arg2;
+    if (m_Field20->m_Field14 != value) {
+        m_Field20->sub_006735E0(value);
+        if (m_Field24) {
+            m_Field20->vfunc_08();
+        }
+    }
 }
 
 // ============================================================================

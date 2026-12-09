@@ -1,8 +1,8 @@
 // ============================================================================
-// SCARFACE: THE WORLD IS YOURS — Retail PC Scarface.exe v1.00.2, engine/IntUnaryExprNode.cpp (1 verified)
+// SCARFACE: THE WORLD IS YOURS — Retail PC Scarface.exe v1.00.2, engine/IntUnaryExprNode.cpp (2 verified)
 // GENERATED from reports/verified_registry.json by portal/tools/registry_outputs.py. Do not edit.
-// PROGRESS: 1 of 4 functions matched (25.00%). NOT COMPLETE YET.
-// The 3 still to do are listed in their place in Original_Binary_Order_PC_1002.cpp as "// [TODO] address name (size)"
+// PROGRESS: 2 of 4 functions matched (50.00%). NOT COMPLETE YET.
+// The 2 still to do are listed in their place in Original_Binary_Order_PC_1002.cpp as "// [TODO] address name (size)"
 // lines, so you can see what is missing and where; matched ones are the C++ itself.
 // Every [VERIFIED] block compiled byte-for-byte with Microsoft (R) 32-bit C/C++ Optimizing Compiler Version 13.10.3052 for 80x86.
 // Blocks marked 'excerpt' are cut from the named source file and are built from that file;
@@ -42,5 +42,51 @@ void IntUnaryExprNode::vfunc_00(int a1)
     }
     a1 = 0;
     vfunc_03(a1);
+}
+
+// ============================================================================
+// [VERIFIED] IntUnaryExprNode::vfunc_03 (0x0048E190, 74 B)
+// By: dnb4ever | Flags: /O2 /Ot /Oy /G7 /Gd /GR /EHsc /Zp4
+// What it does: Computes a mode from a sub-object, sets a flag from it, and returns a value offset by one or two based on the argument.
+// ============================================================================
+// bin: pc
+// va: 0x0048E190
+// what: Computes a mode from a sub-object, sets a flag from it, and returns a value offset by one or two based on the argument.
+// how: read
+// tool: gemini-4 (high effort)
+struct Field14
+{
+    virtual void vfunc_00();
+    virtual void vfunc_01();
+    virtual void vfunc_02();
+    virtual int vfunc_03(int);
+    virtual void vfunc_04();
+    virtual int vfunc_05();
+};
+
+class Class_0048E190
+{
+public:
+    int sub_0048E190(int a1);
+    char m_pad00[0x10];
+    int m_Field10;      // +0x10
+    Field14* m_Field14; // +0x14
+    bool m_Field18;     // +0x18
+};
+
+int Class_0048E190::sub_0048E190(int a1)
+{
+    m_Field18 = true;
+    int mode = m_Field14->vfunc_05();
+    if ((m_Field10 == 0x21 && mode == 2) || mode == 3)
+    {
+        m_Field18 = false;
+    }
+    int r = m_Field14->vfunc_03(m_Field18 ? 1 : 2);
+    if (a1 != 1)
+    {
+        return r + 2;
+    }
+    return r + 1;
 }
 

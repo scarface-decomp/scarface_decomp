@@ -1,9 +1,7 @@
 // ============================================================================
-// SCARFACE: THE WORLD IS YOURS — Retail PC Scarface.exe v1.00.2, ai/AIActionAchieveOrientation.cpp (1 verified)
+// SCARFACE: THE WORLD IS YOURS — Retail PC Scarface.exe v1.00.2, ai/AIActionAchieveOrientation.cpp (2 verified)
 // GENERATED from reports/verified_registry.json by portal/tools/registry_outputs.py. Do not edit.
-// PROGRESS: 1 of 2 functions matched (50.00%). NOT COMPLETE YET.
-// The 1 still to do are listed in their place in Original_Binary_Order_PC_1002.cpp as "// [TODO] address name (size)"
-// lines, so you can see what is missing and where; matched ones are the C++ itself.
+// PROGRESS: COMPLETE. All 2 functions are matched.
 // Every [VERIFIED] block compiled byte-for-byte with Microsoft (R) 32-bit C/C++ Optimizing Compiler Version 13.10.3052 for 80x86.
 // Blocks marked 'excerpt' are cut from the named source file and are built from that file;
 // every other block compiles on its own. The file as a whole is not one translation unit.
@@ -50,5 +48,63 @@ public:
 void AIActionAimAt::vfunc_07()
 {
     m_Field08->sub_00574010()->sub_004F9C80(true);
+}
+
+// ============================================================================
+// [VERIFIED] AIActionAchieveOrientation::vfunc_02 (0x0052CEC0, 95 B)
+// By: dnb4ever | Flags: /O2 /Ot /Oy /G6 /Gd /GR /EHsc /Zp4
+// What it does: Sends a positioned message, combining this object's offset with the target's position, to the target's handler.
+// ============================================================================
+// bin: pc
+// va: 0x0052CEC0
+// what: Sends a positioned message, combining this object's offset with the target's position, to the target's handler.
+// how: read
+// tool: gemini-4 (high effort)
+// verify: python portal/verify.py reports/to_submit/pc_0052CEC0.cpp --va 0x0052CEC0 --bin pc --match 'sub_0052CEC0@Class_0052CEC0'
+struct Vec3
+{
+    float x, y, z;
+    Vec3() {}
+    Vec3(float a, float b, float c) : x(a), y(b), z(c) {}
+    Vec3 operator+(const Vec3& r) const
+    {
+        return Vec3(x + r.x, y + r.y, z + r.z);
+    }
+};
+
+struct Unk_004FB550
+{
+    int unk00;
+    Vec3 unk04;
+    int unk10;
+    Unk_004FB550(int a, const Vec3& v, int b) : unk00(a), unk04(v), unk10(b) {}
+};
+
+class Class_004FB550
+{
+public:
+    void sub_004FB550(Unk_004FB550* arg0, unsigned char arg1);
+};
+
+struct Field08_0052CEC0
+{
+    Class_004FB550* sub_00574010();
+    char m_pad00[0x64];
+    Vec3 m_Pos; // +0x64
+};
+
+class Class_0052CEC0
+{
+public:
+    void sub_0052CEC0();
+    char m_pad00[0x8];
+    Field08_0052CEC0* m_Field08; // +0x08
+    Vec3 m_Pos;                  // +0x0C
+};
+
+void Class_0052CEC0::sub_0052CEC0()
+{
+    Unk_004FB550 s(0, m_Field08->m_Pos + m_Pos, 0);
+    m_Field08->sub_00574010()->sub_004FB550(&s, 1);
 }
 

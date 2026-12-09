@@ -1,8 +1,8 @@
 // ============================================================================
-// SCARFACE: THE WORLD IS YOURS — Retail PC Scarface.exe v1.00.2, fe/PokerHUD.cpp (3 verified)
+// SCARFACE: THE WORLD IS YOURS — Retail PC Scarface.exe v1.00.2, fe/PokerHUD.cpp (4 verified)
 // GENERATED from reports/verified_registry.json by portal/tools/registry_outputs.py. Do not edit.
-// PROGRESS: 3 of 6 functions matched (50.00%). NOT COMPLETE YET.
-// The 3 still to do are listed in their place in Original_Binary_Order_PC_1002.cpp as "// [TODO] address name (size)"
+// PROGRESS: 4 of 6 functions matched (66.67%). NOT COMPLETE YET.
+// The 2 still to do are listed in their place in Original_Binary_Order_PC_1002.cpp as "// [TODO] address name (size)"
 // lines, so you can see what is missing and where; matched ones are the C++ itself.
 // Every [VERIFIED] block compiled byte-for-byte with Microsoft (R) 32-bit C/C++ Optimizing Compiler Version 13.10.3052 for 80x86.
 // Blocks marked 'excerpt' are cut from the named source file and are built from that file;
@@ -82,6 +82,68 @@ extern "C" void __fastcall sub_005BE450(Self* self, int unused)
     }
     default:
         return;
+    }
+}
+
+// ============================================================================
+// [VERIFIED] PokerHUD::vfunc_31 (0x005BE4D0, 167 B)
+// By: dnb4ever | Flags: /O2 /Ot /Oy /G7 /Gd /GR /EHsc /Zp4
+// What it does: In one mode adds to a capped counter and plays a cue, in the other cycles to the next step and plays a cue.
+// ============================================================================
+// bin: pc
+// va: 0x005BE4D0
+// what: In one mode adds to a capped counter and plays a cue, in the other cycles to the next step and plays a cue.
+// how: read
+// tool: claude-haiku
+extern "C" char DAT_0074C92C[];
+extern "C" char DAT_0074C934[];
+extern "C" void __cdecl sub_004A4500(char*);
+extern "C" bool __cdecl IsNonEmptyNonExcludedName(int);
+
+namespace Con {
+    int __cdecl evaluate(char*, int, int, int, int);
+}
+
+class Class_005BE4D0 {
+public:
+    void sub_005BE4D0();
+    void sub_005BE0B0(int);
+    void sub_005BE020();
+    char m_pad00[0xf4];
+    int m_F4;
+    int m_F8;
+    int m_FC;
+    int m_100;
+    int m_104;
+};
+
+void Class_005BE4D0::sub_005BE4D0() {
+    switch (m_F4) {
+    case 0: {
+        int lim = 0x1388;
+        int r2 = Con::evaluate(DAT_0074C934, 0, 0, 0, -1);
+        if (IsNonEmptyNonExcludedName(r2)) {
+            lim = 0xc350;
+        }
+        int a = m_100;
+        int c = m_FC;
+        if (c <= m_F8 - a) {
+            lim -= a;
+            if (c <= lim) {
+                m_FC = c + a;
+                sub_004A4500(DAT_0074C92C);
+            }
+        }
+        sub_005BE020();
+        break;
+    }
+    case 1: {
+        int r = (m_104 + 1) % 5;
+        m_104 = r;
+        sub_005BE0B0(r);
+        sub_004A4500(DAT_0074C92C);
+        break;
+    }
     }
 }
 

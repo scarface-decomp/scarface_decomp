@@ -1,13 +1,69 @@
 // ============================================================================
-// SCARFACE: THE WORLD IS YOURS — Retail PC Scarface.exe v1.00.2, engine/DealerSpawnObject.cpp (5 verified)
+// SCARFACE: THE WORLD IS YOURS — Retail PC Scarface.exe v1.00.2, engine/DealerSpawnObject.cpp (7 verified)
 // GENERATED from reports/verified_registry.json by portal/tools/registry_outputs.py. Do not edit.
-// PROGRESS: 5 of 9 functions matched (55.56%). NOT COMPLETE YET.
-// The 4 still to do are listed in their place in Original_Binary_Order_PC_1002.cpp as "// [TODO] address name (size)"
+// PROGRESS: 7 of 9 functions matched (77.78%). NOT COMPLETE YET.
+// The 2 still to do are listed in their place in Original_Binary_Order_PC_1002.cpp as "// [TODO] address name (size)"
 // lines, so you can see what is missing and where; matched ones are the C++ itself.
 // Every [VERIFIED] block compiled byte-for-byte with Microsoft (R) 32-bit C/C++ Optimizing Compiler Version 13.10.3052 for 80x86.
 // Blocks marked 'excerpt' are cut from the named source file and are built from that file;
 // every other block compiles on its own. The file as a whole is not one translation unit.
 // ============================================================================
+
+// ============================================================================
+// [VERIFIED] DealerSpawnObject::vfunc_37 (0x005F7BE0, 72 B)
+// By: dnb4ever | Flags: /O2 /Ot /Oy /G7 /Gd /GR /EHsc /Zp4
+// What it does: For each of four flagged slots, notifies the object and clears its flag, decreasing the pending count.
+// ============================================================================
+// bin: pc
+// va: 0x005F7BE0
+// what: For each of four flagged slots, notifies the object and clears its flag, decreasing the pending count.
+// how: read
+// tool: x86-msvc71-q27-auto-r001 (fine-tuned local model)
+// verify: python portal/verify.py reports/to_submit/pc_005F7BE0.cpp --va 0x005F7BE0 --bin pc --match 'sub_005F7BE0' --flags '/O2 /Ot /Oy /G7 /Gd /GR /EHsc /Zp4'
+// unit: same source as xb 0x001DF400 (sub_001DF400): its verified C++ with the addresses renamed (portal/scripts/port_twins.py)
+// origin-tool: Claude Opus 5.5 (the xb match), carried over by port_twins.py
+
+// sub_005F7BE0 (0x001DF400, 73 bytes)
+// Starter code written from the disassembly. Names and types are guesses; rename and
+// retype them as you work it out. Calls and globals already use their real addresses.
+
+struct Object
+{
+    void sub_005F76A0(int);
+};
+
+class Class_005F7BE0
+{
+public:
+    void sub_005F7BE0();
+    char m_pad00[0x7C];
+    int m_Field7C; // +0x7C
+    char m_pad80[0xC];
+    int m_Field8C; // +0x8C
+    char m_pad90[0x4];
+    int m_Field94; // +0x94
+};
+
+void Class_005F7BE0::sub_005F7BE0()
+{
+    int r_ebp, r_ebx, r_esi;
+
+    if (m_Field94 > 0) {
+        r_esi = (int)(&m_Field8C);
+        r_ebx = (int)(&m_Field7C);
+        r_ebp = 4;
+        do {
+            if (*(unsigned char*)r_esi) {
+                ((Object*)*(int*)r_ebx)->sub_005F76A0(8);
+                *(bool*)r_esi = false;
+                m_Field94 -= 1;
+            }
+            r_ebx += 4;
+            r_esi += 1;
+            r_ebp -= 1;
+        } while (r_ebp);
+    }
+}
 
 // ============================================================================
 // [VERIFIED] DealerSpawnObject::vfunc_39 (0x005F7C30, 9 B)
@@ -152,6 +208,46 @@ L_20:
     }
     *(int*)((int)this + (r_eax * 4) + 156) = 0;
     return r_eax;
+}
+
+// ============================================================================
+// [VERIFIED] DealerSpawnObject::vfunc_42 (0x005F7CF0, 58 B)
+// By: dnb4ever | Flags: /O2 /Ot /Oy /G7 /Gd /GR /EHsc /Zp4
+// What it does: Returns true when any active entry in the list has its flag bit set.
+// ============================================================================
+// bin: pc
+// va: 0x005F7CF0
+// what: Returns true when any active entry in the list has its flag bit set.
+// how: read
+// tool: gemini-4 (high effort)
+struct Item_005F7CF0
+{
+    char m_pad00[0x16];
+    unsigned char m_Field16 : 7; // +0x16
+};
+
+class Class_005F7CF0
+{
+public:
+    bool sub_005F7CF0();
+    char m_pad00[0x7C];
+    Item_005F7CF0* m_Field7C[4]; // +0x7C
+    unsigned char m_Field8C[4];  // +0x8C
+    int m_Field90;               // +0x90
+};
+
+bool Class_005F7CF0::sub_005F7CF0()
+{
+    bool found = false;
+    for (int i = 0; i < m_Field90; i++)
+    {
+        if (m_Field8C[i] && m_Field7C[i]->m_Field16)
+        {
+            found = true;
+            break;
+        }
+    }
+    return found;
 }
 
 // ============================================================================

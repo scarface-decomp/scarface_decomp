@@ -1,8 +1,8 @@
 // ============================================================================
-// SCARFACE: THE WORLD IS YOURS — Retail PC Scarface.exe v1.00.2, audio/StreamPlayerAllocator.cpp (3 verified)
+// SCARFACE: THE WORLD IS YOURS — Retail PC Scarface.exe v1.00.2, audio/StreamPlayerAllocator.cpp (4 verified)
 // GENERATED from reports/verified_registry.json by portal/tools/registry_outputs.py. Do not edit.
-// PROGRESS: 3 of 5 functions matched (60.00%). NOT COMPLETE YET.
-// The 2 still to do are listed in their place in Original_Binary_Order_PC_1002.cpp as "// [TODO] address name (size)"
+// PROGRESS: 4 of 5 functions matched (80.00%). NOT COMPLETE YET.
+// The 1 still to do are listed in their place in Original_Binary_Order_PC_1002.cpp as "// [TODO] address name (size)"
 // lines, so you can see what is missing and where; matched ones are the C++ itself.
 // Every [VERIFIED] block compiled byte-for-byte with Microsoft (R) 32-bit C/C++ Optimizing Compiler Version 13.10.3052 for 80x86.
 // Blocks marked 'excerpt' are cut from the named source file and are built from that file;
@@ -41,6 +41,65 @@ StreamPlayerAllocator* StreamPlayerAllocator::vfunc_02(int a1)
     return this;
 }
 
+}
+
+// ============================================================================
+// [VERIFIED] SoundAllocator::StreamPlayerAllocator::vfunc_01 (0x004A6AF0, 164 B)
+// By: dnb4ever | Flags: /O2 /Ot /Oy /G7 /Gd /GR /EHsc /Zp4
+// What it does: Clears the matching key from the table chosen by the object's type code, then decrements a counter and runs a release.
+// ============================================================================
+// bin: pc
+// va: 0x004A6AF0
+// what: Clears the matching key from the table chosen by the object's type code, then decrements a counter and runs a release.
+// how: read
+// tool: claude-haiku
+extern "C" char* DAT_0081cda0;
+extern "C" void __cdecl sub_006F21F0(int);
+
+struct Ent {
+  int x;
+  int key;
+};
+
+struct Obj78 {
+  char p0[0x24];
+  int f24;
+};
+
+struct Obj {
+  char p0[0x78];
+  Obj78* f78;
+};
+
+struct Self {
+  char p0[0x100];
+  void sub_004A6AF0(Obj* a, int want);
+};
+
+void Self::sub_004A6AF0(Obj* a, int want) {
+  int u = 0;
+  Obj78* t = a->f78;
+  if (t) {
+    int v = t->f24;
+    if (v) u = v;
+  }
+  Ent* base;
+  unsigned int n;
+  switch (u) {
+    case 0x100: base = (Ent*)((char*)this + 4); n = 3; break;
+    case 0x101: base = (Ent*)((char*)this + 0x1c); n = 5; break;
+    case 0x102: base = (Ent*)((char*)this + 0x44); n = 1; break;
+    case 0x103: base = (Ent*)((char*)this + 0x4c); n = 1; break;
+    default: base = 0; n = 0; break;
+  }
+  for (unsigned int i = 0; i < n; i++) {
+    if (base[i].key == want) {
+      base[i].key = 0;
+      break;
+    }
+  }
+  *(int*)(DAT_0081cda0 + 0x58) += -1;
+  sub_006F21F0(want);
 }
 
 // ============================================================================

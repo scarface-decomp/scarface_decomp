@@ -1,9 +1,7 @@
 // ============================================================================
-// SCARFACE: THE WORLD IS YOURS — Retail PC Scarface.exe v1.00.2, engine/HelicopterTemplate.cpp (2 verified)
+// SCARFACE: THE WORLD IS YOURS — Retail PC Scarface.exe v1.00.2, engine/HelicopterTemplate.cpp (3 verified)
 // GENERATED from reports/verified_registry.json by portal/tools/registry_outputs.py. Do not edit.
-// PROGRESS: 2 of 3 functions matched (66.67%). NOT COMPLETE YET.
-// The 1 still to do are listed in their place in Original_Binary_Order_PC_1002.cpp as "// [TODO] address name (size)"
-// lines, so you can see what is missing and where; matched ones are the C++ itself.
+// PROGRESS: COMPLETE. All 3 functions are matched.
 // Every [VERIFIED] block compiled byte-for-byte with Microsoft (R) 32-bit C/C++ Optimizing Compiler Version 13.10.3052 for 80x86.
 // Blocks marked 'excerpt' are cut from the named source file and are built from that file;
 // every other block compiles on its own. The file as a whole is not one translation unit.
@@ -59,5 +57,53 @@ HelicopterTemplate* HelicopterTemplate::vfunc_01(int a1)
         sub_0043CE70((int)this);
     }
     return this;
+}
+
+// ============================================================================
+// [VERIFIED] HelicopterTemplate::vfunc_04 (0x0061CCE0, 89 B)
+// By: dnb4ever | Flags: /O2 /Ot /Oy /G6 /Gd /GR /EHsc /Zp4
+// What it does: Refreshes two cached result fields from handle lookups, each offset by 112 when found, and returns the second.
+// ============================================================================
+// bin: pc
+// va: 0x0061CCE0
+// what: Refreshes two cached result fields from handle lookups, each offset by 112 when found, and returns the second.
+// how: read
+// tool: x86-msvc71-q27-auto-r001 (fine-tuned local model)
+extern "C" int __cdecl sub_00443A00(int);
+extern "C" void __stdcall sub_0062E510(int);
+
+class Class_0061CCE0
+{
+public:
+    int sub_0061CCE0(int a1);
+    char m_pad00[0x94];
+    int m_Field94; // +0x94
+    int m_Field98; // +0x98
+    char m_pad9C[0x50];
+    int m_FieldEC; // +0xEC
+    int m_FieldF0; // +0xF0
+};
+
+int Class_0061CCE0::sub_0061CCE0(int a1)
+{
+    int r_eax;
+
+    r_eax = a1;
+    sub_0062E510(a1);
+    r_eax = sub_00443A00(m_Field94);
+    if (r_eax) {
+        r_eax += 112;
+    } else {
+        r_eax = 0;
+    }
+    m_FieldEC = r_eax;
+    r_eax = sub_00443A00(m_Field98);
+    if (r_eax) {
+        r_eax += 112;
+    } else {
+        r_eax = 0;
+    }
+    m_FieldF0 = r_eax;
+    return r_eax;
 }
 

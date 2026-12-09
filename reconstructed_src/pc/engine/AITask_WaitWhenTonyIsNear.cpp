@@ -1,8 +1,8 @@
 // ============================================================================
-// SCARFACE: THE WORLD IS YOURS — Retail PC Scarface.exe v1.00.2, engine/AITask_WaitWhenTonyIsNear.cpp (4 verified)
+// SCARFACE: THE WORLD IS YOURS — Retail PC Scarface.exe v1.00.2, engine/AITask_WaitWhenTonyIsNear.cpp (5 verified)
 // GENERATED from reports/verified_registry.json by portal/tools/registry_outputs.py. Do not edit.
-// PROGRESS: 4 of 7 functions matched (57.14%). NOT COMPLETE YET.
-// The 3 still to do are listed in their place in Original_Binary_Order_PC_1002.cpp as "// [TODO] address name (size)"
+// PROGRESS: 5 of 7 functions matched (71.43%). NOT COMPLETE YET.
+// The 2 still to do are listed in their place in Original_Binary_Order_PC_1002.cpp as "// [TODO] address name (size)"
 // lines, so you can see what is missing and where; matched ones are the C++ itself.
 // Every [VERIFIED] block compiled byte-for-byte with Microsoft (R) 32-bit C/C++ Optimizing Compiler Version 13.10.3052 for 80x86.
 // Blocks marked 'excerpt' are cut from the named source file and are built from that file;
@@ -68,6 +68,49 @@ public:
 void AITask_WaitWhenTonyIsNear::vfunc_38()
 {
     m_Field4C = 0;
+}
+
+// ============================================================================
+// [VERIFIED] AITask_WaitWhenTonyIsNear::vfunc_37 (0x00517350, 107 B)
+// By: dnb4ever | Flags: /O2 /Ot /Oy /G7 /Gd /GR /EHsc /Zp4
+// What it does: Probably raises a timed threshold to a random amount above the current time whenever it has fallen below it.
+// ============================================================================
+// bin: pc
+// va: 0x00517350
+// what: Probably raises a timed threshold to a random amount above the current time whenever it has fallen below it.
+// how: read
+// tool: x86-msvc71-r001 (fine-tuned local model)
+// verify: python portal/verify.py reports/to_submit/pc_00517350.cpp --va 0x00517350 --bin pc --match 'sub_00517350'
+// origin-what: Keeps the member at +0x4C inside the range set by the global at 0x48A5C4: below the top it is the floor of the clock time times the constant at 0x3A8E00, plus the top and 500.
+// unit: same class as its Xbox twin xb 0x0010E5B0; the same text under both PC rows
+// origin-how: the verified source of its Xbox twin with the addresses renamed to the PC ones; the C runtime calls go through the PC import table (__declspec(dllimport))
+// origin-tool: claude-opus-5-5
+
+extern "C" __declspec(dllimport) double __cdecl floor(double);
+#pragma intrinsic(floor)
+extern "C" double __cdecl sub_004C10F0();
+extern "C" void __cdecl sub_00443A00(int);
+extern "C" int DAT_0080AC04;
+extern "C" float DAT_0073EFD0;
+
+class Class_00517350
+{
+public:
+    void sub_00517350();
+    char m_pad00[0x20];
+    int m_Field20; // +0x20
+    char m_pad24[0x28];
+    int m_Field4C; // +0x4C
+};
+
+void Class_00517350::sub_00517350()
+{
+    int top;
+    sub_00443A00(m_Field20);
+    top = *(int*)(DAT_0080AC04 + 40);
+    if ((unsigned int)m_Field4C < (unsigned int)top) {
+        m_Field4C = (int)floor(sub_004C10F0() * DAT_0073EFD0) + top + 500;
+    }
 }
 
 // ============================================================================
