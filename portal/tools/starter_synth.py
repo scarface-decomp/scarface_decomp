@@ -611,6 +611,10 @@ class Cmp(E):
     def __init__(self, op: str, a: E, b: E, unsigned: bool = False):
         self.op, self.a, self.b, self.unsigned = op, a, b, unsigned
         self.explicit = False                # write `x != 0` out: the code turned x into 0 or 1 itself
+        # An x87 compare. MSVC tests `a > b` with `test ah, 41h; je/jne` and `a <= b` with jp/jnp, so the two are
+        # not each other's opposite in the bytes: the opposite of `a > b` is written `!(a > b)` (fnot).
+        self.fpu = False
+        self.fnot = False
 
     @property
     def impure(self):
@@ -620,9 +624,16 @@ class Cmp(E):
         return "bool"
 
     def neg(self) -> "Cmp":
+        if self.fpu:
+            c = Cmp(self.op, self.a, self.b, self.unsigned)
+            c.fpu, c.fnot = True, not self.fnot
+            return c
         return Cmp(NEG[self.op], self.a, self.b, self.unsigned)
 
     def r(self, cx):
+        if self.fnot:
+            c = Cmp(self.op, self.a, self.b, self.unsigned)
+            return f"!({c.r(cx)})"
         zero = isinstance(self.b, Num) and self.b.v == 0
         if zero and self.op in ("!=", "==") and not self.unsigned and not (self.explicit and self.op == "!="):
             return self.a.r(cx) if self.op == "!=" else f"!{par(cx, self.a)}"
@@ -1290,6 +1301,9 @@ class Lifter:
             return
         if r in self.vars:
             v = Var("r_" + r)
+            # An argument pushed from this register before (push eax; mov eax, [eax+0Ch]; call) keeps the old
+            # value: take it into a temporary first.
+            self.snap_pushes(v.name)
             self.stmts.append(SAssign(v, val))
             self.reg[r] = v
             self.var_val[r] = val if isinstance(val, (This, Arg, Num, GlobAddr, FieldAddr)) else None
@@ -1297,6 +1311,29 @@ class Lifter:
             self.reg[r] = val
         if r == "ecx":
             self.ecx_set = True
+
+    def var_source(self, name: str) -> Optional[E]:
+        """What a register variable was last set to in straight-line code, when nothing it reads has been
+        set since (`r_ecx = *(int*)r_esi; r_eax = *(int*)r_ecx; call [eax+48h]` is a virtual call on r_ecx)."""
+        changed = set()
+        for st in reversed(self.stmts):
+            if isinstance(st, (SLabel, SBlock, SIf, SGoto, SRet)):
+                return None
+            if isinstance(st, SAssign) and isinstance(st.lhs, Var):
+                if st.lhs.name == name:
+                    if st.op != "=" or not isinstance(st.rhs, Deref):
+                        return None
+                    if any(isinstance(e, Var) and e.name in changed for e in walk(st.rhs)):
+                        return None
+                    return st.rhs
+                changed.add(st.lhs.name)
+        return None
+
+    def snap_pushes(self, name: str) -> None:
+        for k, (ps, pe) in enumerate(self.pushes):
+            if any(isinstance(e, Var) and e.name == name for e in walk(pe)):
+                self.flush()
+                self.pushes[k] = (ps, self.define(pe))
 
     def get_reg(self, op: Reg) -> E:
         v = self.reg.get(op.parent)
@@ -1549,6 +1586,13 @@ class Lifter:
         if mn in ("cmp", "test"):
             def width(op) -> str:                            # cmp byte ptr [edx], 0 compares one byte
                 return {1: "uchar", 2: "ushort"}.get(op.size, "int") if isinstance(op, Mem) else "int"
+            op0 = ops[0]
+            if mn == "cmp" and isinstance(op0, Mem) and op0.size == 1 and op0.base in ("esp", "ebp") \
+                    and isinstance(ops[1], Imm) and ops[1].value == 0:
+                # cmp byte ptr [esp+8], 0: an argument only tested as a byte is a bool
+                slot = self.stack_slot(op0)
+                if slot is not None and slot >= 4 and slot % 4 == 0:
+                    self.arg_types.setdefault(slot // 4, "bool")
             a = self.value(ops[0], width(ops[0]), field_kind=None)
             b = self.value(ops[1], width(ops[1]))
             if a is None or b is None:
@@ -1796,9 +1840,14 @@ class Lifter:
             self.flags = ("res", new)
         if isinstance(dst, Reg) and dst.parent in self.vars:
             self.flush()
+            self.snap_pushes("r_" + dst.parent)
             self.stmts.append(SAssign(Var("r_" + dst.parent), src, op + "="))
             if mn != "sub":
                 self.flags = ("res", Var("r_" + dst.parent))
+            else:
+                # The register now holds the difference: `sub ebx, 1; jne` tests the new value against 0,
+                # and a signed jump compares the old one (the new plus what was taken off) with src.
+                self.flags = ("subv", Var("r_" + dst.parent), src)
             return True
         return self.store(dst, new)
 
@@ -1808,6 +1857,10 @@ class Lifter:
             return None
         if f[0] == "fpu":
             return self.fpu_cond(op, f[1], f[2])
+        if f[0] == "subv":
+            if op in ("==", "!="):
+                return Cmp(op, f[1], Num(0))
+            f = ("cmp", Bin("+", f[1], f[2]), f[2])
         if op in ("p", "np"):
             return None
         if f[0] == "cmpf":                                   # comiss sets the flags an unsigned compare does
@@ -1836,10 +1889,18 @@ class Lifter:
 
     def fpu_cond(self, op: str, mask: int, fsw: "FSW") -> Optional[E]:
         a, b = fsw.a, fsw.b
-        table = {0x41: {"==": ">", "p": ">", "!=": "<=", "np": "<="},
-                 0x45: {"==": ">", "p": ">", "!=": "<=", "np": "<="},
-                 0x01: {"==": ">=", "!=": "<"},
-                 0x05: {"==": ">=", "p": ">=", "!=": "<", "np": "<"},
+        # (operator, written negated): je/jne go with `>` / `>=`, jp/jnp with `<=` / `<` (see Cmp.fnot).
+        pair = {0x41: {"==": (">", False), "!=": (">", True), "np": ("<=", False), "p": ("<=", True)},
+                0x45: {"==": (">", False), "!=": (">", True), "np": ("<=", False), "p": ("<=", True)},
+                0x05: {"==": (">=", False), "!=": (">=", True), "np": ("<", False), "p": ("<", True)}}
+        if mask in pair:
+            got = pair[mask].get(op)
+            if not got:
+                return None
+            c = Cmp(got[0], a, b)
+            c.fpu, c.fnot = True, got[1]
+            return c
+        table = {0x01: {"==": ">=", "!=": "<"},
                  0x40: {"==": "!=", "!=": "==", "np": "!=", "p": "=="},
                  0x44: {"==": "!=", "p": "!=", "!=": "==", "np": "=="}}
         o = table.get(mask, {}).get(op)
@@ -1854,6 +1915,24 @@ class Lifter:
         self.flush()
         self.stmts.append(SIf(c, f"L_{x.branch:02X}"))
         return True
+
+    def _args_for_next(self, i: int, avail: int) -> bool:
+        """Whether the pushes pending at the call at i are all the next call's: that call is followed by an
+        `add esp` that takes off exactly them and the ones pushed between the two calls."""
+        p = 0
+        for k in range(i + 1, min(i + 24, len(self.insns))):
+            y = self.insns[k]
+            if y.off in getattr(self, "targets", ()) or y.mn in ("ret", "retn", "pop") or y.mn.startswith("j"):
+                return False
+            if y.mn == "push":
+                p += 1
+            elif y.mn == "call":
+                z = self.insns[k + 1] if k + 1 < len(self.insns) else None
+                return (z is not None and z.mn == "add" and isinstance(z.ops[0], Reg) and z.ops[0].parent == "esp"
+                        and isinstance(z.ops[1], Imm) and s32(z.ops[1].value) == 4 * (p + avail) and p > 0)
+            elif any(isinstance(o, Reg) and o.parent == "esp" for o in y.ops[:1]):
+                return False
+        return False
 
     def _later_cleanup(self, i: int) -> bool:
         """Whether an `add esp, N` that takes off at least the pushes now pending comes before the next ret."""
@@ -1910,6 +1989,8 @@ class Lifter:
                 # (a member function with a plain ret takes no arguments: it would pop them itself)
                 cleanup = n = avail           # cdecl, its clean-up merged into a later `add esp`
                 popped = None
+            if popped is None and self._args_for_next(self.i, avail):
+                popped = 0                    # `push 0.5; push 1000.0; call [eax+9Ch]; push eax; call f; add esp, 0Ch`
             if popped is not None:
                 # the callee's own `ret N` says how many of the pushes are its arguments: a value pushed
                 # before a call that takes none belongs to the call after it (`Get()->Put(x)` pushes x first)
@@ -1957,6 +2038,8 @@ class Lifter:
             call = Call(c, None, args, Glob(op.sym, 4, "int"))
         elif isinstance(op, Mem) and op.base and op.index is None and not op.sym:
             vt = self.reg_val(op.base)
+            if isinstance(vt, Var):
+                vt = self.var_source(vt.name) or vt
             if isinstance(vt, Temp) and not vt.d.inline:
                 vt = vt.d.value
             obj: Optional[E] = None
@@ -2395,19 +2478,44 @@ def callee_pops(game: str, ext: Optional[str]) -> Optional[int]:
             f = here.parents[1] / "binaries" / _GAME_FILES[game]
             _IMAGES[game] = BinaryImage(f) if f.exists() else None
         img = _IMAGES[game]
-        code = img.read(va, 4096) if img is not None else None
+        span = 0x2000
+        code = img.read(va, span) if img is not None else None
         if code:
-            from capstone import Cs, CS_ARCH_X86, CS_MODE_32
-            for ins in Cs(CS_ARCH_X86, CS_MODE_32).disasm(code, va):
-                if ins.mnemonic == "ret":
-                    out = int(ins.op_str, 16) if ins.op_str else 0
-                    break
-                if ins.mnemonic == "jmp" and ins.op_str.startswith("0x"):
-                    break                   # a thunk or a tail call: its ret is elsewhere
+            out = _first_ret(code, va, span)
     except Exception:
         out = None
     _POPS[(game, va)] = out
     return out
+
+
+def _first_ret(code: bytes, va: int, span: int) -> Optional[int]:
+    """The `ret N` of the function at va, found by following its jumps (a function often jumps over a block
+    before it returns). A jump out of [va, va + span) is a tail call or a thunk: that path is left."""
+    from capstone import Cs, CS_ARCH_X86, CS_MODE_32
+    md = Cs(CS_ARCH_X86, CS_MODE_32)
+    todo, seen, steps = [va], set(), 0
+    while todo and steps < 600:
+        at = todo.pop(0)
+        while va <= at < va + span and at not in seen and steps < 600:
+            seen.add(at)
+            ins = next(md.disasm(code[at - va:at - va + 16], at), None)
+            if ins is None:
+                break
+            steps += 1
+            mn, op = ins.mnemonic, ins.op_str
+            if mn == "ret":
+                return int(op, 16) if op else 0
+            if mn in ("int3", "hlt") or (mn == "call" and op == "0x0"):
+                break
+            if mn == "jmp":
+                if op.startswith("0x"):
+                    at = int(op, 16)       # leaves the range for a tail call, so the loop stops
+                    continue
+                break                      # jmp [table] or jmp reg
+            if mn.startswith("j") and op.startswith("0x"):
+                todo.append(int(op, 16))
+            at += ins.size
+    return None
 
 
 def merge_store_returns(stmts: List[S], cx) -> List[S]:
@@ -2606,7 +2714,46 @@ def synthesize_variants(symbol: str, va_label: str, target: bytes, disasm: Seque
             continue
         if code not in out:
             out.append(code)
+    if out:
+        ordered = member_order(out[0])
+        if ordered not in out:
+            out.append(ordered)       # stores written in member order: the compiler schedules them
     return out
+
+
+_STORE = re.compile(r"^([ \t]+)(?:m_Field(?P<off>[0-9A-F]+)|(?P<arr>local_[0-9A-F]+)\[(?P<idx>\d+)\]) = ([^;]*);$")
+
+
+def member_order(cpp: str) -> str:
+    """Runs of plain stores to this object's members, put in member order. The compiler reorders
+    independent stores (loads first, a zero register reused), so the order in the game's bytes is often
+    not the order of the source, which is usually the class's own order (0x006E7390)."""
+    lines = cpp.split("\n")
+    out, run = [], []
+
+    def close():
+        if len(run) > 1:
+            out.extend(l for _k, l in sorted(run, key=lambda r: r[0]))
+        else:
+            out.extend(l for _k, l in run)
+        run.clear()
+
+    group = None
+    for line in lines:
+        m = _STORE.match(line)
+        rhs = m.group(5) if m else ""
+        g = (m.group(1), m.group("arr")) if m else None
+        if m and not re.search(r"[\w\]]\s*\(", rhs) and "this" not in rhs \
+                and not (m.group("off") and "m_Field" in rhs) and not (m.group("arr") and m.group("arr") in rhs):
+            if run and g != group:
+                close()
+            group = g
+            run.append((int(m.group("off"), 16) if m.group("off") else int(m.group("idx")), line))
+            continue
+        close()
+        out.append(line)
+    close()
+    return "\n".join(out)
 
 
 def synthesize(symbol: str, va_label: str, target: bytes, disasm: Sequence[str], relocs=None,
@@ -2632,7 +2779,33 @@ def synthesize(symbol: str, va_label: str, target: bytes, disasm: Sequence[str],
     else:
         lf.has_value = False
         lf.thiscall = lf.is_method
-    return frame_pointer(target, render(lf, symbol, va_label, len(target)))
+    return frame_pointer(target, erase_loops(render(lf, symbol, va_label, len(target))))
+
+
+_ERASE = re.compile(
+    r"(?P<i>[ \t]*)(?P<D>r_\w+) -= (?P<X>r_\w+);\n"
+    r"(?P<j>[ \t]*)do \{\n"
+    r"(?P<k>[ \t]*)(?P<T>r_\w+) = \*\(int\*\)(?P<S>r_\w+);\n"
+    r"[ \t]*\*\(int\*\)\((?P=D) \+ (?P=S)\) = (?P=T);\n"
+    r"[ \t]*(?P=S) \+= 4;\n"
+    r"(?P<end>[ \t]*\} while \((?P=S) != r_\w+\);\n)")
+
+
+def erase_loops(cpp: str) -> str:
+    """The copy loop of an inlined vector erase (`sub edx, edi; mov ebx, [eax]; mov [edx+eax], ebx; add eax, 4`)
+    is a second pointer walking with the first in the source (`*d++ = *s++`): the compiler turned it into
+    one offset. Written with the offset, the loop compiles to other registers."""
+    def fix(m):
+        if m["X"] != m["S"] and f"{m['S']} = {m['X']};" not in cpp[max(0, m.start() - 300):m.start()]:
+            return m.group(0)                  # the walk must start where the offset was taken
+        rest = cpp[m.end():]
+        nxt = re.search(r"\b%s\b(\s*[-+*/&|^]?=(?!=))?" % m["D"], rest)
+        if nxt and not (nxt.group(1) and nxt.group(1).strip() == "="):
+            return m.group(0)                  # the offset is read after the loop: leave it
+        k = m["k"]
+        return (f"{m['j']}do {{\n{k}{m['T']} = *(int*){m['S']};\n{k}*(int*){m['D']} = {m['T']};\n"
+                f"{k}{m['D']} += 4;\n{k}{m['S']} += 4;\n{m['end']}")
+    return _ERASE.sub(fix, cpp)
 
 
 FRAME_PRAGMA = '#pragma optimize("y", off)'

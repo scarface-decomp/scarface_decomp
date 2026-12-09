@@ -357,3 +357,44 @@ def test_a_local_filled_by_address_and_read_by_parts_is_one_array(tmp_path):
             + bytes.fromhex("83 C4 0C 83 C4 0C C3"))
     cpp = starter(image_with(tmp_path, code), code, "sub_00011000")
     assert "local_C[3]" in cpp and "local_C[1]" in cpp, cpp
+
+
+def test_a_countdown_register_is_tested_after_the_subtract(tmp_path):
+    """`sub ebx, 1; jne` loops while the new value isn't 0 (three times from 3), not while it isn't 1."""
+    code = (bytes.fromhex("53 BB 03 00 00 00") + call(6, OTHER) + bytes.fromhex("83 EB 01 75 F6 5B C3"))
+    cpp = starter(image_with(tmp_path, code), code, "sub_00011000")
+    assert "!= 1" not in cpp, cpp
+
+
+def test_an_argument_only_tested_as_a_byte_is_a_bool(tmp_path):
+    code = bytes.fromhex("80 7C 24 04 00 74 05") + call(7, OTHER) + bytes.fromhex("C3")
+    cpp = starter(image_with(tmp_path, code), code, "sub_00011000")
+    assert "bool a1" in cpp, cpp
+
+
+def test_an_x87_compare_taken_on_parity_keeps_its_own_operator(tmp_path):
+    """jp/jnp after `test ah, 41h` is how MSVC writes `a <= b`; its opposite is `!(a <= b)`, not `a > b`
+    (which is je/jne)."""
+    code = (b"\xD9\x05" + struct.pack("<I", DATA) + b"\xD8\x1D" + struct.pack("<I", DATA + 4)
+            + bytes.fromhex("DF E0 F6 C4 41 7B 05") + call(0x13, OTHER) + bytes.fromhex("C3"))
+    cpp = starter(image_with(tmp_path, code), code, "sub_00011000")
+    assert "!(" in cpp and "<=" in cpp, cpp
+
+
+def test_an_inlined_vector_erase_walks_two_pointers():
+    """`sub edx, edi` then `mov [edx+eax], ebx` in the loop is `*d++ = *s++` in the source."""
+    import starter_synth as SS
+    cpp = ("    r_eax = r_edi;\n    r_edx = r_esi;\n    r_edx -= r_edi;\n    do {\n        r_ebx = *(int*)r_eax;\n"
+           "        *(int*)(r_edx + r_eax) = r_ebx;\n        r_eax += 4;\n    } while (r_eax != r_ecx);\n"
+           "    r_edx = 0;\n")
+    out = SS.erase_loops(cpp)
+    assert "*(int*)r_edx = r_ebx;" in out and "r_edx -= r_edi" not in out, out
+    # the offset is read after the loop: left alone
+    kept = cpp.replace("    r_edx = 0;\n", "    m = r_edx;\n")
+    assert SS.erase_loops(kept) == kept
+
+
+def test_a_run_of_member_stores_gets_a_reading_in_member_order():
+    import starter_synth as SS
+    cpp = "    m_Field18 = a4;\n    m_Field08 = 0;\n    m_Field0C = (int)a3;\n    m_Field04 = f(1);\n"
+    assert SS.member_order(cpp) == "    m_Field08 = 0;\n    m_Field0C = (int)a3;\n    m_Field18 = a4;\n    m_Field04 = f(1);\n"
