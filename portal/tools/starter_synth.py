@@ -306,9 +306,12 @@ class Arg(E):
         self.i = i
 
     def t(self, cx):
-        return cx.arg_types.get(self.i, "int")
+        t = cx.arg_types.get(self.i, "int")
+        return "int" if t.startswith("obj:") else t      # a class passed by value: read as its first member
 
     def r(self, cx):
+        if cx.arg_types.get(self.i, "").startswith("obj:"):
+            return f"a{self.i}.m_Field00"
         return f"a{self.i}"
 
 
@@ -508,6 +511,8 @@ class AddrOf(E):
         return "ptr:" + self.e.t(cx)
 
     def r(self, cx):
+        if isinstance(self.e, Arg) and cx.arg_types.get(self.e.i, "").startswith("obj:"):
+            return f"&a{self.e.i}"
         return f"&{self.e.r(cx)}"
 
     def kids(self):
@@ -744,6 +749,25 @@ class Call(E):
         return out
 
 
+class NewExpr(Call):
+    """`new Class_<constructor>(args)`: an allocation, a null test and a constructor call in the code."""
+    def __init__(self, cls: str, ctor: Call, extra: List[E]):
+        Call.__init__(self, ctor.callee, None, ctor.args)
+        self.cls, self.extra = cls, extra
+
+    def t(self, cx):
+        return "ptr:" + self.cls
+
+    def r(self, cx):
+        place = f"({', '.join(conv(cx, a, 'int') for a in self.extra)}) " if self.extra else ""
+        return f"new {place}{self.cls}({self._args(cx)})"
+
+    def kids(self):
+        return list(self.args) + list(self.extra)
+
+    atomic = False
+
+
 # --------------------------------------------------------------------------- #
 # Statements
 # --------------------------------------------------------------------------- #
@@ -815,6 +839,31 @@ class SRet(S):
 class SComment(S):
     def __init__(self, text: str):
         self.text = text
+
+
+class SCtor(S):
+    """A local object with a destructor comes to life here: `ScopedHeap local_10(6);`."""
+    def __init__(self, obj: dict, name: str, args: List[E]):
+        self.obj, self.name, self.args = obj, name, args
+
+    def exprs(self):
+        return list(self.args)
+
+
+class SInit(S):
+    """In a constructor: the base class (off None) or the member object at +off is constructed here, with
+    these arguments. It becomes an entry of the constructor's initializer list."""
+    def __init__(self, off: Optional[int], args: List[E]):
+        self.off, self.args = off, args
+
+    def exprs(self):
+        return list(self.args)
+
+
+class SScopeEnd(S):
+    """The destructor call of a local object: where its scope ends in the source."""
+    def __init__(self, obj: dict, name: str):
+        self.obj, self.name = obj, name
 
 
 class SBlock(S):
@@ -916,8 +965,8 @@ def _regs_in(op) -> Set[str]:
 
 
 def reads_writes(ins: Insn, has_value: bool) -> Tuple[Set[str], Set[str]]:
-    if getattr(ins, "save", False):
-        return set(), set()                  # prologue push / epilogue pop of a callee-saved register
+    if getattr(ins, "save", False) or getattr(ins, "eh", None):
+        return set(), set()                  # prologue push / epilogue pop of a callee-saved register; the EH frame
     mn, ops = ins.mn, ins.ops
     rd: Set[str] = set()
     wr: Set[str] = set()
@@ -978,6 +1027,101 @@ def reads_writes(ins: Insn, has_value: bool) -> Tuple[Set[str], Set[str]]:
 
 
 # --------------------------------------------------------------------------- #
+# C++ exception frames (the PC build)
+# --------------------------------------------------------------------------- #
+
+_REPORTS: Dict[str, dict] = {}
+
+
+def _report(name: str) -> dict:
+    """A file of reports/, read once; {} when it is not there."""
+    if name not in _REPORTS:
+        try:
+            import json
+            from pathlib import Path
+            f = Path(__file__).resolve().parents[2] / "reports" / name
+            _REPORTS[name] = json.loads(f.read_text(encoding="utf-8")) if f.exists() else {}
+        except Exception:
+            _REPORTS[name] = {}
+    return _REPORTS[name]
+
+
+def eh_frame_for(game: str, va: Optional[int]) -> Optional[dict]:
+    """The function's record in reports/eh_frames_pc.json: the objects with destructors it holds."""
+    if game != "pc" or va is None:
+        return None
+    return (_report("eh_frames_pc.json").get("functions") or {}).get(f"0x{va:08X}")
+
+
+def name_at(game: str, va: Optional[int]) -> str:
+    """The name reports/names.json gives the function at va, or ""."""
+    if not game or va is None:
+        return ""
+    e = (_report("names.json").get("names") or {}).get(f"{game}:0x{va:08X}")
+    return e.get("name", "") if isinstance(e, dict) else ""
+
+
+def eh_class(game: str, ctor: Optional[int], dtor: int) -> Tuple[List[str], str, bool, str]:
+    """(namespaces, class, named, known as) for a class known by its destructor's address. It is written
+    Class_<destructor's address>: the one name from which the checker can read where the destructor is (a
+    destructor cannot carry a sub_ name, and names.json's `X::~X` names the deleting destructor, not this
+    one). Its constructor is written as an inline one that calls sub_<address>, which compiles to the same
+    call and is checked like any other. `known as` is the class's name in names.json, for a comment."""
+    m = re.fullmatch(r"((?:\w+::)*)(\w+)::~(\w+)", name_at(game, dtor))
+    return [], f"Class_{dtor:08X}", False, (m.group(1) + m.group(2)) if m and m.group(2) == m.group(3) else ""
+
+
+def _is_fs0(o) -> bool:
+    return isinstance(o, Mem) and o.seg == "fs" and o.base is None and o.index is None and o.disp == 0
+
+
+def mark_eh(insns: List[Insn]) -> Optional[int]:
+    """Marks the instructions that set up and take down a C++ exception frame (x.eh) and returns the index of
+    the first instruction after the set-up, or None when the function has no frame:
+        push -1; push handler; mov eax, fs:[0]; push eax; mov fs:[0], esp      (the load may come first)
+        ... mov ecx, [esp+n]; ...; mov fs:[0], ecx
+    The three pushes are the frame (the state at the top); the rest is not code the source has."""
+    idx: Dict[str, int] = {}
+    for k, x in enumerate(insns[:10]):
+        ops = x.ops
+        if not x.ok:
+            break
+        if x.mn == "push" and isinstance(ops[0], Imm) and ops[0].value == 0xFFFFFFFF and "state" not in idx:
+            idx["state"] = k
+        elif x.mn == "push" and isinstance(ops[0], Imm) and idx.get("state") == k - 1:
+            idx["handler"] = k
+        elif x.mn == "mov" and len(ops) == 2 and isinstance(ops[0], Reg) and ops[0].name == "eax" and _is_fs0(ops[1]) \
+                and "load" not in idx:
+            idx["load"] = k
+        elif x.mn == "push" and isinstance(ops[0], Reg) and ops[0].name == "eax" and "load" in idx \
+                and "handler" in idx and "prev" not in idx:
+            idx["prev"] = k
+        elif x.mn == "mov" and len(ops) == 2 and _is_fs0(ops[0]) and isinstance(ops[1], Reg) and ops[1].name == "esp" \
+                and "prev" in idx:
+            idx["set"] = k
+            break
+        elif x.mn.startswith("j") or x.mn in ("call", "ret", "retn"):
+            break
+    if len(idx) != 5:
+        return None
+    for tag, k in idx.items():
+        insns[k].eh = tag
+    for k, x in enumerate(insns):
+        if x.mn == "mov" and len(x.ops) == 2 and _is_fs0(x.ops[0]) and isinstance(x.ops[1], Reg) \
+                and x.ops[1].name != "esp":
+            x.eh = "restore"
+            for j in range(k - 1, max(-1, k - 8), -1):
+                y = insns[j]
+                if y.mn == "mov" and len(y.ops) == 2 and isinstance(y.ops[0], Reg) and y.ops[0].parent == x.ops[1].parent:
+                    if isinstance(y.ops[1], Mem) and y.ops[1].base in ("esp", "ebp") and y.ops[1].index is None:
+                        y.eh = "restore_load"
+                    break
+                if y.mn in ("call", "ret", "retn") or y.mn.startswith("j"):
+                    break
+    return max(idx.values()) + 1
+
+
+# --------------------------------------------------------------------------- #
 # The lifter
 # --------------------------------------------------------------------------- #
 
@@ -1009,6 +1153,25 @@ class Lifter:
             self.own_slot = int(m.group(1))
         self.is_method = bool(self.names["cls"])
         self.cls_ref = "Object"
+        self.eh: Optional[dict] = None          # the function's record in reports/eh_frames_pc.json
+        self.eh_first: Optional[int] = None     # index of the first instruction after the frame's set-up
+        self.eh_state_slot: Optional[int] = None
+        self.eh_state = -1
+        self.eh_local: Dict[str, dict] = {}     # local name -> its object in the frame's record
+        self.eh_types: Dict[str, dict] = {}     # class name -> what is known of it
+        self.eh_new_slots: Set[int] = set()     # where memory from `new` waits while its constructor runs
+        self.eh_news: Dict[str, dict] = {}      # class name -> its new-expression's allocator and size
+        self.eh_args: Dict[int, dict] = {}      # argument number -> a class object passed by value
+        self.cdtor: Optional[str] = None        # "ctor" / "dtor": a constructor or destructor with a frame
+        self.eh_ptr_slot: Optional[int] = None  # where it keeps `this` for the clean-up code
+        self.eh_alias: Dict[int, E] = {}
+        self.eh_base: Optional[dict] = None     # the frame's object for the base class
+        self.eh_members: Dict[int, dict] = {}   # member offset -> the frame's object for it
+        self.base: Optional[dict] = None        # the base class, once its constructor or destructor is seen
+        self.own_vt = False                     # it stored its own class's vtable
+        self.base_vt_inline = False             # a destructor that ends by storing the base's vtable
+        self.sub_calls = 0                      # constructor / destructor calls of bases and members so far
+        self.ctor_members: Set[int] = set()     # members read as constructed in the initializer list
 
     # ---- bookkeeping used while rendering ----
     def note(self, text: str) -> None:
@@ -1037,6 +1200,10 @@ class Lifter:
             return f"m_Field{obj.off:02X}->"
         if isinstance(obj, GlobAddr) and self.globals[obj.sym]["form"] == "object":
             return f"{obj.sym}."
+        if isinstance(obj, AddrOf) and self.eh_local_name(obj):
+            o = self.eh_local[self.eh_local_name(obj)]
+            if o.get("type") == owner:
+                return f"a{obj.e.i}." if o.get("by_value") else f"{o.get('var', '')}."
         if obj.t(self) == "ptr:" + owner:
             return f"{par(self, obj)}->"
         inner = conv(self, obj, 'int')
@@ -1086,6 +1253,21 @@ class Lifter:
     # ---- control flow / liveness ----
     def analyse(self) -> None:
         ins = self.insns
+        self.eh_first = mark_eh(ins)
+        if self.eh_first is not None:
+            objs = (self.eh or {}).get("objects") or []
+            self.note("it has a C++ exception frame" + (
+                f" for {len(objs)} object(s) with destructors (reports/eh_frames_pc.json)" if objs else
+                ": something in it has a destructor, and the code must build the same things in the same order"))
+            ptr = [o for o in objs if o.get("kind") == "pointer" and "at" in o]
+            if ptr and len(ptr) == len(objs) and len({o["at"] for o in ptr}) == 1 and not self.names["template"] \
+                    and not getattr(self, "no_cdtor", False):
+                # every object is `this` or a member of it: a constructor (it only builds them) or a destructor
+                # (it calls their destructors itself)
+                ends = {int(o["calls"], 16) for o in ptr if "calls" in o}
+                called = {int(x.ext[4:], 16) for x in ins if x.mn == "call" and x.ext
+                          and re.fullmatch(r"sub_[0-9A-Fa-f]{8}", x.ext)}
+                self.cdtor = "dtor" if ends & called else "ctor"
         written: Set[str] = set()
         saved: Set[str] = set()
         for x in ins:                        # mark register saves/restores so they are not uses
@@ -1199,7 +1381,8 @@ class Lifter:
         s, e = self.blocks[0] if self.blocks else (0, 0)
         for k in range(s, e):
             x = self.insns[k]
-            if x.mn == "push" and isinstance(x.ops[0], Reg) and x.ops[0].parent == "ecx" and k == s:
+            if x.mn == "push" and isinstance(x.ops[0], Reg) and x.ops[0].parent == "ecx" \
+                    and k in (s, self.eh_first):
                 continue
             r, w = reads_writes(x, False)
             if x.mn == "call":
@@ -1479,6 +1662,8 @@ class Lifter:
                 if kind in ("float", "double"):
                     self.arg_types[n] = kind
                 return Arg(n)
+            if slot in self.eh_alias:
+                return self.eh_alias[slot]
             if slot < 0:
                 name = f"local_{-slot:X}"
                 self.locals.setdefault(name, kind if m.size != 1 else "uchar")
@@ -1575,6 +1760,20 @@ class Lifter:
                         if op.size == 8:
                             self.pushes = [p for p in self.pushes if p[0] != slot + 4]
                         return True
+            if self.cdtor and isinstance(val, GlobAddr) and op.base and op.index is None and op.disp == 0 \
+                    and not op.sym and op.size == 4 and isinstance(self.reg_val(op.base), This):
+                # the class's vtable going into the object: the compiler's own doing, not a statement
+                if self.cdtor == "dtor" and (self.sub_calls or self.own_vt):
+                    self.base_vt_inline = True       # at the end: the base's destructor, written in its class
+                    if self.base is None and self.eh_base and "calls" in self.eh_base:
+                        self.base = {"ctor": None, "dtor": int(self.eh_base["calls"], 16), "types": []}
+                else:
+                    self.own_vt = True
+                self.has_vptr = True
+                if self.fields.get(0, {}).get("size") == 4:
+                    self.fields.pop(0)
+                self.globals.pop(val.sym, None)
+                return True
             t = val.t(self)
             kind = t if t in ("float", "double") else self.kind_for(op.size, None)
             if op.size == 1 and (t == "bool" or (isinstance(val, Num) and val.v in (0, 1))):
@@ -1596,6 +1795,43 @@ class Lifter:
             return False
         if mn in ("nop", "int3", "align", "fnop"):
             return True
+        tag = getattr(x, "eh", None)
+        if tag:
+            return self.do_eh(x, tag)
+        if self.eh_state_slot is not None and mn == "mov" and isinstance(ops[0], Mem) and isinstance(ops[1], Imm) \
+                and ops[0].base in ("esp", "ebp") and ops[0].index is None \
+                and self.stack_slot(ops[0]) == self.eh_state_slot:
+            v = ops[1].value
+            if ops[0].size == 1:                 # `mov byte ptr [state], 2`: only the low byte changes
+                v = (self.eh_state & ~0xFF) | (v & 0xFF)
+            self.eh_set_state(s32(v))
+            return True
+        if self.eh_state_slot is not None and mn == "mov" and isinstance(ops[0], Mem) and isinstance(ops[1], Reg) \
+                and ops[0].base in ("esp", "ebp") and ops[0].index is None:
+            slot = self.stack_slot(ops[0])
+            if slot == self.eh_state_slot:
+                v = self.get_reg(ops[1])         # `xor eax, eax; mov [state], eax`: the zero does for both
+                if isinstance(v, Num):
+                    self.eh_set_state(v.v)
+                    return True
+            elif slot is not None and slot in self.eh_new_slots:
+                v = self.get_reg(ops[1])
+                d = v.d if isinstance(v, Temp) else None
+                if d is None and isinstance(v, Var) and isinstance(self.var_val.get(v.name[2:]), Temp):
+                    d = self.var_val[v.name[2:]].d
+                if d is None and isinstance(v, Var) and self.stmts and isinstance(self.stmts[-1], SAssign) \
+                        and self.stmts[-1].lhs is not None and isinstance(self.stmts[-1].lhs, Var) \
+                        and self.stmts[-1].lhs.name == v.name and isinstance(self.stmts[-1].rhs, Temp):
+                    d = self.stmts[-1].rhs.d
+                if d is not None and isinstance(d.value, Call):
+                    d.eh_new = True                  # memory from operator new, kept for the clean-up code
+                    return True
+            elif slot is not None and slot == self.eh_ptr_slot and self.cdtor:
+                v = self.get_reg(ops[1])
+                if isinstance(v, This):          # `this`, kept where the clean-up code looks for it
+                    self.eh_alias[slot] = v
+                    return True
+                self.cdtor = None                # something else lives there: not a constructor after all
         if mn == "lea" and isinstance(ops[0], Reg) and isinstance(ops[1], Mem) and ops[1].base == ops[0].parent \
                 and ops[1].index is None and ops[1].disp == 0:
             return True                                      # lea esp,[esp] / lea ecx,[ecx]: padding
@@ -1799,6 +2035,248 @@ class Lifter:
             return True
         return False
 
+    def do_eh(self, x: Insn, tag: str) -> bool:
+        """The exception frame's own instructions: three pushes that are the frame, the rest nothing."""
+        if tag in ("state", "handler", "prev"):
+            self.depth += 4
+            self.local_size += 4
+            if tag == "state":
+                self.eh_state_slot = -self.depth
+                for o in (self.eh or {}).get("objects") or []:
+                    # `at` counts from where ebp would be: the state is at ebp-4
+                    if o.get("kind") == "local" and "member" not in o and "calls" in o and "at" in o:
+                        slot = self.eh_state_slot + 4 + int(o["at"], 16)
+                        if slot < 0:
+                            self.eh_local[f"local_{-slot:X}"] = dict(o, built=False, slot=slot)
+                        elif slot >= 4 and slot % 4 == 0:
+                            # in an argument's place: a class passed by value (the callee destroys it), or a
+                            # local the compiler put where a parameter it no longer needs was
+                            self.eh_local[f"a{slot // 4}"] = dict(o, built=False, slot=slot)
+                    if o.get("kind") == "delete" and "at" in o:
+                        self.eh_new_slots.add(self.eh_state_slot + 4 + int(o["at"], 16))
+                    if self.cdtor and o.get("kind") == "pointer":
+                        self.eh_ptr_slot = self.eh_state_slot + 4 + int(o["at"], 16)
+                        if "member" in o:
+                            self.eh_members[int(o["member"])] = dict(o, built=False)
+                        else:
+                            self.eh_base = dict(o)
+        elif tag == "restore_load":
+            self.set_reg(x.ops[0].parent, Unknown(x.ops[0].parent))
+        return True
+
+    def eh_set_state(self, new: int) -> None:
+        """The frame's state changes. A local object that comes to life here without a constructor call on
+        it has an inline constructor: the call just made is that constructor's body, and its destructor,
+        whose own copy in the game only jumps on, is a call of that function (a scope guard:
+        `Guard g(5);` for `Push(5); ... Pop();`)."""
+        self.eh_state = new
+        if self.cdtor == "ctor" and getattr(self, "base_stores", False) and self.base is not None \
+                and "stores" not in self.base:
+            # plain stores between the base constructor's call and the moment the base counts as built are
+            # the base constructor's own: an inline constructor that calls on and then sets its members
+            self.flush()
+            k = next((i for i, st in enumerate(self.stmts) if isinstance(st, SInit) and st.off is None), None)
+            tail = self.stmts[k + 1:] if k is not None else []
+            if tail and all(isinstance(st, SAssign) and st.op == "=" and type(st.lhs) is Field for st in tail):
+                self.base["stores"] = [(st.lhs, st.rhs) for st in tail]
+                del self.stmts[k + 1:]
+                self.stmts[k].args = list(self.stmts[k].args) + [rhs for _l, rhs in self.base["stores"]]
+            else:
+                self.base["stores"] = []
+        for name, o in self.eh_local.items():
+            if o["built"] or o.get("state") != new or o["slot"] >= 0 or name in self.local_addr:
+                continue
+            code = game_bytes(getattr(self, "game", ""), int(o["calls"], 16), 5)
+            if not code or code[0] != 0xE9:
+                continue
+            tail = (int(o["calls"], 16) + 5 + struct.unpack_from("<i", code, 1)[0]) & 0xFFFFFFFF
+            last = next((st for st in reversed(self.stmts) if not isinstance(st, SComment)), None)
+            if not (isinstance(last, SDef) and isinstance(last.value, Call) and last.value.callee.kind == "func"
+                    and last.value.obj is None):
+                continue
+            self.flush()
+            self.stmts.remove(last)
+            call = last.value
+            o["built"] = True
+            o["tail"] = f"sub_{tail:08X}"
+            dtor = int(o["calls"], 16)
+            cls = f"Class_{dtor:08X}"
+            t = self.eh_types.setdefault(cls, {"ns": [], "named": False, "dtor": dtor, "ctors": {}, "size": 0, "aka": ""})
+            t["guard"] = (call.callee.name, o["tail"])
+            t["ctors"].setdefault(len(call.args), (None, ["double" if a.t(self) in ("float", "double") else "int"
+                                                           for a in call.args]))
+            self.callee(o["tail"], "func").note_args([])
+            o["type"] = cls
+            o["var"] = name
+            self.stmts.append(SCtor(o, name, call.args))
+            if self.reg.get("eax") is not None and isinstance(self.reg["eax"], Temp) and self.reg["eax"].d is last:
+                self.reg["eax"] = None
+
+    def eh_guard_end(self, x: Insn) -> bool:
+        """Whether this call is the inline destructor of a scope guard: the function its destructor jumps to,
+        called once the frame's state has left the guard's."""
+        for name, o in self.eh_local.items():
+            if o.get("tail") and x.ext == o["tail"] and self.eh_state < o["state"] and not o.get("ended"):
+                self.stmts.append(SScopeEnd(o, name))
+                self._after_hidden_call()
+                return True
+        return False
+
+    def eh_local_name(self, obj: E) -> str:
+        """The key in eh_local of the object whose address obj is ("" when it is none of them)."""
+        if isinstance(obj, AddrOf) and isinstance(obj.e, Local) and obj.e.name in self.eh_local:
+            return obj.e.name
+        if isinstance(obj, AddrOf) and isinstance(obj.e, Arg) and f"a{obj.e.i}" in self.eh_local:
+            return f"a{obj.e.i}"
+        return ""
+
+    def eh_by_value(self, o: dict, n: int) -> None:
+        if o.get("built"):
+            return
+        o["built"] = True
+        o["by_value"] = True
+        dtor = int(o["calls"], 16)
+        _ns, cls, _named, aka = eh_class(getattr(self, "game", ""), None, dtor)
+        self.eh_types.setdefault(cls, {"ns": [], "named": False, "dtor": dtor, "ctors": {}, "size": 0, "aka": aka})
+        self.eh_types[cls]["by_value"] = True
+        o["type"] = cls
+        self.eh_args[n] = o
+        self.arg_types[n] = "obj:" + cls
+
+    def eh_local_call(self, x: Insn, obj: E, args: List[E]) -> Optional[bool]:
+        """A call on a local object the exception frame knows. Its first is its constructor
+        (`ScopedHeap local_10(6);`) and a call to its destructor is the end of its scope: neither is a call in
+        the source. None: an ordinary method call."""
+        name = self.eh_local_name(obj)
+        o = self.eh_local[name]
+        m = re.fullmatch(r"sub_([0-9A-Fa-f]{8})", x.ext or "")
+        to = int(m.group(1), 16) if m else None
+        dtor = int(o["calls"], 16)
+        if o["built"] and to != dtor:
+            return None
+        self.flush()
+        if not o["built"] and isinstance(obj.e, Arg) and (to == dtor or self.eh_state >= o["state"]):
+            # alive before any constructor ran here: the caller built it. A class passed by value.
+            self.eh_by_value(o, obj.e.i)
+            if to != dtor:
+                return None
+            self.stmts.append(SScopeEnd(o, name))
+            self._after_hidden_call()
+            return True
+        if not o["built"]:
+            if to == dtor or to is None:
+                return None
+            o["built"] = True
+            ns, cls, named, aka = eh_class(getattr(self, "game", ""), to, dtor)
+            t = self.eh_types.setdefault(cls, {"ns": ns, "named": named, "dtor": dtor, "ctors": {}, "size": 0,
+                                               "aka": aka})
+            t["ctors"].setdefault(len(args), (to, ["double" if a.t(self) in ("float", "double") else "int" for a in args]))
+            o["type"] = cls
+            o["var"] = name if name.startswith("local_") else f"local_{name}"
+            self.stmts.append(SCtor(o, o["var"], args))
+        else:
+            self.stmts.append(SScopeEnd(o, name))
+        self.calls_made += 1
+        self.last_call = None
+        self.ecx_set = False
+        for r in ("eax", "ecx", "edx"):
+            if r not in self.vars:
+                self.reg[r] = None
+            else:
+                self.var_val[r] = None
+        return True
+
+    def _after_hidden_call(self) -> None:
+        self.calls_made += 1
+        self.last_call = None
+        self.ecx_set = False
+        for r in ("eax", "ecx", "edx"):
+            if r not in self.vars:
+                self.reg[r] = None
+            else:
+                self.var_val[r] = None
+
+    def _member_class(self, off: int, dtor: int, ctor: Optional[int], args: List[E]) -> str:
+        _ns, cls, _named, aka = eh_class(getattr(self, "game", ""), ctor, dtor)
+        t = self.eh_types.setdefault(cls, {"ns": [], "named": False, "dtor": dtor, "ctors": {}, "size": 0, "aka": aka})
+        if ctor is not None:
+            t["ctors"].setdefault(len(args), (ctor, ["double" if a.t(self) in ("float", "double") else "int" for a in args]))
+        self.fields[off] = {"size": 1, "kind": "obj:" + cls}
+        return cls
+
+    def cdtor_call(self, x: Insn, obj: E, args: List[E]) -> bool:
+        """In a constructor or destructor with an exception frame: the calls that build or destroy the base
+        class and the members with destructors are the compiler's, made from the class's declaration."""
+        m = re.fullmatch(r"sub_([0-9A-Fa-f]{8})", x.ext or "")
+        if not m:
+            return False
+        to = int(m.group(1), 16)
+        ends = {int(o["calls"], 16) for o in list(self.eh_members.values()) + ([self.eh_base] if self.eh_base else [])
+                if "calls" in o}
+        if self.cdtor == "ctor":
+            if isinstance(obj, This) and self.base is None and not self.own_vt and not self.sub_calls \
+                    and not self.stmts_real():
+                # the first thing a constructor does: its base class's constructor
+                self.flush()
+                bd = int(self.eh_base["calls"], 16) if self.eh_base and "calls" in self.eh_base else None
+                self.base = {"ctor": to, "dtor": bd,
+                             "types": ["double" if a.t(self) in ("float", "double") else "int" for a in args]}
+                self.stmts.append(SInit(None, args))
+                self.sub_calls += 1
+                self._after_hidden_call()
+                return True
+            if getattr(self, "ctor_inits", False) and isinstance(obj, FieldAddr) and obj.off not in self.eh_members \
+                    and obj.off not in self.ctor_members and not self.body_started():
+                # read as a member's constructor (the member has no destructor the frame knows of): an entry
+                # of the initializer list, so the plain stores before it are entries too
+                self.flush()
+                cls = f"Class_{to:08X}"
+                t = self.eh_types.setdefault(cls, {"ns": [], "named": True, "dtor": None, "ctors": {}, "size": 0, "aka": ""})
+                t["ctors"].setdefault(len(args), (to, ["double" if a.t(self) in ("float", "double") else "int" for a in args]))
+                self.fields[obj.off] = {"size": 1, "kind": "obj:" + cls}
+                self.ctor_members.add(obj.off)
+                self.stmts.append(SInit(obj.off, args))
+                self._after_hidden_call()
+                return True
+            if isinstance(obj, FieldAddr) and obj.off in self.eh_members and not self.eh_members[obj.off]["built"]:
+                o = self.eh_members[obj.off]
+                if to == int(o["calls"], 16):
+                    return False
+                self.flush()
+                o["built"] = True
+                self._member_class(obj.off, int(o["calls"], 16), to, args)
+                self.stmts.append(SInit(obj.off, args))
+                self.sub_calls += 1
+                self._after_hidden_call()
+                return True
+            return False
+        if args:
+            return False
+        if isinstance(obj, FieldAddr) and (to in ends or not self.own_vt) and obj.off > 0:
+            self.flush()
+            self._member_class(obj.off, to, None, [])
+            self.sub_calls += 1
+            self._after_hidden_call()
+            return True
+        if isinstance(obj, This) and self.eh_base and to == int(self.eh_base.get("calls", "0"), 16):
+            self.flush()
+            self.base = {"ctor": None, "dtor": to, "types": []}
+            self.sub_calls += 1
+            self._after_hidden_call()
+            return True
+        return False
+
+    def body_started(self) -> bool:
+        """Whether something that cannot be an initializer has been written: not a construction, not a plain
+        member store."""
+        return any(not isinstance(st, (SInit, SComment)) and not (isinstance(st, SAssign) and st.op == "=" and type(st.lhs) is Field)
+                   and not (isinstance(st, SDef) and not isinstance(st.value, Call)) for st in self.stmts)
+
+    def stmts_real(self) -> bool:
+        """Whether anything but an initializer has been written so far."""
+        return any(not isinstance(st, (SInit, SComment)) and not (isinstance(st, SDef) and not isinstance(st.value, Call))
+                   for st in self.stmts)
+
     def do_push(self, x: Insn) -> bool:
         op = x.ops[0]
         # Saving a callee-saved register it has not touched yet is the prologue, not an argument.
@@ -1807,9 +2285,10 @@ class Lifter:
             self.saved.add(op.parent)
             self.depth += 4
             return True
-        if isinstance(op, Reg) and op.parent == "ecx" and self.i == 0:
+        if isinstance(op, Reg) and op.parent == "ecx" and self.i in (0, self.eh_first):
             self.depth += 4                                  # push ecx first thing: room for a 4-byte local
-            self.locals.setdefault(f"local_{self.depth:X}", "int")
+            if -self.depth != self.eh_ptr_slot and -self.depth not in self.eh_new_slots:
+                self.locals.setdefault(f"local_{self.depth:X}", "int")
             return True
         if isinstance(op, Imm) and not op.sym:
             v: E = Num(s32(op.value))
@@ -2227,8 +2706,25 @@ class Lifter:
                 and x.ext and not self.ecx_explicit):
             method_obj = This()         # ecx still holds this function's own `this`: a call to another method
         call: Optional[Call] = None
+        eh_owner = None
+        if x.ext and isinstance(op, Imm) and not args and not tail and any(o.get("tail") for o in self.eh_local.values()) \
+                and self.eh_guard_end(x):
+            return True
+        if self.cdtor and method_obj is None and not self.ecx_set and not caller_pops and x.ext \
+                and isinstance(self.reg.get("ecx"), This):
+            method_obj = This()         # ecx is still `this`: the base class's constructor or destructor
+        if self.cdtor and x.ext and isinstance(op, Imm) and not tail and method_obj is not None \
+                and self.cdtor_call(x, method_obj, args):
+            return True
+        if x.ext and isinstance(op, Imm) and method_obj is not None and self.eh_local_name(method_obj) and not tail:
+            done = self.eh_local_call(x, method_obj, args)
+            if done is not None:
+                return done
+            eh_owner = self.eh_local[self.eh_local_name(method_obj)].get("type")
         if x.ext and isinstance(op, Imm):
-            if method_obj is not None:
+            if method_obj is not None and eh_owner:
+                call = Call(self.callee(x.ext, "method", eh_owner), method_obj, args)
+            elif method_obj is not None:
                 # The same function called on two objects means they share a class: reuse its type.
                 known = next((n for n, st in self.structs.items() if x.ext in st["methods"]
                               and n not in ("@self", "Object") and not n.startswith("Object")), None)
@@ -2599,6 +3095,62 @@ def structure(stmts: List[S]) -> List[S]:
     return stmts
 
 
+def eh_object(lf, name: str) -> Optional[dict]:
+    """The exception frame's object a local is, once its constructor has been seen."""
+    o = lf.eh_local.get(name)
+    return o if o and o.get("built") else None
+
+
+def eh_sizes(lf) -> None:
+    """The size of each class of a local object: the room from it up to the next local or the frame."""
+    if lf.eh_state_slot is None:
+        return
+    used = sorted({-int(n[6:], 16) for n in lf.locals if re.fullmatch(r"local_[0-9A-F]+", n)}
+                  | {o["slot"] for o in lf.eh_local.values()} | {lf.eh_state_slot - 8})
+    for name, o in lf.eh_local.items():
+        if not o.get("built") or o.get("by_value"):
+            continue
+        if o["slot"] > 0:
+            lf.eh_types[o["type"]]["size"] = max(lf.eh_types[o["type"]]["size"], 4)
+            continue
+        above = [u for u in used if u > o["slot"]]
+        room = (min(above) if above else 0) - o["slot"]
+        t = lf.eh_types[o["type"]]
+        t["size"] = max(t["size"], room)
+
+
+def eh_class_decl(lf, cls: str, t: dict) -> List[str]:
+    st = lf.structs.get(cls) or {"methods": {}, "virtuals": {}}
+    lines = [f"class {cls}", "{", "public:"]
+    if t.get("aka"):
+        lines.insert(0, f"// {t['aka']}, written under the name that carries its destructor's address")
+    for n in sorted(t["ctors"]):
+        to, types = t["ctors"][n]
+        if t.get("guard"):
+            params = ", ".join(f"{ctype(x)} a{k + 1}" for k, x in enumerate(types))
+            lines.append(f"    {cls}({params}) {{ {t['guard'][0]}({', '.join(f'a{k + 1}' for k in range(len(types)))}); }}")
+        elif t["named"]:
+            lines.append(f"    {cls}({', '.join(ctype(x) for x in types)});")
+        else:
+            params = ", ".join(f"{ctype(x)} a{k + 1}" for k, x in enumerate(types))
+            lines.append(f"    {cls}({params}) {{ sub_{to:08X}({', '.join(f'a{k + 1}' for k in range(len(types)))}); }}")
+            lines.append(f"    void sub_{to:08X}({', '.join(ctype(x) for x in types)});")
+    if t.get("guard"):
+        lines.append(f"    ~{cls}() {{ {t['guard'][1]}(); }}")
+    elif t.get("dtor") is not None:
+        lines.append(f"    ~{cls}();")
+    for mname in sorted(st["methods"]):
+        lines += st["methods"][mname].decls()
+    if t.get("by_value"):
+        lines.append("    int m_Field00; // +0x00")
+    else:
+        lines.append(f"    char m_pad00[0x{max(1, t['size']):X}];")
+    lines.append("};")
+    if t["ns"]:
+        lines = [" ".join(f"namespace {p} {{" for p in t["ns"])] + lines + [" ".join("}" for _ in t["ns"])]
+    return lines
+
+
 def local_groups(lf) -> Dict[str, Tuple[str, int]]:
     """{local: (array element text, count)}: a local whose address is taken, with the locals right above it
     (whose addresses are not) read or written one by one, is one object in the source: a vector the callee
@@ -2607,7 +3159,7 @@ def local_groups(lf) -> Dict[str, Tuple[str, int]]:
     slots = {int(n[6:], 16): n for n in lf.locals if re.fullmatch(r"local_[0-9A-F]+", n)}
     out: Dict[str, Tuple[str, int]] = {}
     for n in sorted(lf.local_addr):
-        if n not in lf.locals or not re.fullmatch(r"local_[0-9A-F]+", n):
+        if n not in lf.locals or not re.fullmatch(r"local_[0-9A-F]+", n) or eh_object(lf, n):
             continue
         off = int(n[6:], 16)
         members = [n]
@@ -2632,7 +3184,7 @@ def local_arrays(lf) -> Dict[str, int]:
     slots = sorted(int(n[6:], 16) for n in lf.locals if re.fullmatch(r"local_[0-9A-F]+", n))
     out: Dict[str, int] = {}
     for n in lf.local_addr - lf.local_direct:
-        if not re.fullmatch(r"local_[0-9A-F]+", n):
+        if not re.fullmatch(r"local_[0-9A-F]+", n) or eh_object(lf, n):
             continue
         off = int(n[6:], 16)                  # the local sits at -off
         above = [o for o in slots if o < off]
@@ -2716,6 +3268,19 @@ def callee_pops(game: str, ext: Optional[str]) -> Optional[int]:
         out = None
     _POPS[(game, va)] = out
     return out
+
+
+def game_bytes(game: str, va: int, n: int) -> Optional[bytes]:
+    """n bytes of the game's own file at va; None when the file is not here."""
+    if game not in _GAME_FILES:
+        return None
+    try:
+        if game not in _IMAGES:
+            callee_pops(game, f"sub_{va:08X}")        # opens the file
+        img = _IMAGES.get(game)
+        return img.read(va, n) if img is not None else None
+    except Exception:
+        return None
 
 
 def _thunk_target(code: bytes, va: int) -> Optional[int]:
@@ -3043,6 +3608,17 @@ def synthesize_variants(symbol: str, va_label: str, target: bytes, disasm: Seque
             continue
         if code not in out:
             out.append(code)
+    if out and re.search(r"^Class_\w+::Class_\w+\(|^\w+::\w+\(.*\)\n(?:    : .*\n)?\{", out[0], re.M) \
+            and "exception frame" in out[0]:
+        k = 1
+        for inits, stores in ((True, False), (False, True), (True, True)):
+            try:                            # a constructor: the first calls on members as their constructors;
+                code = synthesize(symbol, va_label, target, disasm, relocs, ctor_inits=inits, base_stores=stores)
+                if code not in out:         # stores right after the base's constructor as that constructor's
+                    out.insert(k, code)
+                    k += 1
+            except Exception:
+                pass
     if out and "    switch (" in out[0]:
         try:                                # the switch with its cases as gotos, as before
             code = synthesize(symbol, va_label, target, disasm, relocs, switch_goto=True)
@@ -3163,7 +3739,8 @@ def member_order(cpp: str) -> str:
 
 
 def synthesize(symbol: str, va_label: str, target: bytes, disasm: Sequence[str], relocs=None,
-               flip_value: bool = False, pass_this: bool = False, switch_goto: bool = False) -> str:
+               flip_value: bool = False, pass_this: bool = False, switch_goto: bool = False,
+               ctor_inits: bool = False, base_stores: bool = False) -> str:
     m = re.search(r"0x([0-9A-Fa-f]+)", va_label or "")
     va = int(m.group(1), 16) if m else None
     thunk = adjustor_thunk(target, va)
@@ -3176,7 +3753,10 @@ def synthesize(symbol: str, va_label: str, target: bytes, disasm: Sequence[str],
     lf.flip_value = flip_value
     lf.pass_this = pass_this
     lf.switch_goto = switch_goto
+    lf.ctor_inits = ctor_inits
+    lf.base_stores = base_stores
     lf.game = (va_label or "").split(" 0x")[0].strip().lower() if " 0x" in (va_label or "") else ""
+    lf.eh = eh_frame_for(lf.game, va)
     lf.has_vptr = lf.own_slot is not None
     lf.byte_ret = any(x.mn == "mov" and x.ops and isinstance(x.ops[0], Reg) and x.ops[0].name == "al" for x in insns)
     lf.ret_width = result_width(insns)
@@ -3334,17 +3914,34 @@ def render(lf: Lifter, symbol: str, va_label: str, n: int) -> str:
     lf.local_groups = local_groups(lf)
     lf.local_alias = {m: txt for m, (txt, _n) in lf.local_groups.items()}
     rt, _fl = Renderer(lf).ret_type()
+    if lf.cdtor:
+        rt = "void"
     stmts = structure(stmts)
     if not getattr(lf, "switch_goto", False):
         stmts = switch_bodies(stmts)
     stmts = merge_store_returns(stmts, lf)
+    if lf.eh_new_slots:
+        stmts = eh_new_fold(lf, stmts)
+        if rt == "int" and any(isinstance(st, SRet) and isinstance(st.val, NewExpr) for st in stmts):
+            rt = "ptr:void"
+    inits: List[S] = []
+    if lf.cdtor == "ctor":
+        stmts, inits = cdtor_inits(stmts)
     # Fields: lay out the class (offsets are what matter; types are guesses).
+    if lf.cdtor == "dtor" and lf.base is not None and not any(off < 4 for off in lf.fields):
+        lf.has_vptr = True                    # its base is written with a virtual function
     has_vptr = is_method and (lf.has_vptr or bool(lf.struct("@self")["virtuals"]))
     pos = 4 if has_vptr else 0
     layout: Dict[int, str] = {}
     decls: List[str] = []
+    base_offs = {l.off for l, _r in ((lf.base or {}).get("stores") or [])}
+    if base_offs:
+        pos = max(pos, (max(l.off + l.size for l, _r in lf.base["stores"]) + 3) & ~3)
     if is_method:
         for off in sorted(lf.fields):
+            if off in base_offs:
+                layout[off] = lf.fields[off]["kind"]
+                continue                      # the base class's member
             f = lf.fields[off]
             size = f["size"] if not f["kind"].startswith("obj:") else 1
             align = 1 if f["kind"].startswith("obj:") else min(size, 4)
@@ -3378,8 +3975,15 @@ def render(lf: Lifter, symbol: str, va_label: str, n: int) -> str:
     out.append("")
 
     # helper structs (objects this function calls methods on)
-    for name in sorted(k for k in lf.structs if k != "@self"):
-        out += struct_decl(lf, name, lf.structs[name]) + [""]
+    eh_sizes(lf)
+    for name in sorted(k for k in lf.structs if k != "@self" and k not in lf.eh_types):
+        st = lf.structs[name]
+        if not st["methods"] and not st["virtuals"] and lf.eh_news \
+                and not re.search(rf"\b{re.escape(name)}\b", "\n".join(body + decls)):
+            continue                              # nothing left that uses it (its one call became a `new`)
+        out += struct_decl(lf, name, st) + [""]
+    for name in sorted(n for n in lf.eh_types if not lf.eh_types[n].get("guard")):
+        out += eh_class_decl(lf, name, lf.eh_types[name]) + [""]
     # extern "C" globals and functions
     ext: List[str] = []
     for sym in sorted(lf.globals):
@@ -3394,10 +3998,19 @@ def render(lf: Lifter, symbol: str, va_label: str, n: int) -> str:
             ext.append(f'extern "C" char {sym}[];')
     for name in sorted(lf.funcs):
         c = lf.funcs[name]
+        if name == "sub_0043CE00" and getattr(c, "new_only", False) and f"{name}(" not in "\n".join(body):
+            continue                          # the global operator new, only ever reached through `new`
         kw = "__stdcall" if c.conv == "stdcall" else "__cdecl"
-        ext.append(f'extern "C" {ctype(c.ret)} {kw} {name}({c.params()});')
+        # extern "C" says "cannot throw" to this compiler: with only such calls it leaves the exception frame
+        # out. A function with a frame calls C++ functions (the name still carries the address).
+        lang = "" if lf.eh_first is not None else 'extern "C" '
+        ext.append(f'{lang}{ctype(c.ret)} {kw} {name}({c.params()});')
     if ext:
         out += ext + [""]
+    for name in sorted(n for n in lf.eh_types if lf.eh_types[n].get("guard")):
+        out += eh_class_decl(lf, name, lf.eh_types[name]) + [""]     # its inline bodies call the functions above
+    for name in sorted(lf.eh_news):
+        out += eh_new_decl(name, lf.eh_news[name]) + [""]
 
     sig_ret = ctype(rt)
     if not is_method:
@@ -3412,6 +4025,16 @@ def render(lf: Lifter, symbol: str, va_label: str, n: int) -> str:
     members: List[str] = []
     virt = dict(own["virtuals"])
     own_decl = f"{sig_ret} {names['meth']}({', '.join(ctype(lf.arg_types.get(k, 'int')) + f' a{k}' for k in range(1, argc + 1))})"
+    written_dtor = lf.cdtor == "dtor" and (lf.own_vt or lf.base is None or bool(body))
+    base_cls = ""
+    if lf.cdtor:
+        plist = ', '.join(ctype(lf.arg_types.get(k, 'int')) + f' a{k}' for k in range(1, argc + 1))
+        own_decl = f"{cls}({plist})" if lf.cdtor == "ctor" else (f"~{cls}()" if written_dtor else f"{cls}()")
+        if lf.base is not None:
+            base_cls = f"Class_{lf.base['dtor'] if lf.base['dtor'] is not None else lf.base['ctor']:08X}"
+            out += cdtor_base_decl(lf, base_cls, written_dtor) + [""]
+        elif lf.has_vptr and not virt and lf.own_slot is None:
+            members.append("    virtual void vfunc_00();")
     if lf.own_slot is not None:
         virt[lf.own_slot] = "@own"
     if virt:
@@ -3432,6 +4055,21 @@ def render(lf: Lifter, symbol: str, va_label: str, n: int) -> str:
     cbody = [f"class {cls}", "{", "public:"] + members + decls + ["};"]
     defn = [f"{sig_ret} {lf.cls_ref if tmpl else cls}::{names['meth']}({params})", "{"] + body + ["}"]
     ns = names["ns"]
+    if lf.cdtor:
+        if base_cls:
+            cbody[0] += f" : public {base_cls}"
+        if lf.cdtor == "ctor":
+            ilist = cdtor_init_list(lf, inits, base_cls)
+            defn = [f"{cls}::{cls}({params})"] + ([f"    : {', '.join(ilist)}"] if ilist else []) + ["{"] + body + ["}"]
+        elif written_dtor:
+            defn = [f"{cls}::~{cls}()", "{"] + body + ["}"]
+        else:
+            # the class declares no destructor: the compiler writes the one at this address itself (it does not
+            # store the vtable). This constructor is only here to make the compiler write it out.
+            defn = ["// The class declares no destructor, so the compiler writes the one here itself. This constructor",
+                    "// is not the game's: it only makes the compiler write that destructor out.",
+                    f"{cls}::{cls}()", "{", "}"]
+            out.insert(0, "// verify: python portal/verify.py x --match '??1" + "@".join([cls] + list(reversed(ns))) + "@@'")
     if tmpl:
         fwd = []
         tparams = []
@@ -3467,6 +4105,182 @@ def render(lf: Lifter, symbol: str, va_label: str, n: int) -> str:
     return "\n".join(out) + "\n"
 
 
+def _tests(cond: E, d: SDef) -> bool:
+    if isinstance(cond, Temp):
+        return cond.d is d
+    return isinstance(cond, Cmp) and cond.op == "!=" and isinstance(cond.a, Temp) and cond.a.d is d \
+        and isinstance(cond.b, Num) and cond.b.v == 0
+
+
+def eh_new_fold(lf, stmts: List[S]) -> List[S]:
+    """`p = Alloc(n); if (p) x = p->Ctor(args); else x = 0;` with the memory kept for the exception frame's
+    clean-up code is the game's `x = new T(args)`: one expression, whose class says how it allocates."""
+    out: List[S] = []
+    i = 0
+    while i < len(stmts):
+        st = stmts[i]
+        if isinstance(st, SBlock):
+            st.body = eh_new_fold(lf, st.body)
+            if st.other:
+                st.other = eh_new_fold(lf, st.other)
+        got = None
+        if isinstance(st, SDef) and getattr(st, "eh_new", False) and i + 1 < len(stmts):
+            k = i + 1
+            while k < len(stmts) and isinstance(stmts[k], SAssign) and isinstance(stmts[k].lhs, Var) \
+                    and isinstance(stmts[k].rhs, Temp) and stmts[k].rhs.d is st:
+                k += 1                       # r_eax = t1: the register copy of the allocation
+            if k < len(stmts):
+                got = _new_at(lf, st, stmts, k)
+        if got:
+            new_stmts, upto = got
+            out += new_stmts
+            i = upto
+            continue
+        out.append(st)
+        i += 1
+    return out
+
+
+def _new_at(lf, d: SDef, stmts: List[S], k: int):
+    blk = stmts[k]
+    alloc = d.value
+    if not (isinstance(blk, SBlock) and blk.kind in ("if", "ifelse") and isinstance(alloc, Call)
+            and alloc.callee.kind == "func" and alloc.args and isinstance(alloc.args[0], Num)):
+        return None
+    cond = blk.cond
+    if isinstance(cond, Var):                # if (r_eax): the copy
+        prev = stmts[k - 1]
+        if not (isinstance(prev, SAssign) and isinstance(prev.lhs, Var) and prev.lhs.name == cond.name):
+            return None
+    elif not _tests(cond, d):
+        return None
+
+    def is_obj(e):
+        return (isinstance(e, Temp) and e.d is d) or (isinstance(cond, Var) and isinstance(e, Var) and e.name == cond.name)
+    c = next((x for x in blk.body if isinstance(x, SDef) and isinstance(x.value, Call) and x.value.callee.kind == "method"
+              and x.value.obj is not None and is_obj(x.value.obj)), None)
+    if c is None:
+        return None
+    m = re.fullmatch(r"sub_([0-9A-Fa-f]{8})", c.value.callee.name)
+    if not m or not blk.body or blk.body[0] is not c:
+        return None
+    cls = f"Class_{m.group(1).upper()}"
+    rest = blk.body[1:]
+    other = [x for x in (blk.other or [])]
+    expr = NewExpr(cls, c.value, [])
+
+    def zero(x, lhs=None):
+        return isinstance(x, SAssign) and x.op == "=" and isinstance(x.rhs, Num) and x.rhs.v == 0 \
+            and (lhs is None or _same(lf, x.lhs, lhs))
+    res: Optional[List[S]] = None
+    upto = k + 1
+    if not rest and blk.kind == "if" and not c.uses:
+        nd = SDef(c.name, expr)
+        res = [nd]
+    elif len(rest) == 1 and isinstance(rest[0], SAssign) and rest[0].op == "=" and isinstance(rest[0].rhs, Temp) \
+            and rest[0].rhs.d is c and blk.kind == "ifelse" and len(other) == 1 and zero(other[0], rest[0].lhs):
+        res = [SAssign(rest[0].lhs, expr)]
+    elif len(rest) == 1 and isinstance(rest[0], SRet) and isinstance(rest[0].val, Temp) and rest[0].val.d is c:
+        nxt = other[0] if blk.kind == "ifelse" and len(other) == 1 else (stmts[k + 1] if blk.kind == "if" and k + 1 < len(stmts) else None)
+        if isinstance(nxt, SRet) and isinstance(nxt.val, Num) and nxt.val.v == 0:
+            res = [SRet(expr, None)]
+            upto = k + 1 if blk.kind == "ifelse" else k + 2
+    if res is None:
+        return None
+    types = list(c.value.callee.arg_types or [])
+    if len(alloc.args) != 1:
+        return None
+    lf.eh_news.setdefault(cls, {"ctor": int(m.group(1), 16), "types": types, "alloc": alloc.callee.name,
+                                "size": alloc.args[0].v})
+    own = lf.structs.get(c.value.callee.owner or "")
+    if own:
+        own["methods"].pop(c.value.callee.name, None)    # the constructor is the class's now, not a method
+    alloc.callee.used = True
+    alloc.callee.new_only = True         # written `new`: no call by name is left (unless another one is)
+    return res, upto
+
+
+def eh_new_decl(cls: str, n: dict) -> List[str]:
+    """The class a new-expression makes, named for its constructor's address. The game's own operator new
+    (0x0043CE00) and operator delete are the global ones, which need no declaration; another allocator is
+    the class's own operator new, written inline so that the call carries the allocator's address."""
+    lines = [f"class {cls}", "{", "public:", f"    {cls}({', '.join(ctype(t) for t in n['types'])});"]
+    if n["alloc"] != "sub_0043CE00":
+        lines.append(f"    static void* operator new(unsigned int n) {{ return (void*){n['alloc']}(n); }}")
+    lines += [f"    char m_pad00[0x{max(1, n['size']):X}];", "};"]
+    return lines
+
+
+def cdtor_inits(stmts: List[S]) -> Tuple[List[S], List[S]]:
+    """(the body, the initializers) of a constructor: everything up to the last base or member constructed
+    belongs to the initializer list, when it is all constructions and plain member stores (`m_x(0)`)."""
+    last = max((k for k, st in enumerate(stmts) if isinstance(st, SInit)), default=-1)
+    inits: List[S] = []
+    keep: List[S] = []
+    for st in stmts[:last + 1]:
+        if isinstance(st, SInit) or (isinstance(st, SAssign) and st.op == "=" and type(st.lhs) is Field):
+            inits.append(st)
+        elif isinstance(st, SDef) and (st.inline or (not st.uses and not isinstance(st.value, Call))):
+            keep.append(st)
+        else:
+            return stmts, []
+    return keep + stmts[last + 1:], inits
+
+
+def cdtor_init_list(lf, inits: List[S], base_cls: str) -> List[str]:
+    out: List[Tuple[int, str]] = []
+    for st in inits:
+        if isinstance(st, SInit):
+            if not st.args:
+                continue                         # its default constructor: nothing to write
+            ts = ((lf.base or {}).get("types", []) + [l.t(lf) for l, _r in (lf.base or {}).get("stores") or []]) \
+                if st.off is None else []
+            args = ", ".join(conv(lf, a, ts[i] if i < len(ts) else "int") for i, a in enumerate(st.args))
+            out.append((-1, f"{base_cls}({args})") if st.off is None else (st.off, f"m_Field{st.off:02X}({args})"))
+        else:
+            lt = st.lhs.t(lf)
+            rhs = ("true" if st.rhs.v else "false") if lt == "bool" and isinstance(st.rhs, Num) else conv(lf, st.rhs, lt)
+            out.append((st.lhs.off, f"{st.lhs.r(lf)}({rhs})"))
+    return [t for _o, t in sorted(out, key=lambda x: x[0])]
+
+
+def cdtor_base_decl(lf, base_cls: str, written_dtor: bool) -> List[str]:
+    """The base class of a constructor or destructor with an exception frame. Its destructor is known by its
+    address, so the class is named for it; its constructor is then an inline one that calls sub_<address>,
+    and __declspec(novtable) keeps that inline constructor from storing a vtable of its own (the game's
+    base constructor does that itself, inside the call)."""
+    b = lf.base
+    virt = "    virtual void vfunc_00();"
+    if lf.cdtor == "ctor":
+        types = b["types"]
+        if b["dtor"] is None:                # no destructor to name: the class is named for its constructor
+            return [f"class {base_cls}", "{", "public:", f"    {base_cls}({', '.join(ctype(t) for t in types)});"] \
+                + ([virt] if lf.has_vptr else []) + ["};"]
+        stores = b.get("stores") or []
+        params = ", ".join([f"{ctype(t)} a{k + 1}" for k, t in enumerate(types)]
+                           + [f"{ctype(l.t(lf))} b{k + 1}" for k, (l, _r) in enumerate(stores)])
+        sets = "".join(f" m_Field{l.off:02X} = b{k + 1};" for k, (l, _r) in enumerate(stores))
+        fields: List[str] = []
+        pos = 4 if lf.has_vptr else 0
+        for l, _r in sorted(stores, key=lambda x: x[0].off):
+            if l.off < pos:
+                continue
+            if l.off > pos:
+                fields.append(f"    char m_pad{pos:02X}[0x{l.off - pos:X}];")
+            fields.append(f"    {ctype(l.t(lf))} m_Field{l.off:02X}; // +0x{l.off:02X}")
+            pos = l.off + l.size
+        b["end"] = (pos + 3) & ~3 if stores else 0
+        return [f"class {'__declspec(novtable) ' if lf.has_vptr else ''}{base_cls}", "{", "public:",
+                f"    {base_cls}({params}) {{ sub_{b['ctor']:08X}({', '.join(f'a{k + 1}' for k in range(len(types)))});{sets} }}",
+                f"    void sub_{b['ctor']:08X}({', '.join(ctype(t) for t in types)});",
+                f"    ~{base_cls}();"] + ([virt] if lf.has_vptr else []) + fields + ["};"]
+    if lf.base_vt_inline:
+        return [f"class {base_cls}", "{", "public:", f"    virtual ~{base_cls}() {{}}", "};"]
+    if not written_dtor:
+        return [f"class {base_cls}", "{", "public:", f"    virtual ~{base_cls}();", "};"]
+    return [f"class {base_cls}", "{", "public:", f"    ~{base_cls}();"] + ([virt] if lf.has_vptr else []) + ["};"]
+
+
 def struct_decl(lf: Lifter, name: str, st: dict) -> List[str]:
     lines = [f"struct {name}", "{"]
     if st["virtuals"]:
@@ -3494,6 +4308,8 @@ def render_body(lf: Lifter, stmts: List[S], rt: str) -> List[str]:
     arrays = local_arrays(lf)
     groups = getattr(lf, "local_groups", {})
     for name in sorted(lf.locals):
+        if eh_object(lf, name):
+            continue                              # declared where its constructor runs
         if name in groups:
             txt, cnt = groups[name]
             if txt.endswith("[0]"):
@@ -3542,6 +4358,16 @@ def render_body(lf: Lifter, stmts: List[S], rt: str) -> List[str]:
                 if s.op in ("&=", "|=", "^=", "<<=", ">>=") and lt in ("float", "double"):
                     lhs = f"*(int*)&{lhs}"                   # bit operations on a float (fabs and friends)
                 lines.append(f"{ind}{lhs} {s.op} {rhs};")
+            elif isinstance(s, SCtor):
+                t = lf.eh_types[s.obj["type"]]
+                full = "::".join(t["ns"] + [s.obj["type"]])
+                ts = t["ctors"].get(len(s.args), (0, []))[1]
+                args = ", ".join(conv(lf, a, ts[i] if i < len(ts) else "int") for i, a in enumerate(s.args))
+                lines.append(f"{ind}{full} {s.name}({args});" if args else f"{ind}{full} {s.name};")
+            elif isinstance(s, SScopeEnd):
+                pass
+            elif isinstance(s, SInit):
+                lines.append(f"{ind}// TODO: the {'base class' if s.off is None else f'member at +0x{s.off:X}'} is constructed here")
             elif isinstance(s, SIf):
                 lines.append(f"{ind}if ({s.cond.r(lf)}) goto {s.label};")
             elif isinstance(s, SGoto):

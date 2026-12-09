@@ -198,3 +198,15 @@ def test_a_class_named_for_its_destructor_is_checked_against_that_address():
     image, va, code, _ = original(MEMBER, "??1Holder@@", {"??1Class_00603000@@QAE@XZ": 0x00603400})
     r = check(image, va, code, MEMBER, "??1Holder@@")           # the original's member destructor is elsewhere
     assert r["ok"] and r["reloc_unverified"] >= 1               # not tied: unverified, never a false match
+
+
+def test_the_global_allocation_operators_are_tied_through_their_names():
+    """`new T` calls ??2@YAPAXI@Z and a failed constructor's clean-up ??3@YAXPAX@Z: the functions names.json
+    calls OperatorNew and OperatorDelete."""
+    assert MV.GLOBAL_OPERATORS == {"??2@YAPAXI@Z": "OperatorNew", "??3@YAXPAX@Z": "OperatorDelete"}
+
+    class Sym:
+        name, section, value = "??3@YAXPAX@Z", 0, 0
+    names = {"OperatorDelete": 0x0043CE70}
+    assert MV._tied(None, Sym, None, 0x0043CE70, {}, names)[0] == "ok"
+    assert MV._tied(None, Sym, None, 0x0043CE00, {}, names)[0] == "bad"

@@ -500,3 +500,57 @@ def test_the_frame_going_away_is_not_a_shared_cleanup(tmp_path):
             + call(0x1F, OTHER) + bytes.fromhex("83 C4 10 C2 0C 00"))
     cpp = starter(image_with(tmp_path, code), code, "Foo::vfunc_02")
     assert "TODO" not in cpp and "vfunc_03(a1, a2" in cpp, cpp
+
+
+# ---------------------------------------------------------------- C++ exception frames (the PC build)
+
+EH_HEAD = bytes.fromhex("6A FF 68") + struct.pack("<I", OTHER + 0x80) + bytes.fromhex("64 A1 00 00 00 00 50 64 89 25 00 00 00 00")
+EH_TAIL = bytes.fromhex("64 89 0D 00 00 00 00 83 C4 10 C3")
+
+
+def eh_starter(tmp_path, monkeypatch, code: bytes, objects: list, symbol: str = "sub_00011000") -> str:
+    """The starter of a function of the PC game whose exception frame holds these objects."""
+    import starter_synth as SS
+    monkeypatch.setitem(SS._REPORTS, "eh_frames_pc.json", {"functions": {f"0x{FN:08X}": {"states": len(objects), "objects": objects}}})
+    monkeypatch.setitem(SS._REPORTS, "names.json", {"names": {}})
+    monkeypatch.setitem(SS._IMAGES, "pc", None)
+    img = image_with(tmp_path, code)
+    return SS.synthesize(symbol, f"PC 0x{FN:08X}", code, DS.disassemble(code), D.find_relocations(code, FN, img))
+
+
+def test_a_local_with_a_destructor_is_declared_where_its_constructor_runs(tmp_path, monkeypatch):
+    """lea ecx, [local]; push 6; call Ctor ... lea ecx, [local]; call Dtor: `Class_<dtor> local_10(6);`, the
+    frame's pushes and state stores are no statements, and what it calls is not extern "C" (0x004ABBD0)."""
+    code = (EH_HEAD + bytes.fromhex("51 6A 06 8D 4C 24 04") + call(0x1C, OTHER + 0x20)
+            + bytes.fromhex("C7 44 24 0C 00 00 00 00") + call(0x29, OTHER)
+            + bytes.fromhex("8D 0C 24 C7 44 24 0C FF FF FF FF") + call(0x39, OTHER + 0x40) + bytes.fromhex("8B 4C 24 04") + EH_TAIL)
+    cpp = eh_starter(tmp_path, monkeypatch, code, [{"kind": "local", "at": "-0x10", "state": 0, "back_to": -1,
+                                                    "calls": f"0x{OTHER + 0x40:08X}"}])
+    assert "TODO" not in cpp and "fs:" not in cpp, cpp
+    assert "Class_00011140 local_10(6);" in cpp and "Class_00011140(int a1) { sub_00011120(a1); }" in cpp, cpp
+    assert "~Class_00011140();" in cpp and "void __cdecl sub_00011100(void);" in cpp and 'extern "C" void' not in cpp, cpp
+
+
+def test_a_constructor_with_a_frame_has_a_base_class(tmp_path, monkeypatch):
+    """call Base (ecx still this); state 0; vtable store; ...; mov eax, esi: a constructor whose base class has
+    the destructor the frame names; the vtable store and `return this` are the compiler's (0x0041EE80)."""
+    code = (EH_HEAD + bytes.fromhex("51 56 8B F1 89 74 24 04") + call(0x1D, OTHER + 0x20)
+            + bytes.fromhex("33 C0 8D 4E 20 89 44 24 10 C7 06") + struct.pack("<I", DATA) + bytes.fromhex("89 46 1C")
+            + call(0x34, OTHER) + bytes.fromhex("8B 4C 24 08 8B C6 5E") + EH_TAIL)
+    cpp = eh_starter(tmp_path, monkeypatch, code, [{"kind": "pointer", "at": "-0x10", "state": 0, "back_to": -1,
+                                                    "calls": f"0x{OTHER + 0x60:08X}"}])
+    assert "class __declspec(novtable) Class_00011160" in cpp and "Class_00011160() { sub_00011120(); }" in cpp, cpp
+    assert "class Class_00011000 : public Class_00011160" in cpp and "Class_00011000::Class_00011000()" in cpp, cpp
+    assert "return" not in cpp.split("Class_00011000::Class_00011000()")[1] and "DAT_00030000" not in cpp, cpp
+    assert "m_Field1C = 0;" in cpp and "m_Field20.sub_00011100();" in cpp, cpp
+
+
+def test_memory_kept_for_the_frame_is_a_new_expression(tmp_path, monkeypatch):
+    """p = Alloc(12); [slot] = p; if (p) return p->Ctor(); return 0; with the frame freeing the slot: `new`."""
+    code = (EH_HEAD + bytes.fromhex("51 6A 0C") + call(0x18, OTHER) + bytes.fromhex("83 C4 04 89 04 24 85 C0 C7 44 24 0C 00 00 00 00 74 16 8B C8")
+            + call(0x31, OTHER + 0x20) + bytes.fromhex("8B 4C 24 04") + EH_TAIL + bytes.fromhex("8B 4C 24 04 33 C0") + EH_TAIL)
+    cpp = eh_starter(tmp_path, monkeypatch, code, [{"kind": "delete", "at": "-0x10", "then": "call", "state": 0,
+                                                    "back_to": -1, "calls": "0x0043CE70"}])
+    assert "return new Class_00011120();" in cpp and "char m_pad00[0xC];" in cpp, cpp
+    assert "static void* operator new(unsigned int n) { return (void*)sub_00011100(n); }" in cpp, cpp
+    assert "local_10" not in cpp and "if (" not in cpp, cpp
