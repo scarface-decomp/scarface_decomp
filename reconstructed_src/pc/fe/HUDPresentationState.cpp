@@ -1,8 +1,8 @@
 // ============================================================================
-// SCARFACE: THE WORLD IS YOURS — Retail PC Scarface.exe v1.00.2, fe/HUDPresentationState.cpp (5 verified)
+// SCARFACE: THE WORLD IS YOURS — Retail PC Scarface.exe v1.00.2, fe/HUDPresentationState.cpp (6 verified)
 // GENERATED from reports/verified_registry.json by portal/tools/registry_outputs.py. Do not edit.
-// PROGRESS: 5 of 10 functions matched (50.00%). NOT COMPLETE YET.
-// The 5 still to do are listed in their place in Original_Binary_Order_PC_1002.cpp as "// [TODO] address name (size)"
+// PROGRESS: 6 of 10 functions matched (60.00%). NOT COMPLETE YET.
+// The 4 still to do are listed in their place in Original_Binary_Order_PC_1002.cpp as "// [TODO] address name (size)"
 // lines, so you can see what is missing and where; matched ones are the C++ itself.
 // Every [VERIFIED] block compiled byte-for-byte with Microsoft (R) 32-bit C/C++ Optimizing Compiler Version 13.10.3052 for 80x86.
 // Blocks marked 'excerpt' are cut from the named source file and are built from that file;
@@ -177,6 +177,64 @@ int HUDPresentationState::vfunc_09()
         m_Field08 = 7;
     }
     return r_eax;
+}
+
+// ============================================================================
+// [VERIFIED] HUDPresentationState::vfunc_10 (0x004F2A30, 172 B)
+// By: RRutherrfordd (Founder) | Flags: /O2 /Ot /Oy /G7 /Gd /GR /EHsc /Zp4
+// ============================================================================
+// bin: pc
+// va: 0x004F2A30
+// tool: Claude Opus 5.5
+
+// sub_004F2A30 (PC 0x004F2A30, 172 bytes)
+// Starter code written from the disassembly. Names and types are guesses; rename and
+// retype them as you work it out. Calls and globals already use their real addresses.
+
+struct Object
+{
+    int sub_00430580(int a1, int a2);
+    void sub_004F0D90(int);
+    void sub_004F0F40();
+    void sub_005A5540(int);
+};
+
+extern "C" char DAT_0073DC60[];
+extern "C" char DAT_0073DC7C[];
+extern "C" int DAT_00822C18;
+extern "C" int DAT_00827508;
+extern "C" int __cdecl sub_00430570();
+extern "C" void __cdecl sub_00464E00(int, int);
+extern "C" void __cdecl sub_004922D0(int, int, int, int, int);
+extern "C" int __cdecl sub_004F1010(void);
+
+class Class_004F2A30
+{
+public:
+    void sub_004F2A30();
+    char m_pad00[0x4];
+    int m_Field04; // +0x04
+    int m_Field08; // +0x08
+};
+
+void Class_004F2A30::sub_004F2A30()
+{
+    if (*(int*)(DAT_00822C18 + 20) == *(int*)(DAT_00822C18 + 24)) {
+        sub_00464E00(1, 1);
+        if (((Object*)sub_00430570())->sub_00430580(121, 0) != 1) {
+            ((Object*)DAT_00827508)->sub_005A5540(1);
+        }
+        if (!(*(unsigned char*)(DAT_00827508 + 89) & 64)) {
+            sub_00464E00(2, 1);
+        }
+        sub_004922D0((int)DAT_0073DC7C, 0, 0, 0, -1);
+        sub_004922D0((int)DAT_0073DC60, 0, 0, 0, -1);
+        ((Object*)sub_004F1010())->sub_004F0D90(0);
+        m_Field08 = 8;
+        m_Field04 = 4;
+        ((Object*)sub_004F1010())->sub_004F0F40();
+        return;
+    }
 }
 
 // ============================================================================
