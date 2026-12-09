@@ -392,3 +392,9 @@ def test_an_inlined_vector_erase_walks_two_pointers():
     # the offset is read after the loop: left alone
     kept = cpp.replace("    r_edx = 0;\n", "    m = r_edx;\n")
     assert SS.erase_loops(kept) == kept
+
+
+def test_a_run_of_member_stores_gets_a_reading_in_member_order():
+    import starter_synth as SS
+    cpp = "    m_Field18 = a4;\n    m_Field08 = 0;\n    m_Field0C = (int)a3;\n    m_Field04 = f(1);\n"
+    assert SS.member_order(cpp) == "    m_Field08 = 0;\n    m_Field0C = (int)a3;\n    m_Field18 = a4;\n    m_Field04 = f(1);\n"

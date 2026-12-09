@@ -2714,7 +2714,40 @@ def synthesize_variants(symbol: str, va_label: str, target: bytes, disasm: Seque
             continue
         if code not in out:
             out.append(code)
+    if out:
+        ordered = member_order(out[0])
+        if ordered not in out:
+            out.append(ordered)       # stores written in member order: the compiler schedules them
     return out
+
+
+_STORE = re.compile(r"^([ \t]+)m_Field([0-9A-F]+) = ([^;]*);$")
+
+
+def member_order(cpp: str) -> str:
+    """Runs of plain stores to this object's members, put in member order. The compiler reorders
+    independent stores (loads first, a zero register reused), so the order in the game's bytes is often
+    not the order of the source, which is usually the class's own order (0x006E7390)."""
+    lines = cpp.split("\n")
+    out, run = [], []
+
+    def close():
+        if len(run) > 1:
+            out.extend(l for _k, l in sorted(run, key=lambda r: r[0]))
+        else:
+            out.extend(l for _k, l in run)
+        run.clear()
+
+    for line in lines:
+        m = _STORE.match(line)
+        if m and not re.search(r"[\w\]]\s*\(", m.group(3)) and "m_Field" not in m.group(3) and "this" not in m.group(3) \
+                and (not run or run[0][1].startswith(m.group(1)) and len(m.group(1)) == len(run[0][1]) - len(run[0][1].lstrip())):
+            run.append((int(m.group(2), 16), line))
+            continue
+        close()
+        out.append(line)
+    close()
+    return "\n".join(out)
 
 
 def synthesize(symbol: str, va_label: str, target: bytes, disasm: Sequence[str], relocs=None,
