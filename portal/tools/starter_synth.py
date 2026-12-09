@@ -2186,9 +2186,15 @@ class Lifter:
         mine = {id(p) for p in taken} | used
         nx = self.insns[self.i + 1] if self.i + 1 < len(self.insns) else None
         if (nx is not None and nx.mn == "push" and isinstance(nx.ops[0], Reg) and nx.ops[0].parent == "eax") \
-                or not taken:
+                or not taken or any(isinstance(e, Temp) and isinstance(e.d.value, Call) for _s, e in taken):
+            if taken and any(id(p) not in mine and getattr(p[1], "impure", False) for p in self.pushes):
+                # `t = A(); B(t)->M(m_x)`: m_x was read after A was called, so A stays a statement of its own
+                # (0x0052CCB0); written in one expression the compiler reads m_x first
+                for _s, e in taken:
+                    if isinstance(e, Temp) and isinstance(e.d.value, Call):
+                        e.d.keep = True
             # `f(g(), this, m_x)`: g() is an argument, read in order; and `Get()->Put(m_x)` with Get taking
-            # nothing compiles with m_x read first anyway (0x0046A1C0)
+            # nothing, or only a call's result, compiles with m_x read first anyway (0x0046A1C0, 0x0052CCB0)
             mine = {id(p) for p in self.pushes}
         for k, p in enumerate(self.pushes):
             s_, v = p
@@ -2507,6 +2513,8 @@ def inline_temps(stmts: List[S]) -> None:
         if isinstance(st, SDef) and st.uses and isinstance(st.value, Call):
             st.value.callee.used = True
     for i, st in enumerate(stmts):
+        if getattr(st, "keep", False):
+            continue
         if isinstance(st, SDef) and st.uses == 1 and i + 1 < len(stmts) and _uses_in(stmts[i + 1], st) == 1:
             st.inline = True
         elif (isinstance(st, SDef) and st.uses == 1 and isinstance(st.value, Call) and i + 2 < len(stmts)
