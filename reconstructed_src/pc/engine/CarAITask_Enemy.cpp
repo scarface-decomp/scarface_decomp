@@ -1,8 +1,8 @@
 // ============================================================================
-// SCARFACE: THE WORLD IS YOURS — Retail PC Scarface.exe v1.00.2, engine/CarAITask_Enemy.cpp (4 verified)
+// SCARFACE: THE WORLD IS YOURS — Retail PC Scarface.exe v1.00.2, engine/CarAITask_Enemy.cpp (5 verified)
 // GENERATED from reports/verified_registry.json by portal/tools/registry_outputs.py. Do not edit.
-// PROGRESS: 4 of 6 functions matched (66.67%). NOT COMPLETE YET.
-// The 2 still to do are listed in their place in Original_Binary_Order_PC_1002.cpp as "// [TODO] address name (size)"
+// PROGRESS: 5 of 6 functions matched (83.33%). NOT COMPLETE YET.
+// The 1 still to do are listed in their place in Original_Binary_Order_PC_1002.cpp as "// [TODO] address name (size)"
 // lines, so you can see what is missing and where; matched ones are the C++ itself.
 // Every [VERIFIED] block compiled byte-for-byte with Microsoft (R) 32-bit C/C++ Optimizing Compiler Version 13.10.3052 for 80x86.
 // Blocks marked 'excerpt' are cut from the named source file and are built from that file;
@@ -114,6 +114,78 @@ void CarAITask_Enemy::vfunc_31()
     if (t2) {
         ((Object*)t2)->sub_0054C210(1);
     }
+}
+
+// ============================================================================
+// [VERIFIED] CarAITask_Enemy::vfunc_33 (0x00555190, 164 B)
+// By: RRutherrfordd (Founder) | Flags: /O2 /Ot /Oy /G7 /Gd /GR /EHsc /Zp4
+// ============================================================================
+// bin: pc
+// va: 0x00555190
+// tool: Claude Opus 5.5
+
+// sub_00555190 (PC 0x00555190, 164 bytes)
+// Starter code written from the disassembly. Names and types are guesses; rename and
+// retype them as you work it out. Calls and globals already use their real addresses.
+
+struct Target
+{
+    char m_pad00[0x98];
+    int m_Field98; // +0x98
+};
+
+struct Object
+{
+    void sub_00636650();
+};
+
+extern "C" Target* __cdecl sub_00443A00(int);
+
+class Class_00555190
+{
+public:
+    void sub_00555190(int a1);
+    void sub_00554BC0(int);
+    void sub_00554FE0(int);
+    void sub_005550F0(int);
+    void sub_00555140(int);
+    char m_pad00[0x28];
+    int m_Field28; // +0x28
+    int m_Field2C; // +0x2C
+    char m_pad30[0x44];
+    int m_Field74; // +0x74
+    int m_Field78; // +0x78
+    char m_pad7C[0x4];
+    bool m_Field80; // +0x80
+};
+
+void Class_00555190::sub_00555190(int a1)
+{
+    Target* t = sub_00443A00(m_Field28);
+    if (!t || !t->m_Field98)
+        return;
+    ((Object*)sub_00443A00(m_Field2C))->sub_00636650();
+    int mode = m_Field78;
+    if (m_Field80)
+        mode = 1;
+    if (mode != m_Field74)
+        sub_00554BC0(mode);
+    switch (m_Field74) {
+    case 3:
+        sub_00554FE0(a1);
+        return;
+    case 4:
+    case 5:
+        goto done;
+    case 6:
+        sub_005550F0(a1);
+        return;
+    case 7:
+        sub_00555140(a1);
+        return;
+    }
+done:
+    ;
 }
 
 // ============================================================================

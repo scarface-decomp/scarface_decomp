@@ -1,5 +1,13 @@
 [
   {
+    "time": "2026-12-09 09:46:22",
+    "user": "RRutherrfordd (Founder)",
+    "action": "VERIFIED",
+    "symbol": "28 function(s) submitted by RRutherrfordd (Founder)",
+    "va": "",
+    "bytes": "checked again on import"
+  },
+  {
     "time": "2026-12-09 08:38:55",
     "user": "RRutherrfordd (Founder)",
     "action": "VERIFIED",
@@ -1976,13 +1984,5 @@
     "symbol": "sub_00106790",
     "va": "0x00106790",
     "bytes": "17/17 B"
-  },
-  {
-    "time": "2026-12-06 22:43:16",
-    "user": "RRutherrfordd (Founder)",
-    "action": "VERIFIED",
-    "symbol": "sub_00090600",
-    "va": "0x00090600",
-    "bytes": "102/102 B"
   }
 ]
