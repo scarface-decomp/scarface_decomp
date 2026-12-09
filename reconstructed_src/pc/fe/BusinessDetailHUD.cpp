@@ -1,8 +1,8 @@
 // ============================================================================
-// SCARFACE: THE WORLD IS YOURS — Retail PC Scarface.exe v1.00.2, fe/BusinessDetailHUD.cpp (6 verified)
+// SCARFACE: THE WORLD IS YOURS — Retail PC Scarface.exe v1.00.2, fe/BusinessDetailHUD.cpp (7 verified)
 // GENERATED from reports/verified_registry.json by portal/tools/registry_outputs.py. Do not edit.
-// PROGRESS: 6 of 8 functions matched (75.00%). NOT COMPLETE YET.
-// The 2 still to do are listed in their place in Original_Binary_Order_PC_1002.cpp as "// [TODO] address name (size)"
+// PROGRESS: 7 of 8 functions matched (87.50%). NOT COMPLETE YET.
+// The 1 still to do are listed in their place in Original_Binary_Order_PC_1002.cpp as "// [TODO] address name (size)"
 // lines, so you can see what is missing and where; matched ones are the C++ itself.
 // Every [VERIFIED] block compiled byte-for-byte with Microsoft (R) 32-bit C/C++ Optimizing Compiler Version 13.10.3052 for 80x86.
 // Blocks marked 'excerpt' are cut from the named source file and are built from that file;
@@ -161,6 +161,61 @@ void BusinessDetailHUD::vfunc_32(int a1)
     }
 L_44:
     ;
+}
+
+// ============================================================================
+// [VERIFIED] BusinessDetailHUD::vfunc_35 (0x005C2CE0, 107 B)
+// By: RRutherrfordd (Founder) | Flags: /O2 /Ot /Oy /G6 /Gd /GR /EHsc /Zp4
+// ============================================================================
+// bin: pc
+// va: 0x005C2CE0
+// tool: the portal's starter code (no AI), picked by Claude Opus 5.5
+
+// sub_005C2CE0 (PC 0x005C2CE0, 107 bytes)
+// Starter code written from the disassembly. Names and types are guesses; rename and
+// retype them as you work it out. Calls and globals already use their real addresses.
+
+struct Object
+{
+    void sub_00430920(int, int, int);
+    void sub_004309D0(int, int);
+};
+
+extern "C" int __cdecl sub_00430570(void);
+extern "C" int __stdcall sub_005A3AF0(int, int, int);
+
+class Class_005C2CE0
+{
+public:
+    bool sub_005C2CE0(int a1, int a2, int a3);
+    char m_pad00[0x64];
+    int m_Field64; // +0x64
+};
+
+bool Class_005C2CE0::sub_005C2CE0(int a1, int a2, int a3)
+{
+    int r_eax;
+
+    r_eax = sub_005A3AF0(a1, 0, 0);
+    if ((unsigned char)r_eax) {
+        return true;
+    }
+    if ((unsigned char)a1) {
+        if (this) {
+            r_eax = (int)(&m_Field64);
+        } else {
+            r_eax = 0;
+        }
+        ((Object*)sub_00430570())->sub_00430920(201, r_eax, 0);
+        return false;
+    }
+    if (this) {
+        r_eax = (int)(&m_Field64);
+    } else {
+        r_eax = 0;
+    }
+    ((Object*)sub_00430570())->sub_004309D0(201, r_eax);
+    return false;
 }
 
 // ============================================================================

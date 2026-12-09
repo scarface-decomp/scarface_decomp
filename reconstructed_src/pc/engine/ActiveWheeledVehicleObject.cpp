@@ -1,8 +1,8 @@
 // ============================================================================
-// SCARFACE: THE WORLD IS YOURS — Retail PC Scarface.exe v1.00.2, engine/ActiveWheeledVehicleObject.cpp (8 verified)
+// SCARFACE: THE WORLD IS YOURS — Retail PC Scarface.exe v1.00.2, engine/ActiveWheeledVehicleObject.cpp (9 verified)
 // GENERATED from reports/verified_registry.json by portal/tools/registry_outputs.py. Do not edit.
-// PROGRESS: 8 of 17 functions matched (47.06%). NOT COMPLETE YET.
-// The 9 still to do are listed in their place in Original_Binary_Order_PC_1002.cpp as "// [TODO] address name (size)"
+// PROGRESS: 9 of 17 functions matched (52.94%). NOT COMPLETE YET.
+// The 8 still to do are listed in their place in Original_Binary_Order_PC_1002.cpp as "// [TODO] address name (size)"
 // lines, so you can see what is missing and where; matched ones are the C++ itself.
 // Every [VERIFIED] block compiled byte-for-byte with Microsoft (R) 32-bit C/C++ Optimizing Compiler Version 13.10.3052 for 80x86.
 // Blocks marked 'excerpt' are cut from the named source file and are built from that file;
@@ -139,6 +139,61 @@ public:
 void ActiveWheeledVehicleObject::vfunc_10()
 {
     ((Object*)(int)this + 1668)->sub_004E6470();
+}
+
+// ============================================================================
+// [VERIFIED] ActiveWheeledVehicleObject::vfunc_08 (0x00632BD0, 115 B)
+// By: RRutherrfordd (Founder) | Flags: /O2 /Ot /Oy /G7 /Gd /GR /EHsc /Zp4
+// ============================================================================
+// bin: pc
+// va: 0x00632BD0
+// tool: the portal's starter code (no AI), picked by Claude Opus 5.5
+
+// sub_00632BD0 (PC 0x00632BD0, 115 bytes)
+// Starter code written from the disassembly. Names and types are guesses; rename and
+// retype them as you work it out. Calls and globals already use their real addresses.
+
+struct Field67C
+{
+    void sub_004E5E60(int, unsigned short);
+};
+
+struct Object
+{
+    int sub_004BF5D0(int);
+};
+
+extern "C" Object DAT_0082E2C0;
+extern "C" int DAT_0082E2C4;
+extern "C" int __cdecl sub_00443A00(int);
+extern "C" void __cdecl sub_006364F0(void);
+
+class Class_00632BD0
+{
+public:
+    void sub_00632BD0();
+    char m_pad00[0xC];
+    int m_Field0C; // +0x0C
+    char m_pad10[0x648];
+    int m_Field658; // +0x658
+    char m_pad65C[0x20];
+    Field67C m_Field67C; // +0x67C
+    char m_pad67D[0x57];
+    int m_Field6D4; // +0x6D4
+};
+
+void Class_00632BD0::sub_00632BD0()
+{
+    unsigned short t4;
+
+    sub_006364F0();
+    if (sub_00443A00(m_Field658)) {
+        t4 = *(unsigned short*)(m_Field0C + 32);
+        m_Field67C.sub_004E5E60(sub_00443A00(m_Field658) + 236, t4);
+    }
+    if (DAT_0082E2C0.sub_004BF5D0(DAT_0082E2C4)) {
+        m_Field6D4 = DAT_0082E2C0.sub_004BF5D0(DAT_0082E2C4) + 36;
+    }
 }
 
 // ============================================================================

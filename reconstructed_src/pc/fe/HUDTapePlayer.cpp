@@ -1,8 +1,8 @@
 // ============================================================================
-// SCARFACE: THE WORLD IS YOURS — Retail PC Scarface.exe v1.00.2, fe/HUDTapePlayer.cpp (8 verified)
+// SCARFACE: THE WORLD IS YOURS — Retail PC Scarface.exe v1.00.2, fe/HUDTapePlayer.cpp (9 verified)
 // GENERATED from reports/verified_registry.json by portal/tools/registry_outputs.py. Do not edit.
-// PROGRESS: 8 of 15 functions matched (53.33%). NOT COMPLETE YET.
-// The 7 still to do are listed in their place in Original_Binary_Order_PC_1002.cpp as "// [TODO] address name (size)"
+// PROGRESS: 9 of 15 functions matched (60.00%). NOT COMPLETE YET.
+// The 6 still to do are listed in their place in Original_Binary_Order_PC_1002.cpp as "// [TODO] address name (size)"
 // lines, so you can see what is missing and where; matched ones are the C++ itself.
 // Every [VERIFIED] block compiled byte-for-byte with Microsoft (R) 32-bit C/C++ Optimizing Compiler Version 13.10.3052 for 80x86.
 // Blocks marked 'excerpt' are cut from the named source file and are built from that file;
@@ -204,6 +204,73 @@ void Class_005CD760::sub_005CD760()
     m_Field70 = sub_00438F20((int)&DAT_00754DFC);
     m_Field74 = sub_00438F20((int)&DAT_00754DFC);
     m_Field78 = sub_00438F20((int)&DAT_00754DF0);
+}
+
+// ============================================================================
+// [VERIFIED] HUDTapePlayer::vfunc_35 (0x005CD8B0, 161 B)
+// By: RRutherrfordd (Founder) | Flags: /O2 /Ot /Oy /G6 /Gd /GR /EHsc /Zp4
+// ============================================================================
+// bin: pc
+// va: 0x005CD8B0
+// tool: the portal's starter code (no AI), picked by Claude Opus 5.5
+
+// sub_005CD8B0 (PC 0x005CD8B0, 161 bytes)
+// Starter code written from the disassembly. Names and types are guesses; rename and
+// retype them as you work it out. Calls and globals already use their real addresses.
+
+struct Object
+{
+    void sub_00430920(int, int, int);
+    void sub_004309D0(int, int);
+};
+
+extern "C" int __cdecl sub_00430570(void);
+extern "C" int __stdcall sub_005A3AF0(int, int, int);
+
+class Class_005CD8B0
+{
+public:
+    bool sub_005CD8B0(int a1, int a2, int a3);
+    char m_pad00[0x64];
+    int m_Field64; // +0x64
+};
+
+bool Class_005CD8B0::sub_005CD8B0(int a1, int a2, int a3)
+{
+    int r_eax;
+
+    r_eax = sub_005A3AF0(a1, 0, 0);
+    if ((unsigned char)r_eax) {
+        return true;
+    }
+    if ((unsigned char)a1) {
+        if (this) {
+            r_eax = (int)(&m_Field64);
+        } else {
+            r_eax = 0;
+        }
+        ((Object*)sub_00430570())->sub_00430920(213, r_eax, 0);
+        if (this) {
+            r_eax = (int)(&m_Field64);
+        } else {
+            r_eax = 0;
+        }
+        ((Object*)sub_00430570())->sub_00430920(119, r_eax, 0);
+        return false;
+    }
+    if (this) {
+        r_eax = (int)(&m_Field64);
+    } else {
+        r_eax = 0;
+    }
+    ((Object*)sub_00430570())->sub_004309D0(213, r_eax);
+    if (this) {
+        r_eax = (int)(&m_Field64);
+    } else {
+        r_eax = 0;
+    }
+    ((Object*)sub_00430570())->sub_004309D0(119, r_eax);
+    return false;
 }
 
 // ============================================================================

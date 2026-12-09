@@ -1,8 +1,8 @@
 // ============================================================================
-// SCARFACE: THE WORLD IS YOURS — Retail PC Scarface.exe v1.00.2, fe/PauseMenuPageHome.cpp (2 verified)
+// SCARFACE: THE WORLD IS YOURS — Retail PC Scarface.exe v1.00.2, fe/PauseMenuPageHome.cpp (3 verified)
 // GENERATED from reports/verified_registry.json by portal/tools/registry_outputs.py. Do not edit.
-// PROGRESS: 2 of 5 functions matched (40.00%). NOT COMPLETE YET.
-// The 3 still to do are listed in their place in Original_Binary_Order_PC_1002.cpp as "// [TODO] address name (size)"
+// PROGRESS: 3 of 5 functions matched (60.00%). NOT COMPLETE YET.
+// The 2 still to do are listed in their place in Original_Binary_Order_PC_1002.cpp as "// [TODO] address name (size)"
 // lines, so you can see what is missing and where; matched ones are the C++ itself.
 // Every [VERIFIED] block compiled byte-for-byte with Microsoft (R) 32-bit C/C++ Optimizing Compiler Version 13.10.3052 for 80x86.
 // Blocks marked 'excerpt' are cut from the named source file and are built from that file;
@@ -30,6 +30,92 @@ public:
 void* PauseMenuPageHome::vfunc_00()
 {
     return DAT_0082AA70;
+}
+
+// ============================================================================
+// [VERIFIED] PauseMenuPageHome::vfunc_63 (0x005E32B0, 187 B)
+// By: RRutherrfordd (Founder) | Flags: /O2 /Ot /Oy /G7 /Gd /GR /EHsc /Zp4
+// ============================================================================
+// bin: pc
+// va: 0x005E32B0
+// tool: the portal's starter code (no AI), picked by Claude Opus 5.5
+
+// sub_005E32B0 (PC 0x005E32B0, 187 bytes)
+// Starter code written from the disassembly. Names and types are guesses; rename and
+// retype them as you work it out. Calls and globals already use their real addresses.
+
+struct Field68
+{
+    virtual void vfunc_00();
+    virtual void vfunc_01();
+    virtual void vfunc_02();
+    virtual void vfunc_03();
+    virtual void vfunc_04();
+    virtual void vfunc_05();
+    virtual void vfunc_06(int, int);
+};
+
+struct Object
+{
+    virtual void vfunc_00();
+    virtual void vfunc_01();
+    virtual void vfunc_02();
+    virtual void vfunc_03();
+    virtual void vfunc_04();
+    virtual void vfunc_05();
+    virtual void vfunc_06();
+    virtual int vfunc_07();
+    void sub_004310C0(int, int, int);
+    void sub_005D9F50(int, int, int, int);
+    void sub_005DAAE0(int, int, int, int, int, int, int, int);
+    int sub_005E1760(int);
+};
+
+extern "C" char DAT_0072FC64[];
+extern "C" char DAT_0073940C[];
+extern "C" char DAT_00758590[];
+extern "C" char DAT_007586C0[];
+extern "C" char DAT_007586D8[];
+extern "C" int DAT_0082A2A8;
+extern "C" int __cdecl sub_00430570(void);
+extern "C" void __cdecl sub_004922D0(int, int, int, int, int);
+extern "C" int __cdecl sub_005E14B0(void);
+
+class Class_005E32B0
+{
+public:
+    void sub_005E32B0();
+    char m_pad00[0x68];
+    Field68* m_Field68; // +0x68
+    char m_pad6C[0x10];
+    int m_Field7C; // +0x7C
+};
+
+void Class_005E32B0::sub_005E32B0()
+{
+    int r_esi;
+    Field68* t1;
+
+    t1 = m_Field68;
+    if (!m_Field68) goto L_B9;
+    r_esi = *(int*)(((Object*)(int)t1)->vfunc_07() + 8);
+    if (r_esi == 10) {
+        r_esi = DAT_0082A2A8;
+        if (!r_esi) goto L_B8;
+        ((Object*)r_esi)->sub_005D9F50((int)DAT_007586D8, (int)DAT_0072FC64, (int)DAT_0072FC64, (int)DAT_0072FC64);
+        ((Object*)r_esi)->sub_005DAAE0((int)DAT_0072FC64, (int)DAT_007586C0, 1, 6, 0, 0, 0, 0);
+        return;
+    }
+    if (*(unsigned char*)(((Object*)sub_005E14B0())->sub_005E1760(r_esi) + 120)) {
+        m_Field68->vfunc_06(0, (int)DAT_00758590);
+        ((Object*)sub_00430570())->sub_004310C0(208, r_esi, 0);
+        m_Field7C = r_esi;
+        if (r_esi != 4) goto L_B8;
+        sub_004922D0((int)DAT_0073940C, 0, 0, 0, -1);
+    }
+L_B8:
+L_B9:
+    ;
 }
 
 // ============================================================================

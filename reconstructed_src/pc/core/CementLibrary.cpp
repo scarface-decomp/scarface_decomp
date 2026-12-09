@@ -1,8 +1,8 @@
 // ============================================================================
-// SCARFACE: THE WORLD IS YOURS — Retail PC Scarface.exe v1.00.2, core/CementLibrary.cpp (15 verified)
+// SCARFACE: THE WORLD IS YOURS — Retail PC Scarface.exe v1.00.2, core/CementLibrary.cpp (16 verified)
 // GENERATED from reports/verified_registry.json by portal/tools/registry_outputs.py. Do not edit.
-// PROGRESS: 15 of 17 functions matched (88.24%). NOT COMPLETE YET.
-// The 2 still to do are listed in their place in Original_Binary_Order_PC_1002.cpp as "// [TODO] address name (size)"
+// PROGRESS: 16 of 17 functions matched (94.12%). NOT COMPLETE YET.
+// The 1 still to do are listed in their place in Original_Binary_Order_PC_1002.cpp as "// [TODO] address name (size)"
 // lines, so you can see what is missing and where; matched ones are the C++ itself.
 // Every [VERIFIED] block compiled byte-for-byte with Microsoft (R) 32-bit C/C++ Optimizing Compiler Version 13.10.3052 for 80x86.
 // Blocks marked 'excerpt' are cut from the named source file and are built from that file;
@@ -210,6 +210,57 @@ void CementLibrary::vfunc_06(int a1, int a2)
     ((Object*)a1)->vfunc_00();
 }
 
+}
+
+// ============================================================================
+// [VERIFIED] core::CementLibrary::vfunc_08 (0x006E6810, 151 B)
+// By: RRutherrfordd (Founder) | Flags: /O2 /Ot /Oy /G6 /Gd /GR /EHsc /Zp4
+// ============================================================================
+// bin: pc
+// va: 0x006E6810
+// tool: the portal's starter code (no AI), picked by Claude Opus 5.5
+
+// sub_006E6810 (PC 0x006E6810, 151 bytes)
+// Starter code written from the disassembly. Names and types are guesses; rename and
+// retype them as you work it out. Calls and globals already use their real addresses.
+
+struct Field18
+{
+    void sub_006E6370(int, int, int);
+};
+
+struct Object
+{
+    int sub_006E46A0(int, int, int);
+    int sub_006E5350(int, int, int, int, int, int, int, int, int);
+};
+
+extern "C" int DAT_0072F200;
+extern "C" char DAT_00738CB4[];
+extern "C" int __cdecl sub_006E3670(int);
+extern "C" int __cdecl sub_006E4CC0(int);
+
+class Class_006E6810
+{
+public:
+    void sub_006E6810(int a1, int a2, int a3, int a4, int a5, int a6);
+    char m_pad00[0x18];
+    Field18* m_Field18; // +0x18
+};
+
+void Class_006E6810::sub_006E6810(int a1, int a2, int a3, int a4, int a5, int a6)
+{
+    char local_10[16];
+    int r_eax, r_edi;
+
+    r_eax = (int)(&local_10);
+    ((void (__cdecl*)(int, int, int))DAT_0072F200)(r_eax, (int)DAT_00738CB4, a2);
+    int mem1 = sub_006E4CC0(360);
+    r_edi = mem1 ? (((Object*)mem1)->sub_006E5350((int)m_Field18, (int)(&local_10), 0, 0, a3, a4, a5, a6, 0)) : 0;
+    *(int*)a1 = r_edi;
+    int mem2 = sub_006E3670(20);
+    r_eax = mem2 ? (((Object*)mem2)->sub_006E46A0(r_edi, a2, (int)this)) : 0;
+    m_Field18->sub_006E6370(r_eax, a3, 0);
 }
 
 // ============================================================================
