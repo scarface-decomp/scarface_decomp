@@ -1,5 +1,13 @@
 [
   {
+    "time": "2026-12-09 07:27:13",
+    "user": "RRutherrfordd (Founder)",
+    "action": "VERIFIED",
+    "symbol": "11 function(s) submitted by RRutherrfordd (Founder)",
+    "va": "",
+    "bytes": "checked again on import"
+  },
+  {
     "time": "2026-12-09 07:16:16",
     "user": "RRutherrfordd (Founder)",
     "action": "VERIFIED",
@@ -1975,14 +1983,6 @@
     "action": "VERIFIED",
     "symbol": "pure3d::d3dCharacterShader::vfunc_24",
     "va": "PC 0x00707390",
-    "bytes": "17/17 B"
-  },
-  {
-    "time": "2026-12-06 22:43:13",
-    "user": "RRutherrfordd (Founder)",
-    "action": "VERIFIED",
-    "symbol": "pure3d::d3dLayeredShader::vfunc_24",
-    "va": "PC 0x00705420",
     "bytes": "17/17 B"
   }
 ]

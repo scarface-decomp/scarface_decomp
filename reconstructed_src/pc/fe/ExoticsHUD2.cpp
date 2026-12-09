@@ -1,8 +1,8 @@
 // ============================================================================
-// SCARFACE: THE WORLD IS YOURS — Retail PC Scarface.exe v1.00.2, fe/ExoticsHUD2.cpp (20 verified)
+// SCARFACE: THE WORLD IS YOURS — Retail PC Scarface.exe v1.00.2, fe/ExoticsHUD2.cpp (21 verified)
 // GENERATED from reports/verified_registry.json by portal/tools/registry_outputs.py. Do not edit.
-// PROGRESS: 20 of 29 functions matched (68.97%). NOT COMPLETE YET.
-// The 9 still to do are listed in their place in Original_Binary_Order_PC_1002.cpp as "// [TODO] address name (size)"
+// PROGRESS: 21 of 29 functions matched (72.41%). NOT COMPLETE YET.
+// The 8 still to do are listed in their place in Original_Binary_Order_PC_1002.cpp as "// [TODO] address name (size)"
 // lines, so you can see what is missing and where; matched ones are the C++ itself.
 // Every [VERIFIED] block compiled byte-for-byte with Microsoft (R) 32-bit C/C++ Optimizing Compiler Version 13.10.3052 for 80x86.
 // Blocks marked 'excerpt' are cut from the named source file and are built from that file;
@@ -323,6 +323,98 @@ void ExoticsHUD2::vfunc_04(int a1)
     sub_004444D0(a1);
     vfunc_29();
     ((Object*)DAT_00823508)->sub_004F7630(5, DAT_008274FC);
+}
+
+// ============================================================================
+// [VERIFIED] ExoticsHUD2::vfunc_45 (0x0059ED40, 234 B)
+// By: RRutherrfordd (Founder) | Flags: /O2 /Ot /Oy /G6 /Gd /GR /EHsc /Zp4
+// ============================================================================
+// bin: pc
+// va: 0x0059ED40
+// tool: the portal's starter code (no AI), picked by Claude Opus 5.5
+
+// sub_0059ED40 (PC 0x0059ED40, 234 bytes)
+// Starter code written from the disassembly. Names and types are guesses; rename and
+// retype them as you work it out. Calls and globals already use their real addresses.
+
+struct Object
+{
+    virtual void vfunc_00(int);
+    void sub_0043BDD0();
+    void sub_004F1C40(int);
+    void sub_005E1BB0();
+};
+
+extern "C" char DAT_007396A8[];
+extern "C" char DAT_0073E070[];
+extern "C" char DAT_0074CF8C[];
+extern "C" int DAT_00822C18;
+extern "C" void __cdecl sub_0043CE70(int);
+extern "C" void __cdecl sub_004922D0(int, int, int, int, int);
+extern "C" void __cdecl sub_0049B6A0(int, int, int, int);
+extern "C" int __cdecl sub_0049BE20(int);
+extern "C" bool __stdcall sub_005A44F0(int);
+
+class Class_0059ED40
+{
+public:
+    bool sub_0059ED40(int a1);
+    char m_pad00[0x5C];
+    int m_Field5C; // +0x5C
+    char m_pad60[0x8];
+    int m_Field68; // +0x68
+    int m_Field6C; // +0x6C
+    int m_Field70; // +0x70
+    char m_pad74[0x40];
+    int m_FieldB4; // +0xB4
+    int m_FieldB8; // +0xB8
+};
+
+bool Class_0059ED40::sub_0059ED40(int a1)
+{
+    int r_ebx, t2, t5, t7, t9, t12, t14;
+
+    if (sub_005A44F0(a1)) {
+        return true;
+    }
+    r_ebx = 0;
+    t2 = m_Field5C;
+    if (m_Field5C) {
+        ((Object*)t2)->sub_0043BDD0();
+        sub_0043CE70(t2);
+        m_Field5C = 0;
+    }
+    t5 = m_Field68;
+    if (m_Field68 != r_ebx) {
+        ((Object*)t5)->vfunc_00(1);
+        m_Field68 = r_ebx;
+    }
+    t7 = m_Field70;
+    if (m_Field70 != r_ebx) {
+        ((Object*)t7)->vfunc_00(1);
+        m_Field70 = r_ebx;
+    }
+    t9 = m_Field6C;
+    if (m_Field6C != r_ebx) {
+        ((Object*)t9)->sub_005E1BB0();
+        sub_0043CE70(t9);
+        m_Field6C = r_ebx;
+    }
+    t12 = m_FieldB4;
+    if (m_FieldB4 != r_ebx) {
+        ((Object*)t12)->vfunc_00(1);
+        m_FieldB4 = r_ebx;
+    }
+    t14 = m_FieldB8;
+    if (m_FieldB8 != r_ebx) {
+        ((Object*)t14)->vfunc_00(1);
+        m_FieldB8 = r_ebx;
+    }
+    ((Object*)DAT_00822C18)->sub_004F1C40(r_ebx);
+    sub_0049B6A0(sub_0049BE20((int)DAT_0073E070), 500, r_ebx, r_ebx);
+    sub_004922D0((int)DAT_0074CF8C, r_ebx, r_ebx, r_ebx, -1);
+    sub_004922D0((int)DAT_007396A8, r_ebx, r_ebx, r_ebx, -1);
+    return false;
 }
 
 // ============================================================================
