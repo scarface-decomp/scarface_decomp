@@ -2005,6 +2005,9 @@ class Lifter:
         """Whether the pushes pending at the call at i are all the next call's: that call is followed by an
         `add esp` that takes off exactly them and the ones pushed between the two calls."""
         p = 0
+        nx = self.insns[i + 1] if i + 1 < len(self.insns) else None
+        if nx is None or nx.mn != "push" or not (isinstance(nx.ops[0], Reg) and nx.ops[0].name == "eax"):
+            return False                          # the call's own result is what is pushed next
         for k in range(i + 1, min(i + 24, len(self.insns))):
             y = self.insns[k]
             if y.off in getattr(self, "targets", ()) or y.mn in ("ret", "retn", "pop") or y.mn.startswith("j"):
@@ -2017,6 +2020,19 @@ class Lifter:
                         and isinstance(z.ops[1], Imm) and s32(z.ops[1].value) == 4 * (p + avail) and p > 0)
             elif any(isinstance(o, Reg) and o.parent == "esp" for o in y.ops[:1]):
                 return False
+        return False
+
+    def _cleanup_covers(self, i: int, avail: int) -> bool:
+        """Whether the next `add esp, K` takes off exactly the pushes pending now and the ones pushed before it:
+        two cdecl calls sharing one clean-up, even with an object in ecx (0x004F22F0)."""
+        p = 0
+        for y in self.insns[i + 1:]:
+            if y.mn in ("ret", "retn", "pop") or y.mn.startswith("j"):
+                return False
+            if y.mn == "push":
+                p += 1
+            if y.mn == "add" and isinstance(y.ops[0], Reg) and y.ops[0].parent == "esp" and isinstance(y.ops[1], Imm):
+                return s32(y.ops[1].value) == 4 * (avail + p) and p > 0
         return False
 
     def _later_cleanup(self, i: int) -> bool:
@@ -2070,11 +2086,11 @@ class Lifter:
             popped = callee_pops(getattr(self, "game", ""), x.ext)
             ecx = self.reg.get("ecx")
             method = self.ecx_set and ecx is not None and not isinstance(ecx, (Unknown, Num))
-            if popped == 0 and not method and self._later_cleanup(self.i):
+            if popped == 0 and (not method or self._cleanup_covers(self.i, avail)) and self._later_cleanup(self.i):
                 # (a member function with a plain ret takes no arguments: it would pop them itself)
                 cleanup = n = avail           # cdecl, its clean-up merged into a later `add esp`
                 popped = None
-            if popped is None and self._args_for_next(self.i, avail):
+            if popped is None and cleanup is None and self._args_for_next(self.i, avail):
                 popped = 0                    # `push 0.5; push 1000.0; call [eax+9Ch]; push eax; call f; add esp, 0Ch`
             if popped is not None:
                 # the callee's own `ret N` says how many of the pushes are its arguments: a value pushed
