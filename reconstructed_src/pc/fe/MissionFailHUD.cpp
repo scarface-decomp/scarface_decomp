@@ -1,9 +1,7 @@
 // ============================================================================
-// SCARFACE: THE WORLD IS YOURS — Retail PC Scarface.exe v1.00.2, fe/MissionFailHUD.cpp (10 verified)
+// SCARFACE: THE WORLD IS YOURS — Retail PC Scarface.exe v1.00.2, fe/MissionFailHUD.cpp (11 verified)
 // GENERATED from reports/verified_registry.json by portal/tools/registry_outputs.py. Do not edit.
-// PROGRESS: 10 of 11 functions matched (90.91%). NOT COMPLETE YET.
-// The 1 still to do are listed in their place in Original_Binary_Order_PC_1002.cpp as "// [TODO] address name (size)"
-// lines, so you can see what is missing and where; matched ones are the C++ itself.
+// PROGRESS: COMPLETE. All 11 functions are matched.
 // Every [VERIFIED] block compiled byte-for-byte with Microsoft (R) 32-bit C/C++ Optimizing Compiler Version 13.10.3052 for 80x86.
 // Blocks marked 'excerpt' are cut from the named source file and are built from that file;
 // every other block compiles on its own. The file as a whole is not one translation unit.
@@ -596,6 +594,81 @@ bool MissionFailHUD::vfunc_44(int forwardedArg)
     sub_004F2510(1);
     sub_005AF920(1);
     m_Flags &= 0xBF; // clear bit 6
+    return false;
+}
+
+// ============================================================================
+// [VERIFIED] MissionFailHUD::vfunc_45 (0x005AFDC0, 295 B)
+// By: RRutherrfordd (Founder) | Flags: /O2 /Ot /Oy /G7 /Gd /GR /EHsc /Zp4
+// ============================================================================
+// bin: pc
+// va: 0x005AFDC0
+// tool: the portal's starter code (no AI), picked by Claude Opus 5.5
+
+// sub_005AFDC0 (PC 0x005AFDC0, 295 bytes)
+// Starter code written from the disassembly. Names and types are guesses; rename and
+// retype them as you work it out. Calls and globals already use their real addresses.
+
+struct Object
+{
+    void sub_00431160(int, int, int);
+    void sub_004366C0(int, int);
+    bool sub_0055F0B0();
+    void sub_0055F490(int, int, int);
+    void sub_005609C0(int, int, int, int);
+    void sub_005A5B60(int, int);
+};
+
+extern "C" char DAT_0073DD80[];
+extern "C" char DAT_0074D9D4[];
+extern "C" char DAT_0074D9FC[];
+extern "C" char DAT_0074FB58[];
+extern "C" char DAT_0074FB6C[];
+extern "C" char DAT_0074FB90[];
+extern "C" int DAT_0080AC04;
+extern "C" int DAT_008251A8;
+extern "C" int DAT_008251AC;
+extern "C" int DAT_00827508;
+extern "C" int __cdecl sub_00430570(void);
+extern "C" void __cdecl sub_004922D0(int, int, int, int, int);
+extern "C" void __cdecl sub_0049B6A0(int, int, int, int);
+extern "C" int __cdecl sub_0049BE20(int);
+extern "C" void __cdecl sub_004F3940(int, int, int, int);
+extern "C" bool __stdcall sub_005A44F0(int);
+
+class Class_005AFDC0
+{
+public:
+    bool sub_005AFDC0(int a1);
+    char m_pad00[0xA0];
+    unsigned char m_FieldA0; // +0xA0
+};
+
+bool Class_005AFDC0::sub_005AFDC0(int a1)
+{
+    if (sub_005A44F0(a1)) {
+        return true;
+    }
+    if (DAT_008251AC) {
+        ((Object*)DAT_008251A8)->sub_0055F490(0, 0, 0);
+    }
+    if (((Object*)DAT_008251A8)->sub_0055F0B0()) {
+        ((Object*)DAT_008251A8)->sub_005609C0(0, 0, 0, 0);
+    }
+    ((Object*)DAT_00827508)->sub_005A5B60(70, 1);
+    sub_0049B6A0(sub_0049BE20((int)DAT_0074D9D4), 500, 0, 0);
+    ((Object*)DAT_0080AC04)->sub_004366C0(0, (int)DAT_0074FB90);
+    ((Object*)sub_00430570())->sub_00431160(207, 0, 0);
+    sub_004922D0((int)DAT_0074FB6C, 0, 0, 0, -1);
+    if (m_FieldA0 & 32) {
+        sub_004922D0((int)DAT_0073DD80, 0, 0, 0, -1);
+    }
+    if (m_FieldA0 & 1) {
+        sub_004F3940(0, 0, 0, 1);
+        sub_004922D0((int)DAT_0074D9FC, 0, 0, 0, -1);
+        return false;
+    }
+    sub_004922D0((int)DAT_0074FB58, 0, 0, 0, -1);
     return false;
 }
 

@@ -1,8 +1,8 @@
 // ============================================================================
-// SCARFACE: THE WORLD IS YOURS — Retail PC Scarface.exe v1.00.2, fe/ExoticsHUD2.cpp (21 verified)
+// SCARFACE: THE WORLD IS YOURS — Retail PC Scarface.exe v1.00.2, fe/ExoticsHUD2.cpp (22 verified)
 // GENERATED from reports/verified_registry.json by portal/tools/registry_outputs.py. Do not edit.
-// PROGRESS: 21 of 29 functions matched (72.41%). NOT COMPLETE YET.
-// The 8 still to do are listed in their place in Original_Binary_Order_PC_1002.cpp as "// [TODO] address name (size)"
+// PROGRESS: 22 of 29 functions matched (75.86%). NOT COMPLETE YET.
+// The 7 still to do are listed in their place in Original_Binary_Order_PC_1002.cpp as "// [TODO] address name (size)"
 // lines, so you can see what is missing and where; matched ones are the C++ itself.
 // Every [VERIFIED] block compiled byte-for-byte with Microsoft (R) 32-bit C/C++ Optimizing Compiler Version 13.10.3052 for 80x86.
 // Blocks marked 'excerpt' are cut from the named source file and are built from that file;
@@ -1412,6 +1412,90 @@ void Obj_005A4070::sub_005A4070() {
             }
         }
     }
+}
+
+// ============================================================================
+// [VERIFIED] ExoticsHUD2::vfunc_46 (0x005A4400, 226 B)
+// By: RRutherrfordd (Founder) | Flags: /O2 /Ot /Oy /G7 /Gd /GR /EHsc /Zp4
+// ============================================================================
+// bin: pc
+// va: 0x005A4400
+// tool: the portal's starter code (no AI), picked by Claude Opus 5.5
+
+// sub_005A4400 (PC 0x005A4400, 226 bytes)
+// Starter code written from the disassembly. Names and types are guesses; rename and
+// retype them as you work it out. Calls and globals already use their real addresses.
+
+struct Object
+{
+    int sub_004F1C80(int);
+};
+
+extern "C" int DAT_0072F200;
+extern "C" char DAT_0074DD50[];
+extern "C" char DAT_0074DE6C[];
+extern "C" char DAT_0074DE7C[];
+extern "C" int DAT_007D4004;
+extern "C" int DAT_007D4018;
+extern "C" int DAT_00822C18;
+extern "C" char sub_005A3860[];
+extern "C" void __cdecl sub_00438CE0(int);
+extern "C" int __cdecl sub_0047E690(int);
+extern "C" int __cdecl sub_0047E700(int);
+extern "C" void __cdecl sub_0047F040(int, int, int);
+extern "C" void __cdecl sub_0047F3C0(int, int, int);
+extern "C" int __cdecl sub_0047FCE0(int, int, int);
+extern "C" void __cdecl sub_0047FD90(int, int);
+extern "C" int __cdecl sub_005A4810(void);
+
+class Class_005A4400
+{
+public:
+    int sub_005A4400();
+};
+
+int Class_005A4400::sub_005A4400()
+{
+    char local_80[128];
+    int r_eax, r_ebx, r_edi, r_esi, t2;
+
+    r_eax = 0;
+    r_esi = (int)this;
+    *(unsigned char*)(r_esi + 96) |= 32;
+    if (*(int*)(r_esi + 88)) {
+        r_eax = ((Object*)DAT_00822C18)->sub_004F1C80(0);
+        if (!((unsigned char)r_eax)) goto L_D7;
+        r_edi = DAT_007D4004;
+        r_eax = DAT_007D4018;
+        t2 = DAT_007D4018;
+        if (*(int*)(r_esi + 72) == 33) {
+            r_eax = r_edi;
+            r_edi = t2;
+        }
+        sub_00438CE0(r_eax);
+        r_eax = sub_0047E690((int)DAT_0074DD50);
+        r_ebx = r_eax;
+        r_eax = sub_0047E700(r_ebx);
+        if (r_eax) {
+            r_eax |= -1;
+            return r_eax;
+        }
+        sub_0047F040(r_ebx, (int)DAT_0074DE7C, 256);
+        r_eax = sub_0047FCE0((int)DAT_0074DD50, r_edi, sub_005A4810());
+        r_edi = (unsigned short)((unsigned short)r_eax);
+        sub_0047F3C0(r_edi, (int)sub_005A3860, r_esi);
+        r_esi = *(int*)(r_esi + 88);
+        if (r_esi) {
+            r_eax = (int)(&local_80);
+            ((void (__cdecl*)(int, int, int))DAT_0072F200)(r_eax, (int)DAT_0074DE6C, r_esi);
+            sub_0047FD90(r_edi, (int)(&local_80));
+        }
+        r_eax = r_edi;
+        return r_eax;
+    }
+L_D7:
+    r_eax |= -1;
+    return r_eax;
 }
 
 // ============================================================================
