@@ -1401,7 +1401,10 @@ class Lifter:
             self.flush()
             self.flags = (f[0],) + tuple(self.define(x) if isinstance(x, E) and not isinstance(x, Num) else x
                                          for x in f[1:])
+        used = {id(p) for p in getattr(self, "used_pushes", [])}
         for k, (ps, pe) in enumerate(self.pushes):
+            if id(self.pushes[k]) in used:
+                continue                      # an earlier call's argument, already taken
             if any(isinstance(e, Var) and e.name == name for e in walk(pe)):
                 self.flush()
                 self.pushes[k] = (ps, self.define(pe))
@@ -2040,17 +2043,70 @@ class Lifter:
                 return False
         return False
 
+    def _ecx_loaded_here(self) -> bool:
+        """Whether ecx is loaded right before the call (`mov ecx, esi; call f`): a member function, whose plain
+        `ret` says it takes no arguments, not a cdecl call that finds an object left in ecx (0x004B9980)."""
+        i = self.i
+        if i < 1:
+            return False
+        y = self.insns[i - 1]
+        return y.mn in ("mov", "lea") and len(y.ops) == 2 and isinstance(y.ops[0], Reg) and y.ops[0].name == "ecx"
+
+    def _feeds_next_this(self) -> bool:
+        """Whether the call just made has its result read only by `mov ecx, eax` before another call."""
+        i = self.i
+        if i + 2 >= len(self.insns):
+            return False
+        mv, nx = self.insns[i + 1], self.insns[i + 2]
+        targets = getattr(self, "targets", ())
+        if (mv.mn == "mov" and len(mv.ops) == 2 and isinstance(mv.ops[0], Reg) and mv.ops[0].name == "ecx"
+                and isinstance(mv.ops[1], Reg) and mv.ops[1].name == "eax" and nx.mn == "call"
+                and mv.off not in targets and nx.off not in targets):
+            return True
+        # `call f; push eax; [push x; mov ecx, y;] call g`: f() is only an argument of g, `g(f(), ...)`
+        # (0x005DEB50); a statement of its own would make the compiler push g's other arguments after it
+        if not (mv.mn == "push" and isinstance(mv.ops[0], Reg) and mv.ops[0].name == "eax") or mv.off in targets:
+            return False
+        for y in self.insns[i + 2:i + 8]:
+            if y.off in targets:
+                return False
+            if y.mn == "call":
+                return True
+            reads, writes = reads_writes(y, False)
+            if "eax" in reads or "eax" in writes or y.mn not in ("push", "mov", "lea"):
+                return False
+        return False
+
+    def _getter_then_method(self, i: int, avail: int) -> bool:
+        """Whether the call at i takes none of the pending pushes because they are the arguments of the method
+        called next on its result: `push 0; push 79h; call Get; mov ecx, eax; call Put` with Put's own
+        `ret 8` taking exactly them (0x004F2A30, `Get()->Put(121, 0)`)."""
+        if i + 2 >= len(self.insns):
+            return False
+        mv, nx = self.insns[i + 1], self.insns[i + 2]
+        if not (mv.mn == "mov" and len(mv.ops) == 2 and isinstance(mv.ops[0], Reg) and mv.ops[0].name == "ecx"
+                and isinstance(mv.ops[1], Reg) and mv.ops[1].name == "eax"):
+            return False
+        if nx.mn != "call" or nx.off in getattr(self, "targets", ()) or mv.off in getattr(self, "targets", ()):
+            return False
+        return callee_pops(getattr(self, "game", ""), nx.ext) == 4 * avail
+
     def _cleanup_covers(self, i: int, avail: int) -> bool:
         """Whether the next `add esp, K` takes off exactly the pushes pending now and the ones pushed before it:
         two cdecl calls sharing one clean-up, even with an object in ecx (0x004F22F0)."""
         p = 0
-        for y in self.insns[i + 1:]:
+        for k, y in enumerate(self.insns[i + 1:], i + 1):
             if y.mn in ("ret", "retn", "pop") or y.mn.startswith("j"):
                 return False
             if y.mn == "push":
                 p += 1
             if y.mn == "add" and isinstance(y.ops[0], Reg) and y.ops[0].parent == "esp" and isinstance(y.ops[1], Imm):
-                return s32(y.ops[1].value) == 4 * (avail + p) and p > 0
+                want = 4 * (avail + p)
+                rest = [z.mn for z in self.insns[k + 1:k + 6]]
+                if self.local_size and rest and all(m == "pop" for m in rest[:-1]) and rest[-1] in ("ret", "retn") \
+                        or self.local_size and rest[:1] in (["ret"], ["retn"]):
+                    want += self.local_size           # the frame goes with them (0x00671ED0: only the frame)
+                return s32(y.ops[1].value) == want and p > 0
         return False
 
     def _later_cleanup(self, i: int) -> bool:
@@ -2104,18 +2160,44 @@ class Lifter:
             popped = callee_pops(getattr(self, "game", ""), x.ext)
             ecx = self.reg.get("ecx")
             method = self.ecx_set and ecx is not None and not isinstance(ecx, (Unknown, Num))
-            if popped == 0 and (not method or self._cleanup_covers(self.i, avail)) and self._later_cleanup(self.i):
+            if popped == 0 and self._getter_then_method(self.i, avail):
+                pass                          # a getter: the pushes are the next method's (n = 0 below)
+            elif popped == 0 and (not method or (self._cleanup_covers(self.i, avail) and not self._ecx_loaded_here())) \
+                    and self._later_cleanup(self.i):
                 # (a member function with a plain ret takes no arguments: it would pop them itself)
                 cleanup = n = avail           # cdecl, its clean-up merged into a later `add esp`
                 popped = None
             if popped is None and cleanup is None and self._args_for_next(self.i, avail):
                 popped = 0                    # `push 0.5; push 1000.0; call [eax+9Ch]; push eax; call f; add esp, 0Ch`
+            elif popped is None and cleanup is None and self._cleanup_covers(self.i, avail) \
+                    and self._later_cleanup(self.i):
+                # a callee that cannot be read (`call edi`) whose pushes the next `add esp` takes off with the next
+                # call's: two cdecl calls sharing one clean-up (0x00493480)
+                cleanup = n = avail
             if popped is not None:
                 # the callee's own `ret N` says how many of the pushes are its arguments: a value pushed
                 # before a call that takes none belongs to the call after it (`Get()->Put(x)` pushes x first)
                 n = min(popped // 4, avail)
         taken = free[len(free) - n:] if n else []
         args = [e for _s, e in reversed(taken)]
+        # a value pushed for a later call and read from memory was read before this call: give it a
+        # temporary here, or the compiler reads it after the call (`push [esi+10h]; ... call Get; mov ecx, eax;
+        # call Put`, 0x00510990)
+        mine = {id(p) for p in taken} | used
+        nx = self.insns[self.i + 1] if self.i + 1 < len(self.insns) else None
+        if (nx is not None and nx.mn == "push" and isinstance(nx.ops[0], Reg) and nx.ops[0].parent == "eax") \
+                or not taken:
+            # `f(g(), this, m_x)`: g() is an argument, read in order; and `Get()->Put(m_x)` with Get taking
+            # nothing compiles with m_x read first anyway (0x0046A1C0)
+            mine = {id(p) for p in self.pushes}
+        for k, p in enumerate(self.pushes):
+            s_, v = p
+            if id(p) in mine or not getattr(v, "impure", False) or isinstance(v, (Temp, Var)):
+                continue
+            t = self.define(v)
+            if id(v) in self.narrow_push:
+                self.narrow_push[id(t)] = (t, self.narrow_push[id(v)][1])
+            self.pushes[k] = (s_, t)
         if cleanup is None:                                  # the callee pops them
             gone = {id(p) for p in taken}
             self.pushes = [p for p in self.pushes if id(p) not in gone]
@@ -2220,7 +2302,12 @@ class Lifter:
             if r not in self.vars:
                 self.reg[r] = None
         if "eax" in self.vars:
-            if "eax" in self.live_after[self.i]:
+            self.var_val["eax"] = None
+            if self._feeds_next_this():
+                # `call Get; mov ecx, eax; call Put`: Get() is only Put's object. Written `Get()->Put(x)` the
+                # compiler pushes x before calling Get, as the game does (0x004F1590); through r_eax it would not
+                self.var_val["eax"] = Temp(d)
+            elif "eax" in self.live_after[self.i]:
                 self.stmts.append(SAssign(Var("r_eax"), Temp(d)))
         else:
             self.reg["eax"] = Temp(d)
@@ -2610,10 +2697,34 @@ def callee_pops(game: str, ext: Optional[str]) -> Optional[int]:
         code = img.read(va, span) if img is not None else None
         if code:
             out = _first_ret(code, va, span)
+            if out is None:
+                # a thunk that adjusts ecx and jumps on (`mov ecx, [ecx+14h]; jmp f`) leaves the stack to f:
+                # it pops what f pops (0x00430580)
+                tgt = _thunk_target(code, va)
+                if tgt is not None:
+                    _POPS[(game, va)] = None       # a loop of thunks ends here
+                    out = callee_pops(game, f"sub_{tgt:08X}")
     except Exception:
         out = None
     _POPS[(game, va)] = out
     return out
+
+
+def _thunk_target(code: bytes, va: int) -> Optional[int]:
+    """The function a short thunk jumps to: straight-line code that leaves esp alone (at most 6 instructions)
+    ending in `jmp target`. None for anything else."""
+    from capstone import Cs, CS_ARCH_X86, CS_MODE_32
+    md = Cs(CS_ARCH_X86, CS_MODE_32)
+    for k, ins in enumerate(md.disasm(code[:64], va)):
+        if k >= 6:
+            return None
+        mn, op = ins.mnemonic, ins.op_str
+        if mn == "jmp":
+            return int(op, 16) if op.startswith("0x") else None
+        if mn.startswith("j") or mn in ("push", "pop", "call", "ret", "leave", "int3") or op.startswith("esp") \
+                or op.startswith("ebp"):
+            return None
+    return None
 
 
 def _first_ret(code: bytes, va: int, span: int) -> Optional[int]:

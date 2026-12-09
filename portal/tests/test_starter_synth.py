@@ -475,3 +475,28 @@ def test_two_cdecl_calls_sharing_one_cleanup_each_take_their_own_pushes(tmp_path
             + bytes.fromhex("83 C4 28 5E C3"))
     cpp = starter(image_with(tmp_path, code), code, "Foo::vfunc_03")
     assert cpp.count("sub_00011100(1, 0, 0, 0, -1)") == 2, cpp
+
+
+def test_a_thunk_pops_what_the_function_it_jumps_to_pops():
+    """`mov ecx, [ecx+14h]; jmp f` leaves the stack to f; anything that touches the stack is not a thunk."""
+    import starter_synth as SS
+    va = 0x00430580
+    assert SS._thunk_target(bytes.fromhex("8B 49 14 E9 A8 24 00 00"), va) == va + 8 + 0x24A8
+    assert SS._thunk_target(bytes.fromhex("56 8B 49 14 E9 A8 24 00 00"), va) is None
+    assert SS._thunk_target(bytes.fromhex("8B 44 24 04 C3"), va) is None
+
+
+def test_two_calls_through_a_register_sharing_one_cleanup_each_take_their_own_push(tmp_path):
+    """push 1; call edi; mov esi, eax; push 2; call edi; add esp, 8: cdecl, one argument each (0x00493480)."""
+    code = bytes.fromhex("56 57 8B 7C 24 0C 6A 01 FF D7 8B F0 6A 02 FF D7 83 C4 08 03 C6 5F 5E C3")
+    cpp = starter(image_with(tmp_path, code), code, "sub_00011000")
+    assert "(1)" in cpp and "(2)" in cpp and "(1, " not in cpp, cpp
+
+
+def test_the_frame_going_away_is_not_a_shared_cleanup(tmp_path):
+    """sub esp, 10h; ...; push x3; call [eax+0Ch]; push y; call f; add esp, 10h; ret: the add takes off the frame,
+    so the virtual call keeps its three arguments (0x00671ED0)."""
+    code = (bytes.fromhex("8B 01 83 EC 10 8D 14 24 52 8B 54 24 1C 52 8B 54 24 1C 52 FF 50 0C 8B 44 24 1C 50 8D 4C 24 04")
+            + call(0x1F, OTHER) + bytes.fromhex("83 C4 10 C2 0C 00"))
+    cpp = starter(image_with(tmp_path, code), code, "Foo::vfunc_02")
+    assert "TODO" not in cpp and "vfunc_03(a1, a2" in cpp, cpp
