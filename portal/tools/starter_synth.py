@@ -1277,7 +1277,7 @@ class Lifter:
                 keep_ecx = None
                 if x.off not in backward and edges and all(e[0] and e[1] is not None for e in edges) \
                         and all(_same(self, e[1], edges[0][1]) for e in edges) \
-                        and isinstance(edges[0][1], (This, Temp, Arg, FieldAddr, GlobAddr)):
+                        and isinstance(edges[0][1], (This, Temp, Arg, FieldAddr, GlobAddr, Field)):
                     keep_ecx = edges[0][1]
                 if dead and x.off in saved_state:
                     self.depth, self.fpu = saved_state[x.off][0], list(saved_state[x.off][1])
