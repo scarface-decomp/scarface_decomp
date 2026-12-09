@@ -296,6 +296,32 @@ compile it, read each relocation's target out of the look-alike's bytes, replace
 class name from the look-alike's type information, check again. 151 functions came from 7 hand-written members
 this way; about 760 functions in 268 groups are still open.
 
+## PC build: functions with an exception frame (what the starter now writes)
+
+About a quarter of the open PC functions start with `push -1; push handler; mov eax,fs:[0]`. The frame says the
+function holds something with a destructor, and `reports/eh_frames_pc.json` says what and in which order. Since
+December 2026 the starter (`portal/tools/starter_synth.py`) reads that record and writes the C++ for the
+commonest shapes; `check` then compares the frame's own data (handler, states, clean-up code) too. All "pc:".
+
+| What the bytes show | What is written |
+|---|---|
+| the frame's own instructions: three pushes, `mov fs:[0],esp`, `mov [esp+n], state`, `mov ecx,[esp+n]; mov fs:[0],ecx` | Nothing. They come from the objects below. |
+| any call inside a function with a frame | Declared **without** `extern "C"` (`void __cdecl sub_006DF3F0(int);`): an `extern "C"` function "cannot throw" and the frame is left out. |
+| `lea ecx,[local]; push 6; call C` ... `lea ecx,[local]; call D` before every way out (0x004ABBD0) | A local object: `Class_<D> local_10(6);`. The class is **named for its destructor's address**, the one name from which the checker reads where the destructor is (`names.json`'s `X::~X` names the deleting destructor). Its constructor is an inline one that calls on: `Class_0043C730(int a1) { sub_0043C710(a1); }`, which compiles to the same call and is checked like any call. |
+| `push 5; call F; add esp,4; state = 0` ... `state = -1; call G` with no `ecx`, and the frame's destructor is only `jmp G` (0x004EFA70) | A scope guard with inline constructor and destructor: `class Class_<dtor> { Class_<dtor>(int a1) { F(a1); } ~Class_<dtor>() { G(); } };` and `Class_<dtor> local_10(5);`. |
+| the object is in an argument's place and alive from the start; its destructor is called at the end (0x00529A50) | A class **passed by value**: `void f(int a1, Class_<D> a2)`. The callee destroys it. |
+| `push n; call 0x0043CE00; mov [slot],eax; test eax,eax; state = k; je null; mov ecx,eax; call C; ..; null: xor eax,eax` and the frame frees `[slot]` with 0x0043CE70 (0x00529D70) | `new Class_<C>(args)`: one expression, the class named for its **constructor's** address with `char m_pad00[n]`. The global `operator new` and `operator delete` need no declaration; the checker ties them to the functions `names.json` calls OperatorNew and OperatorDelete. Another allocator is the class's own inline `operator new`. |
+| in a constructor: `call B` with `ecx` still `this`, `state = 0`, the vtable store, members, `mov eax,esi` (0x0041EE80) | `class Class_<va> : public Class_<base's destructor>` and `Class_<va>::Class_<va>() { body }`. The base is `class __declspec(novtable) Class_<D> { Class_<D>() { sub_<B>(); } void sub_<B>(); ~Class_<D>(); virtual void vfunc_00(); };`: `novtable` keeps the inline constructor from storing a vtable of its own (the game's base constructor does that inside the call). The vtable store and `return this` are the compiler's. |
+| plain member stores between the base constructor's call and `state = 0` (0x0052D730) | They belong to the **base's** inline constructor: `Class_<D>(int b1) { sub_<B>(); m_Field08 = b1; }` with the member declared in the base. Written in the derived class the compiler places them after the vtable store. |
+| `lea ecx,[esi+n]; call C` on a member the frame knows, in a constructor | A member with a destructor: `Class_<member's destructor> m_Field20;`, with arguments an entry of the initializer list; every plain store before it is an entry too (`: m_Field1C(0), m_Field20(a2)`). |
+| a destructor: its vtable store first, the body, `lea ecx,[esi+n]; call D` for each member (last member first), `mov ecx,esi; call BaseD` | `Class_<va>::~Class_<va>() { body }`; the members are `Class_<D> m_FieldNN;` and the base `class Class_<BaseD> { ~Class_<BaseD>(); virtual void vfunc_00(); };`. None of those calls is written. |
+| the same without the vtable store at the start (0x00536C40) | The class declares **no destructor**: the compiler writes it. The base gets `virtual ~Class_<BaseD>();`, the file defines an empty constructor only to make the compiler write the destructor out, and a `// verify:` line picks it (`--match '??1Class_<va>@@'`). |
+| such a destructor ending in a vtable store instead of the base's call (0x0052D4D0) | The base's destructor is inline: `virtual ~Class_<BaseD>() {}`. |
+
+`check` picks the constructor or destructor of `Class_<va>` for the address when nothing is called `sub_<va>`.
+What the starter does not write yet: function-local statics (`static T x(..);` behind a guard bit), objects
+whose constructor is inline (plain stores, then the state), arrays of objects, `try` blocks.
+
 ## PC build: idioms from the Direct3D context class (rounds 1235, 1236)
 
 All "pc:" (measured on PC functions that VERIFIED; not re-measured on Xbox).

@@ -505,6 +505,14 @@ def select_function(funcs: List[ObjFunction], match_substr: str = "",
                 return exact[0], ""
             return None, ("Several functions match '" + match_substr + "': " + ", ".join(f.name for f in hits)
                           + ". Keep only the target function out-of-line in this translation unit.")
+    m = re.fullmatch(r"sub_([0-9A-Fa-f]{8})", match_substr or "")
+    if m and not any(match_substr in f.name for f in main):
+        # A constructor or destructor cannot carry a sub_ name: a class named for the address being checked
+        # (Class_0040E880, the convention constructor_named_for and destructor_named_for read) has it as its
+        # one constructor or its destructor, whichever this object file defines.
+        own = [f for f in main if f.name.startswith(("??0Class_" + m.group(1).upper() + "@", "??1Class_" + m.group(1).upper() + "@"))]
+        if len(own) == 1:
+            return own[0], ""
     m = re.match(r"vfunc_[0-9]+@(.+)$", match_substr or "")
     if m and not any(match_substr in f.name for f in main):
         # A virtual slot not yet named is often the class's deleting destructor: written as a destructor,
@@ -916,12 +924,19 @@ def same_checked_code_there(coff: "CoffObject", sym, image, va: int, known_symbo
     return True
 
 
+# The global allocation operators have no name of their own to write: `new T` and the clean-up of a failed
+# constructor call them by the compiler's fixed names. They are the functions reports/names.json calls
+# OperatorNew and OperatorDelete (named from the code: what every `new` and `delete` of the game calls).
+GLOBAL_OPERATORS = {"??2@YAPAXI@Z": "OperatorNew", "??3@YAXPAX@Z": "OperatorDelete"}
+
+
 def _tied(coff: "CoffObject", sym, image, va: int, known_symbols: Dict[str, int],
           known_names: Dict[str, int], depth: int = 0) -> Tuple[str, str]:
     """("ok" | "bad" | "unverified", why) for a symbol the exception-frame data refers to, by the same rules
     as a call in the function itself, plus the type-information check for a destructor."""
     for want in (address_named(sym.name), known_symbols.get(sym.name), known_names.get(sym.name),
-                 known_names.get(qualified_name(sym.name) or underscore_name(sym.name) or "")):
+                 known_names.get(qualified_name(sym.name) or underscore_name(sym.name) or ""),
+                 known_names.get(GLOBAL_OPERATORS.get(sym.name, ""))):
         if want is not None:
             return ("ok", "") if want == va else ("bad", f"'{sym.name}' is at 0x{want:08X}, but the original's exception "
                                                          f"frame uses 0x{va:08X}")
@@ -1187,6 +1202,13 @@ def compare_function(target: bytes, fn: ObjFunction, coff: CoffObject, fn_va: Op
                     else:
                         verdict, why = "bad", (f"+0x{off:X}: '{sym.name}' is at 0x{want:08X}, but the original "
                                                f"uses 0x{sym_va_in_orig:08X} here")
+                elif GLOBAL_OPERATORS.get(sym.name) in known_names:
+                    want = known_names[GLOBAL_OPERATORS[sym.name]]
+                    if want == sym_va_in_orig:
+                        verdict = "ok"
+                    else:
+                        verdict, why = "bad", (f"+0x{off:X}: the global '{GLOBAL_OPERATORS[sym.name]}' is at 0x{want:08X}, but "
+                                               f"the original calls 0x{sym_va_in_orig:08X} here")
                 elif (qualified_name(sym.name) or underscore_name(sym.name)) in known_names:
                     want = known_names[qualified_name(sym.name) or underscore_name(sym.name)]
                     if want == sym_va_in_orig:
@@ -1258,6 +1280,9 @@ def compare_function(target: bytes, fn: ObjFunction, coff: CoffObject, fn_va: Op
                 status[off + k] = "diff"
         else:
             unverified += 1
+            if sym is not None:
+                notes.append(f"+0x{off:X}: '{sym.name}' could not be tied to the original's address"
+                             + (f" 0x{orig_target:08X}" if fn_va is not None and typ in (REL_DIR32, REL_REL32) else ""))
 
     matched = 0
     details = []

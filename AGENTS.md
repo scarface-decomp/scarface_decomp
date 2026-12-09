@@ -77,7 +77,9 @@ the work that needs neither: **writing descriptions** (below).
   (`reports/eh_frames_pc.json`, from `portal/tools/eh_frames.py`): the game's own record of the objects with
   destructors the source holds, in the order they are built (a local, a member of `this`, memory from `new`
   whose constructor may throw, a function-local `static`), whose destructor cleans each up, and the types its
-  `catch` clauses take. That is exact: a match builds the same things in the same order.
+  `catch` clauses take. That is exact: a match builds the same things in the same order. The starter reads the
+  same record and writes the commonest shapes itself (a local object, a scope guard, `new`, a constructor
+  with a base class, a destructor): `docs/COMPILER_NOTES.md`, "functions with an exception frame".
 - `packet` prints a `lead:` line when published research ties a function with no class of its own to one
   (`reports/class_hints_pc.json` for 10,512 PC functions with no class in their name yet; 7,036 from the
   project's own class map, `portal/tools/class_map.py`, read from the game's run-time type information,

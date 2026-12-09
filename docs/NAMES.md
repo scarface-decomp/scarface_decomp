@@ -187,6 +187,10 @@ Constructors and destructors:
   overloads can share one `name` (`pure3d::Shader::Shader` at 0x255CD0 with no arguments and at 0x255D10
   with `"decorated": "??0Shader@pure3d@@QAE@PBDH@Z"`): the check refuses a shared name only when two of
   the entries give no `decorated` name or the same one.
+* The **global `operator new(unsigned)` and `operator delete(void*)`** have no name to write (`new T` and
+  the clean-up of a failed constructor call them by the compiler's fixed names, `??2@YAPAXI@Z` and
+  `??3@YAXPAX@Z`). They are checked against the functions named `OperatorNew` and `OperatorDelete`
+  (PC 0x0043CE00 and 0x0043CE70), so those two names must stay with the game's own allocation functions.
 * names.json's `Class::~Class` is the **scalar deleting destructor** (`??_G`, the one that takes the delete
   flag). A call to the plain destructor (`??1`) is never checked against that address.
 * A call to a **plain destructor** (`??1`) is checked without names.json in two cases: the class has

@@ -466,3 +466,15 @@ def test_an_unnamed_slot_written_as_a_destructor_picks_the_deleting_destructor()
     assert fn is not None and fn.name.startswith("??_G"), why
     fn, why = MV.select_function(funcs, "vfunc_03@OtherClass@pure3d@")
     assert fn is None
+
+
+def test_select_function_takes_the_constructor_or_destructor_of_a_class_named_for_the_address():
+    """A constructor cannot be called sub_XXXXXXXX: Class_<address> has it as its constructor or destructor."""
+    helper = _fn("??0Class_00435D70@@QAE@XZ")                  # an inline constructor of another class
+    ctor = _fn("??0Class_0041EE80@@QAE@XZ")
+    assert MV.select_function([helper, ctor], "sub_0041EE80")[0] is ctor
+    dtor = _fn("??1Class_0041EE80@@QAE@XZ")
+    assert MV.select_function([helper, dtor], "sub_0041EE80")[0] is dtor
+    assert MV.select_function([ctor, dtor], "sub_0041EE80")[0] is None     # both: the file must say which
+    named = _fn("?sub_0041EE80@@YAXXZ")
+    assert MV.select_function([ctor, named], "sub_0041EE80")[0] is named   # the address name still wins
