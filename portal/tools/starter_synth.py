@@ -1916,6 +1916,24 @@ class Lifter:
         self.stmts.append(SIf(c, f"L_{x.branch:02X}"))
         return True
 
+    def _args_for_next(self, i: int, avail: int) -> bool:
+        """Whether the pushes pending at the call at i are all the next call's: that call is followed by an
+        `add esp` that takes off exactly them and the ones pushed between the two calls."""
+        p = 0
+        for k in range(i + 1, min(i + 24, len(self.insns))):
+            y = self.insns[k]
+            if y.off in getattr(self, "targets", ()) or y.mn in ("ret", "retn", "pop") or y.mn.startswith("j"):
+                return False
+            if y.mn == "push":
+                p += 1
+            elif y.mn == "call":
+                z = self.insns[k + 1] if k + 1 < len(self.insns) else None
+                return (z is not None and z.mn == "add" and isinstance(z.ops[0], Reg) and z.ops[0].parent == "esp"
+                        and isinstance(z.ops[1], Imm) and s32(z.ops[1].value) == 4 * (p + avail) and p > 0)
+            elif any(isinstance(o, Reg) and o.parent == "esp" for o in y.ops[:1]):
+                return False
+        return False
+
     def _later_cleanup(self, i: int) -> bool:
         """Whether an `add esp, N` that takes off at least the pushes now pending comes before the next ret."""
         need = 4 * len(self.pushes)
@@ -1971,6 +1989,8 @@ class Lifter:
                 # (a member function with a plain ret takes no arguments: it would pop them itself)
                 cleanup = n = avail           # cdecl, its clean-up merged into a later `add esp`
                 popped = None
+            if popped is None and self._args_for_next(self.i, avail):
+                popped = 0                    # `push 0.5; push 1000.0; call [eax+9Ch]; push eax; call f; add esp, 0Ch`
             if popped is not None:
                 # the callee's own `ret N` says how many of the pushes are its arguments: a value pushed
                 # before a call that takes none belongs to the call after it (`Get()->Put(x)` pushes x first)
