@@ -1,9 +1,7 @@
 // ============================================================================
-// SCARFACE: THE WORLD IS YOURS — Retail PC Scarface.exe v1.00.2, engine/ResourceLoader.cpp (4 verified)
+// SCARFACE: THE WORLD IS YOURS — Retail PC Scarface.exe v1.00.2, engine/ResourceLoader.cpp (5 verified)
 // GENERATED from reports/verified_registry.json by portal/tools/registry_outputs.py. Do not edit.
-// PROGRESS: 4 of 5 functions matched (80.00%). NOT COMPLETE YET.
-// The 1 still to do are listed in their place in Original_Binary_Order_PC_1002.cpp as "// [TODO] address name (size)"
-// lines, so you can see what is missing and where; matched ones are the C++ itself.
+// PROGRESS: COMPLETE. All 5 functions are matched.
 // Every [VERIFIED] block compiled byte-for-byte with Microsoft (R) 32-bit C/C++ Optimizing Compiler Version 13.10.3052 for 80x86.
 // Blocks marked 'excerpt' are cut from the named source file and are built from that file;
 // every other block compiles on its own. The file as a whole is not one translation unit.
@@ -168,6 +166,70 @@ void ResourceLoader::vfunc_37()
         }
         m_FieldB8 = false;
     }
+}
+
+// ============================================================================
+// [VERIFIED] ResourceLoader::vfunc_38 (0x005FE640, 119 B)
+// By: RRutherrfordd (Founder) | Flags: /O2 /Ot /Oy /G7 /Gd /GR /EHsc /Zp4
+// ============================================================================
+// bin: pc
+// va: 0x005FE640
+// tool: the portal's starter code (no AI), picked by Claude Opus 5.5
+
+// sub_005FE640 (PC 0x005FE640, 119 bytes)
+// Starter code written from the disassembly. Names and types are guesses; rename and
+// retype them as you work it out. Calls and globals already use their real addresses.
+
+struct Object
+{
+    void sub_005F76A0(int);
+    void sub_005F7980(int);
+};
+
+class Class_005FE640
+{
+public:
+    void sub_005FE640(int a1);
+    char m_pad00[0x77];
+    unsigned char m_Field77; // +0x77
+    int m_Field78; // +0x78
+    int m_Field7C; // +0x7C
+    char m_pad80[0x38];
+    unsigned char m_FieldB8; // +0xB8
+};
+
+void Class_005FE640::sub_005FE640(int a1)
+{
+    int r_ebp, r_edi;
+
+    if (m_Field77 & 1) {
+        if (m_FieldB8) goto L_71;
+        r_edi = 0;
+        if (m_Field78 > 0) {
+            r_ebp = (int)(&m_Field7C);
+            do {
+                ((Object*)*(int*)r_ebp)->sub_005F7980(64);
+                r_edi += 1;
+                r_ebp += 4;
+            } while (r_edi < m_Field78);
+        }
+        m_FieldB8 = 1;
+        return;
+    }
+    if (m_FieldB8) {
+        r_edi = 0;
+        if (m_Field78 > 0) {
+            r_ebp = (int)(&m_Field7C);
+            do {
+                ((Object*)*(int*)r_ebp)->sub_005F76A0(64);
+                r_edi += 1;
+                r_ebp += 4;
+            } while (r_edi < m_Field78);
+        }
+        m_FieldB8 = 0;
+    }
+L_71:
+    ;
 }
 
 // ============================================================================

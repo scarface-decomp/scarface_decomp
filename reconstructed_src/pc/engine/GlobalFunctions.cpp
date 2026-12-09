@@ -1,8 +1,8 @@
 // ============================================================================
-// SCARFACE: THE WORLD IS YOURS — Retail PC Scarface.exe v1.00.2, engine/GlobalFunctions.cpp (10718 verified)
+// SCARFACE: THE WORLD IS YOURS — Retail PC Scarface.exe v1.00.2, engine/GlobalFunctions.cpp (10771 verified)
 // GENERATED from reports/verified_registry.json by portal/tools/registry_outputs.py. Do not edit.
-// PROGRESS: 10,718 of 16,930 functions matched (63.31%). NOT COMPLETE YET.
-// The 6,212 still to do are listed in their place in Original_Binary_Order_PC_1002.cpp as "// [TODO] address name (size)"
+// PROGRESS: 10,771 of 16,930 functions matched (63.62%). NOT COMPLETE YET.
+// The 6,159 still to do are listed in their place in Original_Binary_Order_PC_1002.cpp as "// [TODO] address name (size)"
 // lines, so you can see what is missing and where; matched ones are the C++ itself.
 // Every [VERIFIED] block compiled byte-for-byte with Microsoft (R) 32-bit C/C++ Optimizing Compiler Version 13.10.3052 for 80x86.
 // Blocks marked 'excerpt' are cut from the named source file and are built from that file;
@@ -4150,6 +4150,71 @@ extern "C" void __stdcall sub_00402EA0(int, int);
 void __stdcall sub_004049E0(int a1)
 {
     sub_00402EA0(a1, 1);
+}
+
+// ============================================================================
+// [VERIFIED] sub_00404A50 (0x00404A50, 71 B)
+// By: RRutherrfordd (Founder) | Flags: /O2 /Ot /Oy /G7 /Gd /GR /EHsc /Zp4
+// ============================================================================
+// bin: pc
+// va: 0x00404A50
+// tool: Claude Opus 5.5
+// sub_00404A50 (PC 0x00404A50, 71 bytes)
+// Starter code written from the disassembly. Names and types are guesses; rename and
+struct Field17C
+{
+    void sub_004352B0(bool, int);
+};
+struct Flags22C { unsigned char m_Bit0 : 1; unsigned char m_Bit1 : 1; unsigned char m_Bit2 : 1; };
+struct Field178 { char m_pad00[0x22C]; Flags22C m_Flags; void sub_0040ABC0(); };
+class Class_00404A50
+{
+public:
+    bool sub_00404A50();
+    bool sub_00403370();
+    char m_pad00[0x178];
+    Field178* m_Field178; // +0x178
+    Field17C* m_Field17C; // +0x17C
+};
+bool Class_00404A50::sub_00404A50()
+{
+    if (m_Field178) {
+        m_Field178->sub_0040ABC0();
+        if (sub_00403370() && m_Field17C)
+            m_Field17C->sub_004352B0(!m_Field178->m_Flags.m_Bit2, 0);
+    }
+    return true;
+}
+
+// ============================================================================
+// [VERIFIED] sub_00404AA0 (0x00404AA0, 65 B)
+// By: RRutherrfordd (Founder) | Flags: /O2 /Ot /Oy /G7 /Gd /GR /EHsc /Zp4
+// ============================================================================
+// bin: pc
+// va: 0x00404AA0
+// tool: Claude Opus 5.5
+// sub_00404AA0 (PC 0x00404AA0, 65 bytes)
+// Starter code written from the disassembly. Names and types are guesses; rename and
+struct Field17C
+{
+    void sub_004352B0(bool, int);
+};
+struct Flags22C { unsigned char m_Bit0 : 1; unsigned char m_Bit1 : 1; unsigned char m_Bit2 : 1; };
+struct Field178 { char m_pad00[0x22C]; Flags22C m_Flags; };
+class Class_00404AA0
+{
+public:
+    bool sub_00404AA0(int a1);
+    bool sub_00403370();
+    char m_pad00[0x178];
+    Field178* m_Field178; // +0x178
+    Field17C* m_Field17C; // +0x17C
+};
+bool Class_00404AA0::sub_00404AA0(int a1)
+{
+    if (m_Field178 && sub_00403370() && m_Field17C)
+        m_Field17C->sub_004352B0(!m_Field178->m_Flags.m_Bit2, 0);
+    return true;
 }
 
 // ============================================================================
@@ -23429,6 +23494,62 @@ void Class_0042C660::sub_0042C660()
 }
 
 // ============================================================================
+// [VERIFIED] sub_0042C740 (0x0042C740, 81 B)
+// By: RRutherrfordd (Founder) | Flags: /O2 /Ot /Oy /G7 /Gd /GR /EHsc /Zp4
+// ============================================================================
+// bin: pc
+// va: 0x0042C740
+// tool: the portal's starter code (no AI), picked by Claude Opus 5.5
+
+// sub_0042C740 (PC 0x0042C740, 81 bytes)
+// Starter code written from the disassembly. Names and types are guesses; rename and
+// retype them as you work it out. Calls and globals already use their real addresses.
+
+struct Object
+{
+    int sub_0042E560(int);
+};
+
+class Class_0042C740
+{
+public:
+    int sub_0042C740(int a1);
+    char m_pad00[0x2A];
+    unsigned char m_Field2A; // +0x2A
+    char m_pad2B[0x1];
+    int m_Field2C; // +0x2C
+    char m_pad30[0x4];
+    short m_Field34; // +0x34
+};
+
+int Class_0042C740::sub_0042C740(int a1)
+{
+    int r_eax, r_ebp, r_edi, t1;
+
+    if (!m_Field2A) {
+        r_eax = 0;
+        return r_eax;
+    }
+    r_ebp = m_Field34;
+    r_edi = 0;
+    if (r_ebp > 0) {
+        do {
+            r_eax = (short)((unsigned short)r_edi);
+            t1 = *(int*)(m_Field2C + (r_eax * 4));
+            r_eax = ((Object*)*(int*)(m_Field2C + (r_eax * 4)))->sub_0042E560(a1);
+            if ((unsigned char)r_eax) {
+                r_eax = *(short*)(t1 + 42);
+                if (r_eax) goto L_4A;
+            }
+            r_edi += 1;
+        } while (r_edi < r_ebp);
+    }
+    r_eax = 0;
+L_4A:
+    return r_eax;
+}
+
+// ============================================================================
 // [VERIFIED] sub_0042C830 (0x0042C830, 95 B)
 // By: RRutherrfordd (Founder) | Flags: /O2 /Ot /Oy /G7 /Gd /GR /EHsc /Zp4
 // ============================================================================
@@ -33720,6 +33841,156 @@ struct Class_00439170 : public Class_004C03D0
 Class_00439170::~Class_00439170()
 {
     sub_004C0290();
+}
+
+// ============================================================================
+// [VERIFIED] sub_004391C0 (0x004391C0, 99 B)
+// By: RRutherrfordd (Founder) | Flags: /O2 /Ot /Oy /G6 /Gd /GR /EHsc /Zp4
+// ============================================================================
+// bin: pc
+// va: 0x004391C0
+// tool: the portal's starter code (no AI), picked by Claude Opus 5.5
+
+// sub_004391C0 (PC 0x004391C0, 99 bytes)
+// Starter code written from the disassembly. Names and types are guesses; rename and
+// retype them as you work it out. Calls and globals already use their real addresses.
+
+struct Object
+{
+    virtual void vfunc_00();
+    virtual void vfunc_01();
+    virtual void vfunc_02();
+    virtual void vfunc_03();
+    virtual void vfunc_04();
+    virtual void vfunc_05();
+    virtual void vfunc_06();
+    virtual void vfunc_07();
+    virtual void vfunc_08();
+    virtual void vfunc_09();
+    virtual void vfunc_10();
+    virtual void vfunc_11();
+    virtual void vfunc_12();
+    virtual void vfunc_13();
+    virtual void vfunc_14();
+    virtual void vfunc_15();
+    virtual void vfunc_16();
+    virtual void vfunc_17();
+    virtual void vfunc_18();
+    virtual void vfunc_19();
+    virtual void vfunc_20();
+    virtual void vfunc_21();
+    virtual void vfunc_22();
+    virtual void vfunc_23();
+    virtual void vfunc_24();
+    virtual void vfunc_25();
+    virtual void vfunc_26();
+    virtual void vfunc_27();
+    virtual void vfunc_28();
+    virtual void vfunc_29(int);
+    int sub_00438BC0(int, int, int, int);
+    void sub_00444DE0();
+};
+
+extern "C" int DAT_0080C284;
+extern "C" int __cdecl sub_0043CE20(int, int);
+
+int __cdecl sub_004391C0(int a1, int a2, int a3)
+{
+    int r_esi, t2;
+
+    t2 = sub_0043CE20(68, DAT_0080C284);
+    if (t2) {
+        r_esi = *(int*)(a3 + 8);
+        r_esi = ((Object*)t2)->sub_00438BC0(a1, a3, r_esi, DAT_0080C284);
+    } else {
+        r_esi = 0;
+    }
+    if (a2) {
+        if (!r_esi) goto L_5F;
+        ((Object*)a2)->vfunc_29(r_esi);
+        ((Object*)r_esi)->vfunc_07();
+        return r_esi;
+    }
+    if (r_esi) {
+        ((Object*)r_esi)->sub_00444DE0();
+    }
+L_5F:
+    return 0;
+}
+
+// ============================================================================
+// [VERIFIED] sub_00439230 (0x00439230, 99 B)
+// By: RRutherrfordd (Founder) | Flags: /O2 /Ot /Oy /G6 /Gd /GR /EHsc /Zp4
+// ============================================================================
+// bin: pc
+// va: 0x00439230
+// tool: the portal's starter code (no AI), picked by Claude Opus 5.5
+
+// sub_00439230 (PC 0x00439230, 99 bytes)
+// Starter code written from the disassembly. Names and types are guesses; rename and
+// retype them as you work it out. Calls and globals already use their real addresses.
+
+struct Object
+{
+    virtual void vfunc_00();
+    virtual void vfunc_01();
+    virtual void vfunc_02();
+    virtual void vfunc_03();
+    virtual void vfunc_04();
+    virtual void vfunc_05();
+    virtual void vfunc_06();
+    virtual void vfunc_07();
+    virtual void vfunc_08();
+    virtual void vfunc_09();
+    virtual void vfunc_10();
+    virtual void vfunc_11();
+    virtual void vfunc_12();
+    virtual void vfunc_13();
+    virtual void vfunc_14();
+    virtual void vfunc_15();
+    virtual void vfunc_16();
+    virtual void vfunc_17();
+    virtual void vfunc_18();
+    virtual void vfunc_19();
+    virtual void vfunc_20();
+    virtual void vfunc_21();
+    virtual void vfunc_22();
+    virtual void vfunc_23();
+    virtual void vfunc_24();
+    virtual void vfunc_25();
+    virtual void vfunc_26();
+    virtual void vfunc_27();
+    virtual void vfunc_28();
+    virtual void vfunc_29(int);
+    int sub_00438B80(int, int, int, int);
+    void sub_00444DE0();
+};
+
+extern "C" int DAT_0080C284;
+extern "C" int __cdecl sub_0043CE20(int, int);
+
+int __cdecl sub_00439230(int a1, int a2, int a3, int a4)
+{
+    int r_esi, t2;
+
+    t2 = sub_0043CE20(68, DAT_0080C284);
+    if (t2) {
+        r_esi = *(int*)(a4 + 8);
+        r_esi = ((Object*)t2)->sub_00438B80(a1, a4, r_esi, DAT_0080C284);
+    } else {
+        r_esi = 0;
+    }
+    if (a3) {
+        if (!r_esi) goto L_5F;
+        ((Object*)a3)->vfunc_29(r_esi);
+        ((Object*)r_esi)->vfunc_07();
+        return r_esi;
+    }
+    if (r_esi) {
+        ((Object*)r_esi)->sub_00444DE0();
+    }
+L_5F:
+    return 0;
 }
 
 // ============================================================================
@@ -48056,6 +48327,41 @@ int __cdecl sub_00456E50(void)
 }
 
 // ============================================================================
+// [VERIFIED] sub_00457090 (0x00457090, 151 B)
+// By: RRutherrfordd (Founder) | Flags: /O2 /Ot /Oy /G6 /Gd /GR /EHsc /Zp4
+// ============================================================================
+// bin: pc
+// va: 0x00457090
+// tool: Claude Opus 5.5
+
+// sub_00457090 (PC 0x00457090, 151 bytes)
+// Starter code written from the disassembly. Names and types are guesses; rename and
+// retype them as you work it out. Calls and globals already use their real addresses.
+
+extern "C" int DAT_0072F000;
+extern "C" int DAT_0072F004;
+extern "C" int DAT_0072F00C;
+extern "C" int DAT_0072F1F0;
+extern "C" int DAT_007BF72C;
+
+int __cdecl sub_00457090(int a1)
+{
+    char local_20[32];
+    int local_24, local_28, local_2C;
+
+    if (((int (__stdcall*)(int, int, int, int, int))DAT_0072F004)(-0x7FFFFFFE, DAT_007BF72C, 0, 0xF003F, (int)(&local_2C))) {
+        return ((int (__stdcall*)(int))DAT_0072F00C)(local_2C) | -1;
+    }
+    local_24 = 1;
+    local_28 = 32;
+    if (!((int (__stdcall*)(int, int, int, int, int, int))DAT_0072F000)(local_2C, a1, 0, (int)(&local_24), (int)(&local_20), (int)(&local_28))) {
+        ((void (__stdcall*)(int))DAT_0072F00C)(local_2C);
+        return ((int (__cdecl*)(int))DAT_0072F1F0)((int)(&local_20));
+    }
+    return ((int (__stdcall*)(int))DAT_0072F00C)(local_2C) | -1;
+}
+
+// ============================================================================
 // [VERIFIED] sub_00457130 (0x00457130, 11 B)
 // By: RRutherrfordd (Founder) | Flags: /O2 /Ot /Oy /G6 /Gd /GR /EHsc /Zp4
 // What it does: Calls virtual method 14 of the object the global at 0x00831680 points to.
@@ -48931,6 +49237,50 @@ void Class_004578A0::sub_004578A0(int a1)
     if (*(int*)((int)this + (a1 * 4) + 28)) {
         ((Object*)t1)->vfunc_01();
         *(int*)((int)this + (a1 * 4) + 28) = 0;
+    }
+}
+
+// ============================================================================
+// [VERIFIED] sub_004578D0 (0x004578D0, 122 B)
+// By: RRutherrfordd (Founder) | Flags: /O2 /Ot /Oy /G7 /Gd /GR /EHsc /Zp4
+// ============================================================================
+// bin: pc
+// va: 0x004578D0
+// tool: the portal's starter code (no AI), picked by Claude Opus 5.5
+
+// sub_004578D0 (PC 0x004578D0, 122 bytes)
+// Starter code written from the disassembly. Names and types are guesses; rename and
+// retype them as you work it out. Calls and globals already use their real addresses.
+
+struct Object
+{
+    void sub_006608C0();
+    void sub_00660C90(int);
+    void sub_0067C0A0(int, int);
+    int sub_0067CA20(int, int, int, int, int, int);
+};
+
+extern "C" int __cdecl sub_0067BA30(void);
+
+class Class_004578D0
+{
+public:
+    void sub_004578D0(int a1, int a2, int a3, int a4);
+};
+
+void Class_004578D0::sub_004578D0(int a1, int a2, int a3, int a4)
+{
+    char local_40[64], local_48[8];
+    int t3, t5;
+
+    ((Object*)(int)(&local_40))->sub_006608C0();
+    ((Object*)(int)(&local_40))->sub_00660C90((int)(&a2));
+    if (*(int*)((int)this + (a1 * 4) + 28)) {
+        t3 = sub_0067BA30();
+        ((Object*)t3)->sub_0067C0A0(*(int*)((int)this + (a1 * 8) + 48), *(int*)((int)this + (a1 * 8) + 52));
+        t5 = ((Object*)t3)->sub_0067CA20((int)(&local_48), *(int*)((int)this + (a1 * 4) + 28), (int)(&local_40), -0x40800000, 0x3F800000, -1);
+        *(int*)((int)this + (a1 * 8) + 48) = *(int*)t5;
+        *(int*)((int)this + (a1 * 8) + 52) = *(int*)(t5 + 4);
     }
 }
 
@@ -50533,6 +50883,273 @@ void Class_00459780::sub_00459780()
 }
 
 // ============================================================================
+// [VERIFIED] sub_00459BE0 (0x00459BE0, 160 B)
+// By: RRutherrfordd (Founder) | Flags: /O2 /Ot /Oy /G6 /Gd /GR /EHsc /Zp4
+// ============================================================================
+// bin: pc
+// va: 0x00459BE0
+// tool: the portal's starter code (no AI), picked by Claude Opus 5.5
+
+// sub_00459BE0 (PC 0x00459BE0, 160 bytes)
+// Starter code written from the disassembly. Names and types are guesses; rename and
+// retype them as you work it out. Calls and globals already use their real addresses.
+
+struct Object
+{
+    virtual void vfunc_00();
+    virtual void vfunc_01();
+    virtual void vfunc_02();
+    virtual void vfunc_03();
+    virtual void vfunc_04();
+    virtual void vfunc_05();
+    virtual void vfunc_06();
+    virtual void vfunc_07();
+    virtual void vfunc_08();
+    virtual void vfunc_09();
+    virtual void vfunc_10();
+    virtual void vfunc_11();
+    virtual void vfunc_12();
+    virtual void vfunc_13();
+    virtual void vfunc_14();
+    virtual void vfunc_15();
+    virtual void vfunc_16();
+    virtual void vfunc_17(int);
+    virtual void vfunc_18(int);
+    virtual void vfunc_19(int, int);
+    virtual float vfunc_20();
+    virtual void vfunc_21();
+    virtual void vfunc_22();
+    virtual void vfunc_23();
+    virtual void vfunc_24();
+    virtual void vfunc_25();
+    virtual void vfunc_26();
+    virtual void vfunc_27();
+    virtual void vfunc_28();
+    virtual void vfunc_29();
+    virtual void vfunc_30();
+    virtual void vfunc_31();
+    virtual void vfunc_32();
+    virtual void vfunc_33();
+    virtual void vfunc_34();
+    virtual void vfunc_35();
+    virtual void vfunc_36();
+    virtual void vfunc_37();
+    virtual void vfunc_38();
+    virtual void vfunc_39();
+    virtual void vfunc_40();
+    virtual void vfunc_41();
+    virtual void vfunc_42();
+    virtual void vfunc_43();
+    virtual void vfunc_44();
+    virtual void vfunc_45();
+    virtual void vfunc_46();
+    virtual void vfunc_47();
+    virtual void vfunc_48();
+    virtual void vfunc_49();
+    virtual void vfunc_50();
+    virtual void vfunc_51();
+    virtual void vfunc_52();
+    virtual void vfunc_53();
+    virtual void vfunc_54();
+    virtual void vfunc_55();
+    virtual void vfunc_56();
+    virtual void vfunc_57();
+    virtual void vfunc_58();
+    virtual void vfunc_59();
+    virtual void vfunc_60();
+    virtual void vfunc_61();
+    virtual void vfunc_62();
+    virtual void vfunc_63();
+    virtual void vfunc_64(int, int, int, int);
+    void sub_00683340();
+};
+
+extern "C" float DAT_0072F994;
+extern "C" int DAT_00831684;
+extern "C" int DAT_00831688;
+
+class Class_00459BE0
+{
+public:
+    void sub_00459BE0(int a1);
+    char m_pad00[0x30];
+    int m_Field30; // +0x30
+};
+
+void Class_00459BE0::sub_00459BE0(int a1)
+{
+    int r_esi, t2;
+
+    r_esi = *(int*)(m_Field30 + 696);
+    if (r_esi) {
+        ((Object*)DAT_00831684)->vfunc_64(0, 0, 0, 0);
+        do {
+            t2 = *(int*)(r_esi + 80);
+            if (((Object*)*(int*)(r_esi + 84))->vfunc_20() <= DAT_0072F994) {
+                ((Object*)*(int*)DAT_00831688)->vfunc_17(0);
+                ((Object*)*(int*)DAT_00831688)->vfunc_19(0, r_esi + 8);
+                ((Object*)t2)->sub_00683340();
+                ((Object*)*(int*)DAT_00831688)->vfunc_18(0);
+            }
+            r_esi = *(int*)r_esi;
+        } while (r_esi);
+        ((Object*)DAT_00831684)->vfunc_64(1, 1, 1, 1);
+    }
+}
+
+// ============================================================================
+// [VERIFIED] sub_00459F70 (0x00459F70, 150 B)
+// By: RRutherrfordd (Founder) | Flags: /O2 /Ot /Oy /G6 /Gd /GR /EHsc /Zp4
+// ============================================================================
+// bin: pc
+// va: 0x00459F70
+// tool: Claude Opus 5.5
+
+// sub_00459F70 (PC 0x00459F70, 150 bytes)
+// Starter code written from the disassembly. Names and types are guesses; rename and
+// retype them as you work it out. Calls and globals already use their real addresses.
+
+struct Object
+{
+    virtual void vfunc_00();
+    virtual void vfunc_01();
+    virtual void vfunc_02(int, int, int);
+    virtual void vfunc_03();
+    virtual void vfunc_04();
+    virtual void vfunc_05();
+    virtual void vfunc_06();
+    virtual void vfunc_07();
+    virtual void vfunc_08();
+    virtual void vfunc_09();
+    virtual void vfunc_10();
+    virtual void vfunc_11();
+    virtual void vfunc_12();
+    virtual void vfunc_13();
+    virtual void vfunc_14();
+    virtual void vfunc_15();
+    virtual void vfunc_16();
+    virtual void vfunc_17();
+    virtual void vfunc_18();
+    virtual void vfunc_19();
+    virtual void vfunc_20();
+    virtual void vfunc_21();
+    virtual void vfunc_22();
+    virtual void vfunc_23();
+    virtual void vfunc_24();
+    virtual void vfunc_25();
+    virtual void vfunc_26();
+    virtual void vfunc_27();
+    virtual void vfunc_28();
+    virtual void vfunc_29();
+    virtual void vfunc_30();
+    virtual void vfunc_31();
+    virtual void vfunc_32();
+    virtual void vfunc_33();
+    virtual void vfunc_34();
+    virtual void vfunc_35();
+    virtual void vfunc_36();
+    virtual void vfunc_37();
+    virtual void vfunc_38();
+    virtual void vfunc_39();
+    virtual void vfunc_40();
+    virtual void vfunc_41();
+    virtual void vfunc_42();
+    virtual void vfunc_43();
+    virtual void vfunc_44();
+    virtual void vfunc_45();
+    virtual void vfunc_46();
+    virtual void vfunc_47();
+    virtual void vfunc_48();
+    virtual void vfunc_49();
+    virtual void vfunc_50();
+    virtual void vfunc_51();
+    virtual void vfunc_52();
+    virtual void vfunc_53();
+    virtual void vfunc_54();
+    virtual void vfunc_55();
+    virtual void vfunc_56();
+    virtual void vfunc_57();
+    virtual void vfunc_58();
+    virtual void vfunc_59();
+    virtual void vfunc_60();
+    virtual void vfunc_61();
+    virtual void vfunc_62();
+    virtual void vfunc_63();
+    virtual void vfunc_64();
+    virtual void vfunc_65();
+    virtual void vfunc_66();
+    virtual void vfunc_67();
+    virtual void vfunc_68();
+    virtual void vfunc_69();
+    virtual void vfunc_70();
+    virtual void vfunc_71();
+    virtual void vfunc_72();
+    virtual void vfunc_73();
+    virtual void vfunc_74();
+    virtual void vfunc_75();
+    virtual void vfunc_76();
+    virtual void vfunc_77();
+    virtual void vfunc_78();
+    virtual void vfunc_79();
+    virtual void vfunc_80();
+    virtual void vfunc_81();
+    virtual void vfunc_82();
+    virtual void vfunc_83();
+    virtual void vfunc_84();
+    virtual void vfunc_85();
+    virtual void vfunc_86();
+    virtual void vfunc_87();
+    virtual void vfunc_88();
+    virtual void vfunc_89();
+    virtual void vfunc_90();
+    virtual void vfunc_91();
+    virtual void vfunc_92();
+    virtual void vfunc_93();
+    virtual void vfunc_94();
+    virtual void vfunc_95();
+    virtual void vfunc_96();
+    virtual void vfunc_97();
+    virtual void vfunc_98();
+    virtual void vfunc_99();
+    virtual int vfunc_100(int);
+    void sub_00469E40(int);
+    void sub_00469E70(int);
+    void sub_00683340();
+};
+
+extern "C" int DAT_008111D0;
+extern "C" int DAT_00831684;
+
+class Class_00459F70
+{
+public:
+    void sub_00459F70();
+};
+
+void Class_00459F70::sub_00459F70()
+{
+    int local_18[3], local_C[3], r_edi, r_esi;
+
+    r_esi = (int)this;
+    ((Object*)*(int*)(DAT_008111D0 + 28))->sub_00469E40((int)(&local_C[0]));
+    ((Object*)*(int*)(DAT_008111D0 + 28))->sub_00469E70((int)(&local_18[0]));
+    r_edi = ((Object*)DAT_00831684)->vfunc_100(0x200300);
+    if (r_edi) {
+        ((Object*)r_edi)->vfunc_02(local_18[0], local_18[1], local_18[2]);
+    }
+    r_esi = *(int*)(*(int*)(r_esi + 48) + 792);
+    if (r_esi) {
+        do {
+            ((Object*)*(int*)(r_esi + 80))->sub_00683340();
+            r_esi = *(int*)r_esi;
+        } while (r_esi);
+    }
+    if (r_edi) {
+        ((Object*)r_edi)->vfunc_02(local_C[0], local_C[1], local_C[2]);
+    }
+}
+
+// ============================================================================
 // [VERIFIED] sub_0045A620 (0x0045A620, 95 B)
 // By: RRutherrfordd (Founder) | Flags: /O2 /Ot /Oy /G6 /Gd /GR /EHsc /Zp4
 // What it does: Gets extension 0x200200 from the global context, begins it, runs two steps on each item of the member list at +0x378, then ends it.
@@ -50743,6 +51360,155 @@ void Class_0045A770::sub_0045A770(int a1)
             esi = *(char**)esi;
         } while (esi != 0);
     }
+}
+
+// ============================================================================
+// [VERIFIED] sub_0045AC10 (0x0045AC10, 128 B)
+// By: RRutherrfordd (Founder) | Flags: /O2 /Ot /Oy /G7 /Gd /GR /EHsc /Zp4
+// ============================================================================
+// bin: pc
+// va: 0x0045AC10
+// tool: the portal's starter code (no AI), picked by Claude Opus 5.5
+
+// sub_0045AC10 (PC 0x0045AC10, 128 bytes)
+// Starter code written from the disassembly. Names and types are guesses; rename and
+// retype them as you work it out. Calls and globals already use their real addresses.
+
+struct Object
+{
+    virtual void vfunc_00();
+    virtual void vfunc_01();
+    virtual void vfunc_02();
+    virtual void vfunc_03();
+    virtual void vfunc_04();
+    virtual void vfunc_05();
+    virtual void vfunc_06();
+    virtual void vfunc_07();
+    virtual void vfunc_08();
+    virtual void vfunc_09();
+    virtual void vfunc_10();
+    virtual void vfunc_11();
+    virtual void vfunc_12();
+    virtual void vfunc_13();
+    virtual void vfunc_14();
+    virtual void vfunc_15();
+    virtual void vfunc_16();
+    virtual void vfunc_17();
+    virtual void vfunc_18();
+    virtual void vfunc_19();
+    virtual void vfunc_20();
+    virtual void vfunc_21();
+    virtual void vfunc_22();
+    virtual void vfunc_23();
+    virtual void vfunc_24();
+    virtual void vfunc_25();
+    virtual void vfunc_26();
+    virtual void vfunc_27();
+    virtual void vfunc_28();
+    virtual void vfunc_29();
+    virtual void vfunc_30();
+    virtual void vfunc_31();
+    virtual void vfunc_32();
+    virtual void vfunc_33();
+    virtual void vfunc_34();
+    virtual void vfunc_35(int);
+    virtual void vfunc_36(int);
+    virtual void vfunc_37();
+    virtual void vfunc_38();
+    virtual void vfunc_39();
+    virtual void vfunc_40();
+    virtual void vfunc_41();
+    virtual void vfunc_42();
+    virtual void vfunc_43();
+    virtual void vfunc_44();
+    virtual void vfunc_45();
+    virtual void vfunc_46();
+    virtual void vfunc_47();
+    virtual void vfunc_48();
+    virtual void vfunc_49();
+    virtual void vfunc_50();
+    virtual void vfunc_51();
+    virtual void vfunc_52();
+    virtual void vfunc_53();
+    virtual void vfunc_54();
+    virtual void vfunc_55();
+    virtual void vfunc_56();
+    virtual void vfunc_57();
+    virtual void vfunc_58();
+    virtual void vfunc_59();
+    virtual void vfunc_60();
+    virtual void vfunc_61();
+    virtual void vfunc_62();
+    virtual void vfunc_63();
+    virtual void vfunc_64();
+    virtual void vfunc_65();
+    virtual void vfunc_66();
+    virtual void vfunc_67();
+    virtual void vfunc_68();
+    virtual void vfunc_69();
+    virtual void vfunc_70();
+    virtual void vfunc_71();
+    virtual void vfunc_72();
+    virtual void vfunc_73();
+    virtual void vfunc_74();
+    virtual void vfunc_75();
+    virtual void vfunc_76();
+    virtual void vfunc_77();
+    virtual void vfunc_78();
+    virtual void vfunc_79();
+    virtual void vfunc_80();
+    virtual void vfunc_81();
+    virtual void vfunc_82();
+    virtual void vfunc_83();
+    virtual void vfunc_84();
+    virtual void vfunc_85();
+    virtual void vfunc_86();
+    virtual void vfunc_87();
+    virtual void vfunc_88();
+    virtual void vfunc_89();
+    virtual void vfunc_90();
+    virtual void vfunc_91();
+    virtual void vfunc_92();
+    virtual void vfunc_93();
+    virtual void vfunc_94();
+    virtual void vfunc_95();
+    virtual void vfunc_96();
+    virtual void vfunc_97();
+    virtual void vfunc_98();
+    virtual void vfunc_99();
+    virtual int vfunc_100(int);
+    void sub_0046B930(int);
+};
+
+extern "C" int DAT_008111D0;
+extern "C" int DAT_00831684;
+
+class Class_0045AC10
+{
+public:
+    void sub_0045AC10();
+    void sub_00459910(int, int);
+    char m_pad00[0x30];
+    int m_Field30; // +0x30
+};
+
+void Class_0045AC10::sub_0045AC10()
+{
+    int r_edi, r_esi, t3;
+
+    ((Object*)*(int*)(DAT_008111D0 + 28))->sub_0046B930(1);
+    sub_00459910(78, 0);
+    r_edi = 0;
+    do {
+        t3 = *(int*)(m_Field30 + 948);
+        r_esi = ((Object*)DAT_00831684)->vfunc_100(267);
+        if (t3) {
+            ((Object*)r_esi)->vfunc_35(r_edi);
+        }
+        sub_00459910(79, 0);
+        ((Object*)r_esi)->vfunc_36(r_edi);
+        r_edi += 1;
+    } while (r_edi < 2);
 }
 
 // ============================================================================
@@ -89421,6 +90187,51 @@ L_57:
 }
 
 // ============================================================================
+// [VERIFIED] sub_004B4EF0 (0x004B4EF0, 79 B)
+// By: RRutherrfordd (Founder) | Flags: /O2 /Ot /Oy /G7 /Gd /GR /EHsc /Zp4
+// ============================================================================
+// bin: pc
+// va: 0x004B4EF0
+// tool: the portal's starter code (no AI), picked by Claude Opus 5.5
+
+// sub_004B4EF0 (PC 0x004B4EF0, 79 bytes)
+// Starter code written from the disassembly. Names and types are guesses; rename and
+// retype them as you work it out. Calls and globals already use their real addresses.
+
+extern "C" int DAT_007C68D8;
+extern "C" int DAT_0081D5E4;
+extern "C" int __cdecl sub_0043CE20(int, int);
+
+int __cdecl sub_004B4EF0(int a1)
+{
+    int r_eax, r_ecx, r_esi, t2;
+
+    r_ecx = DAT_0081D5E4;
+    r_eax = *(int*)r_ecx;
+    r_ecx = *(int*)(r_ecx + 4);
+    r_esi = a1;
+    if (r_eax != r_ecx) {
+        do {
+            if (*(int*)*(int*)r_eax == r_esi) goto L_4D;
+            r_eax += 4;
+        } while (r_eax != r_ecx);
+    }
+    r_eax = DAT_007C68D8;
+    r_eax = sub_0043CE20(4, r_eax);
+    *(int*)r_eax = r_esi;
+    r_ecx = *(int*)(DAT_0081D5E4 + 4);
+    t2 = DAT_0081D5E4;
+    if ((unsigned int)r_ecx < (unsigned int)*(int*)(DAT_0081D5E4 + 8)) {
+        r_esi = r_ecx + 4;
+        *(int*)(t2 + 4) = r_esi;
+        if (!r_ecx) goto L_4D;
+        *(int*)r_ecx = r_eax;
+    }
+L_4D:
+    return r_eax;
+}
+
+// ============================================================================
 // [VERIFIED] sub_004B4FA0 (0x004B4FA0, 41 B)
 // By: dnb4ever | Flags: /O2 /Ot /Oy /G6 /Gd /GR /EHsc /Zp4
 // What it does: Returns whether the given value appears in a global list of pointers.
@@ -90510,6 +91321,68 @@ extern "C" int sub_004B83B0(Obj* o)
 }
 
 // ============================================================================
+// [VERIFIED] sub_004B8990 (0x004B8990, 108 B)
+// By: RRutherrfordd (Founder) | Flags: /O2 /Ot /Oy /G7 /Gd /GR /EHsc /Zp4
+// ============================================================================
+// bin: pc
+// va: 0x004B8990
+// tool: the portal's starter code (no AI), picked by Claude Opus 5.5
+
+// sub_004B8990 (PC 0x004B8990, 108 bytes)
+// Starter code written from the disassembly. Names and types are guesses; rename and
+// retype them as you work it out. Calls and globals already use their real addresses.
+
+struct Object
+{
+    virtual void vfunc_00();
+    virtual int vfunc_01(int, int);
+};
+
+extern "C" int __cdecl sub_004B4A60(int);
+extern "C" int __cdecl sub_004B4AB0(void);
+
+class Class_004B8990
+{
+public:
+    int sub_004B8990(int a1);
+};
+
+int Class_004B8990::sub_004B8990(int a1)
+{
+    int local_4, r_eax, r_ebp, r_edi, r_esi, t2, t5;
+    bool t3;
+
+    r_esi = (int)this;
+    r_eax = sub_004B4AB0();
+    t2 = (*(int*)(r_eax + 4) - *(int*)r_eax) >> 2;
+    if (!((*(int*)(r_eax + 4) - *(int*)r_eax) >> 2)) goto L_67;
+    r_ebp = a1;
+    r_edi = r_esi + 12;
+    local_4 = t2;
+L_21:
+    r_esi = 0;
+L_23:
+    t3 = *(bool*)(r_edi + r_esi);
+    if (*(bool*)(r_edi + r_esi) != 255) {
+        r_eax = sub_004B4A60(1);
+        r_eax = *(int*)(*(int*)r_eax + (((unsigned char)t3) * 4));
+        if (!r_eax) goto L_52;
+        t5 = *(int*)(r_eax + 4);
+        if (!*(int*)(r_eax + 4)) goto L_52;
+        r_eax = *(int*)(r_eax + 8);
+        r_eax = ((Object*)t5)->vfunc_01(r_ebp, r_eax);
+    }
+L_52:
+    r_esi += 1;
+    if (r_esi < 3) goto L_23;
+    r_edi += 3;
+    local_4 -= 1;
+    if (local_4) goto L_21;
+L_67:
+    return r_eax;
+}
+
+// ============================================================================
 // [VERIFIED] sub_004B9440 (0x004B9440, 27 B)
 // By: RRutherrfordd (Founder) | Flags: /O2 /Ot /Oy /G6 /Gd /GR /EHsc /Zp4
 // ============================================================================
@@ -90881,6 +91754,48 @@ template <> ConcreteClassRep<VarietyFile>::ConcreteClassRep(const char* name, in
     m_Field18 = 0;
     m_Field28 = 9;
     sub_00495680(this);
+}
+
+// ============================================================================
+// [VERIFIED] sub_004BA570 (0x004BA570, 88 B)
+// By: RRutherrfordd (Founder) | Flags: /O2 /Ot /Oy /G7 /Gd /GR /EHsc /Zp4
+// ============================================================================
+// bin: pc
+// va: 0x004BA570
+// tool: the portal's starter code (no AI), picked by Claude Opus 5.5
+
+// sub_004BA570 (PC 0x004BA570, 88 bytes)
+// Starter code written from the disassembly. Names and types are guesses; rename and
+// retype them as you work it out. Calls and globals already use their real addresses.
+
+extern "C" int __cdecl sub_006DC390(int, int);
+
+class Class_004BA570
+{
+public:
+    bool sub_004BA570(int a1);
+    int m_Field00; // +0x00
+    int m_Field04; // +0x04
+    int m_Field08; // +0x08
+};
+
+bool Class_004BA570::sub_004BA570(int a1)
+{
+    int t1;
+
+    if (a1) {
+        t1 = sub_006DC390(15, ((((a1 * 8) - a1) + ((a1 * 8) - a1)) - a1) + ((((a1 * 8) - a1) + ((a1 * 8) - a1)) - a1) + ((((a1 * 8) - a1) + ((a1 * 8) - a1)) - a1) + ((((a1 * 8) - a1) + ((a1 * 8) - a1)) - a1));
+        m_Field00 = t1;
+        if (!t1) goto L_43;
+        m_Field04 = t1;
+        m_Field08 = ((((a1 * 8) - a1) + ((a1 * 8) - a1)) - a1) + ((((a1 * 8) - a1) + ((a1 * 8) - a1)) - a1) + ((((a1 * 8) - a1) + ((a1 * 8) - a1)) - a1) + ((((a1 * 8) - a1) + ((a1 * 8) - a1)) - a1) + t1;
+        return true;
+    }
+    m_Field00 = 0;
+L_43:
+    m_Field04 = 0;
+    m_Field08 = 0;
+    return false;
 }
 
 // ============================================================================
@@ -97605,6 +98520,433 @@ Class_004C5B00* Class_004C5B00::sub_004C5B00()
 }
 
 // ============================================================================
+// [VERIFIED] sub_004C5B50 (0x004C5B50, 61 B)
+// By: RRutherrfordd (Founder) | Flags: /O2 /Ot /Oy /G6 /Gd /GR /EHsc /Zp4
+// ============================================================================
+// bin: pc
+// va: 0x004C5B50
+// tool: Claude Opus 5.5
+
+// sub_004C5B50 (PC 0x004C5B50, 61 bytes)
+// Starter code written from the disassembly. Names and types are guesses; rename and
+// retype them as you work it out. Calls and globals already use their real addresses.
+
+
+class Class_004C5B50
+{
+public:
+    Class_004C5B50* sub_004C5B50();
+    void sub_004C5110();
+    int m_Field00; // +0x00
+    char m_pad04[0x4];
+    int m_Field08; // +0x08
+    char m_pad0C[0x4];
+    int m_Field10; // +0x10
+    char m_pad14[0x4];
+    int m_Field18; // +0x18
+    char m_pad1C[0x4];
+    int m_Field20; // +0x20
+    char m_pad24[0x4];
+    int m_Field28; // +0x28
+    char m_pad2C[0x4];
+    int m_Field30; // +0x30
+    char m_pad34[0x4];
+    int m_Field38; // +0x38
+    char m_pad3C[0x4];
+    int m_Field40; // +0x40
+};
+
+// Stand-in for sub_004C5110, not its real code: the game's source has the callee's body above this
+// function, so the compiler knew it leaves ecx alone (`call; mov eax, ecx`). Any body that does the same
+// will do until sub_004C5110 itself is matched.
+__declspec(noinline) void Class_004C5B50::sub_004C5110()
+{
+    m_Field00 = 0;
+}
+
+Class_004C5B50* Class_004C5B50::sub_004C5B50()
+{
+    m_Field18 = 0x41A00000;
+    m_Field20 = 0x41A00000;
+    m_Field00 = 0x42480000;
+    m_Field08 = 0x41200000;
+    m_Field10 = 0x41F00000;
+    m_Field28 = 0x40A00000;
+    m_Field30 = 0x41700000;
+    m_Field38 = 0x41700000;
+    m_Field40 = 0x40A00000;
+    sub_004C5110();
+    return this;
+}
+
+// ============================================================================
+// [VERIFIED] sub_004C5B90 (0x004C5B90, 109 B)
+// By: RRutherrfordd (Founder) | Flags: /O2 /Ot /Oy /G6 /Gd /GR /EHsc /Zp4
+// ============================================================================
+// bin: pc
+// va: 0x004C5B90
+// tool: Claude Opus 5.5
+
+// sub_004C5B90 (PC 0x004C5B90, 109 bytes)
+// Starter code written from the disassembly. Names and types are guesses; rename and
+// retype them as you work it out. Calls and globals already use their real addresses.
+
+
+class Class_004C5B90
+{
+public:
+    Class_004C5B90* sub_004C5B90();
+    void sub_004C5290();
+    int m_Field00; // +0x00
+    int m_Field04; // +0x04
+    int m_Field08; // +0x08
+    int m_Field0C; // +0x0C
+    int m_Field10; // +0x10
+    int m_Field14; // +0x14
+    int m_Field18; // +0x18
+    int m_Field1C; // +0x1C
+    int m_Field20; // +0x20
+    int m_Field24; // +0x24
+    int m_Field28; // +0x28
+    int m_Field2C; // +0x2C
+    int m_Field30; // +0x30
+    int m_Field34; // +0x34
+    int m_Field38; // +0x38
+    char m_pad3C[0x4];
+    int m_Field40; // +0x40
+    int m_Field44; // +0x44
+};
+
+// Stand-in for sub_004C5290, not its real code: the game's source has the callee's body above this
+// function, so the compiler knew it leaves ecx alone (`call; mov eax, ecx`). Any body that does the same
+// will do until sub_004C5290 itself is matched.
+__declspec(noinline) void Class_004C5B90::sub_004C5290()
+{
+    m_Field00 = 0;
+}
+
+Class_004C5B90* Class_004C5B90::sub_004C5B90()
+{
+    m_Field08 = 0x3F800000;
+    m_Field0C = 0x3F800000;
+    m_Field10 = 0x3F800000;
+    m_Field14 = 0x3F800000;
+    m_Field00 = 0x3E4CCCCD;
+    m_Field04 = 0x3F4CCCCD;
+    m_Field18 = 0x3F666666;
+    m_Field1C = 0x40800000;
+    m_Field20 = 0x41200000;
+    m_Field24 = 0x40000000;
+    m_Field28 = 0x3E4CCCCD;
+    m_Field2C = 0x3F000000;
+    m_Field30 = 0;
+    m_Field34 = 0;
+    m_Field38 = 0x42480000;
+    m_Field40 = 0x3E800000;
+    m_Field44 = 0x3F400000;
+    sub_004C5290();
+    return this;
+}
+
+// ============================================================================
+// [VERIFIED] sub_004C5C00 (0x004C5C00, 93 B)
+// By: RRutherrfordd (Founder) | Flags: /O2 /Ot /Oy /G6 /Gd /GR /EHsc /Zp4
+// ============================================================================
+// bin: pc
+// va: 0x004C5C00
+// tool: Claude Opus 5.5
+
+// sub_004C5C00 (PC 0x004C5C00, 93 bytes)
+// Starter code written from the disassembly. Names and types are guesses; rename and
+// retype them as you work it out. Calls and globals already use their real addresses.
+
+
+class Class_004C5C00
+{
+public:
+    Class_004C5C00* sub_004C5C00();
+    void sub_004C5370();
+    int m_Field00; // +0x00
+    int m_Field04; // +0x04
+    int m_Field08; // +0x08
+    int m_Field0C; // +0x0C
+    int m_Field10; // +0x10
+    int m_Field14; // +0x14
+    int m_Field18; // +0x18
+    int m_Field1C; // +0x1C
+    int m_Field20; // +0x20
+    int m_Field24; // +0x24
+    int m_Field28; // +0x28
+    int m_Field2C; // +0x2C
+    int m_Field30; // +0x30
+    char m_pad34[0x4];
+    int m_Field38; // +0x38
+    char m_pad3C[0x4];
+    int m_Field40; // +0x40
+};
+
+// Stand-in for sub_004C5370, not its real code: the game's source has the callee's body above this
+// function, so the compiler knew it leaves ecx alone (`call; mov eax, ecx`). Any body that does the same
+// will do until sub_004C5370 itself is matched.
+__declspec(noinline) void Class_004C5C00::sub_004C5370()
+{
+    m_Field00 = 0;
+}
+
+Class_004C5C00* Class_004C5C00::sub_004C5C00()
+{
+    m_Field00 = 0x40800000;
+    m_Field04 = 0x40800000;
+    m_Field08 = -0x40800000;
+    m_Field0C = 0x40A00000;
+    m_Field10 = 0x40000000;
+    m_Field14 = 0x3FC00000;
+    m_Field18 = 0x3F800000;
+    m_Field1C = 0x3F800000;
+    m_Field20 = 0x3F800000;
+    m_Field24 = 0x3F800000;
+    m_Field28 = 0x3F800000;
+    m_Field2C = 0;
+    m_Field30 = 0x41200000;
+    m_Field38 = 0x41F00000;
+    m_Field40 = 0x3F800000;
+    sub_004C5370();
+    return this;
+}
+
+// ============================================================================
+// [VERIFIED] sub_004C5C60 (0x004C5C60, 59 B)
+// By: RRutherrfordd (Founder) | Flags: /O2 /Ot /Oy /G6 /Gd /GR /EHsc /Zp4
+// ============================================================================
+// bin: pc
+// va: 0x004C5C60
+// tool: Claude Opus 5.5
+
+// sub_004C5C60 (PC 0x004C5C60, 59 bytes)
+// Starter code written from the disassembly. Names and types are guesses; rename and
+// retype them as you work it out. Calls and globals already use their real addresses.
+
+
+class Class_004C5C60
+{
+public:
+    Class_004C5C60* sub_004C5C60();
+    void sub_004C5480(int, int);
+    int m_Field00; // +0x00
+    char m_pad04[0x4];
+    int m_Field08; // +0x08
+    char m_pad0C[0x4];
+    int m_Field10; // +0x10
+    int m_Field14; // +0x14
+    int m_Field18; // +0x18
+    char m_pad1C[0x4];
+    int m_Field20; // +0x20
+    char m_pad24[0x4];
+    int m_Field28; // +0x28
+    int m_Field2C; // +0x2C
+};
+
+// Stand-in for sub_004C5480, not its real code: the game's source has the callee's body above this
+// function, so the compiler knew it leaves ecx alone (`call; mov eax, ecx`). Any body that does the same
+// will do until sub_004C5480 itself is matched.
+__declspec(noinline) void Class_004C5C60::sub_004C5480(int a1, int a2)
+{
+    m_Field00 = a1 + a2;
+}
+
+Class_004C5C60* Class_004C5C60::sub_004C5C60()
+{
+    m_Field00 = 0x41A00000;
+    m_Field08 = 0x42200000;
+    m_Field10 = 0;
+    m_Field14 = 0;
+    m_Field18 = 0x41200000;
+    m_Field20 = 0x41700000;
+    m_Field28 = 0;
+    m_Field2C = 0;
+    sub_004C5480(0x42480000, 0x41A00000);
+    return this;
+}
+
+// ============================================================================
+// [VERIFIED] sub_004C5CA0 (0x004C5CA0, 120 B)
+// By: RRutherrfordd (Founder) | Flags: /O2 /Ot /Oy /G6 /Gd /GR /EHsc /Zp4
+// ============================================================================
+// bin: pc
+// va: 0x004C5CA0
+// tool: Claude Opus 5.5
+
+// sub_004C5CA0 (PC 0x004C5CA0, 120 bytes)
+// Starter code written from the disassembly. Names and types are guesses; rename and
+// retype them as you work it out. Calls and globals already use their real addresses.
+
+
+class Class_004C5CA0
+{
+public:
+    Class_004C5CA0* sub_004C5CA0();
+    void sub_004C5590();
+    int m_Field00; // +0x00
+    int m_Field04; // +0x04
+    int m_Field08; // +0x08
+    int m_Field0C; // +0x0C
+    int m_Field10; // +0x10
+    int m_Field14; // +0x14
+    int m_Field18; // +0x18
+    int m_Field1C; // +0x1C
+    int m_Field20; // +0x20
+    char m_pad24[0x24];
+    int m_Field48; // +0x48
+    int m_Field4C; // +0x4C
+    int m_Field50; // +0x50
+    int m_Field54; // +0x54
+    int m_Field58; // +0x58
+    int m_Field5C; // +0x5C
+    int m_Field60; // +0x60
+    int m_Field64; // +0x64
+    int m_Field68; // +0x68
+    int m_Field6C; // +0x6C
+    int m_Field70; // +0x70
+    int m_Field74; // +0x74
+    int m_Field78; // +0x78
+    int m_Field7C; // +0x7C
+    int m_Field80; // +0x80
+    int m_Field84; // +0x84
+    int m_Field88; // +0x88
+    int m_Field8C; // +0x8C
+    int m_Field90; // +0x90
+    int m_Field94; // +0x94
+    int m_Field98; // +0x98
+};
+
+// Stand-in for sub_004C5590, not its real code: the game's source has the callee's body above this
+// function, so the compiler knew it leaves ecx alone (`call; mov eax, ecx`). Any body that does the same
+// will do until sub_004C5590 itself is matched.
+__declspec(noinline) void Class_004C5CA0::sub_004C5590()
+{
+    m_Field00 = 0;
+}
+
+Class_004C5CA0* Class_004C5CA0::sub_004C5CA0()
+{
+    m_Field00 = 0;
+    m_Field04 = 0;
+    m_Field08 = 0;
+    m_Field0C = 0;
+    m_Field10 = 0;
+    m_Field14 = 0;
+    m_Field18 = 0;
+    m_Field1C = 0;
+    m_Field20 = 0;
+    m_Field48 = 0;
+    m_Field4C = 0;
+    m_Field50 = 0;
+    m_Field54 = 0;
+    m_Field58 = 0;
+    m_Field5C = 0;
+    m_Field60 = 0;
+    m_Field64 = 0;
+    m_Field68 = 0;
+    m_Field6C = 0;
+    m_Field70 = 0;
+    m_Field74 = 0;
+    m_Field78 = 0;
+    m_Field7C = 0;
+    m_Field80 = 0;
+    m_Field84 = 0;
+    m_Field88 = 0;
+    m_Field8C = 0;
+    m_Field90 = 0;
+    m_Field94 = 0;
+    m_Field98 = 0;
+    sub_004C5590();
+    return this;
+}
+
+// ============================================================================
+// [VERIFIED] sub_004C5D20 (0x004C5D20, 104 B)
+// By: RRutherrfordd (Founder) | Flags: /O2 /Ot /Oy /G6 /Gd /GR /EHsc /Zp4
+// ============================================================================
+// bin: pc
+// va: 0x004C5D20
+// tool: Claude Opus 5.5
+
+// sub_004C5D20 (PC 0x004C5D20, 104 bytes)
+// Starter code written from the disassembly. Names and types are guesses; rename and
+// retype them as you work it out. Calls and globals already use their real addresses.
+
+
+class Class_004C5D20
+{
+public:
+    Class_004C5D20* sub_004C5D20();
+    void sub_004C5790();
+    int m_Field00; // +0x00
+    int m_Field04; // +0x04
+    int m_Field08; // +0x08
+    int m_Field0C; // +0x0C
+    char m_pad10[0x10];
+    int m_Field20; // +0x20
+    int m_Field24; // +0x24
+    int m_Field28; // +0x28
+    int m_Field2C; // +0x2C
+    int m_Field30; // +0x30
+    int m_Field34; // +0x34
+    int m_Field38; // +0x38
+    int m_Field3C; // +0x3C
+    int m_Field40; // +0x40
+    int m_Field44; // +0x44
+    char m_pad48[0xC];
+    int m_Field54; // +0x54
+    int m_Field58; // +0x58
+    char m_pad5C[0xC];
+    int m_Field68; // +0x68
+    int m_Field6C; // +0x6C
+    int m_Field70; // +0x70
+    char m_pad74[0x4];
+    int m_Field78; // +0x78
+    char m_pad7C[0x4];
+    int m_Field80; // +0x80
+    int m_Field84; // +0x84
+};
+
+// Stand-in for sub_004C5790, not its real code: the game's source has the callee's body above this
+// function, so the compiler knew it leaves ecx alone (`call; mov eax, ecx`). Any body that does the same
+// will do until sub_004C5790 itself is matched.
+__declspec(noinline) void Class_004C5D20::sub_004C5790()
+{
+    m_Field00 = 0;
+}
+
+Class_004C5D20* Class_004C5D20::sub_004C5D20()
+{
+    m_Field04 = 0x42C80000;
+    m_Field08 = 0x42C80000;
+    m_Field20 = -0x40800000;
+    m_Field24 = -0x40800000;
+    m_Field28 = -0x40800000;
+    m_Field00 = 0x43960000;
+    m_Field0C = 0x42480000;
+    m_Field2C = 0x3F800000;
+    m_Field30 = 0;
+    m_Field34 = 0;
+    m_Field38 = 0;
+    m_Field3C = 0;
+    m_Field40 = 0;
+    m_Field44 = 0;
+    m_Field54 = 0;
+    m_Field58 = 0;
+    m_Field68 = 0;
+    m_Field6C = 0;
+    m_Field70 = 0;
+    m_Field78 = 0;
+    m_Field80 = 0x3F800000;
+    m_Field84 = 0;
+    sub_004C5790();
+    return this;
+}
+
+// ============================================================================
 // [VERIFIED] sub_004C5E50 (0x004C5E50, 86 B)
 // By: dnb4ever | Flags: /O2 /Ot /Oy /G6 /Gd /GR /EHsc /Zp4
 // What it does: Probably interpolates a value from the absolute input against a threshold, linear below it and extrapolated above.
@@ -102066,6 +103408,70 @@ Class_004CE420* Class_004CE420::sub_004CE420()
 }
 
 // ============================================================================
+// [VERIFIED] sub_004CE8D0 (0x004CE8D0, 102 B)
+// By: RRutherrfordd (Founder) | Flags: /O2 /Ot /Oy /G6 /Gd /GR /EHsc /Zp4
+// ============================================================================
+// bin: pc
+// va: 0x004CE8D0
+// tool: Claude Opus 5.5
+
+extern "C" float DAT_0072FA30;   // 0.01
+extern "C" float DAT_00763FFC;   // 1.0
+extern "C" float DAT_0072F3C8;   // pi / 180
+class Class_004CE8D0
+{
+public:
+    Class_004CE8D0* sub_004CFD50();
+    void sub_004CE8D0();
+    float m_Field00; // +0x00
+    float m_Field04; // +0x04
+    float m_Field08; // +0x08
+    float m_Field0C; // +0x0C
+    float m_Field10; // +0x10
+    float m_Field14; // +0x14
+    float m_Field18; // +0x18
+    float m_Field1C; // +0x1C
+    float m_Field20; // +0x20
+};
+void Class_004CE8D0::sub_004CE8D0()
+{
+    float a = (DAT_0072FA30 < m_Field08) ? m_Field08 : DAT_0072FA30;
+    m_Field08 = a;
+    m_Field0C = m_Field00 / a;
+    float b = (DAT_0072FA30 < m_Field18) ? m_Field18 : DAT_0072FA30;
+    m_Field18 = b;
+    float inv = DAT_00763FFC / b;
+    m_Field1C = (inv * m_Field10) * DAT_0072F3C8;
+    m_Field20 = (inv * m_Field14) * DAT_0072F3C8;
+}
+
+// ============================================================================
+// [VERIFIED] sub_004CEB30 (0x004CEB30, 81 B)
+// By: RRutherrfordd (Founder) | Flags: /O2 /Ot /Oy /G6 /Gd /GR /EHsc /Zp4
+// ============================================================================
+// bin: pc
+// va: 0x004CEB30
+// tool: Claude Opus 5.5
+extern "C" float DAT_0072FA30;   // 0.01
+extern "C" float DAT_00730C8C;   // 0.1
+extern "C" float DAT_00745E2C;   // 1 / 3.6
+class Class_004CEB30
+{
+public:
+    void sub_004CEB30();
+    char m_pad00[0x8];
+    float m_Field08; // +0x08
+    float m_Field0C; // +0x0C
+    float m_Field10; // +0x10
+};
+void Class_004CEB30::sub_004CEB30()
+{
+    m_Field08 = (DAT_0072FA30 < m_Field08) ? m_Field08 : DAT_0072FA30;
+    m_Field0C = (DAT_00730C8C < m_Field0C) ? m_Field0C : DAT_00730C8C;
+    m_Field10 = m_Field0C * DAT_00745E2C;
+}
+
+// ============================================================================
 // [VERIFIED] sub_004CECE0 (0x004CECE0, 38 B)
 // By: dnb4ever | Flags: /O2 /Ot /Oy /G6 /Gd /GR /EHsc /Zp4
 // What it does: Sets six preset values on this object, such as a 45 degree angle and fixed limits, and returns it.
@@ -102137,6 +103543,126 @@ Class_004CF4B0* Class_004CF4B0::sub_004CF4B0()
 }
 
 // ============================================================================
+// [VERIFIED] sub_004CF4E0 (0x004CF4E0, 35 B)
+// By: RRutherrfordd (Founder) | Flags: /O2 /Ot /Oy /G6 /Gd /GR /EHsc /Zp4
+// ============================================================================
+// bin: pc
+// va: 0x004CF4E0
+// tool: Claude Opus 5.5
+
+// The callee's own body (0x004CDA50, matched) is above this function, as in the game's source file:
+// the compiler knows it leaves ecx alone and returns `this` from ecx straight after the call.
+class Class_004CF4E0
+{
+public:
+    Class_004CF4E0* sub_004CF4E0();
+    void sub_004CDA50();
+    float m_Field00; float m_Field04; float m_Field08; float m_Field0C;
+    float m_Field10; float m_Field14; float m_Field18; float m_Field1C;
+};
+
+void Class_004CF4E0::sub_004CDA50()
+{
+    float value = -3.6f;
+    m_Field04 = m_Field00 / 3.6f;
+    if (m_Field08 < m_Field00)
+        m_Field08 = value;
+    m_Field0C = m_Field08 / 3.6f;
+    if (m_Field10 < m_Field08)
+        m_Field10 = value;
+    m_Field14 = m_Field10 / 3.6f;
+    m_Field1C = (m_Field1C < 0.01f) ? 0.01f : m_Field1C;
+}
+
+Class_004CF4E0* Class_004CF4E0::sub_004CF4E0()
+{
+    m_Field00 = -3.6f;
+    m_Field08 = -3.6f;
+    m_Field10 = -3.6f;
+    m_Field18 = -1.0f;
+    m_Field1C = 0.2f;
+    sub_004CDA50();
+    return this;
+}
+
+// ============================================================================
+// [VERIFIED] sub_004CFB90 (0x004CFB90, 107 B)
+// By: RRutherrfordd (Founder) | Flags: /O2 /Ot /Oy /G6 /Gd /GR /EHsc /Zp4
+// ============================================================================
+// bin: pc
+// va: 0x004CFB90
+// tool: Claude Opus 5.5
+
+// sub_004CFB90 (PC 0x004CFB90, 107 bytes)
+// Starter code written from the disassembly. Names and types are guesses; rename and
+// retype them as you work it out. Calls and globals already use their real addresses.
+
+
+class Class_004CFB90
+{
+public:
+    Class_004CFB90* sub_004CFB90();
+    void sub_004CE350();
+    int m_Field00; // +0x00
+    int m_Field04; // +0x04
+    int m_Field08; // +0x08
+    int m_Field0C; // +0x0C
+    int m_Field10; // +0x10
+    int m_Field14; // +0x14
+    int m_Field18; // +0x18
+    int m_Field1C; // +0x1C
+    bool m_Field20; // +0x20
+    char m_pad21[0x3];
+    int m_Field24; // +0x24
+    int m_Field28; // +0x28
+    int m_Field2C; // +0x2C
+    int m_Field30; // +0x30
+    int m_Field34; // +0x34
+    int m_Field38; // +0x38
+    char m_pad3C[0x4];
+    int m_Field40; // +0x40
+    int m_Field44; // +0x44
+    char m_pad48[0x4];
+    int m_Field4C; // +0x4C
+    int m_Field50; // +0x50
+    int m_Field54; // +0x54
+};
+
+// Stand-in for sub_004CE350, not its real code: the game's source has the callee's body above this
+// function, so the compiler knew it leaves ecx alone (`call; mov eax, ecx`). Any body that does the same
+// will do until sub_004CE350 itself is matched.
+__declspec(noinline) void Class_004CFB90::sub_004CE350()
+{
+    m_Field00 = 0;
+}
+
+Class_004CFB90* Class_004CFB90::sub_004CFB90()
+{
+    m_Field00 = 0;
+    m_Field04 = 0;
+    m_Field08 = 0;
+    m_Field0C = 0;
+    m_Field10 = 0;
+    m_Field14 = 0;
+    m_Field18 = 0;
+    m_Field1C = 0x3F000000;
+    m_Field20 = true;
+    m_Field24 = 0x41F00000;
+    m_Field28 = 0x42C80000;
+    m_Field2C = 0x3F800000;
+    m_Field30 = 0x40A00000;
+    m_Field34 = 6;
+    m_Field38 = 0;
+    m_Field40 = 18;
+    m_Field44 = 30;
+    m_Field4C = 15;
+    m_Field50 = 0;
+    m_Field54 = 0x42C80000;
+    sub_004CE350();
+    return this;
+}
+
+// ============================================================================
 // [VERIFIED] sub_004CFC00 (0x004CFC00, 49 B)
 // By: dnb4ever | Flags: /O2 /Ot /Oy /G6 /Gd /GR /EHsc /Zp4
 // What it does: Releases the linked resource if one is held and marks the slot as empty.
@@ -102175,6 +103701,96 @@ void Class_004CFC00::sub_004CFC00()
     }
 L_29:
     m_Field00 = -1;
+}
+
+// ============================================================================
+// [VERIFIED] sub_004CFD50 (0x004CFD50, 42 B)
+// By: RRutherrfordd (Founder) | Flags: /O2 /Ot /Oy /G6 /Gd /GR /EHsc /Zp4
+// ============================================================================
+// bin: pc
+// va: 0x004CFD50
+// tool: Claude Opus 5.5
+
+// The callee's own body (0x004CE8D0) is above this function, as in the game's source file.
+extern "C" float DAT_0072FA30;   // 0.01
+extern "C" float DAT_00763FFC;   // 1.0
+extern "C" float DAT_0072F3C8;   // pi / 180
+class Class_004CE8D0
+{
+public:
+    Class_004CE8D0* sub_004CFD50();
+    void sub_004CE8D0();
+    float m_Field00; // +0x00
+    float m_Field04; // +0x04
+    float m_Field08; // +0x08
+    float m_Field0C; // +0x0C
+    float m_Field10; // +0x10
+    float m_Field14; // +0x14
+    float m_Field18; // +0x18
+    float m_Field1C; // +0x1C
+    float m_Field20; // +0x20
+};
+void Class_004CE8D0::sub_004CE8D0()
+{
+    float a = (DAT_0072FA30 < m_Field08) ? m_Field08 : DAT_0072FA30;
+    m_Field08 = a;
+    m_Field0C = m_Field00 / a;
+    float b = (DAT_0072FA30 < m_Field18) ? m_Field18 : DAT_0072FA30;
+    m_Field18 = b;
+    float inv = DAT_00763FFC / b;
+    m_Field1C = inv * m_Field10 * DAT_0072F3C8;
+    m_Field20 = inv * m_Field14 * DAT_0072F3C8;
+}
+Class_004CE8D0* Class_004CE8D0::sub_004CFD50()
+{
+    m_Field00 = 1.0f;
+    m_Field04 = 0.0f;
+    m_Field08 = 1.0f;
+    m_Field10 = 5.0f;
+    m_Field14 = 10.0f;
+    m_Field18 = 1.0f;
+    sub_004CE8D0();
+    return this;
+}
+
+// ============================================================================
+// [VERIFIED] sub_004CFD80 (0x004CFD80, 35 B)
+// By: RRutherrfordd (Founder) | Flags: /O2 /Ot /Oy /G6 /Gd /GR /EHsc /Zp4
+// ============================================================================
+// bin: pc
+// va: 0x004CFD80
+// tool: Claude Opus 5.5
+
+// The callee's own body (0x004CEB30) is above this function, as in the game's source file:
+// the compiler knows it leaves ecx alone and returns `this` from ecx straight after the call.
+extern "C" float DAT_0072FA30;   // 0.01
+extern "C" float DAT_00730C8C;   // 0.1
+extern "C" float DAT_00745E2C;   // 1 / 3.6
+class Class_004CFD80
+{
+public:
+    Class_004CFD80* sub_004CFD80();
+    void sub_004CEB30();
+    float m_Field00; // +0x00
+    float m_Field04; // +0x04
+    float m_Field08; // +0x08
+    float m_Field0C; // +0x0C
+    float m_Field10; // +0x10
+};
+void Class_004CFD80::sub_004CEB30()
+{
+    m_Field08 = (DAT_0072FA30 < m_Field08) ? m_Field08 : DAT_0072FA30;
+    m_Field0C = (DAT_00730C8C < m_Field0C) ? m_Field0C : DAT_00730C8C;
+    m_Field10 = m_Field0C * DAT_00745E2C;
+}
+Class_004CFD80* Class_004CFD80::sub_004CFD80()
+{
+    m_Field00 = 0.0f;
+    m_Field04 = 0.0f;
+    m_Field08 = 20.0f;
+    m_Field0C = 30.0f;
+    sub_004CEB30();
+    return this;
 }
 
 // ============================================================================
@@ -108461,6 +110077,95 @@ Class_004DDAF0* Class_004DDAF0::sub_004DDAF0()
 }
 
 // ============================================================================
+// [VERIFIED] sub_004DDB10 (0x004DDB10, 8 B)
+// By: RRutherrfordd (Founder) | Flags: /O2 /Ot /Oy /G6 /Gd /GR /EHsc /Zp4
+// ============================================================================
+// Same machine code as sub_0057E1D0 (PC 0x0057E1D0), which was matched first;
+// its addresses and names were swapped for this function's.
+// bin: pc
+// va: 0x004DDB10
+// tool: Claude Opus 5.5
+
+class Class_004DC760
+{
+public:
+    void sub_004DC760();
+    Class_004DC760* sub_004DDB10();
+    float m_Field00; // +0x00
+    float m_Field04; // +0x04
+    float m_Field08; // +0x08
+    float m_Field0C; // +0x0C
+    char m_pad10[0x2];
+    unsigned short m_Field12; // +0x12
+    unsigned short m_Field14; // +0x14
+    unsigned short m_Field16; // +0x16
+    unsigned short m_Field18; // +0x18
+    unsigned short m_Field1A; // +0x1A
+    unsigned short m_Field1C; // +0x1C
+    unsigned short m_Field1E; // +0x1E
+    unsigned short m_Field20; // +0x20
+    unsigned short m_Field22; // +0x22
+    char m_pad24[0x2];
+    unsigned short m_Field26; // +0x26
+    unsigned short m_Field28; // +0x28
+    unsigned short m_Field2A; // +0x2A
+    unsigned short m_Field2C; // +0x2C
+    unsigned short m_Field2E; // +0x2E
+    unsigned short m_Field30; // +0x30
+    char m_pad32[0x4];
+    unsigned short m_Field36; // +0x36
+    unsigned short m_Field38; // +0x38
+    unsigned short m_Field3A; // +0x3A
+    unsigned short m_Field3C; // +0x3C
+    unsigned short m_Field3E; // +0x3E
+    unsigned short m_Field40; // +0x40
+    unsigned short m_Field42; // +0x42
+    unsigned short m_Field44; // +0x44
+    unsigned short m_Field46; // +0x46
+    unsigned short m_Field48; // +0x48
+};
+
+void Class_004DC760::sub_004DC760()
+{
+    m_Field20 = 0;
+    m_Field22 = 0;
+    m_Field1A = 0;
+    m_Field12 = 0;
+    m_Field36 = 0;
+    m_Field18 = 0;
+    m_Field1C = 0;
+    m_Field1E = 0;
+    m_Field26 = 0;
+    m_Field28 = 0;
+    m_Field30 = 0;
+    m_Field2E = 0;
+    m_Field2A = 0;
+    m_Field2C = 0;
+    m_Field14 = 0;
+    m_Field16 = 0;
+    m_Field3A = 0;
+    m_Field38 = 0;
+    m_Field3C = 0;
+    m_Field3E = 0;
+    m_Field40 = 0;
+    m_Field42 = 0;
+    m_Field44 = 0;
+    m_Field46 = 0;
+    m_Field48 = 0;
+    m_Field00 = 0.0f;
+    m_Field04 = 0.0f;
+    m_Field08 = 0.0f;
+    m_Field0C = 0.0f;
+}
+// The constructor: the reset above (0x004DC760, matched) is in the same file, so the compiler knew it
+// leaves ecx alone and returns `this` from ecx straight after the call.
+Class_004DC760* Class_004DC760::sub_004DDB10()
+{
+    sub_004DC760();
+    return this;
+}
+
+// ============================================================================
 // [VERIFIED] sub_004DDB20 (0x004DDB20, 73 B)
 // By: dnb4ever | Flags: /O2 /Ot /Oy /G6 /Gd /GR /EHsc /Zp4
 // What it does: Scales six stored values by a shared factor and writes them into paired fields.
@@ -109367,6 +111072,74 @@ Class_004DF9E0* Class_004DF9E0::sub_004DF9E0()
     m_Field24 = 0;
     m_Field28 = 0;
     return this;
+}
+
+// ============================================================================
+// [VERIFIED] sub_004DFA20 (0x004DFA20, 130 B)
+// By: RRutherrfordd (Founder) | Flags: /O2 /Ot /Oy /G7 /Gd /GR /EHsc /Zp4
+// ============================================================================
+// bin: pc
+// va: 0x004DFA20
+// tool: the portal's starter code (no AI), picked by Claude Opus 5.5
+
+// sub_004DFA20 (PC 0x004DFA20, 130 bytes)
+// Starter code written from the disassembly. Names and types are guesses; rename and
+// retype them as you work it out. Calls and globals already use their real addresses.
+
+struct Field08
+{
+    void sub_006C82C0(int);
+    void sub_006C8840(int);
+};
+
+struct Field14
+{
+    void sub_004DE240(int);
+};
+
+struct Object
+{
+    void sub_006C5CA0();
+};
+
+class Class_004DFA20
+{
+public:
+    void sub_004DFA20(int a1);
+    void sub_004DCDE0(int);
+    char m_pad00[0x8];
+    Field08* m_Field08; // +0x08
+    unsigned char m_Field0C; // +0x0C
+    char m_pad0D[0x7];
+    Field14 m_Field14; // +0x14
+    char m_pad15[0x1F];
+    unsigned char m_Field34; // +0x34
+};
+
+void Class_004DFA20::sub_004DFA20(int a1)
+{
+    int local_C[3];
+    Field08* t5;
+
+    if (m_Field0C) {
+        if (!m_Field34) goto L_7B;
+        if (!(*(unsigned char*)m_Field08 & 1)) {
+            local_C[0] = 0;
+            local_C[1] = -0x3EE33333;
+            local_C[2] = 0;
+            m_Field08->sub_006C82C0((int)(&local_C[0]));
+        }
+        m_Field08->sub_006C8840(*(int*)(a1 + 12));
+        ((Object*)*(int*)((int)m_Field08 + 240))->sub_006C5CA0();
+        if (*(unsigned char*)m_Field08 & 1) {
+            sub_004DCDE0(0);
+        }
+        t5 = m_Field08;
+        if (!m_Field08) goto L_7B;
+        m_Field14.sub_004DE240((int)t5);
+    }
+L_7B:
+    ;
 }
 
 // ============================================================================
@@ -110929,6 +112702,54 @@ public:
 void Class_004E5560::sub_004E5560(int a1)
 {
     sub_004E4710(m_Field114, m_Field118, a1);
+}
+
+// ============================================================================
+// [VERIFIED] sub_004E5780 (0x004E5780, 43 B)
+// By: RRutherrfordd (Founder) | Flags: /O2 /Ot /Oy /G6 /Gd /GR /EHsc /Zp4
+// ============================================================================
+// bin: pc
+// va: 0x004E5780
+// tool: Claude Opus 5.5
+
+// sub_004E5780 (PC 0x004E5780, 43 bytes)
+// Starter code written from the disassembly. Names and types are guesses; rename and
+// retype them as you work it out. Calls and globals already use their real addresses.
+
+
+class Class_004E5780
+{
+public:
+    Class_004E5780* sub_004E5780();
+    void sub_004E4E70();
+    int m_Field00; // +0x00
+    char m_pad04[0x4];
+    int m_Field08; // +0x08
+    int m_Field0C; // +0x0C
+    int m_Field10; // +0x10
+    char m_pad14[0x4];
+    int m_Field18; // +0x18
+    int m_Field1C; // +0x1C
+};
+
+// Stand-in for sub_004E4E70, not its real code: the game's source has the callee's body above this
+// function, so the compiler knew it leaves ecx alone (`call; mov eax, ecx`). Any body that does the same
+// will do until sub_004E4E70 itself is matched.
+__declspec(noinline) void Class_004E5780::sub_004E4E70()
+{
+    m_Field00 = 0;
+}
+
+Class_004E5780* Class_004E5780::sub_004E5780()
+{
+    m_Field00 = 0x41200000;
+    m_Field08 = 0x3DCCCCCD;
+    m_Field0C = 0;
+    m_Field10 = 0x41200000;
+    m_Field18 = 0x3E99999A;
+    m_Field1C = 0;
+    sub_004E4E70();
+    return this;
 }
 
 // ============================================================================
@@ -115414,6 +117235,43 @@ bool Class_004EF5E0::sub_004EF5E0()
 }
 
 // ============================================================================
+// [VERIFIED] sub_004EF7D0 (0x004EF7D0, 34 B)
+// By: RRutherrfordd (Founder) | Flags: /O2 /Ot /Oy /G6 /Gd /GR /EHsc /Zp4
+// ============================================================================
+// bin: pc
+// va: 0x004EF7D0
+// tool: the portal's starter code (no AI), picked by Claude Opus 5.5
+
+// sub_004EF7D0 (PC 0x004EF7D0, 34 bytes)
+// Starter code written from the disassembly. Names and types are guesses; rename and
+// retype them as you work it out. Calls and globals already use their real addresses.
+
+extern "C" char DAT_0073BD6C[];
+extern "C" int DAT_007C7B7C;
+extern "C" char sub_004EF680[];
+extern "C" void __cdecl sub_004B51E0(int, int, int);
+
+class Class_004EF7D0
+{
+public:
+    void sub_004EF7D0();
+    void sub_004F1DB0();
+};
+
+void Class_004EF7D0::sub_004EF7D0()
+{
+    int r_eax, r_ecx;
+
+    r_eax = 0;
+    r_ecx = (int)this;
+    if (DAT_007C7B7C == -1) {
+        sub_004B51E0((int)sub_004EF680, (int)this, (int)DAT_0073BD6C);
+        return;
+    }
+    sub_004F1DB0();
+}
+
+// ============================================================================
 // [VERIFIED] sub_004EF800 (0x004EF800, 41 B)
 // By: dnb4ever | Flags: /O2 /Ot /Oy /G6 /Gd /GR /EHsc /Zp4
 // What it does: Looks up a value through a helper and stores it in a global.
@@ -117623,6 +119481,64 @@ void __cdecl sub_004F3830(void)
 {
     ((Object*)DAT_00822C18)->sub_004F37D0(DAT_007C7D78);
     ((Object*)sub_004E7C90())->vfunc_03(1);
+}
+
+// ============================================================================
+// [VERIFIED] sub_004F38E0 (0x004F38E0, 91 B)
+// By: RRutherrfordd (Founder) | Flags: /O2 /Ot /Oy /G7 /Gd /GR /EHsc /Zp4
+// ============================================================================
+// bin: pc
+// va: 0x004F38E0
+// tool: the portal's starter code (no AI), picked by Claude Opus 5.5
+
+// sub_004F38E0 (PC 0x004F38E0, 91 bytes)
+// Starter code written from the disassembly. Names and types are guesses; rename and
+// retype them as you work it out. Calls and globals already use their real addresses.
+
+class Class_004F38E0
+{
+public:
+    int sub_004F38E0();
+    char m_pad00[0x34];
+    int m_Field34; // +0x34
+    int m_Field38; // +0x38
+};
+
+int Class_004F38E0::sub_004F38E0()
+{
+    int r_eax, r_edi, r_edx, r_esi;
+
+    r_edi = m_Field38;
+    r_edi -= m_Field34;
+    r_edi >>= 2;
+    if (!r_edi) goto L_4E;
+L_10:
+    r_eax = m_Field34;
+    r_edi -= 1;
+    r_edx = r_eax + (r_edi * 4);
+    r_eax = *(int*)r_edx;
+    if (r_eax) {
+        r_eax = *(int*)(r_eax + 32);
+        r_eax &= 0x7FFFF;
+        if (r_eax != 1) goto L_48;
+    }
+    r_esi = m_Field38;
+    r_eax = r_edx + 4;
+    if (r_eax != r_esi) {
+        r_edx -= r_eax;
+        do {
+            *(int*)(r_edx + r_eax) = *(int*)r_eax;
+            r_eax += 4;
+        } while (r_eax != r_esi);
+    }
+    m_Field38 += -4;
+L_48:
+    if (r_edi) goto L_10;
+L_4E:
+    r_edx = m_Field34;
+    r_eax = 0;
+    r_eax = r_edx == m_Field38;
+    return r_eax;
 }
 
 // ============================================================================
@@ -122626,6 +124542,48 @@ void Class_004FA880::sub_004FA880(int a1)
 L_40:
 L_41:
     ;
+}
+
+// ============================================================================
+// [VERIFIED] sub_004FABE0 (0x004FABE0, 76 B)
+// By: RRutherrfordd (Founder) | Flags: /O2 /Ot /Oy /G7 /Gd /GR /EHsc /Zp4
+// ============================================================================
+// bin: pc
+// va: 0x004FABE0
+// tool: the portal's starter code (no AI), picked by Claude Opus 5.5
+
+// sub_004FABE0 (PC 0x004FABE0, 76 bytes)
+// Starter code written from the disassembly. Names and types are guesses; rename and
+// retype them as you work it out. Calls and globals already use their real addresses.
+
+struct Field39C
+{
+    bool sub_0050C1E0();
+    int sub_0051EBA0();
+};
+
+class Class_004FABE0
+{
+public:
+    int sub_004FABE0(int a1);
+    char m_pad00[0x39C];
+    Field39C m_Field39C; // +0x39C
+    char m_pad39D[0x1D2];
+    unsigned char m_Field56F; // +0x56F
+};
+
+int Class_004FABE0::sub_004FABE0(int a1)
+{
+    bool t1;
+
+    t1 = m_Field39C.sub_0050C1E0();
+    if (!t1) {
+        if (m_Field56F != t1) goto L_42;
+        if ((unsigned int)(*(int*)m_Field39C.sub_0051EBA0() & 255) < (unsigned int)(*(int*)a1 & 255)) goto L_42;
+        return 0;
+    }
+L_42:
+    return 1;
 }
 
 // ============================================================================
@@ -133558,6 +135516,69 @@ void Obj::sub_00521170() {
     int k = (x != 1) ? 7 : 1;
     ((Ctr*)(self + 0x14))->sub_00401460(k * 3000, k * 6000);
   }
+}
+
+// ============================================================================
+// [VERIFIED] sub_00522900 (0x00522900, 124 B)
+// By: RRutherrfordd (Founder) | Flags: /O2 /Ot /Oy /G7 /Gd /GR /EHsc /Zp4
+// ============================================================================
+// bin: pc
+// va: 0x00522900
+// tool: the portal's starter code (no AI), picked by Claude Opus 5.5
+
+// sub_00522900 (PC 0x00522900, 124 bytes)
+// Starter code written from the disassembly. Names and types are guesses; rename and
+// retype them as you work it out. Calls and globals already use their real addresses.
+
+struct Field14
+{
+    bool sub_00401220();
+};
+
+extern "C" float DAT_007303C8;
+extern "C" float __cdecl sub_004C10F0(void);
+extern "C" bool __cdecl sub_0051F8F0(void);
+extern "C" void __stdcall sub_00520670(int);
+
+class Class_00522900
+{
+public:
+    int sub_00522900(int a1, int a2);
+    void sub_0051F450();
+    void sub_00520D90(int);
+    int sub_005225F0(int, int, int);
+    int m_Field00; // +0x00
+    int m_Field04; // +0x04
+    char m_pad08[0xC];
+    Field14 m_Field14; // +0x14
+    char m_pad15[0x3B];
+    int m_Field50; // +0x50
+    char m_pad54[0x4];
+    float m_Field58; // +0x58
+    char m_pad5C[0x25];
+    bool m_Field81; // +0x81
+};
+
+int Class_00522900::sub_00522900(int a1, int a2)
+{
+    int r_edi;
+
+    if (m_Field00 != m_Field04) {
+        if (sub_0051F8F0()) goto L_22;
+        sub_00520670(3);
+        m_Field81 = true;
+    }
+L_22:
+    m_Field50 = 0;
+    r_edi = sub_005225F0(a1, 0, a2);
+    if (m_Field00 != m_Field04) {
+        if (!m_Field14.sub_00401220()) goto L_75;
+        m_Field58 = (sub_004C10F0() * DAT_007303C8) + DAT_007303C8;
+        sub_00520D90(0);
+        sub_0051F450();
+    }
+L_75:
+    return r_edi;
 }
 
 // ============================================================================
@@ -146635,6 +148656,50 @@ template <> CScript::Function1<void, ScriptObject* >::Function1(void* function) 
     m_Field0C = function;
     function = (void*)sub_0041F6C0;          // the return type; the game keeps it in the argument's own slot
     m_Field09 = sub_00488230((Class_00544A60_Type*)&function, 0);
+}
+
+// ============================================================================
+// [VERIFIED] sub_00544AF0 (0x00544AF0, 100 B)
+// By: RRutherrfordd (Founder) | Flags: /O2 /Ot /Oy /G7 /Gd /GR /EHsc /Zp4
+// ============================================================================
+// bin: pc
+// va: 0x00544AF0
+// tool: the portal's starter code (no AI), picked by Claude Opus 5.5
+
+// sub_00544AF0 (PC 0x00544AF0, 100 bytes)
+// Starter code written from the disassembly. Names and types are guesses; rename and
+// retype them as you work it out. Calls and globals already use their real addresses.
+
+extern "C" int DAT_0072F1F0;
+extern "C" int DAT_00811FE0;
+extern "C" int DAT_00811FE4;
+extern "C" int DAT_00811FE8;
+
+int __cdecl sub_00544AF0(void)
+{
+    int r_ebx, r_edi, r_esi, t1, t2;
+
+    r_ebx = DAT_00811FE8;
+    r_edi = DAT_00811FE4;
+    r_esi = DAT_00811FE0;
+    t1 = DAT_00811FE0;
+    t2 = DAT_00811FE4 + 4;
+    DAT_00811FE8 = DAT_00811FE8 - 1;
+    DAT_00811FE4 = t2;
+    if (DAT_00811FE0) {
+        DAT_00811FE0 = t1 + 4;
+    }
+    if (r_ebx >= 3) {
+        r_edi = *(int*)(r_edi + 8);
+        return ((int (__cdecl*)(int))DAT_0072F1F0)(r_edi);
+    }
+    if (r_esi) {
+        r_esi = *(int*)r_esi;
+        if (!r_esi) goto L_5E;
+        return *(int*)r_esi;
+    }
+L_5E:
+    return 0;
 }
 
 // ============================================================================
@@ -166874,6 +168939,93 @@ int Class_0057E150::sub_0057E150()
 }
 
 // ============================================================================
+// [VERIFIED] sub_0057E1D0 (0x0057E1D0, 8 B)
+// By: RRutherrfordd (Founder) | Flags: /O2 /Ot /Oy /G6 /Gd /GR /EHsc /Zp4
+// ============================================================================
+// bin: pc
+// va: 0x0057E1D0
+// tool: Claude Opus 5.5
+
+class Class_0057E150
+{
+public:
+    void sub_0057E150();
+    Class_0057E150* sub_0057E1D0();
+    float m_Field00; // +0x00
+    float m_Field04; // +0x04
+    float m_Field08; // +0x08
+    float m_Field0C; // +0x0C
+    char m_pad10[0x2];
+    unsigned short m_Field12; // +0x12
+    unsigned short m_Field14; // +0x14
+    unsigned short m_Field16; // +0x16
+    unsigned short m_Field18; // +0x18
+    unsigned short m_Field1A; // +0x1A
+    unsigned short m_Field1C; // +0x1C
+    unsigned short m_Field1E; // +0x1E
+    unsigned short m_Field20; // +0x20
+    unsigned short m_Field22; // +0x22
+    char m_pad24[0x2];
+    unsigned short m_Field26; // +0x26
+    unsigned short m_Field28; // +0x28
+    unsigned short m_Field2A; // +0x2A
+    unsigned short m_Field2C; // +0x2C
+    unsigned short m_Field2E; // +0x2E
+    unsigned short m_Field30; // +0x30
+    char m_pad32[0x4];
+    unsigned short m_Field36; // +0x36
+    unsigned short m_Field38; // +0x38
+    unsigned short m_Field3A; // +0x3A
+    unsigned short m_Field3C; // +0x3C
+    unsigned short m_Field3E; // +0x3E
+    unsigned short m_Field40; // +0x40
+    unsigned short m_Field42; // +0x42
+    unsigned short m_Field44; // +0x44
+    unsigned short m_Field46; // +0x46
+    unsigned short m_Field48; // +0x48
+};
+
+void Class_0057E150::sub_0057E150()
+{
+    m_Field20 = 0;
+    m_Field22 = 0;
+    m_Field1A = 0;
+    m_Field12 = 0;
+    m_Field36 = 0;
+    m_Field18 = 0;
+    m_Field1C = 0;
+    m_Field1E = 0;
+    m_Field26 = 0;
+    m_Field28 = 0;
+    m_Field30 = 0;
+    m_Field2E = 0;
+    m_Field2A = 0;
+    m_Field2C = 0;
+    m_Field14 = 0;
+    m_Field16 = 0;
+    m_Field3A = 0;
+    m_Field38 = 0;
+    m_Field3C = 0;
+    m_Field3E = 0;
+    m_Field40 = 0;
+    m_Field42 = 0;
+    m_Field44 = 0;
+    m_Field46 = 0;
+    m_Field48 = 0;
+    m_Field00 = 0.0f;
+    m_Field04 = 0.0f;
+    m_Field08 = 0.0f;
+    m_Field0C = 0.0f;
+}
+// The constructor: the reset above (0x0057E150, matched) is in the same file, so the compiler knew it
+// leaves ecx alone and returns `this` from ecx straight after the call.
+Class_0057E150* Class_0057E150::sub_0057E1D0()
+{
+    sub_0057E150();
+    return this;
+}
+
+// ============================================================================
 // [VERIFIED] sub_0057E2F0 (0x0057E2F0, 31 B)
 // By: dnb4ever | Flags: /O2 /Ot /Oy /G6 /Gd /GR /EHsc /Zp4
 // What it does: Returns the angle of this object's stored direction, or a fixed default when a check passes.
@@ -169358,6 +171510,52 @@ float Class_00586900::sub_00586900()
         return DAT_007CF8F4;
     }
     return r;
+}
+
+// ============================================================================
+// [VERIFIED] sub_00586990 (0x00586990, 123 B)
+// By: RRutherrfordd (Founder) | Flags: /O2 /Ot /Oy /G7 /Gd /GR /EHsc /Zp4
+// ============================================================================
+// bin: pc
+// va: 0x00586990
+// tool: the portal's starter code (no AI), picked by Claude Opus 5.5
+
+// sub_00586990 (PC 0x00586990, 123 bytes)
+// Starter code written from the disassembly. Names and types are guesses; rename and
+// retype them as you work it out. Calls and globals already use their real addresses.
+
+struct Object
+{
+    int sub_004BF5D0(int);
+    void sub_00577650(int);
+    void sub_005D8470(int, int);
+};
+
+extern "C" int DAT_0072F200;
+extern "C" char DAT_007496BC[];
+extern "C" char DAT_007496C8[];
+extern "C" int DAT_00825A78;
+extern "C" Object DAT_00825F00;
+extern "C" int DAT_00825F04;
+extern "C" int DAT_00829E88;
+extern "C" void __cdecl sub_004A4500(int);
+
+void __cdecl sub_00586990(void)
+{
+    char local_14[20];
+    int t3, t4;
+
+    if (*(int*)(DAT_00825F00.sub_004BF5D0(DAT_00825F04) + 48)) {
+        if (!DAT_00825A78) goto L_77;
+        t3 = DAT_00825F00.sub_004BF5D0(DAT_00825F04);
+        t4 = *(int*)(t3 + 100);
+        ((Object*)DAT_00825A78)->sub_00577650(*(int*)(t3 + 100));
+        ((void (__cdecl*)(int, int, int))DAT_0072F200)((int)(&local_14), (int)DAT_007496C8, t4);
+        ((Object*)DAT_00829E88)->sub_005D8470(2, (int)(&local_14));
+        sub_004A4500((int)DAT_007496BC);
+    }
+L_77:
+    ;
 }
 
 // ============================================================================
@@ -176249,6 +178447,65 @@ int Class_0058E550::sub_0058E550()
         r_eax = sub_0058DC70(r_eax);
     }
     return r_eax;
+}
+
+// ============================================================================
+// [VERIFIED] sub_0058E6B0 (0x0058E6B0, 140 B)
+// By: RRutherrfordd (Founder) | Flags: /O2 /Ot /Oy /G6 /Gd /GR /EHsc /Zp4
+// ============================================================================
+// bin: pc
+// va: 0x0058E6B0
+// tool: the portal's starter code (no AI), picked by Claude Opus 5.5
+
+// sub_0058E6B0 (PC 0x0058E6B0, 140 bytes)
+// Starter code written from the disassembly. Names and types are guesses; rename and
+// retype them as you work it out. Calls and globals already use their real addresses.
+
+struct Object
+{
+    void sub_00401EB0(int, int);
+    void sub_0058D5B0(int);
+    void sub_0058E060();
+};
+
+extern "C" int DAT_00825A78;
+extern "C" int DAT_008272A0;
+extern "C" int __cdecl sub_00443A00(int);
+
+class Class_0058E6B0
+{
+public:
+    void sub_0058E6B0(int a1);
+};
+
+void Class_0058E6B0::sub_0058E6B0(int a1)
+{
+    int r_esi, t1, t9;
+
+    r_esi = (int)this;
+    t1 = DAT_00825A78;
+    if (DAT_00825A78) {
+        if (*(int*)(r_esi + 8) != t1) goto L_42;
+        if (sub_00443A00(*(int*)(r_esi + 4))) {
+            DAT_008272A0 = *(int*)(sub_00443A00(*(int*)(r_esi + 4)) + 16);
+            goto L_42;
+        }
+        DAT_008272A0 = 0;
+    }
+L_42:
+    if (sub_00443A00(*(int*)(r_esi + 4))) {
+        ((Object*)r_esi)->sub_0058E060();
+    }
+    ((Object*)r_esi)->sub_0058D5B0(a1);
+    t9 = DAT_00825A78;
+    if (DAT_00825A78) {
+        r_esi = *(int*)(r_esi + 8);
+        if (r_esi != t9) goto L_88;
+        if (!*(int*)(r_esi + 428)) goto L_88;
+        ((Object*)*(int*)(r_esi + 428))->sub_00401EB0(5, 0);
+    }
+L_88:
+    ;
 }
 
 // ============================================================================
@@ -189237,6 +191494,64 @@ extern "C" bool __fastcall sub_005A9680(void* self, int unused) {
 }
 
 // ============================================================================
+// [VERIFIED] sub_005A96E0 (0x005A96E0, 107 B)
+// By: RRutherrfordd (Founder) | Flags: /O2 /Ot /Oy /G7 /Gd /GR /EHsc /Zp4
+// ============================================================================
+// bin: pc
+// va: 0x005A96E0
+// tool: the portal's starter code (no AI), picked by Claude Opus 5.5
+
+// sub_005A96E0 (PC 0x005A96E0, 107 bytes)
+// Starter code written from the disassembly. Names and types are guesses; rename and
+// retype them as you work it out. Calls and globals already use their real addresses.
+
+struct Object
+{
+    bool sub_005A3DB0();
+    int sub_005A53C0();
+    int sub_005DFA00();
+};
+
+extern "C" int DAT_00827508;
+
+class Class_005A96E0
+{
+public:
+    bool sub_005A96E0();
+    char m_pad00[0x162];
+    unsigned char m_Field162; // +0x162
+    char m_pad163[0x1];
+    unsigned char m_Field164; // +0x164
+};
+
+bool Class_005A96E0::sub_005A96E0()
+{
+    int r_esi, t2;
+
+    if (!m_Field164) goto L_66;
+    if (!DAT_00827508) goto L_66;
+    r_esi = ((Object*)DAT_00827508)->sub_005A53C0();
+    if (!r_esi) goto L_66;
+    t2 = ((Object*)r_esi)->sub_005DFA00();
+    if (t2 != 28) {
+        if (t2 == 29) goto L_47;
+        if (t2 == 30) goto L_47;
+        if (t2 == 31) goto L_47;
+        if (t2 == 33) goto L_47;
+        if (t2 != 34) goto L_66;
+    }
+L_47:
+    if (!(*(unsigned char*)(r_esi + 96) & 16)) {
+        if (!m_Field162) goto L_66;
+    }
+    if (!((Object*)r_esi)->sub_005A3DB0()) {
+        return true;
+    }
+L_66:
+    return false;
+}
+
+// ============================================================================
 // [VERIFIED] sub_005A9840 (0x005A9840, 43 B)
 // By: dnb4ever | Flags: /O2 /Ot /Oy /G7 /Gd /GR /EHsc /Zp4
 // What it does: Returns 1 when the counter is nonzero, or when the flag is set and checked.
@@ -191555,6 +193870,133 @@ void Class_005B4830::sub_005B4830()
 }
 
 // ============================================================================
+// [VERIFIED] sub_005B48A0 (0x005B48A0, 140 B)
+// By: RRutherrfordd (Founder) | Flags: /O2 /Ot /Oy /G6 /Gd /GR /EHsc /Zp4
+// ============================================================================
+// bin: pc
+// va: 0x005B48A0
+// tool: the portal's starter code (no AI), picked by Claude Opus 5.5
+
+// sub_005B48A0 (PC 0x005B48A0, 140 bytes)
+// Starter code written from the disassembly. Names and types are guesses; rename and
+// retype them as you work it out. Calls and globals already use their real addresses.
+
+struct Field5C
+{
+    bool sub_0043AED0();
+};
+
+struct Field74
+{
+    virtual void vfunc_00();
+    virtual void vfunc_01();
+    virtual void vfunc_02();
+    virtual void vfunc_03();
+    virtual void vfunc_04();
+    virtual void vfunc_05();
+    virtual void vfunc_06(int, int);
+};
+
+struct Object
+{
+    virtual void vfunc_00();
+    virtual void vfunc_01();
+    virtual void vfunc_02();
+    virtual void vfunc_03();
+    virtual void vfunc_04();
+    virtual void vfunc_05();
+    virtual void vfunc_06(int, int);
+    bool sub_005A9150();
+};
+
+extern "C" char DAT_0074FDAC[];
+extern "C" int DAT_00827514;
+extern "C" void __cdecl sub_005B0A90(void);
+
+class Class_005B48A0
+{
+public:
+    virtual void vfunc_00();
+    virtual void vfunc_01();
+    virtual void vfunc_02();
+    virtual void vfunc_03();
+    virtual void vfunc_04();
+    virtual void vfunc_05();
+    virtual void vfunc_06();
+    virtual void vfunc_07();
+    virtual void vfunc_08();
+    virtual void vfunc_09();
+    virtual void vfunc_10();
+    virtual void vfunc_11();
+    virtual void vfunc_12();
+    virtual void vfunc_13();
+    virtual void vfunc_14();
+    virtual void vfunc_15();
+    virtual void vfunc_16();
+    virtual void vfunc_17();
+    virtual void vfunc_18();
+    virtual void vfunc_19();
+    virtual void vfunc_20();
+    virtual void vfunc_21();
+    virtual void vfunc_22();
+    virtual void vfunc_23();
+    virtual void vfunc_24();
+    virtual void vfunc_25();
+    virtual void vfunc_26();
+    virtual void vfunc_27();
+    virtual void vfunc_28();
+    virtual void vfunc_29();
+    virtual void vfunc_30();
+    virtual void vfunc_31();
+    virtual void vfunc_32();
+    virtual void vfunc_33();
+    virtual void vfunc_34();
+    virtual void vfunc_35();
+    virtual void vfunc_36(int, int);
+    void sub_005B48A0();
+    void sub_005B2A30();
+    char m_pad04[0x58];
+    Field5C* m_Field5C; // +0x5C
+    unsigned char m_Field60; // +0x60
+    char m_pad61[0xF];
+    int m_Field70; // +0x70
+    Field74* m_Field74; // +0x74
+    char m_pad78[0x44];
+    bool m_FieldBC; // +0xBC
+};
+
+void Class_005B48A0::sub_005B48A0()
+{
+    Field74* t7;
+
+    if (!(m_Field60 & 16)) {
+        if ((int)m_Field74 != m_Field70) goto L_17;
+        sub_005B0A90();
+        return;
+    }
+L_17:
+    if ((int)m_Field74 == m_Field70) {
+        if (m_Field5C) {
+            if (!m_Field5C->sub_0043AED0()) goto L_8A;
+        }
+        m_Field74->vfunc_06(0, (int)DAT_0074FDAC);
+        sub_005B2A30();
+        m_FieldBC = true;
+        return;
+    }
+    if (((Object*)DAT_00827514)->sub_005A9150()) {
+        *(bool*)(DAT_00827514 + 356) = false;
+        t7 = m_Field74;
+        if (m_Field74) {
+            ((Object*)(int)t7)->vfunc_06(0, (int)DAT_0074FDAC);
+        }
+        vfunc_36(0, 1);
+    }
+L_8A:
+    ;
+}
+
+// ============================================================================
 // [VERIFIED] sub_005B51F0 (0x005B51F0, 40 B)
 // By: dnb4ever | Flags: /O2 /Ot /Oy /G6 /Gd /GR /EHsc /Zp4
 // What it does: Runs a follow-up action once when a state flag is set and the current value matches the expected one.
@@ -192077,6 +194519,60 @@ void Class_005B62E0::sub_005B62E0()
 }
 
 // ============================================================================
+// [VERIFIED] sub_005B6360 (0x005B6360, 129 B)
+// By: RRutherrfordd (Founder) | Flags: /O2 /Ot /Oy /G7 /Gd /GR /EHsc /Zp4
+// ============================================================================
+// bin: pc
+// va: 0x005B6360
+// tool: the portal's starter code (no AI), picked by Claude Opus 5.5
+
+// sub_005B6360 (PC 0x005B6360, 129 bytes)
+// Starter code written from the disassembly. Names and types are guesses; rename and
+// retype them as you work it out. Calls and globals already use their real addresses.
+
+extern "C" char DAT_007510CC[];
+extern "C" char DAT_007510FC[];
+extern "C" char DAT_00751124[];
+extern "C" int DAT_0080AC04;
+extern "C" void __cdecl sub_004922D0(int, int, int, int, int);
+
+class Class_005B6360
+{
+public:
+    void sub_005B6360(int a1);
+    char m_pad00[0x64];
+    int m_Field64; // +0x64
+    int m_Field68; // +0x68
+    char m_pad6C[0x1C];
+    unsigned char m_Field88; // +0x88
+};
+
+void Class_005B6360::sub_005B6360(int a1)
+{
+    int r_eax;
+
+    if (m_Field68 > 0) {
+        if (m_Field88) goto L_7E;
+        r_eax = a1;
+        if (!a1) {
+            r_eax = m_Field64;
+            if (*(unsigned char*)(r_eax + 96) & 8) goto L_7E;
+            sub_004922D0((int)DAT_00751124, 0, 0, 0, -1);
+            return;
+        }
+        if (r_eax == 1) {
+            if (*(int*)(DAT_0080AC04 + 72) == 128) goto L_7E;
+            sub_004922D0((int)DAT_007510FC, 0, 0, 0, -1);
+            return;
+        }
+        if (r_eax != 2) goto L_7E;
+        sub_004922D0((int)DAT_007510CC, 0, 0, 0, -1);
+    }
+L_7E:
+    ;
+}
+
+// ============================================================================
 // [VERIFIED] sub_005B6530 (0x005B6530, 152 B)
 // By: dnb4ever | Flags: /O2 /Ot /Oy /G7 /Gd /GR /EHsc /Zp4
 // What it does: Sets the display area or offsets for the current mode by sending four values to a sub-object.
@@ -192474,6 +194970,69 @@ void Obj_005B8CA0::sub_005B8CA0(int a1)
     {
         Ret_005B8CA0* r = m_6c->v07();
         sub_00491A70(&DAT_007515E8, r->m_10, r->m_14);
+    }
+    sub_005B65D0();
+}
+
+// ============================================================================
+// [VERIFIED] sub_005B8D20 (0x005B8D20, 119 B)
+// By: RRutherrfordd (Founder) | Flags: /O2 /Ot /Oy /G7 /Gd /GR /EHsc /Zp4
+// ============================================================================
+// bin: pc
+// va: 0x005B8D20
+// tool: the portal's starter code (no AI), picked by Claude Opus 5.5
+
+// sub_005B8D20 (PC 0x005B8D20, 119 bytes)
+// Starter code written from the disassembly. Names and types are guesses; rename and
+// retype them as you work it out. Calls and globals already use their real addresses.
+
+struct Field6C
+{
+    virtual void vfunc_00();
+    virtual void vfunc_01();
+    virtual void vfunc_02();
+    virtual void vfunc_03(int, int);
+    virtual void vfunc_04();
+    virtual void vfunc_05();
+    virtual void vfunc_06();
+    virtual int vfunc_07();
+    int sub_005DBF70();
+};
+
+struct Field70
+{
+    void sub_005C4D90(int);
+};
+
+extern "C" char DAT_00750F80[];
+extern "C" char DAT_007515E8[];
+extern "C" void __cdecl sub_00491A70(int, int, int);
+
+class Class_005B8D20
+{
+public:
+    void sub_005B8D20(int a1);
+    void sub_005B65D0();
+    char m_pad00[0x6C];
+    Field6C* m_Field6C; // +0x6C
+    Field70* m_Field70; // +0x70
+};
+
+void Class_005B8D20::sub_005B8D20(int a1)
+{
+    int t4;
+
+    if (m_Field6C) {
+        if (!m_Field70) goto L_49;
+        if (!m_Field6C->sub_005DBF70()) goto L_49;
+        m_Field6C->vfunc_03(a1, (int)DAT_00750F80);
+        *(int*)((int)m_Field70 + 20) = *(int*)((int)m_Field6C + 56);
+        m_Field70->sub_005C4D90(*(int*)((int)m_Field6C + 56) + *(int*)((int)m_Field6C + 40));
+    }
+L_49:
+    if (m_Field6C) {
+        t4 = m_Field6C->vfunc_07();
+        sub_00491A70((int)DAT_007515E8, *(int*)(t4 + 16), *(int*)(t4 + 20));
     }
     sub_005B65D0();
 }
@@ -205658,6 +208217,100 @@ void Obj::sub_005D7530(bool arg) {
 }
 
 // ============================================================================
+// [VERIFIED] sub_005D75C0 (0x005D75C0, 111 B)
+// By: RRutherrfordd (Founder) | Flags: /O2 /Ot /Oy /G6 /Gd /GR /EHsc /Zp4
+// ============================================================================
+// bin: pc
+// va: 0x005D75C0
+// tool: the portal's starter code (no AI), picked by Claude Opus 5.5
+
+// sub_005D75C0 (PC 0x005D75C0, 111 bytes)
+// Starter code written from the disassembly. Names and types are guesses; rename and
+// retype them as you work it out. Calls and globals already use their real addresses.
+
+struct Field00
+{
+    void sub_005DAE20();
+};
+
+struct Field08
+{
+    virtual void vfunc_00();
+    virtual void vfunc_01();
+    virtual void vfunc_02();
+    virtual void vfunc_03();
+    virtual void vfunc_04();
+    virtual void vfunc_05();
+    virtual void vfunc_06();
+    virtual void vfunc_07();
+    virtual void vfunc_08();
+    virtual void vfunc_09();
+    virtual void vfunc_10();
+    virtual void vfunc_11();
+    virtual void vfunc_12();
+    virtual void vfunc_13();
+    virtual void vfunc_14();
+    virtual void vfunc_15();
+    virtual void vfunc_16();
+    virtual void vfunc_17(int);
+    virtual void vfunc_18();
+    virtual void vfunc_19();
+    virtual void vfunc_20();
+    virtual void vfunc_21();
+    virtual void vfunc_22();
+    virtual void vfunc_23();
+    virtual void vfunc_24();
+    virtual void vfunc_25();
+    virtual void vfunc_26();
+    virtual void vfunc_27();
+    virtual void vfunc_28();
+    virtual void vfunc_29(int);
+    void sub_004384D0(int, int);
+};
+
+struct Object
+{
+    void sub_0055C110();
+};
+
+extern "C" void __cdecl sub_0043CE70(int);
+
+class Class_005D75C0
+{
+public:
+    void sub_005D75C0();
+    Field00* m_Field00; // +0x00
+    int m_Field04; // +0x04
+    Field08* m_Field08; // +0x08
+    char m_pad0C[0xAC];
+    bool m_FieldB8; // +0xB8
+    bool m_FieldB9; // +0xB9
+};
+
+void Class_005D75C0::sub_005D75C0()
+{
+    int local_4, t3;
+
+    if (m_Field00) {
+        m_Field00->sub_005DAE20();
+        sub_0043CE70((int)m_Field00);
+        m_Field00 = 0;
+    }
+    t3 = m_Field04;
+    if (m_Field04) {
+        ((Object*)t3)->sub_0055C110();
+        sub_0043CE70(t3);
+        m_Field04 = 0;
+    }
+    m_Field08->vfunc_29(0);
+    m_Field08->vfunc_17(0);
+    local_4 = 0;
+    m_Field08->sub_004384D0((int)(&local_4), 0);
+    m_FieldB9 = false;
+    m_FieldB8 = false;
+}
+
+// ============================================================================
 // [VERIFIED] sub_005D8400 (0x005D8400, 73 B)
 // By: dnb4ever | Flags: /O2 /Ot /Oy /G6 /Gd /GR /EHsc /Zp4
 // What it does: Initializes this object's fields from the given values, clears the rest, and returns the object.
@@ -213727,6 +216380,55 @@ extern "C" int DAT_0082ADEC;
 void __cdecl sub_005E8350(void)
 {
     DAT_0082ADE8.sub_004BF5D0(DAT_0082ADEC);
+}
+
+// ============================================================================
+// [VERIFIED] sub_005E8650 (0x005E8650, 125 B)
+// By: RRutherrfordd (Founder) | Flags: /O2 /Ot /Oy /G7 /Gd /GR /EHsc /Zp4
+// ============================================================================
+// bin: pc
+// va: 0x005E8650
+// tool: the portal's starter code (no AI), picked by Claude Opus 5.5
+
+// sub_005E8650 (PC 0x005E8650, 125 bytes)
+// Starter code written from the disassembly. Names and types are guesses; rename and
+// retype them as you work it out. Calls and globals already use their real addresses.
+
+extern "C" int __cdecl sub_00443A00(int);
+extern "C" void __cdecl sub_004628E0(int, int, int);
+
+class Class_005E8650
+{
+public:
+    void sub_005E8650(int a1);
+    char m_pad00[0xAC];
+    int m_FieldAC; // +0xAC
+    int m_FieldB0; // +0xB0
+    char m_padB4[0x28];
+    int m_FieldDC; // +0xDC
+};
+
+void Class_005E8650::sub_005E8650(int a1)
+{
+    int r_ebp, r_ebx, r_edi, t3;
+
+    r_ebp = *(int*)(sub_00443A00(m_FieldDC) + 108);
+    if (r_ebp) {
+        r_ebx = 0;
+        if (m_FieldB0 > 0) {
+            r_edi = 0;
+            do {
+                t3 = m_FieldAC + r_edi;
+                if (*(int*)(m_FieldAC + r_edi + 20) == a1) {
+                    sub_004628E0(r_ebp, t3 + 24, 1);
+                    *(int*)(m_FieldAC + r_edi + 20) = 0;
+                    *(int*)(m_FieldAC + r_edi + 28) = 0;
+                }
+                r_ebx += 1;
+                r_edi += 48;
+            } while (r_ebx < m_FieldB0);
+        }
+    }
 }
 
 // ============================================================================
@@ -265121,6 +267823,36 @@ char* StrCat(char* destination, int size, const char* source)
 }
 
 // ============================================================================
+// [VERIFIED] sub_00649570 (0x00649570, 86 B)
+// By: RRutherrfordd (Founder) | Flags: /O2 /Ot /Oy /G7 /Gd /GR /EHsc /Zp4
+// ============================================================================
+// bin: pc
+// va: 0x00649570
+// tool: the portal's starter code (no AI), picked by Claude Opus 5.5
+
+// sub_00649570 (PC 0x00649570, 86 bytes)
+// Starter code written from the disassembly. Names and types are guesses; rename and
+// retype them as you work it out. Calls and globals already use their real addresses.
+
+extern "C" float DAT_007359B0;
+
+class Class_00649570
+{
+public:
+    float sub_00649570();
+    int m_Field00; // +0x00
+};
+
+float Class_00649570::sub_00649570()
+{
+    int local_4, t1;
+
+    t1 = m_Field00 & 255;
+    local_4 = (((((*(unsigned char*)((char*)this + 0x1) << 4) - *(unsigned char*)((char*)this + 0x1)) + (((*(unsigned char*)((char*)this + 0x1) << 4) - *(unsigned char*)((char*)this + 0x1)) * 4) + ((*(unsigned char*)((char*)this + 0x1) << 4) - *(unsigned char*)((char*)this + 0x1)) + (((*(unsigned char*)((char*)this + 0x1) << 4) - *(unsigned char*)((char*)this + 0x1)) * 4)) - *(unsigned char*)((char*)this + 0x1)) >> 8) + ((((*(unsigned char*)((char*)this + 0x2) + (*(unsigned char*)((char*)this + 0x2) * 4) + *(unsigned char*)((char*)this + 0x2) + (*(unsigned char*)((char*)this + 0x2) * 4) + *(unsigned char*)((char*)this + 0x2) + (*(unsigned char*)((char*)this + 0x2) * 4) + *(unsigned char*)((char*)this + 0x2) + (*(unsigned char*)((char*)this + 0x2) * 4)) - *(unsigned char*)((char*)this + 0x2)) + ((*(unsigned char*)((char*)this + 0x2) + (*(unsigned char*)((char*)this + 0x2) * 4) + *(unsigned char*)((char*)this + 0x2) + (*(unsigned char*)((char*)this + 0x2) * 4) + *(unsigned char*)((char*)this + 0x2) + (*(unsigned char*)((char*)this + 0x2) * 4) + *(unsigned char*)((char*)this + 0x2) + (*(unsigned char*)((char*)this + 0x2) * 4)) - *(unsigned char*)((char*)this + 0x2)) + ((*(unsigned char*)((char*)this + 0x2) + (*(unsigned char*)((char*)this + 0x2) * 4) + *(unsigned char*)((char*)this + 0x2) + (*(unsigned char*)((char*)this + 0x2) * 4) + *(unsigned char*)((char*)this + 0x2) + (*(unsigned char*)((char*)this + 0x2) * 4) + *(unsigned char*)((char*)this + 0x2) + (*(unsigned char*)((char*)this + 0x2) * 4)) - *(unsigned char*)((char*)this + 0x2)) + ((*(unsigned char*)((char*)this + 0x2) + (*(unsigned char*)((char*)this + 0x2) * 4) + *(unsigned char*)((char*)this + 0x2) + (*(unsigned char*)((char*)this + 0x2) * 4) + *(unsigned char*)((char*)this + 0x2) + (*(unsigned char*)((char*)this + 0x2) * 4) + *(unsigned char*)((char*)this + 0x2) + (*(unsigned char*)((char*)this + 0x2) * 4)) - *(unsigned char*)((char*)this + 0x2))) >> 8) + ((((((m_Field00 & 255) << 4) - (m_Field00 & 255)) + (((m_Field00 & 255) << 4) - (m_Field00 & 255))) - (m_Field00 & 255)) >> 8);
+    return ((float)local_4) * DAT_007359B0;
+}
+
+// ============================================================================
 // [VERIFIED] sub_006495D0 (0x006495D0, 105 B)
 // By: dnb4ever | Flags: /O2 /Ot /Oy /G6 /Gd /GR /EHsc /Zp4
 // What it does: Unpacks a 32-bit color into four float channels scaled by a constant and stores them in the target.
@@ -266704,6 +269436,87 @@ void CountChannelBits(unsigned int redMask, unsigned int greenMask, unsigned int
     bits->green = BitCount(greenMask);
     bits->blue = BitCount(blueMask);
     bits->alpha = BitCount(alphaMask);
+}
+
+// ============================================================================
+// [VERIFIED] sub_00655AB0 = pure3d::d3dTexture::~d3dTexture (0x00655AB0, 110 B)
+// By: RRutherrfordd (Founder) | Flags: /O2 /Ot /Oy /G7 /Gd /GR /EHsc /Zp4
+// ============================================================================
+// bin: pc
+// va: 0x00655AB0
+// tool: the portal's starter code (no AI), picked by Claude Opus 5.5
+
+// sub_00655AB0 (PC 0x00655AB0, 110 bytes)
+// Starter code written from the disassembly. Names and types are guesses; rename and
+// retype them as you work it out. Calls and globals already use their real addresses.
+
+struct Object
+{
+    virtual void vfunc_00();
+    virtual void vfunc_01();
+    virtual void __stdcall vfunc_02();
+};
+
+struct Object2
+{
+    virtual void vfunc_00();
+    virtual void vfunc_01();
+    virtual void __stdcall vfunc_02();
+};
+
+struct Object3
+{
+    virtual void vfunc_00();
+    virtual void vfunc_01();
+    virtual void __stdcall vfunc_02();
+};
+
+extern "C" char DAT_00767F8C[];
+extern "C" char DAT_00767FE4[];
+extern "C" void __cdecl sub_00655410(int);
+extern "C" int __cdecl sub_00659E70(int);
+
+class Class_00655AB0
+{
+public:
+    void sub_00655AB0();
+    void sub_0065C9D0();
+    int m_Field00; // +0x00
+    char m_pad04[0xC];
+    int m_Field10; // +0x10
+    int m_Field14; // +0x14
+    int m_Field18; // +0x18
+    char m_pad1C[0xD4];
+    unsigned char m_FieldF0; // +0xF0
+};
+
+void Class_00655AB0::sub_00655AB0()
+{
+    int r_eax, r_edi;
+
+    r_eax = m_Field10;
+    m_Field00 = (int)DAT_00767FE4;
+    if (r_eax) {
+        ((Object*)r_eax)->vfunc_02();
+    }
+    r_eax = m_Field14;
+    r_edi = (int)(&m_Field14);
+    if (r_eax) {
+        if (m_FieldF0) {
+            sub_00655410((int)(&m_Field14));
+        } else {
+            ((Object2*)r_eax)->vfunc_02();
+        }
+        r_eax = *(int*)r_edi;
+        sub_00659E70(r_eax);
+    }
+    r_eax = m_Field18;
+    if (r_eax) {
+        ((Object3*)r_eax)->vfunc_02();
+        r_eax = sub_00659E70(m_Field18);
+    }
+    m_Field00 = (int)DAT_00767F8C;
+    sub_0065C9D0();
 }
 
 // ============================================================================
@@ -271530,6 +274343,80 @@ void Class_0065CCB0::sub_0065CCB0()
 }
 
 // ============================================================================
+// [VERIFIED] sub_0065DC30 = pure3d::d3dExtDepthOfField::~d3dExtDepthOfField (0x0065DC30, 131 B)
+// By: RRutherrfordd (Founder) | Flags: /O2 /Ot /Oy /G7 /Gd /GR /EHsc /Zp4
+// ============================================================================
+// bin: pc
+// va: 0x0065DC30
+// tool: the portal's starter code (no AI), picked by Claude Opus 5.5
+
+// sub_0065DC30 (PC 0x0065DC30, 131 bytes)
+// Starter code written from the disassembly. Names and types are guesses; rename and
+// retype them as you work it out. Calls and globals already use their real addresses.
+
+struct Object
+{
+    virtual void vfunc_00();
+    virtual void vfunc_01();
+    virtual void __stdcall vfunc_02();
+};
+
+struct Object2
+{
+    virtual void vfunc_00();
+    virtual void vfunc_01();
+    virtual int __stdcall vfunc_02();
+};
+
+extern "C" char DAT_007676AC[];
+extern "C" char DAT_00768838[];
+extern "C" int __cdecl sub_00655410(int);
+
+class Class_0065DC30
+{
+public:
+    int sub_0065DC30();
+    int m_Field00; // +0x00
+    char m_pad04[0xC];
+    int m_Field10; // +0x10
+    int m_Field14; // +0x14
+    int m_Field18; // +0x18
+    int m_Field1C; // +0x1C
+    int m_Field20; // +0x20
+};
+
+int Class_0065DC30::sub_0065DC30()
+{
+    int r_eax;
+
+    r_eax = m_Field10;
+    m_Field00 = (int)DAT_00768838;
+    if (r_eax) {
+        ((Object*)r_eax)->vfunc_02();
+        m_Field10 = 0;
+    }
+    r_eax = m_Field14;
+    if (r_eax) {
+        r_eax = ((Object2*)r_eax)->vfunc_02();
+        m_Field14 = 0;
+    }
+    if (m_Field20) {
+        r_eax = sub_00655410((int)(&m_Field20));
+        m_Field20 = 0;
+    }
+    if (m_Field18) {
+        r_eax = sub_00655410((int)(&m_Field18));
+        m_Field18 = 0;
+    }
+    if (m_Field1C) {
+        r_eax = sub_00655410((int)(&m_Field1C));
+        m_Field1C = 0;
+    }
+    m_Field00 = (int)DAT_007676AC;
+    return r_eax;
+}
+
+// ============================================================================
 // [VERIFIED] sub_0065DD60 (0x0065DD60, 76 B)
 // By: dnb4ever | Flags: /O2 /Ot /Oy /G6 /Gd /GR /EHsc /Zp4
 // What it does: Initializes this object with a 640 by 480 size, default values, and cleared flags.
@@ -271585,6 +274472,187 @@ Class_0065DD60* Class_0065DD60::sub_0065DD60(int a1)
     m_Field30 = 0x42C80000;
     m_Field08 = 640;
     m_Field0C = 480;
+    return this;
+}
+
+// ============================================================================
+// [VERIFIED] sub_0065EEE0 = pure3d::d3dExtWin32Control::d3dExtWin32Control (0x0065EEE0, 79 B)
+// By: RRutherrfordd (Founder) | Flags: /O2 /Ot /Oy /G6 /Gd /GR /EHsc /Zp4
+// ============================================================================
+// bin: pc
+// va: 0x0065EEE0
+// tool: the portal's starter code (no AI), picked by Claude Opus 5.5
+
+// sub_0065EEE0 (PC 0x0065EEE0, 79 bytes)
+// Starter code written from the disassembly. Names and types are guesses; rename and
+// retype them as you work it out. Calls and globals already use their real addresses.
+
+struct Object
+{
+    virtual void vfunc_00();
+    virtual void vfunc_01();
+    virtual void vfunc_02();
+    virtual void vfunc_03();
+    virtual void vfunc_04();
+    virtual void vfunc_05();
+    virtual void vfunc_06();
+    virtual void vfunc_07();
+    virtual void vfunc_08();
+    virtual void vfunc_09();
+    virtual void vfunc_10();
+    virtual void vfunc_11();
+    virtual void vfunc_12();
+    virtual void vfunc_13();
+    virtual void vfunc_14();
+    virtual void vfunc_15();
+    virtual void vfunc_16();
+    virtual void vfunc_17();
+    virtual void vfunc_18();
+    virtual void vfunc_19();
+    virtual void vfunc_20();
+    virtual void vfunc_21();
+    virtual void vfunc_22();
+    virtual void vfunc_23();
+    virtual void vfunc_24();
+    virtual void vfunc_25();
+    virtual void vfunc_26();
+    virtual void vfunc_27();
+    virtual void vfunc_28();
+    virtual void vfunc_29();
+    virtual void vfunc_30();
+    virtual void vfunc_31();
+    virtual void vfunc_32();
+    virtual void vfunc_33();
+    virtual void vfunc_34();
+    virtual void vfunc_35();
+    virtual void vfunc_36();
+    virtual void vfunc_37();
+    virtual void vfunc_38();
+    virtual void vfunc_39();
+    virtual void vfunc_40();
+    virtual void vfunc_41();
+    virtual void vfunc_42();
+    virtual void vfunc_43();
+    virtual void vfunc_44();
+    virtual void vfunc_45();
+    virtual void vfunc_46();
+    virtual void vfunc_47();
+    virtual void vfunc_48();
+    virtual void vfunc_49();
+    virtual void vfunc_50();
+    virtual void vfunc_51();
+    virtual void vfunc_52();
+    virtual void vfunc_53();
+    virtual void vfunc_54();
+    virtual void vfunc_55();
+    virtual void vfunc_56();
+    virtual void vfunc_57();
+    virtual void vfunc_58();
+    virtual void vfunc_59();
+    virtual void vfunc_60();
+    virtual void vfunc_61();
+    virtual void vfunc_62();
+    virtual void vfunc_63();
+    virtual void vfunc_64();
+    virtual void vfunc_65();
+    virtual void vfunc_66();
+    virtual void vfunc_67();
+    virtual void vfunc_68();
+    virtual void vfunc_69();
+    virtual void vfunc_70();
+    virtual void vfunc_71();
+    virtual void vfunc_72();
+    virtual void vfunc_73();
+    virtual void vfunc_74();
+    virtual void vfunc_75();
+    virtual void vfunc_76();
+    virtual void vfunc_77();
+    virtual void vfunc_78();
+    virtual void vfunc_79();
+    virtual void vfunc_80();
+    virtual void vfunc_81();
+    virtual void vfunc_82();
+    virtual void vfunc_83();
+    virtual void vfunc_84();
+    virtual void vfunc_85();
+    virtual void vfunc_86();
+    virtual void vfunc_87();
+    virtual void vfunc_88();
+    virtual void vfunc_89();
+    virtual void vfunc_90();
+    virtual void vfunc_91();
+    virtual void vfunc_92();
+    virtual void vfunc_93();
+    virtual void vfunc_94();
+    virtual void vfunc_95();
+    virtual void vfunc_96();
+    virtual void vfunc_97();
+    virtual void vfunc_98();
+    virtual void vfunc_99();
+    virtual void vfunc_100();
+    virtual void vfunc_101();
+    virtual void vfunc_102();
+    virtual void vfunc_103();
+    virtual void vfunc_104();
+    virtual void vfunc_105();
+    virtual void vfunc_106();
+    virtual void vfunc_107();
+    virtual void vfunc_108();
+    virtual void vfunc_109();
+    virtual void vfunc_110();
+    virtual void vfunc_111();
+    virtual void vfunc_112();
+    virtual void vfunc_113();
+    virtual void vfunc_114();
+    virtual void vfunc_115();
+    virtual void vfunc_116();
+    virtual void vfunc_117();
+    virtual void vfunc_118();
+    virtual void vfunc_119();
+    virtual void vfunc_120();
+    virtual void vfunc_121();
+    virtual void vfunc_122();
+    virtual void vfunc_123();
+    virtual void vfunc_124();
+    virtual void vfunc_125();
+    virtual void vfunc_126();
+    virtual void vfunc_127();
+    virtual void vfunc_128();
+    virtual void vfunc_129();
+    virtual void vfunc_130();
+    virtual void vfunc_131();
+    virtual void vfunc_132();
+    virtual void vfunc_133();
+    virtual int vfunc_134(int, int, int, int);
+};
+
+extern "C" char DAT_007680D8[];
+extern "C" char DAT_00768874[];
+
+class Class_0065EEE0
+{
+public:
+    Class_0065EEE0* sub_0065EEE0(int a1);
+    int m_Field00; // +0x00
+    char m_pad04[0x4];
+    int m_Field08; // +0x08
+    int m_Field0C; // +0x0C
+    int m_Field10; // +0x10
+    char m_pad14[0x4];
+    bool m_Field18; // +0x18
+};
+
+Class_0065EEE0* Class_0065EEE0::sub_0065EEE0(int a1)
+{
+    int t2, t3;
+
+    m_Field00 = (int)DAT_00768874;
+    m_Field10 = a1;
+    m_Field18 = false;
+    t2 = ((Object*)a1)->vfunc_134((int)DAT_007680D8, 1, 8209, 1);
+    t3 = m_Field10;
+    m_Field08 = t2;
+    m_Field0C = ((Object*)t3)->vfunc_134((int)DAT_007680D8, 1, 8241, 1);
     return this;
 }
 
@@ -279760,6 +282828,92 @@ void Class_0067C340::sub_0067C340(int a1, int a2, int a3, int a4)
 }
 
 // ============================================================================
+// [VERIFIED] sub_0067CBA0 (0x0067CBA0, 88 B)
+// By: RRutherrfordd (Founder) | Flags: /O2 /Ot /Oy /G7 /Gd /GR /EHsc /Zp4
+// ============================================================================
+// bin: pc
+// va: 0x0067CBA0
+// tool: the portal's starter code (no AI), picked by Claude Opus 5.5
+
+// sub_0067CBA0 (PC 0x0067CBA0, 88 bytes)
+// Starter code written from the disassembly. Names and types are guesses; rename and
+// retype them as you work it out. Calls and globals already use their real addresses.
+
+struct Object
+{
+    void sub_0067C470(int);
+};
+
+extern "C" int __cdecl sub_006DC350(void);
+extern "C" void __cdecl sub_006DC360(int);
+
+class Class_0067CBA0
+{
+public:
+    void sub_0067CBA0(int a1, int a2);
+    char m_pad00[0x10];
+    int m_Field10; // +0x10
+    char m_pad14[0x4];
+    int m_Field18; // +0x18
+};
+
+void Class_0067CBA0::sub_0067CBA0(int a1, int a2)
+{
+    int r_ebx, t1, t4, t5;
+
+    t1 = m_Field10;
+    r_ebx = sub_006DC350();
+    sub_006DC360(t1);
+    t4 = m_Field18;
+    if (a2 >= 0) {
+        t5 = *(int*)(t4 + 16) + ((((a2 + (a2 * 2)) << 4) + a2) * 4);
+        if (!*(int*)(*(int*)(t4 + 16) + ((((a2 + (a2 * 2)) << 4) + a2) * 4) + 132)) goto L_49;
+        if (*(int*)t5 != a1) goto L_49;
+        ((Object*)t4)->sub_0067C470(a2);
+    }
+L_49:
+    sub_006DC360(r_ebx);
+}
+
+// ============================================================================
+// [VERIFIED] sub_0067CDE0 (0x0067CDE0, 84 B)
+// By: RRutherrfordd (Founder) | Flags: /O2 /Ot /Oy /G7 /Gd /GR /EHsc /Zp4
+// ============================================================================
+// bin: pc
+// va: 0x0067CDE0
+// tool: the portal's starter code (no AI), picked by Claude Opus 5.5
+
+// sub_0067CDE0 (PC 0x0067CDE0, 84 bytes)
+// Starter code written from the disassembly. Names and types are guesses; rename and
+// retype them as you work it out. Calls and globals already use their real addresses.
+
+class Class_0067CDE0
+{
+public:
+    void sub_0067CDE0(int a1, int a2, float a3);
+    void sub_0067C790(int);
+    char m_pad00[0x10];
+    int m_Field10; // +0x10
+};
+
+void Class_0067CDE0::sub_0067CDE0(int a1, int a2, float a3)
+{
+    int t1;
+
+    if (a2 < 0) goto L_50;
+    t1 = m_Field10 + (((a2 + (a2 * 2)) << 4) + a2 + ((a2 + (a2 * 2)) << 4) + a2 + ((a2 + (a2 * 2)) << 4) + a2 + ((a2 + (a2 * 2)) << 4) + a2);
+    if (*(int*)(m_Field10 + (((a2 + (a2 * 2)) << 4) + a2 + ((a2 + (a2 * 2)) << 4) + a2 + ((a2 + (a2 * 2)) << 4) + a2 + ((a2 + (a2 * 2)) << 4) + a2) + 132)) {
+        if (*(int*)t1 != a1) goto L_4F;
+        sub_0067C790(a2);
+        *(float*)(m_Field10 + (((a2 + (a2 * 2)) << 4) + a2 + ((a2 + (a2 * 2)) << 4) + a2 + ((a2 + (a2 * 2)) << 4) + a2 + ((a2 + (a2 * 2)) << 4) + a2) + 144) = a3;
+        *(bool*)(m_Field10 + (((a2 + (a2 * 2)) << 4) + a2 + ((a2 + (a2 * 2)) << 4) + a2 + ((a2 + (a2 * 2)) << 4) + a2 + ((a2 + (a2 * 2)) << 4) + a2) + 153) = true;
+    }
+L_4F:
+L_50:
+    ;
+}
+
+// ============================================================================
 // [VERIFIED] sub_0067CE40 (0x0067CE40, 43 B)
 // By: dnb4ever | Flags: /O2 /Ot /Oy /G6 /Gd /GR /EHsc /Zp4
 // What it does: Creates a 32-byte helper object and stores its result in a global, or zero if allocation fails.
@@ -284794,6 +287948,75 @@ int Fac_0068B260::sub_0068B260(int a, int b) {
     blk.m18 = m8c;
     h->v10(a, &blk);
     return blk.m4;
+}
+
+// ============================================================================
+// [VERIFIED] sub_0068B460 (0x0068B460, 161 B)
+// By: RRutherrfordd (Founder) | Flags: /O2 /Ot /Oy /G6 /Gd /GR /EHsc /Zp4
+// ============================================================================
+// bin: pc
+// va: 0x0068B460
+// tool: the portal's starter code (no AI), picked by Claude Opus 5.5
+
+// sub_0068B460 (PC 0x0068B460, 161 bytes)
+// Starter code written from the disassembly. Names and types are guesses; rename and
+// retype them as you work it out. Calls and globals already use their real addresses.
+
+struct Object
+{
+    virtual void vfunc_00();
+    virtual void vfunc_01();
+    virtual void vfunc_02();
+    virtual void vfunc_03();
+    virtual void vfunc_04();
+    virtual void vfunc_05();
+    virtual void vfunc_06();
+    virtual void vfunc_07();
+    virtual void vfunc_08();
+    virtual void vfunc_09();
+    virtual void vfunc_10(int, int);
+    int sub_006EAE70(int, int, int);
+};
+
+extern "C" char DAT_0076A32C[];
+extern "C" int __cdecl sub_006E97D0(int);
+
+class Class_0068B460
+{
+public:
+    void sub_0068B460(int a1, int a2, int a3);
+    int sub_0068AF00(int);
+};
+
+void Class_0068B460::sub_0068B460(int a1, int a2, int a3)
+{
+    int local_34[13], r_esi, t1, t4;
+
+    t1 = sub_006E97D0(68);
+    if (t1) {
+        r_esi = ((Object*)t1)->sub_006EAE70(a1, 0, 0);
+    } else {
+        r_esi = 0;
+    }
+    ((Object*)r_esi)->vfunc_00();
+    t4 = sub_0068AF00(a1);
+    if (t4) {
+        local_34[1] = a2;
+        local_34[0] = (int)DAT_0076A32C;
+        local_34[2] = 0;
+        local_34[3] = 0;
+        local_34[4] = 0;
+        local_34[5] = 0;
+        local_34[6] = 0;
+        local_34[8] = 8;
+        local_34[9] = 0;
+        local_34[10] = 0;
+        local_34[11] = 0;
+        local_34[12] = 0;
+        local_34[7] = a3;
+        ((Object*)t4)->vfunc_10(r_esi, (int)(&local_34[0]));
+        ((Object*)r_esi)->vfunc_01();
+    }
 }
 
 // ============================================================================
@@ -302993,6 +306216,48 @@ void __cdecl sub_006DF2E0(void* unused)
 }
 
 // ============================================================================
+// [VERIFIED] sub_006DF310 (0x006DF310, 141 B)
+// By: RRutherrfordd (Founder) | Flags: /O2 /Ot /Oy /G7 /Gd /GR /EHsc /Zp4
+// ============================================================================
+// bin: pc
+// va: 0x006DF310
+// tool: the portal's starter code (no AI), picked by Claude Opus 5.5
+
+// sub_006DF310 (PC 0x006DF310, 141 bytes)
+// Starter code written from the disassembly. Names and types are guesses; rename and
+// retype them as you work it out. Calls and globals already use their real addresses.
+
+extern "C" int DAT_0072F028;
+extern "C" int DAT_0072F04C;
+extern "C" int DAT_0072F094;
+extern "C" int DAT_0072F098;
+extern "C" int DAT_0072F0B4;
+extern "C" int DAT_0072F0E8;
+extern "C" int DAT_0072F100;
+extern "C" char DAT_0085CDC4[];
+extern "C" void __cdecl sub_006DF140(int);
+
+void __cdecl sub_006DF310(int a1)
+{
+    sub_006DF140(a1);
+    ((void (__stdcall*)(int))DAT_0072F094)((int)DAT_0085CDC4);
+    if (*(unsigned char*)(a1 + 44)) {
+        if (*(int*)(a1 + 56) == ((int (__cdecl*)(void))DAT_0072F0B4)()) {
+            ((void (__stdcall*)(int))DAT_0072F098)((int)DAT_0085CDC4);
+            ((void (__stdcall*)(int))DAT_0072F04C)(*(int*)(a1 + 60));
+            ((void (__stdcall*)(int))DAT_0072F0E8)(0);
+        }
+        ((void (__stdcall*)(int, int))DAT_0072F100)(*(int*)(a1 + 60), 0);
+        ((void (__stdcall*)(int))DAT_0072F04C)(*(int*)(a1 + 60));
+        ((void (__stdcall*)(int))DAT_0072F098)((int)DAT_0085CDC4);
+        return;
+    }
+    ((void (__stdcall*)(int))DAT_0072F098)((int)DAT_0085CDC4);
+    ((void (__stdcall*)(int, int))DAT_0072F028)(*(int*)(a1 + 60), -1);
+    ((void (__stdcall*)(int))DAT_0072F04C)(*(int*)(a1 + 60));
+}
+
+// ============================================================================
 // [VERIFIED] sub_006DF3A0 (0x006DF3A0, 61 B)
 // By: RRutherrfordd (Founder) | Flags: /O2 /Ot /Oy /G6 /Gd /GR /EHsc /Zp4
 // ============================================================================
@@ -307941,6 +311206,61 @@ void Class_006E7070::sub_006E7070()
 {
     m_Field00->vfunc_01();
     m_Field00 = 0;
+}
+
+// ============================================================================
+// [VERIFIED] sub_006E7090 (0x006E7090, 82 B)
+// By: RRutherrfordd (Founder) | Flags: /O2 /Ot /Oy /G6 /Gd /GR /EHsc /Zp4
+// ============================================================================
+// bin: pc
+// va: 0x006E7090
+// tool: the portal's starter code (no AI), picked by Claude Opus 5.5
+
+// sub_006E7090 (PC 0x006E7090, 82 bytes)
+// Starter code written from the disassembly. Names and types are guesses; rename and
+// retype them as you work it out. Calls and globals already use their real addresses.
+
+struct Object
+{
+    virtual void vfunc_00();
+    virtual void vfunc_01();
+    virtual void vfunc_02();
+    virtual void vfunc_03();
+    virtual void vfunc_04();
+    virtual void vfunc_05();
+    virtual void vfunc_06();
+    virtual void vfunc_07();
+    virtual void vfunc_08();
+    virtual void vfunc_09();
+    virtual void vfunc_10();
+    virtual void vfunc_11();
+    virtual void vfunc_12();
+    virtual void vfunc_13();
+    virtual int vfunc_14(int, int, int, int, int, int, int, int);
+};
+
+class Class_006E7090
+{
+public:
+    int sub_006E7090(int a1, int a2, int a3, int a4, int a5, int a6, int a7, int a8, int a9);
+    char m_pad00[0x4];
+    int m_Field04; // +0x04
+    int m_Field08; // +0x08
+    char m_pad0C[0x4];
+    int m_Field10; // +0x10
+    int m_Field14; // +0x14
+};
+
+int Class_006E7090::sub_006E7090(int a1, int a2, int a3, int a4, int a5, int a6, int a7, int a8, int a9)
+{
+    int t2, t3;
+
+    t2 = ((Object*)a1)->vfunc_14(a2, a3, a4, m_Field04 + a5, a6, a7, a8, a9);
+    t3 = *(int*)a8 + a5;
+    m_Field08 = *(int*)a8 + a5;
+    m_Field10 = t3;
+    m_Field14 = 0;
+    return t2;
 }
 
 // ============================================================================
@@ -321899,6 +325219,182 @@ Class_00703560* Class_00703560::sub_00703560(int a1)
     m_Field14 = 0;
     sub_00704770(a1);
     return this;
+}
+
+// ============================================================================
+// [VERIFIED] sub_007037B0 (0x007037B0, 159 B)
+// By: RRutherrfordd (Founder) | Flags: /O2 /Ot /Oy /G7 /Gd /GR /EHsc /Zp4
+// ============================================================================
+// bin: pc
+// va: 0x007037B0
+// tool: the portal's starter code (no AI), picked by Claude Opus 5.5
+
+// sub_007037B0 (PC 0x007037B0, 159 bytes)
+// Starter code written from the disassembly. Names and types are guesses; rename and
+// retype them as you work it out. Calls and globals already use their real addresses.
+
+class Class_007037B0
+{
+public:
+    int sub_007037B0();
+    char m_pad00[0x10];
+    int m_Field10; // +0x10
+    char m_pad14[0x4];
+    int m_Field18; // +0x18
+    char m_pad1C[0x8];
+    int m_Field24; // +0x24
+    int m_Field28; // +0x28
+    int m_Field2C; // +0x2C
+    int m_Field30; // +0x30
+    int m_Field34; // +0x34
+    int m_Field38; // +0x38
+    int m_Field3C; // +0x3C
+    int m_Field40; // +0x40
+    int m_Field44; // +0x44
+    int m_Field48; // +0x48
+    int m_Field4C; // +0x4C
+    int m_Field50; // +0x50
+    int m_Field54; // +0x54
+    char m_pad58[0x4];
+    bool m_Field5C; // +0x5C
+};
+
+int Class_007037B0::sub_007037B0()
+{
+    int r_eax, t1, t2, t3, t4, t5, t6, t7, t8, t9, t10, t11, t12;
+
+    r_eax = m_Field18;
+    t1 = m_Field2C;
+    m_Field10 += 1;
+    m_Field24 += r_eax;
+    if (t1) {
+        m_Field2C = t1 + r_eax;
+    }
+    t2 = m_Field28;
+    if (m_Field28) {
+        m_Field28 = t2 + r_eax;
+    }
+    t3 = m_Field30;
+    if (m_Field30) {
+        m_Field30 = t3 + r_eax;
+    }
+    t4 = m_Field34;
+    if (m_Field34) {
+        m_Field34 = t4 + r_eax;
+    }
+    t5 = m_Field38;
+    if (m_Field38) {
+        m_Field38 = t5 + r_eax;
+    }
+    t6 = m_Field3C;
+    if (m_Field3C) {
+        m_Field3C = t6 + r_eax;
+    }
+    t7 = m_Field40;
+    if (m_Field40) {
+        m_Field40 = t7 + r_eax;
+    }
+    t8 = m_Field44;
+    if (m_Field44) {
+        m_Field44 = t8 + r_eax;
+    }
+    t9 = m_Field48;
+    if (m_Field48) {
+        m_Field48 = t9 + r_eax;
+    }
+    t10 = m_Field4C;
+    if (m_Field4C) {
+        m_Field4C = t10 + r_eax;
+    }
+    t11 = m_Field54;
+    if (m_Field54) {
+        m_Field54 = t11 + r_eax;
+    }
+    t12 = m_Field50;
+    m_Field5C = false;
+    if (m_Field50) {
+        m_Field50 = t12 + r_eax;
+    }
+    return r_eax;
+}
+
+// ============================================================================
+// [VERIFIED] sub_00703850 = pure3d::d3dPrimBuffer::~d3dPrimBuffer (0x00703850, 117 B)
+// By: RRutherrfordd (Founder) | Flags: /O2 /Ot /Oy /G7 /Gd /GR /EHsc /Zp4
+// ============================================================================
+// bin: pc
+// va: 0x00703850
+// tool: the portal's starter code (no AI), picked by Claude Opus 5.5
+
+// sub_00703850 (PC 0x00703850, 117 bytes)
+// Starter code written from the disassembly. Names and types are guesses; rename and
+// retype them as you work it out. Calls and globals already use their real addresses.
+
+struct Object
+{
+    virtual void vfunc_00();
+    virtual void vfunc_01();
+    virtual void __stdcall vfunc_02();
+};
+
+struct Object2
+{
+    virtual void vfunc_00();
+    virtual void vfunc_01();
+    virtual void __stdcall vfunc_02();
+};
+
+extern "C" char DAT_0077484C[];
+extern "C" char DAT_00774894[];
+extern "C" int __cdecl sub_0043CE70(int);
+extern "C" void __cdecl sub_006554C0(int);
+extern "C" void __cdecl sub_00659E70(int);
+
+class Class_00703850
+{
+public:
+    void sub_00703850();
+    void sub_0065C9D0();
+    int m_Field00; // +0x00
+    char m_pad04[0x28];
+    int m_Field2C; // +0x2C
+    int m_Field30; // +0x30
+    char m_pad34[0xC];
+    unsigned char m_Field40; // +0x40
+    char m_pad41[0x3];
+    int m_Field44; // +0x44
+};
+
+void Class_00703850::sub_00703850()
+{
+    int r_eax, r_edi;
+
+    r_eax = m_Field2C;
+    m_Field00 = (int)DAT_00774894;
+    if (r_eax) {
+        sub_00659E70(r_eax);
+        r_eax = m_Field2C;
+        ((Object*)r_eax)->vfunc_02();
+    }
+    r_eax = m_Field30;
+    r_edi = (int)(&m_Field30);
+    if (r_eax) {
+        sub_00659E70(r_eax);
+        if (m_Field40) {
+            r_edi = *(int*)r_edi;
+            ((Object2*)r_edi)->vfunc_02();
+            goto L_4F;
+        }
+        sub_006554C0(r_edi);
+    }
+L_4F:
+    r_eax = m_Field44;
+    if (r_eax) {
+        r_eax = sub_0043CE70(r_eax);
+        m_Field44 = 0;
+    }
+    m_Field00 = (int)DAT_0077484C;
+    sub_0065C9D0();
 }
 
 // ============================================================================
