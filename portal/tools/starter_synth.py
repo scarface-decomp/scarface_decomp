@@ -2255,6 +2255,25 @@ def register_widths(insns) -> Dict[str, int]:
     return {r: next(iter(w)) for r, w in seen.items() if len(w) == 1}
 
 
+def fold_result_returns(stmts: List[S]) -> List[S]:
+    """`r_eax = 1; return r_eax;` and `r_eax = f(); return r_eax;` become `return 1;` / `return f();` when
+    only al is the result: eax is often a loop's pointer too, so the register variable is an int and the
+    result came out as `mov eax, 1` instead of `mov al, 1`. Returned directly, the result's own type
+    (bool, and a bool from the call) decides."""
+    out: List[S] = []
+    for st in stmts:
+        if isinstance(st, SRet) and st.fval is None and isinstance(st.val, Var) and st.val.name == "r_eax" \
+                and out and isinstance(out[-1], SAssign) and out[-1].op == "=" \
+                and isinstance(out[-1].lhs, Var) and out[-1].lhs.name == "r_eax" \
+                and (isinstance(out[-1].rhs, Num) and out[-1].rhs.v in (0, 1)
+                     or isinstance(out[-1].rhs, Temp) and isinstance(out[-1].rhs.d.value, Call)):
+            val = out.pop().rhs
+            out.append(SRet(val, None))
+            continue
+        out.append(st)
+    return out
+
+
 def merge_store_returns(stmts: List[S], cx) -> List[S]:
     """`if (c) { ...; G = t; return t; } G = 0; return 0;` becomes `if (c) { ... } else { t = 0; } G = t;
     return t;`: two returns that store and return the same thing are one store in the source (a
@@ -2534,6 +2553,8 @@ def render(lf: Lifter, symbol: str, va_label: str, n: int) -> str:
                 note_whole(st.body)
                 note_whole(st.other)
     note_whole(stmts)
+    if lf.ret_width == 1:
+        stmts = lf.stmts = fold_result_returns(stmts)
     rt, _fl = Renderer(lf).ret_type()
     stmts = structure(stmts)
     stmts = merge_store_returns(stmts, lf)
