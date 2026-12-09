@@ -320,7 +320,7 @@ class Local(E):
         return cx.locals.get(self.name, "int")
 
     def r(self, cx):
-        return self.name
+        return getattr(cx, "local_alias", {}).get(self.name, self.name)
 
 
 class Var(E):
@@ -969,6 +969,8 @@ class Lifter:
         self.funcs: Dict[str, Callee] = {}
         self.structs: Dict[str, dict] = {}
         self.locals: Dict[str, str] = {}
+        self.local_addr: Set[str] = set()       # locals whose address is taken (lea)
+        self.local_direct: Set[str] = set()     # locals read or written as values
         self.arg_types: Dict[int, str] = {}
         self.max_arg = 0
         self.temps = 0
@@ -1369,6 +1371,8 @@ class Lifter:
             if slot < 0:
                 name = f"local_{-slot:X}"
                 self.locals.setdefault(name, kind if m.size != 1 else "uchar")
+                if not getattr(self, "_taking_address", False):
+                    self.local_direct.add(name)
                 return Local(name)
             return None
         size = m.size
@@ -1396,7 +1400,13 @@ class Lifter:
         if m.seg:
             return None
         if m.base in ("esp", "ebp") and (m.base == "esp" or self.frame is not None):
-            v = self.mem(Mem(m.base, None, 1, m.disp, 4, None), "int")
+            self._taking_address = True
+            try:
+                v = self.mem(Mem(m.base, None, 1, m.disp, 4, None), "int")
+            finally:
+                self._taking_address = False
+            if isinstance(v, Local):
+                self.local_addr.add(v.name)
             return AddrOf(v) if v is not None else None
         parts: List[E] = []
         if m.base:
@@ -2283,6 +2293,49 @@ def structure(stmts: List[S]) -> List[S]:
     return stmts
 
 
+def local_groups(lf) -> Dict[str, Tuple[str, int]]:
+    """{local: (array element text, count)}: a local whose address is taken, with the locals right above it
+    (whose addresses are not) read or written one by one, is one object in the source: a vector the callee
+    fills (`Vec3 v; Get(&v); Use(v.x, v.y, v.z)`). Kept as separate ints, the compiler puts the ones it can in
+    registers and the frame comes out smaller. Written as `int local_C[3]` and `local_C[1]`, it stays whole."""
+    slots = {int(n[6:], 16): n for n in lf.locals if re.fullmatch(r"local_[0-9A-F]+", n)}
+    out: Dict[str, Tuple[str, int]] = {}
+    for n in sorted(lf.local_addr):
+        if n not in lf.locals or not re.fullmatch(r"local_[0-9A-F]+", n):
+            continue
+        off = int(n[6:], 16)
+        members = [n]
+        o = off - 4
+        while o > 0 and o in slots and slots[o] not in lf.local_addr and slots[o] not in out:
+            members.append(slots[o])
+            o -= 4
+        if len(members) < 2:
+            continue
+        kinds = {lf.locals[m] for m in members}
+        if len(kinds) != 1 or next(iter(kinds)) not in ("int", "float"):
+            continue
+        for i, m in enumerate(members):
+            out[m] = (f"{n}[{i}]", len(members))
+    return out
+
+
+def local_arrays(lf) -> Dict[str, int]:
+    """{local: bytes} for locals only ever used by address (passed to a function that fills them) with room
+    above them up to the next local or the top of the frame: a buffer (`char buf[32]`), not an int. Declared
+    as an int, the frame comes out smaller and every offset in it differs."""
+    slots = sorted(int(n[6:], 16) for n in lf.locals if re.fullmatch(r"local_[0-9A-F]+", n))
+    out: Dict[str, int] = {}
+    for n in lf.local_addr - lf.local_direct:
+        if not re.fullmatch(r"local_[0-9A-F]+", n):
+            continue
+        off = int(n[6:], 16)                  # the local sits at -off
+        above = [o for o in slots if o < off]
+        room = off - (max(above) if above else 0)
+        if room > 4:
+            out[n] = room
+    return out
+
+
 def register_widths(insns) -> Dict[str, int]:
     """{register: the one width it is written with}, for registers every write of which has the same width.
     Calls (which change eax, ecx and edx) are not writes here."""
@@ -2639,6 +2692,8 @@ def render(lf: Lifter, symbol: str, va_label: str, n: int) -> str:
     note_whole(stmts)
     if lf.ret_width == 1:
         stmts = lf.stmts = fold_result_returns(stmts)
+    lf.local_groups = local_groups(lf)
+    lf.local_alias = {m: txt for m, (txt, _n) in lf.local_groups.items()}
     rt, _fl = Renderer(lf).ret_type()
     stmts = structure(stmts)
     stmts = merge_store_returns(stmts, lf)
@@ -2795,7 +2850,17 @@ def render_body(lf: Lifter, stmts: List[S], rt: str) -> List[str]:
         if name not in decl_types[ctype(t)]:
             decl_types[ctype(t)].append(name)
 
+    arrays = local_arrays(lf)
+    groups = getattr(lf, "local_groups", {})
     for name in sorted(lf.locals):
+        if name in groups:
+            txt, cnt = groups[name]
+            if txt.endswith("[0]"):
+                add_decl(lf.locals[name], f"{name}[{cnt}]")
+            continue
+        if name in arrays:
+            add_decl("char", f"{name}[{arrays[name]}]")
+            continue
         add_decl(lf.locals[name], name)
     narrow = register_widths(lf.insns)
     for r in sorted(lf.vars):
