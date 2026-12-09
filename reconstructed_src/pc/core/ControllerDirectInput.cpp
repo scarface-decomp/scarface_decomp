@@ -1,8 +1,8 @@
 // ============================================================================
-// SCARFACE: THE WORLD IS YOURS — Retail PC Scarface.exe v1.00.2, core/ControllerDirectInput.cpp (11 verified)
+// SCARFACE: THE WORLD IS YOURS — Retail PC Scarface.exe v1.00.2, core/ControllerDirectInput.cpp (12 verified)
 // GENERATED from reports/verified_registry.json by portal/tools/registry_outputs.py. Do not edit.
-// PROGRESS: 11 of 20 functions matched (55.00%). NOT COMPLETE YET.
-// The 9 still to do are listed in their place in Original_Binary_Order_PC_1002.cpp as "// [TODO] address name (size)"
+// PROGRESS: 12 of 20 functions matched (60.00%). NOT COMPLETE YET.
+// The 8 still to do are listed in their place in Original_Binary_Order_PC_1002.cpp as "// [TODO] address name (size)"
 // lines, so you can see what is missing and where; matched ones are the C++ itself.
 // Every [VERIFIED] block compiled byte-for-byte with Microsoft (R) 32-bit C/C++ Optimizing Compiler Version 13.10.3052 for 80x86.
 // Blocks marked 'excerpt' are cut from the named source file and are built from that file;
@@ -397,6 +397,82 @@ int ControllerDirectInput::vfunc_07()
     return (int)DAT_00771830;
 }
 
+}
+
+// ============================================================================
+// [VERIFIED] core::ControllerDirectInput::vfunc_21 (0x006DE020, 74 B)
+// By: RRutherrfordd (Founder) | Flags: /O2 /Ot /Oy /G6 /Gd /GR /EHsc /Zp4
+// ============================================================================
+// bin: pc
+// va: 0x006DE020
+// tool: the portal's starter code (no AI), picked by Claude Opus 5.5
+
+// sub_006DE020 (PC 0x006DE020, 74 bytes)
+// Starter code written from the disassembly. Names and types are guesses; rename and
+// retype them as you work it out. Calls and globals already use their real addresses.
+
+struct Object
+{
+    virtual void vfunc_00();
+    virtual void vfunc_01();
+    virtual int vfunc_02();
+    virtual void vfunc_03();
+    virtual void vfunc_04();
+    virtual void vfunc_05();
+    virtual void vfunc_06();
+    virtual int __stdcall vfunc_07();
+    virtual void vfunc_08();
+    virtual int vfunc_09();
+    virtual void vfunc_10();
+    virtual void vfunc_11();
+    virtual void vfunc_12();
+    virtual void vfunc_13();
+    virtual void vfunc_14();
+    virtual void vfunc_15();
+    virtual void vfunc_16();
+    virtual void vfunc_17();
+    virtual void vfunc_18();
+    virtual void vfunc_19();
+    virtual void vfunc_20();
+    virtual void vfunc_21();
+    virtual void vfunc_22();
+    virtual void vfunc_23();
+    virtual void vfunc_24();
+    virtual int __stdcall vfunc_25();
+};
+
+class Class_006DE020
+{
+public:
+    int sub_006DE020();
+};
+
+int Class_006DE020::sub_006DE020()
+{
+    int r_eax, r_esi;
+
+    r_esi = (int)this;
+    r_eax = *(int*)r_esi;
+    r_eax = ((Object*)r_esi)->vfunc_02();
+    if (r_eax <= 1) goto L_48;
+    r_eax = *(int*)(r_esi + 608);
+    if (r_eax) {
+        r_eax = ((Object*)r_eax)->vfunc_07();
+        if (r_eax < 0) goto L_2D;
+        r_eax = *(int*)(r_esi + 608);
+        r_eax = ((Object*)r_eax)->vfunc_25();
+    }
+L_2D:
+    r_esi = *(int*)(r_esi + 624);
+    if (r_esi) {
+        do {
+            r_eax = *(int*)r_esi;
+            r_eax = ((Object*)r_esi)->vfunc_09();
+            r_esi = *(int*)(r_esi + 412);
+        } while (r_esi);
+    }
+L_48:
+    return r_eax;
 }
 
 // ============================================================================

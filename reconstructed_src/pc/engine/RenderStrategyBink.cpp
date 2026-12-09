@@ -1,8 +1,8 @@
 // ============================================================================
-// SCARFACE: THE WORLD IS YOURS — Retail PC Scarface.exe v1.00.2, engine/RenderStrategyBink.cpp (4 verified)
+// SCARFACE: THE WORLD IS YOURS — Retail PC Scarface.exe v1.00.2, engine/RenderStrategyBink.cpp (5 verified)
 // GENERATED from reports/verified_registry.json by portal/tools/registry_outputs.py. Do not edit.
-// PROGRESS: 4 of 7 functions matched (57.14%). NOT COMPLETE YET.
-// The 3 still to do are listed in their place in Original_Binary_Order_PC_1002.cpp as "// [TODO] address name (size)"
+// PROGRESS: 5 of 7 functions matched (71.43%). NOT COMPLETE YET.
+// The 2 still to do are listed in their place in Original_Binary_Order_PC_1002.cpp as "// [TODO] address name (size)"
 // lines, so you can see what is missing and where; matched ones are the C++ itself.
 // Every [VERIFIED] block compiled byte-for-byte with Microsoft (R) 32-bit C/C++ Optimizing Compiler Version 13.10.3052 for 80x86.
 // Blocks marked 'excerpt' are cut from the named source file and are built from that file;
@@ -38,6 +38,70 @@ void RenderStrategyBink::vfunc_04()
     m_Field30 = 0;
 }
 
+}
+
+// ============================================================================
+// [VERIFIED] movie::RenderStrategyBink::vfunc_05 (0x007016F0, 136 B)
+// By: RRutherrfordd (Founder) | Flags: /O2 /Ot /Oy /G6 /Gd /GR /EHsc /Zp4
+// ============================================================================
+// bin: pc
+// va: 0x007016F0
+// tool: Claude Opus 5.5
+
+// sub_007016F0 (PC 0x007016F0, 136 bytes)
+// Starter code written from the disassembly. Names and types are guesses; rename and
+// retype them as you work it out. Calls and globals already use their real addresses.
+
+struct Object
+{
+    virtual void vfunc_00();
+    virtual void vfunc_01();
+    virtual void vfunc_02();
+    virtual void vfunc_03();
+    virtual void vfunc_04();
+    virtual void vfunc_05();
+    virtual void vfunc_06();
+    virtual void vfunc_07();
+    virtual void vfunc_08();
+    virtual void vfunc_09();
+    virtual void vfunc_10();
+    virtual void vfunc_11();
+    virtual void vfunc_12();
+    virtual int vfunc_13(int, int);
+};
+
+struct Inner { char m_pad00[0xC]; Object* m_Obj; };
+struct Entry { Inner* m_Inner; int m_Field04; int m_Field08; int m_Field0C; int m_Field10; };
+struct Info { char m_pad00[0x48]; int m_Field48; int m_pad4C; int m_Field50; };
+struct Out { int m_Field00, m_Field04, m_Field08, m_Field0C, m_Field10, m_Field14, m_Field18, m_Field1C; };
+
+class Class_007016F0
+{
+public:
+    int sub_007016F0(Out* a1);
+    char m_pad00[0x2C];
+    unsigned int m_Field2C; // +0x2C
+    unsigned int m_Field30; // +0x30
+    Entry m_Entries[15]; // +0x34
+    bool m_Field160; // +0x160
+};
+
+int Class_007016F0::sub_007016F0(Out* a1)
+{
+    if (m_Field30 < m_Field2C) {
+        m_Field160 = true;
+        Inner* in = m_Entries[m_Field30].m_Inner; Info* info = (Info*)in->m_Obj->vfunc_13(0, 0);
+        a1->m_Field00 = info->m_Field50;
+        a1->m_Field04 = info->m_Field48;
+        a1->m_Field08 = 0;
+        a1->m_Field0C = 0;
+        a1->m_Field10 = m_Entries[m_Field30].m_Field04;
+        a1->m_Field14 = m_Entries[m_Field30].m_Field08;
+        a1->m_Field18 = m_Entries[m_Field30].m_Field0C;
+        a1->m_Field1C = m_Entries[m_Field30].m_Field10;
+        return m_Field2C - m_Field30;
+    }
+    return 0;
 }
 
 // ============================================================================

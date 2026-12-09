@@ -1,8 +1,8 @@
 // ============================================================================
-// SCARFACE: THE WORLD IS YOURS — Retail PC Scarface.exe v1.00.2, pure3d/QuaternionChannel.cpp (3 verified)
+// SCARFACE: THE WORLD IS YOURS — Retail PC Scarface.exe v1.00.2, pure3d/QuaternionChannel.cpp (4 verified)
 // GENERATED from reports/verified_registry.json by portal/tools/registry_outputs.py. Do not edit.
-// PROGRESS: 3 of 5 functions matched (60.00%). NOT COMPLETE YET.
-// The 2 still to do are listed in their place in Original_Binary_Order_PC_1002.cpp as "// [TODO] address name (size)"
+// PROGRESS: 4 of 5 functions matched (80.00%). NOT COMPLETE YET.
+// The 1 still to do are listed in their place in Original_Binary_Order_PC_1002.cpp as "// [TODO] address name (size)"
 // lines, so you can see what is missing and where; matched ones are the C++ itself.
 // Every [VERIFIED] block compiled byte-for-byte with Microsoft (R) 32-bit C/C++ Optimizing Compiler Version 13.10.3052 for 80x86.
 // Blocks marked 'excerpt' are cut from the named source file and are built from that file;
@@ -33,6 +33,41 @@ void T::sub_0066FC70(int idx, float* f, Ent* out) throw(...)
     *f = (float)v;
     Ent* e = f18 + idx;
     *out = *e;
+}
+
+// ============================================================================
+// [VERIFIED] pure3d::QuaternionChannel::vfunc_04 (0x00671ED0, 42 B)
+// By: RRutherrfordd (Founder) | Flags: /O2 /Ot /Oy /G6 /Gd /GR /EHsc /Zp4
+// ============================================================================
+// bin: pc
+// va: 0x00671ED0
+// tool: the portal's starter code (no AI), picked by Claude Opus 5.5
+
+// sub_00671ED0 (PC 0x00671ED0, 42 bytes)
+// Starter code written from the disassembly. Names and types are guesses; rename and
+// retype them as you work it out. Calls and globals already use their real addresses.
+
+struct Object
+{
+    void sub_006626E0(int);
+};
+
+class Class_00671ED0
+{
+public:
+    virtual void vfunc_00();
+    virtual void vfunc_01();
+    virtual void vfunc_02();
+    virtual void vfunc_03(int, int, int);
+    void sub_00671ED0(int a1, int a2, int a3);
+};
+
+void Class_00671ED0::sub_00671ED0(int a1, int a2, int a3)
+{
+    char local_10[16];
+
+    vfunc_03(a1, a2, (int)(&local_10));
+    ((Object*)(int)(&local_10))->sub_006626E0(a3);
 }
 
 // ============================================================================
