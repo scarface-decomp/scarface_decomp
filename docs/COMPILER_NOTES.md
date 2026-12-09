@@ -151,6 +151,16 @@ They cannot match until something else is fixed. Skip them and say why in one wo
   `bool`; `mov eax, [x]; or eax, [x+4]` is an `__int64` member tested for zero; a call whose `edx` is stored right
   after it returns an `__int64`; `mov eax, [x]; and al, 3Fh; cmp al, 2` is a 6-bit bitfield; stores to one object
   that come out in another order are often written in member order in the source (0x006E7390).
+- **Inline string loops**: `mov cl, [eax]; inc; test cl, cl` loops are `strlen` / `strcpy` from `<string.h>`; the
+  compiler expands them itself (0x0048AAE0). A two-pointer `*d++ = *s++` loop compiles to other code.
+- **A vector member**: the compiler's `std::vector` is 16 bytes, `{allocator, first, last, end}`. A struct laid out
+  that way with inline `size()` / `clear()` keeps the stores where the game has them (0x006741B0, 0x006025A0).
+- **Destructors**: plain vtable store first, then the work through small inline helpers
+  (`template <class T> inline void Release(T*& p) { if (p) { p->vfunc_01(); p = 0; } }`); written out by hand the
+  compiler moves the stores (0x0066E5F0, 0x0066AD80, 0x0069ED30).
+- **A chain of `sub eax, 1; je`** on one value is a `switch` (0x0067D4C0).
+- **`shr ecx, 1Dh; and ecx, 1`** and `or byte ptr [x+13h], 20h` on the same dword are one bit of a bitfield
+  (`unsigned int m_Flag : 1` at bit 29), compared and set as a member (0x004B2110).
 - Addresses that are not on a 16-byte boundary, and anything your function list does not have.
 
 ## Open puzzles (solving one unlocks a group)

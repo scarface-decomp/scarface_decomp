@@ -2928,9 +2928,9 @@ _ERASE = re.compile(
 
 
 _NEWCTOR = re.compile(
-    r"(?P<i>[ \t]*)r_eax = (?P<alloc>\w+\([^;\n]*\));\n"
-    r"[ \t]*if \(r_eax\) \{\n"
-    r"[ \t]*r_eax = \(\((?P<T>\w+)\*\)r_eax\)->(?P<ctor>\w+\([^;\n]*\));\n"
+    r"(?P<i>[ \t]*)(?P<v>r_eax|t\d+) = (?P<alloc>\w+\([^;\n]*\));\n"
+    r"[ \t]*if \((?P=v)\) \{\n"
+    r"[ \t]*(?:r_eax|(?P<Y0>r_\w+)) = \(\((?P<T>\w+)\*\)(?P=v)\)->(?P<ctor>\w+\([^;\n]*\));\n"
     r"(?:[ \t]*(?P<Y>r_\w+) = r_eax;\n)?"
     r"[ \t]*\} else \{\n"
     r"[ \t]*(?P<Z>r_\w+) = 0;\n"
@@ -2953,7 +2953,7 @@ def new_expressions(cpp: str) -> str:
                  feed, cpp)
 
     def fix(m):
-        y = m["Y"] or "r_eax"
+        y = m["Y"] or m["Y0"] or "r_eax"
         if m["Z"] != y:
             return m.group(0)
         n[0] += 1
