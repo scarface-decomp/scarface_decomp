@@ -406,3 +406,13 @@ def test_this_in_ecx_and_a_pushed_argument_carry_over_a_jump(tmp_path):
             + bytes.fromhex("EB 05") + call(0x19, OTHER + 0x40) + bytes.fromhex("5F 5E C2 04 00"))
     cpp = starter(image_with(tmp_path, code), code, "Foo::vfunc_05")
     assert "sub_00011140(a1)" in cpp and 'extern "C" void __cdecl sub_00011140' not in cpp, cpp
+
+
+def test_new_with_a_constructor_is_one_conditional_expression():
+    import starter_synth as SS
+    cpp = ("    r_eax = DAT_007D43EC;\n    r_eax = sub_0043CE20(72, r_eax);\n    if (r_eax) {\n"
+           "        r_eax = ((Object*)r_eax)->sub_005AE110(1, 2);\n        r_esi = r_eax;\n    } else {\n"
+           "        r_esi = 0;\n    }\n")
+    out = SS.new_expressions(cpp)
+    assert "int mem1 = sub_0043CE20(72, DAT_007D43EC);" in out, out
+    assert "r_esi = mem1 ? (((Object*)mem1)->sub_005AE110(1, 2)) : 0;" in out, out

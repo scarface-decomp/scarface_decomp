@@ -1260,6 +1260,7 @@ class Lifter:
         self.calls_made = 0
         self.local_size = 0
         saved_state: Dict[int, Tuple[int, List[E]]] = {}
+        self.narrow_push: Dict[int, Tuple[E, str]] = {}
         # ecx on each edge into a label: `mov ecx, esi; je L` with a member call at L on either side keeps this
         ecx_in: Dict[int, List[Tuple[bool, Optional[E]]]] = {}
         push_in: Dict[int, list] = {}
@@ -1346,6 +1347,22 @@ class Lifter:
                     return st.rhs
                 changed.add(st.lhs.name)
         return None
+
+    def drop_dead_load(self, name: str, src: E) -> None:
+        """`r_eax = *(int*)r_edi;` that only fetched the vtable for the call being written: the call clobbers eax,
+        so nothing else reads it. Left in, it makes the compiler pick other registers."""
+        if name not in ("r_eax", "r_edx"):
+            return
+        for k in range(len(self.stmts) - 1, -1, -1):
+            st = self.stmts[k]
+            if isinstance(st, SAssign) and isinstance(st.lhs, Var) and st.lhs.name == name and st.rhs is src:
+                later = self.stmts[k + 1:]
+                if any(isinstance(e, Var) and e.name == name for t in later for x in t.exprs() for e in walk(x)):
+                    return
+                if any(isinstance(e, Var) and e.name == name for _s, pe in self.pushes for e in walk(pe)):
+                    return
+                del self.stmts[k]
+                return
 
     def snap_pushes(self, name: str) -> None:
         for k, (ps, pe) in enumerate(self.pushes):
@@ -1741,6 +1758,18 @@ class Lifter:
             v = self.value(op)
         if v is None:
             return False
+        if isinstance(op, Reg) and op.size == 4:
+            # mov cx, word ptr [x]; push ecx: only the low part was loaded, so the parameter is that narrow
+            # (a short or a char argument; one taken as int would be loaded with movsx / movzx)
+            for k in range(self.i - 1, max(-1, self.i - 12), -1):
+                y = self.insns[k]
+                if op.parent in reads_writes(y, False)[1]:
+                    if y.mn == "mov" and isinstance(y.ops[0], Reg) and y.ops[0].size in (1, 2) \
+                            and not y.ops[0].high and isinstance(y.ops[1], Mem):
+                        t = v.t(self)
+                        if t in ("short", "ushort", "char", "uchar", "bool"):
+                            self.narrow_push[id(v)] = (v, t)
+                    break
         if isinstance(op, Reg) and op.parent == "ecx":
             self.ecx_set = False
         self.depth += 4
@@ -2057,7 +2086,10 @@ class Lifter:
         elif isinstance(op, Mem) and op.base and op.index is None and not op.sym:
             vt = self.reg_val(op.base)
             if isinstance(vt, Var):
-                vt = self.var_source(vt.name) or vt
+                src = self.var_source(vt.name)
+                if src is not None:
+                    self.drop_dead_load(vt.name, src)
+                    vt = src
             if isinstance(vt, Temp) and not vt.d.inline:
                 vt = vt.d.value
             obj: Optional[E] = None
@@ -2105,7 +2137,8 @@ class Lifter:
             call = Call(c, None, args, self.get_reg(op))
         if call is None:
             return False
-        call.callee.note_args([a.t(self) if a.t(self) in ("float", "double") else "int" for a in args])
+        call.callee.note_args([a.t(self) if a.t(self) in ("float", "double") else
+                               (self.narrow_push[id(a)][1] if id(a) in self.narrow_push else "int") for a in args])
         self.flush()
         self.calls_made += 1
         d = self.define(call).d
@@ -2799,7 +2832,7 @@ def synthesize(symbol: str, va_label: str, target: bytes, disasm: Sequence[str],
     else:
         lf.has_value = False
         lf.thiscall = lf.is_method
-    return frame_pointer(target, erase_loops(render(lf, symbol, va_label, len(target))))
+    return frame_pointer(target, new_expressions(erase_loops(render(lf, symbol, va_label, len(target)))))
 
 
 _ERASE = re.compile(
@@ -2809,6 +2842,42 @@ _ERASE = re.compile(
     r"[ \t]*\*\(int\*\)\((?P=D) \+ (?P=S)\) = (?P=T);\n"
     r"[ \t]*(?P=S) \+= 4;\n"
     r"(?P<end>[ \t]*\} while \((?P=S) != r_\w+\);\n)")
+
+
+_NEWCTOR = re.compile(
+    r"(?P<i>[ \t]*)r_eax = (?P<alloc>\w+\([^;\n]*\));\n"
+    r"[ \t]*if \(r_eax\) \{\n"
+    r"[ \t]*r_eax = \(\((?P<T>\w+)\*\)r_eax\)->(?P<ctor>\w+\([^;\n]*\));\n"
+    r"(?:[ \t]*(?P<Y>r_\w+) = r_eax;\n)?"
+    r"[ \t]*\} else \{\n"
+    r"[ \t]*(?P<Z>r_\w+) = 0;\n"
+    r"[ \t]*\}\n")
+
+
+def new_expressions(cpp: str) -> str:
+    """`p = operator new(n); if (p) p = p->Ctor(...); else p = 0;`: the game's `new T(...)`. Written with one
+    register variable for both, the compiler keeps the allocation and the object in one register and picks
+    the others around it; a separate temporary and a conditional expression compile as the game's code does."""
+    n = [0]
+    # r_eax = DAT_007D43EC; r_eax = sub_0043CE20(72, r_eax); if (r_eax) ...: the first value only feeds the call
+    eax = re.compile(r"\br_eax\b")
+
+    def feed(m):
+        if len(eax.findall(m[4])) != 1:
+            return m.group(0)
+        return m[1] + "r_eax = " + m[3] + "(" + eax.sub(m[2], m[4], count=1) + ");\n"
+    cpp = re.sub(r"([ \t]*)r_eax = ([^;\n()]+);\n[ \t]*r_eax = (\w+)\(([^;\n]*)\);\n(?=[ \t]*if \(r_eax\) \{\n)",
+                 feed, cpp)
+
+    def fix(m):
+        y = m["Y"] or "r_eax"
+        if m["Z"] != y:
+            return m.group(0)
+        n[0] += 1
+        mem = f"mem{n[0]}"
+        return (f"{m['i']}int {mem} = {m['alloc']};\n"
+                f"{m['i']}{y} = {mem} ? ((({m['T']}*){mem})->{m['ctor']}) : 0;\n")
+    return _NEWCTOR.sub(fix, cpp)
 
 
 def erase_loops(cpp: str) -> str:
