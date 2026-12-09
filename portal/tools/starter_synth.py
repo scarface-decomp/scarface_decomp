@@ -2774,7 +2774,42 @@ def synthesize_variants(symbol: str, va_label: str, target: bytes, disasm: Seque
         ordered = member_order(out[0])
         if ordered not in out:
             out.append(ordered)       # stores written in member order: the compiler schedules them
+        if any(re.search(r"\| call 0x[0-9a-f]+$", a) and re.search(r"\| mov eax, ecx$", b)
+               for a, b in zip(disasm, list(disasm)[1:])):
+            kept = standin_reading(out[0])
+            if kept and kept not in out:
+                out.append(kept)
     return out
+
+
+def standin_reading(cpp: str) -> Optional[str]:
+    """`call f; mov eax, ecx; ret`: a member that returns this after calling another member that leaves ecx
+    alone, which the compiler only knew because f's body was in the same file, above. The reading gives f a
+    stand-in body that touches no register but its own store (see docs/COMPILER_NOTES.md, Solved)."""
+    m = re.search(r"\nclass (\w+)\s*\{", cpp)
+    if not m:
+        return None
+    cls = m.group(1)
+    me = re.search(r"\n(?:int|void|bool) %s::(\w+)\(\)\n\{" % cls, cpp)
+    if not me:
+        return None
+    meth = me.group(1)
+    for c in re.findall(r'extern "C" \w+ __cdecl (sub_[0-9A-F]{8})\(void\);\n', cpp):
+        if not re.search(r"\n    %s\(\);\n    return [^;]*;\n\}" % c, cpp):
+            continue
+        field = re.search(r"\n    (?:int|float|char|short|bool|unsigned char|unsigned short) (m_Field\w+);", cpp)
+        if not field:
+            return None
+        s = re.sub(r'extern "C" \w+ __cdecl %s\(void\);\n' % c, "", cpp)
+        s = re.sub(r"(\n    )(?:int|void|bool) %s\(\);" % meth, r"\1%s* %s();\1void %s();" % (cls, meth, c), s, count=1)
+        stand = (f"// Stand-in for {c}, not its real code: the game's source has the callee's body above this\n"
+                 f"// function, so the compiler knew it leaves ecx alone (`call; mov eax, ecx`). Any body that does the\n"
+                 f"// same will do until {c} itself is matched.\n"
+                 f"__declspec(noinline) void {cls}::{c}()\n{{\n    {field.group(1)} = 0;\n}}\n\n")
+        s = re.sub(r"\n(?:int|void|bool) %s::%s\(\)\n" % (cls, meth), lambda _m: "\n" + stand + f"{cls}* {cls}::{meth}()\n", s, count=1)
+        s = re.sub(r"    return [^;]+;\n\}\s*$", "    return this;\n}\n", s)
+        return s
+    return None
 
 
 _STORE = re.compile(r"^([ \t]+)(?:m_Field(?P<off>[0-9A-F]+)|(?P<arr>local_[0-9A-F]+)\[(?P<idx>\d+)\]) = ([^;]*);$")

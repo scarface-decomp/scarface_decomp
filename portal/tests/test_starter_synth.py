@@ -423,3 +423,13 @@ def test_a_member_call_on_an_address_inside_an_object_casts_the_whole_address(tm
     code = (bytes.fromhex("8B 44 24 04 8D 88 A8 00 00 00") + call(10, OTHER) + bytes.fromhex("C3"))
     cpp = starter(image_with(tmp_path, code), code, "sub_00011000")
     assert "*)a1 + " not in cpp and "+ 168" not in cpp.replace("(a1 + 168)", ""), cpp
+
+
+def test_a_member_returning_this_after_a_call_gets_a_stand_in_reading():
+    import starter_synth as SS
+    cpp = ('extern "C" void __cdecl sub_004C5110(void);\n\nclass Class_004C5B50\n{\npublic:\n'
+           '    int sub_004C5B50();\n    int m_Field00; // +0x00\n};\n\nint Class_004C5B50::sub_004C5B50()\n{\n'
+           '    m_Field00 = 1;\n    sub_004C5110();\n    return 0;\n}\n')
+    out = SS.standin_reading(cpp)
+    assert "__declspec(noinline) void Class_004C5B50::sub_004C5110()" in out and "return this;" in out, out
+    assert "Class_004C5B50* sub_004C5B50();" in out and 'extern "C" void __cdecl sub_004C5110' not in out, out
