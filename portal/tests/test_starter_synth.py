@@ -333,3 +333,11 @@ def test_an_unsigned_count_above_zero_stays_a_compare(tmp_path):
     code = bytes.fromhex("8B 44 24 04 85 C0 76 03 33 C0 C3 B8 01 00 00 00 C3")
     cpp = starter(image_with(tmp_path, code), code, "sub_00011000")
     assert "> (unsigned int)0" in cpp or "<= (unsigned int)0" in cpp, cpp
+
+
+def test_a_bool_result_in_al_is_returned_directly(tmp_path):
+    """eax walks a list and al is the result (`mov al, 1; ret`): with the result kept in the int r_eax it
+    came out as `mov eax, 1`. Returned directly, it is a bool again."""
+    code = bytes.fromhex("8B 44 24 04 85 C0 74 09 8B 00 85 C0 75 FA B0 01 C3 32 C0 C3")
+    cpp = starter(image_with(tmp_path, code), code, "sub_00011000")
+    assert "bool __cdecl sub_00011000" in cpp or "bool sub_00011000" in cpp, cpp
