@@ -2915,7 +2915,7 @@ def synthesize(symbol: str, va_label: str, target: bytes, disasm: Sequence[str],
     else:
         lf.has_value = False
         lf.thiscall = lf.is_method
-    return frame_pointer(target, new_expressions(erase_loops(render(lf, symbol, va_label, len(target)))))
+    return frame_pointer(target, string_calls(new_expressions(erase_loops(render(lf, symbol, va_label, len(target))))))
 
 
 _ERASE = re.compile(
@@ -2961,6 +2961,28 @@ def new_expressions(cpp: str) -> str:
         return (f"{m['i']}int {mem} = {m['alloc']};\n"
                 f"{m['i']}{y} = {mem} ? ((({m['T']}*){mem})->{m['ctor']}) : 0;\n")
     return _NEWCTOR.sub(fix, cpp)
+
+
+_STRLEN = re.compile(
+    r"(?P<i>[ \t]*)(?P<P>r_\w+) = (?P<S>[^;\n]+);\n"
+    r"[ \t]*(?P<Q>r_\w+) = (?P=P) \+ 1;\n"
+    r"[ \t]*do \{\n[ \t]*(?P<T>t\d+) = \*\(bool\*\)(?P=P);\n[ \t]*(?P=P) \+= 1;\n[ \t]*\} while \((?P=T)\);\n"
+    r"[ \t]*(?P=P) -= (?P=Q);\n")
+_STRCPY = re.compile(
+    r"(?P<i>[ \t]*)do \{\n[ \t]*(?P<T>t\d+) = \*\(bool\*\)(?P<S>r_\w+);\n"
+    r"[ \t]*\*\(bool\*\)(?P<D>r_\w+) = \*\(bool\*\)(?P=S);\n"
+    r"[ \t]*(?P=S) \+= 1;\n[ \t]*(?P=D) \+= 1;\n[ \t]*\} while \((?P=T)\);\n")
+
+
+def string_calls(cpp: str) -> str:
+    """The compiler's own strlen / strcpy loops (it expands the <string.h> functions itself): written as the
+    calls, they compile to the same loops; written as loops, to other code (0x0048AAE0)."""
+    out = _STRLEN.sub(lambda m: f"{m['i']}{m['P']} = strlen((const char*)({m['S']}));\n", cpp)
+    out = _STRCPY.sub(lambda m: f"{m['i']}strcpy((char*){m['D']}, (const char*){m['S']});\n", out)
+    if out != cpp and "#include <string.h>" not in out:
+        out = "#include <string.h>\n\n" + out if not out.startswith("//") else re.sub(
+            r"\A((?://[^\n]*\n)+\n?)", lambda m: m.group(1) + "#include <string.h>\n\n", out, count=1)
+    return out
 
 
 def erase_loops(cpp: str) -> str:
