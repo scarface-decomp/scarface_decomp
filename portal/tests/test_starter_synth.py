@@ -341,3 +341,19 @@ def test_a_bool_result_in_al_is_returned_directly(tmp_path):
     code = bytes.fromhex("8B 44 24 04 85 C0 74 09 8B 00 85 C0 75 FA B0 01 C3 32 C0 C3")
     cpp = starter(image_with(tmp_path, code), code, "sub_00011000")
     assert "bool __cdecl sub_00011000" in cpp or "bool sub_00011000" in cpp, cpp
+
+
+def test_a_local_only_used_by_address_with_room_above_it_is_a_buffer(tmp_path):
+    """`char buf[32]; Fill(buf);`: declared as an int, the frame comes out 28 bytes smaller."""
+    code = bytes.fromhex("83 EC 20 8D 04 24 50") + call(7, OTHER) + bytes.fromhex("83 C4 04 83 C4 20 C3")
+    cpp = starter(image_with(tmp_path, code), code, "sub_00011000")
+    assert "char local_20[32]" in cpp, cpp
+
+
+def test_a_local_filled_by_address_and_read_by_parts_is_one_array(tmp_path):
+    """`int v[3]; Get(&v); Use(v[0], v[1], v[2]);` keeps the three in memory, as the game does."""
+    code = (bytes.fromhex("83 EC 0C 8D 04 24 50") + call(7, OTHER) + bytes.fromhex("83 C4 04")
+            + bytes.fromhex("8B 44 24 08 8B 4C 24 04 8B 14 24 50 51 52") + call(0x1A, OTHER + 0x40)
+            + bytes.fromhex("83 C4 0C 83 C4 0C C3"))
+    cpp = starter(image_with(tmp_path, code), code, "sub_00011000")
+    assert "local_C[3]" in cpp and "local_C[1]" in cpp, cpp
