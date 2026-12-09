@@ -466,3 +466,12 @@ def test_a_jump_table_is_a_switch(tmp_path):
     code = bytes(code)
     cpp = starter(image_with(tmp_path, code), code, "sub_00011000")
     assert "switch (a1) {" in cpp and "case 3:" in cpp and "default:" in cpp and "TODO" not in cpp, cpp
+
+
+def test_two_cdecl_calls_sharing_one_cleanup_each_take_their_own_pushes(tmp_path):
+    """push x5; call f; push x5; call f; add esp, 28h: five arguments each, even with an object in ecx."""
+    pushes = bytes.fromhex("6A FF 6A 00 6A 00 6A 00 6A 01")
+    code = (bytes.fromhex("56 8B F1") + pushes + call(13, OTHER) + pushes + call(28, OTHER)
+            + bytes.fromhex("83 C4 28 5E C3"))
+    cpp = starter(image_with(tmp_path, code), code, "Foo::vfunc_03")
+    assert cpp.count("sub_00011100(1, 0, 0, 0, -1)") == 2, cpp

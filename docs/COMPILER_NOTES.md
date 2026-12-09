@@ -159,6 +159,10 @@ They cannot match until something else is fixed. Skip them and say why in one wo
   (`template <class T> inline void Release(T*& p) { if (p) { p->vfunc_01(); p = 0; } }`); written out by hand the
   compiler moves the stores (0x0066E5F0, 0x0066AD80, 0x0069ED30).
 - **A chain of `sub eax, 1; je`** on one value is a `switch` (0x0067D4C0).
+- **A jump table** (`cmp eax, N; ja D; jmp [eax*4+table]`) is a `switch` with real case bodies and `break`
+  (0x005542D0, 0x0054BC40). A table entry that goes where the default goes is a case in the source too: write it
+  as `case 4: case 5: goto done;` with `done:` after the switch, or the compiler drops it and the table shrinks
+  (0x00555190). A result set to 0 before the `cmp` is `int r = 0; switch ... return r;` (0x00537F40).
 - **`shr ecx, 1Dh; and ecx, 1`** and `or byte ptr [x+13h], 20h` on the same dword are one bit of a bitfield
   (`unsigned int m_Flag : 1` at bit 29), compared and set as a member (0x004B2110).
 - Addresses that are not on a 16-byte boundary, and anything your function list does not have.
