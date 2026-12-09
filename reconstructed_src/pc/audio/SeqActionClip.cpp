@@ -1,8 +1,8 @@
 // ============================================================================
-// SCARFACE: THE WORLD IS YOURS — Retail PC Scarface.exe v1.00.2, audio/SeqActionClip.cpp (4 verified)
+// SCARFACE: THE WORLD IS YOURS — Retail PC Scarface.exe v1.00.2, audio/SeqActionClip.cpp (5 verified)
 // GENERATED from reports/verified_registry.json by portal/tools/registry_outputs.py. Do not edit.
-// PROGRESS: 4 of 6 functions matched (66.67%). NOT COMPLETE YET.
-// The 2 still to do are listed in their place in Original_Binary_Order_PC_1002.cpp as "// [TODO] address name (size)"
+// PROGRESS: 5 of 6 functions matched (83.33%). NOT COMPLETE YET.
+// The 1 still to do are listed in their place in Original_Binary_Order_PC_1002.cpp as "// [TODO] address name (size)"
 // lines, so you can see what is missing and where; matched ones are the C++ itself.
 // Every [VERIFIED] block compiled byte-for-byte with Microsoft (R) 32-bit C/C++ Optimizing Compiler Version 13.10.3052 for 80x86.
 // Blocks marked 'excerpt' are cut from the named source file and are built from that file;
@@ -154,5 +154,51 @@ SeqActionClip* SeqActionClip::vfunc_00(int a1)
     return this;
 }
 
+}
+
+// ============================================================================
+// [VERIFIED] audio::SeqActionClip::vfunc_01 (0x006FBF40, 105 B)
+// By: RRutherrfordd (Founder) | Flags: /O2 /Ot /Oy /G7 /Gd /GR /EHsc /Zp4
+// ============================================================================
+// bin: pc
+// va: 0x006FBF40
+// tool: the portal's starter code (no AI), picked by Claude Opus 5.5
+
+// sub_006FBF40 (PC 0x006FBF40, 105 bytes)
+// Starter code written from the disassembly. Names and types are guesses; rename and
+// retype them as you work it out. Calls and globals already use their real addresses.
+
+extern "C" void __cdecl sub_006EFCB0(int);
+extern "C" void __cdecl sub_006EFD30(int, bool);
+extern "C" void __stdcall sub_006FB9E0(int, int);
+
+class Class_006FBF40
+{
+public:
+    void sub_006FBF40(int a1);
+    void sub_006F57A0(int, int);
+    void sub_006FB890(int);
+    void sub_006FBB60(int);
+    char m_pad00[0x4];
+    int m_Field04; // +0x04
+    char m_pad08[0x10];
+    int m_Field18; // +0x18
+    int m_Field1C; // +0x1C
+};
+
+void Class_006FBF40::sub_006FBF40(int a1)
+{
+    if (m_Field18) {
+        if (!m_Field1C) goto L_57;
+        sub_006FB9E0(a1, 1);
+        sub_006FBB60(a1);
+        sub_006FB890(a1);
+        sub_006EFD30(m_Field1C, *(bool*)(m_Field04 + 12));
+        sub_006EFCB0(m_Field1C);
+        sub_006F57A0(3, a1);
+        return;
+    }
+L_57:
+    sub_006F57A0(5, a1);
 }
 

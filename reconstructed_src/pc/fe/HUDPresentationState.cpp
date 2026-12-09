@@ -1,13 +1,61 @@
 // ============================================================================
-// SCARFACE: THE WORLD IS YOURS — Retail PC Scarface.exe v1.00.2, fe/HUDPresentationState.cpp (4 verified)
+// SCARFACE: THE WORLD IS YOURS — Retail PC Scarface.exe v1.00.2, fe/HUDPresentationState.cpp (5 verified)
 // GENERATED from reports/verified_registry.json by portal/tools/registry_outputs.py. Do not edit.
-// PROGRESS: 4 of 10 functions matched (40.00%). NOT COMPLETE YET.
-// The 6 still to do are listed in their place in Original_Binary_Order_PC_1002.cpp as "// [TODO] address name (size)"
+// PROGRESS: 5 of 10 functions matched (50.00%). NOT COMPLETE YET.
+// The 5 still to do are listed in their place in Original_Binary_Order_PC_1002.cpp as "// [TODO] address name (size)"
 // lines, so you can see what is missing and where; matched ones are the C++ itself.
 // Every [VERIFIED] block compiled byte-for-byte with Microsoft (R) 32-bit C/C++ Optimizing Compiler Version 13.10.3052 for 80x86.
 // Blocks marked 'excerpt' are cut from the named source file and are built from that file;
 // every other block compiles on its own. The file as a whole is not one translation unit.
 // ============================================================================
+
+// ============================================================================
+// [VERIFIED] HUDPresentationState::vfunc_04 (0x004F2760, 139 B)
+// By: RRutherrfordd (Founder) | Flags: /O2 /Ot /Oy /G7 /Gd /GR /EHsc /Zp4
+// ============================================================================
+// bin: pc
+// va: 0x004F2760
+// tool: the portal's starter code (no AI), picked by Claude Opus 5.5
+
+// sub_004F2760 (PC 0x004F2760, 139 bytes)
+// Starter code written from the disassembly. Names and types are guesses; rename and
+// retype them as you work it out. Calls and globals already use their real addresses.
+
+extern "C" char DAT_0073DBDC[];
+extern "C" int DAT_007BE334;
+extern "C" int DAT_007BE340;
+extern "C" int DAT_007C7D54;
+extern "C" int DAT_007C7D60;
+extern "C" int DAT_007C7D80;
+extern "C" int DAT_0080AC04;
+extern "C" int DAT_00822C18;
+extern "C" void __cdecl sub_0043D650(int, int, int, int);
+extern "C" void __cdecl sub_0047F310(int);
+extern "C" void __cdecl sub_004922D0(int, int, int, int, int);
+extern "C" void __cdecl sub_005E1BB0(int);
+
+class Class_004F2760
+{
+public:
+    void sub_004F2760();
+    char m_pad00[0x8];
+    int m_Field08; // +0x08
+};
+
+void Class_004F2760::sub_004F2760()
+{
+    if (*(int*)(DAT_00822C18 + 20) == *(int*)(DAT_00822C18 + 24)) {
+        sub_005E1BB0(DAT_007C7D80);
+        sub_0043D650(DAT_007C7D60, DAT_007BE334, DAT_007C7D80, 16);
+        sub_0043D650(DAT_007C7D54, DAT_007BE340, DAT_007C7D80, 16);
+        sub_004922D0((int)DAT_0073DBDC, 0, 0, 0, -1);
+        m_Field08 = 2;
+        if (*(int*)(DAT_0080AC04 + 76) != 128) goto L_89;
+        sub_0047F310(0x42040000);
+    }
+L_89:
+    ;
+}
 
 // ============================================================================
 // [VERIFIED] HUDPresentationState::vfunc_05 (0x004F27F0, 46 B)
