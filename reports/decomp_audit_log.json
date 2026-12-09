@@ -1,5 +1,13 @@
 [
   {
+    "time": "2026-12-09 07:04:30",
+    "user": "RRutherrfordd (Founder)",
+    "action": "VERIFIED",
+    "symbol": "12 function(s) submitted by RRutherrfordd (Founder)",
+    "va": "",
+    "bytes": "checked again on import"
+  },
+  {
     "time": "2026-12-09 06:53:30",
     "user": "RRutherrfordd (Founder)",
     "action": "VERIFIED",
@@ -1976,13 +1984,5 @@
     "symbol": "1 look-alike(s) of pure3d::SimpleFrameController::vfunc_03",
     "va": "PC 0x0066B430",
     "bytes": "same code, own addresses"
-  },
-  {
-    "time": "2026-12-06 22:43:10",
-    "user": "RRutherrfordd (Founder)",
-    "action": "VERIFIED",
-    "symbol": "pure3d::SimpleFrameController::vfunc_03",
-    "va": "PC 0x0066B430",
-    "bytes": "63/63 B"
   }
 ]
