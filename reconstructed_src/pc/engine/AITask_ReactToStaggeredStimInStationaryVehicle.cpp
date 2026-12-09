@@ -1,13 +1,85 @@
 // ============================================================================
-// SCARFACE: THE WORLD IS YOURS — Retail PC Scarface.exe v1.00.2, engine/AITask_ReactToStaggeredStimInStationaryVehicle.cpp (3 verified)
+// SCARFACE: THE WORLD IS YOURS — Retail PC Scarface.exe v1.00.2, engine/AITask_ReactToStaggeredStimInStationaryVehicle.cpp (5 verified)
 // GENERATED from reports/verified_registry.json by portal/tools/registry_outputs.py. Do not edit.
-// PROGRESS: 3 of 6 functions matched (50.00%). NOT COMPLETE YET.
-// The 3 still to do are listed in their place in Original_Binary_Order_PC_1002.cpp as "// [TODO] address name (size)"
+// PROGRESS: 5 of 6 functions matched (83.33%). NOT COMPLETE YET.
+// The 1 still to do are listed in their place in Original_Binary_Order_PC_1002.cpp as "// [TODO] address name (size)"
 // lines, so you can see what is missing and where; matched ones are the C++ itself.
 // Every [VERIFIED] block compiled byte-for-byte with Microsoft (R) 32-bit C/C++ Optimizing Compiler Version 13.10.3052 for 80x86.
 // Blocks marked 'excerpt' are cut from the named source file and are built from that file;
 // every other block compiles on its own. The file as a whole is not one translation unit.
 // ============================================================================
+
+// ============================================================================
+// [VERIFIED] AITask_ReactToStaggeredStimInStationaryVehicle::vfunc_37 (0x005128C0, 37 B)
+// By: RRutherrfordd (Founder) | Flags: /O2 /Ot /Oy /G6 /Gd /GR /EHsc /Zp4
+// ============================================================================
+// bin: pc
+// va: 0x005128C0
+// tool: the portal's starter code (no AI), from the starter fixes in #286
+
+// sub_005128C0 (PC 0x005128C0, 37 bytes)
+// Starter code written from the disassembly. Names and types are guesses; rename and
+// retype them as you work it out. Calls and globals already use their real addresses.
+
+struct Object
+{
+    void sub_0054FFC0(int);
+};
+
+extern "C" void __cdecl sub_0050EE20(void);
+
+class Class_005128C0
+{
+public:
+    void sub_005128C0();
+    bool sub_0050EFD0();
+    int sub_0050F020();
+};
+
+void Class_005128C0::sub_005128C0()
+{
+    sub_0050EE20();
+    if (sub_0050EFD0()) {
+        ((Object*)sub_0050F020())->sub_0054FFC0(0);
+    }
+}
+
+// ============================================================================
+// [VERIFIED] AITask_ReactToStaggeredStimInStationaryVehicle::vfunc_39 (0x005128F0, 37 B)
+// By: RRutherrfordd (Founder) | Flags: /O2 /Ot /Oy /G6 /Gd /GR /EHsc /Zp4
+// ============================================================================
+// Same machine code as AITask_ReactToStaggeredStimInStationaryVehicle::vfunc_37 (PC 0x005128C0), which was matched first;
+// its addresses and names were swapped for this function's.
+// bin: pc
+// va: 0x005128F0
+// tool: the portal's starter code (no AI), from the starter fixes in #286
+
+// sub_005128F0 (PC 0x005128F0, 37 bytes)
+// Starter code written from the disassembly. Names and types are guesses; rename and
+// retype them as you work it out. Calls and globals already use their real addresses.
+
+struct Object
+{
+    void sub_0054FFF0(int);
+};
+
+extern "C" void __cdecl sub_0050EE20(void);
+
+class Class_005128F0
+{
+public:
+    void sub_005128F0();
+    bool sub_0050EFD0();
+    int sub_0050F020();
+};
+
+void Class_005128F0::sub_005128F0()
+{
+    sub_0050EE20();
+    if (sub_0050EFD0()) {
+        ((Object*)sub_0050F020())->sub_0054FFF0(0);
+    }
+}
 
 // ============================================================================
 // [VERIFIED] AITask_ReactToStaggeredStimInStationaryVehicle::vfunc_41 (0x005129C0, 42 B)

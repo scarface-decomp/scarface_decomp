@@ -1,9 +1,7 @@
 // ============================================================================
-// SCARFACE: THE WORLD IS YOURS — Retail PC Scarface.exe v1.00.2, core/TextureAnimationController.cpp (3 verified)
+// SCARFACE: THE WORLD IS YOURS — Retail PC Scarface.exe v1.00.2, core/TextureAnimationController.cpp (4 verified)
 // GENERATED from reports/verified_registry.json by portal/tools/registry_outputs.py. Do not edit.
-// PROGRESS: 3 of 4 functions matched (75.00%). NOT COMPLETE YET.
-// The 1 still to do are listed in their place in Original_Binary_Order_PC_1002.cpp as "// [TODO] address name (size)"
-// lines, so you can see what is missing and where; matched ones are the C++ itself.
+// PROGRESS: COMPLETE. All 4 functions are matched.
 // Every [VERIFIED] block compiled byte-for-byte with Microsoft (R) 32-bit C/C++ Optimizing Compiler Version 13.10.3052 for 80x86.
 // Blocks marked 'excerpt' are cut from the named source file and are built from that file;
 // every other block compiles on its own. The file as a whole is not one translation unit.
@@ -33,6 +31,78 @@ bool __stdcall sub_006A2AC0(Unk_006A2AC0 *arg0) {
         return arg0->unk18 == (int)DAT_00584554;
     }
     return false;
+}
+
+// ============================================================================
+// [VERIFIED] pure3d::TextureAnimationController::vfunc_09 (0x006A2AF0, 149 B)
+// By: RRutherrfordd (Founder) | Flags: /O2 /Ot /Oy /G7 /Gd /GR /EHsc /Zp4
+// ============================================================================
+// bin: pc
+// va: 0x006A2AF0
+// tool: the portal's starter code (no AI), from the starter fixes in #286
+
+// sub_006A2AF0 (PC 0x006A2AF0, 149 bytes)
+// Starter code written from the disassembly. Names and types are guesses; rename and
+// retype them as you work it out. Calls and globals already use their real addresses.
+
+struct Field30
+{
+    int sub_0066DF70(int);
+};
+
+struct Object
+{
+    virtual void vfunc_00();
+    virtual void vfunc_01();
+    virtual void vfunc_02();
+    virtual void vfunc_03();
+    virtual void vfunc_04();
+    virtual void vfunc_05(int, int);
+    int sub_0066DF10(int);
+    void sub_0066FDC0(int, int);
+};
+
+extern "C" char DAT_007B9190[];
+extern "C" char DAT_007C0260[];
+extern "C" char DAT_007F24FC[];
+extern "C" char DAT_007F2748[];
+extern "C" int __cdecl sub_007027CC(int, int, int, int, int);
+
+class Class_006A2AF0
+{
+public:
+    void sub_006A2AF0();
+    char m_pad00[0x28];
+    int m_Field28; // +0x28
+    char m_pad2C[0x4];
+    Field30* m_Field30; // +0x30
+    int m_Field34; // +0x34
+};
+
+void Class_006A2AF0::sub_006A2AF0()
+{
+    int local_4, r_ebp, r_ebx, t3, t5, t6, t7;
+
+    r_ebp = m_Field30->sub_0066DF70(0);
+    r_ebx = *(int*)(r_ebp + 12);
+    r_ebx -= 1;
+    if (r_ebx < 0) goto L_90;
+L_20:
+    t3 = sub_007027CC(((Object*)r_ebp)->sub_0066DF10(r_ebx), 0, (int)DAT_007F24FC, (int)DAT_007F2748, 0);
+    if (t3) {
+        ((Object*)t3)->sub_0066FDC0(m_Field28, (int)(&local_4));
+        t5 = sub_007027CC(local_4, 0, (int)DAT_007B9190, (int)DAT_007C0260, 0);
+        t6 = *(int*)(t3 + 8);
+        if (!t5) goto L_8A;
+        t7 = m_Field34;
+        *(int*)(m_Field34 + 16) = t5;
+        ((Object*)*(int*)(t7 + 12))->vfunc_05(t6, *(int*)(t5 + 12));
+    }
+L_8A:
+    r_ebx -= 1;
+    if (r_ebx >= 0) goto L_20;
+L_90:
+    ;
 }
 
 // ============================================================================

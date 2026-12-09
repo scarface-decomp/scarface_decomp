@@ -1,8 +1,8 @@
 // ============================================================================
-// SCARFACE: THE WORLD IS YOURS — Retail PC Scarface.exe v1.00.2, engine/AITask_PedFlee.cpp (6 verified)
+// SCARFACE: THE WORLD IS YOURS — Retail PC Scarface.exe v1.00.2, engine/AITask_PedFlee.cpp (7 verified)
 // GENERATED from reports/verified_registry.json by portal/tools/registry_outputs.py. Do not edit.
-// PROGRESS: 6 of 10 functions matched (60.00%). NOT COMPLETE YET.
-// The 4 still to do are listed in their place in Original_Binary_Order_PC_1002.cpp as "// [TODO] address name (size)"
+// PROGRESS: 7 of 10 functions matched (70.00%). NOT COMPLETE YET.
+// The 3 still to do are listed in their place in Original_Binary_Order_PC_1002.cpp as "// [TODO] address name (size)"
 // lines, so you can see what is missing and where; matched ones are the C++ itself.
 // Every [VERIFIED] block compiled byte-for-byte with Microsoft (R) 32-bit C/C++ Optimizing Compiler Version 13.10.3052 for 80x86.
 // Blocks marked 'excerpt' are cut from the named source file and are built from that file;
@@ -59,6 +59,59 @@ public:
 void AITask_PedFlee::vfunc_01()
 {
     ((Object*)(int)this + -76)->sub_0050D6B0();
+}
+
+// ============================================================================
+// [VERIFIED] AITask_PedFlee::vfunc_39 (0x00511F90, 99 B)
+// By: RRutherrfordd (Founder) | Flags: /O2 /Ot /Oy /G6 /Gd /GR /EHsc /Zp4
+// ============================================================================
+// bin: pc
+// va: 0x00511F90
+// tool: the portal's starter code (no AI), from the starter fixes in #286
+
+// sub_00511F90 (PC 0x00511F90, 99 bytes)
+// Starter code written from the disassembly. Names and types are guesses; rename and
+// retype them as you work it out. Calls and globals already use their real addresses.
+
+struct Object
+{
+    void sub_004FA500(int);
+    void sub_00570BC0();
+    bool sub_00572C30();
+    void sub_00577040(int, int);
+};
+
+extern "C" int __cdecl sub_0050D6B0(void);
+extern "C" void __cdecl sub_00511EE0(int);
+
+class Class_00511F90
+{
+public:
+    void sub_00511F90();
+    int sub_0050D6C0();
+    void sub_0050EFB0(int);
+    char m_pad00[0x4C];
+    int m_Field4C; // +0x4C
+    char m_pad50[0x6C];
+    unsigned char m_FieldBC; // +0xBC
+    char m_padBD[0x7];
+    int m_FieldC4; // +0xC4
+};
+
+void Class_00511F90::sub_00511F90()
+{
+    int r_edi;
+
+    r_edi = sub_0050D6B0();
+    ((Object*)r_edi + 432)->sub_00570BC0();
+    if (m_FieldC4 >= 8) {
+        sub_00511EE0((int)(&m_Field4C));
+    }
+    sub_0050EFB0(0);
+    if (!((Object*)r_edi)->sub_00572C30()) {
+        ((Object*)r_edi)->sub_00577040(m_FieldBC, 0);
+    }
+    ((Object*)sub_0050D6C0())->sub_004FA500(0);
 }
 
 // ============================================================================

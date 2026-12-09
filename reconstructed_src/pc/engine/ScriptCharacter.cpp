@@ -1,8 +1,8 @@
 // ============================================================================
-// SCARFACE: THE WORLD IS YOURS — Retail PC Scarface.exe v1.00.2, engine/ScriptCharacter.cpp (4 verified)
+// SCARFACE: THE WORLD IS YOURS — Retail PC Scarface.exe v1.00.2, engine/ScriptCharacter.cpp (5 verified)
 // GENERATED from reports/verified_registry.json by portal/tools/registry_outputs.py. Do not edit.
-// PROGRESS: 4 of 6 functions matched (66.67%). NOT COMPLETE YET.
-// The 2 still to do are listed in their place in Original_Binary_Order_PC_1002.cpp as "// [TODO] address name (size)"
+// PROGRESS: 5 of 6 functions matched (83.33%). NOT COMPLETE YET.
+// The 1 still to do are listed in their place in Original_Binary_Order_PC_1002.cpp as "// [TODO] address name (size)"
 // lines, so you can see what is missing and where; matched ones are the C++ itself.
 // Every [VERIFIED] block compiled byte-for-byte with Microsoft (R) 32-bit C/C++ Optimizing Compiler Version 13.10.3052 for 80x86.
 // Blocks marked 'excerpt' are cut from the named source file and are built from that file;
@@ -160,6 +160,59 @@ void ScriptCharacter::vfunc_14()
     sub_00578160();
     sub_00492520((int)this, 1, (int)DAT_00748984);
     ((Object*)DAT_00825CF4.sub_004BF5D0(DAT_00825CF8))->vfunc_30((int)this);
+}
+
+// ============================================================================
+// [VERIFIED] ScriptCharacter::vfunc_65 (0x0057CAB0, 92 B)
+// By: RRutherrfordd (Founder) | Flags: /O2 /Ot /Oy /G7 /Gd /GR /EHsc /Zp4
+// ============================================================================
+// bin: pc
+// va: 0x0057CAB0
+// tool: the portal's starter code (no AI), from the starter fixes in #286
+
+// sub_0057CAB0 (PC 0x0057CAB0, 92 bytes)
+// Starter code written from the disassembly. Names and types are guesses; rename and
+// retype them as you work it out. Calls and globals already use their real addresses.
+
+struct Object
+{
+    int sub_005DEE50(int);
+};
+
+extern "C" char DAT_00748DE4[];
+extern "C" char DAT_00748E04[];
+extern "C" int DAT_0082A408;
+extern "C" int __cdecl sub_00491BF0(int, int, int);
+extern "C" int __cdecl sub_004C0CE0(int);
+extern "C" void __cdecl sub_005E1BB0(void);
+
+class Class_0057CAB0
+{
+public:
+    int sub_0057CAB0();
+};
+
+int Class_0057CAB0::sub_0057CAB0()
+{
+    int r_eax, r_esi;
+
+    r_esi = (int)this;
+    sub_005E1BB0();
+    r_eax = *(int*)(r_esi + 12);
+    if (r_eax) {
+        if (!*(unsigned char*)(r_esi + 1072)) goto L_5A;
+        r_eax = ((Object*)DAT_0082A408)->sub_005DEE50(r_eax);
+        if ((unsigned char)r_eax) {
+            r_eax = *(int*)(r_esi + 16);
+            r_eax = sub_004C0CE0(r_eax);
+            sub_00491BF0(2, (int)DAT_00748E04, r_eax);
+        }
+        r_esi = *(int*)(r_esi + 16);
+        r_eax = sub_004C0CE0(r_esi);
+        r_eax = sub_00491BF0(2, (int)DAT_00748DE4, r_eax);
+    }
+L_5A:
+    return r_eax;
 }
 
 // ============================================================================

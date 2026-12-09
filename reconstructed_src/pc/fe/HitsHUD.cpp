@@ -1,8 +1,8 @@
 // ============================================================================
-// SCARFACE: THE WORLD IS YOURS — Retail PC Scarface.exe v1.00.2, fe/HitsHUD.cpp (6 verified)
+// SCARFACE: THE WORLD IS YOURS — Retail PC Scarface.exe v1.00.2, fe/HitsHUD.cpp (7 verified)
 // GENERATED from reports/verified_registry.json by portal/tools/registry_outputs.py. Do not edit.
-// PROGRESS: 6 of 8 functions matched (75.00%). NOT COMPLETE YET.
-// The 2 still to do are listed in their place in Original_Binary_Order_PC_1002.cpp as "// [TODO] address name (size)"
+// PROGRESS: 7 of 8 functions matched (87.50%). NOT COMPLETE YET.
+// The 1 still to do are listed in their place in Original_Binary_Order_PC_1002.cpp as "// [TODO] address name (size)"
 // lines, so you can see what is missing and where; matched ones are the C++ itself.
 // Every [VERIFIED] block compiled byte-for-byte with Microsoft (R) 32-bit C/C++ Optimizing Compiler Version 13.10.3052 for 80x86.
 // Blocks marked 'excerpt' are cut from the named source file and are built from that file;
@@ -30,6 +30,64 @@ public:
 void* HitsHUD::vfunc_00()
 {
     return DAT_00828F00;
+}
+
+// ============================================================================
+// [VERIFIED] HitsHUD::vfunc_29 (0x005C2850, 132 B)
+// By: RRutherrfordd (Founder) | Flags: /O2 /Ot /Oy /G6 /Gd /GR /EHsc /Zp4
+// ============================================================================
+// bin: pc
+// va: 0x005C2850
+// tool: the portal's starter code (no AI), from the starter fixes in #286
+
+// sub_005C2850 (PC 0x005C2850, 132 bytes)
+// Starter code written from the disassembly. Names and types are guesses; rename and
+// retype them as you work it out. Calls and globals already use their real addresses.
+
+extern "C" char DAT_00753010[];
+extern "C" char DAT_00753020[];
+extern "C" char DAT_00753030[];
+extern "C" char DAT_00753040[];
+extern "C" char DAT_00753050[];
+extern "C" char DAT_00753060[];
+extern "C" char DAT_00753070[];
+extern "C" char DAT_00753080[];
+extern "C" int __cdecl sub_00438F20(int);
+extern "C" void __cdecl sub_005A3870(void);
+
+class Class_005C2850
+{
+public:
+    void sub_005C2850();
+    char m_pad00[0x6C];
+    int m_Field6C; // +0x6C
+    char m_pad70[0x4];
+    int m_Field74; // +0x74
+    char m_pad78[0x4];
+    int m_Field7C; // +0x7C
+    char m_pad80[0x4];
+    int m_Field84; // +0x84
+    char m_pad88[0x4];
+    int m_Field8C; // +0x8C
+    char m_pad90[0x4];
+    int m_Field94; // +0x94
+    char m_pad98[0x4];
+    int m_Field9C; // +0x9C
+    char m_padA0[0x4];
+    int m_FieldA4; // +0xA4
+};
+
+void Class_005C2850::sub_005C2850()
+{
+    sub_005A3870();
+    m_Field6C = sub_00438F20((int)DAT_00753080);
+    m_Field74 = sub_00438F20((int)DAT_00753070);
+    m_Field7C = sub_00438F20((int)DAT_00753060);
+    m_Field84 = sub_00438F20((int)DAT_00753050);
+    m_Field8C = sub_00438F20((int)DAT_00753040);
+    m_Field94 = sub_00438F20((int)DAT_00753030);
+    m_Field9C = sub_00438F20((int)DAT_00753020);
+    m_FieldA4 = sub_00438F20((int)DAT_00753010);
 }
 
 // ============================================================================

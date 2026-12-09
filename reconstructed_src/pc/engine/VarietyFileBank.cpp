@@ -1,9 +1,7 @@
 // ============================================================================
-// SCARFACE: THE WORLD IS YOURS — Retail PC Scarface.exe v1.00.2, engine/VarietyFileBank.cpp (2 verified)
+// SCARFACE: THE WORLD IS YOURS — Retail PC Scarface.exe v1.00.2, engine/VarietyFileBank.cpp (3 verified)
 // GENERATED from reports/verified_registry.json by portal/tools/registry_outputs.py. Do not edit.
-// PROGRESS: 2 of 3 functions matched (66.67%). NOT COMPLETE YET.
-// The 1 still to do are listed in their place in Original_Binary_Order_PC_1002.cpp as "// [TODO] address name (size)"
-// lines, so you can see what is missing and where; matched ones are the C++ itself.
+// PROGRESS: COMPLETE. All 3 functions are matched.
 // Every [VERIFIED] block compiled byte-for-byte with Microsoft (R) 32-bit C/C++ Optimizing Compiler Version 13.10.3052 for 80x86.
 // Blocks marked 'excerpt' are cut from the named source file and are built from that file;
 // every other block compiles on its own. The file as a whole is not one translation unit.
@@ -30,6 +28,36 @@ public:
 void* VarietyFileBank::vfunc_00()
 {
     return DAT_0081D64C;
+}
+
+// ============================================================================
+// [VERIFIED] VarietyFileBank::vfunc_04 (0x004B9980, 48 B)
+// By: RRutherrfordd (Founder) | Flags: /O2 /Ot /Oy /G6 /Gd /GR /EHsc /Zp4
+// ============================================================================
+// bin: pc
+// va: 0x004B9980
+// tool: the portal's starter code (no AI), from the starter fixes in #286
+
+// sub_004B9980 (PC 0x004B9980, 48 bytes)
+// Starter code written from the disassembly. Names and types are guesses; rename and
+// retype them as you work it out. Calls and globals already use their real addresses.
+
+extern "C" void __stdcall sub_004422E0(int);
+extern "C" int __cdecl sub_004B72C0(int, int, int, int, int, int, int);
+
+class Class_004B9980
+{
+public:
+    void sub_004B9980(int a1);
+    int sub_00673C00();
+    char m_pad00[0x40];
+    int m_Field40; // +0x40
+};
+
+void Class_004B9980::sub_004B9980(int a1)
+{
+    sub_004422E0(a1);
+    m_Field40 = sub_004B72C0(sub_00673C00(), 4, 0, 0, 0, 0, 1);
 }
 
 // ============================================================================
