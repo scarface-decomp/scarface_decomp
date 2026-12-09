@@ -433,3 +433,11 @@ def test_a_member_returning_this_after_a_call_gets_a_stand_in_reading():
     out = SS.standin_reading(cpp)
     assert "__declspec(noinline) void Class_004C5B50::sub_004C5110()" in out and "return this;" in out, out
     assert "Class_004C5B50* sub_004C5B50();" in out and 'extern "C" void __cdecl sub_004C5110' not in out, out
+
+
+def test_release_and_clear_gets_a_reading_through_an_inline_template():
+    import starter_synth as SS
+    cpp = ("class C\n{\n    int m_FieldAC;\n};\n\nvoid C::f()\n{\n    t1 = m_FieldAC;\n    if (m_FieldAC) {\n"
+           "        ((Object*)t1)->vfunc_01();\n        m_FieldAC = 0;\n    }\n}\n")
+    out = SS.release_reading(cpp)
+    assert "Release_01(*(Object**)&(m_FieldAC));" in out and "template <class T> inline void Release_01" in out, out

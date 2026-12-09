@@ -2785,12 +2785,46 @@ def synthesize_variants(symbol: str, va_label: str, target: bytes, disasm: Seque
         ordered = member_order(out[0])
         if ordered not in out:
             out.append(ordered)       # stores written in member order: the compiler schedules them
+        released = release_reading(out[0])
+        if released and released not in out:
+            out.append(released)
         if any(re.search(r"\| call 0x[0-9a-f]+$", a) and re.search(r"\| mov eax, ecx$", b)
                for a, b in zip(disasm, list(disasm)[1:])):
             kept = standin_reading(out[0])
             if kept and kept not in out:
                 out.append(kept)
     return out
+
+
+_REL_T = re.compile(r"(?P<i>[ \t]*)(?P<t>t\d+) = (?P<X>[^;\n]+);\n(?P=i)if \((?P=X)\) \{\n"
+                    r"[ \t]*(?:r_eax = )?\(\((?P<T>\w+)\*\)(?:\(int\))?(?P=t)\)->vfunc_(?P<n>\d+)\(\);\n"
+                    r"[ \t]*(?P=X) = 0;\n(?P=i)\}\n")
+_REL_P = re.compile(r"(?P<i>[ \t]*)if \((?P<X>[^;\n]+)\) \{\n[ \t]*(?:r_eax = )?(?P=X)->vfunc_(?P<n>\d+)\(\);\n"
+                    r"[ \t]*(?P=X) = 0;\n(?P=i)\}\n")
+
+
+def release_reading(cpp: str) -> Optional[str]:
+    """`if (p) { p->vfunc_01(); p = 0; }`, the game's release-and-clear, written through an inline template as
+    its source does: in a destructor the vtable store then stays first and the registers fall as the game's do
+    (0x0069ED30, 0x0067C470, 0x0066E5F0, 0x0066AD80)."""
+    slots = set()
+
+    def one(m, typed):
+        slots.add(m["n"])
+        x = m["X"]
+        arg = f"*({m['T']}**)&({x})" if typed else x
+        return f"{m['i']}Release_{m['n']}({arg});\n"
+    out = _REL_T.sub(lambda m: one(m, True), cpp)
+    out = _REL_P.sub(lambda m: one(m, False), out)
+    if not slots:
+        return None
+    helpers = "".join(f"template <class T> inline void Release_{n}(T*& p)\n{{\n    if (p) {{\n        p->vfunc_{n}();\n"
+                      f"        p = 0;\n    }}\n}}\n\n" for n in sorted(slots))
+    m = list(re.finditer(r"\n(?=[A-Za-z_][\w:<>\* ]* [\w:~]+\([^;{\n]*\)\n\{)", out))
+    if not m:
+        return None
+    at = m[-1].start() + 1
+    return out[:at] + helpers + out[at:]
 
 
 def standin_reading(cpp: str) -> Optional[str]:
