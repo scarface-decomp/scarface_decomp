@@ -416,3 +416,10 @@ def test_new_with_a_constructor_is_one_conditional_expression():
     out = SS.new_expressions(cpp)
     assert "int mem1 = sub_0043CE20(72, DAT_007D43EC);" in out, out
     assert "r_esi = mem1 ? (((Object*)mem1)->sub_005AE110(1, 2)) : 0;" in out, out
+
+
+def test_a_member_call_on_an_address_inside_an_object_casts_the_whole_address(tmp_path):
+    """lea ecx, [eax+0A8h]; call: `((Object*)(r + 168))->f()`, never `((Object*)r + 168)` (pointer arithmetic)."""
+    code = (bytes.fromhex("8B 44 24 04 8D 88 A8 00 00 00") + call(10, OTHER) + bytes.fromhex("C3"))
+    cpp = starter(image_with(tmp_path, code), code, "sub_00011000")
+    assert "*)a1 + " not in cpp and "+ 168" not in cpp.replace("(a1 + 168)", ""), cpp

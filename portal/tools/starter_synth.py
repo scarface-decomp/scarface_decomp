@@ -1024,7 +1024,10 @@ class Lifter:
             return f"{obj.sym}."
         if obj.t(self) == "ptr:" + owner:
             return f"{par(self, obj)}->"
-        return f"(({owner}*){conv(self, obj, 'int')})->"
+        inner = conv(self, obj, 'int')
+        if not obj.atomic:
+            inner = f"({inner})"                # (Object*)(r_eax + 168), not (Object*)r_eax + 168
+        return f"(({owner}*){inner})->"
 
     def use_field(self, off: int, size: int, kind: str) -> None:
         f = self.fields.get(off)
