@@ -2790,9 +2790,10 @@ def synthesize_variants(symbol: str, va_label: str, target: bytes, disasm: Seque
             out.append(released)
         if any(re.search(r"\| call 0x[0-9a-f]+$", a) and re.search(r"\| mov eax, ecx$", b)
                for a, b in zip(disasm, list(disasm)[1:])):
-            kept = standin_reading(out[0])
-            if kept and kept not in out:
-                out.append(kept)
+            for base in list(out):          # each reading, the member-order one too (0x004E5030)
+                kept = standin_reading(base)
+                if kept and kept not in out:
+                    out.append(kept)
     return out
 
 
