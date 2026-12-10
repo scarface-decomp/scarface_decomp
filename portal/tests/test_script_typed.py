@@ -75,6 +75,54 @@ def test_a_registration_is_read_with_its_signature(tmp_path):
     assert T.prototype(rows[0]) == "void Thing::SetSpeed(float)"
 
 
+def test_the_pc_compilers_registration_is_read_too(tmp_path):
+    """push FN; mov ecx, eax; call constructor; jmp; xor eax, eax; push most; push fewest; push ""; push eax;
+    push ""; push "Name"; push "Class"; call Register: the object is built from the function alone and the
+    names go to the next call (the PC game's start-up code)."""
+    data = bytearray(b"\0" * 4)
+    where = {"": DATA}
+    for s in ("SetSpeed", "Thing"):
+        where[s] = DATA + len(data)
+        data += s.encode() + b"\0"
+    while len(data) % 4:
+        data += b"\0"
+    td = DATA + len(data)
+    data += u32(0) * 2 + b".?AV?$Method1@XM@CScript@@\0"
+    while len(data) % 4:
+        data += b"\0"
+    col = DATA + len(data)
+    data += u32(0) * 3 + u32(td) + u32(0)
+    data += u32(col)
+    vt = DATA + len(data)
+    data += u32(TEXT + 0x400)
+    code = bytearray(b"\xCC" * 0x1000)
+
+    def put(at, b):
+        code[at:at + len(b)] = b
+
+    def call(at, to):
+        return b"\xE8" + struct.pack("<i", (TEXT + to) - (TEXT + at + 5))
+
+    put(0x100, b"\xC7\x01" + u32(vt) + b"\x8B\xC1\xC2\x04\x00")      # the constructor: mov [ecx], vtable; ret 4
+    site = b"\x68" + u32(TEXT + 0x300) + b"\x8B\xC8"
+    call_at = 0x200 + len(site)
+    site += call(call_at, 0x100) + b"\xEB\x02\x33\xC0"
+    site += b"\x6A\x02\x6A\x01\x68" + u32(where[""]) + b"\x50\x68" + u32(where[""])
+    site += b"\x68" + u32(where["SetSpeed"]) + b"\x68" + u32(where["Thing"])
+    site += call(0x200 + len(site), 0x500) + b"\x83\xC4\x1C\xC3"
+    put(0x200, site)
+    put(0x300, b"\xC2\x04\x00")
+    put(0x400, b"\xC3")
+    put(0x500, b"\xC3")
+    path = make_xbe(tmp_path / "default.xbe", [(".text", TEXT, bytes(code), 0x6), (".data", DATA, bytes(data), 0x1)])
+    functions = {TEXT + 0x100: {"size": 11, "symbol": "sub_00011100"}, TEXT + 0x200: {"size": len(site), "symbol": "sub_00011200"},
+                 TEXT + 0x300: {"size": 3, "symbol": "sub_00011300"}, TEXT + 0x500: {"size": 1, "symbol": "sub_00011500"}}
+    rows, problems = T.find(BinaryImage(path), functions)
+    assert problems == []
+    assert [(r["at"], r["cls"], r["name"], r["fn"], r["fewest"], r["most"], r["args"]) for r in rows] == [
+        (TEXT + call_at, "Thing", "SetSpeed", TEXT + 0x300, 1, 2, ["float"])]
+
+
 def test_names_for_bound_functions_and_forward_targets(tmp_path):
     img, functions, _ = program(tmp_path)
     rows, _ = T.find(img, functions)

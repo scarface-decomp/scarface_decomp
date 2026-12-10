@@ -78332,6 +78332,846 @@
       "name": "png_handle_sPLT",
       "by": "the Xbox twin's name, through the Xbox-PC function pairing (reports/pairing_xb_pc.json), Claude for RRutherrfordd, 2026-12-08",
       "why": "Paired with xb:0x002CA770 by shape (the same instructions, addresses apart), named there: libpng 1.2.8 functions whose compiled bytes equal the game's call this address where the published source calls png_handle_sPLT."
+    },
+    "pc:0x0040A530": {
+      "name": "GameSet::GetCount",
+      "by": "the game's own typed script binding (portal/tools/script_typed.py)",
+      "why": "The start-up code at 0x00446881 registers this function as the typed script command GameSet::GetCount; the binding object's own class name gives its signature: int GameSet::GetCount()."
+    },
+    "pc:0x0041BD00": {
+      "name": "GameSimObject::SetVisible",
+      "by": "the game's own typed script binding (portal/tools/script_typed.py)",
+      "why": "The start-up code at 0x00446DCC registers this function as the typed script command GameSimObject::SetVisible; the binding object's own class name gives its signature: void GameSimObject::SetVisible(bool). Also registered as ScriptObject::SetVisible."
+    },
+    "pc:0x00421640": {
+      "name": "CollisionBehaviourGroup_Add",
+      "by": "the game's own typed script binding (portal/tools/script_typed.py)",
+      "why": "The start-up code at 0x0041FD89 registers this function as the typed script command CollisionBehaviourGroup_Add; the binding object's own class name gives its signature: void CollisionBehaviourGroup_Add(const char*, const char*)."
+    },
+    "pc:0x00421E90": {
+      "name": "CollisionObjectSurfaceType_Add",
+      "by": "the game's own typed script binding (portal/tools/script_typed.py)",
+      "why": "The start-up code at 0x0041FD50 registers this function as the typed script command CollisionObjectSurfaceType_Add; the binding object's own class name gives its signature: void CollisionObjectSurfaceType_Add(const char*, const char*)."
+    },
+    "pc:0x0042C1A0": {
+      "name": "ActionMap::Pop",
+      "by": "the game's own script command table: the handler only passes the call on (portal/tools/script_typed.py)",
+      "why": "The handler of the script command ActionMap::Pop (0x0042F670) is only `mov ecx,[esp+4]; jmp` to this function: the class's own function of that name."
+    },
+    "pc:0x0042C1F0": {
+      "name": "ActionMap::Push",
+      "by": "the game's own script command table: the handler only passes the call on (portal/tools/script_typed.py)",
+      "why": "The handler of the script command ActionMap::Push (0x0042F660) is only `mov ecx,[esp+4]; jmp` to this function: the class's own function of that name."
+    },
+    "pc:0x00444200": {
+      "name": "ScriptObject::RelinkNamespaces",
+      "by": "the game's own script command table: the handler only passes the call on (portal/tools/script_typed.py)",
+      "why": "The handler of the script command ScriptObject::RelinkNamespaces (0x00447440) is only `mov ecx,[esp+4]; jmp` to this function: the class's own function of that name."
+    },
+    "pc:0x00444540": {
+      "name": "FindObject",
+      "by": "the game's own typed script binding (portal/tools/script_typed.py)",
+      "why": "The start-up code at 0x00447B6A registers this function as the typed script command FindObject; the binding object's own class name gives its signature: ScriptObject* FindObject(const char*, unsigned int)."
+    },
+    "pc:0x004477A0": {
+      "name": "ScriptObject::Initialize",
+      "by": "the game's own typed script binding (portal/tools/script_typed.py)",
+      "why": "The start-up code at 0x00447BE1 registers this function as the typed script command ScriptObject::Initialize; the binding object's own class name gives its signature: void ScriptObject::Initialize(). Also registered as CharacterObject::Initialize, CivilianBase::Initialize, DeadBody::Initialize, ScriptCharacter::Initialize, DWHenchman::Initialize."
+    },
+    "pc:0x004477B0": {
+      "name": "ScriptObject::Terminate",
+      "by": "the game's own typed script binding (portal/tools/script_typed.py)",
+      "why": "The start-up code at 0x00447C1F registers this function as the typed script command ScriptObject::Terminate; the binding object's own class name gives its signature: void ScriptObject::Terminate(). Also registered as CharacterObject::Terminate, DeadBody::Terminate, ScriptCharacter::Terminate, DWHenchman::Terminate, VehicleObject::Terminate."
+    },
+    "pc:0x004BF8C0": {
+      "name": "VectorAdd",
+      "by": "the game's own typed script binding (portal/tools/script_typed.py)",
+      "why": "The start-up code at 0x004C01BB registers this function as the typed script command VectorAdd; the binding object's own class name gives its signature: math::Vector VectorAdd(math::Vector, math::Vector)."
+    },
+    "pc:0x004BF910": {
+      "name": "VectorSubtract",
+      "by": "the game's own typed script binding (portal/tools/script_typed.py)",
+      "why": "The start-up code at 0x004C01F4 registers this function as the typed script command VectorSubtract; the binding object's own class name gives its signature: math::Vector VectorSubtract(math::Vector, math::Vector)."
+    },
+    "pc:0x004BFA00": {
+      "name": "VectorScale",
+      "by": "the game's own typed script binding (portal/tools/script_typed.py)",
+      "why": "The start-up code at 0x004C022D registers this function as the typed script command VectorScale; the binding object's own class name gives its signature: math::Vector VectorScale(math::Vector, float)."
+    },
+    "pc:0x004E8520": {
+      "name": "SpawnObject::SetEnabled",
+      "by": "the game's own typed script binding (portal/tools/script_typed.py)",
+      "why": "The start-up code at 0x00601CB7 registers this function as the typed script command SpawnObject::SetEnabled; the binding object's own class name gives its signature: void SpawnObject::SetEnabled(bool)."
+    },
+    "pc:0x004F4A40": {
+      "name": "CVM_IsTemplateLoaded",
+      "by": "the game's own typed script binding (portal/tools/script_typed.py)",
+      "why": "The start-up code at 0x004F52D7 registers this function as the typed script command CVM_IsTemplateLoaded; the binding object's own class name gives its signature: bool CVM_IsTemplateLoaded(const char*)."
+    },
+    "pc:0x004F4A60": {
+      "name": "CVM_SetTrafficEnabled",
+      "by": "the game's own typed script binding (portal/tools/script_typed.py)",
+      "why": "The start-up code at 0x004F5310 registers this function as the typed script command CVM_SetTrafficEnabled; the binding object's own class name gives its signature: void CVM_SetTrafficEnabled(bool)."
+    },
+    "pc:0x004F4AA0": {
+      "name": "CVM_SetNestSpawnObjectsEnabled",
+      "by": "the game's own typed script binding (portal/tools/script_typed.py)",
+      "why": "The start-up code at 0x004F5382 registers this function as the typed script command CVM_SetNestSpawnObjectsEnabled; the binding object's own class name gives its signature: void CVM_SetNestSpawnObjectsEnabled(bool)."
+    },
+    "pc:0x004F4AC0": {
+      "name": "CVM_EnabledTrafficTemplate",
+      "by": "the game's own typed script binding (portal/tools/script_typed.py)",
+      "why": "The start-up code at 0x004F53BB registers this function as the typed script command CVM_EnabledTrafficTemplate; the binding object's own class name gives its signature: void CVM_EnabledTrafficTemplate(const char*, bool)."
+    },
+    "pc:0x004F4AE0": {
+      "name": "CVM_IsMissionLoading",
+      "by": "the game's own typed script binding (portal/tools/script_typed.py)",
+      "why": "The start-up code at 0x004F53F4 registers this function as the typed script command CVM_IsMissionLoading; the binding object's own class name gives its signature: bool CVM_IsMissionLoading()."
+    },
+    "pc:0x004F4AF0": {
+      "name": "CVM_IsEventLoading",
+      "by": "the game's own typed script binding (portal/tools/script_typed.py)",
+      "why": "The start-up code at 0x004F542D registers this function as the typed script command CVM_IsEventLoading; the binding object's own class name gives its signature: bool CVM_IsEventLoading()."
+    },
+    "pc:0x004F4B00": {
+      "name": "CVM_GetCurrentSpawnRegion",
+      "by": "the game's own typed script binding (portal/tools/script_typed.py)",
+      "why": "The start-up code at 0x004F5466 registers this function as the typed script command CVM_GetCurrentSpawnRegion; the binding object's own class name gives its signature: const char* CVM_GetCurrentSpawnRegion()."
+    },
+    "pc:0x004F7F50": {
+      "name": "AIActionTreeCreatingTask::AddActionPlayAnim",
+      "by": "the game's own typed script binding (portal/tools/script_typed.py)",
+      "why": "The start-up code at 0x00527003 registers this function as the typed script command AIActionTreeCreatingTask::AddActionPlayAnim; the binding object's own class name gives its signature: void AIActionTreeCreatingTask::AddActionPlayAnim(const char*)."
+    },
+    "pc:0x004F7FA0": {
+      "name": "AIActionTreeCreatingTask::AddActionEnterLoopingStateForAverageInteractTime",
+      "by": "the game's own typed script binding (portal/tools/script_typed.py)",
+      "why": "The start-up code at 0x0052710C registers this function as the typed script command AIActionTreeCreatingTask::AddActionEnterLoopingStateForAverageInteractTime; the binding object's own class name gives its signature: void AIActionTreeCreatingTask::AddActionEnterLoopingStateForAverageInteractTime(const char*, const char*)."
+    },
+    "pc:0x004F8000": {
+      "name": "AIActionTreeCreatingTask::AddActionEnterLoopingStateIndefinitely",
+      "by": "the game's own typed script binding (portal/tools/script_typed.py)",
+      "why": "The start-up code at 0x00527197 registers this function as the typed script command AIActionTreeCreatingTask::AddActionEnterLoopingStateIndefinitely; the binding object's own class name gives its signature: void AIActionTreeCreatingTask::AddActionEnterLoopingStateIndefinitely(const char*, const char*)."
+    },
+    "pc:0x004FA8D0": {
+      "name": "AIBehavior::UsingAsPrimaryStimulusTable",
+      "by": "the game's own typed script binding (portal/tools/script_typed.py)",
+      "why": "The start-up code at 0x005237AE registers this function as the typed script command AIBehavior::UsingAsPrimaryStimulusTable; the binding object's own class name gives its signature: bool AIBehavior::UsingAsPrimaryStimulusTable(unsigned int)."
+    },
+    "pc:0x004FB480": {
+      "name": "AIBehavior::Stop",
+      "by": "the game's own typed script binding (portal/tools/script_typed.py)",
+      "why": "The start-up code at 0x0052382A registers this function as the typed script command AIBehavior::Stop; the binding object's own class name gives its signature: void AIBehavior::Stop(bool, bool). Also registered as AIBehavior::StandStill."
+    },
+    "pc:0x004FE3E0": {
+      "name": "AIBehavior::AimAt",
+      "by": "the game's own typed script binding (portal/tools/script_typed.py)",
+      "why": "The start-up code at 0x0052398E registers this function as the typed script command AIBehavior::AimAt; the binding object's own class name gives its signature: void AIBehavior::AimAt(math::Vector)."
+    },
+    "pc:0x00517AA0": {
+      "name": "ActivityTemplate::SetSpawnInitialFightNode",
+      "by": "the game's own typed script binding (portal/tools/script_typed.py)",
+      "why": "The start-up code at 0x00527265 registers this function as the typed script command ActivityTemplate::SetSpawnInitialFightNode; the binding object's own class name gives its signature: void ActivityTemplate::SetSpawnInitialFightNode(const char*)."
+    },
+    "pc:0x00517B00": {
+      "name": "ActivityTemplate::SetSpawnInitialAnimationState",
+      "by": "the game's own typed script binding (portal/tools/script_typed.py)",
+      "why": "The start-up code at 0x005272A3 registers this function as the typed script command ActivityTemplate::SetSpawnInitialAnimationState; the binding object's own class name gives its signature: void ActivityTemplate::SetSpawnInitialAnimationState(const char*)."
+    },
+    "pc:0x00517C80": {
+      "name": "AttractPointTemplate::SetUseAngleDelta",
+      "by": "the game's own typed script binding (portal/tools/script_typed.py)",
+      "why": "The start-up code at 0x00527423 registers this function as the typed script command AttractPointTemplate::SetUseAngleDelta; the binding object's own class name gives its signature: void AttractPointTemplate::SetUseAngleDelta(float)."
+    },
+    "pc:0x00517C90": {
+      "name": "AttractPointTemplate::SetApproachPointAngleDelta",
+      "by": "the game's own typed script binding (portal/tools/script_typed.py)",
+      "why": "The start-up code at 0x00527461 registers this function as the typed script command AttractPointTemplate::SetApproachPointAngleDelta; the binding object's own class name gives its signature: void AttractPointTemplate::SetApproachPointAngleDelta(float)."
+    },
+    "pc:0x00517CA0": {
+      "name": "AttractPointTemplate::SetApproachPointDistanceFromUsePoint",
+      "by": "the game's own typed script binding (portal/tools/script_typed.py)",
+      "why": "The start-up code at 0x0052749F registers this function as the typed script command AttractPointTemplate::SetApproachPointDistanceFromUsePoint; the binding object's own class name gives its signature: void AttractPointTemplate::SetApproachPointDistanceFromUsePoint(float)."
+    },
+    "pc:0x00517CB0": {
+      "name": "AttractPointTemplate::SetAttractRange",
+      "by": "the game's own typed script binding (portal/tools/script_typed.py)",
+      "why": "The start-up code at 0x005274DD registers this function as the typed script command AttractPointTemplate::SetAttractRange; the binding object's own class name gives its signature: void AttractPointTemplate::SetAttractRange(float)."
+    },
+    "pc:0x00517CC0": {
+      "name": "AttractPointTemplate::SetReservationRange",
+      "by": "the game's own typed script binding (portal/tools/script_typed.py)",
+      "why": "The start-up code at 0x0052751B registers this function as the typed script command AttractPointTemplate::SetReservationRange; the binding object's own class name gives its signature: void AttractPointTemplate::SetReservationRange(float)."
+    },
+    "pc:0x00518150": {
+      "name": "ActivityTemplate::SetInteractMethod",
+      "by": "the game's own typed script binding (portal/tools/script_typed.py)",
+      "why": "The start-up code at 0x00527227 registers this function as the typed script command ActivityTemplate::SetInteractMethod; the binding object's own class name gives its signature: void ActivityTemplate::SetInteractMethod(const char*)."
+    },
+    "pc:0x005181F0": {
+      "name": "AttractPointTemplateGroup::SetActivateKeyingOnNearestOfThisType",
+      "by": "the game's own typed script binding (portal/tools/script_typed.py)",
+      "why": "The start-up code at 0x005272E7 registers this function as the typed script command AttractPointTemplateGroup::SetActivateKeyingOnNearestOfThisType; the binding object's own class name gives its signature: void AttractPointTemplateGroup::SetActivateKeyingOnNearestOfThisType(const char*)."
+    },
+    "pc:0x005186B0": {
+      "name": "AttractPointTemplate::SetActivateKeyingOnNearestOfThisType",
+      "by": "the game's own typed script binding (portal/tools/script_typed.py)",
+      "why": "The start-up code at 0x00527651 registers this function as the typed script command AttractPointTemplate::SetActivateKeyingOnNearestOfThisType; the binding object's own class name gives its signature: void AttractPointTemplate::SetActivateKeyingOnNearestOfThisType(const char*)."
+    },
+    "pc:0x00519440": {
+      "name": "AttractPointTemplate::SetActivityTemplate",
+      "by": "the game's own typed script binding (portal/tools/script_typed.py)",
+      "why": "The start-up code at 0x005273A7 registers this function as the typed script command AttractPointTemplate::SetActivityTemplate; the binding object's own class name gives its signature: void AttractPointTemplate::SetActivityTemplate(const char*)."
+    },
+    "pc:0x00519460": {
+      "name": "AttractPointTemplate::SetAttractPointTemplateGroup",
+      "by": "the game's own typed script binding (portal/tools/script_typed.py)",
+      "why": "The start-up code at 0x005273E5 registers this function as the typed script command AttractPointTemplate::SetAttractPointTemplateGroup; the binding object's own class name gives its signature: void AttractPointTemplate::SetAttractPointTemplateGroup(const char*)."
+    },
+    "pc:0x00536690": {
+      "name": "CheckForNPCResponse",
+      "by": "the game's own typed script binding (portal/tools/script_typed.py)",
+      "why": "The start-up code at 0x00526EF4 registers this function as the typed script command CheckForNPCResponse; the binding object's own class name gives its signature: void CheckForNPCResponse(ScriptObject*, const char*, const char*, bool)."
+    },
+    "pc:0x0053D2A0": {
+      "name": "AICommandSequencer::End",
+      "by": "the game's own typed script binding (portal/tools/script_typed.py)",
+      "why": "The start-up code at 0x00545B7D registers this function as the typed script command AICommandSequencer::End; the binding object's own class name gives its signature: void AICommandSequencer::End()."
+    },
+    "pc:0x0053D3B0": {
+      "name": "AICommandSequencer::Cmd_CarFleeToDestination",
+      "by": "the game's own typed script binding (portal/tools/script_typed.py)",
+      "why": "The start-up code at 0x00545C37 registers this function as the typed script command AICommandSequencer::Cmd_CarFleeToDestination; the binding object's own class name gives its signature: void AICommandSequencer::Cmd_CarFleeToDestination(math::Vector)."
+    },
+    "pc:0x0053D470": {
+      "name": "AICommandSequencer::Cmd_CarRace",
+      "by": "the game's own typed script binding (portal/tools/script_typed.py)",
+      "why": "The start-up code at 0x00545C75 registers this function as the typed script command AICommandSequencer::Cmd_CarRace; the binding object's own class name gives its signature: void AICommandSequencer::Cmd_CarRace(const char*, int, int, float)."
+    },
+    "pc:0x0053D530": {
+      "name": "AICommandSequencer::Cmd_ExitVehicle",
+      "by": "the game's own typed script binding (portal/tools/script_typed.py)",
+      "why": "The start-up code at 0x00545D2F registers this function as the typed script command AICommandSequencer::Cmd_ExitVehicle; the binding object's own class name gives its signature: void AICommandSequencer::Cmd_ExitVehicle(EExitVehicleParam)."
+    },
+    "pc:0x0053D5E0": {
+      "name": "AICommandSequencer::Cmd_IdleWander",
+      "by": "the game's own typed script binding (portal/tools/script_typed.py)",
+      "why": "The start-up code at 0x00545F05 registers this function as the typed script command AICommandSequencer::Cmd_IdleWander; the binding object's own class name gives its signature: void AICommandSequencer::Cmd_IdleWander(float)."
+    },
+    "pc:0x0053D690": {
+      "name": "AICommandSequencer::Cmd_MoveToPosition",
+      "by": "the game's own typed script binding (portal/tools/script_typed.py)",
+      "why": "The start-up code at 0x00545F43 registers this function as the typed script command AICommandSequencer::Cmd_MoveToPosition; the binding object's own class name gives its signature: void AICommandSequencer::Cmd_MoveToPosition(math::Vector, float, float, bool)."
+    },
+    "pc:0x0053D750": {
+      "name": "AICommandSequencer::Cmd_Nil",
+      "by": "the game's own typed script binding (portal/tools/script_typed.py)",
+      "why": "The start-up code at 0x00545FBF registers this function as the typed script command AICommandSequencer::Cmd_Nil; the binding object's own class name gives its signature: void AICommandSequencer::Cmd_Nil()."
+    },
+    "pc:0x0053D7F0": {
+      "name": "AICommandSequencer::Cmd_PedTraffic",
+      "by": "the game's own typed script binding (portal/tools/script_typed.py)",
+      "why": "The start-up code at 0x00545FFD registers this function as the typed script command AICommandSequencer::Cmd_PedTraffic; the binding object's own class name gives its signature: void AICommandSequencer::Cmd_PedTraffic()."
+    },
+    "pc:0x0053D890": {
+      "name": "AICommandSequencer::Cmd_PlayAnimation",
+      "by": "the game's own typed script binding (portal/tools/script_typed.py)",
+      "why": "The start-up code at 0x0054603B registers this function as the typed script command AICommandSequencer::Cmd_PlayAnimation; the binding object's own class name gives its signature: void AICommandSequencer::Cmd_PlayAnimation(const char*, unsigned int, int)."
+    },
+    "pc:0x0053D940": {
+      "name": "AICommandSequencer::Mod_CanUse50Cal",
+      "by": "the game's own typed script binding (portal/tools/script_typed.py)",
+      "why": "The start-up code at 0x00546079 registers this function as the typed script command AICommandSequencer::Mod_CanUse50Cal; the binding object's own class name gives its signature: void AICommandSequencer::Mod_CanUse50Cal()."
+    },
+    "pc:0x0053DBB0": {
+      "name": "AICommandSequencer::Mod_CarApplyWeeble",
+      "by": "the game's own typed script binding (portal/tools/script_typed.py)",
+      "why": "The start-up code at 0x00546133 registers this function as the typed script command AICommandSequencer::Mod_CarApplyWeeble; the binding object's own class name gives its signature: void AICommandSequencer::Mod_CarApplyWeeble()."
+    },
+    "pc:0x0053DC80": {
+      "name": "AICommandSequencer::Mod_CarSteeringAggression",
+      "by": "the game's own typed script binding (portal/tools/script_typed.py)",
+      "why": "The start-up code at 0x00546171 registers this function as the typed script command AICommandSequencer::Mod_CarSteeringAggression; the binding object's own class name gives its signature: void AICommandSequencer::Mod_CarSteeringAggression(float)."
+    },
+    "pc:0x0053DD50": {
+      "name": "AICommandSequencer::Mod_DefendCurrentPosition",
+      "by": "the game's own typed script binding (portal/tools/script_typed.py)",
+      "why": "The start-up code at 0x005461AF registers this function as the typed script command AICommandSequencer::Mod_DefendCurrentPosition; the binding object's own class name gives its signature: void AICommandSequencer::Mod_DefendCurrentPosition(float)."
+    },
+    "pc:0x0053DE20": {
+      "name": "AICommandSequencer::Mod_DefendPosition",
+      "by": "the game's own typed script binding (portal/tools/script_typed.py)",
+      "why": "The start-up code at 0x005461ED registers this function as the typed script command AICommandSequencer::Mod_DefendPosition; the binding object's own class name gives its signature: void AICommandSequencer::Mod_DefendPosition(math::Vector, float)."
+    },
+    "pc:0x0053DF00": {
+      "name": "AICommandSequencer::Mod_ExecScriptFunction",
+      "by": "the game's own typed script binding (portal/tools/script_typed.py)",
+      "why": "The start-up code at 0x005462D1 registers this function as the typed script command AICommandSequencer::Mod_ExecScriptFunction; the binding object's own class name gives its signature: void AICommandSequencer::Mod_ExecScriptFunction(const char*)."
+    },
+    "pc:0x0053DFD0": {
+      "name": "AICommandSequencer::Mod_ExecScriptMethod",
+      "by": "the game's own typed script binding (portal/tools/script_typed.py)",
+      "why": "The start-up code at 0x0054630F registers this function as the typed script command AICommandSequencer::Mod_ExecScriptMethod; the binding object's own class name gives its signature: void AICommandSequencer::Mod_ExecScriptMethod(const char*)."
+    },
+    "pc:0x0053E0A0": {
+      "name": "AICommandSequencer::Mod_FacePosition",
+      "by": "the game's own typed script binding (portal/tools/script_typed.py)",
+      "why": "The start-up code at 0x0054638B registers this function as the typed script command AICommandSequencer::Mod_FacePosition; the binding object's own class name gives its signature: void AICommandSequencer::Mod_FacePosition(math::Vector)."
+    },
+    "pc:0x0053E170": {
+      "name": "AICommandSequencer::Mod_FiringDistance",
+      "by": "the game's own typed script binding (portal/tools/script_typed.py)",
+      "why": "The start-up code at 0x005463C9 registers this function as the typed script command AICommandSequencer::Mod_FiringDistance; the binding object's own class name gives its signature: void AICommandSequencer::Mod_FiringDistance(float, float, float, float, float)."
+    },
+    "pc:0x0053E260": {
+      "name": "AICommandSequencer::Mod_GroupAttack",
+      "by": "the game's own typed script binding (portal/tools/script_typed.py)",
+      "why": "The start-up code at 0x00546407 registers this function as the typed script command AICommandSequencer::Mod_GroupAttack; the binding object's own class name gives its signature: void AICommandSequencer::Mod_GroupAttack(float)."
+    },
+    "pc:0x0053E330": {
+      "name": "AICommandSequencer::Mod_GunUp",
+      "by": "the game's own typed script binding (portal/tools/script_typed.py)",
+      "why": "The start-up code at 0x00546445 registers this function as the typed script command AICommandSequencer::Mod_GunUp; the binding object's own class name gives its signature: void AICommandSequencer::Mod_GunUp(bool, bool)."
+    },
+    "pc:0x0053E410": {
+      "name": "AICommandSequencer::Mod_NextCommand",
+      "by": "the game's own typed script binding (portal/tools/script_typed.py)",
+      "why": "The start-up code at 0x00546529 registers this function as the typed script command AICommandSequencer::Mod_NextCommand; the binding object's own class name gives its signature: void AICommandSequencer::Mod_NextCommand(unsigned int)."
+    },
+    "pc:0x0053E4E0": {
+      "name": "AICommandSequencer::Mod_PedAmbient",
+      "by": "the game's own typed script binding (portal/tools/script_typed.py)",
+      "why": "The start-up code at 0x00546567 registers this function as the typed script command AICommandSequencer::Mod_PedAmbient; the binding object's own class name gives its signature: void AICommandSequencer::Mod_PedAmbient()."
+    },
+    "pc:0x0053E5B0": {
+      "name": "AICommandSequencer::Mod_RequestVocal",
+      "by": "the game's own typed script binding (portal/tools/script_typed.py)",
+      "why": "The start-up code at 0x005465A5 registers this function as the typed script command AICommandSequencer::Mod_RequestVocal; the binding object's own class name gives its signature: void AICommandSequencer::Mod_RequestVocal(const char*, float, bool)."
+    },
+    "pc:0x0053E690": {
+      "name": "AICommandSequencer::Mod_Shoot",
+      "by": "the game's own typed script binding (portal/tools/script_typed.py)",
+      "why": "The start-up code at 0x005465FB registers this function as the typed script command AICommandSequencer::Mod_Shoot; the binding object's own class name gives its signature: void AICommandSequencer::Mod_Shoot(bool, bool)."
+    },
+    "pc:0x0053E770": {
+      "name": "AICommandSequencer::Mod_StayInVehicle",
+      "by": "the game's own typed script binding (portal/tools/script_typed.py)",
+      "why": "The start-up code at 0x00546639 registers this function as the typed script command AICommandSequencer::Mod_StayInVehicle; the binding object's own class name gives its signature: void AICommandSequencer::Mod_StayInVehicle()."
+    },
+    "pc:0x0053E840": {
+      "name": "AICommandSequencer::Mod_Stop",
+      "by": "the game's own typed script binding (portal/tools/script_typed.py)",
+      "why": "The start-up code at 0x00546677 registers this function as the typed script command AICommandSequencer::Mod_Stop; the binding object's own class name gives its signature: void AICommandSequencer::Mod_Stop()."
+    },
+    "pc:0x0053E910": {
+      "name": "AICommandSequencer::Mod_Tunable",
+      "by": "the game's own typed script binding (portal/tools/script_typed.py)",
+      "why": "The start-up code at 0x005466B5 registers this function as the typed script command AICommandSequencer::Mod_Tunable; the binding object's own class name gives its signature: void AICommandSequencer::Mod_Tunable(unsigned int, float, bool)."
+    },
+    "pc:0x0053E9F0": {
+      "name": "AICommandSequencer::Mod_UseVehicleExtentsForAccuracy",
+      "by": "the game's own typed script binding (portal/tools/script_typed.py)",
+      "why": "The start-up code at 0x00546731 registers this function as the typed script command AICommandSequencer::Mod_UseVehicleExtentsForAccuracy; the binding object's own class name gives its signature: void AICommandSequencer::Mod_UseVehicleExtentsForAccuracy(bool)."
+    },
+    "pc:0x0053EAC0": {
+      "name": "AICommandSequencer::Mod_VehicleCatchUpLogic",
+      "by": "the game's own typed script binding (portal/tools/script_typed.py)",
+      "why": "The start-up code at 0x0054676F registers this function as the typed script command AICommandSequencer::Mod_VehicleCatchUpLogic; the binding object's own class name gives its signature: void AICommandSequencer::Mod_VehicleCatchUpLogic(float, float, float, float)."
+    },
+    "pc:0x0053EBA0": {
+      "name": "AICommandSequencer::Mod_VehicleCollisionStun",
+      "by": "the game's own typed script binding (portal/tools/script_typed.py)",
+      "why": "The start-up code at 0x005467AD registers this function as the typed script command AICommandSequencer::Mod_VehicleCollisionStun; the binding object's own class name gives its signature: void AICommandSequencer::Mod_VehicleCollisionStun(float, float)."
+    },
+    "pc:0x0053EC80": {
+      "name": "AICommandSequencer::Mod_VehicleContinueAtEndOfPath",
+      "by": "the game's own typed script binding (portal/tools/script_typed.py)",
+      "why": "The start-up code at 0x005467EB registers this function as the typed script command AICommandSequencer::Mod_VehicleContinueAtEndOfPath; the binding object's own class name gives its signature: void AICommandSequencer::Mod_VehicleContinueAtEndOfPath(bool)."
+    },
+    "pc:0x0053ED50": {
+      "name": "AICommandSequencer::Mod_VehicleMaxSpeedKMH",
+      "by": "the game's own typed script binding (portal/tools/script_typed.py)",
+      "why": "The start-up code at 0x00546829 registers this function as the typed script command AICommandSequencer::Mod_VehicleMaxSpeedKMH; the binding object's own class name gives its signature: void AICommandSequencer::Mod_VehicleMaxSpeedKMH(float)."
+    },
+    "pc:0x0053EE20": {
+      "name": "AICommandSequencer::Mod_VehicleNumLaps",
+      "by": "the game's own typed script binding (portal/tools/script_typed.py)",
+      "why": "The start-up code at 0x00546867 registers this function as the typed script command AICommandSequencer::Mod_VehicleNumLaps; the binding object's own class name gives its signature: void AICommandSequencer::Mod_VehicleNumLaps(int)."
+    },
+    "pc:0x0053EEF0": {
+      "name": "AICommandSequencer::Mod_VehiclePathSetInitialWaypoint",
+      "by": "the game's own typed script binding (portal/tools/script_typed.py)",
+      "why": "The start-up code at 0x005468A5 registers this function as the typed script command AICommandSequencer::Mod_VehiclePathSetInitialWaypoint; the binding object's own class name gives its signature: void AICommandSequencer::Mod_VehiclePathSetInitialWaypoint(int)."
+    },
+    "pc:0x0053EFC0": {
+      "name": "AICommandSequencer::Mod_VehicleStateChase",
+      "by": "the game's own typed script binding (portal/tools/script_typed.py)",
+      "why": "The start-up code at 0x0054695F registers this function as the typed script command AICommandSequencer::Mod_VehicleStateChase; the binding object's own class name gives its signature: void AICommandSequencer::Mod_VehicleStateChase()."
+    },
+    "pc:0x0053F090": {
+      "name": "AICommandSequencer::Mod_VehicleShootingAggression",
+      "by": "the game's own typed script binding (portal/tools/script_typed.py)",
+      "why": "The start-up code at 0x005468E3 registers this function as the typed script command AICommandSequencer::Mod_VehicleShootingAggression; the binding object's own class name gives its signature: void AICommandSequencer::Mod_VehicleShootingAggression(float, float)."
+    },
+    "pc:0x0053F170": {
+      "name": "AICommandSequencer::Mod_VehicleStateFlee",
+      "by": "the game's own typed script binding (portal/tools/script_typed.py)",
+      "why": "The start-up code at 0x00546921 registers this function as the typed script command AICommandSequencer::Mod_VehicleStateFlee; the binding object's own class name gives its signature: void AICommandSequencer::Mod_VehicleStateFlee()."
+    },
+    "pc:0x0053F240": {
+      "name": "AICommandSequencer::Wait_And",
+      "by": "the game's own typed script binding (portal/tools/script_typed.py)",
+      "why": "The start-up code at 0x005469DB registers this function as the typed script command AICommandSequencer::Wait_And; the binding object's own class name gives its signature: void AICommandSequencer::Wait_And()."
+    },
+    "pc:0x0053F310": {
+      "name": "AICommandSequencer::Wait_AnimationPriority",
+      "by": "the game's own typed script binding (portal/tools/script_typed.py)",
+      "why": "The start-up code at 0x00546A19 registers this function as the typed script command AICommandSequencer::Wait_AnimationPriority; the binding object's own class name gives its signature: void AICommandSequencer::Wait_AnimationPriority(unsigned int, unsigned int)."
+    },
+    "pc:0x0053F3F0": {
+      "name": "AICommandSequencer::Wait_Completion",
+      "by": "the game's own typed script binding (portal/tools/script_typed.py)",
+      "why": "The start-up code at 0x00546A95 registers this function as the typed script command AICommandSequencer::Wait_Completion; the binding object's own class name gives its signature: void AICommandSequencer::Wait_Completion(unsigned int)."
+    },
+    "pc:0x0053F4C0": {
+      "name": "AICommandSequencer::Wait_DistanceFromPosition",
+      "by": "the game's own typed script binding (portal/tools/script_typed.py)",
+      "why": "The start-up code at 0x00546B11 registers this function as the typed script command AICommandSequencer::Wait_DistanceFromPosition; the binding object's own class name gives its signature: void AICommandSequencer::Wait_DistanceFromPosition(unsigned int, math::Vector, float, bool)."
+    },
+    "pc:0x0053F5A0": {
+      "name": "AICommandSequencer::Wait_HearGunshot",
+      "by": "the game's own typed script binding (portal/tools/script_typed.py)",
+      "why": "The start-up code at 0x00546B8D registers this function as the typed script command AICommandSequencer::Wait_HearGunshot; the binding object's own class name gives its signature: void AICommandSequencer::Wait_HearGunshot(unsigned int)."
+    },
+    "pc:0x0053F670": {
+      "name": "AICommandSequencer::Wait_Indefinite",
+      "by": "the game's own typed script binding (portal/tools/script_typed.py)",
+      "why": "The start-up code at 0x00546BCB registers this function as the typed script command AICommandSequencer::Wait_Indefinite; the binding object's own class name gives its signature: void AICommandSequencer::Wait_Indefinite()."
+    },
+    "pc:0x0053F740": {
+      "name": "AICommandSequencer::Wait_Not",
+      "by": "the game's own typed script binding (portal/tools/script_typed.py)",
+      "why": "The start-up code at 0x00546C09 registers this function as the typed script command AICommandSequencer::Wait_Not; the binding object's own class name gives its signature: void AICommandSequencer::Wait_Not()."
+    },
+    "pc:0x0053F810": {
+      "name": "AICommandSequencer::Wait_Time",
+      "by": "the game's own typed script binding (portal/tools/script_typed.py)",
+      "why": "The start-up code at 0x00546E11 registers this function as the typed script command AICommandSequencer::Wait_Time; the binding object's own class name gives its signature: void AICommandSequencer::Wait_Time(unsigned int, float)."
+    },
+    "pc:0x0053F8F0": {
+      "name": "AICommandSequencer::Wait_WantToAttack",
+      "by": "the game's own typed script binding (portal/tools/script_typed.py)",
+      "why": "The start-up code at 0x00546E4F registers this function as the typed script command AICommandSequencer::Wait_WantToAttack; the binding object's own class name gives its signature: void AICommandSequencer::Wait_WantToAttack(unsigned int)."
+    },
+    "pc:0x00540130": {
+      "name": "AICommandSequencer::Cmd_Engage",
+      "by": "the game's own typed script binding (portal/tools/script_typed.py)",
+      "why": "The start-up code at 0x00545CB3 registers this function as the typed script command AICommandSequencer::Cmd_Engage; the binding object's own class name gives its signature: void AICommandSequencer::Cmd_Engage(const char*)."
+    },
+    "pc:0x00540210": {
+      "name": "AICommandSequencer::Cmd_EnterVehicle",
+      "by": "the game's own typed script binding (portal/tools/script_typed.py)",
+      "why": "The start-up code at 0x00545CF1 registers this function as the typed script command AICommandSequencer::Cmd_EnterVehicle; the binding object's own class name gives its signature: void AICommandSequencer::Cmd_EnterVehicle(const char*, int)."
+    },
+    "pc:0x005402F0": {
+      "name": "AICommandSequencer::Cmd_FleeFromObject",
+      "by": "the game's own typed script binding (portal/tools/script_typed.py)",
+      "why": "The start-up code at 0x00545DD8 registers this function as the typed script command AICommandSequencer::Cmd_FleeFromObject; the binding object's own class name gives its signature: void AICommandSequencer::Cmd_FleeFromObject(const char*, float, float)."
+    },
+    "pc:0x005403E0": {
+      "name": "AICommandSequencer::Cmd_FollowActor",
+      "by": "the game's own typed script binding (portal/tools/script_typed.py)",
+      "why": "The start-up code at 0x00545E16 registers this function as the typed script command AICommandSequencer::Cmd_FollowActor; the binding object's own class name gives its signature: void AICommandSequencer::Cmd_FollowActor(const char*, float, float)."
+    },
+    "pc:0x005404D0": {
+      "name": "AICommandSequencer::Cmd_FollowPath",
+      "by": "the game's own typed script binding (portal/tools/script_typed.py)",
+      "why": "The start-up code at 0x00545E54 registers this function as the typed script command AICommandSequencer::Cmd_FollowPath; the binding object's own class name gives its signature: void AICommandSequencer::Cmd_FollowPath(const char*, float, bool, bool, bool, bool, bool)."
+    },
+    "pc:0x005405D0": {
+      "name": "AICommandSequencer::Cmd_MoveToObject",
+      "by": "the game's own typed script binding (portal/tools/script_typed.py)",
+      "why": "The start-up code at 0x00545F81 registers this function as the typed script command AICommandSequencer::Cmd_MoveToObject; the binding object's own class name gives its signature: void AICommandSequencer::Cmd_MoveToObject(const char*, float, float, bool)."
+    },
+    "pc:0x005406C0": {
+      "name": "AICommandSequencer::Mod_DestroyObject",
+      "by": "the game's own typed script binding (portal/tools/script_typed.py)",
+      "why": "The start-up code at 0x0054622B registers this function as the typed script command AICommandSequencer::Mod_DestroyObject; the binding object's own class name gives its signature: void AICommandSequencer::Mod_DestroyObject(const char*, float, bool)."
+    },
+    "pc:0x005407E0": {
+      "name": "AICommandSequencer::Mod_FaceObject",
+      "by": "the game's own typed script binding (portal/tools/script_typed.py)",
+      "why": "The start-up code at 0x0054634D registers this function as the typed script command AICommandSequencer::Mod_FaceObject; the binding object's own class name gives its signature: void AICommandSequencer::Mod_FaceObject(const char*)."
+    },
+    "pc:0x00540900": {
+      "name": "AICommandSequencer::Mod_MaintainDistanceFromObject",
+      "by": "the game's own typed script binding (portal/tools/script_typed.py)",
+      "why": "The start-up code at 0x005464EB registers this function as the typed script command AICommandSequencer::Mod_MaintainDistanceFromObject; the binding object's own class name gives its signature: void AICommandSequencer::Mod_MaintainDistanceFromObject(const char*, float, float)."
+    },
+    "pc:0x00540A20": {
+      "name": "AICommandSequencer::Mod_UseCoverObject",
+      "by": "the game's own typed script binding (portal/tools/script_typed.py)",
+      "why": "The start-up code at 0x005466F3 registers this function as the typed script command AICommandSequencer::Mod_UseCoverObject; the binding object's own class name gives its signature: void AICommandSequencer::Mod_UseCoverObject(const char*)."
+    },
+    "pc:0x00540B40": {
+      "name": "AICommandSequencer::Wait_AimingAtMe",
+      "by": "the game's own typed script binding (portal/tools/script_typed.py)",
+      "why": "The start-up code at 0x0054699D registers this function as the typed script command AICommandSequencer::Wait_AimingAtMe; the binding object's own class name gives its signature: void AICommandSequencer::Wait_AimingAtMe(unsigned int, const char*)."
+    },
+    "pc:0x00540D60": {
+      "name": "AICommandSequencer::Wait_DistanceFromObject",
+      "by": "the game's own typed script binding (portal/tools/script_typed.py)",
+      "why": "The start-up code at 0x00546AD3 registers this function as the typed script command AICommandSequencer::Wait_DistanceFromObject; the binding object's own class name gives its signature: void AICommandSequencer::Wait_DistanceFromObject(unsigned int, const char*, float, bool)."
+    },
+    "pc:0x00540E80": {
+      "name": "AICommandSequencer::Wait_FacingObject",
+      "by": "the game's own typed script binding (portal/tools/script_typed.py)",
+      "why": "The start-up code at 0x00546B4F registers this function as the typed script command AICommandSequencer::Wait_FacingObject; the binding object's own class name gives its signature: void AICommandSequencer::Wait_FacingObject(unsigned int, const char*, float)."
+    },
+    "pc:0x00540FA0": {
+      "name": "AICommandSequencer::Wait_InVehicle",
+      "by": "the game's own typed script binding (portal/tools/script_typed.py)",
+      "why": "The start-up code at 0x00546C47 registers this function as the typed script command AICommandSequencer::Wait_InVehicle; the binding object's own class name gives its signature: void AICommandSequencer::Wait_InVehicle(unsigned int, unsigned int, const char*)."
+    },
+    "pc:0x005410C0": {
+      "name": "AICommandSequencer::Wait_NumAttackers",
+      "by": "the game's own typed script binding (portal/tools/script_typed.py)",
+      "why": "The start-up code at 0x00546CA0 registers this function as the typed script command AICommandSequencer::Wait_NumAttackers; the binding object's own class name gives its signature: void AICommandSequencer::Wait_NumAttackers(unsigned int, const char*, int, bool)."
+    },
+    "pc:0x005411E0": {
+      "name": "AICommandSequencer::Wait_ScriptField",
+      "by": "the game's own typed script binding (portal/tools/script_typed.py)",
+      "why": "The start-up code at 0x00546CDE registers this function as the typed script command AICommandSequencer::Wait_ScriptField; the binding object's own class name gives its signature: void AICommandSequencer::Wait_ScriptField(unsigned int, const char*, const char*)."
+    },
+    "pc:0x00541B70": {
+      "name": "AICommandSequencer::Abort",
+      "by": "the game's own typed script binding (portal/tools/script_typed.py)",
+      "why": "The start-up code at 0x00545BF9 registers this function as the typed script command AICommandSequencer::Abort; the binding object's own class name gives its signature: void AICommandSequencer::Abort()."
+    },
+    "pc:0x00541C30": {
+      "name": "AICommandSequencer::Begin",
+      "by": "the game's own typed script binding (portal/tools/script_typed.py)",
+      "why": "The start-up code at 0x00545B3F registers this function as the typed script command AICommandSequencer::Begin; the binding object's own class name gives its signature: unsigned int AICommandSequencer::Begin(const char*)."
+    },
+    "pc:0x00558E30": {
+      "name": "VehicleAITask::Retire",
+      "by": "the game's own typed script binding (portal/tools/script_typed.py)",
+      "why": "The start-up code at 0x00558F3E registers this function as the typed script command VehicleAITask::Retire; the binding object's own class name gives its signature: void VehicleAITask::Retire()."
+    },
+    "pc:0x00569320": {
+      "name": "NISCamera::Clear",
+      "by": "the game's own script command table: the handler only passes the call on (portal/tools/script_typed.py)",
+      "why": "The handler of the script command NISCamera::Clear (0x0056B2C0) is only `mov ecx,[esp+4]; jmp` to this function: the class's own function of that name."
+    },
+    "pc:0x005694C0": {
+      "name": "NISCamera::Extend",
+      "by": "the game's own script command table: the handler only passes the call on (portal/tools/script_typed.py)",
+      "why": "The handler of the script command NISCamera::Extend (0x0056B2D0) is only `mov ecx,[esp+4]; jmp` to this function: the class's own function of that name."
+    },
+    "pc:0x0056A010": {
+      "name": "NISCamera::Start",
+      "by": "the game's own script command table: the handler only passes the call on (portal/tools/script_typed.py)",
+      "why": "The handler of the script command NISCamera::Start (0x0056B660) is only `mov ecx,[esp+4]; jmp` to this function: the class's own function of that name."
+    },
+    "pc:0x00571EF0": {
+      "name": "CharacterObject::OnDyingFinished",
+      "by": "the game's own script command table: the handler only passes the call on (portal/tools/script_typed.py)",
+      "why": "The handler of the script command CharacterObject::OnDyingFinished (0x00587600) is only `mov ecx,[esp+4]; jmp` to this function: the class's own function of that name."
+    },
+    "pc:0x00572290": {
+      "name": "CharacterObject::GetAnimationRequestID",
+      "by": "the game's own script command table: the handler only passes the call on (portal/tools/script_typed.py)",
+      "why": "The handler of the script command CharacterObject::GetAnimationRequestID (0x005874C0) is only `mov ecx,[esp+4]; jmp` to this function: the class's own function of that name."
+    },
+    "pc:0x00572650": {
+      "name": "CharacterObject::RequestCellPhoneEnd",
+      "by": "the game's own script command table: the handler only passes the call on (portal/tools/script_typed.py)",
+      "why": "The handler of the script command CharacterObject::RequestCellPhoneEnd (0x00587830) is only `mov ecx,[esp+4]; jmp` to this function: the class's own function of that name."
+    },
+    "pc:0x00572810": {
+      "name": "CharacterObject::IsDoingLoopedConversationAnim",
+      "by": "the game's own typed script binding (portal/tools/script_typed.py)",
+      "why": "The start-up code at 0x005891F1 registers this function as the typed script command CharacterObject::IsDoingLoopedConversationAnim; the binding object's own class name gives its signature: void CharacterObject::IsDoingLoopedConversationAnim(bool)."
+    },
+    "pc:0x005731D0": {
+      "name": "CharacterObject::SetIsGroundCollisionEnabled",
+      "by": "the game's own typed script binding (portal/tools/script_typed.py)",
+      "why": "The start-up code at 0x00588F72 registers this function as the typed script command CharacterObject::SetIsGroundCollisionEnabled; the binding object's own class name gives its signature: void CharacterObject::SetIsGroundCollisionEnabled(bool)."
+    },
+    "pc:0x005741B0": {
+      "name": "CharacterObject::GetAICommandSequencer",
+      "by": "the game's own typed script binding (portal/tools/script_typed.py)",
+      "why": "The start-up code at 0x00589327 registers this function as the typed script command CharacterObject::GetAICommandSequencer; the binding object's own class name gives its signature: ScriptObject* CharacterObject::GetAICommandSequencer()."
+    },
+    "pc:0x00575260": {
+      "name": "CharacterObject::HealthChanged",
+      "by": "the game's own script command table: the handler only passes the call on (portal/tools/script_typed.py)",
+      "why": "The handler of the script command CharacterObject::HealthChanged (0x00587780) is only `mov ecx,[esp+4]; jmp` to this function: the class's own function of that name."
+    },
+    "pc:0x00575470": {
+      "name": "CharacterObject::SetIsMeleeAttacking",
+      "by": "the game's own typed script binding (portal/tools/script_typed.py)",
+      "why": "The start-up code at 0x00588FB0 registers this function as the typed script command CharacterObject::SetIsMeleeAttacking; the binding object's own class name gives its signature: void CharacterObject::SetIsMeleeAttacking(bool, CharacterObject::EMeleeAttackType, int, bool, const char*)."
+    },
+    "pc:0x00575770": {
+      "name": "CharacterObject::SetRequestedFightNode",
+      "by": "the game's own typed script binding (portal/tools/script_typed.py)",
+      "why": "The start-up code at 0x005892E9 registers this function as the typed script command CharacterObject::SetRequestedFightNode; the binding object's own class name gives its signature: void CharacterObject::SetRequestedFightNode(const char*, const char*, float)."
+    },
+    "pc:0x00577E10": {
+      "name": "CharacterObject::SyncInventoryToAllWeapons",
+      "by": "the game's own script command table: the handler only passes the call on (portal/tools/script_typed.py)",
+      "why": "The handler of the script command CharacterObject::SyncInventoryToAllWeapons (0x00587AF0) is only `mov ecx,[esp+4]; jmp` to this function: the class's own function of that name."
+    },
+    "pc:0x0057BD50": {
+      "name": "CharacterObject::Reset",
+      "by": "the game's own typed script binding (portal/tools/script_typed.py)",
+      "why": "The start-up code at 0x00588FEE registers this function as the typed script command CharacterObject::Reset; the binding object's own class name gives its signature: void CharacterObject::Reset()."
+    },
+    "pc:0x00587160": {
+      "name": "CharacterObject::IsFemale",
+      "by": "the game's own typed script binding (portal/tools/script_typed.py)",
+      "why": "The start-up code at 0x00588B30 registers this function as the typed script command CharacterObject::IsFemale; the binding object's own class name gives its signature: bool CharacterObject::IsFemale()."
+    },
+    "pc:0x005895B0": {
+      "name": "DWHenchman::SetFollowTonyDistance",
+      "by": "the game's own typed script binding (portal/tools/script_typed.py)",
+      "why": "The start-up code at 0x0058A0C6 registers this function as the typed script command DWHenchman::SetFollowTonyDistance; the binding object's own class name gives its signature: void DWHenchman::SetFollowTonyDistance(float)."
+    },
+    "pc:0x0059BB50": {
+      "name": "FireObject::SetSourceObject",
+      "by": "the game's own typed script binding (portal/tools/script_typed.py)",
+      "why": "The start-up code at 0x0059C76C registers this function as the typed script command FireObject::SetSourceObject; the binding object's own class name gives its signature: void FireObject::SetSourceObject(ScriptObject*)."
+    },
+    "pc:0x0059BB90": {
+      "name": "TerminateFireObjectPool",
+      "by": "the game's own typed script binding (portal/tools/script_typed.py)",
+      "why": "The start-up code at 0x0059C855 registers this function as the typed script command TerminateFireObjectPool; the binding object's own class name gives its signature: void TerminateFireObjectPool()."
+    },
+    "pc:0x0059BF50": {
+      "name": "InitializeFireObjectPool",
+      "by": "the game's own typed script binding (portal/tools/script_typed.py)",
+      "why": "The start-up code at 0x0059C81C registers this function as the typed script command InitializeFireObjectPool; the binding object's own class name gives its signature: void InitializeFireObjectPool()."
+    },
+    "pc:0x005A5020": {
+      "name": "LaunderCashHUD::Confirm",
+      "by": "the game's own script command table: the handler only passes the call on (portal/tools/script_typed.py)",
+      "why": "The handler of the script command LaunderCashHUD::Confirm (0x005C0020) is only `mov ecx,[esp+4]; jmp` to this function: the class's own function of that name."
+    },
+    "pc:0x005A9150": {
+      "name": "MapHUD2::ActivationAllowed",
+      "by": "the game's own script command table: the handler only passes the call on (portal/tools/script_typed.py)",
+      "why": "The handler of the script command MapHUD2::ActivationAllowed (0x005D3660) is only `mov ecx,[esp+4]; jmp` to this function: the class's own function of that name."
+    },
+    "pc:0x005B0790": {
+      "name": "MissionHUD::FadeIn",
+      "by": "the game's own script command table: the handler only passes the call on (portal/tools/script_typed.py)",
+      "why": "The handler of the script command MissionHUD::FadeIn (0x005C0820) is only `mov ecx,[esp+4]; jmp` to this function: the class's own function of that name."
+    },
+    "pc:0x005C1EE0": {
+      "name": "TeleportHUD::InTransition",
+      "by": "the game's own script command table: the handler only passes the call on (portal/tools/script_typed.py)",
+      "why": "The handler of the script command TeleportHUD::InTransition (0x005C0C80) is only `mov ecx,[esp+4]; jmp` to this function: the class's own function of that name."
+    },
+    "pc:0x005D0690": {
+      "name": "InvSelectionHUD::IncrementSelection",
+      "by": "the game's own script command table: the handler only passes the call on (portal/tools/script_typed.py)",
+      "why": "The handler of the script command InvSelectionHUD::IncrementSelection (0x005D3430) is only `mov ecx,[esp+4]; jmp` to this function: the class's own function of that name."
+    },
+    "pc:0x005D06C0": {
+      "name": "InvSelectionHUD::DecrementSelection",
+      "by": "the game's own script command table: the handler only passes the call on (portal/tools/script_typed.py)",
+      "why": "The handler of the script command InvSelectionHUD::DecrementSelection (0x005D3440) is only `mov ecx,[esp+4]; jmp` to this function: the class's own function of that name."
+    },
+    "pc:0x005DCA20": {
+      "name": "LoadPackage::ReloadPackage",
+      "by": "the game's own script command table: the handler only passes the call on (portal/tools/script_typed.py)",
+      "why": "The handler of the script command LoadPackage::ReloadPackage (0x005DE230) is only `mov ecx,[esp+4]; jmp` to this function: the class's own function of that name."
+    },
+    "pc:0x005DFA10": {
+      "name": "MissionGroup::GetDescription",
+      "by": "the game's own typed script binding (portal/tools/script_typed.py)",
+      "why": "The start-up code at 0x005DFD6A registers this function as the typed script command MissionGroup::GetDescription; the binding object's own class name gives its signature: char* MissionGroup::GetDescription()."
+    },
+    "pc:0x005DFF50": {
+      "name": "EnvironmentObject::PushEnvStates",
+      "by": "the game's own typed script binding (portal/tools/script_typed.py)",
+      "why": "The start-up code at 0x005E10D0 registers this function as the typed script command EnvironmentObject::PushEnvStates; the binding object's own class name gives its signature: void EnvironmentObject::PushEnvStates()."
+    },
+    "pc:0x005DFF60": {
+      "name": "EnvironmentObject::PopEnvStates",
+      "by": "the game's own typed script binding (portal/tools/script_typed.py)",
+      "why": "The start-up code at 0x005E110E registers this function as the typed script command EnvironmentObject::PopEnvStates; the binding object's own class name gives its signature: void EnvironmentObject::PopEnvStates()."
+    },
+    "pc:0x005E7F80": {
+      "name": "EffectsObject::ClearAll",
+      "by": "the game's own script command table: the handler only passes the call on (portal/tools/script_typed.py)",
+      "why": "The handler of the script command EffectsObject::ClearAll (0x005EB330) is only `mov ecx,[esp+4]; jmp` to this function: the class's own function of that name."
+    },
+    "pc:0x005EAD20": {
+      "name": "ParticleEffectObject::Start",
+      "by": "the game's own script command table: the handler only passes the call on (portal/tools/script_typed.py)",
+      "why": "The handler of the script command ParticleEffectObject::Start (0x005EB7B0) is only `mov ecx,[esp+4]; jmp` to this function: the class's own function of that name."
+    },
+    "pc:0x005EE6A0": {
+      "name": "SoundNotifyCombatTaunt",
+      "by": "the game's own typed script binding (portal/tools/script_typed.py)",
+      "why": "The start-up code at 0x005EFBA7 registers this function as the typed script command SoundNotifyCombatTaunt; the binding object's own class name gives its signature: void SoundNotifyCombatTaunt(ScriptObject*)."
+    },
+    "pc:0x005EF7B0": {
+      "name": "LocatableSoundObject::SetLayerName",
+      "by": "the game's own typed script binding (portal/tools/script_typed.py)",
+      "why": "The start-up code at 0x005EFD14 registers this function as the typed script command LocatableSoundObject::SetLayerName; the binding object's own class name gives its signature: void LocatableSoundObject::SetLayerName(const char*)."
+    },
+    "pc:0x005EFEC0": {
+      "name": "SoundFindCurrentLocation",
+      "by": "the game's own typed script binding (portal/tools/script_typed.py)",
+      "why": "The start-up code at 0x005EFF97 registers this function as the typed script command SoundFindCurrentLocation; the binding object's own class name gives its signature: int SoundFindCurrentLocation()."
+    },
+    "pc:0x005F0270": {
+      "name": "SoundPoiTemplate::DecrementDialogueCount",
+      "by": "the game's own typed script binding (portal/tools/script_typed.py)",
+      "why": "The start-up code at 0x005F0367 registers this function as the typed script command SoundPoiTemplate::DecrementDialogueCount; the binding object's own class name gives its signature: void SoundPoiTemplate::DecrementDialogueCount(bool)."
+    },
+    "pc:0x005F16F0": {
+      "name": "TapePlayer::Play",
+      "by": "the game's own script command table: the handler only passes the call on (portal/tools/script_typed.py)",
+      "why": "The handler of the script command TapePlayer::Play (0x005F0700) is only `mov ecx,[esp+4]; jmp` to this function: the class's own function of that name."
+    },
+    "pc:0x005F1740": {
+      "name": "TapePlayer::Pause",
+      "by": "the game's own script command table: the handler only passes the call on (portal/tools/script_typed.py)",
+      "why": "The handler of the script command TapePlayer::Pause (0x005F0710) is only `mov ecx,[esp+4]; jmp` to this function: the class's own function of that name."
+    },
+    "pc:0x005F7C80": {
+      "name": "DealerSpawnObject::DontSpawnHere",
+      "by": "the game's own typed script binding (portal/tools/script_typed.py)",
+      "why": "The start-up code at 0x006022A1 registers this function as the typed script command DealerSpawnObject::DontSpawnHere; the binding object's own class name gives its signature: void DealerSpawnObject::DontSpawnHere(math::Vector)."
+    },
+    "pc:0x005F8F30": {
+      "name": "GangNestSpawnObject::SetCheckForCulledGangMembers",
+      "by": "the game's own typed script binding (portal/tools/script_typed.py)",
+      "why": "The start-up code at 0x00601F56 registers this function as the typed script command GangNestSpawnObject::SetCheckForCulledGangMembers; the binding object's own class name gives its signature: void GangNestSpawnObject::SetCheckForCulledGangMembers(bool)."
+    },
+    "pc:0x005F9210": {
+      "name": "GangNestSpawnObject::GetLeftToKillCount",
+      "by": "the game's own typed script binding (portal/tools/script_typed.py)",
+      "why": "The start-up code at 0x00601E5E registers this function as the typed script command GangNestSpawnObject::GetLeftToKillCount; the binding object's own class name gives its signature: int GangNestSpawnObject::GetLeftToKillCount()."
+    },
+    "pc:0x005FDA50": {
+      "name": "PropSpawnObject::SetEnabled",
+      "by": "the game's own typed script binding (portal/tools/script_typed.py)",
+      "why": "The start-up code at 0x005FF0E6 registers this function as the typed script command PropSpawnObject::SetEnabled; the binding object's own class name gives its signature: void PropSpawnObject::SetEnabled(bool)."
+    },
+    "pc:0x00604C40": {
+      "name": "TriggeredSpawnObject::SetVehicleSpawnsWithNoSpawnUsage",
+      "by": "the game's own typed script binding (portal/tools/script_typed.py)",
+      "why": "The start-up code at 0x00601FE5 registers this function as the typed script command TriggeredSpawnObject::SetVehicleSpawnsWithNoSpawnUsage; the binding object's own class name gives its signature: void TriggeredSpawnObject::SetVehicleSpawnsWithNoSpawnUsage(bool)."
+    },
+    "pc:0x00606260": {
+      "name": "GameObjectMover::MoveTo",
+      "by": "the game's own typed script binding (portal/tools/script_typed.py)",
+      "why": "The start-up code at 0x0060853C registers this function as the typed script command GameObjectMover::MoveTo; the binding object's own class name gives its signature: void GameObjectMover::MoveTo(math::Vector)."
+    },
+    "pc:0x00606720": {
+      "name": "GameObjectMover::FollowPath",
+      "by": "the game's own typed script binding (portal/tools/script_typed.py)",
+      "why": "The start-up code at 0x006085B8 registers this function as the typed script command GameObjectMover::FollowPath; the binding object's own class name gives its signature: void GameObjectMover::FollowPath(const char*, bool, bool)."
+    },
+    "pc:0x006069F0": {
+      "name": "GameObjectMover::AttachObject",
+      "by": "the game's own typed script binding (portal/tools/script_typed.py)",
+      "why": "The start-up code at 0x00608634 registers this function as the typed script command GameObjectMover::AttachObject; the binding object's own class name gives its signature: void GameObjectMover::AttachObject(ScriptObject*, math::Vector, math::Vector)."
+    },
+    "pc:0x00609960": {
+      "name": "StatePropObject::CarriedObjectIsSafeToDrop",
+      "by": "the game's own script command table: the handler only passes the call on (portal/tools/script_typed.py)",
+      "why": "The handler of the script command StatePropObject::CarriedObjectIsSafeToDrop (0x006089C0) is only `mov ecx,[esp+4]; jmp` to this function: the class's own function of that name."
+    },
+    "pc:0x0060A9A0": {
+      "name": "StatePropObject::ResetHealth",
+      "by": "the game's own script command table: the handler only passes the call on (portal/tools/script_typed.py)",
+      "why": "The handler of the script command StatePropObject::ResetHealth (0x006088A0) is only `mov ecx,[esp+4]; jmp` to this function: the class's own function of that name."
+    },
+    "pc:0x0060DEB0": {
+      "name": "WeaponStateProp::GetClipAmmoCount",
+      "by": "the game's own script command table: the handler only passes the call on (portal/tools/script_typed.py)",
+      "why": "The handler of the script command WeaponStateProp::GetClipAmmoCount (0x00609480) is only `mov ecx,[esp+4]; jmp` to this function: the class's own function of that name."
+    },
+    "pc:0x0062A9D0": {
+      "name": "VehicleInterpolatedFeedbackProperties::DoVibration",
+      "by": "the game's own typed script binding (portal/tools/script_typed.py)",
+      "why": "The start-up code at 0x00622A15 registers this function as the typed script command VehicleInterpolatedFeedbackProperties::DoVibration; the binding object's own class name gives its signature: void VehicleInterpolatedFeedbackProperties::DoVibration(float)."
+    },
+    "pc:0x00631C80": {
+      "name": "TriggerVolumeObject::IsTriggerEnabled",
+      "by": "the game's own typed script binding (portal/tools/script_typed.py)",
+      "why": "The start-up code at 0x00631B50 registers this function as the typed script command TriggerVolumeObject::IsTriggerEnabled; the binding object's own class name gives its signature: bool TriggerVolumeObject::IsTriggerEnabled()."
+    },
+    "pc:0x006351D0": {
+      "name": "VehicleObject::HasDrugs",
+      "by": "the game's own typed script binding (portal/tools/script_typed.py)",
+      "why": "The start-up code at 0x00635FCF registers this function as the typed script command VehicleObject::HasDrugs; the binding object's own class name gives its signature: bool VehicleObject::HasDrugs()."
+    },
+    "pc:0x006369D0": {
+      "name": "VehicleObject::SetForceHeadlight",
+      "by": "the game's own typed script binding (portal/tools/script_typed.py)",
+      "why": "The start-up code at 0x0063604B registers this function as the typed script command VehicleObject::SetForceHeadlight; the binding object's own class name gives its signature: void VehicleObject::SetForceHeadlight(bool)."
+    },
+    "pc:0x00636A00": {
+      "name": "VehicleObject::SetDisableHeadlight",
+      "by": "the game's own typed script binding (portal/tools/script_typed.py)",
+      "why": "The start-up code at 0x00636089 registers this function as the typed script command VehicleObject::SetDisableHeadlight; the binding object's own class name gives its signature: void VehicleObject::SetDisableHeadlight(bool)."
+    },
+    "pc:0x00637F90": {
+      "name": "VehicleObject::ResetMotion",
+      "by": "the game's own typed script binding (portal/tools/script_typed.py)",
+      "why": "The start-up code at 0x006360C7 registers this function as the typed script command VehicleObject::ResetMotion; the binding object's own class name gives its signature: void VehicleObject::ResetMotion()."
+    },
+    "pc:0x006385C0": {
+      "name": "VehicleObject::SetDoorOpen",
+      "by": "the game's own typed script binding (portal/tools/script_typed.py)",
+      "why": "The start-up code at 0x00635E99 registers this function as the typed script command VehicleObject::SetDoorOpen; the binding object's own class name gives its signature: void VehicleObject::SetDoorOpen(int)."
+    },
+    "pc:0x00638630": {
+      "name": "VehicleObject::SpawnPropFromDoor",
+      "by": "the game's own typed script binding (portal/tools/script_typed.py)",
+      "why": "The start-up code at 0x00635F15 registers this function as the typed script command VehicleObject::SpawnPropFromDoor; the binding object's own class name gives its signature: ScriptObject* VehicleObject::SpawnPropFromDoor(int, const char*, const char*, float)."
+    },
+    "pc:0x00638790": {
+      "name": "VehicleObject::SpawnPropAtOffset",
+      "by": "the game's own typed script binding (portal/tools/script_typed.py)",
+      "why": "The start-up code at 0x00635F53 registers this function as the typed script command VehicleObject::SpawnPropAtOffset; the binding object's own class name gives its signature: ScriptObject* VehicleObject::SpawnPropAtOffset(math::Vector, const char*, const char*, float, float)."
+    },
+    "pc:0x0063CF70": {
+      "name": "AddressManager::ResetUnique",
+      "by": "the game's own typed script binding (portal/tools/script_typed.py)",
+      "why": "The start-up code at 0x00641E17 registers this function as the typed script command AddressManager::ResetUnique; the binding object's own class name gives its signature: void AddressManager::ResetUnique()."
+    },
+    "pc:0x0063CF90": {
+      "name": "AddressManager::SetMinimumDistance",
+      "by": "the game's own typed script binding (portal/tools/script_typed.py)",
+      "why": "The start-up code at 0x00641ED1 registers this function as the typed script command AddressManager::SetMinimumDistance; the binding object's own class name gives its signature: void AddressManager::SetMinimumDistance(float)."
+    },
+    "pc:0x0063CFA0": {
+      "name": "AddressManager::SetMaximumDistance",
+      "by": "the game's own typed script binding (portal/tools/script_typed.py)",
+      "why": "The start-up code at 0x00641E93 registers this function as the typed script command AddressManager::SetMaximumDistance; the binding object's own class name gives its signature: void AddressManager::SetMaximumDistance(float)."
+    },
+    "pc:0x0068D5E0": {
+      "name": "GangNestSpawnObject::GetTotalToSpawnCount",
+      "by": "the game's own typed script binding (portal/tools/script_typed.py)",
+      "why": "The start-up code at 0x00601E9C registers this function as the typed script command GangNestSpawnObject::GetTotalToSpawnCount; the binding object's own class name gives its signature: int GangNestSpawnObject::GetTotalToSpawnCount()."
+    },
+    "proto:0x0019DA60": {
+      "name": "SoundNotifyCombatTaunt",
+      "by": "the game's own typed script binding (portal/tools/script_typed.py)",
+      "why": "The start-up code at 0x0019ED28 registers this function as the typed script command SoundNotifyCombatTaunt; the binding object's own class name gives its signature: void SoundNotifyCombatTaunt(ScriptObject*)."
+    },
+    "xb:0x001D5790": {
+      "name": "SoundNotifyCombatTaunt",
+      "by": "the game's own typed script binding (portal/tools/script_typed.py)",
+      "why": "The start-up code at 0x001D6D08 registers this function as the typed script command SoundNotifyCombatTaunt; the binding object's own class name gives its signature: void SoundNotifyCombatTaunt(ScriptObject*)."
     }
   },
   "members": {
