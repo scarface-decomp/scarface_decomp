@@ -1,9 +1,7 @@
 // ============================================================================
-// SCARFACE: THE WORLD IS YOURS — Retail PC Scarface.exe v1.00.2, core/ControllerInputPointDirectInput.cpp (13 verified)
+// SCARFACE: THE WORLD IS YOURS — Retail PC Scarface.exe v1.00.2, core/ControllerInputPointDirectInput.cpp (14 verified)
 // GENERATED from reports/verified_registry.json by portal/tools/registry_outputs.py. Do not edit.
-// PROGRESS: 13 of 14 functions matched (92.86%). NOT COMPLETE YET.
-// The 1 still to do are listed in their place in Original_Binary_Order_PC_1002.cpp as "// [TODO] address name (size)"
-// lines, so you can see what is missing and where; matched ones are the C++ itself.
+// PROGRESS: COMPLETE. All 14 functions are matched.
 // Every [VERIFIED] block compiled byte-for-byte with Microsoft (R) 32-bit C/C++ Optimizing Compiler Version 13.10.3052 for 80x86.
 // Blocks marked 'excerpt' are cut from the named source file and are built from that file;
 // every other block compiles on its own. The file as a whole is not one translation unit.
@@ -581,6 +579,56 @@ ControllerInputPointDirectInput* ControllerInputPointDirectInput::vfunc_03(int a
         sub_006DC430(DAT_007F5A70, (int)this);
     }
     return this;
+}
+
+}
+
+// ============================================================================
+// [VERIFIED] core::ControllerInputPointDirectInput::vfunc_01 (0x006DDC60, 23 B)
+// By: RRutherrfordd (Founder) | Flags: /O2 /Ot /Oy /G7 /Gd /GR /EHsc /Zp4
+// ============================================================================
+// bin: pc
+// va: 0x006DDC60
+// what: Lets go of one reference to a DirectInput input point, through its reference-counted base at +4:
+// what: when the count reaches zero the object is deleted (the count is set to 1500 first, so a
+// what: reference taken and dropped during the destructor does not delete it twice).
+// tool: Claude Fable 5.2
+
+// The reference-counted base.
+class Class_006DDC60_Counted
+{
+public:
+    virtual ~Class_006DDC60_Counted();
+    void Release()
+    {
+        if (--m_Count == 0) {
+            m_Count = 1500;
+            delete this;
+        }
+    }
+    int m_Field04;
+    int m_Count;        // +0x08
+};
+
+class Class_006DDC60_First
+{
+public:
+    virtual void vfunc_00() = 0;
+    virtual void vfunc_01() = 0;
+};
+
+namespace core {
+
+class ControllerInputPointDirectInput : public Class_006DDC60_First, public Class_006DDC60_Counted
+{
+public:
+    virtual void vfunc_00();
+    virtual void vfunc_01();
+};
+
+void ControllerInputPointDirectInput::vfunc_01()
+{
+    Release();
 }
 
 }

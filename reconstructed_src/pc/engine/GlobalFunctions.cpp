@@ -1,8 +1,8 @@
 // ============================================================================
-// SCARFACE: THE WORLD IS YOURS — Retail PC Scarface.exe v1.00.2, engine/GlobalFunctions.cpp (11614 verified)
+// SCARFACE: THE WORLD IS YOURS — Retail PC Scarface.exe v1.00.2, engine/GlobalFunctions.cpp (11641 verified)
 // GENERATED from reports/verified_registry.json by portal/tools/registry_outputs.py. Do not edit.
-// PROGRESS: 11,614 of 16,930 functions matched (68.60%). NOT COMPLETE YET.
-// The 5,316 still to do are listed in their place in Original_Binary_Order_PC_1002.cpp as "// [TODO] address name (size)"
+// PROGRESS: 11,641 of 16,930 functions matched (68.76%). NOT COMPLETE YET.
+// The 5,289 still to do are listed in their place in Original_Binary_Order_PC_1002.cpp as "// [TODO] address name (size)"
 // lines, so you can see what is missing and where; matched ones are the C++ itself.
 // Every [VERIFIED] block compiled byte-for-byte with Microsoft (R) 32-bit C/C++ Optimizing Compiler Version 13.10.3052 for 80x86.
 // Blocks marked 'excerpt' are cut from the named source file and are built from that file;
@@ -27893,6 +27893,69 @@ L_2B:
 }
 
 // ============================================================================
+// [VERIFIED] sub_0042C100 (0x0042C100, 154 B)
+// By: RRutherrfordd (Founder) | Flags: /O2 /Ot /Oy /G6 /Gd /GR /EHsc /Zp4
+// ============================================================================
+// bin: pc
+// va: 0x0042C100
+// what: Picks the set of controls for what the player is in charge of: 0 for a character, 1 for a
+// what: wheeled vehicle, 2 for a boat, 3 for an airplane. Anything else leaves the set as it is.
+// tool: Claude Fable 5.2
+
+class GameSimObject
+{
+public:
+    virtual void vfunc_00();
+};
+
+class CharacterObject : public GameSimObject
+{
+public:
+    virtual void vfunc_00();
+};
+
+class WheeledVehicleObject : public GameSimObject
+{
+public:
+    virtual void vfunc_00();
+};
+
+class BoatObject : public GameSimObject
+{
+public:
+    virtual void vfunc_00();
+};
+
+class AirplaneObject : public GameSimObject
+{
+public:
+    virtual void vfunc_00();
+};
+
+// Which set of controls is in use (5 = none).
+class Class_0042C100
+{
+public:
+    void sub_0042C000(int set);
+    int m_Set;
+};
+
+extern "C" Class_0042C100 DAT_007BC51C;
+
+void __cdecl sub_0042C100(GameSimObject* object)
+{
+    if (dynamic_cast<CharacterObject*>(object)) {
+        DAT_007BC51C.sub_0042C000(0);
+    } else if (dynamic_cast<WheeledVehicleObject*>(object)) {
+        DAT_007BC51C.sub_0042C000(1);
+    } else if (dynamic_cast<BoatObject*>(object)) {
+        DAT_007BC51C.sub_0042C000(2);
+    } else if (dynamic_cast<AirplaneObject*>(object)) {
+        DAT_007BC51C.sub_0042C000(3);
+    }
+}
+
+// ============================================================================
 // [VERIFIED] sub_0042C1A0 = ActionMap::Pop (0x0042C1A0, 73 B)
 // By: dnb4ever | Flags: /O2 /Ot /Oy /G7 /Gd /GR /EHsc /Zp4
 // What it does: Unlinks this entry from its list when it is marked as linked, fixing its neighbors and clearing its links.
@@ -28066,6 +28129,283 @@ Class_0042C3A0::Class_0042C3A0(int a1, int a2)
 }
 
 // ============================================================================
+// [VERIFIED] sub_0042C420 = ActionMap::~ActionMap (0x0042C420, 217 B)
+// By: RRutherrfordd (Founder) | Flags: /O2 /Ot /Oy /G7 /Gd /GR /EHsc /Zp4
+// ============================================================================
+// verify: python portal/verify.py reports/to_submit/pc_0042C420.cpp --va 0x0042C420 --bin pc --match '??1ActionMap@@'
+// bin: pc
+// va: 0x0042C420
+// what: Destructor of ActionMap: takes the map off the stack of action maps if it is on it, deletes
+// what: every control it holds, then destroys its list of controls and its ScriptObject base.
+// tool: Claude Fable 5.2
+
+extern "C" void __cdecl OperatorDelete(void* memory);
+extern "C" void __cdecl sub_0042DB20();
+
+inline void operator delete(void* memory)
+{
+    OperatorDelete(memory);
+}
+
+// One control bound to a script. Named for its destructor.
+class Class_0042E140
+{
+public:
+    ~Class_0042E140();
+    const char* m_Command;
+};
+
+// The base of the list class; it has no type information and is named for its destructor.
+struct Class_004C03D0
+{
+    ~Class_004C03D0();
+    void sub_004C0290();
+    Class_0042E140** m_Items;       // +0x00
+    int m_Field04;
+    short m_Count;                  // +0x08
+};
+
+struct Class_0042C420_List : public Class_004C03D0
+{
+    ~Class_0042C420_List() { sub_004C0290(); }
+    Class_0042E140*& At(short i) const { return m_Items[i]; }
+    short Count() const { return m_Count; }
+};
+
+class ScriptObject
+{
+public:
+    virtual ~ScriptObject();        // 0x00445550
+    char m_Pad04[0x1C];
+};
+
+class ActionMap : public ScriptObject
+{
+public:
+    virtual ~ActionMap();
+    ActionMap* m_Previous;          // +0x20
+    ActionMap* m_Next;              // +0x24
+    bool m_Field28;
+    bool m_Field29;
+    bool m_OnStack;                 // +0x2A
+    Class_0042C420_List m_Controls; // +0x2C
+};
+
+extern "C" ActionMap* DAT_00806BE8;     // the top of the stack of action maps
+
+ActionMap::~ActionMap()
+{
+    if (m_OnStack) {
+        if (m_Next) {
+            m_Next->m_Previous = m_Previous;
+        }
+        if (m_Previous) {
+            m_Previous->m_Next = m_Next;
+        } else {
+            DAT_00806BE8 = m_Next;
+        }
+        m_Next = 0;
+        m_Previous = 0;
+        m_OnStack = false;
+        sub_0042DB20();
+    }
+    for (int i = 0; i < m_Controls.Count(); i++) {
+        delete m_Controls.At(i);
+    }
+}
+
+// ============================================================================
+// [VERIFIED] sub_0042C500 (0x0042C500, 60 B)
+// By: RRutherrfordd (Founder) | Flags: /O2 /Ot /Oy /G7 /Gd /GR /EHsc /Zp4
+// ============================================================================
+// bin: pc
+// va: 0x0042C500
+// what: Finds the last control of an action map bound to an action (by its hash) and answers its
+// what: place in the map's list, or 0xFF when there is none.
+// tool: Claude Fable 5.2
+
+// One control bound to a script.
+class Class_0042C500_Control
+{
+public:
+    bool sub_0042E560(unsigned int hash);
+};
+
+class Class_0042C500_List
+{
+public:
+    Class_0042C500_Control*& At(short i) const { return m_Items[i]; }
+    short Count() const { return m_Count; }
+    Class_0042C500_Control** m_Items;   // +0x00
+    int m_Field04;
+    short m_Count;                      // +0x08
+};
+
+// An action map.
+class Class_0042C500
+{
+public:
+    unsigned char sub_0042C500(unsigned int hash);
+    char m_Pad00[0x2C];
+    Class_0042C500_List m_Controls;     // +0x2C
+};
+
+unsigned char Class_0042C500::sub_0042C500(unsigned int hash)
+{
+    unsigned char result = 0xFF;
+    for (int i = m_Controls.Count() - 1; i >= 0; i--) {
+        if (m_Controls.At(i)->sub_0042E560(hash)) {
+            result = (unsigned char)i;
+            break;
+        }
+    }
+    return result;
+}
+
+// ============================================================================
+// [VERIFIED] sub_0042C540 (0x0042C540, 55 B)
+// By: RRutherrfordd (Founder) | Flags: /O2 /Ot /Oy /G7 /Gd /GR /EHsc /Zp4
+// ============================================================================
+// bin: pc
+// va: 0x0042C540
+// what: The pressed state of one control of an action map, following the control's chain of fall-backs:
+// what: a control that is not pressed and has a next one hands over to it. Answers 0 when the map is
+// what: switched off.
+// tool: Claude Fable 5.2
+
+// One control bound to a script.
+class Class_0042C540_Control
+{
+public:
+    char m_Pad00[0x2A];
+    short m_State;                      // +0x2A
+    char m_Pad2C[0x16];
+    unsigned char m_Next;               // +0x42
+};
+
+// An action map.
+class Class_0042C540
+{
+public:
+    int sub_0042C540(unsigned char index);
+    char m_Pad00[0x2A];
+    bool m_Enabled;                     // +0x2A
+    Class_0042C540_Control** m_Items;   // +0x2C
+};
+
+int Class_0042C540::sub_0042C540(unsigned char index)
+{
+    if (!m_Enabled) {
+        return 0;
+    }
+    Class_0042C540_Control* control = m_Items[index];
+    int state = control->m_State;
+    unsigned char next = control->m_Next;
+    if (state == 0 && next < 0xFF) {
+        state = sub_0042C540(next);
+    }
+    return state;
+}
+
+// ============================================================================
+// [VERIFIED] sub_0042C580 (0x0042C580, 159 B)
+// By: RRutherrfordd (Founder) | Flags: /O2 /Ot /Oy /G7 /Gd /GR /EHsc /Zp4
+// ============================================================================
+// bin: pc
+// va: 0x0042C580
+// what: The analog value of one control of an action map, following the control's chain of fall-backs:
+// what: a control with no value (-2) hands over to the next one, and one at rest (within 0.01 of zero)
+// what: takes the next one's value if that one has any. Answers -2 when the map is switched off.
+// tool: Claude Fable 5.2
+
+// One control bound to a script.
+class Class_0042C580_Control
+{
+public:
+    char m_Pad00[0x28];
+    short m_Value;                      // +0x28
+    char m_Pad2A[0x18];
+    unsigned char m_Next;               // +0x42
+};
+
+// An action map.
+class Class_0042C580
+{
+public:
+    float sub_0042C580(unsigned char index);
+    char m_Pad00[0x2A];
+    bool m_Enabled;                     // +0x2A
+    Class_0042C580_Control** m_Items;   // +0x2C
+};
+
+float Class_0042C580::sub_0042C580(unsigned char index)
+{
+    if (!m_Enabled) {
+        return -2.0f;
+    }
+    Class_0042C580_Control* control = m_Items[index];
+    float value = (float)control->m_Value * 0.001f;
+    unsigned char next = control->m_Next;
+    if (next < 0xFF) {
+        if (value == -2.0f) {
+            value = sub_0042C580(next);
+        } else if (value < 0.01f && value > -0.01f) {
+            float other = sub_0042C580(next);
+            if (other != -2.0f) {
+                value = other;
+            }
+        }
+    }
+    return value;
+}
+
+// ============================================================================
+// [VERIFIED] sub_0042C620 (0x0042C620, 56 B)
+// By: RRutherrfordd (Founder) | Flags: /O2 /Ot /Oy /G7 /Gd /GR /EHsc /Zp4
+// ============================================================================
+// bin: pc
+// va: 0x0042C620
+// what: Asks every control of an action map to note a remap from one input point to another (0x0042E4A0)
+// what: and answers what the last control said.
+// tool: Claude Fable 5.2
+
+// One control bound to a script.
+class Class_0042C620_Control
+{
+public:
+    bool sub_0042E4A0(unsigned char from, unsigned char to);
+};
+
+class Class_0042C620_List
+{
+public:
+    Class_0042C620_Control*& At(short i) const { return m_Items[i]; }
+    short Count() const { return m_Count; }
+    Class_0042C620_Control** m_Items;   // +0x00
+    int m_Field04;
+    short m_Count;                      // +0x08
+};
+
+// An action map.
+class Class_0042C620
+{
+public:
+    bool sub_0042C620(unsigned char from, unsigned char to);
+    char m_Pad00[0x2C];
+    Class_0042C620_List m_Controls;     // +0x2C
+};
+
+bool Class_0042C620::sub_0042C620(unsigned char from, unsigned char to)
+{
+    bool result = false;
+    int count = m_Controls.Count();
+    for (int i = 0; i < count; i++) {
+        result = m_Controls.At(i)->sub_0042E4A0(from, to);
+    }
+    return result;
+}
+
+// ============================================================================
 // [VERIFIED] sub_0042C660 (0x0042C660, 41 B)
 // By: dnb4ever | Flags: /O2 /Ot /Oy /G7 /Gd /GR /EHsc /Zp4
 // What it does: Calls a routine on each entry in a pointer list, up to the stored count.
@@ -28096,6 +28436,70 @@ void Class_0042C660::sub_0042C660()
             i++;
         } while (i < n);
     }
+}
+
+// ============================================================================
+// [VERIFIED] sub_0042C690 (0x0042C690, 166 B)
+// By: RRutherrfordd (Founder) | Flags: /O2 /Ot /Oy /G7 /Gd /GR /EHsc /Zp4
+// ============================================================================
+// bin: pc
+// va: 0x0042C690
+// what: The analog value an action map has for an action (by its hash): the first non-zero value among
+// what: the controls bound to it, or their zero if all are at rest. Answers -2 when the map is switched
+// what: off or has no control for the action.
+// tool: Claude Fable 5.2
+
+// One control bound to a script.
+class Class_0042C690_Control
+{
+public:
+    bool sub_0042E560(unsigned int hash);
+    char m_Pad00[0x28];
+    short m_Value;                      // +0x28
+};
+
+class Class_0042C690_List
+{
+public:
+    Class_0042C690_Control*& At(short i) const { return m_Items[i]; }
+    short Count() const { return m_Count; }
+    Class_0042C690_Control** m_Items;   // +0x00
+    int m_Field04;
+    short m_Count;                      // +0x08
+};
+
+// An action map.
+class Class_0042C690
+{
+public:
+    float sub_0042C690(unsigned int hash);
+    char m_Pad00[0x2A];
+    bool m_Enabled;                     // +0x2A
+    Class_0042C690_List m_Controls;     // +0x2C
+};
+
+float Class_0042C690::sub_0042C690(unsigned int hash)
+{
+    if (!m_Enabled) {
+        return -2.0f;
+    }
+    bool found = false;
+    float value = 0.0f;
+    int count = m_Controls.Count();
+    for (int i = 0; i < count; i++) {
+        Class_0042C690_Control* control = m_Controls.At(i);
+        if (control->sub_0042E560(hash)) {
+            found = true;
+            value = (float)control->m_Value * 0.001f;
+            if (value != 0.0f) {
+                break;
+            }
+        }
+    }
+    if (found) {
+        return value;
+    }
+    return -2.0f;
 }
 
 // ============================================================================
@@ -28152,6 +28556,59 @@ int Class_0042C740::sub_0042C740(int a1)
     r_eax = 0;
 L_4A:
     return r_eax;
+}
+
+// ============================================================================
+// [VERIFIED] sub_0042C7A0 (0x0042C7A0, 138 B)
+// By: RRutherrfordd (Founder) | Flags: /O2 /Ot /Oy /G7 /Gd /GR /EHsc /Zp4
+// ============================================================================
+// bin: pc
+// va: 0x0042C7A0
+// what: Finds the control of an action map that a name stands for (by the name's hash, as a script
+// what: function, or as a script command) and asks that control for the point in the given slot.
+// what: Answers 0xFF when the map has no such control.
+// tool: Claude Fable 5.2
+
+extern "C" unsigned int __cdecl sub_006DC190(const char* name, int a2);    // a name's hash
+
+// One control bound to a script.
+class Class_0042C7A0_Control
+{
+public:
+    unsigned char sub_0042E550(int slot);
+    bool sub_0042E560(unsigned int hash);
+    bool sub_0042E580(const char* name);
+    bool sub_0042E5D0(const char* name);
+};
+
+class Class_0042C7A0_List
+{
+public:
+    Class_0042C7A0_Control*& At(short i) const { return m_Items[i]; }
+    short Count() const { return m_Count; }
+    Class_0042C7A0_Control** m_Items;   // +0x00
+    int m_Field04;
+    short m_Count;                      // +0x08
+};
+
+// An action map.
+class Class_0042C7A0
+{
+public:
+    unsigned char sub_0042C7A0(const char* name, int slot);
+    char m_Pad00[0x2C];
+    Class_0042C7A0_List m_Controls;     // +0x2C
+};
+
+unsigned char Class_0042C7A0::sub_0042C7A0(const char* name, int slot)
+{
+    unsigned int hash = sub_006DC190(name, 0);
+    for (int i = 0; i < m_Controls.Count(); i++) {
+        if (m_Controls.At(i)->sub_0042E560(hash) || m_Controls.At(i)->sub_0042E580(name) || m_Controls.At(i)->sub_0042E5D0(name)) {
+            return m_Controls.At(i)->sub_0042E550(slot);
+        }
+    }
+    return 0xFF;
 }
 
 // ============================================================================
@@ -29394,6 +29851,127 @@ float __cdecl sub_0042DBA0(void)
 }
 
 // ============================================================================
+// [VERIFIED] sub_0042DBE0 = ControllerManager::ControllerFlowClient::ControllerFlowClient (0x0042DBE0, 90 B)
+// By: RRutherrfordd (Founder) | Flags: /O2 /Ot /Oy /G6 /Gd /GR /EHsc /Zp4
+// ============================================================================
+// verify: python portal/verify.py reports/to_submit/pc_0042DBE0.cpp --va 0x0042DBE0 --bin pc --match '??0ControllerFlowClient@ControllerManager@@'
+// bin: pc
+// va: 0x0042DBE0
+// what: Constructor of the controller manager's flow client: starts the input system (0x006DE750, which
+// what: makes the DirectInput controller system) with the object at 0x007BC594, sets the controller
+// what: manager up (0x0042CD20) and marks it as started.
+// tool: Claude Fable 5.2
+
+class __declspec(novtable) FlowClient
+{
+public:
+    FlowClient() {}
+    virtual ~FlowClient();          // 0x00436590
+};
+
+// The object handed to the input system; only its address is used here.
+struct Class_0042DBE0_Client
+{
+    void* m_Vtable;
+};
+
+void __cdecl sub_006DE750(Class_0042DBE0_Client* client, int heap, int a3);
+void __cdecl sub_0042CD20();
+extern "C" Class_0042DBE0_Client DAT_007BC594;
+extern "C" bool DAT_00806D70;
+
+namespace ControllerManager {
+
+class ControllerFlowClient : public FlowClient
+{
+public:
+    ControllerFlowClient();
+    virtual ~ControllerFlowClient();
+};
+
+ControllerFlowClient::ControllerFlowClient()
+{
+    sub_006DE750(&DAT_007BC594, 2, 0);
+    sub_0042CD20();
+    DAT_00806D70 = true;
+}
+
+}
+
+// ============================================================================
+// [VERIFIED] sub_0042DC60 (0x0042DC60, 181 B)
+// By: RRutherrfordd (Founder) | Flags: /O2 /Ot /Oy /G7 /Gd /GR /EHsc /Zp4
+// ============================================================================
+// bin: pc
+// va: 0x0042DC60
+// what: Runs the action maps for one frame, top of the stack first: each map is run with a "taken" flag
+// what: and can stop the walk by answering false; a map whose flag at +0x29 is set, or the global at
+// what: 0x00806D71, sets "taken" for the maps below. If the stack changed on the way (0x00806D72), every
+// what: map is run once more with "taken" set.
+// tool: Claude Fable 5.2
+
+extern "C" void* __cdecl sub_00443A00(unsigned int handle);     // LookUpHandle
+extern "C" void __cdecl sub_0042D7E0();                         // clears every input point's "used" mark
+
+class Class_0042DC60_Map;
+
+// A handle to a script object: stays safe to use if the object is deleted meanwhile.
+class Class_004BF590
+{
+public:
+    Class_004BF590(Class_0042DC60_Map* object);
+    unsigned int m_Handle;
+};
+
+// An action map.
+class Class_0042DC60_Map
+{
+public:
+    bool sub_0042C830(bool taken);
+    char m_Pad00[0x24];
+    Class_0042DC60_Map* m_Next;     // +0x24
+    bool m_Field28;
+    bool m_Blocking;                // +0x29
+};
+
+extern "C" Class_0042DC60_Map* DAT_00806BE8;    // the top of the stack of action maps
+extern "C" bool DAT_00806D71;
+extern "C" bool DAT_00806D72;                   // set when the stack changed
+extern "C" bool DAT_00806D74;
+
+void __cdecl sub_0042DC60()
+{
+    bool taken = false;
+    DAT_00806D72 = false;
+    sub_0042D7E0();
+    if (DAT_00806D71) {
+        taken = true;
+    }
+    if (!DAT_00806D74) {
+        taken = true;
+    }
+    Class_0042DC60_Map* map = DAT_00806BE8;
+    while (map) {
+        if (DAT_00806D72) {
+            break;
+        }
+        Class_004BF590 next(map->m_Next);
+        if (!map->sub_0042C830(taken)) {
+            break;
+        }
+        if (map->m_Blocking || DAT_00806D71) {
+            taken = true;
+        }
+        map = (Class_0042DC60_Map*)sub_00443A00(next.m_Handle);
+    }
+    if (DAT_00806D72) {
+        for (map = DAT_00806BE8; map; map = map->m_Next) {
+            map->sub_0042C830(true);
+        }
+    }
+}
+
+// ============================================================================
 // [VERIFIED] sub_0042DD20 (0x0042DD20, 37 B)
 // By: RRutherrfordd (Founder) | Flags: /O2 /Ot /Oy /G6 /Gd /GR /EHsc /Zp4
 // ============================================================================
@@ -29462,6 +30040,150 @@ void Class_0042E140::sub_0042E140()
     }
     if (m_Field41 == 4) {
         sub_0043CE70(m_Field00);
+    }
+}
+
+// ============================================================================
+// [VERIFIED] sub_0042E170 (0x0042E170, 100 B)
+// By: RRutherrfordd (Founder) | Flags: /O2 /Ot /Oy /G7 /Gd /GR /EHsc /Zp4
+// ============================================================================
+// bin: pc
+// va: 0x0042E170
+// what: The analog value of a bound control: reads its last input point, and for a control marked as
+// what: inverted turns the value round inside the point's range. A control with no point gives 0.
+// tool: Claude Fable 5.2
+
+float __cdecl sub_0042D810(unsigned char point);                           // an input point's value
+bool __cdecl sub_0042D830(unsigned char point, float* low, float* high);    // its range, if it has one
+
+// One control bound to a script (ControllerManager).
+class Class_0042E170
+{
+public:
+    float sub_0042E170();
+    const char* m_Command;          // +0x00
+    char m_Pad04[0x28];
+    unsigned char m_Points[0x10];   // +0x2C
+    unsigned char m_Count;          // +0x3C
+    bool m_Field3D;                 // +0x3D
+    bool m_Held;                    // +0x3E
+    bool m_Inverted;                // +0x3F
+};
+
+float Class_0042E170::sub_0042E170()
+{
+    unsigned char point = m_Points[m_Count - 1];
+    if (point > 200) {
+        return 0.0f;
+    }
+    float value = sub_0042D810(point);
+    if (m_Inverted) {
+        float low;
+        float high;
+        if (sub_0042D830(point, &low, &high)) {
+            value = high - (value - low);
+        }
+    }
+    return value;
+}
+
+// ============================================================================
+// [VERIFIED] sub_0042E1E0 (0x0042E1E0, 137 B)
+// By: RRutherrfordd (Founder) | Flags: /O2 /Ot /Oy /G7 /Gd /GR /EHsc /Zp4
+// ============================================================================
+// bin: pc
+// va: 0x0042E1E0
+// what: The pressed state of a bound control. A control with a time window (a combination of buttons)
+// what: counts only when its points changed within that many ticks of each other; then, like any other,
+// what: it gives the state of its last point. A control with no point gives 0.
+// tool: Claude Fable 5.2
+
+unsigned int __cdecl sub_0042D860(unsigned char point);     // when an input point last changed
+int __cdecl sub_0042D880(unsigned char point);              // an input point's state
+
+// One control bound to a script (ControllerManager).
+class Class_0042E1E0
+{
+public:
+    int sub_0042E1E0();
+    const char* m_Command;          // +0x00
+    char m_Pad04[0x20];
+    int m_Window;                   // +0x24
+    int m_Field28;
+    unsigned char m_Points[0x10];   // +0x2C
+    unsigned char m_Count;          // +0x3C
+};
+
+int Class_0042E1E0::sub_0042E1E0()
+{
+    if (m_Window > 0) {
+        unsigned int first = 0;
+        unsigned int last = 0;
+        for (int i = 0; i < m_Count; i++) {
+            unsigned char point = m_Points[i];
+            if (point <= 200) {
+                unsigned int when = sub_0042D860(point);
+                if (i == 0) {
+                    first = when;
+                    last = when;
+                } else if (first > when) {
+                    first = when;
+                } else if (last < when) {
+                    last = when;
+                }
+            }
+        }
+        if (last - first > (unsigned int)m_Window) {
+            return 0;
+        }
+    }
+    unsigned char point = m_Points[m_Count - 1];
+    if (point > 200) {
+        return 0;
+    }
+    return sub_0042D880(point);
+}
+
+// ============================================================================
+// [VERIFIED] sub_0042E270 (0x0042E270, 101 B)
+// By: RRutherrfordd (Founder) | Flags: /O2 /Ot /Oy /G7 /Gd /GR /EHsc /Zp4
+// ============================================================================
+// bin: pc
+// va: 0x0042E270
+// what: Sets whether a script-bound control is held. A control of kind 3 runs its script function with
+// what: true or false; one of kind 4 runs its command when the new state agrees with its toggle flag.
+// tool: Claude Fable 5.2
+
+extern "C" void __cdecl sub_00491A70(const char* format, ...);                                       // runs a formatted script line
+extern "C" void __cdecl sub_004922D0(const char* text, int a2, int a3, int a4, int a5);              // Con::evaluate
+
+// One control bound to a script (ControllerManager).
+class Class_0042E270
+{
+public:
+    void sub_0042E270(bool held);
+    const char* m_Command;      // +0x00
+    char m_Pad04[0x39];
+    bool m_Field3D;             // +0x3D
+    bool m_Held;                // +0x3E
+    bool m_Field3F;             // +0x3F
+    unsigned char m_Field40;    // +0x40
+    unsigned char m_Kind;       // +0x41
+};
+
+void Class_0042E270::sub_0042E270(bool held)
+{
+    m_Held = held;
+    if (m_Kind == 3) {
+        if (held) {
+            sub_00491A70("%s(true);", m_Command);
+        } else {
+            sub_00491A70("%s(false);", m_Command);
+        }
+    } else if (m_Kind == 4) {
+        if ((held && m_Field3D) || (!held && !m_Field3D)) {
+            sub_004922D0(m_Command, 0, 0, 0, -1);
+        }
     }
 }
 
@@ -29704,6 +30426,50 @@ bool Ob::sub_0042E4A0(unsigned char a1, unsigned char a2)
 }
 
 // ============================================================================
+// [VERIFIED] sub_0042E4E0 (0x0042E4E0, 99 B)
+// By: RRutherrfordd (Founder) | Flags: /O2 /Ot /Oy /G7 /Gd /GR /EHsc /Zp4
+// ============================================================================
+// bin: pc
+// va: 0x0042E4E0
+// what: Applies a bound control's pending remaps: every point of the control that a remap names is
+// what: replaced by the remap's new point, then all sixteen remaps are cleared.
+// tool: Claude Fable 5.2
+
+// One control bound to a script (ControllerManager).
+class Class_0042E4E0
+{
+public:
+    void sub_0042E4E0();
+    struct Remap
+    {
+        unsigned char m_From;
+        unsigned char m_To;
+    };
+    const char* m_Command;          // +0x00
+    Remap m_Remaps[0x10];           // +0x04
+    int m_Window;                   // +0x24
+    int m_Field28;
+    unsigned char m_Points[0x10];   // +0x2C
+    unsigned char m_Count;          // +0x3C
+};
+
+void Class_0042E4E0::sub_0042E4E0()
+{
+    for (int i = 0; i < m_Count; i++) {
+        for (int j = 0; j < 0x10; j++) {
+            if (m_Points[i] == m_Remaps[j].m_From) {
+                m_Points[i] = m_Remaps[j].m_To;
+                break;
+            }
+        }
+    }
+    for (int k = 0; k < 0x10; k++) {
+        m_Remaps[k].m_From = 0xFF;
+        m_Remaps[k].m_To = 0xFF;
+    }
+}
+
+// ============================================================================
 // [VERIFIED] sub_0042E550 (0x0042E550, 11 B)
 // By: dnb4ever | Flags: /O2 /Ot /Oy /G6 /Gd /GR /EHsc /Zp4
 // What it does: Returns a true or false flag stored at an offset set by the argument.
@@ -29813,6 +30579,58 @@ bool Class_0042E5D0::sub_0042E5D0(const char* name)
         return true;
     }
     return false;
+}
+
+// ============================================================================
+// [VERIFIED] sub_0042E830 (0x0042E830, 104 B)
+// By: RRutherrfordd (Founder) | Flags: /O2 /Ot /Oy /G7 /Gd /GR /EHsc /Zp4
+// ============================================================================
+// bin: pc
+// va: 0x0042E830
+// what: Constructor of a bound control. Starts it empty: no command, no points, no remaps, value -2000 (which reads as
+// what: -2, "no value"), not pressed, no next control; keeps the two flags given, and the time window
+// what: if it is above zero (otherwise -1).
+// tool: Claude Fable 5.2
+
+// One control bound to a script (ControllerManager).
+class Class_0042E830
+{
+public:
+    Class_0042E830(bool inverted, int window, bool flag);
+    struct Remap
+    {
+        unsigned char m_From;
+        unsigned char m_To;
+    };
+    const char* m_Command;          // +0x00
+    Remap m_Remaps[0x10];           // +0x04
+    int m_Window;                   // +0x24
+    short m_Value;                  // +0x28
+    short m_State;                  // +0x2A
+    unsigned char m_Points[0x10];   // +0x2C
+    unsigned char m_Count;          // +0x3C
+    bool m_Field3D;                 // +0x3D
+    bool m_Held;                    // +0x3E
+    bool m_Inverted;                // +0x3F
+    bool m_Field40;                 // +0x40
+    unsigned char m_Kind;           // +0x41
+    unsigned char m_Next;           // +0x42
+};
+
+Class_0042E830::Class_0042E830(bool inverted, int window, bool flag)
+    : m_Window(-1), m_Value(0), m_State(0), m_Count(0), m_Field3D(false), m_Held(false), m_Inverted(inverted), m_Field40(flag), m_Kind(0), m_Next(0xFF)
+{
+    m_Command = 0;
+    if (window > 0) {
+        m_Window = window;
+    }
+    m_Value = -2000;
+    m_State = 0;
+    for (int i = 0; i < 0x10; i++) {
+        m_Points[i] = 0xFF;
+        m_Remaps[i].m_From = 0xFF;
+        m_Remaps[i].m_To = 0xFF;
+    }
 }
 
 // ============================================================================
@@ -42776,6 +43594,34 @@ Class_0043C510* Class_0043C510::sub_0043C510()
     m_Field00 = 8;
     m_Field04 = 0;
     return this;
+}
+
+// ============================================================================
+// [VERIFIED] sub_0043C590 (0x0043C590, 20 B)
+// By: RRutherrfordd (Founder) | Flags: /O2 /Ot /Oy /G7 /Gd /GR /EHsc /Zp4
+// ============================================================================
+// bin: pc
+// va: 0x0043C590
+// what: Lets go of one reference to a reference-counted object: when the count reaches zero the object
+// what: is deleted (the count is set to 1500 first, so a reference taken and dropped during the
+// what: destructor does not delete it twice).
+// tool: Claude Fable 5.2
+
+class Class_0043C590
+{
+public:
+    virtual ~Class_0043C590();
+    void sub_0043C590();
+    int m_Field04;
+    int m_Count;        // +0x08
+};
+
+void Class_0043C590::sub_0043C590()
+{
+    if (--m_Count == 0) {
+        m_Count = 1500;
+        delete this;
+    }
 }
 
 // ============================================================================
@@ -352424,6 +353270,72 @@ extern "C" void __cdecl sub_006DE930(char* buf, unsigned int count, const char* 
 }
 
 // ============================================================================
+// [VERIFIED] sub_006DE960 (0x006DE960, 68 B)
+// By: RRutherrfordd (Founder) | Flags: /O2 /Ot /Oy /G7 /Gd /GR /EHsc /Zp4
+// ============================================================================
+// bin: pc
+// va: 0x006DE960
+// what: Copies text into a buffer of a given size, cutting it short if it does not fit, always ends it
+// what: with a zero, and writes how many characters were copied through the last argument. Answers
+// what: the buffer.
+// tool: Claude Fable 5.2
+
+extern "C" char* __cdecl sub_006DE960(char* to, const char* from, int size, int* copied)
+{
+    *copied = 0;
+    while (from[*copied] != 0 && *copied < size - 1) {
+        to[*copied] = from[*copied];
+        (*copied)++;
+    }
+    to[*copied] = 0;
+    return to;
+}
+
+// ============================================================================
+// [VERIFIED] sub_006DE9B0 (0x006DE9B0, 71 B)
+// By: RRutherrfordd (Founder) | Flags: /O2 /Ot /Oy /G7 /Gd /GR /EHsc /Zp4
+// ============================================================================
+// bin: pc
+// va: 0x006DE9B0
+// what: Copies text into a buffer of a given size, cutting it short if it does not fit, and always ends
+// what: it with a zero. Answers the buffer.
+// tool: Claude Fable 5.2
+
+extern "C" char* __cdecl sub_006DE9B0(char* to, const char* from, int size)
+{
+    int i = 0;
+    for (; from[i] != 0 && i < size - 1; i++) {
+        to[i] = from[i];
+    }
+    to[i] = 0;
+    return to;
+}
+
+// ============================================================================
+// [VERIFIED] sub_006DEA00 (0x006DEA00, 85 B)
+// By: RRutherrfordd (Founder) | Flags: /O2 /Ot /Oy /G7 /Gd /GR /EHsc /Zp4
+// ============================================================================
+// bin: pc
+// va: 0x006DEA00
+// what: Adds text to the end of the text already in a buffer of a given size, cutting it short if it
+// what: does not fit, and always ends it with a zero. Answers the buffer.
+// tool: Claude Fable 5.2
+
+#include <string.h>
+
+extern "C" char* __cdecl sub_006DEA00(char* to, const char* from, int size)
+{
+    int i = strlen(to);
+    from -= i;
+    while (from[i] != 0 && i < size - 1) {
+        to[i] = from[i];
+        i++;
+    }
+    to[i] = 0;
+    return to;
+}
+
+// ============================================================================
 // [VERIFIED] sub_006DEB10 (0x006DEB10, 18 B)
 // By: RRutherrfordd (Founder) | Flags: /O2 /Ot /Oy /G6 /Gd /GR /EHsc /Zp4
 // ============================================================================
@@ -352682,6 +353594,35 @@ extern "C" void __cdecl sub_006DEEF0(int a1, unsigned int a2, int a3, int a4, un
 }
 
 // ============================================================================
+// [VERIFIED] sub_006DEF50 (0x006DEF50, 74 B)
+// By: RRutherrfordd (Founder) | Flags: /O2 /Ot /Oy /G7 /Gd /GR /EHsc /Zp4
+// ============================================================================
+// bin: pc
+// va: 0x006DEF50
+// what: Ties the process to one processor: the lowest-numbered one its affinity mask allows.
+// tool: Claude Fable 5.2
+
+extern "C" {
+__declspec(dllimport) void* __stdcall GetCurrentProcess();
+__declspec(dllimport) int __stdcall GetProcessAffinityMask(void* process, unsigned long* processMask, unsigned long* systemMask);
+__declspec(dllimport) int __stdcall SetProcessAffinityMask(void* process, unsigned long mask);
+}
+
+extern "C" void __cdecl sub_006DEF50()
+{
+    unsigned long processMask;
+    unsigned long systemMask;
+    GetProcessAffinityMask(GetCurrentProcess(), &processMask, &systemMask);
+    for (unsigned int i = 0; i < 32; i++) {
+        unsigned long bit = 1 << i;
+        if (processMask & bit) {
+            SetProcessAffinityMask(GetCurrentProcess(), bit);
+            return;
+        }
+    }
+}
+
+// ============================================================================
 // [VERIFIED] sub_006DEFA0 = radThreadSleep (0x006DEFA0, 12 B)
 // By: RRutherrfordd (Founder) | Flags: /O2 /Ot /Oy /G6 /Gd /GR /EHsc /Zp4
 // ============================================================================
@@ -352727,6 +353668,53 @@ extern "C" unsigned int __stdcall sub_006DEFB0(Obj* self) {
     self->r30 = self->fn8(self->arg);
     self->b2c = 0;
     return 0;
+}
+
+// ============================================================================
+// [VERIFIED] sub_006DF010 (0x006DF010, 59 B)
+// By: RRutherrfordd (Founder) | Flags: /O2 /Ot /Oy /G6 /Gd /GR /EHsc /Zp4
+// ============================================================================
+// bin: pc
+// va: 0x006DF010
+// what: Ends a fiber: has Windows delete it, then takes its record out of its thread object's list of
+// what: fibers (first at +0x24, last at +0x28 of the thread object).
+// tool: Claude Fable 5.2
+
+extern "C" __declspec(dllimport) void __stdcall DeleteFiber(void* fiber);
+
+struct Class_006DF010_Thread;
+
+struct Class_006DF010_Fiber
+{
+    void* m_Field00;
+    void* m_Field04;
+    Class_006DF010_Thread* m_Thread;    // +0x08
+    Class_006DF010_Fiber* m_Next;       // +0x0C
+    Class_006DF010_Fiber* m_Previous;   // +0x10
+    void* m_Handle;                     // +0x14
+};
+
+struct Class_006DF010_Thread
+{
+    char m_Pad00[0x24];
+    Class_006DF010_Fiber* m_First;      // +0x24
+    Class_006DF010_Fiber* m_Last;       // +0x28
+};
+
+extern "C" void __cdecl sub_006DF010(Class_006DF010_Fiber* fiber)
+{
+    DeleteFiber(fiber->m_Handle);
+    Class_006DF010_Thread* thread = fiber->m_Thread;
+    if (fiber->m_Previous == 0) {
+        thread->m_First = fiber->m_Next;
+    } else {
+        fiber->m_Previous->m_Next = fiber->m_Next;
+    }
+    if (fiber->m_Next == 0) {
+        thread->m_Last = fiber->m_Previous;
+    } else {
+        fiber->m_Next->m_Previous = fiber->m_Previous;
+    }
 }
 
 // ============================================================================
@@ -353189,6 +354177,43 @@ void __cdecl sub_006DF3F0(int a1)
 {
     *(int*)(sub_006DF3A0() + 32) = a1;
     ((void (__stdcall*)(int))DAT_0072F0EC)(*(int*)(a1 + 20));
+}
+
+// ============================================================================
+// [VERIFIED] sub_006DF410 (0x006DF410, 32 B)
+// By: RRutherrfordd (Founder) | Flags: /O2 /Ot /Oy /G6 /Gd /GR /EHsc /Zp4
+// ============================================================================
+// bin: pc
+// va: 0x006DF410
+// what: The start routine Windows runs for a fiber: finds the current thread's object (0x006DF3A0),
+// what: takes the fiber it is running (+0x20) and calls that fiber's own entry function with its
+// what: argument. Written without a guard for a missing thread object.
+// tool: Claude Fable 5.2
+
+struct Class_006DF410_Fiber
+{
+    void (__cdecl* m_Entry)(void* argument);    // +0x00
+    void* m_Argument;                           // +0x04
+};
+
+struct Class_006DF410_Thread
+{
+    char m_Pad00[0x20];
+    Class_006DF410_Fiber* m_Fiber;              // +0x20
+};
+
+extern "C" Class_006DF410_Thread* __cdecl sub_006DF3A0();
+
+extern "C" void __stdcall sub_006DF410(void* parameter)
+{
+    Class_006DF410_Thread* thread = sub_006DF3A0();
+    Class_006DF410_Fiber* fiber;
+    if (thread == 0) {
+        fiber = 0;
+    } else {
+        fiber = thread->m_Fiber;
+    }
+    fiber->m_Entry(fiber->m_Argument);
 }
 
 // ============================================================================
@@ -353946,6 +354971,102 @@ L_29:
 }
 
 // ============================================================================
+// [VERIFIED] sub_006E1680 (0x006E1680, 36 B)
+// By: RRutherrfordd (Founder) | Flags: /O2 /Ot /Oy /G7 /Gd /GR /EHsc /Zp4
+// ============================================================================
+// bin: pc
+// va: 0x006E1680
+// what: Unpacks a 16-bit number packed by 0x006E16B0: 0 stays 0; otherwise 1 is taken off, the lowest
+// what: bit is kept and the rest is multiplied by 8.
+// tool: Claude Fable 5.2
+
+unsigned int __cdecl sub_006E1680(unsigned short packed)
+{
+    if (packed == 0) {
+        return 0;
+    }
+    packed -= 1;
+    return (unsigned int)(packed >> 1) * 8 | (packed & 1);
+}
+
+// ============================================================================
+// [VERIFIED] sub_006E16B0 (0x006E16B0, 31 B)
+// By: RRutherrfordd (Founder) | Flags: /O2 /Ot /Oy /G7 /Gd /GR /EHsc /Zp4
+// ============================================================================
+// bin: pc
+// va: 0x006E16B0
+// what: Packs a number into 16 bits: 0 stays 0; otherwise the lowest bit is kept, the number divided by
+// what: 8 goes above it, and 1 is added (so a packed 0 means "none"). 0x006E1680 unpacks it.
+// tool: Claude Fable 5.2
+
+unsigned short __cdecl sub_006E16B0(unsigned int value)
+{
+    if (value == 0) {
+        return 0;
+    }
+    unsigned int index = (value >> 2) & ~1;
+    index |= value & 1;
+    index += 1;
+    return (unsigned short)index;
+}
+
+// ============================================================================
+// [VERIFIED] sub_006E16D0 (0x006E16D0, 42 B)
+// By: RRutherrfordd (Founder) | Flags: /O2 /Ot /Oy /G7 /Gd /GR /EHsc /Zp4
+// ============================================================================
+// bin: pc
+// va: 0x006E16D0
+// what: Packs a number into 16 bits: 0 stays 0; otherwise the number's lowest bit is kept, its bits 3
+// what: and up move down to bit 1, and 1 is added (so a packed 0 means "none"). 0x006E1700 unpacks it.
+// tool: Claude Fable 5.2
+
+// Named for its constructor.
+class Class_006E16D0
+{
+public:
+    Class_006E16D0(unsigned int value);
+    unsigned short m_Packed;
+};
+
+Class_006E16D0::Class_006E16D0(unsigned int value)
+{
+    unsigned short packed;
+    if (value == 0) {
+        packed = 0;
+    } else {
+        packed = (unsigned short)((((value >> 2) & ~1) | (value & 1)) + 1);
+    }
+    m_Packed = packed;
+}
+
+// ============================================================================
+// [VERIFIED] sub_006E1700 (0x006E1700, 35 B)
+// By: RRutherrfordd (Founder) | Flags: /O2 /Ot /Oy /G7 /Gd /GR /EHsc /Zp4
+// ============================================================================
+// bin: pc
+// va: 0x006E1700
+// what: Unpacks the 16-bit number 0x006E16D0 packs: 0 stays 0; otherwise 1 is taken off, the lowest bit
+// what: is kept and the rest moves up to bit 3.
+// tool: Claude Fable 5.2
+
+class Class_006E1700
+{
+public:
+    unsigned int sub_006E1700();
+    unsigned short m_Packed;
+};
+
+unsigned int Class_006E1700::sub_006E1700()
+{
+    unsigned short index = m_Packed;
+    if (index == 0) {
+        return 0;
+    }
+    index -= 1;
+    return (unsigned int)(index >> 1) * 8 | (index & 1);
+}
+
+// ============================================================================
 // [VERIFIED] sub_006E1730 (0x006E1730, 27 B)
 // By: RRutherrfordd (Founder) | Flags: /O2 /Ot /Oy /G6 /Gd /GR /EHsc /Zp4
 // What it does: Returns the address of entry (index - 1) in the table the global 0x4BC2E4 points to; 0 for index 0.
@@ -353966,6 +355087,37 @@ int* __cdecl sub_006E1730(unsigned short index)
         return 0;
     }
     return &DAT_0085CD5C[index - 1];
+}
+
+// ============================================================================
+// [VERIFIED] sub_006E1750 (0x006E1750, 36 B)
+// By: RRutherrfordd (Founder) | Flags: /O2 /Ot /Oy /G7 /Gd /GR /EHsc /Zp4
+// ============================================================================
+// bin: pc
+// va: 0x006E1750
+// what: Packs an address into 16 bits: 0 stays 0; otherwise its distance from the base kept at
+// what: 0x0085CD5C, in 4-byte steps, plus 1.
+// tool: Claude Fable 5.2
+
+extern "C" unsigned int DAT_0085CD5C;
+
+// Named for its constructor.
+class Class_006E1750
+{
+public:
+    Class_006E1750(unsigned int address);
+    unsigned short m_Packed;
+};
+
+Class_006E1750::Class_006E1750(unsigned int address)
+{
+    unsigned short packed;
+    if (address == 0) {
+        packed = 0;
+    } else {
+        packed = (unsigned short)(((address - DAT_0085CD5C) >> 2) + 1);
+    }
+    m_Packed = packed;
 }
 
 // ============================================================================
