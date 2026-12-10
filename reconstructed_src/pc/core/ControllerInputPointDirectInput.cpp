@@ -1,8 +1,8 @@
 // ============================================================================
-// SCARFACE: THE WORLD IS YOURS — Retail PC Scarface.exe v1.00.2, core/ControllerInputPointDirectInput.cpp (11 verified)
+// SCARFACE: THE WORLD IS YOURS — Retail PC Scarface.exe v1.00.2, core/ControllerInputPointDirectInput.cpp (13 verified)
 // GENERATED from reports/verified_registry.json by portal/tools/registry_outputs.py. Do not edit.
-// PROGRESS: 11 of 14 functions matched (78.57%). NOT COMPLETE YET.
-// The 3 still to do are listed in their place in Original_Binary_Order_PC_1002.cpp as "// [TODO] address name (size)"
+// PROGRESS: 13 of 14 functions matched (92.86%). NOT COMPLETE YET.
+// The 1 still to do are listed in their place in Original_Binary_Order_PC_1002.cpp as "// [TODO] address name (size)"
 // lines, so you can see what is missing and where; matched ones are the C++ itself.
 // Every [VERIFIED] block compiled byte-for-byte with Microsoft (R) 32-bit C/C++ Optimizing Compiler Version 13.10.3052 for 80x86.
 // Blocks marked 'excerpt' are cut from the named source file and are built from that file;
@@ -140,6 +140,69 @@ void ControllerInputPointDirectInput::SetTolerance(float tolerance)
         m_Field20 = tolerance;
     }
 }
+}
+
+// ============================================================================
+// [VERIFIED] core::ControllerInputPointDirectInput::vfunc_15 (0x006DD240, 140 B)
+// By: RRutherrfordd (Founder) | Flags: /O2 /Ot /Oy /G7 /Gd /GR /EHsc /Zp4
+// ============================================================================
+// bin: pc
+// va: 0x006DD240
+// what: Takes one raw reading for this input point (when the reading is for it): works out the new value,
+// what: and if it changed (or the point is a button, kind 1) stores it with the time and tells the
+// what: listener the value scaled into the point's range. True when the reading was this point's.
+// tool: Claude Fable 5.2
+
+// core::ControllerInputPointDirectInput::ApplyInput (PC 0x006DD240, 140 bytes)
+namespace core {
+
+class Class_006DD240
+{
+public:
+    virtual void vfunc_00(int a1, float value);
+};
+
+class ControllerInputPointDirectInput
+{
+public:
+    virtual void vfunc_00();
+    virtual void vfunc_01();
+    bool ApplyInput(int id, int raw, int time);
+    float CalculateNewValue(float old, int raw);
+    char m_pad04[0xC];
+    int m_Id;          // +0x10
+    float m_Value;     // +0x14
+    int m_Field18;     // +0x18
+    int m_Time;        // +0x1C
+    int m_Field20;     // +0x20
+    float m_Low;       // +0x24
+    float m_High;      // +0x28
+    char m_pad2C[0x18];
+    unsigned char m_Kind;   // +0x44
+    char m_pad45[0x127];
+    Class_006DD240* m_Listener;   // +0x16C
+    int m_Field170;    // +0x170
+};
+
+bool ControllerInputPointDirectInput::ApplyInput(int id, int raw, int time)
+{
+    if (id == m_Id) {
+        float value = CalculateNewValue(m_Value, raw);
+        if (m_Kind == 1 || value != m_Value) {
+            m_Value = value;
+            m_Field18 = 0;
+            m_Time = time;
+            if (m_Listener) {
+                vfunc_00();
+                m_Listener->vfunc_00(m_Field170, (m_High - m_Low) * m_Value + m_Low);
+                vfunc_01();
+            }
+        }
+        return true;
+    }
+    return false;
+}
+
 }
 
 // ============================================================================
@@ -340,6 +403,83 @@ float ControllerInputPointDirectInput::vfunc_10(int a1)
         *(int*)a1 = m_Field18;
     }
     return ((m_Field28 - m_Field24) * m_Field14) + m_Field24;
+}
+
+}
+
+// ============================================================================
+// [VERIFIED] core::ControllerInputPointDirectInput::vfunc_05 (0x006DD470, 366 B)
+// By: RRutherrfordd (Founder) | Flags: /O2 /Ot /Oy /G7 /Gd /GR /EHsc /Zp4
+// ============================================================================
+// bin: pc
+// va: 0x006DD470
+// what: The name of this input point's type, from which DirectInput object it reads: an axis by its
+// what: letter (with another name when the axis is relative, kind 1), a slider, a button or key, a hat.
+// tool: Claude Fable 5.2
+
+// core::ControllerInputPointDirectInput::GetType (PC 0x006DD470, 366 bytes)
+#include <string.h>
+
+// DirectInput's object GUIDs ({A36D02E0..F2-C9F3-11CF-BFC7-444553540000} and the ones beside them).
+struct Guid
+{
+    unsigned char m_Bytes[16];
+};
+
+extern "C" Guid DAT_0077475C;   // X axis
+extern "C" Guid DAT_0077474C;   // Y axis
+extern "C" Guid DAT_0077473C;   // Z axis
+extern "C" Guid DAT_0077472C;   // X rotation
+extern "C" Guid DAT_0077471C;   // Y rotation
+extern "C" Guid DAT_0077470C;   // Z rotation
+extern "C" Guid DAT_007746FC;   // slider
+extern "C" Guid DAT_007746EC;   // button
+extern "C" Guid DAT_007746DC;   // key
+extern "C" Guid DAT_007746CC;   // hat
+
+namespace core {
+
+class ControllerInputPointDirectInput
+{
+public:
+    const char* GetType();
+    char m_pad00[0x30];
+    Guid m_Guid;            // +0x30: which DirectInput object this point reads
+    char m_pad40[0x4];
+    unsigned char m_Kind;   // +0x44
+};
+
+const char* ControllerInputPointDirectInput::GetType()
+{
+    bool relative = m_Kind == 1;
+    if (memcmp(&m_Guid, &DAT_0077475C, sizeof(Guid)) == 0) {
+        return relative ? "RelXAxis" : "XAxis";
+    }
+    if (memcmp(&m_Guid, &DAT_0077474C, sizeof(Guid)) == 0) {
+        return relative ? "RelYAxis" : "YAxis";
+    }
+    if (memcmp(&m_Guid, &DAT_0077473C, sizeof(Guid)) == 0) {
+        return relative ? "RelZAxis" : "ZAxis";
+    }
+    if (memcmp(&m_Guid, &DAT_0077472C, sizeof(Guid)) == 0) {
+        return relative ? "RelRxAxis" : "RxAxis";
+    }
+    if (memcmp(&m_Guid, &DAT_0077471C, sizeof(Guid)) == 0) {
+        return relative ? "RelRyAxis" : "RyAxis";
+    }
+    if (memcmp(&m_Guid, &DAT_0077470C, sizeof(Guid)) == 0) {
+        return relative ? "RelRzAxis" : "RzAxis";
+    }
+    if (memcmp(&m_Guid, &DAT_007746FC, sizeof(Guid)) == 0) {
+        return relative ? "RelSlider" : "Slider";
+    }
+    if (memcmp(&m_Guid, &DAT_007746EC, sizeof(Guid)) == 0 || memcmp(&m_Guid, &DAT_007746DC, sizeof(Guid)) == 0) {
+        return "Button";
+    }
+    if (memcmp(&m_Guid, &DAT_007746CC, sizeof(Guid)) == 0) {
+        return "POV";
+    }
+    return "Unknown";
 }
 
 }

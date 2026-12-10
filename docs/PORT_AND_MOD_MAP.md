@@ -30,13 +30,34 @@ and the first a port has to rewrite, so they are worth matching whole.
 * `core::ControllerDirectInput` keeps its input points (buttons, axes) in a list from +0x264 (linked
   through +0x174) and its output points (rumble) from +0x270 (linked through +0x19C). Matched: by number
   (`vfunc_12`, `vfunc_17`), by name (`vfunc_11`, `vfunc_16`), by type (`vfunc_10`, `vfunc_14`, `vfunc_15`).
-* Open and worth doing next: `ControllerInputPointDirectInput::CalculateNewValue` (0x006DD2D0, turns a raw
-  DirectInput value into the game's 0..1 by the point's kind), `ApplyInput` (0x006DD240), `GetData`
-  (0x006DE070) and the three constructors. These decide how a pad or a wheel feels.
+* `ControllerDirectInput::GetData` (0x006DE070) is the read loop: while the DirectInput device has buffered
+  events (`Acquire`, `GetDeviceData` with 20-byte records, first peeked, then taken) it offers each to the
+  input points until one takes it, then gives every point the time.
+* `ControllerInputPointDirectInput::ApplyInput` (0x006DD240) takes a reading that is for this point, and
+  when the value changed stores it and tells the listener the value scaled into the point's range.
+* `CalculateNewValue` (0x006DD2D0) is the whole mapping from DirectInput to the game, by the point's kind:
+
+  | Kind | Reading | Game value |
+  |---|---|---|
+  | 1 (relative axis, mouse) | signed count | the count itself |
+  | 2 (absolute axis) | 0..65535 | reading / 65535, and 1 minus that for the Y axis |
+  | 4, 8, 12 (button, key) | bit 7 | 1 when set, else 0 |
+  | 16 (hat) | angle in 1/100 degree, or -1 | angle / 36000, and 1 when centred |
+
+* `GetType` (0x006DD470) names a point from the DirectInput object it reads: `XAxis`..`RzAxis`, `Slider`
+  (with a `Rel` name each for relative ones), `Button` (also keys), `POV`, else `Unknown`.
+* `ControllerOutputPointDirectInput::vfunc_09` (0x006DD010) is rumble: a strength under 0.00001 stops the
+  DirectInput effect; anything else sets its magnitude to the strength times 10000 and starts it.
+* Still open: the constructors and destructors (they set several virtual tables each) and the 1,187-byte
+  `ControllerDirectInput` constructor, which enumerates the device's objects.
 
 ### Video (Bink)
 
-* `movie::PlayerBink::vfunc_15` (0x00701110) is the movie's frame rate: Bink's frame rate over its divisor.
+* `movie::PlayerBink::vfunc_06` (0x00701290) opens a movie: `BinkSetSoundSystem(BinkOpenDirectSound, ...)`
+  and `BinkSetSoundTrack` for the tracks to play, `BinkSetIO` with the game's own file reader (0x00702530),
+  `BinkOpen(name, 0x0A004000)`, `BinkPause`, the volume, then the picture's size to the renderer.
+* `vfunc_11` (0x00701060) sets the volume: each track gets the volume squared, times 65536.
+* `vfunc_15` (0x00701110) is the movie's frame rate: Bink's frame rate over its divisor.
 * Open: the two `RenderStrategyBink` functions that copy a frame to a texture (0x007017B0, 0x00701BC0).
 
 ## What a mod changes

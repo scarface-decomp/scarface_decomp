@@ -59,6 +59,23 @@ def test_an_import_is_checked_against_the_slot_of_its_own_name():
     assert r["ok"] and r["is_exact"] and r["reloc_unverified"] == 0 and r["reloc_checked"] == 1
 
 
+DECORATED = """
+extern "C" __declspec(dllimport) void __stdcall BinkSetVolume(void* bink, unsigned int track, int volume);
+void __cdecl sub_00500000(void* bink) { BinkSetVolume(bink, 0, 100); }
+"""
+
+
+def test_a_library_that_exports_the_decorated_name_is_checked_by_it():
+    """Bink exports `_BinkSetVolume@12`, underscore and argument bytes included, so the import table spells
+    exactly what follows `__imp_` in the symbol. The plain name it would otherwise be compared with
+    (BinkSetVolume) is not in the table; another function's decorated name is still a mismatch."""
+    image, va, code, _ = link(DECORATED, "sub_00500000", {"__imp__BinkSetVolume@12": SLOT})
+    r = check(imports(image, {SLOT: "_BinkSetVolume@12"}), va, code, DECORATED, "sub_00500000")
+    assert r["ok"] and r["is_exact"] and r["reloc_unverified"] == 0 and r["reloc_checked"] == 1, r
+    r = check(imports(image, {SLOT: "_BinkSetPan@12"}), va, code, DECORATED, "sub_00500000")
+    assert r["ok"] and not r["is_exact"] and "import slot of '_BinkSetPan@12'" in " ".join(r["reloc_mismatch"])
+
+
 def test_the_slot_of_another_import_is_not_a_match():
     image, va, code, _ = link(IMPORTED, "sub_00500000", {"__imp__atoi": SLOT})
     r = check(imports(image, {SLOT: "atol"}), va, code, IMPORTED, "sub_00500000")

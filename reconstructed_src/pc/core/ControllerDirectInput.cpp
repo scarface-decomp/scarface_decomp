@@ -1,9 +1,7 @@
 // ============================================================================
-// SCARFACE: THE WORLD IS YOURS — Retail PC Scarface.exe v1.00.2, core/ControllerDirectInput.cpp (19 verified)
+// SCARFACE: THE WORLD IS YOURS — Retail PC Scarface.exe v1.00.2, core/ControllerDirectInput.cpp (20 verified)
 // GENERATED from reports/verified_registry.json by portal/tools/registry_outputs.py. Do not edit.
-// PROGRESS: 19 of 20 functions matched (95.00%). NOT COMPLETE YET.
-// The 1 still to do are listed in their place in Original_Binary_Order_PC_1002.cpp as "// [TODO] address name (size)"
-// lines, so you can see what is missing and where; matched ones are the C++ itself.
+// PROGRESS: COMPLETE. All 20 functions are matched.
 // Every [VERIFIED] block compiled byte-for-byte with Microsoft (R) 32-bit C/C++ Optimizing Compiler Version 13.10.3052 for 80x86.
 // Blocks marked 'excerpt' are cut from the named source file and are built from that file;
 // every other block compiles on its own. The file as a whole is not one translation unit.
@@ -975,6 +973,115 @@ L_2D:
     }
 L_48:
     return r_eax;
+}
+
+// ============================================================================
+// [VERIFIED] core::ControllerDirectInput::vfunc_19 (0x006DE070, 256 B)
+// By: RRutherrfordd (Founder) | Flags: /O2 /Ot /Oy /G7 /Gd /GR /EHsc /Zp4
+// ============================================================================
+// bin: pc
+// va: 0x006DE070
+// what: Reads the controller's waiting input: while the DirectInput device has buffered events it takes
+// what: them one at a time and offers each to the input points until one takes it; then every input
+// what: point is given the time to settle its value. Nothing is done unless the controller is in use.
+// tool: Claude Fable 5.2
+
+// core::ControllerDirectInput::GetData (PC 0x006DE070, 256 bytes)
+// One buffered event, as DirectInput 8 hands it out (DIDEVICEOBJECTDATA, 0x14 bytes).
+struct DeviceObjectData
+{
+    unsigned int m_Offset;      // +0x00: which object of the device
+    unsigned int m_Data;        // +0x04: its reading
+    unsigned int m_TimeStamp;   // +0x08
+    unsigned int m_Sequence;    // +0x0C
+    unsigned int m_AppData;     // +0x10
+};
+
+// The part of IDirectInputDevice8 this uses.
+struct IDirectInputDevice8
+{
+    virtual long __stdcall vfunc_00();
+    virtual long __stdcall vfunc_01();
+    virtual long __stdcall vfunc_02();
+    virtual long __stdcall vfunc_03();
+    virtual long __stdcall vfunc_04();
+    virtual long __stdcall vfunc_05();
+    virtual long __stdcall vfunc_06();
+    virtual long __stdcall Acquire();                                                                    // +0x1C
+    virtual long __stdcall vfunc_08();
+    virtual long __stdcall vfunc_09();
+    virtual long __stdcall GetDeviceData(unsigned int size, DeviceObjectData* data, unsigned int* count, unsigned int flags);   // +0x28
+};
+
+namespace core {
+
+class ControllerInputPointDirectInput
+{
+public:
+    virtual void vfunc_00();
+    virtual void vfunc_01();
+    virtual void vfunc_02();
+    virtual void vfunc_03();
+    virtual void vfunc_04();
+    virtual void vfunc_05();
+    virtual void vfunc_06();
+    virtual void vfunc_07();
+    virtual void vfunc_08();
+    virtual void vfunc_09();
+    virtual void vfunc_10();
+    virtual void vfunc_11();
+    virtual void vfunc_12();
+    virtual void vfunc_13();
+    virtual void vfunc_14();
+    virtual bool vfunc_15(unsigned int id, unsigned int raw, int time);   // +0x3C: ApplyInput
+    virtual void vfunc_16(int time);                                      // +0x40
+    char m_pad04[0x170];
+    ControllerInputPointDirectInput* m_Next;   // +0x174
+};
+
+class ControllerDirectInput
+{
+public:
+    virtual void vfunc_00();
+    virtual void vfunc_01();
+    virtual int vfunc_02();   // +0x08
+    void GetData(unsigned int a1, int a2);
+    char m_pad04[0x25C];
+    IDirectInputDevice8* m_Device;                    // +0x260
+    ControllerInputPointDirectInput* m_InputPoints;   // +0x264
+};
+
+void ControllerDirectInput::GetData(unsigned int a1, int a2)
+{
+    if (vfunc_02() > 1) {
+        int time = a1;   // the first argument is the time; its slot then holds the event count
+        if (m_Device && m_InputPoints) {
+            do {
+                a1 = 1;
+                if (m_Device->Acquire() < 0) {
+                    break;
+                }
+                DeviceObjectData data;
+                if (m_Device->GetDeviceData(sizeof(DeviceObjectData), &data, &a1, 1) < 0 || a1 == 0) {
+                    break;
+                }
+                a1 = 1;
+                if (m_Device->GetDeviceData(sizeof(DeviceObjectData), &data, &a1, 0) < 0 || a1 == 0) {
+                    break;
+                }
+                for (ControllerInputPointDirectInput* point = m_InputPoints; point; point = point->m_Next) {
+                    if (point->vfunc_15(data.m_Offset, data.m_Data, time)) {
+                        break;
+                    }
+                }
+            } while (a1 == 1);
+        }
+        for (ControllerInputPointDirectInput* point = m_InputPoints; point; point = point->m_Next) {
+            point->vfunc_16(time);
+        }
+    }
+}
+
 }
 
 // ============================================================================
