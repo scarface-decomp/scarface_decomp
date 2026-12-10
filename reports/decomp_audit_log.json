@@ -1,5 +1,13 @@
 [
   {
+    "time": "2026-12-10 07:54:59",
+    "user": "RRutherrfordd (Founder)",
+    "action": "VERIFIED",
+    "symbol": "10 function(s) submitted by RRutherrfordd (Founder)",
+    "va": "",
+    "bytes": "checked again on import"
+  },
+  {
     "time": "2026-12-10 07:36:33",
     "user": "RRutherrfordd (Founder)",
     "action": "VERIFIED",
@@ -1985,12 +1993,5 @@
     "symbol": "sub_0041A6E0",
     "va": "PC 0x0041A6E0",
     "bytes": "76/76 B"
-  },
-  {
-    "time": "2026-12-07 01:20:18",
-    "user": "RRutherrfordd (Founder)",
-    "action": "REVISED",
-    "symbol": "pure3d::ShadowMeshVertices::vfunc_03",
-    "va": "PC 0x006805D0"
   }
 ]

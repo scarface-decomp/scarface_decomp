@@ -1,8 +1,8 @@
 // ============================================================================
-// SCARFACE: THE WORLD IS YOURS — Retail PC Scarface.exe v1.00.2, core/ControllerDirectInput.cpp (12 verified)
+// SCARFACE: THE WORLD IS YOURS — Retail PC Scarface.exe v1.00.2, core/ControllerDirectInput.cpp (19 verified)
 // GENERATED from reports/verified_registry.json by portal/tools/registry_outputs.py. Do not edit.
-// PROGRESS: 12 of 20 functions matched (60.00%). NOT COMPLETE YET.
-// The 8 still to do are listed in their place in Original_Binary_Order_PC_1002.cpp as "// [TODO] address name (size)"
+// PROGRESS: 19 of 20 functions matched (95.00%). NOT COMPLETE YET.
+// The 1 still to do are listed in their place in Original_Binary_Order_PC_1002.cpp as "// [TODO] address name (size)"
 // lines, so you can see what is missing and where; matched ones are the C++ itself.
 // Every [VERIFIED] block compiled byte-for-byte with Microsoft (R) 32-bit C/C++ Optimizing Compiler Version 13.10.3052 for 80x86.
 // Blocks marked 'excerpt' are cut from the named source file and are built from that file;
@@ -190,6 +190,368 @@ int Obj::sub_006DDC90(char* s)
 }
 
 // ============================================================================
+// [VERIFIED] core::ControllerDirectInput::vfunc_14 (0x006DDD10, 115 B)
+// By: RRutherrfordd (Founder) | Flags: /O2 /Ot /Oy /G7 /Gd /GR /EHsc /Zp4
+// ============================================================================
+// bin: pc
+// va: 0x006DDD10
+// what: How many of the controller's output points are of the named type (all of them count as 0 without a name).
+// tool: Claude Fable 5.2
+
+// core::ControllerDirectInput::vfunc_14 (PC 0x006DDD10, 115 bytes)
+#include <string.h>
+
+// The DirectInput controller keeps two linked lists: its input points (buttons and axes) from +0x264,
+// linked through +0x174, and its output points (rumble) from +0x270, linked through +0x19C.
+namespace core {
+
+class ControllerInputPointDirectInput
+{
+public:
+    virtual void vfunc_00();
+    virtual void vfunc_01();
+    virtual void vfunc_02();
+    virtual void vfunc_03();
+    virtual const char* vfunc_04();   // +0x10: the point's name
+    virtual const char* vfunc_05();   // +0x14: its type name
+    char m_pad04[0x170];
+    ControllerInputPointDirectInput* m_Next;   // +0x174
+};
+
+class ControllerOutputPointDirectInput
+{
+public:
+    virtual void vfunc_00();
+    virtual void vfunc_01();
+    virtual void vfunc_02();
+    virtual void vfunc_03();
+    virtual const char* vfunc_04();   // +0x10
+    virtual const char* vfunc_05();   // +0x14: its type name
+    char m_pad04[0x198];
+    ControllerOutputPointDirectInput* m_Next;   // +0x19C
+};
+
+class ControllerDirectInput
+{
+public:
+    ControllerInputPointDirectInput* vfunc_12(int index);
+    ControllerOutputPointDirectInput* vfunc_17(int index);
+    ControllerInputPointDirectInput* vfunc_11(const char* name);
+    int vfunc_14(const char* type);
+    int vfunc_10(const char* type, int a2);
+    int vfunc_15(const char* type, int a2);
+    char m_pad00[0x264];
+    ControllerInputPointDirectInput* m_InputPoints;     // +0x264
+    char m_pad268[0x8];
+    ControllerOutputPointDirectInput* m_OutputPoints;   // +0x270
+};
+
+int ControllerDirectInput::vfunc_14(const char* type)
+{
+    int count = 0;
+    if (type) {
+        for (ControllerOutputPointDirectInput* point = m_OutputPoints; point; point = point->m_Next) {
+            if (strcmp(point->vfunc_05(), type) == 0) {
+                count++;
+            }
+        }
+    }
+    return count;
+}
+
+}
+
+// ============================================================================
+// [VERIFIED] core::ControllerDirectInput::vfunc_11 (0x006DDD90, 67 B)
+// By: RRutherrfordd (Founder) | Flags: /O2 /Ot /Oy /G6 /Gd /GR /EHsc /Zp4
+// ============================================================================
+// bin: pc
+// va: 0x006DDD90
+// what: The controller's input point with the given name (letter case aside); 0 when it has none by that name.
+// tool: Claude Fable 5.2
+
+// core::ControllerDirectInput::vfunc_11 (PC 0x006DDD90, 67 bytes)
+extern "C" __declspec(dllimport) int __cdecl _strcmpi(const char* a, const char* b);
+
+// The DirectInput controller keeps two linked lists: its input points (buttons and axes) from +0x264,
+// linked through +0x174, and its output points (rumble) from +0x270, linked through +0x19C.
+namespace core {
+
+class ControllerInputPointDirectInput
+{
+public:
+    virtual void vfunc_00();
+    virtual void vfunc_01();
+    virtual void vfunc_02();
+    virtual void vfunc_03();
+    virtual const char* vfunc_04();   // +0x10: the point's name
+    virtual const char* vfunc_05();   // +0x14: its type name
+    char m_pad04[0x170];
+    ControllerInputPointDirectInput* m_Next;   // +0x174
+};
+
+class ControllerOutputPointDirectInput
+{
+public:
+    virtual void vfunc_00();
+    virtual void vfunc_01();
+    virtual void vfunc_02();
+    virtual void vfunc_03();
+    virtual const char* vfunc_04();   // +0x10
+    virtual const char* vfunc_05();   // +0x14: its type name
+    char m_pad04[0x198];
+    ControllerOutputPointDirectInput* m_Next;   // +0x19C
+};
+
+class ControllerDirectInput
+{
+public:
+    ControllerInputPointDirectInput* vfunc_12(int index);
+    ControllerOutputPointDirectInput* vfunc_17(int index);
+    ControllerInputPointDirectInput* vfunc_11(const char* name);
+    int vfunc_14(const char* type);
+    int vfunc_10(const char* type, int a2);
+    int vfunc_15(const char* type, int a2);
+    char m_pad00[0x264];
+    ControllerInputPointDirectInput* m_InputPoints;     // +0x264
+    char m_pad268[0x8];
+    ControllerOutputPointDirectInput* m_OutputPoints;   // +0x270
+};
+
+ControllerInputPointDirectInput* ControllerDirectInput::vfunc_11(const char* name)
+{
+    for (ControllerInputPointDirectInput* point = m_InputPoints; point; point = point->m_Next) {
+        const char* own = point->vfunc_04();
+        if (_strcmpi(own, name) == 0) {
+            return point;
+        }
+    }
+    return 0;
+}
+
+}
+
+// ============================================================================
+// [VERIFIED] core::ControllerDirectInput::vfunc_16 (0x006DDDE0, 103 B)
+// By: RRutherrfordd (Founder) | Flags: /O2 /Ot /Oy /G7 /Gd /GR /EHsc /Zp4
+// ============================================================================
+// bin: pc
+// va: 0x006DDDE0
+// what: The controller's output point with exactly the given name; 0 when it has none by that name.
+// tool: Claude Fable 5.2
+
+// core::ControllerDirectInput::vfunc_16 (PC 0x006DDDE0, 103 bytes)
+#include <string.h>
+
+// The DirectInput controller keeps two linked lists: its input points (buttons and axes) from +0x264,
+// linked through +0x174, and its output points (rumble) from +0x270, linked through +0x19C.
+namespace core {
+
+class ControllerInputPointDirectInput
+{
+public:
+    virtual void vfunc_00();
+    virtual void vfunc_01();
+    virtual void vfunc_02();
+    virtual void vfunc_03();
+    virtual const char* vfunc_04();   // +0x10: the point's name
+    virtual const char* vfunc_05();   // +0x14: its type name
+    char m_pad04[0x170];
+    ControllerInputPointDirectInput* m_Next;   // +0x174
+};
+
+class ControllerOutputPointDirectInput
+{
+public:
+    virtual void vfunc_00();
+    virtual void vfunc_01();
+    virtual void vfunc_02();
+    virtual void vfunc_03();
+    virtual const char* vfunc_04();   // +0x10
+    virtual const char* vfunc_05();   // +0x14: its type name
+    char m_pad04[0x198];
+    ControllerOutputPointDirectInput* m_Next;   // +0x19C
+};
+
+class ControllerDirectInput
+{
+public:
+    ControllerInputPointDirectInput* vfunc_12(int index);
+    ControllerOutputPointDirectInput* vfunc_17(int index);
+    ControllerInputPointDirectInput* vfunc_11(const char* name);
+    int vfunc_14(const char* type);
+    ControllerOutputPointDirectInput* vfunc_16(const char* name);
+    char m_pad00[0x264];
+    ControllerInputPointDirectInput* m_InputPoints;     // +0x264
+    char m_pad268[0x8];
+    ControllerOutputPointDirectInput* m_OutputPoints;   // +0x270
+};
+
+ControllerOutputPointDirectInput* ControllerDirectInput::vfunc_16(const char* name)
+{
+    for (ControllerOutputPointDirectInput* point = m_OutputPoints; point; point = point->m_Next) {
+        if (strcmp(name, point->vfunc_04()) == 0) {
+            return point;
+        }
+    }
+    return 0;
+}
+
+}
+
+// ============================================================================
+// [VERIFIED] core::ControllerDirectInput::vfunc_10 (0x006DDE50, 115 B)
+// By: RRutherrfordd (Founder) | Flags: /O2 /Ot /Oy /G7 /Gd /GR /EHsc /Zp4
+// ============================================================================
+// bin: pc
+// va: 0x006DDE50
+// what: The controller's n-th input point of the named type (counting only points of that type); 0 without a
+// what: name or when there are not that many.
+// tool: Claude Fable 5.2
+
+// core::ControllerDirectInput::vfunc_10 (PC 0x006DDE50, 115 bytes)
+#include <string.h>
+
+// The DirectInput controller keeps two linked lists: its input points (buttons and axes) from +0x264,
+// linked through +0x174, and its output points (rumble) from +0x270, linked through +0x19C.
+namespace core {
+
+class ControllerInputPointDirectInput
+{
+public:
+    virtual void vfunc_00();
+    virtual void vfunc_01();
+    virtual void vfunc_02();
+    virtual void vfunc_03();
+    virtual const char* vfunc_04();   // +0x10: the point's name
+    virtual const char* vfunc_05();   // +0x14: its type name
+    char m_pad04[0x170];
+    ControllerInputPointDirectInput* m_Next;   // +0x174
+};
+
+class ControllerOutputPointDirectInput
+{
+public:
+    virtual void vfunc_00();
+    virtual void vfunc_01();
+    virtual void vfunc_02();
+    virtual void vfunc_03();
+    virtual const char* vfunc_04();   // +0x10
+    virtual const char* vfunc_05();   // +0x14: its type name
+    char m_pad04[0x198];
+    ControllerOutputPointDirectInput* m_Next;   // +0x19C
+};
+
+class ControllerDirectInput
+{
+public:
+    ControllerInputPointDirectInput* vfunc_12(int index);
+    ControllerOutputPointDirectInput* vfunc_17(int index);
+    ControllerInputPointDirectInput* vfunc_11(const char* name);
+    int vfunc_14(const char* type);
+    ControllerInputPointDirectInput* vfunc_10(const char* type, int index);
+    ControllerOutputPointDirectInput* vfunc_15(const char* type, int index);
+    char m_pad00[0x264];
+    ControllerInputPointDirectInput* m_InputPoints;     // +0x264
+    char m_pad268[0x8];
+    ControllerOutputPointDirectInput* m_OutputPoints;   // +0x270
+};
+
+ControllerInputPointDirectInput* ControllerDirectInput::vfunc_10(const char* type, int index)
+{
+    if (type) {
+        int found = 0;
+        for (ControllerInputPointDirectInput* point = m_InputPoints; point; point = point->m_Next) {
+            if (strcmp(point->vfunc_05(), type) == 0) {
+                if (found == index) {
+                    return point;
+                }
+                found++;
+            }
+        }
+    }
+    return 0;
+}
+
+}
+
+// ============================================================================
+// [VERIFIED] core::ControllerDirectInput::vfunc_15 (0x006DDED0, 115 B)
+// By: RRutherrfordd (Founder) | Flags: /O2 /Ot /Oy /G7 /Gd /GR /EHsc /Zp4
+// ============================================================================
+// bin: pc
+// va: 0x006DDED0
+// what: The controller's n-th output point of the named type (counting only points of that type); 0 without a
+// what: name or when there are not that many.
+// tool: Claude Fable 5.2
+
+// core::ControllerDirectInput::vfunc_15 (PC 0x006DDED0, 115 bytes)
+#include <string.h>
+
+// The DirectInput controller keeps two linked lists: its input points (buttons and axes) from +0x264,
+// linked through +0x174, and its output points (rumble) from +0x270, linked through +0x19C.
+namespace core {
+
+class ControllerInputPointDirectInput
+{
+public:
+    virtual void vfunc_00();
+    virtual void vfunc_01();
+    virtual void vfunc_02();
+    virtual void vfunc_03();
+    virtual const char* vfunc_04();   // +0x10: the point's name
+    virtual const char* vfunc_05();   // +0x14: its type name
+    char m_pad04[0x170];
+    ControllerInputPointDirectInput* m_Next;   // +0x174
+};
+
+class ControllerOutputPointDirectInput
+{
+public:
+    virtual void vfunc_00();
+    virtual void vfunc_01();
+    virtual void vfunc_02();
+    virtual void vfunc_03();
+    virtual const char* vfunc_04();   // +0x10
+    virtual const char* vfunc_05();   // +0x14: its type name
+    char m_pad04[0x198];
+    ControllerOutputPointDirectInput* m_Next;   // +0x19C
+};
+
+class ControllerDirectInput
+{
+public:
+    ControllerInputPointDirectInput* vfunc_12(int index);
+    ControllerOutputPointDirectInput* vfunc_17(int index);
+    ControllerInputPointDirectInput* vfunc_11(const char* name);
+    int vfunc_14(const char* type);
+    ControllerInputPointDirectInput* vfunc_10(const char* type, int index);
+    ControllerOutputPointDirectInput* vfunc_15(const char* type, int index);
+    char m_pad00[0x264];
+    ControllerInputPointDirectInput* m_InputPoints;     // +0x264
+    char m_pad268[0x8];
+    ControllerOutputPointDirectInput* m_OutputPoints;   // +0x270
+};
+
+ControllerOutputPointDirectInput* ControllerDirectInput::vfunc_15(const char* type, int index)
+{
+    if (type) {
+        int found = 0;
+        for (ControllerOutputPointDirectInput* point = m_OutputPoints; point; point = point->m_Next) {
+            if (strcmp(point->vfunc_05(), type) == 0) {
+                if (found == index) {
+                    return point;
+                }
+                found++;
+            }
+        }
+    }
+    return 0;
+}
+
+}
+
+// ============================================================================
 // [VERIFIED] core::ControllerDirectInput::vfunc_08 (0x006DDF50, 7 B)
 // By: RRutherrfordd (Founder) | Flags: /O2 /Ot /Oy /G6 /Gd /GR /EHsc /Zp4
 // What it does: Returns the number stored at +0x26C in the controller.
@@ -224,6 +586,76 @@ int ControllerDirectInput::vfunc_08()
 {
     return m_Field26C;
 }
+}
+
+// ============================================================================
+// [VERIFIED] core::ControllerDirectInput::vfunc_12 (0x006DDF60, 38 B)
+// By: RRutherrfordd (Founder) | Flags: /O2 /Ot /Oy /G7 /Gd /GR /EHsc /Zp4
+// ============================================================================
+// bin: pc
+// va: 0x006DDF60
+// what: The controller's input point (button or axis) with the given number, counting along its list; 0 when
+// what: there are not that many.
+// tool: Claude Fable 5.2
+
+// core::ControllerDirectInput::vfunc_12 (PC 0x006DDF60, 38 bytes)
+// The DirectInput controller keeps two linked lists: its input points (buttons and axes) from +0x264,
+// linked through +0x174, and its output points (rumble) from +0x270, linked through +0x19C.
+namespace core {
+
+class ControllerInputPointDirectInput
+{
+public:
+    virtual void vfunc_00();
+    virtual void vfunc_01();
+    virtual void vfunc_02();
+    virtual void vfunc_03();
+    virtual const char* vfunc_04();   // +0x10: the point's name
+    virtual const char* vfunc_05();   // +0x14: its type name
+    char m_pad04[0x170];
+    ControllerInputPointDirectInput* m_Next;   // +0x174
+};
+
+class ControllerOutputPointDirectInput
+{
+public:
+    virtual void vfunc_00();
+    virtual void vfunc_01();
+    virtual void vfunc_02();
+    virtual void vfunc_03();
+    virtual const char* vfunc_04();   // +0x10
+    virtual const char* vfunc_05();   // +0x14: its type name
+    char m_pad04[0x198];
+    ControllerOutputPointDirectInput* m_Next;   // +0x19C
+};
+
+class ControllerDirectInput
+{
+public:
+    ControllerInputPointDirectInput* vfunc_12(int index);
+    ControllerOutputPointDirectInput* vfunc_17(int index);
+    ControllerInputPointDirectInput* vfunc_11(const char* name);
+    int vfunc_14(const char* type);
+    int vfunc_10(const char* type, int a2);
+    int vfunc_15(const char* type, int a2);
+    char m_pad00[0x264];
+    ControllerInputPointDirectInput* m_InputPoints;     // +0x264
+    char m_pad268[0x8];
+    ControllerOutputPointDirectInput* m_OutputPoints;   // +0x270
+};
+
+ControllerInputPointDirectInput* ControllerDirectInput::vfunc_12(int index)
+{
+    int i = 0;
+    for (ControllerInputPointDirectInput* point = m_InputPoints; point; point = point->m_Next) {
+        if (i == index) {
+            return point;
+        }
+        i++;
+    }
+    return 0;
+}
+
 }
 
 // ============================================================================
@@ -266,6 +698,76 @@ int ControllerDirectInput::vfunc_13()
 {
     return m_Field278;
 }
+}
+
+// ============================================================================
+// [VERIFIED] core::ControllerDirectInput::vfunc_17 (0x006DDFA0, 38 B)
+// By: RRutherrfordd (Founder) | Flags: /O2 /Ot /Oy /G7 /Gd /GR /EHsc /Zp4
+// ============================================================================
+// bin: pc
+// va: 0x006DDFA0
+// what: The controller's output point (rumble motor) with the given number, counting along its list; 0 when
+// what: there are not that many.
+// tool: Claude Fable 5.2
+
+// core::ControllerDirectInput::vfunc_17 (PC 0x006DDFA0, 38 bytes)
+// The DirectInput controller keeps two linked lists: its input points (buttons and axes) from +0x264,
+// linked through +0x174, and its output points (rumble) from +0x270, linked through +0x19C.
+namespace core {
+
+class ControllerInputPointDirectInput
+{
+public:
+    virtual void vfunc_00();
+    virtual void vfunc_01();
+    virtual void vfunc_02();
+    virtual void vfunc_03();
+    virtual const char* vfunc_04();   // +0x10: the point's name
+    virtual const char* vfunc_05();   // +0x14: its type name
+    char m_pad04[0x170];
+    ControllerInputPointDirectInput* m_Next;   // +0x174
+};
+
+class ControllerOutputPointDirectInput
+{
+public:
+    virtual void vfunc_00();
+    virtual void vfunc_01();
+    virtual void vfunc_02();
+    virtual void vfunc_03();
+    virtual const char* vfunc_04();   // +0x10
+    virtual const char* vfunc_05();   // +0x14: its type name
+    char m_pad04[0x198];
+    ControllerOutputPointDirectInput* m_Next;   // +0x19C
+};
+
+class ControllerDirectInput
+{
+public:
+    ControllerInputPointDirectInput* vfunc_12(int index);
+    ControllerOutputPointDirectInput* vfunc_17(int index);
+    ControllerInputPointDirectInput* vfunc_11(const char* name);
+    int vfunc_14(const char* type);
+    int vfunc_10(const char* type, int a2);
+    int vfunc_15(const char* type, int a2);
+    char m_pad00[0x264];
+    ControllerInputPointDirectInput* m_InputPoints;     // +0x264
+    char m_pad268[0x8];
+    ControllerOutputPointDirectInput* m_OutputPoints;   // +0x270
+};
+
+ControllerOutputPointDirectInput* ControllerDirectInput::vfunc_17(int index)
+{
+    int i = 0;
+    for (ControllerOutputPointDirectInput* point = m_OutputPoints; point; point = point->m_Next) {
+        if (i == index) {
+            return point;
+        }
+        i++;
+    }
+    return 0;
+}
+
 }
 
 // ============================================================================
