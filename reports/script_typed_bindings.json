@@ -9431,6 +9431,4257 @@
      "how": "jmp"
     }
    ]
+  },
+  "pc": {
+   "typed": [
+    {
+     "class": "",
+     "name": "CDT_EnableCapability",
+     "function": "0x0057C880",
+     "prototype": "void CDT_EnableCapability(ScriptObject*, unsigned int, bool)",
+     "returns": "void",
+     "arguments": [
+      "ScriptObject*",
+      "unsigned int",
+      "bool"
+     ],
+     "fewest": 4,
+     "most": 4,
+     "registered_at": "0x0058A250",
+     "functor": ".?AV?$Function3@XPAVScriptObject@@I_N@CScript@@"
+    },
+    {
+     "class": "",
+     "name": "CDT_Initialize",
+     "function": "0x0057D4D0",
+     "prototype": "void CDT_Initialize(ScriptObject*, unsigned int)",
+     "returns": "void",
+     "arguments": [
+      "ScriptObject*",
+      "unsigned int"
+     ],
+     "fewest": 3,
+     "most": 3,
+     "registered_at": "0x0058A217",
+     "functor": ".?AV?$Function2@XPAVScriptObject@@I@CScript@@"
+    },
+    {
+     "class": "",
+     "name": "CheckForNPCResponse",
+     "function": "0x00536690",
+     "prototype": "void CheckForNPCResponse(ScriptObject*, const char*, const char*, bool)",
+     "returns": "void",
+     "arguments": [
+      "ScriptObject*",
+      "const char*",
+      "const char*",
+      "bool"
+     ],
+     "fewest": 4,
+     "most": 5,
+     "registered_at": "0x00526EF4",
+     "functor": ".?AV?$Function4@XPAVScriptObject@@PBDPBD_N@CScript@@"
+    },
+    {
+     "class": "",
+     "name": "CollisionBehaviourGroup_Add",
+     "function": "0x00421640",
+     "prototype": "void CollisionBehaviourGroup_Add(const char*, const char*)",
+     "returns": "void",
+     "arguments": [
+      "const char*",
+      "const char*"
+     ],
+     "fewest": 3,
+     "most": 3,
+     "registered_at": "0x0041FD89",
+     "functor": ".?AV?$Function2@XPBDPBD@CScript@@"
+    },
+    {
+     "class": "",
+     "name": "CollisionBehaviourGroup_AddWorld",
+     "function": "0x00421690",
+     "prototype": "void CollisionBehaviourGroup_AddWorld(const char*)",
+     "returns": "void",
+     "arguments": [
+      "const char*"
+     ],
+     "fewest": 2,
+     "most": 2,
+     "registered_at": "0x0041FDC2",
+     "functor": ".?AV?$Function1@XPBD@CScript@@"
+    },
+    {
+     "class": "",
+     "name": "CollisionObjectSurfaceType_Add",
+     "function": "0x00421E90",
+     "prototype": "void CollisionObjectSurfaceType_Add(const char*, const char*)",
+     "returns": "void",
+     "arguments": [
+      "const char*",
+      "const char*"
+     ],
+     "fewest": 3,
+     "most": 3,
+     "registered_at": "0x0041FD50",
+     "functor": ".?AV?$Function2@XPBDPBD@CScript@@"
+    },
+    {
+     "class": "",
+     "name": "CollisionSurfaceType_SetGroup",
+     "function": "0x00424DD0",
+     "prototype": "void CollisionSurfaceType_SetGroup(ScriptObject*)",
+     "returns": "void",
+     "arguments": [
+      "ScriptObject*"
+     ],
+     "fewest": 2,
+     "most": 2,
+     "registered_at": "0x0041FD17",
+     "functor": ".?AV?$Function1@XPAVScriptObject@@@CScript@@"
+    },
+    {
+     "class": "",
+     "name": "CVM_EnabledTrafficTemplate",
+     "function": "0x004F4AC0",
+     "prototype": "void CVM_EnabledTrafficTemplate(const char*, bool)",
+     "returns": "void",
+     "arguments": [
+      "const char*",
+      "bool"
+     ],
+     "fewest": 3,
+     "most": 3,
+     "registered_at": "0x004F53BB",
+     "functor": ".?AV?$Function2@XPBD_N@CScript@@"
+    },
+    {
+     "class": "",
+     "name": "CVM_GetCurrentSpawnRegion",
+     "function": "0x004F4B00",
+     "prototype": "const char* CVM_GetCurrentSpawnRegion()",
+     "returns": "const char*",
+     "arguments": [],
+     "fewest": 1,
+     "most": 1,
+     "registered_at": "0x004F5466",
+     "functor": ".?AV?$Function0@PBD@CScript@@"
+    },
+    {
+     "class": "",
+     "name": "CVM_IsEventLoading",
+     "function": "0x004F4AF0",
+     "prototype": "bool CVM_IsEventLoading()",
+     "returns": "bool",
+     "arguments": [],
+     "fewest": 1,
+     "most": 1,
+     "registered_at": "0x004F542D",
+     "functor": ".?AV?$Function0@_N@CScript@@"
+    },
+    {
+     "class": "",
+     "name": "CVM_IsMissionLoading",
+     "function": "0x004F4AE0",
+     "prototype": "bool CVM_IsMissionLoading()",
+     "returns": "bool",
+     "arguments": [],
+     "fewest": 1,
+     "most": 1,
+     "registered_at": "0x004F53F4",
+     "functor": ".?AV?$Function0@_N@CScript@@"
+    },
+    {
+     "class": "",
+     "name": "CVM_IsTemplateLoaded",
+     "function": "0x004F4A40",
+     "prototype": "bool CVM_IsTemplateLoaded(const char*)",
+     "returns": "bool",
+     "arguments": [
+      "const char*"
+     ],
+     "fewest": 2,
+     "most": 2,
+     "registered_at": "0x004F52D7",
+     "functor": ".?AV?$Function1@_NPBD@CScript@@"
+    },
+    {
+     "class": "",
+     "name": "CVM_SetNestSpawnObjectsEnabled",
+     "function": "0x004F4AA0",
+     "prototype": "void CVM_SetNestSpawnObjectsEnabled(bool)",
+     "returns": "void",
+     "arguments": [
+      "bool"
+     ],
+     "fewest": 2,
+     "most": 2,
+     "registered_at": "0x004F5382",
+     "functor": ".?AV?$Function1@X_N@CScript@@"
+    },
+    {
+     "class": "",
+     "name": "CVM_SetSpawnObjectsEnabled",
+     "function": "0x004F4A80",
+     "prototype": "void CVM_SetSpawnObjectsEnabled(bool)",
+     "returns": "void",
+     "arguments": [
+      "bool"
+     ],
+     "fewest": 2,
+     "most": 2,
+     "registered_at": "0x004F5349",
+     "functor": ".?AV?$Function1@X_N@CScript@@"
+    },
+    {
+     "class": "",
+     "name": "CVM_SetTrafficEnabled",
+     "function": "0x004F4A60",
+     "prototype": "void CVM_SetTrafficEnabled(bool)",
+     "returns": "void",
+     "arguments": [
+      "bool"
+     ],
+     "fewest": 2,
+     "most": 2,
+     "registered_at": "0x004F5310",
+     "functor": ".?AV?$Function1@X_N@CScript@@"
+    },
+    {
+     "class": "",
+     "name": "FindObject",
+     "function": "0x00444540",
+     "prototype": "ScriptObject* FindObject(const char*, unsigned int)",
+     "returns": "ScriptObject*",
+     "arguments": [
+      "const char*",
+      "unsigned int"
+     ],
+     "fewest": 2,
+     "most": 2,
+     "registered_at": "0x00447B6A",
+     "functor": ".?AV?$Function2@PAVScriptObject@@PBDI@CScript@@"
+    },
+    {
+     "class": "",
+     "name": "InitializeFireObjectPool",
+     "function": "0x0059BF50",
+     "prototype": "void InitializeFireObjectPool()",
+     "returns": "void",
+     "arguments": [],
+     "fewest": 1,
+     "most": 1,
+     "registered_at": "0x0059C81C",
+     "functor": ".?AV?$Function0@X@CScript@@",
+     "thunk_to": "0x0059BCD0"
+    },
+    {
+     "class": "",
+     "name": "IsTextbibleKey",
+     "function": "0x00438D90",
+     "prototype": "bool IsTextbibleKey(char*)",
+     "returns": "bool",
+     "arguments": [
+      "char*"
+     ],
+     "fewest": 2,
+     "most": 2,
+     "registered_at": "0x0043AB83",
+     "functor": ".?AV?$Function1@_NPAD@CScript@@"
+    },
+    {
+     "class": "",
+     "name": "SoundFindBestPoi",
+     "function": "0x005F0070",
+     "prototype": "int SoundFindBestPoi(bool)",
+     "returns": "int",
+     "arguments": [
+      "bool"
+     ],
+     "fewest": 2,
+     "most": 2,
+     "registered_at": "0x005F01F7",
+     "functor": ".?AV?$Function1@H_N@CScript@@"
+    },
+    {
+     "class": "",
+     "name": "SoundFindCurrentLocation",
+     "function": "0x005EFEC0",
+     "prototype": "int SoundFindCurrentLocation()",
+     "returns": "int",
+     "arguments": [],
+     "fewest": 1,
+     "most": 1,
+     "registered_at": "0x005EFF97",
+     "functor": ".?AV?$Function0@H@CScript@@"
+    },
+    {
+     "class": "",
+     "name": "SoundNotifyCombatTaunt",
+     "function": "0x005EE6A0",
+     "prototype": "void SoundNotifyCombatTaunt(ScriptObject*)",
+     "returns": "void",
+     "arguments": [
+      "ScriptObject*"
+     ],
+     "fewest": 2,
+     "most": 2,
+     "registered_at": "0x005EFBA7",
+     "functor": ".?AV?$Function1@XPAVScriptObject@@@CScript@@"
+    },
+    {
+     "class": "",
+     "name": "StartFireUsingTemplate",
+     "function": "0x0059C360",
+     "prototype": "ScriptObject* StartFireUsingTemplate(ScriptObject*)",
+     "returns": "ScriptObject*",
+     "arguments": [
+      "ScriptObject*"
+     ],
+     "fewest": 2,
+     "most": 2,
+     "registered_at": "0x0059C7AA",
+     "functor": ".?AV?$Function1@PAVScriptObject@@PAV1@@CScript@@"
+    },
+    {
+     "class": "",
+     "name": "StartFireUsingTemplateAt",
+     "function": "0x0059C390",
+     "prototype": "ScriptObject* StartFireUsingTemplateAt(ScriptObject*, ScriptObject*)",
+     "returns": "ScriptObject*",
+     "arguments": [
+      "ScriptObject*",
+      "ScriptObject*"
+     ],
+     "fewest": 3,
+     "most": 3,
+     "registered_at": "0x0059C7E3",
+     "functor": ".?AV?$Function2@PAVScriptObject@@PAV1@PAV1@@CScript@@"
+    },
+    {
+     "class": "",
+     "name": "TerminateFireObjectPool",
+     "function": "0x0059BB90",
+     "prototype": "void TerminateFireObjectPool()",
+     "returns": "void",
+     "arguments": [],
+     "fewest": 1,
+     "most": 1,
+     "registered_at": "0x0059C855",
+     "functor": ".?AV?$Function0@X@CScript@@",
+     "thunk_to": "0x0059BAF0"
+    },
+    {
+     "class": "",
+     "name": "VectorAdd",
+     "function": "0x004BF8C0",
+     "prototype": "math::Vector VectorAdd(math::Vector, math::Vector)",
+     "returns": "math::Vector",
+     "arguments": [
+      "math::Vector",
+      "math::Vector"
+     ],
+     "fewest": 3,
+     "most": 3,
+     "registered_at": "0x004C01BB",
+     "functor": ".?AV?$Function2@VVector@math@@V12@V12@@CScript@@"
+    },
+    {
+     "class": "",
+     "name": "VectorDistance",
+     "function": "0x004BF9A0",
+     "prototype": "float VectorDistance(math::Vector, math::Vector)",
+     "returns": "float",
+     "arguments": [
+      "math::Vector",
+      "math::Vector"
+     ],
+     "fewest": 3,
+     "most": 3,
+     "registered_at": "0x004C00D7",
+     "functor": ".?AV?$Function2@MVVector@math@@V12@@CScript@@"
+    },
+    {
+     "class": "",
+     "name": "VectorDot",
+     "function": "0x004BF8A0",
+     "prototype": "float VectorDot(math::Vector, math::Vector)",
+     "returns": "float",
+     "arguments": [
+      "math::Vector",
+      "math::Vector"
+     ],
+     "fewest": 3,
+     "most": 3,
+     "registered_at": "0x004C0110",
+     "functor": ".?AV?$Function2@MVVector@math@@V12@@CScript@@"
+    },
+    {
+     "class": "",
+     "name": "VectorMagnitude",
+     "function": "0x004BF9E0",
+     "prototype": "float VectorMagnitude(math::Vector)",
+     "returns": "float",
+     "arguments": [
+      "math::Vector"
+     ],
+     "fewest": 2,
+     "most": 2,
+     "registered_at": "0x004C0182",
+     "functor": ".?AV?$Function1@MVVector@math@@@CScript@@"
+    },
+    {
+     "class": "",
+     "name": "VectorNormalize",
+     "function": "0x004BF770",
+     "prototype": "math::Vector VectorNormalize(math::Vector)",
+     "returns": "math::Vector",
+     "arguments": [
+      "math::Vector"
+     ],
+     "fewest": 2,
+     "most": 2,
+     "registered_at": "0x004C0149",
+     "functor": ".?AV?$Function1@VVector@math@@V12@@CScript@@"
+    },
+    {
+     "class": "",
+     "name": "VectorScale",
+     "function": "0x004BFA00",
+     "prototype": "math::Vector VectorScale(math::Vector, float)",
+     "returns": "math::Vector",
+     "arguments": [
+      "math::Vector",
+      "float"
+     ],
+     "fewest": 3,
+     "most": 3,
+     "registered_at": "0x004C022D",
+     "functor": ".?AV?$Function2@VVector@math@@V12@M@CScript@@"
+    },
+    {
+     "class": "",
+     "name": "VectorSubtract",
+     "function": "0x004BF910",
+     "prototype": "math::Vector VectorSubtract(math::Vector, math::Vector)",
+     "returns": "math::Vector",
+     "arguments": [
+      "math::Vector",
+      "math::Vector"
+     ],
+     "fewest": 3,
+     "most": 3,
+     "registered_at": "0x004C01F4",
+     "functor": ".?AV?$Function2@VVector@math@@V12@V12@@CScript@@"
+    },
+    {
+     "class": "AIActionTreeCreatingTask",
+     "name": "AddActionEnterLoopingStateDecideLengthAutomatically",
+     "function": "0x004F8550",
+     "prototype": "void AIActionTreeCreatingTask::AddActionEnterLoopingStateDecideLengthAutomatically(const char*, const char*)",
+     "returns": "void",
+     "arguments": [
+      "const char*",
+      "const char*"
+     ],
+     "fewest": 3,
+     "most": 4,
+     "registered_at": "0x0052707F",
+     "functor": ".?AV?$Method2@XPBDPBD@CScript@@"
+    },
+    {
+     "class": "AIActionTreeCreatingTask",
+     "name": "AddActionEnterLoopingStateForAverageInteractTime",
+     "function": "0x004F7FA0",
+     "prototype": "void AIActionTreeCreatingTask::AddActionEnterLoopingStateForAverageInteractTime(const char*, const char*)",
+     "returns": "void",
+     "arguments": [
+      "const char*",
+      "const char*"
+     ],
+     "fewest": 3,
+     "most": 4,
+     "registered_at": "0x0052710C",
+     "functor": ".?AV?$Method2@XPBDPBD@CScript@@"
+    },
+    {
+     "class": "AIActionTreeCreatingTask",
+     "name": "AddActionEnterLoopingStateIndefinitely",
+     "function": "0x004F8000",
+     "prototype": "void AIActionTreeCreatingTask::AddActionEnterLoopingStateIndefinitely(const char*, const char*)",
+     "returns": "void",
+     "arguments": [
+      "const char*",
+      "const char*"
+     ],
+     "fewest": 3,
+     "most": 4,
+     "registered_at": "0x00527197",
+     "functor": ".?AV?$Method2@XPBDPBD@CScript@@"
+    },
+    {
+     "class": "AIActionTreeCreatingTask",
+     "name": "AddActionPlayAnim",
+     "function": "0x004F7F50",
+     "prototype": "void AIActionTreeCreatingTask::AddActionPlayAnim(const char*)",
+     "returns": "void",
+     "arguments": [
+      "const char*"
+     ],
+     "fewest": 3,
+     "most": 3,
+     "registered_at": "0x00527003",
+     "functor": ".?AV?$Method1@XPBD@CScript@@"
+    },
+    {
+     "class": "AIActionTreeCreatingTask",
+     "name": "OrientToUseAngle",
+     "function": "0x004F7CF0",
+     "prototype": "void AIActionTreeCreatingTask::OrientToUseAngle()",
+     "returns": "void",
+     "arguments": [],
+     "fewest": 2,
+     "most": 2,
+     "registered_at": "0x00527041",
+     "functor": ".?AV?$Method0@X@CScript@@"
+    },
+    {
+     "class": "AIActionTreeCreatingTask",
+     "name": "RetargetToUseAngle",
+     "function": "0x004F7CA0",
+     "prototype": "void AIActionTreeCreatingTask::RetargetToUseAngle()",
+     "returns": "void",
+     "arguments": [],
+     "fewest": 2,
+     "most": 2,
+     "registered_at": "0x00526FC5",
+     "functor": ".?AV?$Method0@X@CScript@@"
+    },
+    {
+     "class": "AIActionTreeCreatingTask",
+     "name": "RetargetToUsePosition",
+     "function": "0x004F7C60",
+     "prototype": "void AIActionTreeCreatingTask::RetargetToUsePosition()",
+     "returns": "void",
+     "arguments": [],
+     "fewest": 2,
+     "most": 2,
+     "registered_at": "0x00526F87",
+     "functor": ".?AV?$Method0@X@CScript@@"
+    },
+    {
+     "class": "AIBehavior",
+     "name": "AimAt",
+     "function": "0x004FE3E0",
+     "prototype": "void AIBehavior::AimAt(math::Vector)",
+     "returns": "void",
+     "arguments": [
+      "math::Vector"
+     ],
+     "fewest": 3,
+     "most": 3,
+     "registered_at": "0x0052398E",
+     "functor": ".?AV?$Method1@XVVector@math@@@CScript@@"
+    },
+    {
+     "class": "AIBehavior",
+     "name": "GetDecisionTreeRegister",
+     "function": "0x004FA230",
+     "prototype": "unsigned int AIBehavior::GetDecisionTreeRegister(int)",
+     "returns": "unsigned int",
+     "arguments": [
+      "int"
+     ],
+     "fewest": 3,
+     "most": 3,
+     "registered_at": "0x005239CC",
+     "functor": ".?AV?$Method1@IH@CScript@@"
+    },
+    {
+     "class": "AIBehavior",
+     "name": "SetAINeedsRegularFullUpdate",
+     "function": "0x00522A50",
+     "prototype": "void AIBehavior::SetAINeedsRegularFullUpdate(bool)",
+     "returns": "void",
+     "arguments": [
+      "bool"
+     ],
+     "fewest": 3,
+     "most": 3,
+     "registered_at": "0x005237EC",
+     "functor": ".?AV?$Method1@X_N@CScript@@"
+    },
+    {
+     "class": "AIBehavior",
+     "name": "SetAllowedToUseCover",
+     "function": "0x004F9D10",
+     "prototype": "void AIBehavior::SetAllowedToUseCover(bool)",
+     "returns": "void",
+     "arguments": [
+      "bool"
+     ],
+     "fewest": 3,
+     "most": 3,
+     "registered_at": "0x00523A48",
+     "functor": ".?AV?$Method1@X_N@CScript@@"
+    },
+    {
+     "class": "AIBehavior",
+     "name": "SetDecisionTreeRegister",
+     "function": "0x004FA210",
+     "prototype": "void AIBehavior::SetDecisionTreeRegister(int, unsigned int)",
+     "returns": "void",
+     "arguments": [
+      "int",
+      "unsigned int"
+     ],
+     "fewest": 4,
+     "most": 4,
+     "registered_at": "0x00523A0A",
+     "functor": ".?AV?$Method2@XHI@CScript@@"
+    },
+    {
+     "class": "AIBehavior",
+     "name": "SetStimulusTable",
+     "function": "0x004FEE50",
+     "prototype": "void AIBehavior::SetStimulusTable(unsigned int, bool)",
+     "returns": "void",
+     "arguments": [
+      "unsigned int",
+      "bool"
+     ],
+     "fewest": 3,
+     "most": 4,
+     "registered_at": "0x00523770",
+     "functor": ".?AV?$Method2@XI_N@CScript@@"
+    },
+    {
+     "class": "AIBehavior",
+     "name": "StandStill",
+     "function": "0x004FB480",
+     "prototype": "void AIBehavior::StandStill(bool, bool)",
+     "returns": "void",
+     "arguments": [
+      "bool",
+      "bool"
+     ],
+     "fewest": 2,
+     "most": 2,
+     "registered_at": "0x005238D0",
+     "functor": ".?AV?$Method2@X_N_N@CScript@@",
+     "defaults": {
+      "0": 1,
+      "1": 1
+     }
+    },
+    {
+     "class": "AIBehavior",
+     "name": "Stop",
+     "function": "0x004FB480",
+     "prototype": "void AIBehavior::Stop(bool, bool)",
+     "returns": "void",
+     "arguments": [
+      "bool",
+      "bool"
+     ],
+     "fewest": 2,
+     "most": 2,
+     "registered_at": "0x0052382A",
+     "functor": ".?AV?$Method2@X_N_N@CScript@@",
+     "defaults": {
+      "0": 1
+     }
+    },
+    {
+     "class": "AIBehavior",
+     "name": "UsingAsPrimaryStimulusTable",
+     "function": "0x004FA8D0",
+     "prototype": "bool AIBehavior::UsingAsPrimaryStimulusTable(unsigned int)",
+     "returns": "bool",
+     "arguments": [
+      "unsigned int"
+     ],
+     "fewest": 3,
+     "most": 3,
+     "registered_at": "0x005237AE",
+     "functor": ".?AV?$Method1@_NI@CScript@@"
+    },
+    {
+     "class": "AICommandSequencer",
+     "name": "Abort",
+     "function": "0x00541B70",
+     "prototype": "void AICommandSequencer::Abort()",
+     "returns": "void",
+     "arguments": [],
+     "fewest": 2,
+     "most": 2,
+     "registered_at": "0x00545BF9",
+     "functor": ".?AV?$Method0@X@CScript@@"
+    },
+    {
+     "class": "AICommandSequencer",
+     "name": "Begin",
+     "function": "0x00541C30",
+     "prototype": "unsigned int AICommandSequencer::Begin(const char*)",
+     "returns": "unsigned int",
+     "arguments": [
+      "const char*"
+     ],
+     "fewest": 3,
+     "most": 3,
+     "registered_at": "0x00545B3F",
+     "functor": ".?AV?$Method1@IPBD@CScript@@"
+    },
+    {
+     "class": "AICommandSequencer",
+     "name": "Cmd_CarFleeToDestination",
+     "function": "0x0053D3B0",
+     "prototype": "void AICommandSequencer::Cmd_CarFleeToDestination(math::Vector)",
+     "returns": "void",
+     "arguments": [
+      "math::Vector"
+     ],
+     "fewest": 3,
+     "most": 3,
+     "registered_at": "0x00545C37",
+     "functor": ".?AV?$Method1@XVVector@math@@@CScript@@"
+    },
+    {
+     "class": "AICommandSequencer",
+     "name": "Cmd_CarRace",
+     "function": "0x0053D470",
+     "prototype": "void AICommandSequencer::Cmd_CarRace(const char*, int, int, float)",
+     "returns": "void",
+     "arguments": [
+      "const char*",
+      "int",
+      "int",
+      "float"
+     ],
+     "fewest": 6,
+     "most": 6,
+     "registered_at": "0x00545C75",
+     "functor": ".?AV?$Method4@XPBDHHM@CScript@@"
+    },
+    {
+     "class": "AICommandSequencer",
+     "name": "Cmd_Engage",
+     "function": "0x00540130",
+     "prototype": "void AICommandSequencer::Cmd_Engage(const char*)",
+     "returns": "void",
+     "arguments": [
+      "const char*"
+     ],
+     "fewest": 3,
+     "most": 3,
+     "registered_at": "0x00545CB3",
+     "functor": ".?AV?$Method1@XPBD@CScript@@"
+    },
+    {
+     "class": "AICommandSequencer",
+     "name": "Cmd_EnterVehicle",
+     "function": "0x00540210",
+     "prototype": "void AICommandSequencer::Cmd_EnterVehicle(const char*, int)",
+     "returns": "void",
+     "arguments": [
+      "const char*",
+      "int"
+     ],
+     "fewest": 4,
+     "most": 4,
+     "registered_at": "0x00545CF1",
+     "functor": ".?AV?$Method2@XPBDH@CScript@@"
+    },
+    {
+     "class": "AICommandSequencer",
+     "name": "Cmd_ExitVehicle",
+     "function": "0x0053D530",
+     "prototype": "void AICommandSequencer::Cmd_ExitVehicle(EExitVehicleParam)",
+     "returns": "void",
+     "arguments": [
+      "EExitVehicleParam"
+     ],
+     "fewest": 2,
+     "most": 3,
+     "registered_at": "0x00545D2F",
+     "functor": ".?AV?$Method1@XW4EExitVehicleParam@@@CScript@@",
+     "defaults": {
+      "0": 8
+     }
+    },
+    {
+     "class": "AICommandSequencer",
+     "name": "Cmd_FleeFromObject",
+     "function": "0x005402F0",
+     "prototype": "void AICommandSequencer::Cmd_FleeFromObject(const char*, float, float)",
+     "returns": "void",
+     "arguments": [
+      "const char*",
+      "float",
+      "float"
+     ],
+     "fewest": 5,
+     "most": 5,
+     "registered_at": "0x00545DD8",
+     "functor": ".?AV?$Method3@XPBDMM@CScript@@"
+    },
+    {
+     "class": "AICommandSequencer",
+     "name": "Cmd_FollowActor",
+     "function": "0x005403E0",
+     "prototype": "void AICommandSequencer::Cmd_FollowActor(const char*, float, float)",
+     "returns": "void",
+     "arguments": [
+      "const char*",
+      "float",
+      "float"
+     ],
+     "fewest": 5,
+     "most": 5,
+     "registered_at": "0x00545E16",
+     "functor": ".?AV?$Method3@XPBDMM@CScript@@"
+    },
+    {
+     "class": "AICommandSequencer",
+     "name": "Cmd_FollowPath",
+     "function": "0x005404D0",
+     "prototype": "void AICommandSequencer::Cmd_FollowPath(const char*, float, bool, bool, bool, bool, bool)",
+     "returns": "void",
+     "arguments": [
+      "const char*",
+      "float",
+      "bool",
+      "bool",
+      "bool",
+      "bool",
+      "bool"
+     ],
+     "fewest": 3,
+     "most": 9,
+     "registered_at": "0x00545E54",
+     "functor": ".?AV?$Method7@XPBDM_N_N_N_N_N@CScript@@"
+    },
+    {
+     "class": "AICommandSequencer",
+     "name": "Cmd_IdleWander",
+     "function": "0x0053D5E0",
+     "prototype": "void AICommandSequencer::Cmd_IdleWander(float)",
+     "returns": "void",
+     "arguments": [
+      "float"
+     ],
+     "fewest": 3,
+     "most": 3,
+     "registered_at": "0x00545F05",
+     "functor": ".?AV?$Method1@XM@CScript@@"
+    },
+    {
+     "class": "AICommandSequencer",
+     "name": "Cmd_MoveToObject",
+     "function": "0x005405D0",
+     "prototype": "void AICommandSequencer::Cmd_MoveToObject(const char*, float, float, bool)",
+     "returns": "void",
+     "arguments": [
+      "const char*",
+      "float",
+      "float",
+      "bool"
+     ],
+     "fewest": 5,
+     "most": 6,
+     "registered_at": "0x00545F81",
+     "functor": ".?AV?$Method4@XPBDMM_N@CScript@@"
+    },
+    {
+     "class": "AICommandSequencer",
+     "name": "Cmd_MoveToPosition",
+     "function": "0x0053D690",
+     "prototype": "void AICommandSequencer::Cmd_MoveToPosition(math::Vector, float, float, bool)",
+     "returns": "void",
+     "arguments": [
+      "math::Vector",
+      "float",
+      "float",
+      "bool"
+     ],
+     "fewest": 5,
+     "most": 6,
+     "registered_at": "0x00545F43",
+     "functor": ".?AV?$Method4@XVVector@math@@MM_N@CScript@@"
+    },
+    {
+     "class": "AICommandSequencer",
+     "name": "Cmd_Nil",
+     "function": "0x0053D750",
+     "prototype": "void AICommandSequencer::Cmd_Nil()",
+     "returns": "void",
+     "arguments": [],
+     "fewest": 2,
+     "most": 2,
+     "registered_at": "0x00545FBF",
+     "functor": ".?AV?$Method0@X@CScript@@"
+    },
+    {
+     "class": "AICommandSequencer",
+     "name": "Cmd_PedTraffic",
+     "function": "0x0053D7F0",
+     "prototype": "void AICommandSequencer::Cmd_PedTraffic()",
+     "returns": "void",
+     "arguments": [],
+     "fewest": 2,
+     "most": 2,
+     "registered_at": "0x00545FFD",
+     "functor": ".?AV?$Method0@X@CScript@@"
+    },
+    {
+     "class": "AICommandSequencer",
+     "name": "Cmd_PlayAnimation",
+     "function": "0x0053D890",
+     "prototype": "void AICommandSequencer::Cmd_PlayAnimation(const char*, unsigned int, int)",
+     "returns": "void",
+     "arguments": [
+      "const char*",
+      "unsigned int",
+      "int"
+     ],
+     "fewest": 5,
+     "most": 5,
+     "registered_at": "0x0054603B",
+     "functor": ".?AV?$Method3@XPBDIH@CScript@@"
+    },
+    {
+     "class": "AICommandSequencer",
+     "name": "End",
+     "function": "0x0053D2A0",
+     "prototype": "void AICommandSequencer::End()",
+     "returns": "void",
+     "arguments": [],
+     "fewest": 2,
+     "most": 2,
+     "registered_at": "0x00545B7D",
+     "functor": ".?AV?$Method0@X@CScript@@"
+    },
+    {
+     "class": "AICommandSequencer",
+     "name": "Execute",
+     "function": "0x00541CD0",
+     "prototype": "void AICommandSequencer::Execute()",
+     "returns": "void",
+     "arguments": [],
+     "fewest": 2,
+     "most": 2,
+     "registered_at": "0x00545BBB",
+     "functor": ".?AV?$Method0@X@CScript@@"
+    },
+    {
+     "class": "AICommandSequencer",
+     "name": "Mod_CanUse50Cal",
+     "function": "0x0053D940",
+     "prototype": "void AICommandSequencer::Mod_CanUse50Cal()",
+     "returns": "void",
+     "arguments": [],
+     "fewest": 2,
+     "most": 2,
+     "registered_at": "0x00546079",
+     "functor": ".?AV?$Method0@X@CScript@@"
+    },
+    {
+     "class": "AICommandSequencer",
+     "name": "Mod_CanUseCover",
+     "function": "0x0053DA10",
+     "prototype": "void AICommandSequencer::Mod_CanUseCover(bool)",
+     "returns": "void",
+     "arguments": [
+      "bool"
+     ],
+     "fewest": 3,
+     "most": 3,
+     "registered_at": "0x005460B7",
+     "functor": ".?AV?$Method1@X_N@CScript@@"
+    },
+    {
+     "class": "AICommandSequencer",
+     "name": "Mod_CanUseVehicle",
+     "function": "0x0053DAE0",
+     "prototype": "void AICommandSequencer::Mod_CanUseVehicle()",
+     "returns": "void",
+     "arguments": [],
+     "fewest": 2,
+     "most": 2,
+     "registered_at": "0x005460F5",
+     "functor": ".?AV?$Method0@X@CScript@@"
+    },
+    {
+     "class": "AICommandSequencer",
+     "name": "Mod_CarApplyWeeble",
+     "function": "0x0053DBB0",
+     "prototype": "void AICommandSequencer::Mod_CarApplyWeeble()",
+     "returns": "void",
+     "arguments": [],
+     "fewest": 2,
+     "most": 2,
+     "registered_at": "0x00546133",
+     "functor": ".?AV?$Method0@X@CScript@@"
+    },
+    {
+     "class": "AICommandSequencer",
+     "name": "Mod_CarSteeringAggression",
+     "function": "0x0053DC80",
+     "prototype": "void AICommandSequencer::Mod_CarSteeringAggression(float)",
+     "returns": "void",
+     "arguments": [
+      "float"
+     ],
+     "fewest": 3,
+     "most": 3,
+     "registered_at": "0x00546171",
+     "functor": ".?AV?$Method1@XM@CScript@@"
+    },
+    {
+     "class": "AICommandSequencer",
+     "name": "Mod_DefendCurrentPosition",
+     "function": "0x0053DD50",
+     "prototype": "void AICommandSequencer::Mod_DefendCurrentPosition(float)",
+     "returns": "void",
+     "arguments": [
+      "float"
+     ],
+     "fewest": 3,
+     "most": 3,
+     "registered_at": "0x005461AF",
+     "functor": ".?AV?$Method1@XM@CScript@@"
+    },
+    {
+     "class": "AICommandSequencer",
+     "name": "Mod_DefendPosition",
+     "function": "0x0053DE20",
+     "prototype": "void AICommandSequencer::Mod_DefendPosition(math::Vector, float)",
+     "returns": "void",
+     "arguments": [
+      "math::Vector",
+      "float"
+     ],
+     "fewest": 4,
+     "most": 4,
+     "registered_at": "0x005461ED",
+     "functor": ".?AV?$Method2@XVVector@math@@M@CScript@@"
+    },
+    {
+     "class": "AICommandSequencer",
+     "name": "Mod_DestroyObject",
+     "function": "0x005406C0",
+     "prototype": "void AICommandSequencer::Mod_DestroyObject(const char*, float, bool)",
+     "returns": "void",
+     "arguments": [
+      "const char*",
+      "float",
+      "bool"
+     ],
+     "fewest": 4,
+     "most": 5,
+     "registered_at": "0x0054622B",
+     "functor": ".?AV?$Method3@XPBDM_N@CScript@@",
+     "defaults": {
+      "2": 1
+     }
+    },
+    {
+     "class": "AICommandSequencer",
+     "name": "Mod_ExecScriptFunction",
+     "function": "0x0053DF00",
+     "prototype": "void AICommandSequencer::Mod_ExecScriptFunction(const char*)",
+     "returns": "void",
+     "arguments": [
+      "const char*"
+     ],
+     "fewest": 3,
+     "most": 3,
+     "registered_at": "0x005462D1",
+     "functor": ".?AV?$Method1@XPBD@CScript@@"
+    },
+    {
+     "class": "AICommandSequencer",
+     "name": "Mod_ExecScriptMethod",
+     "function": "0x0053DFD0",
+     "prototype": "void AICommandSequencer::Mod_ExecScriptMethod(const char*)",
+     "returns": "void",
+     "arguments": [
+      "const char*"
+     ],
+     "fewest": 3,
+     "most": 3,
+     "registered_at": "0x0054630F",
+     "functor": ".?AV?$Method1@XPBD@CScript@@"
+    },
+    {
+     "class": "AICommandSequencer",
+     "name": "Mod_FaceObject",
+     "function": "0x005407E0",
+     "prototype": "void AICommandSequencer::Mod_FaceObject(const char*)",
+     "returns": "void",
+     "arguments": [
+      "const char*"
+     ],
+     "fewest": 3,
+     "most": 3,
+     "registered_at": "0x0054634D",
+     "functor": ".?AV?$Method1@XPBD@CScript@@"
+    },
+    {
+     "class": "AICommandSequencer",
+     "name": "Mod_FacePosition",
+     "function": "0x0053E0A0",
+     "prototype": "void AICommandSequencer::Mod_FacePosition(math::Vector)",
+     "returns": "void",
+     "arguments": [
+      "math::Vector"
+     ],
+     "fewest": 3,
+     "most": 3,
+     "registered_at": "0x0054638B",
+     "functor": ".?AV?$Method1@XVVector@math@@@CScript@@"
+    },
+    {
+     "class": "AICommandSequencer",
+     "name": "Mod_FiringDistance",
+     "function": "0x0053E170",
+     "prototype": "void AICommandSequencer::Mod_FiringDistance(float, float, float, float, float)",
+     "returns": "void",
+     "arguments": [
+      "float",
+      "float",
+      "float",
+      "float",
+      "float"
+     ],
+     "fewest": 7,
+     "most": 7,
+     "registered_at": "0x005463C9",
+     "functor": ".?AV?$Method5@XMMMMM@CScript@@"
+    },
+    {
+     "class": "AICommandSequencer",
+     "name": "Mod_GroupAttack",
+     "function": "0x0053E260",
+     "prototype": "void AICommandSequencer::Mod_GroupAttack(float)",
+     "returns": "void",
+     "arguments": [
+      "float"
+     ],
+     "fewest": 3,
+     "most": 3,
+     "registered_at": "0x00546407",
+     "functor": ".?AV?$Method1@XM@CScript@@"
+    },
+    {
+     "class": "AICommandSequencer",
+     "name": "Mod_GunUp",
+     "function": "0x0053E330",
+     "prototype": "void AICommandSequencer::Mod_GunUp(bool, bool)",
+     "returns": "void",
+     "arguments": [
+      "bool",
+      "bool"
+     ],
+     "fewest": 3,
+     "most": 4,
+     "registered_at": "0x00546445",
+     "functor": ".?AV?$Method2@X_N_N@CScript@@",
+     "defaults": {
+      "1": 1
+     }
+    },
+    {
+     "class": "AICommandSequencer",
+     "name": "Mod_MaintainDistanceFromObject",
+     "function": "0x00540900",
+     "prototype": "void AICommandSequencer::Mod_MaintainDistanceFromObject(const char*, float, float)",
+     "returns": "void",
+     "arguments": [
+      "const char*",
+      "float",
+      "float"
+     ],
+     "fewest": 5,
+     "most": 5,
+     "registered_at": "0x005464EB",
+     "functor": ".?AV?$Method3@XPBDMM@CScript@@"
+    },
+    {
+     "class": "AICommandSequencer",
+     "name": "Mod_NextCommand",
+     "function": "0x0053E410",
+     "prototype": "void AICommandSequencer::Mod_NextCommand(unsigned int)",
+     "returns": "void",
+     "arguments": [
+      "unsigned int"
+     ],
+     "fewest": 3,
+     "most": 3,
+     "registered_at": "0x00546529",
+     "functor": ".?AV?$Method1@XI@CScript@@"
+    },
+    {
+     "class": "AICommandSequencer",
+     "name": "Mod_PedAmbient",
+     "function": "0x0053E4E0",
+     "prototype": "void AICommandSequencer::Mod_PedAmbient()",
+     "returns": "void",
+     "arguments": [],
+     "fewest": 2,
+     "most": 2,
+     "registered_at": "0x00546567",
+     "functor": ".?AV?$Method0@X@CScript@@"
+    },
+    {
+     "class": "AICommandSequencer",
+     "name": "Mod_RequestVocal",
+     "function": "0x0053E5B0",
+     "prototype": "void AICommandSequencer::Mod_RequestVocal(const char*, float, bool)",
+     "returns": "void",
+     "arguments": [
+      "const char*",
+      "float",
+      "bool"
+     ],
+     "fewest": 4,
+     "most": 5,
+     "registered_at": "0x005465A5",
+     "functor": ".?AV?$Method3@XPBDM_N@CScript@@"
+    },
+    {
+     "class": "AICommandSequencer",
+     "name": "Mod_Shoot",
+     "function": "0x0053E690",
+     "prototype": "void AICommandSequencer::Mod_Shoot(bool, bool)",
+     "returns": "void",
+     "arguments": [
+      "bool",
+      "bool"
+     ],
+     "fewest": 3,
+     "most": 4,
+     "registered_at": "0x005465FB",
+     "functor": ".?AV?$Method2@X_N_N@CScript@@"
+    },
+    {
+     "class": "AICommandSequencer",
+     "name": "Mod_StayInVehicle",
+     "function": "0x0053E770",
+     "prototype": "void AICommandSequencer::Mod_StayInVehicle()",
+     "returns": "void",
+     "arguments": [],
+     "fewest": 2,
+     "most": 2,
+     "registered_at": "0x00546639",
+     "functor": ".?AV?$Method0@X@CScript@@"
+    },
+    {
+     "class": "AICommandSequencer",
+     "name": "Mod_Stop",
+     "function": "0x0053E840",
+     "prototype": "void AICommandSequencer::Mod_Stop()",
+     "returns": "void",
+     "arguments": [],
+     "fewest": 2,
+     "most": 2,
+     "registered_at": "0x00546677",
+     "functor": ".?AV?$Method0@X@CScript@@"
+    },
+    {
+     "class": "AICommandSequencer",
+     "name": "Mod_Tunable",
+     "function": "0x0053E910",
+     "prototype": "void AICommandSequencer::Mod_Tunable(unsigned int, float, bool)",
+     "returns": "void",
+     "arguments": [
+      "unsigned int",
+      "float",
+      "bool"
+     ],
+     "fewest": 4,
+     "most": 5,
+     "registered_at": "0x005466B5",
+     "functor": ".?AV?$Method3@XIM_N@CScript@@"
+    },
+    {
+     "class": "AICommandSequencer",
+     "name": "Mod_UseCoverObject",
+     "function": "0x00540A20",
+     "prototype": "void AICommandSequencer::Mod_UseCoverObject(const char*)",
+     "returns": "void",
+     "arguments": [
+      "const char*"
+     ],
+     "fewest": 3,
+     "most": 3,
+     "registered_at": "0x005466F3",
+     "functor": ".?AV?$Method1@XPBD@CScript@@"
+    },
+    {
+     "class": "AICommandSequencer",
+     "name": "Mod_UseVehicleExtentsForAccuracy",
+     "function": "0x0053E9F0",
+     "prototype": "void AICommandSequencer::Mod_UseVehicleExtentsForAccuracy(bool)",
+     "returns": "void",
+     "arguments": [
+      "bool"
+     ],
+     "fewest": 3,
+     "most": 3,
+     "registered_at": "0x00546731",
+     "functor": ".?AV?$Method1@X_N@CScript@@"
+    },
+    {
+     "class": "AICommandSequencer",
+     "name": "Mod_VehicleCatchUpLogic",
+     "function": "0x0053EAC0",
+     "prototype": "void AICommandSequencer::Mod_VehicleCatchUpLogic(float, float, float, float)",
+     "returns": "void",
+     "arguments": [
+      "float",
+      "float",
+      "float",
+      "float"
+     ],
+     "fewest": 6,
+     "most": 6,
+     "registered_at": "0x0054676F",
+     "functor": ".?AV?$Method4@XMMMM@CScript@@"
+    },
+    {
+     "class": "AICommandSequencer",
+     "name": "Mod_VehicleCollisionStun",
+     "function": "0x0053EBA0",
+     "prototype": "void AICommandSequencer::Mod_VehicleCollisionStun(float, float)",
+     "returns": "void",
+     "arguments": [
+      "float",
+      "float"
+     ],
+     "fewest": 4,
+     "most": 4,
+     "registered_at": "0x005467AD",
+     "functor": ".?AV?$Method2@XMM@CScript@@"
+    },
+    {
+     "class": "AICommandSequencer",
+     "name": "Mod_VehicleContinueAtEndOfPath",
+     "function": "0x0053EC80",
+     "prototype": "void AICommandSequencer::Mod_VehicleContinueAtEndOfPath(bool)",
+     "returns": "void",
+     "arguments": [
+      "bool"
+     ],
+     "fewest": 3,
+     "most": 3,
+     "registered_at": "0x005467EB",
+     "functor": ".?AV?$Method1@X_N@CScript@@"
+    },
+    {
+     "class": "AICommandSequencer",
+     "name": "Mod_VehicleMaxSpeedKMH",
+     "function": "0x0053ED50",
+     "prototype": "void AICommandSequencer::Mod_VehicleMaxSpeedKMH(float)",
+     "returns": "void",
+     "arguments": [
+      "float"
+     ],
+     "fewest": 3,
+     "most": 3,
+     "registered_at": "0x00546829",
+     "functor": ".?AV?$Method1@XM@CScript@@"
+    },
+    {
+     "class": "AICommandSequencer",
+     "name": "Mod_VehicleNumLaps",
+     "function": "0x0053EE20",
+     "prototype": "void AICommandSequencer::Mod_VehicleNumLaps(int)",
+     "returns": "void",
+     "arguments": [
+      "int"
+     ],
+     "fewest": 3,
+     "most": 3,
+     "registered_at": "0x00546867",
+     "functor": ".?AV?$Method1@XH@CScript@@"
+    },
+    {
+     "class": "AICommandSequencer",
+     "name": "Mod_VehiclePathSetInitialWaypoint",
+     "function": "0x0053EEF0",
+     "prototype": "void AICommandSequencer::Mod_VehiclePathSetInitialWaypoint(int)",
+     "returns": "void",
+     "arguments": [
+      "int"
+     ],
+     "fewest": 3,
+     "most": 3,
+     "registered_at": "0x005468A5",
+     "functor": ".?AV?$Method1@XH@CScript@@"
+    },
+    {
+     "class": "AICommandSequencer",
+     "name": "Mod_VehicleShootingAggression",
+     "function": "0x0053F090",
+     "prototype": "void AICommandSequencer::Mod_VehicleShootingAggression(float, float)",
+     "returns": "void",
+     "arguments": [
+      "float",
+      "float"
+     ],
+     "fewest": 4,
+     "most": 4,
+     "registered_at": "0x005468E3",
+     "functor": ".?AV?$Method2@XMM@CScript@@"
+    },
+    {
+     "class": "AICommandSequencer",
+     "name": "Mod_VehicleStateChase",
+     "function": "0x0053EFC0",
+     "prototype": "void AICommandSequencer::Mod_VehicleStateChase()",
+     "returns": "void",
+     "arguments": [],
+     "fewest": 2,
+     "most": 2,
+     "registered_at": "0x0054695F",
+     "functor": ".?AV?$Method0@X@CScript@@"
+    },
+    {
+     "class": "AICommandSequencer",
+     "name": "Mod_VehicleStateFlee",
+     "function": "0x0053F170",
+     "prototype": "void AICommandSequencer::Mod_VehicleStateFlee()",
+     "returns": "void",
+     "arguments": [],
+     "fewest": 2,
+     "most": 2,
+     "registered_at": "0x00546921",
+     "functor": ".?AV?$Method0@X@CScript@@"
+    },
+    {
+     "class": "AICommandSequencer",
+     "name": "Wait_AimingAtMe",
+     "function": "0x00540B40",
+     "prototype": "void AICommandSequencer::Wait_AimingAtMe(unsigned int, const char*)",
+     "returns": "void",
+     "arguments": [
+      "unsigned int",
+      "const char*"
+     ],
+     "fewest": 4,
+     "most": 4,
+     "registered_at": "0x0054699D",
+     "functor": ".?AV?$Method2@XIPBD@CScript@@"
+    },
+    {
+     "class": "AICommandSequencer",
+     "name": "Wait_And",
+     "function": "0x0053F240",
+     "prototype": "void AICommandSequencer::Wait_And()",
+     "returns": "void",
+     "arguments": [],
+     "fewest": 2,
+     "most": 2,
+     "registered_at": "0x005469DB",
+     "functor": ".?AV?$Method0@X@CScript@@"
+    },
+    {
+     "class": "AICommandSequencer",
+     "name": "Wait_AnimationPriority",
+     "function": "0x0053F310",
+     "prototype": "void AICommandSequencer::Wait_AnimationPriority(unsigned int, unsigned int)",
+     "returns": "void",
+     "arguments": [
+      "unsigned int",
+      "unsigned int"
+     ],
+     "fewest": 4,
+     "most": 4,
+     "registered_at": "0x00546A19",
+     "functor": ".?AV?$Method2@XII@CScript@@"
+    },
+    {
+     "class": "AICommandSequencer",
+     "name": "Wait_AttackedBy",
+     "function": "0x00540C50",
+     "prototype": "void AICommandSequencer::Wait_AttackedBy(unsigned int, const char*)",
+     "returns": "void",
+     "arguments": [
+      "unsigned int",
+      "const char*"
+     ],
+     "fewest": 4,
+     "most": 4,
+     "registered_at": "0x00546A57",
+     "functor": ".?AV?$Method2@XIPBD@CScript@@"
+    },
+    {
+     "class": "AICommandSequencer",
+     "name": "Wait_Completion",
+     "function": "0x0053F3F0",
+     "prototype": "void AICommandSequencer::Wait_Completion(unsigned int)",
+     "returns": "void",
+     "arguments": [
+      "unsigned int"
+     ],
+     "fewest": 3,
+     "most": 3,
+     "registered_at": "0x00546A95",
+     "functor": ".?AV?$Method1@XI@CScript@@"
+    },
+    {
+     "class": "AICommandSequencer",
+     "name": "Wait_DistanceFromObject",
+     "function": "0x00540D60",
+     "prototype": "void AICommandSequencer::Wait_DistanceFromObject(unsigned int, const char*, float, bool)",
+     "returns": "void",
+     "arguments": [
+      "unsigned int",
+      "const char*",
+      "float",
+      "bool"
+     ],
+     "fewest": 6,
+     "most": 6,
+     "registered_at": "0x00546AD3",
+     "functor": ".?AV?$Method4@XIPBDM_N@CScript@@"
+    },
+    {
+     "class": "AICommandSequencer",
+     "name": "Wait_DistanceFromPosition",
+     "function": "0x0053F4C0",
+     "prototype": "void AICommandSequencer::Wait_DistanceFromPosition(unsigned int, math::Vector, float, bool)",
+     "returns": "void",
+     "arguments": [
+      "unsigned int",
+      "math::Vector",
+      "float",
+      "bool"
+     ],
+     "fewest": 6,
+     "most": 6,
+     "registered_at": "0x00546B11",
+     "functor": ".?AV?$Method4@XIVVector@math@@M_N@CScript@@"
+    },
+    {
+     "class": "AICommandSequencer",
+     "name": "Wait_FacingObject",
+     "function": "0x00540E80",
+     "prototype": "void AICommandSequencer::Wait_FacingObject(unsigned int, const char*, float)",
+     "returns": "void",
+     "arguments": [
+      "unsigned int",
+      "const char*",
+      "float"
+     ],
+     "fewest": 5,
+     "most": 5,
+     "registered_at": "0x00546B4F",
+     "functor": ".?AV?$Method3@XIPBDM@CScript@@"
+    },
+    {
+     "class": "AICommandSequencer",
+     "name": "Wait_HearGunshot",
+     "function": "0x0053F5A0",
+     "prototype": "void AICommandSequencer::Wait_HearGunshot(unsigned int)",
+     "returns": "void",
+     "arguments": [
+      "unsigned int"
+     ],
+     "fewest": 3,
+     "most": 3,
+     "registered_at": "0x00546B8D",
+     "functor": ".?AV?$Method1@XI@CScript@@"
+    },
+    {
+     "class": "AICommandSequencer",
+     "name": "Wait_Indefinite",
+     "function": "0x0053F670",
+     "prototype": "void AICommandSequencer::Wait_Indefinite()",
+     "returns": "void",
+     "arguments": [],
+     "fewest": 2,
+     "most": 2,
+     "registered_at": "0x00546BCB",
+     "functor": ".?AV?$Method0@X@CScript@@"
+    },
+    {
+     "class": "AICommandSequencer",
+     "name": "Wait_InVehicle",
+     "function": "0x00540FA0",
+     "prototype": "void AICommandSequencer::Wait_InVehicle(unsigned int, unsigned int, const char*)",
+     "returns": "void",
+     "arguments": [
+      "unsigned int",
+      "unsigned int",
+      "const char*"
+     ],
+     "fewest": 3,
+     "most": 5,
+     "registered_at": "0x00546C47",
+     "functor": ".?AV?$Method3@XIIPBD@CScript@@"
+    },
+    {
+     "class": "AICommandSequencer",
+     "name": "Wait_Not",
+     "function": "0x0053F740",
+     "prototype": "void AICommandSequencer::Wait_Not()",
+     "returns": "void",
+     "arguments": [],
+     "fewest": 2,
+     "most": 2,
+     "registered_at": "0x00546C09",
+     "functor": ".?AV?$Method0@X@CScript@@"
+    },
+    {
+     "class": "AICommandSequencer",
+     "name": "Wait_NumAttackers",
+     "function": "0x005410C0",
+     "prototype": "void AICommandSequencer::Wait_NumAttackers(unsigned int, const char*, int, bool)",
+     "returns": "void",
+     "arguments": [
+      "unsigned int",
+      "const char*",
+      "int",
+      "bool"
+     ],
+     "fewest": 6,
+     "most": 6,
+     "registered_at": "0x00546CA0",
+     "functor": ".?AV?$Method4@XIPBDH_N@CScript@@"
+    },
+    {
+     "class": "AICommandSequencer",
+     "name": "Wait_ScriptField",
+     "function": "0x005411E0",
+     "prototype": "void AICommandSequencer::Wait_ScriptField(unsigned int, const char*, const char*)",
+     "returns": "void",
+     "arguments": [
+      "unsigned int",
+      "const char*",
+      "const char*"
+     ],
+     "fewest": 4,
+     "most": 5,
+     "registered_at": "0x00546CDE",
+     "functor": ".?AV?$Method3@XIPBDPBD@CScript@@",
+     "defaults": {
+      "2": "-1"
+     }
+    },
+    {
+     "class": "AICommandSequencer",
+     "name": "Wait_SeeCharacter",
+     "function": "0x00541300",
+     "prototype": "void AICommandSequencer::Wait_SeeCharacter(unsigned int, const char*)",
+     "returns": "void",
+     "arguments": [
+      "unsigned int",
+      "const char*"
+     ],
+     "fewest": 4,
+     "most": 4,
+     "registered_at": "0x00546D95",
+     "functor": ".?AV?$Method2@XIPBD@CScript@@"
+    },
+    {
+     "class": "AICommandSequencer",
+     "name": "Wait_SeeCharacterWeapon",
+     "function": "0x00541410",
+     "prototype": "void AICommandSequencer::Wait_SeeCharacterWeapon(unsigned int, const char*)",
+     "returns": "void",
+     "arguments": [
+      "unsigned int",
+      "const char*"
+     ],
+     "fewest": 4,
+     "most": 4,
+     "registered_at": "0x00546DD3",
+     "functor": ".?AV?$Method2@XIPBD@CScript@@"
+    },
+    {
+     "class": "AICommandSequencer",
+     "name": "Wait_Time",
+     "function": "0x0053F810",
+     "prototype": "void AICommandSequencer::Wait_Time(unsigned int, float)",
+     "returns": "void",
+     "arguments": [
+      "unsigned int",
+      "float"
+     ],
+     "fewest": 4,
+     "most": 4,
+     "registered_at": "0x00546E11",
+     "functor": ".?AV?$Method2@XIM@CScript@@"
+    },
+    {
+     "class": "AICommandSequencer",
+     "name": "Wait_WantToAttack",
+     "function": "0x0053F8F0",
+     "prototype": "void AICommandSequencer::Wait_WantToAttack(unsigned int)",
+     "returns": "void",
+     "arguments": [
+      "unsigned int"
+     ],
+     "fewest": 3,
+     "most": 3,
+     "registered_at": "0x00546E4F",
+     "functor": ".?AV?$Method1@XI@CScript@@"
+    },
+    {
+     "class": "AITask",
+     "name": "Execute",
+     "function": "0x005E1BB0",
+     "prototype": "void AITask::Execute()",
+     "returns": "void",
+     "arguments": [],
+     "fewest": 2,
+     "most": 2,
+     "registered_at": "0x00526DC8",
+     "functor": ".?AV?$Method0@X@CScript@@"
+    },
+    {
+     "class": "AITask",
+     "name": "Reset",
+     "function": "0x005E1BB0",
+     "prototype": "void AITask::Reset()",
+     "returns": "void",
+     "arguments": [],
+     "fewest": 2,
+     "most": 2,
+     "registered_at": "0x00526D4C",
+     "functor": ".?AV?$Method0@X@CScript@@"
+    },
+    {
+     "class": "AITask",
+     "name": "Weight",
+     "function": "0x005E1BB0",
+     "prototype": "void AITask::Weight()",
+     "returns": "void",
+     "arguments": [],
+     "fewest": 2,
+     "most": 2,
+     "registered_at": "0x00526D8A",
+     "functor": ".?AV?$Method0@X@CScript@@"
+    },
+    {
+     "class": "AITask_CodeAbstract",
+     "name": "Execute",
+     "function": "0x00523BB0",
+     "prototype": "void AITask_CodeAbstract::Execute()",
+     "returns": "void",
+     "arguments": [],
+     "fewest": 2,
+     "most": 2,
+     "registered_at": "0x00526E93",
+     "functor": ".?AV?$Method0@X@CScript@@"
+    },
+    {
+     "class": "AITask_CodeAbstract",
+     "name": "Reset",
+     "function": "0x0066D260",
+     "prototype": "void AITask_CodeAbstract::Reset()",
+     "returns": "void",
+     "arguments": [],
+     "fewest": 2,
+     "most": 2,
+     "registered_at": "0x00526E17",
+     "functor": ".?AV?$Method0@X@CScript@@"
+    },
+    {
+     "class": "AITask_CodeAbstract",
+     "name": "Weight",
+     "function": "0x00523BA0",
+     "prototype": "void AITask_CodeAbstract::Weight()",
+     "returns": "void",
+     "arguments": [],
+     "fewest": 2,
+     "most": 2,
+     "registered_at": "0x00526E55",
+     "functor": ".?AV?$Method0@X@CScript@@"
+    },
+    {
+     "class": "AITask_Engage",
+     "name": "SetAlertStatusTimeout",
+     "function": "0x0066CC30",
+     "prototype": "void AITask_Engage::SetAlertStatusTimeout(int)",
+     "returns": "void",
+     "arguments": [
+      "int"
+     ],
+     "fewest": 3,
+     "most": 3,
+     "registered_at": "0x005277A1",
+     "functor": ".?AV?$Method1@XH@CScript@@"
+    },
+    {
+     "class": "AITask_ForcedIntimidation",
+     "name": "NotifyFastTalkComplete",
+     "function": "0x00532C60",
+     "prototype": "void AITask_ForcedIntimidation::NotifyFastTalkComplete(const char*)",
+     "returns": "void",
+     "arguments": [
+      "const char*"
+     ],
+     "fewest": 3,
+     "most": 3,
+     "registered_at": "0x005277F1",
+     "functor": ".?AV?$Method1@XPBD@CScript@@"
+    },
+    {
+     "class": "ActivityTemplate",
+     "name": "SetInteractMethod",
+     "function": "0x00518150",
+     "prototype": "void ActivityTemplate::SetInteractMethod(const char*)",
+     "returns": "void",
+     "arguments": [
+      "const char*"
+     ],
+     "fewest": 3,
+     "most": 3,
+     "registered_at": "0x00527227",
+     "functor": ".?AV?$Method1@XPBD@CScript@@"
+    },
+    {
+     "class": "ActivityTemplate",
+     "name": "SetSpawnInitialAnimationState",
+     "function": "0x00517B00",
+     "prototype": "void ActivityTemplate::SetSpawnInitialAnimationState(const char*)",
+     "returns": "void",
+     "arguments": [
+      "const char*"
+     ],
+     "fewest": 3,
+     "most": 3,
+     "registered_at": "0x005272A3",
+     "functor": ".?AV?$Method1@XPBD@CScript@@"
+    },
+    {
+     "class": "ActivityTemplate",
+     "name": "SetSpawnInitialFightNode",
+     "function": "0x00517AA0",
+     "prototype": "void ActivityTemplate::SetSpawnInitialFightNode(const char*)",
+     "returns": "void",
+     "arguments": [
+      "const char*"
+     ],
+     "fewest": 3,
+     "most": 3,
+     "registered_at": "0x00527265",
+     "functor": ".?AV?$Method1@XPBD@CScript@@"
+    },
+    {
+     "class": "AddressManager",
+     "name": "GroupGetCount",
+     "function": "0x0063CF40",
+     "prototype": "int AddressManager::GroupGetCount(const char*)",
+     "returns": "int",
+     "arguments": [
+      "const char*"
+     ],
+     "fewest": 3,
+     "most": 3,
+     "registered_at": "0x00641E55",
+     "functor": ".?AV?$Method1@HPBD@CScript@@"
+    },
+    {
+     "class": "AddressManager",
+     "name": "ResetUnique",
+     "function": "0x0063CF70",
+     "prototype": "void AddressManager::ResetUnique()",
+     "returns": "void",
+     "arguments": [],
+     "fewest": 2,
+     "most": 2,
+     "registered_at": "0x00641E17",
+     "functor": ".?AV?$Method0@X@CScript@@"
+    },
+    {
+     "class": "AddressManager",
+     "name": "SetMaximumDistance",
+     "function": "0x0063CFA0",
+     "prototype": "void AddressManager::SetMaximumDistance(float)",
+     "returns": "void",
+     "arguments": [
+      "float"
+     ],
+     "fewest": 3,
+     "most": 3,
+     "registered_at": "0x00641E93",
+     "functor": ".?AV?$Method1@XM@CScript@@"
+    },
+    {
+     "class": "AddressManager",
+     "name": "SetMinimumDistance",
+     "function": "0x0063CF90",
+     "prototype": "void AddressManager::SetMinimumDistance(float)",
+     "returns": "void",
+     "arguments": [
+      "float"
+     ],
+     "fewest": 3,
+     "most": 3,
+     "registered_at": "0x00641ED1",
+     "functor": ".?AV?$Method1@XM@CScript@@"
+    },
+    {
+     "class": "AttractPointTemplate",
+     "name": "FlagForUseByAnyone",
+     "function": "0x00517D10",
+     "prototype": "void AttractPointTemplate::FlagForUseByAnyone()",
+     "returns": "void",
+     "arguments": [],
+     "fewest": 2,
+     "most": 2,
+     "registered_at": "0x00527749",
+     "functor": ".?AV?$Method0@X@CScript@@"
+    },
+    {
+     "class": "AttractPointTemplate",
+     "name": "FlagForUseByStaffOnly",
+     "function": "0x00517D00",
+     "prototype": "void AttractPointTemplate::FlagForUseByStaffOnly()",
+     "returns": "void",
+     "arguments": [],
+     "fewest": 2,
+     "most": 2,
+     "registered_at": "0x0052770B",
+     "functor": ".?AV?$Method0@X@CScript@@"
+    },
+    {
+     "class": "AttractPointTemplate",
+     "name": "SetActivateKeyingOnNearestOfThisType",
+     "function": "0x005186B0",
+     "prototype": "void AttractPointTemplate::SetActivateKeyingOnNearestOfThisType(const char*)",
+     "returns": "void",
+     "arguments": [
+      "const char*"
+     ],
+     "fewest": 3,
+     "most": 3,
+     "registered_at": "0x00527651",
+     "functor": ".?AV?$Method1@XPBD@CScript@@"
+    },
+    {
+     "class": "AttractPointTemplate",
+     "name": "SetActivityTemplate",
+     "function": "0x00519440",
+     "prototype": "void AttractPointTemplate::SetActivityTemplate(const char*)",
+     "returns": "void",
+     "arguments": [
+      "const char*"
+     ],
+     "fewest": 3,
+     "most": 3,
+     "registered_at": "0x005273A7",
+     "functor": ".?AV?$Method1@XPBD@CScript@@"
+    },
+    {
+     "class": "AttractPointTemplate",
+     "name": "SetApproachPointAngleDelta",
+     "function": "0x00517C90",
+     "prototype": "void AttractPointTemplate::SetApproachPointAngleDelta(float)",
+     "returns": "void",
+     "arguments": [
+      "float"
+     ],
+     "fewest": 3,
+     "most": 3,
+     "registered_at": "0x00527461",
+     "functor": ".?AV?$Method1@XM@CScript@@"
+    },
+    {
+     "class": "AttractPointTemplate",
+     "name": "SetApproachPointDistanceFromUsePoint",
+     "function": "0x00517CA0",
+     "prototype": "void AttractPointTemplate::SetApproachPointDistanceFromUsePoint(float)",
+     "returns": "void",
+     "arguments": [
+      "float"
+     ],
+     "fewest": 3,
+     "most": 3,
+     "registered_at": "0x0052749F",
+     "functor": ".?AV?$Method1@XM@CScript@@"
+    },
+    {
+     "class": "AttractPointTemplate",
+     "name": "SetAttractPointTemplateGroup",
+     "function": "0x00519460",
+     "prototype": "void AttractPointTemplate::SetAttractPointTemplateGroup(const char*)",
+     "returns": "void",
+     "arguments": [
+      "const char*"
+     ],
+     "fewest": 3,
+     "most": 3,
+     "registered_at": "0x005273E5",
+     "functor": ".?AV?$Method1@XPBD@CScript@@"
+    },
+    {
+     "class": "AttractPointTemplate",
+     "name": "SetAttractRange",
+     "function": "0x00517CB0",
+     "prototype": "void AttractPointTemplate::SetAttractRange(float)",
+     "returns": "void",
+     "arguments": [
+      "float"
+     ],
+     "fewest": 3,
+     "most": 3,
+     "registered_at": "0x005274DD",
+     "functor": ".?AV?$Method1@XM@CScript@@"
+    },
+    {
+     "class": "AttractPointTemplate",
+     "name": "SetAverageInteractTime",
+     "function": "0x00517CF0",
+     "prototype": "void AttractPointTemplate::SetAverageInteractTime(int)",
+     "returns": "void",
+     "arguments": [
+      "int"
+     ],
+     "fewest": 3,
+     "most": 3,
+     "registered_at": "0x00527613",
+     "functor": ".?AV?$Method1@XH@CScript@@"
+    },
+    {
+     "class": "AttractPointTemplate",
+     "name": "SetDesireSuppressionTimeRange",
+     "function": "0x00518AA0",
+     "prototype": "void AttractPointTemplate::SetDesireSuppressionTimeRange(int, int)",
+     "returns": "void",
+     "arguments": [
+      "int",
+      "int"
+     ],
+     "fewest": 4,
+     "most": 4,
+     "registered_at": "0x0052768F",
+     "functor": ".?AV?$Method2@XHH@CScript@@"
+    },
+    {
+     "class": "AttractPointTemplate",
+     "name": "SetDesireSuppressionTimeRangeWithRepeat",
+     "function": "0x00518680",
+     "prototype": "void AttractPointTemplate::SetDesireSuppressionTimeRangeWithRepeat(int, int, int)",
+     "returns": "void",
+     "arguments": [
+      "int",
+      "int",
+      "int"
+     ],
+     "fewest": 5,
+     "most": 5,
+     "registered_at": "0x005276CD",
+     "functor": ".?AV?$Method3@XHHH@CScript@@"
+    },
+    {
+     "class": "AttractPointTemplate",
+     "name": "SetReservationRange",
+     "function": "0x00517CC0",
+     "prototype": "void AttractPointTemplate::SetReservationRange(float)",
+     "returns": "void",
+     "arguments": [
+      "float"
+     ],
+     "fewest": 3,
+     "most": 3,
+     "registered_at": "0x0052751B",
+     "functor": ".?AV?$Method1@XM@CScript@@"
+    },
+    {
+     "class": "AttractPointTemplate",
+     "name": "SetRetrySuppressionTime",
+     "function": "0x00517CE0",
+     "prototype": "void AttractPointTemplate::SetRetrySuppressionTime(int)",
+     "returns": "void",
+     "arguments": [
+      "int"
+     ],
+     "fewest": 3,
+     "most": 3,
+     "registered_at": "0x005275D5",
+     "functor": ".?AV?$Method1@XH@CScript@@"
+    },
+    {
+     "class": "AttractPointTemplate",
+     "name": "SetTolerance",
+     "function": "0x00517CD0",
+     "prototype": "void AttractPointTemplate::SetTolerance(float)",
+     "returns": "void",
+     "arguments": [
+      "float"
+     ],
+     "fewest": 3,
+     "most": 3,
+     "registered_at": "0x00527559",
+     "functor": ".?AV?$Method1@XM@CScript@@"
+    },
+    {
+     "class": "AttractPointTemplate",
+     "name": "SetUseAngleDelta",
+     "function": "0x00517C80",
+     "prototype": "void AttractPointTemplate::SetUseAngleDelta(float)",
+     "returns": "void",
+     "arguments": [
+      "float"
+     ],
+     "fewest": 3,
+     "most": 3,
+     "registered_at": "0x00527423",
+     "functor": ".?AV?$Method1@XM@CScript@@"
+    },
+    {
+     "class": "AttractPointTemplate",
+     "name": "SetWaitTimeWhenBusy",
+     "function": "0x00436610",
+     "prototype": "void AttractPointTemplate::SetWaitTimeWhenBusy(int)",
+     "returns": "void",
+     "arguments": [
+      "int"
+     ],
+     "fewest": 3,
+     "most": 3,
+     "registered_at": "0x00527597",
+     "functor": ".?AV?$Method1@XH@CScript@@"
+    },
+    {
+     "class": "AttractPointTemplateGroup",
+     "name": "SetActivateKeyingOnNearestOfThisType",
+     "function": "0x005181F0",
+     "prototype": "void AttractPointTemplateGroup::SetActivateKeyingOnNearestOfThisType(const char*)",
+     "returns": "void",
+     "arguments": [
+      "const char*"
+     ],
+     "fewest": 3,
+     "most": 3,
+     "registered_at": "0x005272E7",
+     "functor": ".?AV?$Method1@XPBD@CScript@@"
+    },
+    {
+     "class": "AttractPointTemplateGroup",
+     "name": "SetDesireSuppressionTimeRange",
+     "function": "0x00517B80",
+     "prototype": "void AttractPointTemplateGroup::SetDesireSuppressionTimeRange(int, int)",
+     "returns": "void",
+     "arguments": [
+      "int",
+      "int"
+     ],
+     "fewest": 4,
+     "most": 4,
+     "registered_at": "0x00527325",
+     "functor": ".?AV?$Method2@XHH@CScript@@"
+    },
+    {
+     "class": "AttractPointTemplateGroup",
+     "name": "SetDesireSuppressionTimeRangeWithRepeat",
+     "function": "0x00517B60",
+     "prototype": "void AttractPointTemplateGroup::SetDesireSuppressionTimeRangeWithRepeat(int, int, int)",
+     "returns": "void",
+     "arguments": [
+      "int",
+      "int",
+      "int"
+     ],
+     "fewest": 5,
+     "most": 5,
+     "registered_at": "0x00527363",
+     "functor": ".?AV?$Method3@XHHH@CScript@@"
+    },
+    {
+     "class": "CharacterObject",
+     "name": "AddTask",
+     "function": "0x005740A0",
+     "prototype": "void CharacterObject::AddTask(ScriptObject*)",
+     "returns": "void",
+     "arguments": [
+      "ScriptObject*"
+     ],
+     "fewest": 3,
+     "most": 3,
+     "registered_at": "0x0058902C",
+     "functor": ".?AV?$Method1@XPAVScriptObject@@@CScript@@"
+    },
+    {
+     "class": "CharacterObject",
+     "name": "CanShootPeds",
+     "function": "0x00572A80",
+     "prototype": "bool CharacterObject::CanShootPeds()",
+     "returns": "bool",
+     "arguments": [],
+     "fewest": 2,
+     "most": 2,
+     "registered_at": "0x0058945D",
+     "functor": ".?AV?$Method0@_N@CScript@@"
+    },
+    {
+     "class": "CharacterObject",
+     "name": "FacePositionImmediate",
+     "function": "0x00587150",
+     "prototype": "void CharacterObject::FacePositionImmediate(math::Vector)",
+     "returns": "void",
+     "arguments": [
+      "math::Vector"
+     ],
+     "fewest": 3,
+     "most": 3,
+     "registered_at": "0x00589124",
+     "functor": ".?AV?$Method1@XVVector@math@@@CScript@@"
+    },
+    {
+     "class": "CharacterObject",
+     "name": "GetAICommandSequencer",
+     "function": "0x005741B0",
+     "prototype": "ScriptObject* CharacterObject::GetAICommandSequencer()",
+     "returns": "ScriptObject*",
+     "arguments": [],
+     "fewest": 2,
+     "most": 2,
+     "registered_at": "0x00589327",
+     "functor": ".?AV?$Method0@PAVScriptObject@@@CScript@@",
+     "thunk_to": "0x00574150"
+    },
+    {
+     "class": "CharacterObject",
+     "name": "Initialize",
+     "function": "0x004477A0",
+     "prototype": "void CharacterObject::Initialize()",
+     "returns": "void",
+     "arguments": [],
+     "fewest": 2,
+     "most": 2,
+     "registered_at": "0x00588DFE",
+     "functor": ".?AV?$Method0@X@CScript@@"
+    },
+    {
+     "class": "CharacterObject",
+     "name": "InitializeAttack",
+     "function": "0x0057A4B0",
+     "prototype": "void CharacterObject::InitializeAttack(ScriptObject*, float)",
+     "returns": "void",
+     "arguments": [
+      "ScriptObject*",
+      "float"
+     ],
+     "fewest": 3,
+     "most": 4,
+     "registered_at": "0x00589162",
+     "functor": ".?AV?$Method2@XPAVScriptObject@@M@CScript@@"
+    },
+    {
+     "class": "CharacterObject",
+     "name": "IsDoingLoopedConversationAnim",
+     "function": "0x00572810",
+     "prototype": "void CharacterObject::IsDoingLoopedConversationAnim(bool)",
+     "returns": "void",
+     "arguments": [
+      "bool"
+     ],
+     "fewest": 3,
+     "most": 3,
+     "registered_at": "0x005891F1",
+     "functor": ".?AV?$Method1@X_N@CScript@@"
+    },
+    {
+     "class": "CharacterObject",
+     "name": "IsEnemyOfTony",
+     "function": "0x00575EE0",
+     "prototype": "bool CharacterObject::IsEnemyOfTony()",
+     "returns": "bool",
+     "arguments": [],
+     "fewest": 2,
+     "most": 2,
+     "registered_at": "0x005894D9",
+     "functor": ".?AV?$Method0@_N@CScript@@"
+    },
+    {
+     "class": "CharacterObject",
+     "name": "IsFemale",
+     "function": "0x00587160",
+     "prototype": "bool CharacterObject::IsFemale()",
+     "returns": "bool",
+     "arguments": [],
+     "fewest": 2,
+     "most": 2,
+     "registered_at": "0x00588B30",
+     "functor": ".?AV?$Method0@_N@CScript@@",
+     "thunk_to": "0x005726E0"
+    },
+    {
+     "class": "CharacterObject",
+     "name": "NoteIsNowFreeRoaming",
+     "function": "0x00572860",
+     "prototype": "void CharacterObject::NoteIsNowFreeRoaming()",
+     "returns": "void",
+     "arguments": [],
+     "fewest": 2,
+     "most": 2,
+     "registered_at": "0x0058922F",
+     "functor": ".?AV?$Method0@X@CScript@@"
+    },
+    {
+     "class": "CharacterObject",
+     "name": "NotifyAbleToShootFromCover",
+     "function": "0x00575CC0",
+     "prototype": "void CharacterObject::NotifyAbleToShootFromCover(bool)",
+     "returns": "void",
+     "arguments": [
+      "bool"
+     ],
+     "fewest": 3,
+     "most": 3,
+     "registered_at": "0x00589517",
+     "functor": ".?AV?$Method1@X_N@CScript@@"
+    },
+    {
+     "class": "CharacterObject",
+     "name": "OnCommandSequenceAborted",
+     "function": "0x00587C20",
+     "prototype": "void CharacterObject::OnCommandSequenceAborted(const char*, int, bool)",
+     "returns": "void",
+     "arguments": [
+      "const char*",
+      "int",
+      "bool"
+     ],
+     "fewest": 5,
+     "most": 5,
+     "registered_at": "0x005893E1",
+     "functor": ".?AV?$Method3@XPBDH_N@CScript@@"
+    },
+    {
+     "class": "CharacterObject",
+     "name": "OnCommandSequenceCompleted",
+     "function": "0x00587C10",
+     "prototype": "void CharacterObject::OnCommandSequenceCompleted(const char*)",
+     "returns": "void",
+     "arguments": [
+      "const char*"
+     ],
+     "fewest": 3,
+     "most": 3,
+     "registered_at": "0x005893A3",
+     "functor": ".?AV?$Method1@XPBD@CScript@@"
+    },
+    {
+     "class": "CharacterObject",
+     "name": "OnCommandSequenceStarted",
+     "function": "0x00587C60",
+     "prototype": "void CharacterObject::OnCommandSequenceStarted(const char*)",
+     "returns": "void",
+     "arguments": [
+      "const char*"
+     ],
+     "fewest": 3,
+     "most": 3,
+     "registered_at": "0x00589365",
+     "functor": ".?AV?$Method1@XPBD@CScript@@"
+    },
+    {
+     "class": "CharacterObject",
+     "name": "OnKilled",
+     "function": "0x00587C50",
+     "prototype": "void CharacterObject::OnKilled(unsigned int, unsigned int)",
+     "returns": "void",
+     "arguments": [
+      "unsigned int",
+      "unsigned int"
+     ],
+     "fewest": 4,
+     "most": 4,
+     "registered_at": "0x00588EF6",
+     "functor": ".?AV?$Method2@XII@CScript@@"
+    },
+    {
+     "class": "CharacterObject",
+     "name": "OnStateCreated",
+     "function": "0x00587C30",
+     "prototype": "void CharacterObject::OnStateCreated()",
+     "returns": "void",
+     "arguments": [],
+     "fewest": 2,
+     "most": 2,
+     "registered_at": "0x00588E7A",
+     "functor": ".?AV?$Method0@X@CScript@@"
+    },
+    {
+     "class": "CharacterObject",
+     "name": "OnStateDestroyed",
+     "function": "0x00587C40",
+     "prototype": "void CharacterObject::OnStateDestroyed()",
+     "returns": "void",
+     "arguments": [],
+     "fewest": 2,
+     "most": 2,
+     "registered_at": "0x00588EB8",
+     "functor": ".?AV?$Method0@X@CScript@@"
+    },
+    {
+     "class": "CharacterObject",
+     "name": "Reset",
+     "function": "0x0057BD50",
+     "prototype": "void CharacterObject::Reset()",
+     "returns": "void",
+     "arguments": [],
+     "fewest": 2,
+     "most": 2,
+     "registered_at": "0x00588FEE",
+     "functor": ".?AV?$Method0@X@CScript@@"
+    },
+    {
+     "class": "CharacterObject",
+     "name": "SetCharacterType",
+     "function": "0x005714C0",
+     "prototype": "void CharacterObject::SetCharacterType(const char*)",
+     "returns": "void",
+     "arguments": [
+      "const char*"
+     ],
+     "fewest": 3,
+     "most": 3,
+     "registered_at": "0x00588F34",
+     "functor": ".?AV?$Method1@XPBD@CScript@@"
+    },
+    {
+     "class": "CharacterObject",
+     "name": "SetDamageableByMainCharacter",
+     "function": "0x00573300",
+     "prototype": "void CharacterObject::SetDamageableByMainCharacter(bool)",
+     "returns": "void",
+     "arguments": [
+      "bool"
+     ],
+     "fewest": 3,
+     "most": 3,
+     "registered_at": "0x00589555",
+     "functor": ".?AV?$Method1@X_N@CScript@@"
+    },
+    {
+     "class": "CharacterObject",
+     "name": "SetDisabledCarState",
+     "function": "0x00542AD0",
+     "prototype": "void CharacterObject::SetDisabledCarState(int)",
+     "returns": "void",
+     "arguments": [
+      "int"
+     ],
+     "fewest": 3,
+     "most": 3,
+     "registered_at": "0x005890E6",
+     "functor": ".?AV?$Method1@XH@CScript@@"
+    },
+    {
+     "class": "CharacterObject",
+     "name": "SetHealthCallbackThresholdPercent",
+     "function": "0x00587170",
+     "prototype": "void CharacterObject::SetHealthCallbackThresholdPercent(float)",
+     "returns": "void",
+     "arguments": [
+      "float"
+     ],
+     "fewest": 3,
+     "most": 3,
+     "registered_at": "0x0058941F",
+     "functor": ".?AV?$Method1@XM@CScript@@"
+    },
+    {
+     "class": "CharacterObject",
+     "name": "SetIsGroundCollisionEnabled",
+     "function": "0x005731D0",
+     "prototype": "void CharacterObject::SetIsGroundCollisionEnabled(bool)",
+     "returns": "void",
+     "arguments": [
+      "bool"
+     ],
+     "fewest": 3,
+     "most": 3,
+     "registered_at": "0x00588F72",
+     "functor": ".?AV?$Method1@X_N@CScript@@"
+    },
+    {
+     "class": "CharacterObject",
+     "name": "SetIsMeleeAttacking",
+     "function": "0x00575470",
+     "prototype": "void CharacterObject::SetIsMeleeAttacking(bool, CharacterObject::EMeleeAttackType, int, bool, const char*)",
+     "returns": "void",
+     "arguments": [
+      "bool",
+      "CharacterObject::EMeleeAttackType",
+      "int",
+      "bool",
+      "const char*"
+     ],
+     "fewest": 3,
+     "most": 7,
+     "registered_at": "0x00588FB0",
+     "functor": ".?AV?$Method5@X_NW4EMeleeAttackType@CharacterObject@@H_NPBD@CScript@@"
+    },
+    {
+     "class": "CharacterObject",
+     "name": "SetLimbObjectId",
+     "function": "0x00572F30",
+     "prototype": "void CharacterObject::SetLimbObjectId(int)",
+     "returns": "void",
+     "arguments": [
+      "int"
+     ],
+     "fewest": 3,
+     "most": 3,
+     "registered_at": "0x0058906A",
+     "functor": ".?AV?$Method1@XH@CScript@@"
+    },
+    {
+     "class": "CharacterObject",
+     "name": "SetPhysicalMode",
+     "function": "0x00572840",
+     "prototype": "void CharacterObject::SetPhysicalMode(const char*)",
+     "returns": "void",
+     "arguments": [
+      "const char*"
+     ],
+     "fewest": 3,
+     "most": 3,
+     "registered_at": "0x0058926D",
+     "functor": ".?AV?$Method1@XPBD@CScript@@"
+    },
+    {
+     "class": "CharacterObject",
+     "name": "SetPhysicalModeWithNoCollision",
+     "function": "0x005755A0",
+     "prototype": "void CharacterObject::SetPhysicalModeWithNoCollision(const char*)",
+     "returns": "void",
+     "arguments": [
+      "const char*"
+     ],
+     "fewest": 3,
+     "most": 3,
+     "registered_at": "0x005892AB",
+     "functor": ".?AV?$Method1@XPBD@CScript@@"
+    },
+    {
+     "class": "CharacterObject",
+     "name": "SetRequestedFightNode",
+     "function": "0x00575770",
+     "prototype": "void CharacterObject::SetRequestedFightNode(const char*, const char*, float)",
+     "returns": "void",
+     "arguments": [
+      "const char*",
+      "const char*",
+      "float"
+     ],
+     "fewest": 3,
+     "most": 4,
+     "registered_at": "0x005892E9",
+     "functor": ".?AV?$Method3@XPBDPBDM@CScript@@"
+    },
+    {
+     "class": "CharacterObject",
+     "name": "SetStatePropCollisionEnabled",
+     "function": "0x005714B0",
+     "prototype": "void CharacterObject::SetStatePropCollisionEnabled(bool)",
+     "returns": "void",
+     "arguments": [
+      "bool"
+     ],
+     "fewest": 3,
+     "most": 3,
+     "registered_at": "0x005891B3",
+     "functor": ".?AV?$Method1@X_N@CScript@@"
+    },
+    {
+     "class": "CharacterObject",
+     "name": "StartTauntBonusTimer",
+     "function": "0x00572E80",
+     "prototype": "void CharacterObject::StartTauntBonusTimer()",
+     "returns": "void",
+     "arguments": [],
+     "fewest": 2,
+     "most": 2,
+     "registered_at": "0x005890A8",
+     "functor": ".?AV?$Method0@X@CScript@@"
+    },
+    {
+     "class": "CharacterObject",
+     "name": "Terminate",
+     "function": "0x004477B0",
+     "prototype": "void CharacterObject::Terminate()",
+     "returns": "void",
+     "arguments": [],
+     "fewest": 2,
+     "most": 2,
+     "registered_at": "0x00588E3C",
+     "functor": ".?AV?$Method0@X@CScript@@"
+    },
+    {
+     "class": "CharacterObject",
+     "name": "WouldRespondToTony",
+     "function": "0x00572520",
+     "prototype": "bool CharacterObject::WouldRespondToTony()",
+     "returns": "bool",
+     "arguments": [],
+     "fewest": 2,
+     "most": 2,
+     "registered_at": "0x0058949B",
+     "functor": ".?AV?$Method0@_N@CScript@@"
+    },
+    {
+     "class": "CivilianBase",
+     "name": "Initialize",
+     "function": "0x004477A0",
+     "prototype": "void CivilianBase::Initialize()",
+     "returns": "void",
+     "arguments": [],
+     "fewest": 2,
+     "most": 2,
+     "registered_at": "0x00589D2E",
+     "functor": ".?AV?$Method0@X@CScript@@"
+    },
+    {
+     "class": "CivilianBase",
+     "name": "OnKilled",
+     "function": "0x00587C50",
+     "prototype": "void CivilianBase::OnKilled(unsigned int, unsigned int)",
+     "returns": "void",
+     "arguments": [
+      "unsigned int",
+      "unsigned int"
+     ],
+     "fewest": 4,
+     "most": 4,
+     "registered_at": "0x00589D6C",
+     "functor": ".?AV?$Method2@XII@CScript@@"
+    },
+    {
+     "class": "CivilianInterior",
+     "name": "Initialize",
+     "function": "0x004477A0",
+     "prototype": "void CivilianInterior::Initialize()",
+     "returns": "void",
+     "arguments": [],
+     "fewest": 2,
+     "most": 2,
+     "registered_at": "0x0058A2A8",
+     "functor": ".?AV?$Method0@X@CScript@@"
+    },
+    {
+     "class": "CopSpawnObject",
+     "name": "SetHeatLevelValue",
+     "function": "0x005F3F40",
+     "prototype": "void CopSpawnObject::SetHeatLevelValue(int, int)",
+     "returns": "void",
+     "arguments": [
+      "int",
+      "int"
+     ],
+     "fewest": 4,
+     "most": 4,
+     "registered_at": "0x00602215",
+     "functor": ".?AV?$Method2@XHH@CScript@@"
+    },
+    {
+     "class": "CopSpawnObject",
+     "name": "SetVisibilityHeatTableSpawnCount",
+     "function": "0x005F3F60",
+     "prototype": "void CopSpawnObject::SetVisibilityHeatTableSpawnCount(int, int, int, int, int)",
+     "returns": "void",
+     "arguments": [
+      "int",
+      "int",
+      "int",
+      "int",
+      "int"
+     ],
+     "fewest": 6,
+     "most": 7,
+     "registered_at": "0x00602253",
+     "functor": ".?AV?$Method5@XHHHHH@CScript@@"
+    },
+    {
+     "class": "CopSpawnObject",
+     "name": "SetVisibilityLevelValue",
+     "function": "0x005F3F20",
+     "prototype": "void CopSpawnObject::SetVisibilityLevelValue(int, int)",
+     "returns": "void",
+     "arguments": [
+      "int",
+      "int"
+     ],
+     "fewest": 4,
+     "most": 4,
+     "registered_at": "0x006021D7",
+     "functor": ".?AV?$Method2@XHH@CScript@@"
+    },
+    {
+     "class": "DWHenchman",
+     "name": "Initialize",
+     "function": "0x004477A0",
+     "prototype": "void DWHenchman::Initialize()",
+     "returns": "void",
+     "arguments": [],
+     "fewest": 2,
+     "most": 2,
+     "registered_at": "0x00589FCE",
+     "functor": ".?AV?$Method0@X@CScript@@"
+    },
+    {
+     "class": "DWHenchman",
+     "name": "OnCommandSequenceStarted",
+     "function": "0x00587C60",
+     "prototype": "void DWHenchman::OnCommandSequenceStarted(const char*)",
+     "returns": "void",
+     "arguments": [
+      "const char*"
+     ],
+     "fewest": 2,
+     "most": 2,
+     "registered_at": "0x0058A088",
+     "functor": ".?AV?$Method1@XPBD@CScript@@"
+    },
+    {
+     "class": "DWHenchman",
+     "name": "OnKilled",
+     "function": "0x00587C50",
+     "prototype": "void DWHenchman::OnKilled(unsigned int, unsigned int)",
+     "returns": "void",
+     "arguments": [
+      "unsigned int",
+      "unsigned int"
+     ],
+     "fewest": 4,
+     "most": 4,
+     "registered_at": "0x0058A04A",
+     "functor": ".?AV?$Method2@XII@CScript@@"
+    },
+    {
+     "class": "DWHenchman",
+     "name": "SetFollowTonyDistance",
+     "function": "0x005895B0",
+     "prototype": "void DWHenchman::SetFollowTonyDistance(float)",
+     "returns": "void",
+     "arguments": [
+      "float"
+     ],
+     "fewest": 3,
+     "most": 3,
+     "registered_at": "0x0058A0C6",
+     "functor": ".?AV?$Method1@XM@CScript@@"
+    },
+    {
+     "class": "DWHenchman",
+     "name": "Terminate",
+     "function": "0x004477B0",
+     "prototype": "void DWHenchman::Terminate()",
+     "returns": "void",
+     "arguments": [],
+     "fewest": 2,
+     "most": 2,
+     "registered_at": "0x0058A00C",
+     "functor": ".?AV?$Method0@X@CScript@@"
+    },
+    {
+     "class": "DeadBody",
+     "name": "Initialize",
+     "function": "0x004477A0",
+     "prototype": "void DeadBody::Initialize()",
+     "returns": "void",
+     "arguments": [],
+     "fewest": 2,
+     "most": 2,
+     "registered_at": "0x00589DBE",
+     "functor": ".?AV?$Method0@X@CScript@@"
+    },
+    {
+     "class": "DeadBody",
+     "name": "Terminate",
+     "function": "0x004477B0",
+     "prototype": "void DeadBody::Terminate()",
+     "returns": "void",
+     "arguments": [],
+     "fewest": 2,
+     "most": 2,
+     "registered_at": "0x00589DFC",
+     "functor": ".?AV?$Method0@X@CScript@@"
+    },
+    {
+     "class": "DealerSpawnObject",
+     "name": "DontSpawnHere",
+     "function": "0x005F7C80",
+     "prototype": "void DealerSpawnObject::DontSpawnHere(math::Vector)",
+     "returns": "void",
+     "arguments": [
+      "math::Vector"
+     ],
+     "fewest": 3,
+     "most": 3,
+     "registered_at": "0x006022A1",
+     "functor": ".?AV?$Method1@XVVector@math@@@CScript@@"
+    },
+    {
+     "class": "EnvironmentObject",
+     "name": "PopEnvStates",
+     "function": "0x005DFF60",
+     "prototype": "void EnvironmentObject::PopEnvStates()",
+     "returns": "void",
+     "arguments": [],
+     "fewest": 2,
+     "most": 2,
+     "registered_at": "0x005E110E",
+     "functor": ".?AV?$Method0@X@CScript@@",
+     "thunk_to": "0x004642A0"
+    },
+    {
+     "class": "EnvironmentObject",
+     "name": "PushEnvStates",
+     "function": "0x005DFF50",
+     "prototype": "void EnvironmentObject::PushEnvStates()",
+     "returns": "void",
+     "arguments": [],
+     "fewest": 2,
+     "most": 2,
+     "registered_at": "0x005E10D0",
+     "functor": ".?AV?$Method0@X@CScript@@",
+     "thunk_to": "0x00464230"
+    },
+    {
+     "class": "FireObject",
+     "name": "SetSourceObject",
+     "function": "0x0059BB50",
+     "prototype": "void FireObject::SetSourceObject(ScriptObject*)",
+     "returns": "void",
+     "arguments": [
+      "ScriptObject*"
+     ],
+     "fewest": 3,
+     "most": 3,
+     "registered_at": "0x0059C76C",
+     "functor": ".?AV?$Method1@XPAVScriptObject@@@CScript@@"
+    },
+    {
+     "class": "FireObject",
+     "name": "StopFire",
+     "function": "0x0059BF00",
+     "prototype": "void FireObject::StopFire()",
+     "returns": "void",
+     "arguments": [],
+     "fewest": 2,
+     "most": 2,
+     "registered_at": "0x0059C72E",
+     "functor": ".?AV?$Method0@X@CScript@@"
+    },
+    {
+     "class": "GameGroup",
+     "name": "Purge",
+     "function": "0x00441B60",
+     "prototype": "void GameGroup::Purge()",
+     "returns": "void",
+     "arguments": [],
+     "fewest": 2,
+     "most": 2,
+     "registered_at": "0x00446321",
+     "functor": ".?AV?$Method0@X@CScript@@"
+    },
+    {
+     "class": "GameObjectMover",
+     "name": "AttachObject",
+     "function": "0x006069F0",
+     "prototype": "void GameObjectMover::AttachObject(ScriptObject*, math::Vector, math::Vector)",
+     "returns": "void",
+     "arguments": [
+      "ScriptObject*",
+      "math::Vector",
+      "math::Vector"
+     ],
+     "fewest": 5,
+     "most": 5,
+     "registered_at": "0x00608634",
+     "functor": ".?AV?$Method3@XPAVScriptObject@@VVector@math@@V23@@CScript@@"
+    },
+    {
+     "class": "GameObjectMover",
+     "name": "DetachAllObjects",
+     "function": "0x00606230",
+     "prototype": "void GameObjectMover::DetachAllObjects()",
+     "returns": "void",
+     "arguments": [],
+     "fewest": 2,
+     "most": 2,
+     "registered_at": "0x00608672",
+     "functor": ".?AV?$Method0@X@CScript@@"
+    },
+    {
+     "class": "GameObjectMover",
+     "name": "FollowPath",
+     "function": "0x00606720",
+     "prototype": "void GameObjectMover::FollowPath(const char*, bool, bool)",
+     "returns": "void",
+     "arguments": [
+      "const char*",
+      "bool",
+      "bool"
+     ],
+     "fewest": 4,
+     "most": 5,
+     "registered_at": "0x006085B8",
+     "functor": ".?AV?$Method3@XPBD_N_N@CScript@@"
+    },
+    {
+     "class": "GameObjectMover",
+     "name": "IsMoving",
+     "function": "0x00606100",
+     "prototype": "bool GameObjectMover::IsMoving()",
+     "returns": "bool",
+     "arguments": [],
+     "fewest": 2,
+     "most": 2,
+     "registered_at": "0x006084FE",
+     "functor": ".?AV?$Method0@_N@CScript@@"
+    },
+    {
+     "class": "GameObjectMover",
+     "name": "MoveTo",
+     "function": "0x00606260",
+     "prototype": "void GameObjectMover::MoveTo(math::Vector)",
+     "returns": "void",
+     "arguments": [
+      "math::Vector"
+     ],
+     "fewest": 3,
+     "most": 3,
+     "registered_at": "0x0060853C",
+     "functor": ".?AV?$Method1@XVVector@math@@@CScript@@"
+    },
+    {
+     "class": "GameObjectMover",
+     "name": "SetCurrentObject",
+     "function": "0x00606110",
+     "prototype": "void GameObjectMover::SetCurrentObject(ScriptObject*)",
+     "returns": "void",
+     "arguments": [
+      "ScriptObject*"
+     ],
+     "fewest": 3,
+     "most": 3,
+     "registered_at": "0x006085F6",
+     "functor": ".?AV?$Method1@XPAVScriptObject@@@CScript@@"
+    },
+    {
+     "class": "GameObjectMover",
+     "name": "Stop",
+     "function": "0x00606240",
+     "prototype": "void GameObjectMover::Stop()",
+     "returns": "void",
+     "arguments": [],
+     "fewest": 2,
+     "most": 2,
+     "registered_at": "0x0060857A",
+     "functor": ".?AV?$Method0@X@CScript@@"
+    },
+    {
+     "class": "GameSet",
+     "name": "GetCount",
+     "function": "0x0040A530",
+     "prototype": "int GameSet::GetCount()",
+     "returns": "int",
+     "arguments": [],
+     "fewest": 2,
+     "most": 2,
+     "registered_at": "0x00446881",
+     "functor": ".?AV?$Method0@H@CScript@@"
+    },
+    {
+     "class": "GameSimObject",
+     "name": "FadeIn",
+     "function": "0x00442E40",
+     "prototype": "void GameSimObject::FadeIn(float)",
+     "returns": "void",
+     "arguments": [
+      "float"
+     ],
+     "fewest": 3,
+     "most": 3,
+     "registered_at": "0x00446E0A",
+     "functor": ".?AV?$Method1@XM@CScript@@"
+    },
+    {
+     "class": "GameSimObject",
+     "name": "GetSpawnObject",
+     "function": "0x004431F0",
+     "prototype": "unsigned int GameSimObject::GetSpawnObject()",
+     "returns": "unsigned int",
+     "arguments": [],
+     "fewest": 2,
+     "most": 2,
+     "registered_at": "0x00446D8E",
+     "functor": ".?AV?$Method0@I@CScript@@"
+    },
+    {
+     "class": "GameSimObject",
+     "name": "SetVisible",
+     "function": "0x0041BD00",
+     "prototype": "void GameSimObject::SetVisible(bool)",
+     "returns": "void",
+     "arguments": [
+      "bool"
+     ],
+     "fewest": 3,
+     "most": 3,
+     "registered_at": "0x00446DCC",
+     "functor": ".?AV?$Method1@X_N@CScript@@"
+    },
+    {
+     "class": "GangMember",
+     "name": "Initialize",
+     "function": "0x004477A0",
+     "prototype": "void GangMember::Initialize()",
+     "returns": "void",
+     "arguments": [],
+     "fewest": 2,
+     "most": 2,
+     "registered_at": "0x0058A12E",
+     "functor": ".?AV?$Method0@X@CScript@@"
+    },
+    {
+     "class": "GangMember",
+     "name": "OnKilled",
+     "function": "0x00587C50",
+     "prototype": "void GangMember::OnKilled(unsigned int, unsigned int)",
+     "returns": "void",
+     "arguments": [
+      "unsigned int",
+      "unsigned int"
+     ],
+     "fewest": 4,
+     "most": 4,
+     "registered_at": "0x0058A16C",
+     "functor": ".?AV?$Method2@XII@CScript@@"
+    },
+    {
+     "class": "GangNestSpawnObject",
+     "name": "GetFleeGameplayEnabled",
+     "function": "0x005F8F20",
+     "prototype": "bool GangNestSpawnObject::GetFleeGameplayEnabled()",
+     "returns": "bool",
+     "arguments": [],
+     "fewest": 2,
+     "most": 2,
+     "registered_at": "0x00601F18",
+     "functor": ".?AV?$Method0@_N@CScript@@"
+    },
+    {
+     "class": "GangNestSpawnObject",
+     "name": "GetLeftToKillCount",
+     "function": "0x005F9210",
+     "prototype": "int GangNestSpawnObject::GetLeftToKillCount()",
+     "returns": "int",
+     "arguments": [],
+     "fewest": 2,
+     "most": 2,
+     "registered_at": "0x00601E5E",
+     "functor": ".?AV?$Method0@H@CScript@@"
+    },
+    {
+     "class": "GangNestSpawnObject",
+     "name": "GetTotalToSpawnCount",
+     "function": "0x0068D5E0",
+     "prototype": "int GangNestSpawnObject::GetTotalToSpawnCount()",
+     "returns": "int",
+     "arguments": [],
+     "fewest": 2,
+     "most": 2,
+     "registered_at": "0x00601E9C",
+     "functor": ".?AV?$Method0@H@CScript@@"
+    },
+    {
+     "class": "GangNestSpawnObject",
+     "name": "SetCheckForCulledGangMembers",
+     "function": "0x005F8F30",
+     "prototype": "void GangNestSpawnObject::SetCheckForCulledGangMembers(bool)",
+     "returns": "void",
+     "arguments": [
+      "bool"
+     ],
+     "fewest": 3,
+     "most": 3,
+     "registered_at": "0x00601F56",
+     "functor": ".?AV?$Method1@X_N@CScript@@"
+    },
+    {
+     "class": "GangNestSpawnObject",
+     "name": "SetFleeGameplayEnabled",
+     "function": "0x005F8F00",
+     "prototype": "void GangNestSpawnObject::SetFleeGameplayEnabled(bool)",
+     "returns": "void",
+     "arguments": [
+      "bool"
+     ],
+     "fewest": 3,
+     "most": 3,
+     "registered_at": "0x00601EDA",
+     "functor": ".?AV?$Method1@X_N@CScript@@"
+    },
+    {
+     "class": "LocatableSoundObject",
+     "name": "SetLayerName",
+     "function": "0x005EF7B0",
+     "prototype": "void LocatableSoundObject::SetLayerName(const char*)",
+     "returns": "void",
+     "arguments": [
+      "const char*"
+     ],
+     "fewest": 3,
+     "most": 3,
+     "registered_at": "0x005EFD14",
+     "functor": ".?AV?$Method1@XPBD@CScript@@"
+    },
+    {
+     "class": "MissionGroup",
+     "name": "GetDescription",
+     "function": "0x005DFA10",
+     "prototype": "char* MissionGroup::GetDescription()",
+     "returns": "char*",
+     "arguments": [],
+     "fewest": 2,
+     "most": 2,
+     "registered_at": "0x005DFD6A",
+     "functor": ".?AV?$Method0@PAD@CScript@@"
+    },
+    {
+     "class": "MissionGroup",
+     "name": "GetTitle",
+     "function": "0x005DFA00",
+     "prototype": "char* MissionGroup::GetTitle()",
+     "returns": "char*",
+     "arguments": [],
+     "fewest": 2,
+     "most": 2,
+     "registered_at": "0x005DFD2C",
+     "functor": ".?AV?$Method0@PAD@CScript@@"
+    },
+    {
+     "class": "MissionStage",
+     "name": "GetTitle",
+     "function": "0x005DFA20",
+     "prototype": "char* MissionStage::GetTitle()",
+     "returns": "char*",
+     "arguments": [],
+     "fewest": 2,
+     "most": 2,
+     "registered_at": "0x005DFE96",
+     "functor": ".?AV?$Method0@PAD@CScript@@"
+    },
+    {
+     "class": "PropSpawnObject",
+     "name": "IsEnabled",
+     "function": "0x005FD1E0",
+     "prototype": "bool PropSpawnObject::IsEnabled()",
+     "returns": "bool",
+     "arguments": [],
+     "fewest": 2,
+     "most": 2,
+     "registered_at": "0x005FF124",
+     "functor": ".?AV?$Method0@_N@CScript@@"
+    },
+    {
+     "class": "PropSpawnObject",
+     "name": "RequestSpawn",
+     "function": "0x005FDAD0",
+     "prototype": "void PropSpawnObject::RequestSpawn()",
+     "returns": "void",
+     "arguments": [],
+     "fewest": 2,
+     "most": 2,
+     "registered_at": "0x005FF0A8",
+     "functor": ".?AV?$Method0@X@CScript@@"
+    },
+    {
+     "class": "PropSpawnObject",
+     "name": "SetEnabled",
+     "function": "0x005FDA50",
+     "prototype": "void PropSpawnObject::SetEnabled(bool)",
+     "returns": "void",
+     "arguments": [
+      "bool"
+     ],
+     "fewest": 3,
+     "most": 3,
+     "registered_at": "0x005FF0E6",
+     "functor": ".?AV?$Method1@X_N@CScript@@"
+    },
+    {
+     "class": "RoomTriggerObject",
+     "name": "SetCollisionEnabled",
+     "function": "0x006312E0",
+     "prototype": "void RoomTriggerObject::SetCollisionEnabled(bool)",
+     "returns": "void",
+     "arguments": [
+      "bool"
+     ],
+     "fewest": 3,
+     "most": 3,
+     "registered_at": "0x006315CE",
+     "functor": ".?AV?$Method1@X_N@CScript@@"
+    },
+    {
+     "class": "ScatteredEnemyCharacterGeneratorSpawnObject",
+     "name": "RequestSpawn",
+     "function": "0x005FE800",
+     "prototype": "void ScatteredEnemyCharacterGeneratorSpawnObject::RequestSpawn()",
+     "returns": "void",
+     "arguments": [],
+     "fewest": 2,
+     "most": 2,
+     "registered_at": "0x00602195",
+     "functor": ".?AV?$Method0@X@CScript@@"
+    },
+    {
+     "class": "ScriptCharacter",
+     "name": "CreateCriminalDealDefconModule",
+     "function": "0x0057DCE0",
+     "prototype": "void ScriptCharacter::CreateCriminalDealDefconModule()",
+     "returns": "void",
+     "arguments": [],
+     "fewest": 2,
+     "most": 2,
+     "registered_at": "0x00589F84",
+     "functor": ".?AV?$Method0@X@CScript@@"
+    },
+    {
+     "class": "ScriptCharacter",
+     "name": "Initialize",
+     "function": "0x004477A0",
+     "prototype": "void ScriptCharacter::Initialize()",
+     "returns": "void",
+     "arguments": [],
+     "fewest": 2,
+     "most": 2,
+     "registered_at": "0x00589E4E",
+     "functor": ".?AV?$Method0@X@CScript@@"
+    },
+    {
+     "class": "ScriptCharacter",
+     "name": "OnKilled",
+     "function": "0x00587C50",
+     "prototype": "void ScriptCharacter::OnKilled(unsigned int, unsigned int)",
+     "returns": "void",
+     "arguments": [
+      "unsigned int",
+      "unsigned int"
+     ],
+     "fewest": 4,
+     "most": 4,
+     "registered_at": "0x00589F46",
+     "functor": ".?AV?$Method2@XII@CScript@@"
+    },
+    {
+     "class": "ScriptCharacter",
+     "name": "OnStateCreated",
+     "function": "0x00587C30",
+     "prototype": "void ScriptCharacter::OnStateCreated()",
+     "returns": "void",
+     "arguments": [],
+     "fewest": 2,
+     "most": 2,
+     "registered_at": "0x00589ECA",
+     "functor": ".?AV?$Method0@X@CScript@@"
+    },
+    {
+     "class": "ScriptCharacter",
+     "name": "OnStateDestroyed",
+     "function": "0x00587C40",
+     "prototype": "void ScriptCharacter::OnStateDestroyed()",
+     "returns": "void",
+     "arguments": [],
+     "fewest": 2,
+     "most": 2,
+     "registered_at": "0x00589F08",
+     "functor": ".?AV?$Method0@X@CScript@@"
+    },
+    {
+     "class": "ScriptCharacter",
+     "name": "Terminate",
+     "function": "0x004477B0",
+     "prototype": "void ScriptCharacter::Terminate()",
+     "returns": "void",
+     "arguments": [],
+     "fewest": 2,
+     "most": 2,
+     "registered_at": "0x00589E8C",
+     "functor": ".?AV?$Method0@X@CScript@@"
+    },
+    {
+     "class": "ScriptObject",
+     "name": "Activate",
+     "function": "0x006E03E0",
+     "prototype": "void ScriptObject::Activate()",
+     "returns": "void",
+     "arguments": [],
+     "fewest": 2,
+     "most": 2,
+     "registered_at": "0x00447C5D",
+     "functor": ".?AV?$Method0@X@CScript@@"
+    },
+    {
+     "class": "ScriptObject",
+     "name": "Deactivate",
+     "function": "0x00657E30",
+     "prototype": "void ScriptObject::Deactivate()",
+     "returns": "void",
+     "arguments": [],
+     "fewest": 2,
+     "most": 2,
+     "registered_at": "0x00447C9B",
+     "functor": ".?AV?$Method0@X@CScript@@"
+    },
+    {
+     "class": "ScriptObject",
+     "name": "Initialize",
+     "function": "0x004477A0",
+     "prototype": "void ScriptObject::Initialize()",
+     "returns": "void",
+     "arguments": [],
+     "fewest": 2,
+     "most": 2,
+     "registered_at": "0x00447BE1",
+     "functor": ".?AV?$Method0@X@CScript@@"
+    },
+    {
+     "class": "ScriptObject",
+     "name": "Schedule",
+     "function": "0x00443F50",
+     "prototype": "int ScriptObject::Schedule(int, const char*, const char*, const char*, const char*, const char*, const char*, const char*)",
+     "returns": "int",
+     "arguments": [
+      "int",
+      "const char*",
+      "const char*",
+      "const char*",
+      "const char*",
+      "const char*",
+      "const char*",
+      "const char*"
+     ],
+     "fewest": 4,
+     "most": 10,
+     "registered_at": "0x00447BA3",
+     "functor": ".?AV?$Method8@HHPBDPBDPBDPBDPBDPBDPBD@CScript@@"
+    },
+    {
+     "class": "ScriptObject",
+     "name": "SetVisible",
+     "function": "0x0041BD00",
+     "prototype": "void ScriptObject::SetVisible(bool)",
+     "returns": "void",
+     "arguments": [
+      "bool"
+     ],
+     "fewest": 3,
+     "most": 3,
+     "registered_at": "0x00447CD9",
+     "functor": ".?AV?$Method1@X_N@CScript@@"
+    },
+    {
+     "class": "ScriptObject",
+     "name": "Terminate",
+     "function": "0x004477B0",
+     "prototype": "void ScriptObject::Terminate()",
+     "returns": "void",
+     "arguments": [],
+     "fewest": 2,
+     "most": 2,
+     "registered_at": "0x00447C1F",
+     "functor": ".?AV?$Method0@X@CScript@@"
+    },
+    {
+     "class": "SoundPoiTemplate",
+     "name": "DecrementDialogueCount",
+     "function": "0x005F0270",
+     "prototype": "void SoundPoiTemplate::DecrementDialogueCount(bool)",
+     "returns": "void",
+     "arguments": [
+      "bool"
+     ],
+     "fewest": 3,
+     "most": 3,
+     "registered_at": "0x005F0367",
+     "functor": ".?AV?$Method1@X_N@CScript@@"
+    },
+    {
+     "class": "SpawnObject",
+     "name": "IsEnabled",
+     "function": "0x005F23C0",
+     "prototype": "bool SpawnObject::IsEnabled()",
+     "returns": "bool",
+     "arguments": [],
+     "fewest": 2,
+     "most": 2,
+     "registered_at": "0x00601CF5",
+     "functor": ".?AV?$Method0@_N@CScript@@"
+    },
+    {
+     "class": "SpawnObject",
+     "name": "SetEnabled",
+     "function": "0x004E8520",
+     "prototype": "void SpawnObject::SetEnabled(bool)",
+     "returns": "void",
+     "arguments": [
+      "bool"
+     ],
+     "fewest": 3,
+     "most": 3,
+     "registered_at": "0x00601CB7",
+     "functor": ".?AV?$Method1@X_N@CScript@@"
+    },
+    {
+     "class": "SystemDialogBox",
+     "name": "OpenSystemDialog",
+     "function": "0x005DAAE0",
+     "prototype": "void SystemDialogBox::OpenSystemDialog(const char*, const char*, bool, eDialogOptions, const char*, const char*, const char*, const char*)",
+     "returns": "void",
+     "arguments": [
+      "const char*",
+      "const char*",
+      "bool",
+      "eDialogOptions",
+      "const char*",
+      "const char*",
+      "const char*",
+      "const char*"
+     ],
+     "fewest": 4,
+     "most": 10,
+     "registered_at": "0x005D9B48",
+     "functor": ".?AV?$Method8@XPBDPBD_NW4eDialogOptions@@PBDPBDPBDPBD@CScript@@"
+    },
+    {
+     "class": "TrafficCar",
+     "name": "OnStateCreated",
+     "function": "0x00634E10",
+     "prototype": "void TrafficCar::OnStateCreated()",
+     "returns": "void",
+     "arguments": [],
+     "fewest": 2,
+     "most": 2,
+     "registered_at": "0x006363BE",
+     "functor": ".?AV?$Method0@X@CScript@@"
+    },
+    {
+     "class": "TrafficCar",
+     "name": "OnStateDestroyed",
+     "function": "0x00587C30",
+     "prototype": "void TrafficCar::OnStateDestroyed()",
+     "returns": "void",
+     "arguments": [],
+     "fewest": 2,
+     "most": 2,
+     "registered_at": "0x006363FC",
+     "functor": ".?AV?$Method0@X@CScript@@"
+    },
+    {
+     "class": "TriggerVolumeObject",
+     "name": "IsTriggerEnabled",
+     "function": "0x00631C80",
+     "prototype": "bool TriggerVolumeObject::IsTriggerEnabled()",
+     "returns": "bool",
+     "arguments": [],
+     "fewest": 2,
+     "most": 2,
+     "registered_at": "0x00631B50",
+     "functor": ".?AV?$Method0@_N@CScript@@"
+    },
+    {
+     "class": "TriggerVolumeObject",
+     "name": "SetTriggerEnabled",
+     "function": "0x00631C70",
+     "prototype": "void TriggerVolumeObject::SetTriggerEnabled(bool)",
+     "returns": "void",
+     "arguments": [
+      "bool"
+     ],
+     "fewest": 3,
+     "most": 3,
+     "registered_at": "0x00631B12",
+     "functor": ".?AV?$Method1@X_N@CScript@@"
+    },
+    {
+     "class": "TriggeredSpawnObject",
+     "name": "RequestSpawn",
+     "function": "0x00604C00",
+     "prototype": "void TriggeredSpawnObject::RequestSpawn()",
+     "returns": "void",
+     "arguments": [],
+     "fewest": 2,
+     "most": 2,
+     "registered_at": "0x00601FA7",
+     "functor": ".?AV?$Method0@X@CScript@@"
+    },
+    {
+     "class": "TriggeredSpawnObject",
+     "name": "SetVehicleSpawnsWithNoSpawnUsage",
+     "function": "0x00604C40",
+     "prototype": "void TriggeredSpawnObject::SetVehicleSpawnsWithNoSpawnUsage(bool)",
+     "returns": "void",
+     "arguments": [
+      "bool"
+     ],
+     "fewest": 3,
+     "most": 3,
+     "registered_at": "0x00601FE5",
+     "functor": ".?AV?$Method1@X_N@CScript@@"
+    },
+    {
+     "class": "VehicleAI",
+     "name": "SetVehicleObject",
+     "function": "0x00559160",
+     "prototype": "void VehicleAI::SetVehicleObject(int)",
+     "returns": "void",
+     "arguments": [
+      "int"
+     ],
+     "fewest": 3,
+     "most": 3,
+     "registered_at": "0x00558DD1",
+     "functor": ".?AV?$Method1@XH@CScript@@"
+    },
+    {
+     "class": "VehicleAITask",
+     "name": "Retire",
+     "function": "0x00558E30",
+     "prototype": "void VehicleAITask::Retire()",
+     "returns": "void",
+     "arguments": [],
+     "fewest": 2,
+     "most": 2,
+     "registered_at": "0x00558F3E",
+     "functor": ".?AV?$Method0@X@CScript@@"
+    },
+    {
+     "class": "VehicleInterpolatedFeedbackProperties",
+     "name": "DoVibration",
+     "function": "0x0062A9D0",
+     "prototype": "void VehicleInterpolatedFeedbackProperties::DoVibration(float)",
+     "returns": "void",
+     "arguments": [
+      "float"
+     ],
+     "fewest": 3,
+     "most": 3,
+     "registered_at": "0x00622A15",
+     "functor": ".?AV?$Method1@XM@CScript@@"
+    },
+    {
+     "class": "VehicleObject",
+     "name": "AddTask",
+     "function": "0x006382C0",
+     "prototype": "void VehicleObject::AddTask(ScriptObject*)",
+     "returns": "void",
+     "arguments": [
+      "ScriptObject*"
+     ],
+     "fewest": 3,
+     "most": 3,
+     "registered_at": "0x00635CE7",
+     "functor": ".?AV?$Method1@XPAVScriptObject@@@CScript@@"
+    },
+    {
+     "class": "VehicleObject",
+     "name": "CallScriptOnCharacters",
+     "function": "0x00638240",
+     "prototype": "void VehicleObject::CallScriptOnCharacters(const char*)",
+     "returns": "void",
+     "arguments": [
+      "const char*"
+     ],
+     "fewest": 3,
+     "most": 3,
+     "registered_at": "0x00635D25",
+     "functor": ".?AV?$Method1@XPBD@CScript@@"
+    },
+    {
+     "class": "VehicleObject",
+     "name": "EnterVehicleCallback",
+     "function": "0x00587C40",
+     "prototype": "void VehicleObject::EnterVehicleCallback(unsigned int)",
+     "returns": "void",
+     "arguments": [
+      "unsigned int"
+     ],
+     "fewest": 3,
+     "most": 3,
+     "registered_at": "0x00635E5B",
+     "functor": ".?AV?$Method1@XI@CScript@@"
+    },
+    {
+     "class": "VehicleObject",
+     "name": "GetDrugs",
+     "function": "0x006024A0",
+     "prototype": "int VehicleObject::GetDrugs()",
+     "returns": "int",
+     "arguments": [],
+     "fewest": 2,
+     "most": 2,
+     "registered_at": "0x00635F91",
+     "functor": ".?AV?$Method0@H@CScript@@"
+    },
+    {
+     "class": "VehicleObject",
+     "name": "HasDrugs",
+     "function": "0x006351D0",
+     "prototype": "bool VehicleObject::HasDrugs()",
+     "returns": "bool",
+     "arguments": [],
+     "fewest": 2,
+     "most": 2,
+     "registered_at": "0x00635FCF",
+     "functor": ".?AV?$Method0@_N@CScript@@"
+    },
+    {
+     "class": "VehicleObject",
+     "name": "Initialize",
+     "function": "0x004477A0",
+     "prototype": "void VehicleObject::Initialize()",
+     "returns": "void",
+     "arguments": [],
+     "fewest": 2,
+     "most": 2,
+     "registered_at": "0x00635D63",
+     "functor": ".?AV?$Method0@X@CScript@@"
+    },
+    {
+     "class": "VehicleObject",
+     "name": "OnStateCreated",
+     "function": "0x00634E10",
+     "prototype": "void VehicleObject::OnStateCreated()",
+     "returns": "void",
+     "arguments": [],
+     "fewest": 2,
+     "most": 2,
+     "registered_at": "0x00635DDF",
+     "functor": ".?AV?$Method0@X@CScript@@"
+    },
+    {
+     "class": "VehicleObject",
+     "name": "OnStateDestroyed",
+     "function": "0x00587C30",
+     "prototype": "void VehicleObject::OnStateDestroyed()",
+     "returns": "void",
+     "arguments": [],
+     "fewest": 2,
+     "most": 2,
+     "registered_at": "0x00635E1D",
+     "functor": ".?AV?$Method0@X@CScript@@"
+    },
+    {
+     "class": "VehicleObject",
+     "name": "ResetMotion",
+     "function": "0x00637F90",
+     "prototype": "void VehicleObject::ResetMotion()",
+     "returns": "void",
+     "arguments": [],
+     "fewest": 2,
+     "most": 2,
+     "registered_at": "0x006360C7",
+     "functor": ".?AV?$Method0@X@CScript@@"
+    },
+    {
+     "class": "VehicleObject",
+     "name": "SetDisableHeadlight",
+     "function": "0x00636A00",
+     "prototype": "void VehicleObject::SetDisableHeadlight(bool)",
+     "returns": "void",
+     "arguments": [
+      "bool"
+     ],
+     "fewest": 3,
+     "most": 3,
+     "registered_at": "0x00636089",
+     "functor": ".?AV?$Method1@X_N@CScript@@"
+    },
+    {
+     "class": "VehicleObject",
+     "name": "SetDoorClosed",
+     "function": "0x00636970",
+     "prototype": "void VehicleObject::SetDoorClosed(int)",
+     "returns": "void",
+     "arguments": [
+      "int"
+     ],
+     "fewest": 3,
+     "most": 3,
+     "registered_at": "0x00635ED7",
+     "functor": ".?AV?$Method1@XH@CScript@@"
+    },
+    {
+     "class": "VehicleObject",
+     "name": "SetDoorOpen",
+     "function": "0x006385C0",
+     "prototype": "void VehicleObject::SetDoorOpen(int)",
+     "returns": "void",
+     "arguments": [
+      "int"
+     ],
+     "fewest": 3,
+     "most": 3,
+     "registered_at": "0x00635E99",
+     "functor": ".?AV?$Method1@XH@CScript@@"
+    },
+    {
+     "class": "VehicleObject",
+     "name": "SetDrugs",
+     "function": "0x006369B0",
+     "prototype": "void VehicleObject::SetDrugs(int)",
+     "returns": "void",
+     "arguments": [
+      "int"
+     ],
+     "fewest": 3,
+     "most": 3,
+     "registered_at": "0x0063600D",
+     "functor": ".?AV?$Method1@XH@CScript@@"
+    },
+    {
+     "class": "VehicleObject",
+     "name": "SetForceHeadlight",
+     "function": "0x006369D0",
+     "prototype": "void VehicleObject::SetForceHeadlight(bool)",
+     "returns": "void",
+     "arguments": [
+      "bool"
+     ],
+     "fewest": 3,
+     "most": 3,
+     "registered_at": "0x0063604B",
+     "functor": ".?AV?$Method1@X_N@CScript@@"
+    },
+    {
+     "class": "VehicleObject",
+     "name": "SpawnPropAtOffset",
+     "function": "0x00638790",
+     "prototype": "ScriptObject* VehicleObject::SpawnPropAtOffset(math::Vector, const char*, const char*, float, float)",
+     "returns": "ScriptObject*",
+     "arguments": [
+      "math::Vector",
+      "const char*",
+      "const char*",
+      "float",
+      "float"
+     ],
+     "fewest": 7,
+     "most": 7,
+     "registered_at": "0x00635F53",
+     "functor": ".?AV?$Method5@PAVScriptObject@@VVector@math@@PBDPBDMM@CScript@@"
+    },
+    {
+     "class": "VehicleObject",
+     "name": "SpawnPropFromDoor",
+     "function": "0x00638630",
+     "prototype": "ScriptObject* VehicleObject::SpawnPropFromDoor(int, const char*, const char*, float)",
+     "returns": "ScriptObject*",
+     "arguments": [
+      "int",
+      "const char*",
+      "const char*",
+      "float"
+     ],
+     "fewest": 6,
+     "most": 6,
+     "registered_at": "0x00635F15",
+     "functor": ".?AV?$Method4@PAVScriptObject@@HPBDPBDM@CScript@@"
+    },
+    {
+     "class": "VehicleObject",
+     "name": "Terminate",
+     "function": "0x004477B0",
+     "prototype": "void VehicleObject::Terminate()",
+     "returns": "void",
+     "arguments": [],
+     "fewest": 2,
+     "most": 2,
+     "registered_at": "0x00635DA1",
+     "functor": ".?AV?$Method0@X@CScript@@"
+    },
+    {
+     "class": "VisibilityTriggerObject",
+     "name": "SetCollisionEnabled",
+     "function": "0x006312E0",
+     "prototype": "void VisibilityTriggerObject::SetCollisionEnabled(bool)",
+     "returns": "void",
+     "arguments": [
+      "bool"
+     ],
+     "fewest": 3,
+     "most": 3,
+     "registered_at": "0x0064283E",
+     "functor": ".?AV?$Method1@X_N@CScript@@"
+    },
+    {
+     "class": "WeaponPickup",
+     "name": "Initialize",
+     "function": "0x004477A0",
+     "prototype": "void WeaponPickup::Initialize()",
+     "returns": "void",
+     "arguments": [],
+     "fewest": 2,
+     "most": 2,
+     "registered_at": "0x00609374",
+     "functor": ".?AV?$Method0@X@CScript@@"
+    },
+    {
+     "class": "WheeledVehicleObject",
+     "name": "OnStateCreated",
+     "function": "0x00634E10",
+     "prototype": "void WheeledVehicleObject::OnStateCreated()",
+     "returns": "void",
+     "arguments": [],
+     "fewest": 2,
+     "most": 2,
+     "registered_at": "0x00634F97",
+     "functor": ".?AV?$Method0@X@CScript@@"
+    },
+    {
+     "class": "WheeledVehicleObject",
+     "name": "OnStateDestroyed",
+     "function": "0x00587C30",
+     "prototype": "void WheeledVehicleObject::OnStateDestroyed()",
+     "returns": "void",
+     "arguments": [],
+     "fewest": 2,
+     "most": 2,
+     "registered_at": "0x00634FD5",
+     "functor": ".?AV?$Method0@X@CScript@@"
+    }
+   ],
+   "forwards": [
+    {
+     "class": "ActionMap",
+     "name": "Pop",
+     "handler": "0x0042F670",
+     "function": "0x0042C1A0",
+     "how": "jmp"
+    },
+    {
+     "class": "ActionMap",
+     "name": "Push",
+     "handler": "0x0042F660",
+     "function": "0x0042C1F0",
+     "how": "jmp"
+    },
+    {
+     "class": "CharacterObject",
+     "name": "GetAnimationPriority",
+     "handler": "0x005874B0",
+     "function": "0x00572250",
+     "how": "jmp"
+    },
+    {
+     "class": "CharacterObject",
+     "name": "GetAnimationRequestID",
+     "handler": "0x005874C0",
+     "function": "0x00572290",
+     "how": "jmp"
+    },
+    {
+     "class": "CharacterObject",
+     "name": "GetRemainingVocalMs",
+     "handler": "0x00587280",
+     "function": "0x00572100",
+     "how": "jmp"
+    },
+    {
+     "class": "CharacterObject",
+     "name": "GetVehicleID",
+     "handler": "0x00587390",
+     "function": "0x005777E0",
+     "how": "jmp"
+    },
+    {
+     "class": "CharacterObject",
+     "name": "HealthChanged",
+     "handler": "0x00587780",
+     "function": "0x00575260",
+     "how": "jmp"
+    },
+    {
+     "class": "CharacterObject",
+     "name": "IsCharacterInBoat",
+     "handler": "0x00587400",
+     "function": "0x00572980",
+     "how": "jmp"
+    },
+    {
+     "class": "CharacterObject",
+     "name": "IsCharacterInCar",
+     "handler": "0x005873E0",
+     "function": "0x00572970",
+     "how": "jmp"
+    },
+    {
+     "class": "CharacterObject",
+     "name": "IsCharacterSeatedInVehicle",
+     "handler": "0x005873F0",
+     "function": "0x00572890",
+     "how": "jmp"
+    },
+    {
+     "class": "CharacterObject",
+     "name": "IsSniping",
+     "handler": "0x00587910",
+     "function": "0x005729C0",
+     "how": "jmp"
+    },
+    {
+     "class": "CharacterObject",
+     "name": "IsSuppressingTonyDialogue",
+     "handler": "0x00587900",
+     "function": "0x00576D10",
+     "how": "jmp"
+    },
+    {
+     "class": "CharacterObject",
+     "name": "OnDyingFinished",
+     "handler": "0x00587600",
+     "function": "0x00571EF0",
+     "how": "jmp"
+    },
+    {
+     "class": "CharacterObject",
+     "name": "RecognizesTony",
+     "handler": "0x005879A0",
+     "function": "0x00574070",
+     "how": "jmp"
+    },
+    {
+     "class": "CharacterObject",
+     "name": "RequestCellPhoneEnd",
+     "handler": "0x00587830",
+     "function": "0x00572650",
+     "how": "jmp"
+    },
+    {
+     "class": "CharacterObject",
+     "name": "SyncInventoryToAllWeapons",
+     "handler": "0x00587AF0",
+     "function": "0x00577E10",
+     "how": "jmp"
+    },
+    {
+     "class": "EffectsObject",
+     "name": "ClearAll",
+     "handler": "0x005EB330",
+     "function": "0x005E7F80",
+     "how": "jmp"
+    },
+    {
+     "class": "ExoticsHUD2",
+     "name": "RefreshCashAndDetails",
+     "handler": "0x005BF6B0",
+     "function": "0x0059F710",
+     "how": "jmp"
+    },
+    {
+     "class": "FETextObject",
+     "name": "ClearTextItems",
+     "handler": "0x00439F70",
+     "function": "0x00437C60",
+     "how": "vslot",
+     "slot": 43,
+     "vtable": "0x00735664"
+    },
+    {
+     "class": "GameSet",
+     "name": "Clear",
+     "handler": "0x00446600",
+     "function": "0x004424D0",
+     "how": "vslot",
+     "slot": 31,
+     "vtable": "0x00736864"
+    },
+    {
+     "class": "HUDTapePlayer",
+     "name": "GetCurrentlyPlayingMix",
+     "handler": "0x005D2A40",
+     "function": "0x005CE7C0",
+     "how": "vslot",
+     "slot": 63,
+     "vtable": "0x00755024"
+    },
+    {
+     "class": "HUDTapePlayer",
+     "name": "IsCurrentlyPlaying",
+     "handler": "0x005D2A30",
+     "function": "0x005CE7B0",
+     "how": "vslot",
+     "slot": 62,
+     "vtable": "0x00755024"
+    },
+    {
+     "class": "IntimidationHUD",
+     "name": "RequestStopWindUp",
+     "handler": "0x005C03F0",
+     "function": "0x005A7810",
+     "how": "jmp"
+    },
+    {
+     "class": "IntimidationHUD",
+     "name": "StartWindUp",
+     "handler": "0x005C03E0",
+     "function": "0x005A77C0",
+     "how": "jmp"
+    },
+    {
+     "class": "InvSelectionHUD",
+     "name": "DecrementSelection",
+     "handler": "0x005D3440",
+     "function": "0x005D06C0",
+     "how": "jmp"
+    },
+    {
+     "class": "InvSelectionHUD",
+     "name": "IncrementSelection",
+     "handler": "0x005D3430",
+     "function": "0x005D0690",
+     "how": "jmp"
+    },
+    {
+     "class": "InvSelectionHUD",
+     "name": "StartInventorySelect",
+     "handler": "0x005D33A0",
+     "function": "0x005D0580",
+     "how": "jmp"
+    },
+    {
+     "class": "LaunderCashHUD",
+     "name": "Confirm",
+     "handler": "0x005C0020",
+     "function": "0x005A5020",
+     "how": "jmp"
+    },
+    {
+     "class": "LoadPackage",
+     "name": "Load",
+     "handler": "0x005DE230",
+     "function": "0x005DCA20",
+     "how": "jmp"
+    },
+    {
+     "class": "LoadPackage",
+     "name": "Reload",
+     "handler": "0x005DE250",
+     "function": "0x005DCA10",
+     "how": "jmp"
+    },
+    {
+     "class": "LoadPackage",
+     "name": "ReloadPackage",
+     "handler": "0x005DE230",
+     "function": "0x005DCA20",
+     "how": "jmp"
+    },
+    {
+     "class": "LoadPackage",
+     "name": "Unload",
+     "handler": "0x005DE240",
+     "function": "0x005DCB00",
+     "how": "jmp"
+    },
+    {
+     "class": "MapHUD2",
+     "name": "ActivateMaxiMap",
+     "handler": "0x005D3640",
+     "function": "0x005A9FE0",
+     "how": "jmp"
+    },
+    {
+     "class": "MapHUD2",
+     "name": "ActivationAllowed",
+     "handler": "0x005D3660",
+     "function": "0x005A9150",
+     "how": "jmp"
+    },
+    {
+     "class": "MapHUD2",
+     "name": "DeactivateMaxiMap",
+     "handler": "0x005D3650",
+     "function": "0x005AA330",
+     "how": "jmp"
+    },
+    {
+     "class": "MapHUD2",
+     "name": "ResetActionMap",
+     "handler": "0x005D3670",
+     "function": "0x005A91B0",
+     "how": "jmp"
+    },
+    {
+     "class": "MissionHUD",
+     "name": "FadeIn",
+     "handler": "0x005C0820",
+     "function": "0x005B0790",
+     "how": "jmp"
+    },
+    {
+     "class": "NISCamera",
+     "name": "Clear",
+     "handler": "0x0056B2C0",
+     "function": "0x00569320",
+     "how": "jmp"
+    },
+    {
+     "class": "NISCamera",
+     "name": "Extend",
+     "handler": "0x0056B2D0",
+     "function": "0x005694C0",
+     "how": "jmp"
+    },
+    {
+     "class": "NISCamera",
+     "name": "SelectCamera2",
+     "handler": "0x0056B5F0",
+     "function": "0x00568A00",
+     "how": "jmp"
+    },
+    {
+     "class": "NISCamera",
+     "name": "Start",
+     "handler": "0x0056B660",
+     "function": "0x0056A010",
+     "how": "jmp"
+    },
+    {
+     "class": "ParticleEffectObject",
+     "name": "Start",
+     "handler": "0x005EB7B0",
+     "function": "0x005EAD20",
+     "how": "jmp"
+    },
+    {
+     "class": "ParticleEffectObject",
+     "name": "Stop",
+     "handler": "0x005EB7C0",
+     "function": "0x005EAC70",
+     "how": "jmp"
+    },
+    {
+     "class": "PauseMenuPage",
+     "name": "RefreshMenu",
+     "handler": "0x005E63C0",
+     "function": "0x005E1E90",
+     "how": "vslot",
+     "slot": 66,
+     "vtable": "0x0075782C"
+    },
+    {
+     "class": "RepGainHUD",
+     "name": "Confirm",
+     "handler": "0x005D26F0",
+     "function": "0x005CB600",
+     "how": "jmp"
+    },
+    {
+     "class": "ScriptObject",
+     "name": "Delete",
+     "handler": "0x004473F0",
+     "function": "0x00444DE0",
+     "how": "jmp"
+    },
+    {
+     "class": "ScriptObject",
+     "name": "RelinkNamespaces",
+     "handler": "0x00447440",
+     "function": "0x00444200",
+     "how": "jmp"
+    },
+    {
+     "class": "StatePropObject",
+     "name": "CarriedObjectIsSafeToDrop",
+     "handler": "0x006089C0",
+     "function": "0x00609960",
+     "how": "jmp"
+    },
+    {
+     "class": "StatePropObject",
+     "name": "DestroyPropObject",
+     "handler": "0x005E63C0",
+     "function": "0x00609A70",
+     "how": "vslot",
+     "slot": 66,
+     "vtable": "0x0075E0BC"
+    },
+    {
+     "class": "StatePropObject",
+     "name": "GetStateIndex",
+     "handler": "0x006087D0",
+     "function": "0x00609970",
+     "how": "jmp"
+    },
+    {
+     "class": "StatePropObject",
+     "name": "PlayPickupSound",
+     "handler": "0x00608A50",
+     "function": "0x0060B0F0",
+     "how": "jmp"
+    },
+    {
+     "class": "StatePropObject",
+     "name": "ResetHealth",
+     "handler": "0x006088A0",
+     "function": "0x0060A9A0",
+     "how": "jmp"
+    },
+    {
+     "class": "TapePlayer",
+     "name": "Pause",
+     "handler": "0x005F0710",
+     "function": "0x005F1740",
+     "how": "jmp"
+    },
+    {
+     "class": "TapePlayer",
+     "name": "Play",
+     "handler": "0x005F0700",
+     "function": "0x005F16F0",
+     "how": "jmp"
+    },
+    {
+     "class": "TeleportHUD",
+     "name": "InTransition",
+     "handler": "0x005C0C80",
+     "function": "0x005C1EE0",
+     "how": "jmp"
+    },
+    {
+     "class": "WeaponStateProp",
+     "name": "GetAlternateClipAmmoCount",
+     "handler": "0x006094B0",
+     "function": "0x0060D870",
+     "how": "jmp"
+    },
+    {
+     "class": "WeaponStateProp",
+     "name": "GetAlternateTotalAmmoCount",
+     "handler": "0x00609450",
+     "function": "0x0060D880",
+     "how": "jmp"
+    },
+    {
+     "class": "WeaponStateProp",
+     "name": "GetClipAmmoCount",
+     "handler": "0x00609480",
+     "function": "0x0060DEB0",
+     "how": "jmp"
+    },
+    {
+     "class": "WeaponStateProp",
+     "name": "GetTotalAmmoCount",
+     "handler": "0x00609420",
+     "function": "0x0060F3C0",
+     "how": "jmp"
+    }
+   ]
   }
  }
 }

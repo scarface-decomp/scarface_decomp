@@ -316,6 +316,31 @@ def pushes_before(im: Image, md, sites: List[int]) -> Dict[int, List[Optional[in
     return out
 
 
+def registered_later(im: Image, md, sites: List[int]) -> Dict[int, Tuple[int, int]]:
+    """{call site of a binding object's constructor: (the call that registers the object, the C++ function)}
+    for the sites written the PC compiler's way:
+
+        push FN; mov ecx, eax; call constructor      <- the site; eax is the new object's memory
+        jmp +2; xor eax, eax                         (no memory: a null object)
+        push most; push fewest; push ""; push eax; push ""; push "Name"; [push "Class";] call Register
+
+    The Xbox compiler passes the function and the names to one helper; here the constructor takes the
+    function only and the names go to the next call."""
+    out: Dict[int, Tuple[int, int]] = {}
+    for site in sites:
+        pre = im.img.read(site - 7, 7) or b""
+        if len(pre) != 7 or pre[0] != 0x68 or pre[5:7] != b"\x8B\xC8":
+            continue
+        fn = struct.unpack_from("<I", pre, 1)[0]
+        for i in md.disasm(im.img.read(site + 5, 96) or b"", site + 5):
+            if i.mnemonic == "call":
+                out[site] = (i.address, fn)
+                break
+            if i.mnemonic not in ("jmp", "xor", "push", "mov"):
+                break
+    return out
+
+
 def find(img: BinaryImage, functions: Dict[int, dict]) -> Tuple[List[dict], List[str]]:
     """(every typed registration, problems): rows {at, kind, cls, name, fn, fewest, most, ret, args, ...}."""
     from capstone import CS_ARCH_X86, CS_MODE_32, Cs
@@ -326,10 +351,37 @@ def find(img: BinaryImage, functions: Dict[int, dict]) -> Tuple[List[dict], List
     calls = _calls_to(im, hs)
     pushed = pushes_before(im, md, [c for c, _ in calls])
     rows, problems = [], []
+    later = registered_later(im, md, [c for c, _ in calls])
+    pushed_later = pushes_before(im, md, [r for r, _fn in later.values()])
     for site, helper in sorted(calls):
         v = vts[hs[helper]]
         a = pushed.get(site)
         where = f"0x{site:08X}"
+        if site in later:
+            # the PC build: the binding object is built here from the function alone and registered by the
+            # next call, whose arguments are (last pushed first) [class,] name, help text, the object, "",
+            # fewest, most
+            reg_site, fn = later[site]
+            a = pushed_later.get(reg_site) or []
+            k = 3 if v["kind"] == "Method" or (len(a) > 3 and a[2] not in (None, 0)) else 2
+            if len(a) < k + 4 or a[k] not in (None, 0) or any(x is None for x in a[:k] + a[k + 1:k + 4]) \
+                    or not im.data(a[k + 1]):
+                problems.append(f"{where}: a pushed value could not be followed")
+                continue
+            cls = im.text(a[0]) if k == 3 else ""
+            name, usage, fewest, most = im.text(a[k - 2]), im.text(a[k - 1]), a[k + 2], a[k + 3]
+            if not cls and k == 3 or name is None or not SC.IDENT.match(name) or \
+                    (cls and not SC.IDENT.match(cls)) or usage is None or not im.game_code(fn) or \
+                    fewest > most or most > 64 or v["ret"] is None:
+                problems.append(f"{where}: does not read as a registration (class {cls!r}, name {name!r})")
+                continue
+            if usage:
+                problems.append(f"{where}: {cls}::{name} has help text {usage!r}; check its argument order by hand")
+                continue
+            rows.append({"at": site, "kind": v["kind"], "cls": cls, "name": name, "fn": fn, "fewest": fewest,
+                         "most": most, "ret": v["ret"], "args": v["args"], "functor": v["td"],
+                         "functor_vtable": hs[helper], "invoke": v["invoke"], "helper": helper})
+            continue
         if a is None:
             problems.append(f"{where}: not inside a known function")
             continue
