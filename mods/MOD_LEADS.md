@@ -171,6 +171,12 @@ offset. That is the base for a console or a trainer-style menu.
   or zero while `$g_DisableVibration` is set. The motors are DirectInput force-feedback effects
   (`core::ControllerOutputPointDirectInput`: one constant-force effect per force-feedback axis). An Xbox
   pad offers none through DirectInput, so `0x0042F2F0` (matched) finds no motor and nothing rumbles.
+* **Action maps are a stack** (top at `0x00806BE8`); `0x0042DC60` (matched) runs them top first every
+  frame. A control's analog value is a 16-bit number in thousandths at +0x28, with -2000 meaning "no
+  value" (`0x0042C580`, `0x0042C690`); its pressed state is at +0x2A (`0x0042C540`); both follow a chain of
+  fall-back controls through the byte at +0x42. A control with a time window at +0x24 is a combination
+  of buttons (`0x0042E1E0`). Which set of controls is in use is the number at `0x007BC51C`: 0 character,
+  1 wheeled vehicle, 2 boat, 3 airplane, 5 none (`0x0042C100`).
 * The scripts set the stick dead zone to 0.3 at start-up (`SetAnalogDeadZone`).
 
 **What GangstaPatch already does** (its README): button prompts, custom mapping, a dead-zone setting, Xbox
