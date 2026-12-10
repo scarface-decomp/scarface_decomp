@@ -3705,7 +3705,35 @@ def synthesize_variants(symbol: str, va_label: str, target: bytes, disasm: Seque
             freed = delete_reading(base, key)
             if freed and freed not in out:
                 out.append(freed)
+        for base in list(out[:2]):          # a member passed on, read through the class's inline getter
+            got = getter_reading(base)
+            if got and got not in out:
+                out.append(got)
     return out
+
+
+def getter_reading(cpp: str) -> Optional[str]:
+    """The same code with each member that is a whole argument of a call read through an inline getter of
+    its class: `new Class_0052D450(m_Field00, a1)` becomes `new Class_0052D450(Get00(), a1)` with
+    `int Get00() { return m_Field00; }` in the class. The value is the same; the order in which the compiler
+    takes the registers is not (0x00529E40: `mov edx,[esp+0x18]; mov ecx,[esi]` against
+    `mov ecx,[esp+0x18]; mov edx,[esi]`). Only members declared in the starter's own class are rewritten."""
+    head, sep, body = cpp.rpartition("\n{\n")
+    if not sep:
+        return None
+    used = set()
+
+    def swap(m):
+        if not re.search(r"^    \w[\w ]*\*? " + m.group(2) + r";", head, re.M):
+            return m.group(0)
+        used.add(m.group(2))
+        return m.group(1) + "Get" + m.group(2)[7:] + "()"
+
+    body = re.sub(r"([(,] ?)(m_Field[0-9A-F]+)(?=[,)])", swap, body)
+    for f in sorted(used):
+        head = re.sub(r"^(    (\w[\w ]*\*?) " + f + r";.*)$",
+                      lambda m: m.group(1) + f"\n    {m.group(2)} Get{f[7:]}() {{ return {f}; }}", head, count=1, flags=re.M)
+    return head + sep + body if used else None
 
 
 def delete_reading(cpp: str, game: str) -> Optional[str]:
