@@ -1324,8 +1324,14 @@ class Lifter:
             # names.json may say which it is; else a constructor hands `this` back in eax and a destructor
             # hands back nothing
             m = re.fullmatch(r"(?:.*::)?(\w+)::(~?)(\w+)", name_at(getattr(self, "game", ""), self.va))
+            first = self._first_state_store()
+            states = int((self.eh or {}).get("states") or 0)
             if m and m.group(1) == m.group(3):
                 self.cdtor = "dtor" if m.group(2) else "ctor"
+            elif states > 1 and first is not None and first[0] > 0:
+                self.cdtor = "dtor"           # all alive at the start, the last built destroyed first
+            elif first is not None and first[1]:
+                self.cdtor = "dtor"           # its own vtable before anything is destroyed
             else:
                 self.cdtor = "ctor" if self._value_guess() else "dtor"
         rw = [reads_writes(x, self.has_value) for x in ins]
@@ -1382,6 +1388,23 @@ class Lifter:
         self.stable = stable
         self.vars -= stable
         self.vars -= {"esp"}
+
+    def _first_state_store(self) -> Optional[Tuple[int, bool]]:
+        """(the first value the frame's state takes, whether a vtable went into the object before that), read
+        off the instructions: `mov dword ptr [esp+n], 2` after `mov dword ptr [esi], offset vtable`."""
+        vt = False
+        for x in self.insns[self.eh_first or 0:]:
+            if x.mn == "call" or x.mn.startswith("j") or x.mn in ("ret", "retn"):
+                return None
+            if x.mn != "mov" or len(x.ops) != 2 or not isinstance(x.ops[0], Mem):
+                continue
+            d, v = x.ops
+            if d.base == "esp" and d.index is None and isinstance(v, Imm) and not v.sym and d.size == 4 \
+                    and s32(v.value) >= 0 and d.disp >= 4:
+                return s32(v.value), vt
+            if d.base not in ("esp", "ebp", None) and d.index is None and d.disp == 0 and isinstance(v, Imm) and v.sym:
+                vt = True
+        return None
 
     def _read_before_write(self) -> Set[str]:
         seen_w: Set[str] = set()
@@ -4272,17 +4295,29 @@ def _new_at(lf, d: SDef, stmts: List[S], k: int):
     elif not _tests(cond, d):
         return None
 
+    alias: Set[str] = {cond.name} if isinstance(cond, Var) else set()
+
     def is_obj(e):
-        return (isinstance(e, Temp) and e.d is d) or (isinstance(cond, Var) and isinstance(e, Var) and e.name == cond.name)
-    c = next((x for x in blk.body if isinstance(x, SDef) and isinstance(x.value, Call) and x.value.callee.kind == "method"
-              and x.value.obj is not None and is_obj(x.value.obj)), None)
+        return (isinstance(e, Temp) and e.d is d) or (isinstance(e, Var) and e.name in alias)
+    # register moves before the constructor's call (`r_ecx = a1; r_ecx = r_eax;`) are the compiler passing
+    # the arguments and the object: not statements of the source
+    body = list(blk.body)
+    while body and isinstance(body[0], SAssign) and body[0].op == "=" and isinstance(body[0].lhs, Var) \
+            and not any(isinstance(n, Call) for n in walk(body[0].rhs)):
+        if is_obj(body[0].rhs):
+            alias.add(body[0].lhs.name)
+        else:
+            alias.discard(body[0].lhs.name)
+        body.pop(0)
+    c = body[0] if body and isinstance(body[0], SDef) and isinstance(body[0].value, Call) \
+        and body[0].value.callee.kind == "method" and body[0].value.obj is not None and is_obj(body[0].value.obj) else None
     if c is None:
         return None
     m = re.fullmatch(r"sub_([0-9A-Fa-f]{8})", c.value.callee.name)
-    if not m or not blk.body or blk.body[0] is not c:
+    if not m:
         return None
     cls = f"Class_{m.group(1).upper()}"
-    rest = blk.body[1:]
+    rest = body[1:]
     other = [x for x in (blk.other or [])]
     made = cls
     vt = None
