@@ -20,6 +20,7 @@ something no existing mod does or does it better.
 
 | Folder | What it is | State |
 | :--- | :--- | :--- |
+| [rumble](rumble) | Makes the game's own rumble reach Xbox pads (XInput) and DualShock 4 and DualSense pads (USB). The game only offers it to DirectInput force feedback. | Built and tested without the game (10 December 2026). Not yet tried in the game or on a pad. |
 | [draw_distance](draw_distance) | Draws objects beyond the game's own "Far" setting, and (second part) lets cars and pedestrians appear and stay farther out. | Parked. Not yet seen working in the game. |
 | [MOD_LEADS.md](MOD_LEADS.md) | What the PC game's own code and scripts offer a mod: the developers' debug menu, a PS2 look, field of view by camera mode, the three draw-distance tables, shadows, and the catalogue of every script field. | A list of leads (10 December 2026). Nothing built or run yet. |
 | [MORE_MAP_SPEC.md](MORE_MAP_SPEC.md) | What the game's code allows for keeping more of the map loaded, and what a mod would have to change. | A specification only. Parked until the world streamer is decompiled. |

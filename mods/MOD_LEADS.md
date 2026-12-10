@@ -179,9 +179,10 @@ devices being taken for the pad. Use it for those.
 
 **What is still open, easiest first.**
 
-1. **Rumble on Xbox pads.** Read the six numbers and the clock the way `0x0042D620` does and send the two
-   strengths to the pad through XInput. It only reads the game's memory. Which of motor "0" and "1" is the
-   heavy one has to be tried.
+1. **Rumble on Xbox and PlayStation pads.** Built on 10 December 2026: [rumble](rumble) reads the six
+   numbers and the clock the way `0x0042D620` does and sends the two strengths to Xbox pads through XInput
+   and to DualShock 4 and DualSense pads through HID. It only reads the game's memory. Not yet tried in the
+   game; which of motor "0" and "1" is the heavy one still has to be felt on a pad.
 2. **A dead zone and a layout of your own without a plug-in:** both are script changes.
 3. **Both triggers at once, and analog triggers.** Needs the pad read through XInput and its values put
    where `0x0042CED0` puts them. That function (1,868 bytes) is not matched yet.
