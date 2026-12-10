@@ -1,9 +1,7 @@
 // ============================================================================
-// SCARFACE: THE WORLD IS YOURS — Retail PC Scarface.exe v1.00.2, core/ControllerSystemDirectInput.cpp (9 verified)
+// SCARFACE: THE WORLD IS YOURS — Retail PC Scarface.exe v1.00.2, core/ControllerSystemDirectInput.cpp (11 verified)
 // GENERATED from reports/verified_registry.json by portal/tools/registry_outputs.py. Do not edit.
-// PROGRESS: 9 of 11 functions matched (81.82%). NOT COMPLETE YET.
-// The 2 still to do are listed in their place in Original_Binary_Order_PC_1002.cpp as "// [TODO] address name (size)"
-// lines, so you can see what is missing and where; matched ones are the C++ itself.
+// PROGRESS: COMPLETE. All 11 functions are matched.
 // Every [VERIFIED] block compiled byte-for-byte with Microsoft (R) 32-bit C/C++ Optimizing Compiler Version 13.10.3052 for 80x86.
 // Blocks marked 'excerpt' are cut from the named source file and are built from that file;
 // every other block compiles on its own. The file as a whole is not one translation unit.
@@ -74,6 +72,71 @@ extern "C" void __fastcall sub_006DCCF0(Self* s, int unused, int flag) {
         p->d18(s->f1c, b);
         p = p->f280;
     }
+}
+
+// ============================================================================
+// [VERIFIED] core::ControllerSystemDirectInput::vfunc_08 (0x006DCD40, 78 B)
+// By: RRutherrfordd (Founder) | Flags: /O2 /Ot /Oy /G7 /Gd /GR /EHsc /Zp4
+// ============================================================================
+// bin: pc
+// va: 0x006DCD40
+// what: Sets the controller clock: keeps the difference between the game's time (second argument less
+// what: the first, plus the timer's own) and the system tick count, then gives every controller the
+// what: tick count corrected by it.
+// tool: Claude Fable 5.2
+
+// core::ControllerSystemDirectInput::vfunc_08 (PC 0x006DCD40, 78 bytes)
+extern "C" __declspec(dllimport) unsigned long __stdcall GetTickCount();
+extern "C" int __cdecl sub_006DC040();
+
+namespace core {
+
+class ControllerDirectInput
+{
+public:
+    virtual void vfunc_00();
+    virtual void vfunc_01();
+    virtual void vfunc_02();
+    virtual void vfunc_03();
+    virtual void vfunc_04();
+    virtual void vfunc_05();
+    virtual void vfunc_06();
+    virtual void vfunc_07();
+    virtual void vfunc_08();
+    virtual void vfunc_09();
+    virtual void vfunc_10();
+    virtual void vfunc_11();
+    virtual void vfunc_12();
+    virtual void vfunc_13();
+    virtual void vfunc_14();
+    virtual void vfunc_15();
+    virtual void vfunc_16();
+    virtual void vfunc_17();
+    virtual void vfunc_18();
+    virtual void vfunc_19();
+    virtual void vfunc_20(int time);   // +0x50
+    char m_pad04[0x27C];
+    ControllerDirectInput* m_Next;   // +0x280
+};
+
+class ControllerSystemDirectInput
+{
+public:
+    void vfunc_08(int a1, int a2);
+    char m_pad00[0x18];
+    int m_TimeOffset;                       // +0x18
+    char m_pad1C[0xC];
+    ControllerDirectInput* m_Controllers;   // +0x28
+};
+
+void ControllerSystemDirectInput::vfunc_08(int a1, int a2)
+{
+    m_TimeOffset = a2 - a1 - GetTickCount() + sub_006DC040();
+    for (ControllerDirectInput* controller = m_Controllers; controller; controller = controller->m_Next) {
+        controller->vfunc_20(GetTickCount() + m_TimeOffset);
+    }
+}
+
 }
 
 // ============================================================================
@@ -196,6 +259,58 @@ int ControllerSystemDirectInput::vfunc_12(int a1)
     }
     return r_eax;
 }
+}
+
+// ============================================================================
+// [VERIFIED] core::ControllerSystemDirectInput::vfunc_06 (0x006DE5B0, 103 B)
+// By: RRutherrfordd (Founder) | Flags: /O2 /Ot /Oy /G7 /Gd /GR /EHsc /Zp4
+// ============================================================================
+// bin: pc
+// va: 0x006DE5B0
+// what: The connected controller with exactly the given name; 0 without a name or when there is none by it.
+// tool: Claude Fable 5.2
+
+// core::ControllerSystemDirectInput::vfunc_06 (PC 0x006DE5B0, 103 bytes)
+#include <string.h>
+
+// The controller system keeps its controllers in a list from +0x28, linked through +0x280.
+namespace core {
+
+class ControllerDirectInput
+{
+public:
+    virtual void vfunc_00();
+    virtual void vfunc_01();
+    virtual void vfunc_02();
+    virtual void vfunc_03();
+    virtual void vfunc_04();
+    virtual void vfunc_05();
+    virtual void vfunc_06();
+    virtual const char* vfunc_07();   // +0x1C: the controller's name
+    char m_pad04[0x27C];
+    ControllerDirectInput* m_Next;   // +0x280
+};
+
+class ControllerSystemDirectInput
+{
+public:
+    ControllerDirectInput* vfunc_06(const char* name);
+    char m_pad00[0x28];
+    ControllerDirectInput* m_Controllers;   // +0x28
+};
+
+ControllerDirectInput* ControllerSystemDirectInput::vfunc_06(const char* name)
+{
+    if (name) {
+        for (ControllerDirectInput* controller = m_Controllers; controller; controller = controller->m_Next) {
+            if (strcmp(controller->vfunc_07(), name) == 0) {
+                return controller;
+            }
+        }
+    }
+    return 0;
+}
+
 }
 
 // ============================================================================

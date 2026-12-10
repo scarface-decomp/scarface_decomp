@@ -1,8 +1,8 @@
 // ============================================================================
-// SCARFACE: THE WORLD IS YOURS — Retail PC Scarface.exe v1.00.2, engine/PlayerBink.cpp (9 verified)
+// SCARFACE: THE WORLD IS YOURS — Retail PC Scarface.exe v1.00.2, engine/PlayerBink.cpp (10 verified)
 // GENERATED from reports/verified_registry.json by portal/tools/registry_outputs.py. Do not edit.
-// PROGRESS: 9 of 13 functions matched (69.23%). NOT COMPLETE YET.
-// The 4 still to do are listed in their place in Original_Binary_Order_PC_1002.cpp as "// [TODO] address name (size)"
+// PROGRESS: 10 of 13 functions matched (76.92%). NOT COMPLETE YET.
+// The 3 still to do are listed in their place in Original_Binary_Order_PC_1002.cpp as "// [TODO] address name (size)"
 // lines, so you can see what is missing and where; matched ones are the C++ itself.
 // Every [VERIFIED] block compiled byte-for-byte with Microsoft (R) 32-bit C/C++ Optimizing Compiler Version 13.10.3052 for 80x86.
 // Blocks marked 'excerpt' are cut from the named source file and are built from that file;
@@ -54,6 +54,41 @@ bool PlayerBink::vfunc_14(int a1)
         return true;
     }
     return false;
+}
+
+}
+
+// ============================================================================
+// [VERIFIED] movie::PlayerBink::vfunc_15 (0x00701110, 54 B)
+// By: RRutherrfordd (Founder) | Flags: /O2 /Ot /Oy /G7 /Gd /GR /EHsc /Zp4
+// ============================================================================
+// bin: pc
+// va: 0x00701110
+// what: The movie's frame rate: the Bink file's frame rate over its divisor, or 0 when no movie is open.
+// tool: Claude Fable 5.2
+
+// movie::PlayerBink::vfunc_15 (PC 0x00701110, 54 bytes)
+namespace movie {
+
+// The part of Bink's own record this reads.
+struct Bink
+{
+    char m_pad00[0x14];
+    unsigned int m_FrameRate;      // +0x14
+    unsigned int m_FrameRateDiv;   // +0x18
+};
+
+class PlayerBink
+{
+public:
+    float vfunc_15();
+    char m_pad00[0x1C];
+    Bink* m_Bink;   // +0x1C
+};
+
+float PlayerBink::vfunc_15()
+{
+    return m_Bink ? (float)m_Bink->m_FrameRate / (float)m_Bink->m_FrameRateDiv : 0.0f;
 }
 
 }
