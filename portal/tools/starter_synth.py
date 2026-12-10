@@ -2264,7 +2264,17 @@ class Lifter:
             return False
         if isinstance(obj, FieldAddr) and (to in ends or not self.own_vt) and obj.off > 0:
             self.flush()
-            self._member_class(obj.off, to, None, [])
+            known = self.eh_members.get(obj.off)
+            outer = int(known["calls"], 16) if known and "calls" in known else to
+            if outer != to:
+                # the frame destroys this member through another function than the one called here: the
+                # member's destructor is written in its class (the frame calls its own copy of it), and what
+                # is called here destroys the member's first member
+                self._member_class(obj.off, to, None, [])
+                cls = self._member_class(obj.off, outer, None, [])
+                self.eh_types[cls]["inner"] = f"Class_{to:08X}"
+            else:
+                self._member_class(obj.off, to, None, [])
             self.sub_calls += 1
             self._after_hidden_call()
             return True
@@ -3147,6 +3157,9 @@ def eh_class_decl(lf, cls: str, t: dict) -> List[str]:
             lines.append(f"    void sub_{to:08X}({', '.join(ctype(x) for x in types)});")
     if t.get("guard"):
         lines.append(f"    ~{cls}() {{ {t['guard'][1]}(); }}")
+    elif t.get("inner"):
+        lines += [f"    ~{cls}() {{}}", f"    {t['inner']} m_Field00; // +0x00", "};"]
+        return lines
     elif t.get("dtor") is not None:
         lines.append(f"    ~{cls}();")
     for mname in sorted(st["methods"]):
@@ -4015,11 +4028,11 @@ def render(lf: Lifter, symbol: str, va_label: str, n: int) -> str:
     stmts = structure(stmts)
     if not getattr(lf, "switch_goto", False):
         stmts = switch_bodies(stmts)
-    stmts = merge_store_returns(stmts, lf)
     if lf.eh_new_slots:
         stmts = eh_new_fold(lf, stmts)
         if rt == "int" and any(isinstance(st, SRet) and isinstance(st.val, NewExpr) for st in stmts):
             rt = "ptr:void"
+    stmts = merge_store_returns(stmts, lf)
     inits: List[S] = []
     if lf.cdtor == "ctor":
         stmts, inits = cdtor_inits(stmts)
@@ -4078,7 +4091,8 @@ def render(lf: Lifter, symbol: str, va_label: str, n: int) -> str:
                 and not re.search(rf"\b{re.escape(name)}\b", "\n".join(body + decls)):
             continue                              # nothing left that uses it (its one call became a `new`)
         out += struct_decl(lf, name, st) + [""]
-    for name in sorted(n for n in lf.eh_types if not lf.eh_types[n].get("guard")):
+    for name in sorted((n for n in lf.eh_types if not lf.eh_types[n].get("guard")),
+                       key=lambda n: (bool(lf.eh_types[n].get("inner")), n)):
         out += eh_class_decl(lf, name, lf.eh_types[name]) + [""]
     # extern "C" globals and functions
     ext: List[str] = []
@@ -4272,13 +4286,30 @@ def _new_at(lf, d: SDef, stmts: List[S], k: int):
     other = [x for x in (blk.other or [])]
     made = cls
     vt = None
-    if rest and isinstance(rest[0], SAssign) and rest[0].op == "=" and isinstance(rest[0].lhs, Deref) \
-            and is_obj(rest[0].lhs.addr) and isinstance(rest[0].rhs, GlobAddr) and not c.uses:
+    sets: List[Tuple[int, str, E]] = []
+
+    def member_of(e):
+        """(offset, size) when e is a place inside the new object, else None."""
+        if not isinstance(e, Deref):
+            return None
+        if is_obj(e.addr):
+            return 0, e.size
+        if isinstance(e.addr, Bin) and e.addr.op == "+" and is_obj(e.addr.a) and isinstance(e.addr.b, Num):
+            return e.addr.b.v, e.size
+        return None
+    if rest and isinstance(rest[0], SAssign) and rest[0].op == "=" and member_of(rest[0].lhs) == (0, 4) \
+            and isinstance(rest[0].rhs, GlobAddr) and not c.uses:
         # the constructor's call, then a vtable into the object: the constructor of a class derived from
-        # that one, written in its class (`Derived() {}`), so the compiler put it here
+        # that one, written in its class (`Derived() {}`), so the compiler put it here; constants stored
+        # into the object after it are that constructor's body
         vt = rest[0].rhs.sym
         rest = rest[1:]
-        made = f"Derived_{m.group(1).upper()}"
+        while rest and isinstance(rest[0], SAssign) and rest[0].op == "=" and member_of(rest[0].lhs) \
+                and member_of(rest[0].lhs)[1] == 4 and isinstance(rest[0].rhs, (Num, GlobAddr)):
+            sets.append((member_of(rest[0].lhs)[0], "int", rest[0].rhs))
+            rest = rest[1:]
+        made = f"Derived_{m.group(1).upper()}" + ("".join(f"_{(a.sym[-8:] if isinstance(a, GlobAddr) else '%X' % (a.v & 0xFFFFFFFF))}"
+                                                           for _o, _t, a in sets) if sets else "")
     expr = NewExpr(made, c.value, [])
 
     def zero(x, lhs=None):
@@ -4298,6 +4329,14 @@ def _new_at(lf, d: SDef, stmts: List[S], k: int):
     elif len(rest) == 1 and isinstance(rest[0], SAssign) and rest[0].op == "=" and isinstance(rest[0].rhs, Temp) \
             and rest[0].rhs.d is c and blk.kind == "ifelse" and len(other) == 1 and zero(other[0], rest[0].lhs):
         res = [SAssign(rest[0].lhs, expr)]
+    elif len(rest) == 2 and isinstance(rest[0], SAssign) and rest[0].op == "=" and isinstance(rest[0].rhs, Temp) \
+            and rest[0].rhs.d is c and isinstance(rest[1], SRet) and rest[1].fval is None and blk.kind == "if" \
+            and k + 1 < len(stmts) and zero(stmts[k + 1], rest[0].lhs) \
+            and all(isinstance(x, (SRet, SComment)) for x in stmts[k + 2:]) and getattr(lf, "cdtor", None) is None \
+            and not isinstance(rest[1].val, (Temp, Var)):
+        # if (p) { x = p->Ctor(); return; } x = 0; [return;]
+        res = [SAssign(rest[0].lhs, expr)]
+        upto = k + 2
     elif len(rest) == 1 and isinstance(rest[0], SRet) and isinstance(rest[0].val, Temp) and rest[0].val.d is c:
         nxt = other[0] if blk.kind == "ifelse" and len(other) == 1 else (stmts[k + 1] if blk.kind == "if" and k + 1 < len(stmts) else None)
         if isinstance(nxt, SRet) and isinstance(nxt.val, Num) and nxt.val.v == 0:
@@ -4308,8 +4347,11 @@ def _new_at(lf, d: SDef, stmts: List[S], k: int):
     types = list(c.value.callee.arg_types or [])
     if len(alloc.args) != 1:
         return None
-    lf.eh_news.setdefault(cls, {"ctor": int(m.group(1), 16), "types": types, "alloc": alloc.callee.name,
-                                "size": alloc.args[0].v, "free": d.eh_new, "derived": vt is not None})
+    n = lf.eh_news.setdefault(cls, {"ctor": int(m.group(1), 16), "types": types, "alloc": alloc.callee.name,
+                                    "size": alloc.args[0].v, "free": d.eh_new, "derived": {}})
+    if vt is not None:
+        n["derived"][made] = [(o, t, conv(lf, a, "int")) for o, t, a in sets]
+        n["size"] = max(n["size"], alloc.args[0].v)
     own = lf.structs.get(c.value.callee.owner or "")
     if own:
         own["methods"].pop(c.value.callee.name, None)    # the constructor is the class's now, not a method
@@ -4334,11 +4376,27 @@ def eh_new_decl(cls: str, n: dict, done: Set[int]) -> List[str]:
                       "    static void operator delete(void* p);", "};", ""]
     lines += [f"class {cls}" + (f" : public {base}" if base else ""), "{", "public:",
               f"    {cls}({', '.join(ctype(t) for t in n['types'])});"]
-    if n["derived"]:
-        lines += ["    virtual void vfunc_00();", f"    char m_pad04[0x{max(1, n['size'] - 4):X}];", "};", "",
-                  f"class Derived_{cls[6:]} : public {cls}", "{", "public:", f"    Derived_{cls[6:]}() {{}}", "};"]
-    else:
+    if not n["derived"]:
         lines += [f"    char m_pad00[0x{max(1, n['size']):X}];", "};"]
+        return lines
+    # the class the derived ones add to: its vtable pointer, and room up to the first thing they add
+    first = min([o for sets in n["derived"].values() for o, _t, _e in sets] + [n["size"]])
+    lines += ["    virtual void vfunc_00();"] + ([f"    char m_pad04[0x{first - 4:X}];"] if first > 4 else []) + ["};"]
+    params = ", ".join(f"{ctype(t)} a{k + 1}" for k, t in enumerate(n["types"]))
+    pass_on = ", ".join(f"a{k + 1}" for k in range(len(n["types"])))
+    for made, sets in n["derived"].items():
+        body = " ".join(f"m_Field{o:02X} = {e};" for o, _t, e in sets)
+        lines += ["", f"class {made} : public {cls}", "{", "public:",
+                  f"    {made}({params}) : {cls}({pass_on}) {{{' ' + body + ' ' if body else ''}}}"]
+        pos = first
+        for o, t, _e in sorted(sets):
+            if o > pos:
+                lines.append(f"    char m_pad{pos:02X}[0x{o - pos:X}];")
+            lines.append(f"    {ctype(t)} m_Field{o:02X}; // +0x{o:02X}")
+            pos = o + 4
+        if n["size"] > pos:
+            lines.append(f"    char m_pad{pos:02X}[0x{n['size'] - pos:X}];")
+        lines.append("};")
     return lines
 
 
