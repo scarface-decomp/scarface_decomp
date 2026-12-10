@@ -21,6 +21,13 @@ A person can start you with one sentence: **"Read AGENTS.md in this repository a
    leaked Scarface source or symbols stay off limits. A name or fact from the pack counts only where
    Scarface's own code agrees with it, and is recorded as `hnr-src-2003`
    ([docs/PROVENANCE.md](docs/PROVENANCE.md#the-2003-hit--run-reference-pack)).
+   **Reading sessions, since 10 December 2026:** the person may start a session whose only job is to read
+   such material and describe it. If you are that session, you write the spec
+   ([docs/CLEAN_ROOM.md](docs/CLEAN_ROOM.md#roles)) and nothing else: no project code, no work files, no
+   names from the material. If you are any other session, this rule is unchanged: you never open the
+   material, and all you take from a reading session is its spec. You may start a reading session
+   yourself when the person asks for one; hand it the folder and the spec rules, and take back only the
+   spec.
 2. **No game files in the repository.** Never commit, upload or paste the game's files, or bytes of them
    beyond what `portal/agent.py packet` prints for the one function you are working on.
 3. **Real C++ only.** No inline assembly, no `__declspec(naked)`, no emitted bytes, no hard-coded

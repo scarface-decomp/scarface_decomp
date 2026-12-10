@@ -59,6 +59,12 @@ game; the spec is reviewed; and someone who has never read the material writes t
 the game files. Whoever has read such material doesn't write code for what it covers, and never supplies
 or confirms a name from it. The record of who read what is kept in CLEAN_ROOM.md.
 
+Since 10 December 2026 the reader and the writer may be separate sessions of one contributor's AI
+assistant: one session reads the material and writes the spec and nothing else, and another, which never
+opens the material and is given only the spec, writes the code
+([CLEAN_ROOM.md](CLEAN_ROOM.md#roles)). A session that has opened the material still writes no code for
+what it covers.
+
 ## The 2003 Hit & Run reference pack
 
 On 2 December 2026 the founder changed the rule above for one body of material. The leaked 2003
