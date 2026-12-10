@@ -201,6 +201,11 @@ Constructors and destructors:
 * A call to a **constructor** of a class without type information is checked the same way when the class
   is called `Class_<address of its constructor>` (`struct Class_0040E880 { Class_0040E880(); ... };` is
   checked against 0x0040E880, whatever the constructor's arguments).
+* A class that needs **both** checked is named for both, constructor first:
+  `Class_0052C260_and_0052C290` (constructor at 0x0052C260, destructor at 0x0052C290). Each call is compared
+  with its own address. This is the name for a member or local that the game builds with a real call to the
+  constructor; the usual `Class_<destructor>` with an inline constructor that calls `sub_<address>` is the
+  same call but can come out with `lea ecx` before the pushes.
 
 Two calls are checked by the registry instead of a name:
 

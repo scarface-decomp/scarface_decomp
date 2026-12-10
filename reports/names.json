@@ -79172,6 +79172,51 @@
       "name": "SoundNotifyCombatTaunt",
       "by": "the game's own typed script binding (portal/tools/script_typed.py)",
       "why": "The start-up code at 0x001D6D08 registers this function as the typed script command SoundNotifyCombatTaunt; the binding object's own class name gives its signature: void SoundNotifyCombatTaunt(ScriptObject*)."
+    },
+    "pc:0x007027F0": {
+      "name": "_allshl",
+      "by": "the compiler's own run-time library (libcmt.lib of Visual C++ .NET 2003, the project's compiler)",
+      "why": "The same 31 bytes as __allshl in that library's llshl object, which has no addresses to fill in; the compiler calls it to shift a 64-bit number left."
+    },
+    "pc:0x00702810": {
+      "name": "_chkstk",
+      "by": "the compiler's own run-time library (libcmt.lib of Visual C++ .NET 2003, the project's compiler)",
+      "why": "The same 61 bytes as __chkstk in that library's chkstk object, which has no addresses to fill in; the compiler calls it at the start of a function whose locals take more than a page of stack."
+    },
+    "pc:0x00702A00": {
+      "name": "_aullshr",
+      "by": "the compiler's own run-time library (libcmt.lib of Visual C++ .NET 2003, the project's compiler)",
+      "why": "The same 31 bytes as __aullshr in that library's ullshr object, which has no addresses to fill in; the compiler calls it to shift an unsigned 64-bit number right."
+    },
+    "pc:0x00702CB0": {
+      "name": "_allmul",
+      "by": "the compiler's own run-time library (libcmt.lib of Visual C++ .NET 2003, the project's compiler)",
+      "why": "The same 52 bytes as __allmul in that library's llmul object, which has no addresses to fill in; the compiler calls it to multiply two 64-bit numbers."
+    },
+    "pc:0x00702CF0": {
+      "name": "_aulldvrm",
+      "by": "the compiler's own run-time library (libcmt.lib of Visual C++ .NET 2003, the project's compiler)",
+      "why": "The same 149 bytes as __aulldvrm in that library's ulldvrm object, which has no addresses to fill in; the compiler calls it for the quotient and remainder of two unsigned 64-bit numbers at once."
+    },
+    "pc:0x00702D90": {
+      "name": "_aullrem",
+      "by": "the compiler's own run-time library (libcmt.lib of Visual C++ .NET 2003, the project's compiler)",
+      "why": "The same 117 bytes as __aullrem in that library's ullrem object, which has no addresses to fill in; the compiler calls it for the remainder of two unsigned 64-bit numbers."
+    },
+    "pc:0x00702E14": {
+      "name": "_SEH_prolog",
+      "by": "the compiler's own run-time library (libcmt.lib of Visual C++ .NET 2003, the project's compiler)",
+      "why": "The same 59 bytes as __SEH_prolog in that library's sehprolg object, comparing everything but the one address inside it; the run-time library's own functions start with it to set up a structured-exception frame."
+    },
+    "pc:0x00702E4F": {
+      "name": "_SEH_epilog",
+      "by": "the compiler's own run-time library (libcmt.lib of Visual C++ .NET 2003, the project's compiler)",
+      "why": "The same 17 bytes as __SEH_epilog in that library's sehprolg object, which has no addresses to fill in; the run-time library's own functions end with it to take the structured-exception frame down."
+    },
+    "pc:0x00702F06": {
+      "name": "_setdefaultprecision",
+      "by": "the compiler's own run-time library (libcmt.lib of Visual C++ .NET 2003, the project's compiler)",
+      "why": "The same 18 bytes as __setdefaultprecision in that library's fp8 object, comparing everything but the one address inside it; the start-up code calls it to set the floating-point unit to its default precision."
     }
   },
   "members": {

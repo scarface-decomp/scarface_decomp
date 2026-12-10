@@ -508,14 +508,14 @@ EH_HEAD = bytes.fromhex("6A FF 68") + struct.pack("<I", OTHER + 0x80) + bytes.fr
 EH_TAIL = bytes.fromhex("64 89 0D 00 00 00 00 83 C4 10 C3")
 
 
-def eh_starter(tmp_path, monkeypatch, code: bytes, objects: list, symbol: str = "sub_00011000") -> str:
+def eh_starter(tmp_path, monkeypatch, code: bytes, objects: list, symbol: str = "sub_00011000", **reading) -> str:
     """The starter of a function of the PC game whose exception frame holds these objects."""
     import starter_synth as SS
     monkeypatch.setitem(SS._REPORTS, "eh_frames_pc.json", {"functions": {f"0x{FN:08X}": {"states": len(objects), "objects": objects}}})
     monkeypatch.setitem(SS._REPORTS, "names.json", {"names": {}})
     monkeypatch.setitem(SS._IMAGES, "pc", None)
     img = image_with(tmp_path, code)
-    return SS.synthesize(symbol, f"PC 0x{FN:08X}", code, DS.disassemble(code), D.find_relocations(code, FN, img))
+    return SS.synthesize(symbol, f"PC 0x{FN:08X}", code, DS.disassemble(code), D.find_relocations(code, FN, img), **reading)
 
 
 def test_a_local_with_a_destructor_is_declared_where_its_constructor_runs(tmp_path, monkeypatch):
@@ -529,6 +529,31 @@ def test_a_local_with_a_destructor_is_declared_where_its_constructor_runs(tmp_pa
     assert "TODO" not in cpp and "fs:" not in cpp, cpp
     assert "Class_00011140 local_10(6);" in cpp and "Class_00011140(int a1) { sub_00011120(a1); }" in cpp, cpp
     assert "~Class_00011140();" in cpp and "void __cdecl sub_00011100(void);" in cpp and 'extern "C" void' not in cpp, cpp
+
+
+def test_the_other_reading_calls_the_constructor_as_the_real_function(tmp_path, monkeypatch):
+    """The same local, read with its constructor as a real function of the class: the class is named for
+    both addresses (constructor first) and nothing forwards. A member built this way has its arguments
+    pushed before `lea ecx, [esi+n]`, which the forwarding inline constructor does not give (0x0052CA60)."""
+    code = (EH_HEAD + bytes.fromhex("51 6A 06 8D 4C 24 04") + call(0x1C, OTHER + 0x20)
+            + bytes.fromhex("C7 44 24 0C 00 00 00 00") + call(0x29, OTHER)
+            + bytes.fromhex("8D 0C 24 C7 44 24 0C FF FF FF FF") + call(0x39, OTHER + 0x40) + bytes.fromhex("8B 4C 24 04") + EH_TAIL)
+    cpp = eh_starter(tmp_path, monkeypatch, code, [{"kind": "local", "at": "-0x10", "state": 0, "back_to": -1,
+                                                    "calls": f"0x{OTHER + 0x40:08X}"}], real_ctors=True)
+    assert "Class_00011120_and_00011140 local_10(6);" in cpp and "    Class_00011120_and_00011140(int);" in cpp, cpp
+    assert "~Class_00011120_and_00011140();" in cpp and "sub_00011120" not in cpp, cpp
+
+
+def test_a_call_to_operator_delete_is_also_read_as_a_delete_expression(monkeypatch):
+    """`sub_<operator delete>(p);` has a second reading, `delete (char*)(p);`: the same call, but the compiler
+    takes the pointer through eax (0x0043D730). The deleting destructor's own `(int)this` stays a call."""
+    import starter_synth as SS
+    monkeypatch.setitem(SS._REPORTS, "names.json", {"names": {"pc:0x0043CE70": {"name": "OperatorDelete"},
+                                                              "xb:0x00027600": {"name": "OperatorDelete"}}})
+    cpp = "void f()\n{\n    sub_00462340((int)(&m_Field7C));\n    sub_0043CE70(m_Field6C);\n    sub_0043CE70((int)this);\n}\n"
+    out = SS.delete_reading(cpp, "pc")
+    assert "    delete (char*)(m_Field6C);\n" in out and "    sub_0043CE70((int)this);\n" in out and "sub_00462340(" in out
+    assert SS.delete_reading(cpp, "xb") is None and SS.delete_reading("void f()\n{\n}\n", "pc") is None
 
 
 def test_a_constructor_with_a_frame_has_a_base_class(tmp_path, monkeypatch):

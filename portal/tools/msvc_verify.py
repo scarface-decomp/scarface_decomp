@@ -715,8 +715,8 @@ def same_code_there(coff: "CoffObject", sym, image, va: int) -> bool:
 # and to a different unwind function.
 
 _DTOR_TAILS = ("QAE@XZ", "UAE@XZ", "IAE@XZ", "MAE@XZ")      # public/virtual/protected: void __thiscall ~X()
-_DTOR_OF_ADDRESS_CLASS = re.compile(r"^\?\?1Class_([0-9A-Fa-f]{8})@(?:[A-Za-z_]\w*@)*@[QUIM]AE@XZ$")
-_CTOR_OF_ADDRESS_CLASS = re.compile(r"^\?\?0Class_([0-9A-Fa-f]{8})@(?:[A-Za-z_]\w*@)*@QAE@[A-Za-z0-9_@$?]*Z$")
+_DTOR_OF_ADDRESS_CLASS = re.compile(r"^\?\?1Class_(?:[0-9A-Fa-f]{8}_and_)?([0-9A-Fa-f]{8})@(?:[A-Za-z_]\w*@)*@[QUIM]AE@XZ$")
+_CTOR_OF_ADDRESS_CLASS = re.compile(r"^\?\?0Class_([0-9A-Fa-f]{8})(?:_and_[0-9A-Fa-f]{8})?@(?:[A-Za-z_]\w*@)*@QAE@[A-Za-z0-9_@$?]*Z$")
 
 
 def destructor_named_for(name: str) -> Optional[int]:
@@ -732,9 +732,11 @@ def destructor_named_for(name: str) -> Optional[int]:
 def constructor_named_for(name: str) -> Optional[int]:
     """The same for a constructor: `??0Class_0040E880@@QAE@XZ` is 0x0040E880. A constructor cannot carry a
     `sub_` name either, so a class without type information may be called Class_<address of its constructor>
-    and a call to that constructor (any arguments) is then checked against the address. One class has one
-    name: where a file needs both its constructor and its destructor checked, the other one takes a
-    `decorated` name in reports/names.json."""
+    and a call to that constructor (any arguments) is then checked against the address. Where a file needs
+    both its constructor and its destructor checked (a member or a local built by a real call to the
+    constructor: the compiler pushes the arguments before it works out where the object is, which an inline
+    constructor that only forwards does not always give), the class is named for both, constructor first:
+    Class_0052C260_and_0052C290. Each call is still compared with its own address."""
     m = _CTOR_OF_ADDRESS_CLASS.match(name)
     return int(m.group(1), 16) if m else None
 
