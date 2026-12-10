@@ -1,8 +1,8 @@
 // ============================================================================
-// SCARFACE: THE WORLD IS YOURS — Retail PC Scarface.exe v1.00.2, engine/GlobalFunctions.cpp (11468 verified)
+// SCARFACE: THE WORLD IS YOURS — Retail PC Scarface.exe v1.00.2, engine/GlobalFunctions.cpp (11517 verified)
 // GENERATED from reports/verified_registry.json by portal/tools/registry_outputs.py. Do not edit.
-// PROGRESS: 11,468 of 16,930 functions matched (67.74%). NOT COMPLETE YET.
-// The 5,462 still to do are listed in their place in Original_Binary_Order_PC_1002.cpp as "// [TODO] address name (size)"
+// PROGRESS: 11,517 of 16,930 functions matched (68.03%). NOT COMPLETE YET.
+// The 5,413 still to do are listed in their place in Original_Binary_Order_PC_1002.cpp as "// [TODO] address name (size)"
 // lines, so you can see what is missing and where; matched ones are the C++ itself.
 // Every [VERIFIED] block compiled byte-for-byte with Microsoft (R) 32-bit C/C++ Optimizing Compiler Version 13.10.3052 for 80x86.
 // Blocks marked 'excerpt' are cut from the named source file and are built from that file;
@@ -6916,6 +6916,42 @@ public:
 void Class_0040AE50::sub_0040AE50()
 {
     m_Field22C &= 223;
+}
+
+// ============================================================================
+// [VERIFIED] sub_0040AE60 (0x0040AE60, 67 B)
+// By: RRutherrfordd (Founder) | Flags: /O2 /Ot /Oy /G6 /Gd /GR /EHsc /Zp4
+// ============================================================================
+// bin: pc
+// va: 0x0040AE60
+// what: Picks one of three constant values depending on whether the object matches a global current object, its type number and a flag bit.
+// how: the verified source of its Xbox twin (0x000D87F0) with the addresses renamed to the PC ones; the C runtime calls go through the PC import table (__declspec(dllimport)); the table it reads is named by its PC address
+// tool: c2scope il2c_lift + tidy64 (programs, no AI); what line by claude-opus-5-5
+
+extern "C" float DAT_007B8FC8;
+extern "C" float DAT_007B8FD4;
+extern "C" float DAT_0072F9B8;
+extern "C" int DAT_00825A78;
+extern "C" int DAT_007BC450[];
+
+extern "C" float __fastcall sub_0040AE60(char* value, int unused)
+{
+    int value3;
+    int value2 = DAT_00825A78;
+    if (value2 != 0) {
+        if (*(int*)((char*)*(int*)((char*)(int)value + 8) + 0x50) == value2) {
+            value3 = *(int*)((char*)(int)value + 0x168);
+            if (DAT_007BC450[value3] != 1) {
+                if (value3 != 0) {
+                    if ((*(unsigned char*)((char*)(int)value + 0x22c) & 64) != 0) {
+                        return DAT_0072F9B8;
+                    }
+                }
+            }
+            return DAT_007B8FC8;
+        }
+    }
+    return DAT_007B8FD4;
 }
 
 // ============================================================================
@@ -29667,6 +29703,38 @@ extern "C" void sub_0042F4E0(Class_0042C8B0* a1, int a2, int* a3)
 }
 
 // ============================================================================
+// [VERIFIED] sub_0042F530 = Script::ActionMap_BindKeysWithTimer (0x0042F530, 87 B)
+// By: RRutherrfordd (Founder) | Flags: /O2 /Ot /Oy /G6 /Gd /GR /EHsc /Zp4
+// ============================================================================
+// bin: pc
+// va: 0x0042F530
+// what: Script command ActionMap_BindKeysWithTimer: calls 0x1E430 of the object with arguments 1 to 3, 4 as a number and 5 as true / false (else false).
+// how: the verified source of its Xbox twin (0x00020900) with the addresses renamed to the PC ones; the C runtime calls go through the PC import table (__declspec(dllimport)); the function it calls takes one more argument on the PC (true)
+// tool: Claude Fable 5.2 (from the bytes)
+
+extern "C" bool __cdecl sub_004C05C0(const char* text);   // text to true / false
+extern "C" __declspec(dllimport) int __cdecl atoi(const char* text);   // atoi
+class Class_0001E430
+{
+public:
+    void sub_0042C8B0(const char* a1, const char* a2, const char* a3, int a4, const char* a5, int a6, bool a7, bool a8, bool a9, bool a10);
+};
+
+namespace Script {
+
+void __cdecl ActionMap_BindKeysWithTimer(Class_0001E430* object, int argc, const char** argv)
+{
+    bool flag = false;
+    if (argc >= 7) {
+        flag = sub_004C05C0(argv[6]);
+    }
+    int time = atoi(argv[5]);
+    object->sub_0042C8B0(argv[2], argv[3], argv[4], 0, 0, time, false, flag, false, true);
+}
+
+}
+
+// ============================================================================
 // [VERIFIED] sub_0042F590 = Script::ActionMap_BindFunction (0x0042F590, 40 B)
 // By: RRutherrfordd (Founder) | Flags: /O2 /Ot /Oy /G6 /Gd /GR /EHsc /Zp4
 // ============================================================================
@@ -32902,6 +32970,97 @@ void __cdecl sub_00432B40(void)
 }
 
 // ============================================================================
+// [VERIFIED] sub_00433950 = Script::DBPostInt (0x00433950, 82 B)
+// By: RRutherrfordd (Founder) | Flags: /O2 /Ot /Oy /G6 /Gd /GR /EHsc /Zp4
+// ============================================================================
+// bin: pc
+// va: 0x00433950
+// what: Script command DBPostInt: hands arguments 1, 2 and 3 as numbers (3 is 0 when left out) to 0xEC0F0 of what 0xEB680 gives.
+// how: the verified source of its Xbox twin (0x000EE900) with the addresses renamed to the PC ones; the C runtime calls go through the PC import table (__declspec(dllimport))
+// tool: Claude Fable 5.2 (from the bytes)
+
+extern "C" __declspec(dllimport) int __cdecl atoi(const char* text);   // atoi
+class Class_000EB680
+{
+public:
+    void sub_004310C0(int key, int value, int a3);
+};
+extern "C" Class_000EB680* __cdecl sub_00430570();   // the data base object
+
+namespace Script {
+
+void __cdecl DBPostInt(void* object, int argc, const char** argv)
+{
+    if (argc > 3) {
+        sub_00430570()->sub_004310C0(atoi(argv[1]), atoi(argv[2]), atoi(argv[3]));
+    } else {
+        sub_00430570()->sub_004310C0(atoi(argv[1]), atoi(argv[2]), 0);
+    }
+}
+
+}
+
+// ============================================================================
+// [VERIFIED] sub_004339B0 = Script::DBGetAsFloat (0x004339B0, 87 B)
+// By: RRutherrfordd (Founder) | Flags: /O2 /Ot /Oy /G6 /Gd /GR /EHsc /Zp4
+// ============================================================================
+// bin: pc
+// va: 0x004339B0
+// what: Script command DBGetAsFloat: returns 0xEB6A0 of what 0xEB680 gives for arguments 1 and 2 as numbers (2 is 0 when left out).
+// how: the verified source of its Xbox twin (0x000EE960) with the addresses renamed to the PC ones; the C runtime calls go through the PC import table (__declspec(dllimport))
+// tool: Claude Fable 5.2 (from the bytes)
+
+extern "C" __declspec(dllimport) int __cdecl atoi(const char* text);   // atoi
+class Class_000EB680
+{
+public:
+    float sub_00430590(int key, int a2);
+};
+extern "C" Class_000EB680* __cdecl sub_00430570();   // the data base object
+
+namespace Script {
+
+float __cdecl DBGetAsFloat(void* object, int argc, const char** argv)
+{
+    if (argc > 2) {
+        return sub_00430570()->sub_00430590(atoi(argv[1]), atoi(argv[2]));
+    }
+    return sub_00430570()->sub_00430590(atoi(argv[1]), 0);
+}
+
+}
+
+// ============================================================================
+// [VERIFIED] sub_00433A10 = Script::DBGetAsInt (0x00433A10, 87 B)
+// By: RRutherrfordd (Founder) | Flags: /O2 /Ot /Oy /G6 /Gd /GR /EHsc /Zp4
+// ============================================================================
+// bin: pc
+// va: 0x00433A10
+// what: Script command DBGetAsInt: returns 0xEB690 of what 0xEB680 gives for arguments 1 and 2 as numbers (2 is 0 when left out).
+// how: the verified source of its Xbox twin (0x000EE9C0) with the addresses renamed to the PC ones; the C runtime calls go through the PC import table (__declspec(dllimport))
+// tool: Claude Fable 5.2 (from the bytes)
+
+extern "C" __declspec(dllimport) int __cdecl atoi(const char* text);   // atoi
+class Class_000EB680
+{
+public:
+    int sub_00430580(int key, int a2);
+};
+extern "C" Class_000EB680* __cdecl sub_00430570();   // the data base object
+
+namespace Script {
+
+int __cdecl DBGetAsInt(void* object, int argc, const char** argv)
+{
+    if (argc > 2) {
+        return sub_00430570()->sub_00430580(atoi(argv[1]), atoi(argv[2]));
+    }
+    return sub_00430570()->sub_00430580(atoi(argv[1]), 0);
+}
+
+}
+
+// ============================================================================
 // [VERIFIED] sub_00433A70 = Script::DBChangeInt (0x00433A70, 53 B)
 // By: dnb4ever | Flags: /O2 /Ot /Oy /G6 /Gd /GR /EHsc /Zp4
 // What it does: Script command that passes arguments 1 to 3, read as integers, to a database value change routine.
@@ -32925,6 +33084,29 @@ namespace Script {
 void __cdecl DBChangeInt(void* object, int argc, const char** argv)
 {
     sub_004313F0(atoi(argv[1]), atoi(argv[2]), atoi(argv[3]));
+}
+
+}
+
+// ============================================================================
+// [VERIFIED] sub_00433AB0 = Script::DBChangeFloat (0x00433AB0, 55 B)
+// By: RRutherrfordd (Founder) | Flags: /O2 /Ot /Oy /G6 /Gd /GR /EHsc /Zp4
+// ============================================================================
+// bin: pc
+// va: 0x00433AB0
+// what: Script command DBChangeFloat: returns what 0xEC4A0 answers for argument 1 as a number, 2 as a float and 3 as a number.
+// how: the verified source of its Xbox twin (0x000EEA60) with the addresses renamed to the PC ones; the C runtime calls go through the PC import table (__declspec(dllimport))
+// tool: Claude Fable 5.2 (from the bytes)
+
+extern "C" __declspec(dllimport) int __cdecl atoi(const char* text);   // atoi
+extern "C" double __cdecl sub_004C0880(const char* text);   // text to number
+extern "C" float __cdecl sub_00431470(int a1, float a2, int a3);
+
+namespace Script {
+
+float __cdecl DBChangeFloat(void* object, int argc, const char** argv)
+{
+    return sub_00431470(atoi(argv[1]), (float)sub_004C0880(argv[2]), atoi(argv[3]));
 }
 
 }
@@ -35757,6 +35939,27 @@ bool Class_00435DC0::sub_00435DC0(int a1)
 {
     m_Field18 = a1;
     return true;
+}
+
+// ============================================================================
+// [VERIFIED] sub_00435DD0 (0x00435DD0, 38 B)
+// By: RRutherrfordd (Founder) | Flags: /O2 /Ot /Oy /G6 /Gd /GR /EHsc /Zp4
+// ============================================================================
+// bin: pc
+// va: 0x00435DD0
+// what: Clears a 64-byte name buffer in the object and copies up to 63 characters of the given text into it, returning true.
+// how: the verified source of its Xbox twin (0x000229C0) with the addresses renamed to the PC ones; the C runtime calls go through the PC import table (__declspec(dllimport))
+// tool: c2scope il2c_lift + tidy64 (programs, no AI); what line by claude-opus-5-5
+
+#include <string.h>
+extern "C" int (__cdecl* DAT_0072F204)(...);
+
+extern "C" bool __fastcall sub_00435DD0(char* value, int unused, int value2)
+{
+    int ptr = (int)value + 28;
+    memset((void*)ptr, 0, (unsigned int)64);
+    DAT_0072F204((unsigned int)ptr, (unsigned int)value2, (unsigned int)63);
+    return (bool)true;
 }
 
 // ============================================================================
@@ -39301,6 +39504,36 @@ extern "C" __declspec(dllimport) int __cdecl atoi(int);
 void __cdecl sub_00439BB0(int a1, int a2, int a3)
 {
     sub_00437A40(atoi(*(int*)(a3 + 4)), *(int*)(a3 + 8), *(int*)(a3 + 12));
+}
+
+// ============================================================================
+// [VERIFIED] sub_00439BE0 = Script::AllocateMemoryForPMGTextbibles (0x00439BE0, 115 B)
+// By: RRutherrfordd (Founder) | Flags: /O2 /Ot /Oy /G6 /Gd /GR /EHsc /Zp4
+// ============================================================================
+// bin: pc
+// va: 0x00439BE0
+// what: Script command: on heap 5, turns its second and third arguments into numbers and hands them to
+// what: the function at 0x006784F0.
+// how: the verified source of its Xbox twin (0x00024AF0); on the PC the heap switch is a local object with a destructor, so the function has an exception frame
+// tool: Claude Fable 5.2
+
+class Class_0043C730
+{
+public:
+    Class_0043C730(int a1) { sub_0043C710(a1); }
+    void sub_0043C710(int);
+    ~Class_0043C730();
+    int m_Field00;
+};
+
+void __cdecl sub_006784F0(int, int);
+extern "C" __declspec(dllimport) int __cdecl atoi(const char* text);
+
+void __cdecl sub_00439BE0(int a1, int a2, const char** a3)
+{
+    Class_0043C730 heap(5);
+    int second = atoi(a3[2]);
+    sub_006784F0(atoi(a3[1]), second);
 }
 
 // ============================================================================
@@ -48674,6 +48907,101 @@ template <> ConcreteClassRep<GameSetObject>::ConcreteClassRep(const char* name, 
     m_Field18 = 0;
     m_Field28 = 9;
     sub_00495680(this);
+}
+
+// ============================================================================
+// [VERIFIED] sub_004469A0 = Script::GameSimObject_SetInvincible (0x004469A0, 79 B)
+// By: RRutherrfordd (Founder) | Flags: /O2 /Ot /Oy /G7 /Gd /GR /EHsc /Zp4
+// ============================================================================
+// bin: pc
+// va: 0x004469A0
+// what: Script command GameSimObject_SetInvincible: turns invincibility on or off (argument 2) for one kind of
+// what: damage, the bit numbered by argument 3 (bit 0 when it is not given).
+// tool: Claude Fable 5.2
+
+extern "C" bool __cdecl sub_004C05C0(const char* text);   // text to true / false
+extern "C" __declspec(dllimport) int __cdecl atoi(const char* text);
+
+class Object_0002D780
+{
+public:
+    virtual void vfunc_00();
+    virtual void vfunc_01();
+    virtual void vfunc_02();
+    virtual void vfunc_03();
+    virtual void vfunc_04();
+    virtual void vfunc_05();
+    virtual void vfunc_06();
+    virtual void vfunc_07();
+    virtual void vfunc_08();
+    virtual void vfunc_09();
+    virtual void vfunc_10();
+    virtual void vfunc_11();
+    virtual void vfunc_12();
+    virtual void vfunc_13();
+    virtual void vfunc_14();
+    virtual void vfunc_15();
+    virtual void vfunc_16();
+    virtual void vfunc_17();
+    virtual void vfunc_18();
+    virtual void vfunc_19();
+    virtual void vfunc_20();
+    virtual void vfunc_21();
+    virtual void vfunc_22();
+    virtual void vfunc_23();
+    virtual void vfunc_24();
+    virtual void vfunc_25();
+    virtual void vfunc_26();
+    virtual void vfunc_27();
+    virtual void vfunc_28();
+    virtual void vfunc_29();
+    virtual void vfunc_30();
+    virtual void vfunc_31();
+    virtual void vfunc_32();
+    virtual void vfunc_33();
+    virtual void vfunc_34();
+    virtual void vfunc_35();
+    virtual void vfunc_36();
+    virtual void vfunc_37();
+    virtual void vfunc_38();
+    virtual void vfunc_39();
+    virtual void vfunc_40();
+    virtual void vfunc_41();
+    virtual void vfunc_42();
+    virtual void vfunc_43();
+    virtual void vfunc_44();
+    virtual void vfunc_45();
+    virtual void vfunc_46();
+    virtual void vfunc_47();
+    virtual void vfunc_48();
+    virtual void vfunc_49();
+    virtual void vfunc_50();
+    virtual void vfunc_51();
+    virtual void vfunc_52();
+    virtual void vfunc_53();
+    virtual void vfunc_54();
+    virtual void vfunc_55();
+    virtual void vfunc_56();
+    virtual void vfunc_57();
+    virtual void vfunc_58();
+    virtual void vfunc_59();
+    virtual void vfunc_60();
+    virtual void vfunc_61();
+    virtual void vfunc_62(bool value, unsigned char mask);   // +0xF8
+};
+
+namespace Script {
+
+void __cdecl GameSimObject_SetInvincible(Object_0002D780* object, int argc, const char** argv)
+{
+    sub_004C05C0(argv[2]);
+    int bit = 0;
+    if (argc > 3) {
+        bit = atoi(argv[3]);
+    }
+    object->vfunc_62(sub_004C05C0(argv[2]), (unsigned char)(1 << bit));
+}
+
 }
 
 // ============================================================================
@@ -71185,6 +71513,33 @@ int __cdecl sub_0047BA90(int a1, int a2, int a3)
 }
 
 // ============================================================================
+// [VERIFIED] sub_0047BAB0 = Script::IsResourceLoadComplete (0x0047BAB0, 40 B)
+// By: RRutherrfordd (Founder) | Flags: /O2 /Ot /Oy /G6 /Gd /GR /EHsc /Zp4
+// ============================================================================
+// bin: pc
+// va: 0x0047BAB0
+// Same machine code as sub_00055FC0 (Proto 0x00055FC0), which was matched first;
+// its addresses and names were swapped for this function's.
+// what: 
+// how: the verified source of its Xbox twin (0x000608C0) with the addresses renamed to the PC ones; the C runtime calls go through the PC import table (__declspec(dllimport))
+// tool: the portal's starter code (no AI)
+
+// sub_0047BAB0 (Proto 0x000608C0, 38 bytes)
+// Starter code written from the disassembly. Names and types are guesses; rename and
+// retype them as you work it out. Calls and globals already use their real addresses.
+
+extern "C" void __cdecl sub_0047F780(int, int);
+extern "C" __declspec(dllimport) int __cdecl atoi(int);
+
+void __cdecl sub_0047BAB0(int a1, int a2, int a3)
+{
+    int t2;
+
+    t2 = atoi(*(int*)a3);
+    sub_0047F780(t2, atoi(*(int*)(a3 + 4)));
+}
+
+// ============================================================================
 // [VERIFIED] sub_0047BAE0 = Script::ResetLastDriveError (0x0047BAE0, 53 B)
 // By: dnb4ever | Flags: /O2 /Ot /Oy /G6 /Gd /GR /EHsc /Zp4
 // What it does: Looks up an object and triggers its method if a flag is set, then clears a related counter.
@@ -79715,6 +80070,84 @@ L_169:
 }
 
 // ============================================================================
+// [VERIFIED] sub_00487B70 = Script::SaveGameController_SaveGame (0x00487B70, 109 B)
+// By: RRutherrfordd (Founder) | Flags: /O2 /Ot /Oy /G7 /Gd /GR /EHsc /Zp4
+// ============================================================================
+// bin: pc
+// va: 0x00487B70
+// what: Script command SaveGameController_SaveGame: hands argument 1, 2 and 3 as numbers (else 0) and 4 as true / false (else true) to 0xC93C0 of the object.
+// how: the verified source of its Xbox twin (0x000C9F00) with the addresses renamed to the PC ones; the C runtime calls go through the PC import table (__declspec(dllimport))
+// tool: Claude Fable 5.2 (from the bytes)
+
+extern "C" __declspec(dllimport) int __cdecl atoi(const char* text);   // atoi
+extern "C" bool __cdecl sub_004C05C0(const char* text);   // text to true / false
+class Class_000C93C0
+{
+public:
+    void sub_00487230(const char* name, int a2, int a3, bool flag);
+};
+
+namespace Script {
+
+void __cdecl SaveGameController_SaveGame(Class_000C93C0* object, int argc, const char** argv)
+{
+    int a2 = 0;
+    int a3 = 0;
+    bool flag = true;
+    if (argc >= 4) {
+        a2 = atoi(argv[3]);
+    }
+    if (argc >= 5) {
+        a3 = atoi(argv[4]);
+    }
+    if (argc >= 6) {
+        flag = sub_004C05C0(argv[5]);
+    }
+    object->sub_00487230(argv[2], a2, a3, flag);
+}
+
+}
+
+// ============================================================================
+// [VERIFIED] sub_00487BE0 = Script::SaveGameController_LoadGame (0x00487BE0, 109 B)
+// By: RRutherrfordd (Founder) | Flags: /O2 /Ot /Oy /G7 /Gd /GR /EHsc /Zp4
+// ============================================================================
+// bin: pc
+// va: 0x00487BE0
+// what: Script command SaveGameController_LoadGame: hands argument 1, 2 and 3 as numbers (else 0) and 4 as true / false (else true) to 0xC9470 of the object.
+// how: the verified source of its Xbox twin (0x000C9F70) with the addresses renamed to the PC ones; the C runtime calls go through the PC import table (__declspec(dllimport))
+// tool: Claude Fable 5.2 (from the bytes)
+
+extern "C" __declspec(dllimport) int __cdecl atoi(const char* text);   // atoi
+extern "C" bool __cdecl sub_004C05C0(const char* text);   // text to true / false
+class Class_000C9470
+{
+public:
+    void sub_004872E0(const char* name, int a2, int a3, bool flag);
+};
+
+namespace Script {
+
+void __cdecl SaveGameController_LoadGame(Class_000C9470* object, int argc, const char** argv)
+{
+    int a2 = 0;
+    int a3 = 0;
+    bool flag = true;
+    if (argc >= 4) {
+        a2 = atoi(argv[3]);
+    }
+    if (argc >= 5) {
+        a3 = atoi(argv[4]);
+    }
+    if (argc >= 6) {
+        flag = sub_004C05C0(argv[5]);
+    }
+    object->sub_004872E0(argv[2], a2, a3, flag);
+}
+
+}
+
+// ============================================================================
 // [VERIFIED] sub_00487C50 = Script::SaveGameController_EnforceReleaseAssert (0x00487C50, 62 B)
 // By: RRutherrfordd (Founder) | Flags: /O2 /Ot /Oy /G6 /Gd /GR /EHsc /Zp4
 // What it does: Script command SaveGameController::EnforceReleaseAssert: reports that the named save object's name is over 13 characters.
@@ -85799,6 +86232,86 @@ extern "C" const char* __cdecl sub_004939F0(int a1, int argc, const char** argv)
 }
 
 // ============================================================================
+// [VERIFIED] sub_00493AA0 = Script::firstWord (0x00493AA0, 86 B)
+// By: RRutherrfordd (Founder) | Flags: /O2 /Ot /Oy /G7 /Gd /GR /EHsc /Zp4
+// ============================================================================
+// bin: pc
+// va: 0x00493AA0
+// Same machine code as sub_000675C0 (Proto 0x000675C0), which was matched first;
+// its addresses and names were swapped for this function's.
+// what: Returns a new copy of the text up to its first space.
+// how: the verified source of its Xbox twin (0x00071940) with the addresses renamed to the PC ones; the C runtime calls go through the PC import table (__declspec(dllimport))
+// tool: c2scope il2c_lift + tidy64 (programs, no AI); what line by claude-opus-5-5
+
+#include <string.h>
+extern "C" int __cdecl sub_0048AA00(...);
+extern "C" int (__cdecl* DAT_0072F1FC)(...);
+extern "C" void (__cdecl* DAT_0072F204)(...);
+
+extern "C" int __cdecl sub_00493AA0(int unused, int unused2, int obj)
+{
+    int ptr;
+    int value3;
+    int value = *(int*)((char*)obj + 4);
+    int value2 = (int)DAT_0072F1FC((unsigned int)value, (unsigned int)32);
+    if (value2 == 0) {
+        ptr = *(int*)((char*)obj + 4);
+        value3 = (int)strlen((char*)ptr);
+    } else {
+        value3 = value2 - *(int*)((char*)obj + 4);
+    }
+    int value4 = value3;
+    int ptr2 = (int)sub_0048AA00((unsigned int)(value4 + 1));
+    int value5 = *(int*)((char*)obj + 4);
+    int result = ptr2;
+    DAT_0072F204((unsigned int)result, (unsigned int)value5, (unsigned int)value4);
+    *(unsigned char*)((char*)result + value4) = 0;
+    return result;
+}
+
+// ============================================================================
+// [VERIFIED] sub_00493BC0 = Script::getTag (0x00493BC0, 102 B)
+// By: RRutherrfordd (Founder) | Flags: /O2 /Ot /Oy /G7 /Gd /GR /EHsc /Zp4
+// ============================================================================
+// bin: pc
+// va: 0x00493BC0
+// Same machine code as sub_000676D0 (Proto 0x000676D0), which was matched first;
+// its addresses and names were swapped for this function's.
+// what: When the text starts with a marker byte of 1, returns a new copy of what follows up to the first space; otherwise returns the text itself.
+// how: the verified source of its Xbox twin (0x00071A50) with the addresses renamed to the PC ones; the C runtime calls go through the PC import table (__declspec(dllimport))
+// tool: c2scope il2c_lift + tidy64 (programs, no AI); what line by claude-opus-5-5
+
+#include <string.h>
+extern "C" int __cdecl sub_0048AA00(...);
+extern "C" int (__cdecl* DAT_0072F1FC)(...);
+extern "C" void (__cdecl* DAT_0072F204)(...);
+
+extern "C" int __cdecl sub_00493BC0(int unused, int unused2, int obj)
+{
+    int value;
+    int value2;
+    int ptr;
+    int value3;
+    int ptr2;
+    int result = *(int*)((char*)obj + 4);
+    if (*(unsigned char*)result == 1) {
+        value = (int)DAT_0072F1FC((unsigned int)result, (unsigned int)32);
+        if (value != 0) {
+            value2 = value - *(int*)((char*)obj + 4);
+        } else {
+            value2 = (int)strlen((char*)*(int*)((char*)obj + 4)) + 1;
+        }
+        ptr = (int)sub_0048AA00((unsigned int)value2);
+        value3 = *(int*)((char*)obj + 4);
+        ptr2 = ptr;
+        DAT_0072F204((unsigned int)ptr2, (unsigned int)(value3 + 1), (unsigned int)(value2 + -1));
+        *(unsigned char*)((char*)ptr2 + value2 - 1) = 0;
+        result = ptr2;
+    }
+    return result;
+}
+
+// ============================================================================
 // [VERIFIED] sub_00493C30 = Script::expandEscape (0x00493C30, 57 B)
 // By: RRutherrfordd (Founder) | Flags: /O2 /Ot /Oy /G7 /Gd /GR /EHsc /Zp4
 // What it does: Script command expandEscape: takes a buffer of twice the length of argument 1 plus one (0x694E0), expands the text into it (0x75980), returns it.
@@ -89482,6 +89995,33 @@ void __cdecl SoundFadeoutMix(void* object, int argc, const char** argv)
     sub_0049B6A0(sub_0049BE20(argv[1]), time, a3, flag);
 }
 
+}
+
+// ============================================================================
+// [VERIFIED] sub_0049A330 = Script::SoundGetCharacterPoiIndex (0x0049A330, 97 B)
+// By: RRutherrfordd (Founder) | Flags: /O2 /Ot /Oy /G6 /Gd /GR /EHsc /Zp4
+// ============================================================================
+// bin: pc
+// va: 0x0049A330
+// what: Script command: makes a name object from its second argument and returns what the function at
+// what: 0x004A2D80 finds for it.
+// how: the verified source of its Xbox twin (0x000771B0); on the PC the name object has a destructor, so the function has an exception frame
+// tool: Claude Fable 5.2
+
+class Class_00668440_and_005E1BB0
+{
+public:
+    Class_00668440_and_005E1BB0(const char* text);
+    ~Class_00668440_and_005E1BB0();
+    int m_Field00;
+};
+
+int __cdecl sub_004A2D80(const Class_00668440_and_005E1BB0& name);
+
+int __cdecl sub_0049A330(int a1, int a2, const char** a3)
+{
+    Class_00668440_and_005E1BB0 name(a3[1]);
+    return sub_004A2D80(name);
 }
 
 // ============================================================================
@@ -94472,6 +95012,41 @@ void Class_004A5C70::sub_004A5C70()
         ((Object*)DAT_0081CDAC)->sub_004A6FD0((int)(&m_Field44));
     }
     DAT_0081CD8C.sub_006F2C40((int)this);
+}
+
+// ============================================================================
+// [VERIFIED] sub_004A61A0 (0x004A61A0, 53 B)
+// By: RRutherrfordd (Founder) | Flags: /O2 /Ot /Oy /G6 /Gd /GR /EHsc /Zp4
+// ============================================================================
+// bin: pc
+// va: 0x004A61A0
+// what: Writes a value read through a chain of the object's links, or a global default when any link is missing.
+// how: the verified source of its Xbox twin (0x00082150) with the addresses renamed to the PC ones; the C runtime calls go through the PC import table (__declspec(dllimport)); the first field is at +0x4C on the PC (+0x10 on the Xbox)
+// tool: c2scope il2c_lift + tidy64 (programs, no AI); what line by claude-opus-5-5
+
+extern "C" int DAT_0081CC08;
+
+extern "C" int __fastcall sub_004A61A0(char* value, int unused, int obj)
+{
+    int ptr2;
+    int value2;
+    int ptr3;
+    int ptr = *(int*)((char*)(int)value + 0x4C);
+    if (ptr != 0) {
+        ptr2 = *(int*)((char*)ptr + 0x28);
+        if (ptr2 != 0) {
+            value2 = *(int*)((char*)ptr2 + 0x3c);
+            if (value2 != 0) {
+                ptr3 = value2 + -16;
+                if (ptr3 != 0) {
+                    *(int*)obj = *(int*)((char*)ptr3 + 0x2c);
+                    return obj;
+                }
+            }
+        }
+    }
+    *(int*)obj = DAT_0081CC08;
+    return obj;
 }
 
 // ============================================================================
@@ -100880,6 +101455,36 @@ public:
 void Class_004B41D0::sub_004B41D0()
 {
     sub_004B4CE0();
+}
+
+// ============================================================================
+// [VERIFIED] sub_004B41E0 = Script::Slot_Create (0x004B41E0, 93 B)
+// By: RRutherrfordd (Founder) | Flags: /O2 /Ot /Oy /G7 /Gd /GR /EHsc /Zp4
+// ============================================================================
+// bin: pc
+// va: 0x004B41E0
+// what: Script command Slot_Create: hands argument 1, arguments 2 and 3 as numbers (3 as a byte) and 4 as true / false (else false) to 0x93720.
+// how: the verified source of its Xbox twin (0x0008FB60) with the addresses renamed to the PC ones; the C runtime calls go through the PC import table (__declspec(dllimport))
+// tool: Claude Fable 5.2 (from the bytes)
+
+extern "C" bool __cdecl sub_004C05C0(const char* text);   // text to true / false
+extern "C" __declspec(dllimport) int __cdecl atoi(const char* text);   // atoi
+extern "C" void __cdecl sub_004B80A0(const char* name, int a2, char a3, bool flag);
+
+namespace Script {
+
+void __cdecl Slot_Create(void* object, int argc, const char** argv)
+{
+    const char* name = argv[1];
+    int a2 = atoi(argv[2]);
+    char a3 = (char)atoi(argv[3]);
+    bool flag = false;
+    if (argc > 4) {
+        flag = sub_004C05C0(argv[4]);
+    }
+    sub_004B80A0(name, a2, a3, flag);
+}
+
 }
 
 // ============================================================================
@@ -134270,6 +134875,63 @@ void __cdecl OpeningSequenceTutorialComplete(void* object, int argc, const char*
 }
 
 // ============================================================================
+// [VERIFIED] sub_004F4130 = Script::PM_RegisterLoadingData (0x004F4130, 97 B)
+// By: RRutherrfordd (Founder) | Flags: /O2 /Ot /Oy /G7 /Gd /GR /EHsc /Zp4
+// ============================================================================
+// bin: pc
+// va: 0x004F4130
+// what: Script command PM_RegisterLoadingData: unless the list at +0x18 of 0x49201C is empty-sized, allocates a pair of arguments 1 and 2 as numbers and appends it.
+// how: the verified source of its Xbox twin (0x0022FC50) with the addresses renamed to the PC ones; the C runtime calls go through the PC import table (__declspec(dllimport))
+// tool: Claude Fable 5.2 (from the bytes)
+
+extern "C" __declspec(dllimport) int __cdecl atoi(const char* text);   // atoi
+extern "C" void* __cdecl sub_0043CE20(int size, int a2);   // allocate
+
+inline void* operator new(unsigned int size, void* place)
+{
+    return place;
+}
+struct Class_0022FC50_Pair
+{
+    Class_0022FC50_Pair(int first, int second) : m_Field00(first), m_Field04(second) {}
+    int m_Field00;
+    int m_Field04;
+};
+
+struct Class_0022FC50
+{
+    char m_pad00[0x18];
+    Class_0022FC50_Pair** m_Field18;   // +0x18, next free place
+    Class_0022FC50_Pair** m_Field1C;   // +0x1C, end of the places
+
+    // Appends when there is room.
+    void Add(Class_0022FC50_Pair* const& item)
+    {
+        if (m_Field18 < m_Field1C) {
+            new (m_Field18++) (Class_0022FC50_Pair*)(item);
+        }
+    }
+};
+
+extern "C" Class_0022FC50* DAT_00822C18;
+
+namespace Script {
+
+void __cdecl PM_RegisterLoadingData(void* object, int argc, const char** argv)
+{
+    Class_0022FC50* manager = DAT_00822C18;
+    int second = atoi(argv[2]);
+    int first = atoi(argv[1]);
+    if (manager->m_Field18 != manager->m_Field1C) {
+        void* memory = sub_0043CE20(8, 7);
+        Class_0022FC50_Pair* item = memory ? new (memory) Class_0022FC50_Pair(first, second) : 0;
+        manager->Add(item);
+    }
+}
+
+}
+
+// ============================================================================
 // [VERIFIED] sub_004F41A0 = Script::PM_RegisterDestructData (0x004F41A0, 82 B)
 // By: dnb4ever | Flags: /O2 /Ot /Oy /G7 /Gd /GR /EHsc /Zp4
 // What it does: Stores a converted value into the next free slot of a pool if there is room.
@@ -134881,6 +135543,42 @@ void __cdecl sub_004F4D70(void)
 }
 
 // ============================================================================
+// [VERIFIED] sub_004F4D80 = Script::CVM_GetLastCVTemplateIndex (0x004F4D80, 93 B)
+// By: RRutherrfordd (Founder) | Flags: /O2 /Ot /Oy /G7 /Gd /GR /EHsc /Zp4
+// ============================================================================
+// bin: pc
+// va: 0x004F4D80
+// what: Script command CVM_GetLastCVTemplateIndex: returns 0x492280, 0x492288 or 0x492284 for argument 1 = character, boat or car; else 0.
+// how: the verified source of its Xbox twin (0x002307D0) with the addresses renamed to the PC ones; the C runtime calls go through the PC import table (__declspec(dllimport))
+// tool: Claude Fable 5.2 (from the bytes)
+
+extern "C" __declspec(dllimport) int __cdecl _strcmpi(const char* a, const char* b);   // compare, any case
+extern "C" char DAT_0073E280[];   // "character"
+extern "C" char DAT_0073E278[];   // "boat"
+extern "C" char DAT_0073AF1C[];   // "car"
+extern "C" int DAT_00822E7C;
+extern "C" int DAT_00822E80;
+extern "C" int DAT_00822E84;
+
+namespace Script {
+
+int __cdecl CVM_GetLastCVTemplateIndex(void* object, int argc, const char** argv)
+{
+    if (!_strcmpi(argv[1], DAT_0073E280)) {
+        return DAT_00822E7C;
+    }
+    if (!_strcmpi(argv[1], DAT_0073E278)) {
+        return DAT_00822E84;
+    }
+    if (!_strcmpi(argv[1], DAT_0073AF1C)) {
+        return DAT_00822E80;
+    }
+    return 0;
+}
+
+}
+
+// ============================================================================
 // [VERIFIED] sub_004F4DE0 = Script::CVM_SetWaitingForLoad (0x004F4DE0, 33 B)
 // By: RRutherrfordd (Founder) | Flags: /O2 /Ot /Oy /G6 /Gd /GR /EHsc /Zp4
 // What it does: Script command CVM_SetWaitingForLoad: turns its text argument into true or false and hands it to 0x1E82F0 of the object at the global 0x48F740.
@@ -135014,6 +135712,122 @@ extern "C" int DAT_00822AF8;
 void __cdecl sub_004F4E70(void)
 {
     ((Object*)DAT_00822AF8)->sub_004E87C0();
+}
+
+// ============================================================================
+// [VERIFIED] sub_004F4E80 = Script::CVM_GetCVTemplateNameByIndex (0x004F4E80, 178 B)
+// By: RRutherrfordd (Founder) | Flags: /O2 /Ot /Oy /G6 /Gd /GR /EHsc /Zp4
+// ============================================================================
+// bin: pc
+// va: 0x004F4E80
+// what: Script command CVM_GetCVTemplateNameByIndex: returns +4 of entry argument 2 of the character, boat or car list of 0x48F740 and records the index.
+// how: the verified source of its Xbox twin (0x002308D0) with the addresses renamed to the PC ones; the C runtime calls go through the PC import table (__declspec(dllimport))
+// tool: Claude Fable 5.2 (from the bytes)
+
+extern "C" __declspec(dllimport) int __cdecl atoi(const char* text);   // atoi
+extern "C" __declspec(dllimport) int __cdecl _strcmpi(const char* a, const char* b);   // compare, any case
+extern "C" char DAT_0073E280[];   // "character"
+extern "C" char DAT_0073E278[];   // "boat"
+extern "C" char DAT_0073AF1C[];   // "car"
+struct Class_002308D0_Template
+{
+    int m_Field00;
+    const char* m_Field04;   // +0x04
+};
+
+struct Class_0048F740
+{
+    char m_pad00[0x30];
+    int* m_Field30;   // +0x30, boat list start
+    int* m_Field34;   // +0x34, boat list end
+    char m_pad38[8];
+    int* m_Field40;   // +0x40, car list start
+    int* m_Field44;   // +0x44, car list end
+    char m_pad48[0x14];
+    Class_002308D0_Template** m_Field5C;   // +0x5C, character list start
+    Class_002308D0_Template** m_Field60;   // +0x60, character list end
+    char m_pad64[8];
+    Class_002308D0_Template** m_Field6C;   // +0x6C
+};
+
+extern "C" Class_0048F740* DAT_0082C020;
+extern "C" int DAT_00822E7C;
+extern "C" int DAT_00822E80;
+extern "C" int DAT_00822E84;
+
+namespace Script {
+
+const char* __cdecl CVM_GetCVTemplateNameByIndex(void* object, int argc, const char** argv)
+{
+    int index = atoi(argv[2]);
+    Class_002308D0_Template* entry = 0;
+    if (!_strcmpi(argv[1], DAT_0073E280)) {
+        entry = DAT_0082C020->m_Field5C[index];
+        DAT_00822E7C = index;
+    } else if (!_strcmpi(argv[1], DAT_0073E278)) {
+        entry = DAT_0082C020->m_Field6C[DAT_0082C020->m_Field30[index]];
+        DAT_00822E84 = index;
+    } else if (!_strcmpi(argv[1], DAT_0073AF1C)) {
+        entry = DAT_0082C020->m_Field6C[DAT_0082C020->m_Field40[index]];
+        DAT_00822E80 = index;
+    }
+    return entry->m_Field04;
+}
+
+}
+
+// ============================================================================
+// [VERIFIED] sub_004F4F40 = Script::CVM_GetNumCVTemplates (0x004F4F40, 132 B)
+// By: RRutherrfordd (Founder) | Flags: /O2 /Ot /Oy /G7 /Gd /GR /EHsc /Zp4
+// ============================================================================
+// bin: pc
+// va: 0x004F4F40
+// what: Script command CVM_GetNumCVTemplates: returns the length of the character, boat or car list of 0x48F740 named by argument 1, else 0.
+// how: the verified source of its Xbox twin (0x00230980) with the addresses renamed to the PC ones; the C runtime calls go through the PC import table (__declspec(dllimport))
+// tool: Claude Fable 5.2 (from the bytes)
+
+extern "C" __declspec(dllimport) int __cdecl _strcmpi(const char* a, const char* b);   // compare, any case
+extern "C" char DAT_0073E280[];   // "character"
+extern "C" char DAT_0073E278[];   // "boat"
+extern "C" char DAT_0073AF1C[];   // "car"
+struct Class_002308D0_Template
+{
+    int m_Field00;
+    const char* m_Field04;   // +0x04
+};
+
+struct Class_0048F740
+{
+    char m_pad00[0x30];
+    int* m_Field30;   // +0x30, boat list start
+    int* m_Field34;   // +0x34, boat list end
+    char m_pad38[8];
+    int* m_Field40;   // +0x40, car list start
+    int* m_Field44;   // +0x44, car list end
+    char m_pad48[0x14];
+    Class_002308D0_Template** m_Field5C;   // +0x5C, character list start
+    Class_002308D0_Template** m_Field60;   // +0x60, character list end
+    char m_pad64[8];
+    Class_002308D0_Template** m_Field6C;   // +0x6C
+};
+
+extern "C" Class_0048F740* DAT_0082C020;
+
+namespace Script {
+
+int __cdecl CVM_GetNumCVTemplates(void* object, int argc, const char** argv)
+{
+    int count = 0;
+    if (!_strcmpi(argv[1], DAT_0073E280)) {
+        count = DAT_0082C020->m_Field60 - DAT_0082C020->m_Field5C;
+    } else if (!_strcmpi(argv[1], DAT_0073E278)) {
+        count = DAT_0082C020->m_Field34 - DAT_0082C020->m_Field30;
+    } else if (!_strcmpi(argv[1], DAT_0073AF1C)) {
+        count = DAT_0082C020->m_Field44 - DAT_0082C020->m_Field40;
+    }
+    return count;
+}
+
 }
 
 // ============================================================================
@@ -139328,6 +140142,46 @@ void Class_004FA880::sub_004FA880(int a1)
 L_40:
 L_41:
     ;
+}
+
+// ============================================================================
+// [VERIFIED] sub_004FA8D0 = AIBehavior::UsingAsPrimaryStimulusTable (0x004FA8D0, 27 B)
+// By: RRutherrfordd (Founder) | Flags: /O2 /Ot /Oy /G7 /Gd /GR /EHsc /Zp4
+// ============================================================================
+// bin: pc
+// va: 0x004FA8D0
+// what: Whether this behaviour is using the given stimulus table as its primary one: asks the list of
+// what: tables at +0x388, and says no without asking when that list is empty.
+// tool: Claude Fable 5.2
+
+// AIBehavior::UsingAsPrimaryStimulusTable (PC 0x004FA8D0, 27 bytes)
+class Class_0050C7A0
+{
+public:
+    bool sub_0050C7A0(unsigned int a1);
+    bool Has(unsigned int a1)
+    {
+        bool found = false;
+        if (m_Begin != m_End) {
+            found = sub_0050C7A0(a1);
+        }
+        return found;
+    }
+    int m_Begin; // +0x00
+    int m_End;   // +0x04
+};
+
+class AIBehavior
+{
+public:
+    bool UsingAsPrimaryStimulusTable(unsigned int a1);
+    char m_pad00[0x388];
+    Class_0050C7A0 m_Field388; // +0x388
+};
+
+bool AIBehavior::UsingAsPrimaryStimulusTable(unsigned int a1)
+{
+    return m_Field388.Has(a1);
 }
 
 // ============================================================================
@@ -145900,6 +146754,74 @@ int Class_00517A10::sub_00517A10()
 }
 
 // ============================================================================
+// [VERIFIED] sub_00517AA0 = ActivityTemplate::SetSpawnInitialFightNode (0x00517AA0, 90 B)
+// By: RRutherrfordd (Founder) | Flags: /O2 /Ot /Oy /G6 /Gd /GR /EHsc /Zp4
+// ============================================================================
+// bin: pc
+// va: 0x00517AA0
+// what: Sets the fight node a character spawned for this activity starts in: makes a name object from the
+// what: text and assigns it to the one kept at +0x30.
+// tool: Claude Fable 5.2
+
+// ActivityTemplate::SetSpawnInitialFightNode (PC 0x00517AA0, 90 bytes)
+class Class_00668440_and_005E1BB0
+{
+public:
+    Class_00668440_and_005E1BB0(const char* text);
+    ~Class_00668440_and_005E1BB0();
+    void sub_00668370(const Class_00668440_and_005E1BB0& other);
+    int m_Field00;
+};
+
+class ActivityTemplate
+{
+public:
+    void SetSpawnInitialFightNode(const char* a1);
+    char m_pad00[0x30];
+    Class_00668440_and_005E1BB0 m_Field30; // +0x30
+    Class_00668440_and_005E1BB0 m_Field34; // +0x34
+};
+
+void ActivityTemplate::SetSpawnInitialFightNode(const char* a1)
+{
+    m_Field30.sub_00668370(Class_00668440_and_005E1BB0(a1));
+}
+
+// ============================================================================
+// [VERIFIED] sub_00517B00 = ActivityTemplate::SetSpawnInitialAnimationState (0x00517B00, 90 B)
+// By: RRutherrfordd (Founder) | Flags: /O2 /Ot /Oy /G6 /Gd /GR /EHsc /Zp4
+// ============================================================================
+// bin: pc
+// va: 0x00517B00
+// what: Sets the animation state a character spawned for this activity starts in: makes a name object from the
+// what: text and assigns it to the one kept at +0x34.
+// tool: Claude Fable 5.2
+
+// ActivityTemplate::SetSpawnInitialAnimationState (PC 0x00517B00, 90 bytes)
+class Class_00668440_and_005E1BB0
+{
+public:
+    Class_00668440_and_005E1BB0(const char* text);
+    ~Class_00668440_and_005E1BB0();
+    void sub_00668370(const Class_00668440_and_005E1BB0& other);
+    int m_Field00;
+};
+
+class ActivityTemplate
+{
+public:
+    void SetSpawnInitialAnimationState(const char* a1);
+    char m_pad00[0x30];
+    Class_00668440_and_005E1BB0 m_Field30; // +0x30
+    Class_00668440_and_005E1BB0 m_Field34; // +0x34
+};
+
+void ActivityTemplate::SetSpawnInitialAnimationState(const char* a1)
+{
+    m_Field34.sub_00668370(Class_00668440_and_005E1BB0(a1));
+}
+
+// ============================================================================
 // [VERIFIED] sub_00517B60 = AttractPointTemplateGroup::SetDesireSuppressionTimeRangeWithRepeat (0x00517B60, 24 B)
 // By: RRutherrfordd (Founder) | Flags: /O2 /Ot /Oy /G6 /Gd /GR /EHsc /Zp4
 // ============================================================================
@@ -151791,6 +152713,40 @@ void __cdecl sub_00522A60(int a1, int a2, int* a3)
 }
 
 // ============================================================================
+// [VERIFIED] sub_00522A80 = Script::AIStimulusTable_AddEvent (0x00522A80, 137 B)
+// By: RRutherrfordd (Founder) | Flags: /O2 /Ot /Oy /G6 /Gd /GR /EHsc /Zp4
+// ============================================================================
+// bin: pc
+// va: 0x00522A80
+// what: Script command AIStimulusTable_AddEvent: hands arguments 1 to 6 as numbers and 7, 8 as text (0 when left out) to 0x1041E0 of the object.
+// how: the verified source of its Xbox twin (0x00119950) with the addresses renamed to the PC ones; the C runtime calls go through the PC import table (__declspec(dllimport))
+// tool: Claude Fable 5.2 (from the bytes)
+
+extern "C" __declspec(dllimport) int __cdecl atoi(const char* text);   // atoi
+class Class_001041E0
+{
+public:
+    void sub_0050C8D0(int a1, int a2, int a3, int a4, int a5, int a6, const char* a7, const char* a8);
+};
+
+namespace Script {
+
+void __cdecl AIStimulusTable_AddEvent(Class_001041E0* object, int argc, const char** argv)
+{
+    int a1 = atoi(argv[2]);
+    int a2 = atoi(argv[3]);
+    int a3 = atoi(argv[4]);
+    int a4 = atoi(argv[5]);
+    int a5 = atoi(argv[6]);
+    int a6 = atoi(argv[7]);
+    const char* a7 = argc >= 9 ? argv[8] : 0;
+    const char* a8 = argc >= 10 ? argv[9] : 0;
+    object->sub_0050C8D0(a1, a2, a3, a4, a5, a6, a7, a8);
+}
+
+}
+
+// ============================================================================
 // [VERIFIED] sub_00522B10 = Script::AIStimulusTable_DefineDefaultOverrideTables (0x00522B10, 18 B)
 // By: RRutherrfordd (Founder) | Flags: /O2 /Ot /Oy /G6 /Gd /GR /EHsc /Zp4
 // ============================================================================
@@ -151858,6 +152814,32 @@ extern "C" __declspec(dllimport) int __cdecl atoi(const char*);
 void __cdecl sub_00522B50(Object* target, int unused, char** args)
 {
     target->sub_0050CE70(atoi(args[2]), atoi(args[3]));
+}
+
+// ============================================================================
+// [VERIFIED] sub_00522B80 = Script::AIStimulusTable_AddBasicEventWithReactData (0x00522B80, 48 B)
+// By: RRutherrfordd (Founder) | Flags: /O2 /Ot /Oy /G6 /Gd /GR /EHsc /Zp4
+// ============================================================================
+// bin: pc
+// va: 0x00522B80
+// what: Script command AIStimulusTable_AddBasicEventWithReactData: hands arguments 1 and 2 as numbers and argument 3 as text to 0x104360 of the object.
+// how: the verified source of its Xbox twin (0x00119A50) with the addresses renamed to the PC ones; the C runtime calls go through the PC import table (__declspec(dllimport))
+// tool: Claude Fable 5.2 (from the bytes)
+
+extern "C" __declspec(dllimport) int __cdecl atoi(const char* text);   // atoi
+class Class_00104360
+{
+public:
+    void sub_0050CA40(int a1, int a2, const char* a3);
+};
+
+namespace Script {
+
+void __cdecl AIStimulusTable_AddBasicEventWithReactData(Class_00104360* object, int argc, const char** argv)
+{
+    object->sub_0050CA40(atoi(argv[2]), atoi(argv[3]), argv[4]);
+}
+
 }
 
 // ============================================================================
@@ -170090,6 +171072,62 @@ void Class_00541550::sub_00541550()
 }
 
 // ============================================================================
+// [VERIFIED] sub_00541B70 = AICommandSequencer::Abort (0x00541B70, 125 B)
+// By: RRutherrfordd (Founder) | Flags: /O2 /Ot /Oy /G7 /Gd /GR /EHsc /Zp4
+// ============================================================================
+// bin: pc
+// va: 0x00541B70
+// what: Aborts the command sequence. A sequence that is running is flagged as aborting (and its
+// what: character told, unless that is switched off), or cut off at once if it had not started; one
+// what: that is not running is just cleared. Either way it ends up marked aborted and not paused.
+// tool: Claude Fable 5.2
+
+// AICommandSequencer::Abort (PC 0x00541B70, 125 bytes)
+struct Class_00443A00
+{
+    char m_pad00[0x3D4];
+    bool m_Field3D4; // +0x3D4
+};
+
+extern "C" Class_00443A00* __cdecl sub_00443A00(int handle);   // LookUpHandle
+
+class AICommandSequencer
+{
+public:
+    void Abort();
+    void sub_00541D90(int a1, bool a2);
+    void sub_0053D2C0();
+    char m_pad00[0x20];
+    int m_Field20;      // +0x20
+    char m_pad24[0x5A2];
+    bool m_Field5C6;    // +0x5C6
+    bool m_Field5C7;
+    bool m_Field5C8;    // +0x5C8
+    bool m_Field5C9;    // +0x5C9
+    bool m_Field5CA;    // +0x5CA
+    bool m_Field5CB;    // +0x5CB
+    bool m_Field5CC;    // +0x5CC
+};
+
+void AICommandSequencer::Abort()
+{
+    if (m_Field5C6) {
+        if (m_Field5C8) {
+            m_Field5C9 = true;
+            if (!m_Field5CB) {
+                sub_00443A00(m_Field20)->m_Field3D4 = true;
+            }
+        } else {
+            sub_00541D90(0, true);
+        }
+    } else {
+        sub_0053D2C0();
+    }
+    m_Field5CC = true;
+    m_Field5CA = false;
+}
+
+// ============================================================================
 // [VERIFIED] sub_00541BF0 (0x00541BF0, 12 B)
 // By: NoahBPeterson | Flags: /O2 /Ot /Oy /G6 /Gd /GR /EHsc /Zp4
 // ============================================================================
@@ -181626,6 +182664,37 @@ void __cdecl CameraObject_SetFacingDirection(Object_0056A780* object, int argc, 
 }
 
 // ============================================================================
+// [VERIFIED] sub_0056A7B0 = Script::CameraObject_SetCameraTransition (0x0056A7B0, 76 B)
+// By: RRutherrfordd (Founder) | Flags: /O2 /Ot /Oy /G6 /Gd /GR /EHsc /Zp4
+// ============================================================================
+// bin: pc
+// va: 0x0056A7B0
+// what: Script command CameraObject_SetCameraTransition: hands arguments 1 to 3 as numbers and argument 4 as a float to 0x152390 of the object.
+// how: the verified source of its Xbox twin (0x0015C730) with the addresses renamed to the PC ones; the C runtime calls go through the PC import table (__declspec(dllimport))
+// tool: Claude Fable 5.2 (from the bytes)
+
+extern "C" __declspec(dllimport) int __cdecl atoi(const char* text);   // atoi
+extern "C" double __cdecl sub_004C0880(const char* text);   // text to number
+class Class_00152390
+{
+public:
+    void sub_005612D0(int a, int b, int c, float time);
+};
+
+namespace Script {
+
+void __cdecl CameraObject_SetCameraTransition(Class_00152390* object, int argc, const char** argv)
+{
+    int a = atoi(argv[2]);
+    int b = atoi(argv[3]);
+    int c = atoi(argv[4]);
+    float time = (float)sub_004C0880(argv[5]);
+    object->sub_005612D0(a, b, c, time);
+}
+
+}
+
+// ============================================================================
 // [VERIFIED] sub_0056A800 = Script::CameraObject_SetActionMap (0x0056A800, 58 B)
 // By: RRutherrfordd (Founder) | Flags: /O2 /Ot /Oy /G6 /Gd /GR /EHsc /Zp4
 // What it does: Script command CameraObject::SetActionMap: gives the camera its action map, which the script passes as an object number or an object's name.
@@ -182358,6 +183427,127 @@ extern "C" void __cdecl sub_0056B310(int obj, int unused, int obj2)
     sub_004C11A0((unsigned int)(int)&v_l12, (unsigned int)*(int*)((char*)obj2 + 8));
     ((C_00568960*)obj)->sub_00568960((unsigned int)(int)&v_l12);
     return;
+}
+
+// ============================================================================
+// [VERIFIED] sub_0056B340 = Script::NISCamera_SetCameraObject (0x0056B340, 101 B)
+// By: RRutherrfordd (Founder) | Flags: /O2 /Ot /Oy /G6 /Gd /GR /EHsc /Zp4
+// ============================================================================
+// bin: pc
+// va: 0x0056B340
+// what: Script command NISCamera_SetCameraObject: hands arguments 1, 2 as numbers, 3 as a vector, 4 as a number and 5 as true / false to 0x15AC70 of the object.
+// how: the verified source of its Xbox twin (0x0015D140) with the addresses renamed to the PC ones; the C runtime calls go through the PC import table (__declspec(dllimport))
+// tool: Claude Fable 5.2 (from the bytes)
+
+extern "C" __declspec(dllimport) int __cdecl atoi(const char* text);   // atoi
+extern "C" bool __cdecl sub_004C05C0(const char* text);   // text to true / false
+// Three floats. The copy constructor is declared, so a returned value is built in place.
+struct Vector
+{
+    Vector(const Vector& other);
+    float x, y, z;
+};
+extern "C" Vector __cdecl sub_004C11A0(const char* text);   // text to vector
+class Class_0015AC70
+{
+public:
+    void sub_00569520(int a1, int a2, const Vector& offset, int a4, bool flag);
+};
+
+namespace Script {
+
+void __cdecl NISCamera_SetCameraObject(Class_0015AC70* object, int argc, const char** argv)
+{
+    int a1 = atoi(argv[2]);
+    int a2 = atoi(argv[3]);
+    Vector offset = sub_004C11A0(argv[4]);
+    int a4 = atoi(argv[5]);
+    bool flag = sub_004C05C0(argv[6]);
+    object->sub_00569520(a1, a2, offset, a4, flag);
+}
+
+}
+
+// ============================================================================
+// [VERIFIED] sub_0056B3B0 = Script::NISCamera_SetTargetObject (0x0056B3B0, 101 B)
+// By: RRutherrfordd (Founder) | Flags: /O2 /Ot /Oy /G6 /Gd /GR /EHsc /Zp4
+// ============================================================================
+// Same machine code as sub_0056B340 (PC 0x0056B340), which was matched first;
+// its addresses and names were swapped for this function's.
+// bin: pc
+// va: 0x0056B3B0
+// what: Script command NISCamera_SetCameraObject: hands arguments 1, 2 as numbers, 3 as a vector, 4 as a number and 5 as true / false to 0x15AC70 of the object.
+// how: the verified source of its Xbox twin (0x0015D140) with the addresses renamed to the PC ones; the C runtime calls go through the PC import table (__declspec(dllimport))
+// tool: Claude Fable 5.2 (from the bytes)
+
+extern "C" __declspec(dllimport) int __cdecl atoi(const char* text);   // atoi
+extern "C" bool __cdecl sub_004C05C0(const char* text);   // text to true / false
+// Three floats. The copy constructor is declared, so a returned value is built in place.
+struct Vector
+{
+    Vector(const Vector& other);
+    float x, y, z;
+};
+extern "C" Vector __cdecl sub_004C11A0(const char* text);   // text to vector
+class Class_0015AC70
+{
+public:
+    void sub_005695A0(int a1, int a2, const Vector& offset, int a4, bool flag);
+};
+
+namespace Script {
+
+void __cdecl NISCamera_SetCameraObject(Class_0015AC70* object, int argc, const char** argv)
+{
+    int a1 = atoi(argv[2]);
+    int a2 = atoi(argv[3]);
+    Vector offset = sub_004C11A0(argv[4]);
+    int a4 = atoi(argv[5]);
+    bool flag = sub_004C05C0(argv[6]);
+    object->sub_005695A0(a1, a2, offset, a4, flag);
+}
+
+}
+
+// ============================================================================
+// [VERIFIED] sub_0056B420 = Script::NISCamera_AttachCameraToObject (0x0056B420, 101 B)
+// By: RRutherrfordd (Founder) | Flags: /O2 /Ot /Oy /G6 /Gd /GR /EHsc /Zp4
+// ============================================================================
+// Same machine code as sub_0056B340 (PC 0x0056B340), which was matched first;
+// its addresses and names were swapped for this function's.
+// bin: pc
+// va: 0x0056B420
+// what: Script command NISCamera_SetCameraObject: hands arguments 1, 2 as numbers, 3 as a vector, 4 as a number and 5 as true / false to 0x15AC70 of the object.
+// how: the verified source of its Xbox twin (0x0015D140) with the addresses renamed to the PC ones; the C runtime calls go through the PC import table (__declspec(dllimport))
+// tool: Claude Fable 5.2 (from the bytes)
+
+extern "C" __declspec(dllimport) int __cdecl atoi(const char* text);   // atoi
+extern "C" bool __cdecl sub_004C05C0(const char* text);   // text to true / false
+// Three floats. The copy constructor is declared, so a returned value is built in place.
+struct Vector
+{
+    Vector(const Vector& other);
+    float x, y, z;
+};
+extern "C" Vector __cdecl sub_004C11A0(const char* text);   // text to vector
+class Class_0015AC70
+{
+public:
+    void sub_00569630(int a1, int a2, const Vector& offset, int a4, bool flag);
+};
+
+namespace Script {
+
+void __cdecl NISCamera_SetCameraObject(Class_0015AC70* object, int argc, const char** argv)
+{
+    int a1 = atoi(argv[2]);
+    int a2 = atoi(argv[3]);
+    Vector offset = sub_004C11A0(argv[4]);
+    int a4 = atoi(argv[5]);
+    bool flag = sub_004C05C0(argv[6]);
+    object->sub_00569630(a1, a2, offset, a4, flag);
+}
+
 }
 
 // ============================================================================
@@ -188468,6 +189658,42 @@ public:
 void Class_00572800::sub_00572800()
 {
     ((Object*)(int)this + 896)->sub_0057FE10();
+}
+
+// ============================================================================
+// [VERIFIED] sub_00572810 = CharacterObject::IsDoingLoopedConversationAnim (0x00572810, 43 B)
+// By: RRutherrfordd (Founder) | Flags: /O2 /Ot /Oy /G7 /Gd /GR /EHsc /Zp4
+// ============================================================================
+// bin: pc
+// va: 0x00572810
+// what: Sets the flag that says the character is doing a looped conversation animation, and when it is
+// what: set tells the object at +0x3AC.
+// tool: Claude Fable 5.2
+
+// CharacterObject::IsDoingLoopedConversationAnim (PC 0x00572810, 43 bytes)
+class Class_00401490
+{
+public:
+    void sub_00401490();
+};
+
+class CharacterObject
+{
+public:
+    void IsDoingLoopedConversationAnim(bool a1);
+    char m_pad00[0x3AC];
+    Class_00401490 m_Field3AC;  // +0x3AC
+    char m_pad3AD[0x76];
+    unsigned char m_Flag423_0 : 1;                       // +0x423
+    unsigned char m_DoingLoopedConversationAnim : 1;
+};
+
+void CharacterObject::IsDoingLoopedConversationAnim(bool a1)
+{
+    m_DoingLoopedConversationAnim = a1;
+    if (m_DoingLoopedConversationAnim) {
+        m_Field3AC.sub_00401490();
+    }
 }
 
 // ============================================================================
@@ -202911,6 +204137,31 @@ void __cdecl sub_0058A480(Class_0058A480* object, int argc, const char** argv)
 }
 
 // ============================================================================
+// [VERIFIED] sub_0058A4A0 = Script::InventoryBox_PRIVATE_INV_ADD (0x0058A4A0, 48 B)
+// By: RRutherrfordd (Founder) | Flags: /O2 /Ot /Oy /G6 /Gd /GR /EHsc /Zp4
+// ============================================================================
+// bin: pc
+// va: 0x0058A4A0
+// sub_0058A4A0 (0x0017A6F0, 46 bytes)
+// Starter code written from the disassembly. Names and types are guesses; rename and
+// retype them as you work it out. Calls and globals already use their real addresses.
+
+struct Object
+{
+    void sub_005800D0(int, int, int);
+};
+
+extern "C" __declspec(dllimport) int __cdecl atoi(int);
+
+void __cdecl sub_0058A4A0(int a1, int a2, int a3)
+{
+    int t2;
+
+    t2 = atoi(*(int*)(a3 + 16));
+    ((Object*)a1)->sub_005800D0(atoi(*(int*)(a3 + 8)), *(int*)(a3 + 12), t2);
+}
+
+// ============================================================================
 // [VERIFIED] sub_0058A4D0 = Script::InventoryBox_GetWeightOfType (0x0058A4D0, 28 B)
 // By: RRutherrfordd (Founder) | Flags: /O2 /Ot /Oy /G6 /Gd /GR /EHsc /Zp4 | 1 external relocation(s) unchecked
 // What it does: Script command: turns argument 2 into a number and calls the method at 0x005803A0 on its object with it.
@@ -203185,6 +204436,105 @@ template <> ConcreteClassRep<InventoryBox>::ConcreteClassRep(const char* name, i
     m_Field18 = 0;
     m_Field28 = 9;
     sub_00495680(this);
+}
+
+// ============================================================================
+// [VERIFIED] sub_0058A840 = Script::InventoryOwner_AddToInventory (0x0058A840, 151 B)
+// By: RRutherrfordd (Founder) | Flags: /O2 /Ot /Oy /G7 /Gd /GR /EHsc /Zp4
+// ============================================================================
+// bin: pc
+// va: 0x0058A840
+// what: Script command InventoryOwner_AddToInventory: 0x171910 adds argument 1, 2 as a number (else 1), 3 as a flag (else false); returns its three results as text.
+// unit: script command (examiner WO19 list K)
+// how: the verified source of its Xbox twin (0x0017A910) with the addresses renamed to the PC ones; the C runtime calls go through the PC import table (__declspec(dllimport))
+// tool: Claude Fable 5.2 (from the bytes)
+
+extern "C" int (__cdecl* DAT_0072F1F0)(const char* text);   // atoi
+extern "C" bool __cdecl sub_004C05C0(const char* text);   // text to true / false
+extern "C" int __cdecl sub_006DE930(char* to, int size, const char* format, ...);   // formatted print
+extern "C" char* __cdecl sub_0048AA00(unsigned int size);   // text buffer for a returned string
+extern "C" char DAT_00749A04[];   // "%d %s %d"
+
+struct Class_0017A910_Result
+{
+    bool m_Field00;
+    const char* m_Field04;
+    int m_Field08;
+};
+
+class Class_00171910
+{
+public:
+    void sub_005804C0(const char* name, int count, Class_0017A910_Result* result, bool flag);
+};
+
+namespace Script {
+
+const char* __cdecl InventoryOwner_AddToInventory(Class_00171910* object, int argc, const char** argv)
+{
+    const char* name = argv[2];
+    int count = 1;
+    if (argc > 3) {
+        count = DAT_0072F1F0(argv[3]);
+    }
+    bool flag = false;
+    if (argc > 4) {
+        flag = sub_004C05C0(argv[4]);
+    }
+    Class_0017A910_Result result;
+    object->sub_005804C0(name, count, &result, flag);
+    char* text = sub_0048AA00(0x80);
+    sub_006DE930(text, 0x80, DAT_00749A04, result.m_Field00 ? 1 : 0, result.m_Field04, result.m_Field08);
+    return text;
+}
+
+}
+
+// ============================================================================
+// [VERIFIED] sub_0058A8E0 = Script::InventoryOwner_RemoveFromInventory (0x0058A8E0, 110 B)
+// By: RRutherrfordd (Founder) | Flags: /O2 /Ot /Oy /G7 /Gd /GR /EHsc /Zp4
+// ============================================================================
+// bin: pc
+// va: 0x0058A8E0
+// what: Script command InventoryOwner_RemoveFromInventory: 0x171AD0 removes argument 1, 2 as a number (else 1); returns its three results as text.
+// unit: script command (examiner WO19 list K)
+// how: the verified source of its Xbox twin (0x0017A9B0) with the addresses renamed to the PC ones; the C runtime calls go through the PC import table (__declspec(dllimport))
+// tool: Claude Fable 5.2 (from the bytes)
+
+extern "C" int (__cdecl* DAT_0072F1F0)(const char* text);   // atoi
+extern "C" int __cdecl sub_006DE930(char* to, int size, const char* format, ...);   // formatted print
+extern "C" char* __cdecl sub_0048AA00(unsigned int size);   // text buffer for a returned string
+extern "C" char DAT_00749A04[];   // "%d %s %d"
+
+struct Class_0017A9B0_Result
+{
+    bool m_Field00;
+    const char* m_Field04;
+    int m_Field08;
+};
+
+class Class_00171AD0
+{
+public:
+    void sub_00580650(const char* name, int count, Class_0017A9B0_Result* result);
+};
+
+namespace Script {
+
+const char* __cdecl InventoryOwner_RemoveFromInventory(Class_00171AD0* object, int argc, const char** argv)
+{
+    const char* name = argv[2];
+    int count = 1;
+    if (argc > 3) {
+        count = DAT_0072F1F0(argv[3]);
+    }
+    Class_0017A9B0_Result result;
+    object->sub_00580650(name, count, &result);
+    char* text = sub_0048AA00(0x80);
+    sub_006DE930(text, 0x80, DAT_00749A04, result.m_Field00 ? 1 : 0, result.m_Field04, result.m_Field08);
+    return text;
+}
+
 }
 
 // ============================================================================
@@ -228634,6 +229984,39 @@ void __cdecl sub_005BF6B0(Object* object)
 }
 
 // ============================================================================
+// [VERIFIED] sub_005BF6C0 = Script::ExoticsHUD2_ShowRepGained (0x005BF6C0, 60 B)
+// By: RRutherrfordd (Founder) | Flags: /O2 /Ot /Oy /G7 /Gd /GR /EHsc /Zp4
+// ============================================================================
+// bin: pc
+// va: 0x005BF6C0
+// what: Script command ExoticsHUD2_ShowRepGained: hands argument 1 as true / false and argument 2 as a number (0 when left out) to 0x18B530 of the object.
+// unit: script command (examiner WO19 list K)
+// how: the verified source of its Xbox twin (0x001BC820) with the addresses renamed to the PC ones; the C runtime calls go through the PC import table (__declspec(dllimport))
+// tool: Claude Fable 5.2 (from the bytes)
+
+extern "C" bool __cdecl sub_004C05C0(const char* text);   // text to true / false
+extern "C" int (__cdecl* DAT_0072F1F0)(const char* text);   // atoi
+class Class_0018B530
+{
+public:
+    void sub_0059E8A0(bool value, int amount);
+};
+
+namespace Script {
+
+void __cdecl ExoticsHUD2_ShowRepGained(Class_0018B530* object, int argc, const char** argv)
+{
+    bool value = sub_004C05C0(argv[2]);
+    int amount = 0;
+    if (argc >= 4) {
+        amount = DAT_0072F1F0(argv[3]);
+    }
+    object->sub_0059E8A0(value, amount);
+}
+
+}
+
+// ============================================================================
 // [VERIFIED] sub_005BF700 = Script::ExoticsHUD2_Move (0x005BF700, 46 B)
 // By: dnb4ever | Flags: /O2 /Ot /Oy /G6 /Gd /GR /EHsc /Zp4
 // What it does: Script command that reads a mode number and forwards the move to one of two exotic HUD handlers.
@@ -230089,6 +231472,36 @@ struct Object
 void __cdecl sub_005C03F0(Object* object)
 {
     object->sub_005A7810();
+}
+
+// ============================================================================
+// [VERIFIED] sub_005C0400 = Script::IntimidationHUD_CreateMeter (0x005C0400, 86 B)
+// By: RRutherrfordd (Founder) | Flags: /O2 /Ot /Oy /G6 /Gd /GR /EHsc /Zp4
+// ============================================================================
+// bin: pc
+// va: 0x005C0400
+// what: Script command IntimidationHUD_CreateMeter: hands argument 5 (when given) to 0x1A3A40 of the object, then arguments 1 to 4 as numbers to its 0x1A3880.
+// how: the verified source of its Xbox twin (0x001BEB20) with the addresses renamed to the PC ones; the C runtime calls go through the PC import table (__declspec(dllimport))
+// tool: Claude Fable 5.2 (from the bytes)
+
+extern "C" __declspec(dllimport) int __cdecl atoi(const char* text);   // atoi
+class Class_001A3880
+{
+public:
+    void sub_005A7BC0(const char* name);
+    void sub_005A7820(int a1, int a2, int a3, int a4);
+};
+
+namespace Script {
+
+void __cdecl IntimidationHUD_CreateMeter(Class_001A3880* object, int argc, const char** argv)
+{
+    if (argc > 6) {
+        object->sub_005A7BC0(argv[6]);
+    }
+    object->sub_005A7820(atoi(argv[2]), atoi(argv[3]), atoi(argv[4]), atoi(argv[5]));
+}
+
 }
 
 // ============================================================================
@@ -237176,6 +238589,42 @@ L_26:
 }
 
 // ============================================================================
+// [VERIFIED] sub_005D2810 = Script::SetScreenFXTransitionParams (0x005D2810, 124 B)
+// By: RRutherrfordd (Founder) | Flags: /O2 /Ot /Oy /G6 /Gd /GR /EHsc /Zp4
+// ============================================================================
+// bin: pc
+// va: 0x005D2810
+// what: Script command SetScreenFXTransitionParams: when 0x48C23C has element 0x4B: arguments 1-3 as floats, 4-6 as numbers and 7 (else "") go to 0x1A0170.
+// how: the verified source of its Xbox twin (0x001BE370) with the addresses renamed to the PC ones; the C runtime calls go through the PC import table (__declspec(dllimport)); the element asked for is 0x4B on the PC (0x49 on the Xbox)
+// tool: Claude Fable 5.2 (from the bytes)
+
+extern "C" double __cdecl sub_004C0880(const char* text);   // text to number
+extern "C" __declspec(dllimport) int __cdecl atoi(const char* text);   // atoi
+class Class_00195830
+{
+public:
+    void* sub_005A52B0(int id);
+};
+extern "C" Class_00195830* DAT_00827508;
+extern "C" char DAT_0072FC64[];   // ""
+extern "C" void __cdecl sub_005CD480(float a1, float a2, float a3, int a4, int a5, int a6, const char* a7);
+
+namespace Script {
+
+void __cdecl SetScreenFXTransitionParams(void* object, int argc, const char** argv)
+{
+    if (DAT_00827508->sub_005A52B0(0x4B)) {
+        if (argc == 8) {
+            sub_005CD480((float)sub_004C0880(argv[1]), (float)sub_004C0880(argv[2]), (float)sub_004C0880(argv[3]), atoi(argv[4]), atoi(argv[5]), atoi(argv[6]), argv[7]);
+        } else {
+            sub_005CD480((float)sub_004C0880(argv[1]), (float)sub_004C0880(argv[2]), (float)sub_004C0880(argv[3]), atoi(argv[4]), atoi(argv[5]), atoi(argv[6]), DAT_0072FC64);
+        }
+    }
+}
+
+}
+
+// ============================================================================
 // [VERIFIED] sub_005D2890 = ConcreteClassRep<HUDScreenFX>::ConcreteClassRep (0x005D2890, 115 B)
 // By: RRutherrfordd (Founder) | Flags: /O2 /Ot /Oy /G6 /Gd /GR /EHsc /Zp4
 // What it does: Builds the script class record for HUDScreenFX: stores its name, sets type byte +0x28 to 9 and adds it to the list of script classes (0x00495680).
@@ -237274,6 +238723,95 @@ extern "C" void __cdecl sub_005D2970(IObj_005D2970* a1, int a2, Arg_005D2970* a3
 {
     int x = DAT_0072f1f0(a3->m_08);
     a1->v59(x);
+}
+
+// ============================================================================
+// [VERIFIED] sub_005D2990 = Script::HUDTapePlayer_PlayMix (0x005D2990, 31 B)
+// By: RRutherrfordd (Founder) | Flags: /O2 /Ot /Oy /G6 /Gd /GR /EHsc /Zp4
+// ============================================================================
+// bin: pc
+// va: 0x005D2990
+// what: Script command HUDTapePlayer_PlayMix: turns its third text argument into a number and hands it to slot 60 of the object.
+// unit: twin of 0x00024DC0 (same code shape; examiner WO14 list)
+// how: the verified source of its Xbox twin (0x001BE470) with the addresses renamed to the PC ones; the C runtime calls go through the PC import table (__declspec(dllimport))
+// tool: Claude Fable 5.2 (from the bytes, by its verified twin)
+
+extern "C" int (__cdecl* DAT_0072F1F0)(const char* text);     // text to number
+
+class Object_001BE470
+{
+public:
+    virtual void vfunc_00();
+    virtual void vfunc_01();
+    virtual void vfunc_02();
+    virtual void vfunc_03();
+    virtual void vfunc_04();
+    virtual void vfunc_05();
+    virtual void vfunc_06();
+    virtual void vfunc_07();
+    virtual void vfunc_08();
+    virtual void vfunc_09();
+    virtual void vfunc_10();
+    virtual void vfunc_11();
+    virtual void vfunc_12();
+    virtual void vfunc_13();
+    virtual void vfunc_14();
+    virtual void vfunc_15();
+    virtual void vfunc_16();
+    virtual void vfunc_17();
+    virtual void vfunc_18();
+    virtual void vfunc_19();
+    virtual void vfunc_20();
+    virtual void vfunc_21();
+    virtual void vfunc_22();
+    virtual void vfunc_23();
+    virtual void vfunc_24();
+    virtual void vfunc_25();
+    virtual void vfunc_26();
+    virtual void vfunc_27();
+    virtual void vfunc_28();
+    virtual void vfunc_29();
+    virtual void vfunc_30();
+    virtual void vfunc_31();
+    virtual void vfunc_32();
+    virtual void vfunc_33();
+    virtual void vfunc_34();
+    virtual void vfunc_35();
+    virtual void vfunc_36();
+    virtual void vfunc_37();
+    virtual void vfunc_38();
+    virtual void vfunc_39();
+    virtual void vfunc_40();
+    virtual void vfunc_41();
+    virtual void vfunc_42();
+    virtual void vfunc_43();
+    virtual void vfunc_44();
+    virtual void vfunc_45();
+    virtual void vfunc_46();
+    virtual void vfunc_47();
+    virtual void vfunc_48();
+    virtual void vfunc_49();
+    virtual void vfunc_50();
+    virtual void vfunc_51();
+    virtual void vfunc_52();
+    virtual void vfunc_53();
+    virtual void vfunc_54();
+    virtual void vfunc_55();
+    virtual void vfunc_56();
+    virtual void vfunc_57();
+    virtual void vfunc_58();
+    virtual void vfunc_59();
+    virtual void vfunc_60(int value);
+};
+
+namespace Script {
+
+void __cdecl HUDTapePlayer_PlayMix(Object_001BE470* object, int argc, const char** argv)
+{
+    int value = DAT_0072F1F0(argv[2]);
+    object->vfunc_60(value);
+}
+
 }
 
 // ============================================================================
@@ -237810,6 +239348,47 @@ template <> ConcreteClassRep<HUDTimer>::ConcreteClassRep(const char* name, int a
     m_Field18 = 0;
     m_Field28 = 9;
     sub_00495680(this);
+}
+
+// ============================================================================
+// [VERIFIED] sub_005D2DD0 = Script::SetMissionCounterParams (0x005D2DD0, 100 B)
+// By: RRutherrfordd (Founder) | Flags: /O2 /Ot /Oy /G6 /Gd /GR /EHsc /Zp4
+// ============================================================================
+// bin: pc
+// va: 0x005D2DD0
+// what: 
+// how: the verified source of its Xbox twin (0x001BE7B0) with the addresses renamed to the PC ones; the C runtime calls go through the PC import table (__declspec(dllimport))
+// tool: the portal's starter code (no AI)
+
+// sub_005D2DD0 (0x001BE7B0, 98 bytes)
+// Starter code written from the disassembly. Names and types are guesses; rename and
+// retype them as you work it out. Calls and globals already use their real addresses.
+
+struct Object
+{
+    int sub_005A52B0(int);
+    void sub_005CFA70(int);
+    void sub_005CFAB0(int);
+};
+
+extern "C" int DAT_00827508;
+extern "C" __declspec(dllimport) int __cdecl atoi(int);
+
+void __cdecl sub_005D2DD0(int a1, int a2, int a3)
+{
+    int r_esi;
+
+    r_esi = ((Object*)DAT_00827508)->sub_005A52B0(18);
+    if (atoi(*(int*)(a3 + 12)) == 2) {
+        r_esi = ((Object*)DAT_00827508)->sub_005A52B0(19);
+    }
+    if (r_esi) {
+        ((Object*)r_esi)->sub_005CFAB0(atoi(*(int*)(a3 + 4)));
+        if (a2 <= 3) goto L_5F;
+        ((Object*)r_esi)->sub_005CFA70(*(int*)(a3 + 8));
+    }
+L_5F:
+    ;
 }
 
 // ============================================================================
@@ -238587,6 +240166,34 @@ struct Object
 void __cdecl sub_005D3670(Object* object)
 {
     object->sub_005A91B0();
+}
+
+// ============================================================================
+// [VERIFIED] sub_005D3680 = Script::MapHUD2_SetEventPosting (0x005D3680, 45 B)
+// By: RRutherrfordd (Founder) | Flags: /O2 /Ot /Oy /G6 /Gd /GR /EHsc /Zp4
+// ============================================================================
+// bin: pc
+// va: 0x005D3680
+// what: Script command MapHUD2_SetEventPosting: turns its third and fourth text arguments into numbers and hands both to 0x1A5F10 of the object.
+// how: the verified source of its Xbox twin (0x001BEEF0) with the addresses renamed to the PC ones; the C runtime calls go through the PC import table (__declspec(dllimport))
+// tool: Claude Fable 5.2 (from the bytes, by its verified twin)
+
+extern "C" __declspec(dllimport) int __cdecl atoi(const char* text);     // text to number
+
+class Class_001A5F10
+{
+public:
+    void sub_005A90D0(int a1, int a2);
+};
+
+namespace Script {
+
+void __cdecl MapHUD2_SetEventPosting(Class_001A5F10* object, int argc, const char** argv)
+{
+    int first = atoi(argv[2]);
+    object->sub_005A90D0(first, atoi(argv[3]));
+}
+
 }
 
 // ============================================================================
@@ -241537,6 +243144,36 @@ extern "C" int __cdecl sub_005D94C0(Obj_005D94C0* a1, int argc, const char** arg
 }
 
 // ============================================================================
+// [VERIFIED] sub_005D94F0 = Script::HUDSubtitle_ActivateSubTitle (0x005D94F0, 69 B)
+// By: RRutherrfordd (Founder) | Flags: /O2 /Ot /Oy /G6 /Gd /GR /EHsc /Zp4
+// ============================================================================
+// bin: pc
+// va: 0x005D94F0
+// what: Script command HUDSubtitle_ActivateSubTitle: hands argument 1, argument 2 as a number, 3 as a float, 4 as a number and -1 to 0x1919F0 of the object.
+// how: the verified source of its Xbox twin (0x001BCEB0) with the addresses renamed to the PC ones; the C runtime calls go through the PC import table (__declspec(dllimport))
+// tool: Claude Fable 5.2 (from the bytes)
+
+extern "C" __declspec(dllimport) int __cdecl atoi(const char* text);   // atoi
+extern "C" double __cdecl sub_004C0880(const char* text);   // text to number
+class Class_001919F0
+{
+public:
+    void sub_005D77D0(const char* text, int id, float time, int a4, int a5);
+};
+
+namespace Script {
+
+void __cdecl HUDSubtitle_ActivateSubTitle(Class_001919F0* object, int argc, const char** argv)
+{
+    int id = atoi(argv[3]);
+    float time = (float)sub_004C0880(argv[4]);
+    int last = atoi(argv[5]);
+    object->sub_005D77D0(argv[2], id, time, last, -1);
+}
+
+}
+
+// ============================================================================
 // [VERIFIED] sub_005D9540 = Script::HUDSubtitle_DeactivateSubTitles (0x005D9540, 46 B)
 // By: RRutherrfordd (Founder) | Flags: /O2 /Ot /Oy /G6 /Gd /GR /EHsc /Zp4
 // ============================================================================
@@ -241699,6 +243336,57 @@ template <> ConcreteClassRep<HUDSubtitle>::ConcreteClassRep(const char* name, in
 }
 
 // ============================================================================
+// [VERIFIED] sub_005D9730 = Script::ContextualActionDialog (0x005D9730, 130 B)
+// By: RRutherrfordd (Founder) | Flags: /O2 /Ot /Oy /G7 /Gd /GR /EHsc /Zp4
+// ============================================================================
+// bin: pc
+// va: 0x005D9730
+// what: Script command ContextualActionDialog: returns 0x1ACAE0(argument 1, 0x1AC090 of 2, 4 as a number, 0x1ABFC0, 0x99C30(9, argument 3)).
+// unit: script command (examiner WO19 list K)
+// how: the verified source of its Xbox twin (0x001BF370) with the addresses renamed to the PC ones; the C runtime calls go through the PC import table (__declspec(dllimport))
+// tool: Claude Fable 5.2 (from the bytes)
+
+extern "C" int (__cdecl* DAT_0072F1F0)(const char* text);   // atoi
+extern "C" int __cdecl sub_005D87E0(const char* text);
+
+inline int ButtonFromText(const char* text)
+{
+    return sub_005D87E0(text);
+}
+
+extern "C" int __cdecl sub_004C0630(int a1, const char* name, int a3, int a4);
+extern "C" void __cdecl sub_005D86C0();
+extern "C" int __cdecl sub_005D91A0(const char* text, int a2, int a3, void (__cdecl* done)(), int a5);
+
+namespace Script {
+
+int __cdecl ContextualActionDialog(void* object, int argc, const char** argv)
+{
+    const char* text = argv[1];
+    int a2 = 1;
+    int a5 = 0;
+    int a3 = 1;
+    if (argc > 2) {
+        a2 = ButtonFromText(argv[2]);
+    }
+    if (argc > 3) {
+        const char* name = argv[3];
+        if (*name) {
+            a5 = sub_004C0630(9, name, 0, 0);
+        }
+    }
+    if (argc > 4) {
+        const char* number = argv[4];
+        if (*number) {
+            a3 = DAT_0072F1F0(number);
+        }
+    }
+    return sub_005D91A0(text, a2, a3, sub_005D86C0, a5);
+}
+
+}
+
+// ============================================================================
 // [VERIFIED] sub_005D97C0 = Script::ContextualActionDialog_Exit (0x005D97C0, 26 B)
 // By: RRutherrfordd (Founder) | Flags: /O2 /Ot /Oy /G6 /Gd /GR /EHsc /Zp4
 // What it does: Script command ContextualActionDialog_Exit: turns its text argument into a number and hands it, with 1, to 0x1ACC10.
@@ -241720,6 +243408,37 @@ void __cdecl ContextualActionDialog_Exit(int a1, int argc, const char** argv)
 {
     int value = atoi(argv[1]);
     sub_005D92D0(value, 1);
+}
+
+}
+
+// ============================================================================
+// [VERIFIED] sub_005D97E0 = Script::ContextualActionDialog_InputPressed (0x005D97E0, 40 B)
+// By: RRutherrfordd (Founder) | Flags: /O2 /Ot /Oy /G6 /Gd /GR /EHsc /Zp4
+// ============================================================================
+// bin: pc
+// va: 0x005D97E0
+// what: Script command ContextualActionDialog_InputPressed: with the dialog (0x48CF48) set, calls its 0x1AC940 with argument 1 as a number and 1.
+// unit: script command (examiner WO19 list K)
+// how: the verified source of its Xbox twin (0x001BF420) with the addresses renamed to the PC ones; the C runtime calls go through the PC import table (__declspec(dllimport))
+// tool: Claude Fable 5.2 (from the bytes)
+
+extern "C" int (__cdecl* DAT_0072F1F0)(const char* text);   // atoi
+class Class_001AC940
+{
+public:
+    void sub_005D9010(int input, int pressed);
+};
+extern "C" Class_001AC940* DAT_00829E90;
+
+namespace Script {
+
+void __cdecl ContextualActionDialog_InputPressed(void* object, int argc, const char** argv)
+{
+    Class_001AC940* dialog = DAT_00829E90;
+    if (dialog) {
+        dialog->sub_005D9010(DAT_0072F1F0(argv[1]), 1);
+    }
 }
 
 }
@@ -252298,6 +254017,34 @@ void __cdecl TODObject_EnableTODUpdate(Class_005EC890* object, int argc, const c
 }
 
 // ============================================================================
+// [VERIFIED] sub_005EC240 = Script::TODObject_SetTime (0x005EC240, 62 B)
+// By: RRutherrfordd (Founder) | Flags: /O2 /Ot /Oy /G6 /Gd /GR /EHsc /Zp4
+// ============================================================================
+// bin: pc
+// va: 0x005EC240
+// what: Script command TODObject_SetTime: with an object, hands its three arguments as numbers to its 0x1D3900.
+// how: the verified source of its Xbox twin (0x001D3410) with the addresses renamed to the PC ones; the C runtime calls go through the PC import table (__declspec(dllimport))
+// tool: Claude Fable 5.2 (from the bytes)
+
+extern "C" __declspec(dllimport) int __cdecl atoi(const char* text);   // atoi
+class Class_001D3900
+{
+public:
+    void sub_005EC8D0(int a1, int a2, int a3);
+};
+
+namespace Script {
+
+void __cdecl TODObject_SetTime(Class_001D3900* object, int argc, const char** argv)
+{
+    if (object) {
+        object->sub_005EC8D0(atoi(argv[2]), atoi(argv[3]), atoi(argv[4]));
+    }
+}
+
+}
+
+// ============================================================================
 // [VERIFIED] sub_005EC290 = Script::TODObject_IsUpdating (0x005EC290, 16 B)
 // By: RRutherrfordd (Founder) | Flags: /O2 /Ot /Oy /G6 /Gd /GR /EHsc /Zp4
 // What it does: Script command TODObject::IsUpdating: asks the object it is given (0x1D3940); false when there is none.
@@ -254192,6 +255939,41 @@ Class_005EFAD0* Class_005EFAD0::sub_005EFAD0(int a1, int a2)
     m_Field00 = (int)DAT_0075AE3C;
     m_Field2C = (int)DAT_0073B1A8;
     return this;
+}
+
+// ============================================================================
+// [VERIFIED] sub_005EFB20 = Script::SoundSetTimeOfDayParams (0x005EFB20, 74 B)
+// By: RRutherrfordd (Founder) | Flags: /O2 /Ot /Oy /G6 /Gd /GR /EHsc /Zp4
+// ============================================================================
+// bin: pc
+// va: 0x005EFB20
+// what: Script command SoundSetTimeOfDayParams: converts arguments 1 to 4 to numbers into a four-word block and hands its address to 0x1D5B40.
+// how: the verified source of its Xbox twin (0x001D6C70) with the addresses renamed to the PC ones; the C runtime calls go through the PC import table (__declspec(dllimport))
+// tool: Claude Fable 5.2 (from the bytes)
+
+extern "C" __declspec(dllimport) int __cdecl atoi(const char* text);   // atoi
+struct Class_001D5B40_Params
+{
+    int m_Field00;
+    int m_Field04;
+    int m_Field08;
+    int m_Field0C;
+};
+
+extern "C" void __cdecl sub_005EE9A0(Class_001D5B40_Params* params);
+
+namespace Script {
+
+void __cdecl SoundSetTimeOfDayParams(void* object, int argc, const char** argv)
+{
+    Class_001D5B40_Params params;
+    params.m_Field00 = atoi(argv[1]);
+    params.m_Field04 = atoi(argv[2]);
+    params.m_Field08 = atoi(argv[3]);
+    params.m_Field0C = atoi(argv[4]);
+    sub_005EE9A0(&params);
+}
+
 }
 
 // ============================================================================
@@ -351864,6 +353646,259 @@ int __cdecl sub_006E4CC0(void)
 }
 
 // ============================================================================
+// [VERIFIED] sub_006E5250 (0x006E5250, 248 B)
+// By: RRutherrfordd (Founder) | Flags: /O2 /Ot /Oy /G6 /Gd /GR /EHsc /Zp4
+// ============================================================================
+// bin: pc
+// va: 0x006E5250
+// what: Constructs a file object for a saved game on a drive and queues the request that opens it.
+// how: the verified source of its Xbox twin (0x002AB470) with the addresses renamed to the PC ones; the C runtime calls go through the PC import table (__declspec(dllimport)); the block size it sets is 0x200 on the PC (0x800 on the Xbox)
+// tool: Claude (from SPEC-019)
+
+extern "C" char DAT_00772044[];     // core::IMutable's table
+extern "C" char DAT_00772058[];     // core::File's table for the part at +4
+extern "C" char DAT_00772064[];     // core::File's main table
+
+void* __cdecl sub_006E3670(unsigned int size);      // the request classes' allocator
+void __cdecl sub_006DEC00();
+int __cdecl sub_006DF650(char* to, const char* from, int size);     // copies a string; negative if it did not fit
+extern "C" __declspec(dllimport) char* __cdecl strncpy(char* to, const char* from, unsigned int size);
+
+// The object at +0x12C of a file (0x34 bytes); its own functions know what is inside.
+struct FilePart12C
+{
+    void sub_006E7040();    // its constructor
+    char m_pad00[0x34];
+};
+
+namespace core
+{
+    class Request;
+    class File;
+
+    // The real drive (SPEC-017): only what a file uses of it.
+    class Drive
+    {
+    public:
+        virtual void AddRef();
+        virtual void vfunc_01();
+        virtual void vfunc_02();
+        virtual void vfunc_03();
+        virtual void vfunc_04();
+        virtual void vfunc_05();
+        virtual void vfunc_06();
+        virtual void vfunc_07();
+        virtual unsigned int GetCapabilities();
+        void sub_006E6370(Request* request, int priority, bool atHead);     // queue a request on the drive's thread
+    };
+
+    class SaveGameOpenRequest
+    {
+    public:
+        SaveGameOpenRequest* sub_006E4760(File* file, int a4, bool a3, int a5, int a6);     // the constructor
+        char m_Data[0x1C];
+    };
+
+    // The lock part of a file (core::IMutable) as its own constructor sees it.
+    struct MutablePart
+    {
+        void* m_Table;      // +0x0
+    };
+
+    // An open file on a drive (0x168 bytes), with its tables written as members: this is its constructor.
+    class File
+    {
+    public:
+        File* sub_006E5250(Drive* drive, const char* name, bool a3, int a4, int a5, int a6, int priority);
+
+        void* m_Table00;        // +0x00
+        void* m_Table04;        // +0x04
+        int m_RefCount;         // +0x08
+        Drive* m_Drive;         // +0x0C
+        int m_Priority;         // +0x10
+        int m_LastError;        // +0x14
+        int m_Outstanding;      // +0x18
+        bool m_Open;            // +0x1C
+        bool m_Field1D;         // +0x1D
+        char m_Name[0x101];     // +0x1E
+        int m_Field120;         // +0x120
+        int m_Field124;         // +0x124
+        int m_Field128;         // +0x128
+        FilePart12C m_Field12C; // +0x12C
+        bool m_Field160;        // +0x160
+        int m_Field164;         // +0x164
+    };
+}
+
+// core::IMutable's constructor. Returning the part keeps its store: written without, the compiler sees that
+// the file's own table overwrites it and drops it.
+inline core::MutablePart* ConstructMutable(core::MutablePart* part)
+{
+    part->m_Table = DAT_00772044;
+    return part;
+}
+
+core::File* core::File::sub_006E5250(Drive* drive, const char* name, bool a3, int a4, int a5, int a6, int priority)
+{
+    ConstructMutable((MutablePart*)&m_Table04);
+    m_Table00 = DAT_00772064;
+    m_Table04 = DAT_00772058;
+    m_RefCount = 1;
+    m_Drive = drive;
+    m_Priority = priority;
+    m_LastError = 0;
+    m_Outstanding = 0;
+    m_Open = false;
+    m_Field1D = a3;
+    m_Field120 = 0;
+    m_Field124 = 0;
+    m_Field128 = 0;
+    m_Field12C.sub_006E7040();
+    m_Field160 = true;
+    m_Field164 = 0x200;
+    sub_006DEC00();
+    m_Drive->AddRef();
+    if (sub_006DF650(m_Name, name, 0x100) < 0)
+    {
+        strncpy(m_Name, name, 0x100);
+        m_Name[0x100] = 0;
+    }
+    m_Drive->GetCapabilities();
+    SaveGameOpenRequest* memory = (SaveGameOpenRequest*)sub_006E3670(sizeof(SaveGameOpenRequest));
+    SaveGameOpenRequest* request = memory ? memory->sub_006E4760(this, a4, a3, a5, a6) : 0;
+    m_Drive->sub_006E6370((Request*)request, m_Priority, false);
+    return this;
+}
+
+// ============================================================================
+// [VERIFIED] sub_006E5350 (0x006E5350, 243 B)
+// By: RRutherrfordd (Founder) | Flags: /O2 /Ot /Oy /G6 /Gd /GR /EHsc /Zp4
+// ============================================================================
+// bin: pc
+// va: 0x006E5350
+// what: Constructs a file object on a drive and, if the last argument says so, queues the request that opens it.
+// how: the verified source of its Xbox twin (0x002AB570) with the addresses renamed to the PC ones; the C runtime calls go through the PC import table (__declspec(dllimport)); the block size it sets is 0x200 on the PC (0x800 on the Xbox)
+// tool: Claude (from SPEC-019)
+
+extern "C" char DAT_00772044[];     // core::IMutable's table
+extern "C" char DAT_00772058[];     // core::File's table for the part at +4
+extern "C" char DAT_00772064[];     // core::File's main table
+
+void* __cdecl sub_006E3670(unsigned int size);      // the request classes' allocator
+void __cdecl sub_006DEC00();
+int __cdecl sub_006DF650(char* to, const char* from, int size);     // copies a string; negative if it did not fit
+extern "C" __declspec(dllimport) char* __cdecl strncpy(char* to, const char* from, unsigned int size);
+
+// The object at +0x12C of a file (0x34 bytes); its own functions know what is inside.
+struct FilePart12C
+{
+    void sub_006E7040();    // its constructor
+    char m_pad00[0x34];
+};
+
+namespace core
+{
+    class Request;
+    class File;
+
+    // The real drive (SPEC-017): only what a file uses of it.
+    class Drive
+    {
+    public:
+        virtual void AddRef();
+        virtual void vfunc_01();
+        virtual void vfunc_02();
+        virtual void vfunc_03();
+        virtual void vfunc_04();
+        virtual void vfunc_05();
+        virtual void vfunc_06();
+        virtual void vfunc_07();
+        virtual unsigned int GetCapabilities();
+        void sub_006E6370(Request* request, int priority, bool atHead);     // queue a request on the drive's thread
+    };
+
+    class FileOpenRequest
+    {
+    public:
+        FileOpenRequest* sub_006E4670(File* file, int a4, bool a3);     // the constructor
+        char m_Data[0x14];
+    };
+
+    // The lock part of a file (core::IMutable) as its own constructor sees it.
+    struct MutablePart
+    {
+        void* m_Table;      // +0x0
+    };
+
+    // An open file on a drive (0x168 bytes), with its tables written as members: this is its constructor.
+    class File
+    {
+    public:
+        File* sub_006E5350(Drive* drive, const char* name, bool a3, int a4, int priority, int a6, int a7, int a8, bool queue);
+
+        void* m_Table00;        // +0x00
+        void* m_Table04;        // +0x04
+        int m_RefCount;         // +0x08
+        Drive* m_Drive;         // +0x0C
+        int m_Priority;         // +0x10
+        int m_LastError;        // +0x14
+        int m_Outstanding;      // +0x18
+        bool m_Open;            // +0x1C
+        bool m_Field1D;         // +0x1D
+        char m_Name[0x101];     // +0x1E
+        int m_Field120;         // +0x120
+        int m_Field124;         // +0x124
+        int m_Field128;         // +0x128
+        FilePart12C m_Field12C; // +0x12C
+        bool m_Field160;        // +0x160
+        int m_Field164;         // +0x164
+    };
+}
+
+// core::IMutable's constructor. Returning the part keeps its store: written without, the compiler sees that
+// the file's own table overwrites it and drops it.
+inline core::MutablePart* ConstructMutable(core::MutablePart* part)
+{
+    part->m_Table = DAT_00772044;
+    return part;
+}
+
+core::File* core::File::sub_006E5350(Drive* drive, const char* name, bool a3, int a4, int priority, int a6, int a7, int a8, bool queue)
+{
+    ConstructMutable((MutablePart*)&m_Table04);
+    m_Table00 = DAT_00772064;
+    m_Table04 = DAT_00772058;
+    m_RefCount = 1;
+    m_Drive = drive;
+    m_Priority = priority;
+    m_LastError = 0;
+    m_Outstanding = 0;
+    m_Open = false;
+    m_Field1D = a3;
+    m_Field120 = 0;
+    m_Field124 = 0;
+    m_Field128 = 0;
+    m_Field12C.sub_006E7040();
+    m_Field160 = false;
+    m_Field164 = 0x200;
+    sub_006DEC00();
+    m_Drive->AddRef();
+    if (sub_006DF650(m_Name, name, 0x100) < 0)
+    {
+        strncpy(m_Name, name, 0x100);
+        m_Name[0x100] = 0;
+    }
+    m_Drive->GetCapabilities();
+    if (queue)
+    {
+        FileOpenRequest* memory = (FileOpenRequest*)sub_006E3670(sizeof(FileOpenRequest));
+        FileOpenRequest* request = memory ? memory->sub_006E4670(this, a4, a3) : 0;
+        m_Drive->sub_006E6370((Request*)request, m_Priority, false);
+    }
+    return this;
+}
+
+// ============================================================================
 // [VERIFIED] sub_006E5450 (0x006E5450, 47 B)
 // By: RRutherrfordd (Founder) | Flags: /O2 /Ot /Oy /G6 /Gd /GR /EHsc /Zp4 | 1 external relocation(s) unchecked
 // What it does: Sets up the memory pool at 0x4BDDA0 (0x24 bytes each, named "InstanceDrive") and the lock around it.
@@ -353650,6 +355685,126 @@ public:
 void* Class_006E6420::sub_006E6420()
 {
     return &m_Field14;
+}
+
+// ============================================================================
+// [VERIFIED] sub_006E64B0 = core::Drive::Drive (0x006E64B0, 127 B)
+// By: RRutherrfordd (Founder) | Flags: /O2 /Ot /Oy /G6 /Gd /GR /EHsc /Zp4
+// ============================================================================
+// bin: pc
+// va: 0x006E64B0
+// what: core::Drive's constructor: an empty list of libraries, no error handler, no pending requests, and 3 as its last error.
+// how: the verified source of its Xbox twin (0x002AC7E0) with the addresses renamed to the PC ones; the C runtime calls go through the PC import table (__declspec(dllimport)); the library list is 0x3C bytes on the PC (0x40 on the Xbox)
+// tool: Claude (from SPEC-017 section 4.11)
+
+extern "C" char DAT_0073523C[];     // core::IRefCount's table
+extern "C" char DAT_0039F08C[];     // core::BaseObject's table
+extern "C" char DAT_0073607C[];     // core::Object's table
+extern "C" char DAT_007721D8[];     // core::SafeRefCount's table
+extern "C" char DAT_007721E8[];     // core::Drive's table for the part at +0xC
+extern "C" char DAT_007721F8[];     // core::Drive's table for the part at +0x4
+extern "C" char DAT_00772204[];     // core::Drive's main table
+extern "C" void* DAT_007F5A70;      // the allocator in use
+
+// The three base parts, whose constructors and destructors the compiler expands (SPEC-017 section 1).
+struct RefCountPart
+{
+    void* m_Table;      // +0x0
+};
+
+struct ObjectPart
+{
+    void* m_Table;      // +0x0
+    void* m_Allocator;  // +0x4
+};
+
+struct SafeRefCountPart
+{
+    void* m_Table;      // +0x0
+    int m_RefCount;     // +0x4
+};
+
+// The list of file libraries a drive keeps (0x40 bytes); its functions know what is inside.
+struct LibraryList
+{
+    void sub_006E6E20();    // its constructor
+    void sub_002ACC30();    // its destructor
+    char m_pad00[0x3C];
+};
+
+namespace core
+{
+    class Drive
+    {
+    public:
+        Drive* sub_006E64B0();
+
+        void* m_Table00;            // +0x00
+        void* m_Table04;            // +0x04
+        void* m_Allocator;          // +0x08
+        void* m_Table0C;            // +0x0C
+        int m_RefCount;             // +0x10
+        LibraryList m_Libraries;    // +0x14
+        void* m_Head;               // +0x54
+        void* m_Tail;               // +0x58
+        int m_ErrorBehaviour;       // +0x5C
+        void* m_ErrorSemaphore;     // +0x60
+        void* m_HandlerThread;      // +0x64
+        void* m_Handler;            // +0x68
+        void* m_UserData;           // +0x6C
+        bool m_InError;             // +0x70
+        void* m_Failed;             // +0x74
+        bool m_ReportClear;         // +0x78
+        bool m_InHandler;           // +0x79
+        char m_Media[0x54];         // +0x7C
+        int m_LastError;            // +0xD0
+        void* m_Thread;             // +0xD4
+    };
+}
+
+void __cdecl sub_006DEC00();
+
+inline void ConstructRefCount(RefCountPart* part)
+{
+    part->m_Table = DAT_0073523C;
+}
+
+inline void ConstructObject(ObjectPart* part)
+{
+    part->m_Table = DAT_0073607C;
+    part->m_Allocator = DAT_007F5A70;
+}
+
+inline void ConstructSafeRefCount(SafeRefCountPart* part)
+{
+    part->m_Table = DAT_007721D8;
+    part->m_RefCount = 1;
+}
+
+core::Drive* core::Drive::sub_006E64B0()
+{
+    ConstructRefCount((RefCountPart*)&m_Table00);
+    ConstructObject((ObjectPart*)&m_Table04);
+    ConstructSafeRefCount((SafeRefCountPart*)&m_Table0C);
+    m_Table00 = DAT_00772204;
+    m_Table04 = DAT_007721F8;
+    m_Table0C = DAT_007721E8;
+    m_Libraries.sub_006E6E20();
+    m_Head = 0;
+    m_Tail = 0;
+    m_ErrorBehaviour = 0;
+    m_ErrorSemaphore = 0;
+    m_HandlerThread = 0;
+    m_Handler = 0;
+    m_UserData = 0;
+    m_InError = false;
+    m_Failed = 0;
+    m_ReportClear = true;
+    m_InHandler = false;
+    m_LastError = 3;
+    m_Thread = 0;
+    sub_006DEC00();
+    return this;
 }
 
 // ============================================================================

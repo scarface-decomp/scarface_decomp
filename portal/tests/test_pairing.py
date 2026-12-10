@@ -28,6 +28,32 @@ def test_shape_text_calls_order_and_loose():
     assert len(set(y for y, _h in got.values())) == len(got)                       # nothing paired twice
 
 
+def test_the_same_name_in_both_builds_tells_copies_apart():
+    """Two functions with one shape pair with nothing by shape; their names in reports/names.json say which
+    is which. A name is taken with an agreeing shape, or when both builds read it from the game's own tables;
+    a destructor's name needs the shape, a name on two functions is no name, and a function that was paired
+    by its shape stays where it is."""
+    a = {1: F(1, 40, "s", "l"), 2: F(2, 40, "s", "l"), 3: F(3, 30, "u", "lu"), 4: F(4, 30, "v", "lv"),
+         5: F(5, 30, "w", "lw"), 6: F(6, 30, "only", "lo")}
+    b = {11: F(11, 40, "s", "l"), 12: F(12, 40, "s", "l"), 13: F(13, 33, "u2", "lu2"), 14: F(14, 33, "v2", "lv2"),
+         15: F(15, 33, "w2", "lw2"), 16: F(16, 30, "only", "lo")}
+    table, shape_names = "the game's own script command table (x)", "the matched code's own shape (y)"
+    names = {"xb:0x00000001": {"name": "Rep<A>::Init", "by": shape_names}, "pc:0x0000000C": {"name": "Rep<A>::Init", "by": shape_names},
+             "xb:0x00000002": {"name": "Rep<B>::Init", "by": shape_names}, "pc:0x0000000B": {"name": "Rep<B>::Init", "by": shape_names},
+             "xb:0x00000003": {"name": "Thing::Go", "by": table}, "pc:0x0000000D": {"name": "Thing::Go", "by": table},
+             "xb:0x00000004": {"name": "Thing::~Thing", "by": table}, "pc:0x0000000E": {"name": "Thing::~Thing", "by": table},
+             "xb:0x00000005": {"name": "Thing::Stop", "by": shape_names}, "pc:0x0000000F": {"name": "Thing::Stop", "by": table},
+             "xb:0x00000006": {"name": "Thing::Other", "by": table}, "pc:0x0000000D ": {"name": "x"},
+             "proto:0x00000001": {"name": "Thing::Go", "by": table}}
+    by_name = P.named("xb", "pc", a, b, names)
+    assert by_name == [(1, 12), (2, 11), (3, 13)]          # the shapes agree; both from the game's tables
+    got = P.pair(a, b, by_name)
+    assert got[1] == (12, "name") and got[2] == (11, "name") and got[3] == (13, "name")
+    assert got[6] == (16, "shape") and 4 not in got and 5 not in got
+    twice = dict(names, **{"pc:0x00000010": {"name": "Thing::Go", "by": table}})
+    assert (3, 13) not in P.named("xb", "pc", a, b, twice)
+
+
 def test_a_shape_found_twice_pairs_nothing_by_shape():
     a = {1: F(1, 40, "s", "l"), 2: F(2, 40, "s", "l")}
     b = {11: F(11, 40, "s", "l")}
