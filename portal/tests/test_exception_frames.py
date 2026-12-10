@@ -221,3 +221,36 @@ def test_a_class_named_for_its_operator_delete():
     class Sym:
         name, section, value = "??3Class_006E9810@@SAXPAX@Z", 0, 0
     assert MV._tied(None, Sym, None, 0x006E9810, {}, {})[0] == "ok"
+
+
+def test_function_local_statics_are_tied_by_agreement():
+    """A static local and its guard have no name the linker could be given: every reference must reach one
+    address, that address must be data, and two statics may not share one."""
+    class Sec:
+        def __init__(self, code):
+            self.chars = MV.IMAGE_SCN_CNT_CODE if code else 0
+            self.is_code = code
+
+    class Coff:
+        sections = [Sec(True), Sec(False)]
+
+    class Sym:
+        def __init__(self, name, section=2):
+            self.name, self.section, self.value = name, section, 0
+
+    class Image:
+        def section_of(self, va):
+            return Sec(va < 0x00700000)
+
+    fn = "?Lookup@@YAHXZ"
+    cache, guard = Sym("?cache@?1??Lookup@@YAHXZ@4HA"), Sym("?$S1@?1??Lookup@@YAHXZ@4IA")
+    assert MV.static_local_of(fn, cache, Coff) and MV.static_local_of(fn, guard, Coff)
+    assert not MV.static_local_of("?Other@@YAHXZ", cache, Coff)          # another function's static
+    assert not MV.static_local_of(fn, Sym("?table@@3HA"), Coff)          # a global
+    assert not MV.static_local_of(fn, Sym(cache.name, 1), Coff)          # code, not data
+    seen = {}
+    assert MV.tie_static(seen, cache, Image(), 0x0081C6E4)[0] == "ok"
+    assert MV.tie_static(seen, cache, Image(), 0x0081C6E4)[0] == "ok"
+    assert MV.tie_static(seen, cache, Image(), 0x0081C6E0)[0] == "bad"   # one static, two addresses
+    assert MV.tie_static(seen, guard, Image(), 0x0081C6E4)[0] == "bad"   # two statics, one address
+    assert MV.tie_static({}, guard, Image(), 0x00401000)[0] == "bad"     # in code

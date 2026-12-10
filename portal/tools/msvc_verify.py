@@ -907,7 +907,8 @@ def _data_there(coff: "CoffObject", sym, image, va: int) -> bool:
 
 
 def same_checked_code_there(coff: "CoffObject", sym, image, va: int, known_symbols: Dict[str, int],
-                            known_names: Dict[str, int], depth: int = 0) -> bool:
+                            known_names: Dict[str, int], depth: int = 0, statics: Optional[Dict[str, int]] = None,
+                            fn_name: str = "") -> bool:
     """True when sym is a small function this object file defines in a section of its own (a destructor the
     compiler wrote for a class that adds nothing to its base's, or the out-of-line copy of an inline one),
     the original holds the same bytes at va, and everything the function refers to is tied to the same place
@@ -935,7 +936,12 @@ def same_checked_code_there(coff: "CoffObject", sym, image, va: int, known_symbo
             target = (va + o + 4 + struct.unpack_from("<i", there, o)[0] - addend) & 0xFFFFFFFF
         else:
             target = (struct.unpack_from("<I", there, o)[0] - addend) & 0xFFFFFFFF
-        if other.section > 0 and not (coff.sections[other.section - 1].chars & IMAGE_SCN_CNT_CODE):
+        if statics is not None and static_local_of(fn_name, other, coff):
+            # the thunk that destroys a function-local static (`mov ecx, offset x; jmp destructor`, handed to
+            # atexit): the static is tied by agreement with the function's own uses of it
+            if tie_static(statics, other, image, target)[0] != "ok":
+                return False
+        elif other.section > 0 and not (coff.sections[other.section - 1].chars & IMAGE_SCN_CNT_CODE):
             if not _data_there(coff, other, image, target):
                 return False
         elif _tied(coff, other, image, target, known_symbols, known_names, depth + 1)[0] != "ok":
@@ -949,8 +955,36 @@ def same_checked_code_there(coff: "CoffObject", sym, image, va: int, known_symbo
 GLOBAL_OPERATORS = {"??2@YAPAXI@Z": "OperatorNew", "??3@YAXPAX@Z": "OperatorDelete"}
 
 
+def static_local_of(fn_name: str, sym, coff: "CoffObject") -> bool:
+    """Whether sym is a function-local static of the function compiled as fn_name, or the guard the compiler
+    keeps for such statics (`?cache@?1??Lookup@@YAHXZ@4HA`, `?$S1@?1??Lookup@@YAHXZ@4IA`): a data symbol this
+    object file defines whose name carries the function's own compiled name."""
+    if sym is None or sym.section < 1 or not fn_name.startswith("?") or not sym.name.startswith("?"):
+        return False
+    if coff.sections[sym.section - 1].chars & IMAGE_SCN_CNT_CODE:
+        return False
+    return bool(re.match(r"\?[A-Za-z_$][\w$]*@\?[0-9A-P]+\?" + re.escape(fn_name) + "@", sym.name))
+
+
+def tie_static(statics: Dict[str, int], sym, image, va: int) -> Tuple[str, str]:
+    """A function-local static has no name the linker could be given: its place is where the original has
+    it. So it is tied by agreement: every reference to it, in the function and in its clean-up code, must
+    reach one address, that address must be data of the game, and no two statics may share one."""
+    prev = statics.setdefault(sym.name, va)
+    if prev != va:
+        return "bad", (f"the static '{sym.name}' is used for two different original addresses "
+                       f"(0x{prev:08X} and 0x{va:08X})")
+    if any(n != sym.name and a == va for n, a in statics.items()):
+        return "bad", f"two statics of the function land on one original address (0x{va:08X})"
+    sec = image.section_of(va) if image is not None else None
+    if sec is None or sec.is_code:
+        return ("unverified", "") if image is None else ("bad", f"the static '{sym.name}' would be at 0x{va:08X}, which is not data")
+    return "ok", ""
+
+
 def _tied(coff: "CoffObject", sym, image, va: int, known_symbols: Dict[str, int],
-          known_names: Dict[str, int], depth: int = 0) -> Tuple[str, str]:
+          known_names: Dict[str, int], depth: int = 0, statics: Optional[Dict[str, int]] = None,
+          fn_name: str = "") -> Tuple[str, str]:
     """("ok" | "bad" | "unverified", why) for a symbol the exception-frame data refers to, by the same rules
     as a call in the function itself, plus the type-information check for a destructor."""
     for want in (address_named(sym.name), known_symbols.get(sym.name), known_names.get(sym.name),
@@ -959,6 +993,8 @@ def _tied(coff: "CoffObject", sym, image, va: int, known_symbols: Dict[str, int]
         if want is not None:
             return ("ok", "") if want == va else ("bad", f"'{sym.name}' is at 0x{want:08X}, but the original's exception "
                                                          f"frame uses 0x{va:08X}")
+    if statics is not None and static_local_of(fn_name, sym, coff):
+        return tie_static(statics, sym, image, va)
     if same_code_there(coff, sym, image, va) or registry_vouches(sym.name, image, va, _defined_body(coff, sym)):
         return "ok", ""
     if rtti_vouches_destructor(sym.name, image, va) or destructor_named_for(sym.name) == va \
@@ -982,7 +1018,7 @@ def _symbol_end(coff: "CoffObject", secn: int, start: int) -> int:
 
 
 def eh_frame_check(coff: "CoffObject", hsym, image, h_va: int, known_symbols: Dict[str, int],
-                   known_names: Dict[str, int]) -> Tuple[str, str]:
+                   known_names: Dict[str, int], statics: Optional[Dict[str, int]] = None) -> Tuple[str, str]:
     """("ok" | "bad" | "unverified", why) for a function's exception handler stub `hsym`, which the original
     has at h_va: the stub, its FuncInfo, the unwind map and every unwind function are compared with what the
     original holds there, and every function they reach is tied to its address. Frames with try blocks are
@@ -1083,7 +1119,8 @@ def eh_frame_check(coff: "CoffObject", hsym, image, h_va: int, known_symbols: Di
                 target = (act_va + rel + 4 + struct.unpack_from("<i", orig, rel)[0] - addend) & 0xFFFFFFFF
             else:
                 target = (struct.unpack_from("<I", orig, rel)[0] - addend) & 0xFFFFFFFF
-            verdict, why = _tied(coff, callee, image, target, known_symbols, known_names)
+            verdict, why = _tied(coff, callee, image, target, known_symbols, known_names, statics=statics,
+                                 fn_name=hsym.name[len("__ehhandler$"):])
             if verdict == "bad":
                 return verdict, why
             if verdict != "ok":
@@ -1121,6 +1158,7 @@ def compare_function(target: bytes, fn: ObjFunction, coff: CoffObject, fn_va: Op
     mismatch: List[str] = []
     checked = unverified = 0
     ext_seen: Dict[str, int] = {}
+    statics: Dict[str, int] = {}          # function-local statics and guards -> the one address each is used for
 
     reloc_slots = {}
     linked_to: Dict[int, tuple] = {}
@@ -1164,7 +1202,7 @@ def compare_function(target: bytes, fn: ObjFunction, coff: CoffObject, fn_va: Op
                 else:
                     verdict, why = "bad", f"+0x{off:X}: fs:[0x{expected:X}] here, fs:[0x{orig_field:X}] in the original"
             elif sym.name.startswith("__ehhandler$") and sym.section > 0 and typ == REL_DIR32 and addend == 0:
-                verdict, why = eh_frame_check(coff, sym, image, orig_target, known_symbols, known_names)
+                verdict, why = eh_frame_check(coff, sym, image, orig_target, known_symbols, known_names, statics)
                 if why:
                     why = f"+0x{off:X}: {why}"
             elif sym.section == fn.section:                       # same function / same COMDAT
@@ -1184,7 +1222,12 @@ def compare_function(target: bytes, fn: ObjFunction, coff: CoffObject, fn_va: Op
                 # linker, so their bytes in the .obj are placeholders: leave them out.
                 masked = {o - sym.value + k for (o, _si, _t) in sec.relocs
                           if sym.value <= o < end for k in range(4)}
-                if image is None:
+                if static_local_of(fn.name, sym, coff) and not any(payload):
+                    # a function-local static without a start value, or the guard of one: tied by agreement
+                    verdict, why = tie_static(statics, sym, image, sym_va_in_orig)
+                    if why:
+                        why = f"+0x{off:X}: {why}"
+                elif image is None:
                     verdict = "unverified"
                 elif not payload:
                     verdict = "unverified"
@@ -1278,7 +1321,8 @@ def compare_function(target: bytes, fn: ObjFunction, coff: CoffObject, fn_va: Op
                     verdict = "ok"
                     notes.append(f"+0x{off:X}: '{sym.name}' is the function at 0x{sym_va_in_orig:08X} "
                                  f"{vtable_slot_vouches(coff, sym, fn, target, image, sym_va_in_orig)}")
-                elif same_checked_code_there(coff, sym, image, sym_va_in_orig, known_symbols, known_names):
+                elif same_checked_code_there(coff, sym, image, sym_va_in_orig, known_symbols, known_names,
+                                             statics=statics, fn_name=fn.name):
                     verdict = "ok"          # a small compiler-written function: same bytes there, every address in it tied
                 elif sym.section == 0 and rtti_vouches_destructor(sym.name, image, sym_va_in_orig):
                     verdict = "ok"

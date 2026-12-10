@@ -2011,9 +2011,9 @@
       "why": "The 2003 engine's own source of `void DecodeFrames(void *, void *, unsigned int, unsigned int)`, compiled unchanged with the project's compiler, gives exactly this function's 298 bytes (addresses aside), and no other PC function has those bytes. A free function: the 2003 name as it is. The argument types are that declaration's, not checked one by one here."
     },
     "pc:0x0070276E": {
-      "name": "ods::block_destroy",
-      "by": "hnr-src-2003: the 2003 Hit & Run reference pack (reader: Claude for RRutherrfordd), checked against the PC 1.00.2 code",
-      "why": "The 2003 engine's own source of `void ods::destroy_schema(void)`, compiled unchanged with the project's compiler, gives exactly the bytes of the PC function 0x0072B290; where that source refers to `void ods::block_destroy(ods::block *)`, the PC function refers to this address (at +0x10), and no other 2003 name meets here. The name is the 2003 one as it is."
+      "name": "atexit",
+      "by": "Read from the code (Claude Fable 5.2 for RRutherrfordd, 2026-12-09)",
+      "why": "It pushes its one argument, calls 0x00702748 (the run-time library's _onexit, which goes to the imported one when the library is the DLL) and turns the result into 0 or -1: the C run-time library's atexit, as on the Xbox (0x002FBBEF). Every function-local static with a destructor hands it the destructor's thunk (0x0052C1E0 and about 180 like it), and so do the start-up initializers (0x0072B290). It was listed as ods::block_destroy, from reading 0x0072B290 as the 2003 ods::destroy_schema; that function registers a destructor thunk here, which only atexit takes."
     },
     "pc:0x0070290D": {
       "name": "eh_vector_destructor_iterator",
@@ -2095,16 +2095,6 @@
       "name": "pure3d::d3dSimpleShader::SetMultiCBVBlendSetA",
       "by": "hnr-src-2003: the 2003 Hit & Run reference pack (reader: Claude for RRutherrfordd), checked against the PC 1.00.2 code",
       "why": "The 2003 engine's own source of ``, compiled unchanged with the project's compiler, gives exactly the bytes of the PC function 0x0072B7E0; where that source refers to `void d3dSimpleShader::SetMultiCBVBlendSetA(int)`, the PC function refers to this address (at +0x76), and no other 2003 name meets here. The class is the one the game's type information calls pure3d::d3dSimpleShader."
-    },
-    "pc:0x0072B290": {
-      "name": "ods::destroy_schema",
-      "by": "hnr-src-2003: the 2003 Hit & Run reference pack (reader: Claude for RRutherrfordd), checked against the PC 1.00.2 code",
-      "why": "The 2003 engine's own source of `void ods::destroy_schema(void)`, compiled unchanged with the project's compiler, gives exactly this function's 24 bytes (addresses aside), and no other PC function has those bytes. The name is the 2003 one as it is; the class has no type information in Scarface. The argument types are that declaration's, not checked one by one here."
-    },
-    "pc:0x0072EAD0": {
-      "name": "ods::g_memory",
-      "by": "hnr-src-2003: the 2003 Hit & Run reference pack (reader: Claude for RRutherrfordd), checked against the PC 1.00.2 code",
-      "why": "The 2003 engine's own source of `void ods::destroy_schema(void)`, compiled unchanged with the project's compiler, gives exactly the bytes of the PC function 0x0072B290; where that source refers to `ods::block ods::g_memory`, the PC function refers to this address (at +0xB), and no other 2003 name meets here. The name is the 2003 one as it is."
     },
     "proto:0x00011680": {
       "name": "Script::LOSSetBehaviourTypeGroup",

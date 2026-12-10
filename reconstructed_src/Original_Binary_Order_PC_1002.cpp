@@ -671651,7 +671651,7 @@ void Class_0072B280::sub_0072B280()
 }
 
 // ============================================================================
-// [VERIFIED] sub_0072B290 = ods::destroy_schema (0x0072B290, 24 B)
+// [VERIFIED] sub_0072B290 (0x0072B290, 24 B)
 // By: RRutherrfordd (Founder) | Flags: /O2 /Ot /Oy /G6 /Gd /GR /EHsc /Zp4
 // ============================================================================
 // Same machine code as sub_002DFA90 (Proto 0x002DFA90), which was matched first;
@@ -683839,7 +683839,7 @@ void __cdecl sub_0072EAC0(void)
 }
 
 // ============================================================================
-// [VERIFIED] sub_0072EAD0 = ods::g_memory (0x0072EAD0, 12 B)
+// [VERIFIED] sub_0072EAD0 (0x0072EAD0, 12 B)
 // By: RRutherrfordd (Founder) | Flags: /O2 /Ot /Oy /G6 /Gd /GR /EHsc /Zp4
 // ============================================================================
 // Same machine code as sub_00700F20 (PC 0x00700F20), which was matched first;

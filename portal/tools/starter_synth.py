@@ -3777,7 +3777,10 @@ def synthesize(symbol: str, va_label: str, target: bytes, disasm: Sequence[str],
     else:
         lf.has_value = False
         lf.thiscall = lf.is_method
-    return frame_pointer(target, string_calls(new_expressions(erase_loops(render(lf, symbol, va_label, len(target))))))
+    text = render(lf, symbol, va_label, len(target))
+    if any(o.get("kind") == "static" for o in (lf.eh or {}).get("objects") or []):
+        text = static_locals(text, lf.game)
+    return frame_pointer(target, string_calls(new_expressions(erase_loops(text))))
 
 
 _ERASE = re.compile(
@@ -3823,6 +3826,89 @@ def new_expressions(cpp: str) -> str:
         return (f"{m['i']}int {mem} = {m['alloc']};\n"
                 f"{m['i']}{y} = {mem} ? ((({m['T']}*){mem})->{m['ctor']}) : 0;\n")
     return _NEWCTOR.sub(fix, cpp)
+
+
+_STATIC = re.compile(
+    r"(?P<i>[ \t]*)if \(!\((?P<G>DAT_[0-9A-F]{8}) & (?P<bit>\d+)\)\) \{\n"
+    r"(?P=i)    \*\(int\*\)&(?P=G) \|= (?P=bit);\n"
+    r"(?P<body>(?:(?P=i)    [^\n{}]*;\n){1,2})"
+    r"(?P=i)\}\n")
+
+
+def static_locals(cpp: str, game: str = "") -> str:
+    """`if (!(guard & 1)) { guard |= 1; x = f(); }`, with an exception frame that clears the guard's bit again
+    when f throws, is a function-local static: `static int x = f();` (or `static T x(args);` for an object
+    whose constructor the block calls, with `atexit` for its destructor when it has one). The compiler keeps
+    the guard, sets its bits in the order the statics are declared, and writes the frame."""
+    renames: List[Tuple[str, str, str]] = []          # (DAT_ name, static's name, "" or the object's type)
+    classes: List[str] = []
+    guards: Set[str] = set()
+
+    def fix(m):
+        lines = [ln.strip() for ln in m["body"].splitlines()]
+        ind = m["i"]
+        a = re.fullmatch(r"(DAT_[0-9A-F]{8}) = ([^;]+);", lines[-1])
+        if a and len(lines) == 2:
+            b = re.fullmatch(r"(r_\w+|t\d+) = ([^;]+);", lines[0])
+            if not b or b.group(1) != a.group(2):
+                return m.group(0)
+            a = re.fullmatch(r"(DAT_[0-9A-F]{8}) = ([^;]+);", f"{a.group(1)} = {b.group(2)};")
+        if a:
+            name = "s_" + a.group(1)[4:]
+            t = re.search(r'^extern "C" ([\w ]+?) ' + a.group(1) + r";$", cpp, re.M)
+            if not t:
+                return m.group(0)
+            renames.append((a.group(1), name, ""))
+            guards.add(m["G"])
+            return f"{ind}static {t.group(1)} {name} = {a.group(2)};\n"
+        c = re.fullmatch(r"(DAT_[0-9A-F]{8})\.sub_([0-9A-F]{8})\(([^;]*)\);", lines[0])
+        if not c:
+            return m.group(0)
+        t = re.search(r'^extern "C" (\w+) ' + c.group(1) + r";$", cpp, re.M)
+        if not t:
+            return m.group(0)
+        args = [x for x in _split_args(c.group(3)) if x.strip()]
+        ctor = int(c.group(2), 16)
+        name = "s_" + c.group(1)[4:]
+        if len(lines) == 1:
+            cls = f"Class_{ctor:08X}"                 # no destructor: the class is named for its constructor
+            classes.append("\n".join([f"class {cls}", "{", "public:", f"    {cls}({', '.join('int' for _ in args)});",
+                                      "    char m_pad00[0x4];", "};"]))
+        else:
+            reg = re.fullmatch(r"(?:r_eax = )?(sub_[0-9A-F]{8})\(\(int\)(sub_[0-9A-F]{8})\);", lines[1])
+            code = game_bytes(game, int(reg.group(2)[4:], 16), 10) if reg else None
+            if not code or code[0] != 0xB9 or code[5] != 0xE9:
+                return m.group(0)                     # not `mov ecx, offset x; jmp destructor`
+            dtor = (int(reg.group(2)[4:], 16) + 10 + struct.unpack_from("<i", code, 6)[0]) & 0xFFFFFFFF
+            cls = f"Class_{dtor:08X}"                 # registered with atexit: named for its destructor
+            params = ", ".join(f"int a{k + 1}" for k in range(len(args)))
+            classes.append("\n".join([f"class {cls}", "{", "public:",
+                                      f"    {cls}({params}) {{ sub_{ctor:08X}({', '.join(f'a{k + 1}' for k in range(len(args)))}); }}",
+                                      f"    void sub_{ctor:08X}({', '.join('int' for _ in args)});",
+                                      f"    ~{cls}();", "    char m_pad00[0x4];", "};"]))
+        renames.append((c.group(1), name, t.group(1)))
+        guards.add(m["G"])
+        return f"{ind}static {cls} {name}({', '.join(args)});\n" if args else f"{ind}static {cls} {name};\n"
+
+    out = _STATIC.sub(fix, cpp)
+    if out == cpp:
+        return cpp
+    for dat, name, typ in renames:
+        out = re.sub(r'^extern "C" [\w ]+ ' + dat + r";\n", "", out, flags=re.M)
+        if typ:
+            out = re.sub(r"\b" + dat + r"\.", f"(({typ}*)&{name})->", out)
+            out = re.sub(r"&" + dat + r"\b", f"({typ}*)&{name}", out)
+        out = re.sub(r"\b" + dat + r"\b", name, out)
+    for g in guards:
+        if len(re.findall(r"\b" + g + r"\b", out)) == 1:
+            out = re.sub(r'^extern "C" [\w ]+ ' + g + r";\n", "", out, flags=re.M)
+    if classes:
+        heads = list(re.finditer(r"^[A-Za-z_][^\n;{}]*\)\n(?:    : [^\n]*\n)?\{\n", out, re.M))
+        if not heads:
+            return cpp
+        at = heads[-1].start()
+        out = out[:at] + "\n\n".join(dict.fromkeys(classes)) + "\n\n" + out[at:]
+    return out
 
 
 _STRLEN = re.compile(

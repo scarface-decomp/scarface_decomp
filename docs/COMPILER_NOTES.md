@@ -327,8 +327,10 @@ destructor does not (0x004A33A0).
 `check` picks the constructor or destructor of `Class_<va>` for the address when nothing is called `sub_<va>`,
 and the one function called `vfunc_NN` when the queue names the function by its slot and the class is written
 another way.
-What the starter does not write yet: function-local statics (`static T x(..);` behind a guard bit), objects
-whose constructor is inline (plain stores, then the state), arrays of objects, `try` blocks.
+| `mov eax,1; test [guard],al; jne L; or [guard],eax; state = 0; <x = f()>; state = -1; L:` and a frame that clears the guard's bit again (0x0041EB80, 0x00499320) | A **function-local static**: `static int s_0081C6E4 = sub_006DC230((int)DAT_0073AB30, 0);`. An object whose constructor the block calls is `static Class_<C> s_x(args);` (0x004A2C20), named for its destructor instead when the block also registers one with `atexit`. Several statics of one function share the guard, one bit each in the order they are declared. The checker ties a static and its guard **by agreement**: every reference, the clean-up code's too, must reach one address, which must be data. That replaces the older advice to write the guard test out by hand. |
+
+What the starter does not write yet: objects whose constructor is inline (plain stores, then the state),
+arrays of objects, `try` blocks.
 
 ## PC build: idioms from the Direct3D context class (rounds 1235, 1236)
 

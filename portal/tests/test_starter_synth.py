@@ -577,3 +577,21 @@ def test_a_destructor_hands_nothing_back(tmp_path, monkeypatch):
                                                     "calls": f"0x{OTHER + 0x60:08X}"}])
     assert "Class_00011000::~Class_00011000()" in cpp and "class Class_00011000 : public Class_00011160" in cpp, cpp
     assert "~Class_00011160();" in cpp and "sub_00011160" not in cpp and "DAT_00030000" not in cpp, cpp
+
+
+def test_a_guarded_block_with_a_frame_is_a_static_local():
+    """if (!(guard & 1)) { guard |= 1; x = f(); }: `static int x = f();`; the guard is the compiler's."""
+    import starter_synth as SS
+    cpp = ('extern "C" int DAT_0081C6E4;\nextern "C" int DAT_0081C6E8;\nint __cdecl sub_006DC230(int);\n\n'
+           "int __cdecl sub_00011000(void)\n{\n    if (!(DAT_0081C6E8 & 1)) {\n        *(int*)&DAT_0081C6E8 |= 1;\n"
+           "        DAT_0081C6E4 = sub_006DC230(0);\n    }\n    return DAT_0081C6E4;\n}\n")
+    out = SS.static_locals(cpp)
+    assert "    static int s_0081C6E4 = sub_006DC230(0);\n    return s_0081C6E4;\n" in out, out
+    assert "DAT_0081C6E8" not in out and "DAT_0081C6E4" not in out, out
+    obj = ('struct Object\n{\n    void sub_004A2B80();\n};\n\nextern "C" Object DAT_0081CD4C;\nextern "C" int DAT_0081CD5C;\n\n'
+           "Object* __cdecl sub_00011000(void)\n{\n    if (!(DAT_0081CD5C & 1)) {\n        *(int*)&DAT_0081CD5C |= 1;\n"
+           "        DAT_0081CD4C.sub_004A2B80();\n    }\n    return &DAT_0081CD4C;\n}\n")
+    out = SS.static_locals(obj)
+    assert "class Class_004A2B80\n{\npublic:\n    Class_004A2B80();" in out, out
+    assert "    static Class_004A2B80 s_0081CD4C;\n    return (Object*)&s_0081CD4C;\n" in out and "DAT_0081CD" not in out, out
+    assert SS.static_locals(cpp.replace("|= 1", "|= 2")) == cpp.replace("|= 1", "|= 2")     # not the tested bit: left alone
