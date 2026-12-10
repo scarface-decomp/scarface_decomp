@@ -1,9 +1,7 @@
 // ============================================================================
-// SCARFACE: THE WORLD IS YOURS — Retail PC Scarface.exe v1.00.2, om/MetaAttribScalar_bool_.cpp (3 verified)
+// SCARFACE: THE WORLD IS YOURS — Retail PC Scarface.exe v1.00.2, om/MetaAttribScalar_bool_.cpp (4 verified)
 // GENERATED from reports/verified_registry.json by portal/tools/registry_outputs.py. Do not edit.
-// PROGRESS: 3 of 4 functions matched (75.00%). NOT COMPLETE YET.
-// The 1 still to do are listed in their place in Original_Binary_Order_PC_1002.cpp as "// [TODO] address name (size)"
-// lines, so you can see what is missing and where; matched ones are the C++ itself.
+// PROGRESS: COMPLETE. All 4 functions are matched.
 // Every [VERIFIED] block compiled byte-for-byte with Microsoft (R) 32-bit C/C++ Optimizing Compiler Version 13.10.3052 for 80x86.
 // Blocks marked 'excerpt' are cut from the named source file and are built from that file;
 // every other block compiles on its own. The file as a whole is not one translation unit.
@@ -95,5 +93,53 @@ template <> void om::MetaAttribScalar<bool>::vfunc_03(int a1)
 
     t1 = m_Field14;
     *(bool*)(a1 + m_Field14) = m_Field1E;
+}
+
+// ============================================================================
+// [VERIFIED] om::MetaAttribScalar<bool>::vfunc_00 (0x004A81B0, 68 B)
+// By: RRutherrfordd (Founder) | Flags: /O2 /Ot /Oy /G6 /Gd /GR /EHsc /Zp4
+// ============================================================================
+// bin: pc
+// va: 0x004A81B0
+// what: The deleting destructor: runs the destructor (0x004A7960) and, when asked to (bit 0), frees the
+// what: 0x20-byte object the way the type's own operator delete does.
+// tool: Claude Fable 5.2
+
+// sub_004A81B0 (PC 0x004A81B0, 68 bytes)
+// The type information of what the object is, and type_info::name through the import table.
+class Class_007C6110
+{
+};
+
+extern "C" Class_007C6110 DAT_007C6110;
+extern "C" void (Class_007C6110::*DAT_0072F1B4)();
+
+// What the allocator is told about the block.
+struct Request
+{
+    int m_Size;    // +0x00
+    int m_Align;   // +0x04
+};
+
+extern "C" void __cdecl sub_006EE890(Request* request, void* object);
+
+class Class_004A81B0
+{
+public:
+    Class_004A81B0* sub_004A81B0(unsigned int a1);
+    void sub_004A7960();
+};
+
+Class_004A81B0* Class_004A81B0::sub_004A81B0(unsigned int a1)
+{
+    sub_004A7960();
+    if (a1 & 1) {
+        (DAT_007C6110.*DAT_0072F1B4)();
+        Request request;
+        request.m_Size = 0x20;
+        request.m_Align = 4;
+        sub_006EE890(&request, this);
+    }
+    return this;
 }
 
