@@ -11,6 +11,9 @@ often the very C++ of its twin in the others. This pairs them from the code alon
    exactly once in each build pairs those two functions.
 2. **Text.** The strings a function uses (the text itself, not where it sits). A set of strings found
    in one function only, in each build, pairs them, even when the code around them changed.
+2b. **Name.** The same name in reports/names.json in both builds, on one function only in each, when the
+   two also agree in shape or both names were read from the game's own tables (see `named`). This tells
+   apart functions that share a shape: every `ConcreteClassRep<T>::Init`, every one-line setter.
 3. **Calls.** For each pair, the functions they call, in order: where both call lists have the same
    length, the n-th callee on each side pairs with the other when their loose shapes (mnemonics only)
    agree. Repeated until nothing new pairs.
@@ -178,8 +181,46 @@ def _after(seq: List[int], v: int) -> int:
     return bisect.bisect_right(seq, v)
 
 
-def pair(a: Dict[int, Function], b: Dict[int, Function]) -> Dict[int, Tuple[int, str]]:
-    """{a's address: (b's address, how)}: shape, text, calls, order and loose shape, in that order of trust."""
+# names read from the game's own data, the same way in each build: they do not depend on the code's shape
+OWN_DATA = ("the game's own script command table", "the game's own typed script binding",
+            "the game's own text and class information")
+
+
+def named(first: str, second: str, a: Dict[int, Function], b: Dict[int, Function],
+          names: Optional[dict] = None) -> List[Tuple[int, int]]:
+    """[(a's address, b's address)] for functions that carry the same name in reports/names.json in both
+    builds, each name on one function only in each build. A name is evidence of its own: 60 copies of
+    `ConcreteClassRep<T>::Init` share one shape, and the name says which is which. It is taken when the two
+    functions also agree in shape (exact or loose), or when both names were read from the game's own tables
+    (script commands, typed bindings, class information), which does not depend on the code. A destructor's
+    name is taken only with the shape: one build may name the destructor and the other the deleting one."""
+    if names is None:
+        try:
+            names = json.loads((ROOT / "reports" / "names.json").read_text(encoding="utf-8")).get("names") or {}
+        except (OSError, ValueError):
+            names = {}
+    by: Dict[str, Dict[str, List[Tuple[int, str]]]] = {first: defaultdict(list), second: defaultdict(list)}
+    for key, e in names.items():
+        game, _, va = key.partition(":")
+        if game in by and isinstance(e, dict) and e.get("name"):
+            by[game][e["name"]].append((int(va, 16), e.get("by") or ""))
+    out = []
+    for name, xs in by[first].items():
+        ys = by[second].get(name) or []
+        if len(xs) != 1 or len(ys) != 1 or xs[0][0] not in a or ys[0][0] not in b:
+            continue
+        (x, x_by), (y, y_by) = xs[0], ys[0]
+        alike = a[x].loose == b[y].loose
+        own = x_by.startswith(OWN_DATA) and y_by.startswith(OWN_DATA) and "~" not in name
+        if alike or own:
+            out.append((x, y))
+    return sorted(out)
+
+
+def pair(a: Dict[int, Function], b: Dict[int, Function],
+         by_name: Sequence[Tuple[int, int]] = ()) -> Dict[int, Tuple[int, str]]:
+    """{a's address: (b's address, how)}: shape, text, name, calls, order and loose shape, in that order of
+    trust."""
     pairs: Dict[int, Tuple[int, str]] = {}
     taken: Set[int] = set()
 
@@ -199,6 +240,9 @@ def pair(a: Dict[int, Function], b: Dict[int, Function]) -> Dict[int, Tuple[int,
     for k, x in ta.items():
         if k in tb:
             add(x, tb[k], "text")
+    for x, y in by_name:
+        add(x, y, "name")
+
     def by_calls(todo):
         # the n-th callee of a pair is the n-th callee of its twin
         while todo:
@@ -250,7 +294,7 @@ def report(bin_dir: Path, first: str, second: str, lists: Optional[Path] = None)
     la, lb = listed(lists / LISTS[first]), listed(lists / LISTS[second])
     a_img, b_img = BinaryImage(bin_dir / FILES[first]), BinaryImage(bin_dir / FILES[second])
     a, b = functions(a_img, la), functions(b_img, lb)
-    got = pair(a, b)
+    got = pair(a, b, named(first, second, a, b))
     hows = Counter(how for _y, how in got.values())
     done = lambda lst, va: bool(lst.get(va, (0, False))[1])
     ports = [(x, y) for x, (y, _how) in got.items() if done(la, x) != done(lb, y)]
