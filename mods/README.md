@@ -1,7 +1,8 @@
 # Mods
 
-The project's job is the decompilation. Mod work is parked until much more of the PC game is rebuilt,
-and the project does not remake what existing mods already do.
+The project's job is the decompilation, and that comes first. Since 10 December 2026 the project may
+remake what an existing mod already does when it can do it better, with credit to that mod; until then
+the mods below are the ones to use.
 
 ## Use these for the common fixes
 
@@ -14,12 +15,13 @@ Others are listed on [the site's game page](https://github.com/scarface-decomp/s
 
 ## What is kept here
 
-A mod stays in this folder only when it does something no existing mod does and the decompilation is what
-makes it possible.
+A mod belongs in this folder when the decompilation is what makes it possible, and it either does
+something no existing mod does or does it better.
 
 | Folder | What it is | State |
 | :--- | :--- | :--- |
 | [draw_distance](draw_distance) | Draws objects beyond the game's own "Far" setting, and (second part) lets cars and pedestrians appear and stay farther out. | Parked. Not yet seen working in the game. |
+| [MOD_LEADS.md](MOD_LEADS.md) | What the PC game's own code and scripts offer a mod: the developers' debug menu, a PS2 look, field of view by camera mode, the three draw-distance tables, shadows, and the catalogue of every script field. | A list of leads (10 December 2026). Nothing built or run yet. |
 | [MORE_MAP_SPEC.md](MORE_MAP_SPEC.md) | What the game's code allows for keeping more of the map loaded, and what a mod would have to change. | A specification only. Parked until the world streamer is decompiled. |
 
 A test plug-in with field-of-view, fog and ambient-light switches was removed on 4 December 2026: the

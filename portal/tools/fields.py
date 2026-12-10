@@ -1,18 +1,21 @@
 #!/usr/bin/env python3
 """
-The script-visible fields of every class, read from the Xbox program's own start-up code (the examiner's ask 2).
+The script-visible fields of every class, read from the program's own start-up code (the examiner's ask 2).
+Works on the Xbox program and on the PC one (--bin pc), whose offsets are its own.
 
-Every console class lists its fields once, in its init function, with addField (default.xbe 0x00073780):
+Every console class lists its fields once, in its init function, with addField (default.xbe 0x00073780,
+Scarface.exe 0x00495A00):
 
     addField(name, type, ?, ?, offset, count, extra, setter, getter)        nine arguments, pushed right to left
 
-The type is an id that the program names when it registers its types (0x0006FEB0: id, name, size, getter, setter),
+The type is an id that the program names when it registers its types (0x0006FEB0, PC 0x00491EB0: id, name, size, getter, setter),
 so the type's own name comes from the program too ("TypeS16", "TypeBool" ...). A field kept by a setter (setter or
 getter not 0) has no offset of its own. A class's init function is what its ConcreteClassRep<Class> (from the
 program's class information) jumps to from its third slot; a field function reached from there, or from a function
 that one calls (a parent class's), belongs to the nearest class that reaches it.
 
-    python portal/tools/fields.py            writes reports/fields.json
+    python portal/tools/fields.py            writes reports/fields.json (Xbox)
+    python portal/tools/fields.py --bin pc   writes reports/fields_pc.json (PC 1.00.2)
 
 Output: {"what", "types": {id: name}, "classes": {Class: {"size", "init", "fields": [{name, stx, type, type_id,
 offset, count, extra, setter_va, getter_va, site_va}]}}, "unowned": [...]}. stx is the name as compiled scripts
@@ -40,8 +43,10 @@ import torque_names as TN  # noqa: E402
 ROOT = Path(__file__).resolve().parents[2]
 XBE = ROOT / "binaries" / "default.xbe"
 OUT = ROOT / "reports" / "fields.json"
-ADD_FIELD = {"xb": 0x00073780}
-REGISTER_TYPE = {"xb": 0x0006FEB0}
+PROGRAM = {"xb": XBE, "pc": ROOT / "binaries" / "Scarface.exe"}
+REPORT = {"xb": OUT, "pc": ROOT / "reports" / "fields_pc.json"}
+ADD_FIELD = {"xb": 0x00073780, "pc": 0x00495A00}
+REGISTER_TYPE = {"xb": 0x0006FEB0, "pc": 0x00491EB0}
 REP = re.compile(r"ConcreteClassRep<(.+)>$")
 DEPTH = 3
 
@@ -238,13 +243,16 @@ def harvest(img: BinaryImage, build: str = "xb") -> dict:
 
 def main(argv=None) -> int:
     ap = argparse.ArgumentParser(description=__doc__.split("\n\n")[0])
-    ap.add_argument("--xbe", default=str(XBE))
-    ap.add_argument("--out", default=str(OUT))
+    ap.add_argument("--bin", choices=sorted(PROGRAM), default="xb", help="which program to read (default xb)")
+    ap.add_argument("--xbe", default=None, help="the program file, when it is not in binaries/")
+    ap.add_argument("--out", default=None)
     a = ap.parse_args(argv)
+    a.xbe = a.xbe or str(PROGRAM[a.bin])
+    a.out = a.out or str(REPORT[a.bin])
     if not Path(a.xbe).exists():
         print(f"no {a.xbe}: you need your own copy of the game", file=sys.stderr)
         return 1
-    report = harvest(BinaryImage(a.xbe))
+    report = harvest(BinaryImage(a.xbe), a.bin)
     Path(a.out).write_text(json.dumps(report, indent=1) + "\n")
     n = sum(len(c["fields"]) for c in report["classes"].values())
     print(f"{len(report['classes'])} classes, {n} fields, {len(report['unowned'])} unowned, "

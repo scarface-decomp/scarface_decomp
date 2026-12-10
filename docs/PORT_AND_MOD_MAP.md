@@ -5,6 +5,9 @@ first: the parts of the PC game that talk to the machine (drawing, input, sound,
 parts a mod changes (what is drawn and how far, the HUD, cameras, scripts). This page says where those
 parts are in the PC program and how far each is matched, so the matching work can be aimed at them.
 
+What a mod can already reach without waiting for more matches (the script fields, the developers' debug
+menu, the draw-distance tables) is listed in [mods/MOD_LEADS.md](../mods/MOD_LEADS.md).
+
 Figures are PC 1.00.2 functions in the work queue, as of 2026-12-10 (registry at 47,597). "By size" is the
 share of the area's code bytes that is matched: the open functions are the big ones.
 

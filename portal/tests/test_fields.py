@@ -83,3 +83,38 @@ def test_environment_object(report):
     for name, block in (("FogEnabled", 0x04), ("FogStart", 0x18), ("CbvLitBlendValue", 0xEC),
                         ("LODRedScaler", 0x134), ("ColourFX_Saturation", 0x70)):
         assert e[name]["offset"] == 0x30 + block, name
+
+
+# ---------------------------------------------------------------------------------------------------- the PC program
+
+EXE = Path(__file__).resolve().parents[2] / "binaries" / "Scarface.exe"
+
+
+@pytest.fixture(scope="module")
+def pc_report():
+    if not EXE.exists():
+        pytest.skip("needs your own copy of the game (binaries/Scarface.exe)")
+    from sf_binaries import BinaryImage
+    return F.harvest(BinaryImage(str(EXE)), "pc")
+
+
+def test_the_pc_program_lists_the_same_fields(pc_report):
+    """Same classes, names and types as the Xbox program; only the offsets are the PC's own."""
+    assert pc_report["build"] == "pc" and pc_report["types"]["6"] == "TypeF32"
+    n = sum(len(c["fields"]) for c in pc_report["classes"].values()) + len(pc_report["unowned"])
+    assert n == 2389 and len(pc_report["classes"]) == 209
+
+
+def test_pc_offsets_agree_with_matched_code(pc_report):
+    """CameraObject::SetFOV (PC 0x005616E0, matched) stores the angle at +0x74: the camera's FOV field."""
+    cam = {f["name"]: f for f in pc_report["unowned"]}
+    assert (cam["FOV"]["offset"], cam["nearPlane"]["offset"], cam["farPlane"]["offset"]) == (0x74, 0x78, 0x7C)
+    c = fields(pc_report, "GenericCharacterCamera")
+    assert c["ExteriorDefaultFOV"]["type"] == "TypeF32" and c["ExteriorDefaultFOV"]["offset"] == 0x164
+    e = fields(pc_report, "EnvironmentObject")
+    assert e["Bloom_Enable"]["offset"] == 0x115 and e["FogClamp"]["offset"] == 0x50
+
+
+def test_main_picks_the_program_and_the_report():
+    assert F.REPORT["pc"].name == "fields_pc.json" and F.REPORT["xb"].name == "fields.json"
+    assert F.ADD_FIELD["pc"] == 0x00495A00 and F.REGISTER_TYPE["pc"] == 0x00491EB0
