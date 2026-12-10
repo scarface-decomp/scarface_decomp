@@ -169,7 +169,8 @@ offset. That is the base for a console or a trainer-style menu.
   `VehicleControllerTemplate`). The six numbers sit at `0x00806BF0`, the clock at `0x00806C14`, and
   `0x0042D620` (matched) hands motor "0" and motor "1" of the first joystick their strength every frame,
   or zero while `$g_DisableVibration` is set. The motors are DirectInput force-feedback effects
-  (`core::ControllerOutputPointDirectInput`: one constant-force effect per force-feedback axis). An Xbox
+  (`core::ControllerOutputPointDirectInput`: one constant-force effect per force-feedback axis; its
+  constructor `0x006DCE40`, matched, fills the effect in: gain 10000, no time limit, no trigger button). An Xbox
   pad offers none through DirectInput, so `0x0042F2F0` (matched) finds no motor and nothing rumbles.
 * **Action maps are a stack** (top at `0x00806BE8`); `0x0042DC60` (matched) runs them top first every
   frame. A control's analog value is a 16-bit number in thousandths at +0x28, with -2000 meaning "no
@@ -195,7 +196,9 @@ devices being taken for the pad. Use it for those.
 4. **Driving on the triggers.** A script change (`R2` forward, `L2` reverse, and new homes for what they
    did) on top of 3; the game's own console layouts also drive on a face button.
 5. **Plugging a pad in while the game runs.** Needs the device search run again and the controller
-   manager told; the constructor and destructor of the DirectInput controller are not matched yet.
+   manager told. What DirectInput calls for each device found (`0x006DE310`) and the system's
+   destructor (`0x006DE6C0`) are matched; the system's constructor (`0x006DE3C0`, which starts the
+   search) and a controller's constructor (`0x006DD7B0`) are not yet.
 
 Not checked: whether GangstaPatch reads the pad through XInput itself, and whether it adds rumble; its
 README mentions neither.

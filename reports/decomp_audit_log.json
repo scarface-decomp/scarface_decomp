@@ -1,5 +1,13 @@
 [
   {
+    "time": "2026-12-10 17:00:54",
+    "user": "RRutherrfordd (Founder)",
+    "action": "VERIFIED",
+    "symbol": "11 function(s) submitted by RRutherrfordd (Founder)",
+    "va": "",
+    "bytes": "checked again on import"
+  },
+  {
     "time": "2026-12-10 16:14:01",
     "user": "RRutherrfordd (Founder)",
     "action": "VERIFIED",
@@ -1986,13 +1994,5 @@
     "symbol": "1 look-alike(s) of sub_0046C540",
     "va": "PC 0x0046C540",
     "bytes": "same code, own addresses"
-  },
-  {
-    "time": "2026-12-07 01:34:00",
-    "user": "RRutherrfordd (Founder)",
-    "action": "VERIFIED",
-    "symbol": "sub_0046C540",
-    "va": "PC 0x0046C540",
-    "bytes": "48/48 B"
   }
 ]
