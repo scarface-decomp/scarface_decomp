@@ -1,8 +1,8 @@
 // ============================================================================
 // SCARFACE: THE WORLD IS YOURS — Retail PC Scarface.exe v1.00.2, every function in address order
 // GENERATED from reports/verified_registry.json by portal/tools/registry_outputs.py. Do not edit.
-// PROGRESS: 17,022 of 23,797 functions matched (71.53%). NOT COMPLETE YET.
-// The 6,775 still to do are listed in their place below as "// [TODO] address name (size)"
+// PROGRESS: 17,083 of 23,797 functions matched (71.79%). NOT COMPLETE YET.
+// The 6,714 still to do are listed in their place below as "// [TODO] address name (size)"
 // lines, so you can see what is missing and where; matched ones are the C++ itself.
 // Every [VERIFIED] block compiled byte-for-byte with Microsoft (R) 32-bit C/C++ Optimizing Compiler Version 13.10.3052 for 80x86.
 // Blocks marked 'excerpt' are cut from the named source file and are built from that file;
@@ -234782,15 +234782,667 @@ void Class_0053D2A0::sub_0053D2A0()
 }
 
 // [TODO] 0x0053D2C0 sub_0053D2C0 (227 B)
-// [TODO] 0x0053D3B0 sub_0053D3B0 (189 B)
-// [TODO] 0x0053D470 sub_0053D470 (184 B)
-// [TODO] 0x0053D530 sub_0053D530 (165 B)
-// [TODO] 0x0053D5E0 sub_0053D5E0 (165 B)
-// [TODO] 0x0053D690 sub_0053D690 (184 B)
-// [TODO] 0x0053D750 sub_0053D750 (158 B)
-// [TODO] 0x0053D7F0 sub_0053D7F0 (158 B)
-// [TODO] 0x0053D890 sub_0053D890 (175 B)
-// [TODO] 0x0053D940 sub_0053D940 (197 B)
+// ============================================================================
+// [VERIFIED] sub_0053D3B0 = AICommandSequencer::Cmd_CarFleeToDestination (0x0053D3B0, 189 B)
+// By: RRutherrfordd (Founder) | Flags: /O2 /Ot /Oy /G7 /Gd /GR /EHsc /Zp4
+// ============================================================================
+// bin: pc
+// va: 0x0053D3B0
+// what: Starts the next command of the sequence being built: takes the next command slot and fills it with a
+// what: new command object.
+// tool: Claude Fable 5.2
+
+// AICommandSequencer::Cmd_CarFleeToDestination (PC 0x0053D3B0, 189 bytes)
+extern "C" int DAT_00824D10;
+
+struct Vector
+{
+    float x, y, z;
+};
+
+class Class_0043C730
+{
+public:
+    Class_0043C730(int a1) { sub_0043C710(a1); }
+    void sub_0043C710(int);
+    ~Class_0043C730();
+    int m_Field00;
+};
+
+class Class_0053BEA0
+{
+public:
+    Class_0053BEA0(Vector);
+    char m_pad00[0x14];
+};
+
+struct Command
+{
+    void* m_Cmd;                  // +0x00
+    char m_pad04[0x8];
+    signed char m_FirstModifier;  // +0x0C
+    signed char m_FirstWait;      // +0x0D
+    char m_pad0E[2];
+};
+
+class AICommandSequencer
+{
+public:
+    void Cmd_CarFleeToDestination(Vector a1);
+    char m_pad00[0x64];
+    Command m_Commands[30];       // +0x64
+    void* m_Modifiers[60];        // +0x244
+    void* m_Waits[40];            // +0x334
+    char m_pad3D4[0x1EC];
+    signed char m_CommandCount;   // +0x5C0
+    signed char m_ModifierCount;  // +0x5C1
+    signed char m_WaitCount;      // +0x5C2
+    char m_pad5C3[2];
+    bool m_Building;              // +0x5C5
+};
+
+void AICommandSequencer::Cmd_CarFleeToDestination(Vector a1)
+{
+    if (m_Building) {
+        if (m_CommandCount < 30) {
+            void** slot = &m_Commands[m_CommandCount].m_Cmd;
+            m_CommandCount++;
+            if (slot) {
+                Class_0043C730 heap(DAT_00824D10);
+                *slot = new Class_0053BEA0(a1);
+            }
+        }
+    }
+}
+
+// ============================================================================
+// [VERIFIED] sub_0053D470 = AICommandSequencer::Cmd_CarRace (0x0053D470, 184 B)
+// By: RRutherrfordd (Founder) | Flags: /O2 /Ot /Oy /G7 /Gd /GR /EHsc /Zp4
+// ============================================================================
+// bin: pc
+// va: 0x0053D470
+// what: Starts the next command of the sequence being built: takes the next command slot and fills it with a
+// what: new command object.
+// tool: Claude Fable 5.2
+
+// AICommandSequencer::Cmd_CarRace (PC 0x0053D470, 184 bytes)
+extern "C" int DAT_00824D10;
+
+struct Vector
+{
+    float x, y, z;
+};
+
+class Class_0043C730
+{
+public:
+    Class_0043C730(int a1) { sub_0043C710(a1); }
+    void sub_0043C710(int);
+    ~Class_0043C730();
+    int m_Field00;
+};
+
+class Class_0053CE90
+{
+public:
+    Class_0053CE90(const char*, int, int, float);
+    char m_pad00[0x18];
+};
+
+struct Command
+{
+    void* m_Cmd;                  // +0x00
+    char m_pad04[0x8];
+    signed char m_FirstModifier;  // +0x0C
+    signed char m_FirstWait;      // +0x0D
+    char m_pad0E[2];
+};
+
+class AICommandSequencer
+{
+public:
+    void Cmd_CarRace(const char* a1, int a2, int a3, float a4);
+    char m_pad00[0x64];
+    Command m_Commands[30];       // +0x64
+    void* m_Modifiers[60];        // +0x244
+    void* m_Waits[40];            // +0x334
+    char m_pad3D4[0x1EC];
+    signed char m_CommandCount;   // +0x5C0
+    signed char m_ModifierCount;  // +0x5C1
+    signed char m_WaitCount;      // +0x5C2
+    char m_pad5C3[2];
+    bool m_Building;              // +0x5C5
+};
+
+void AICommandSequencer::Cmd_CarRace(const char* a1, int a2, int a3, float a4)
+{
+    if (m_Building) {
+        if (m_CommandCount < 30) {
+            void** slot = &m_Commands[m_CommandCount].m_Cmd;
+            m_CommandCount++;
+            if (slot) {
+                Class_0043C730 heap(DAT_00824D10);
+                *slot = new Class_0053CE90(a1, a2, a3, a4);
+            }
+        }
+    }
+}
+
+// ============================================================================
+// [VERIFIED] sub_0053D530 = AICommandSequencer::Cmd_ExitVehicle (0x0053D530, 165 B)
+// By: RRutherrfordd (Founder) | Flags: /O2 /Ot /Oy /G7 /Gd /GR /EHsc /Zp4
+// ============================================================================
+// bin: pc
+// va: 0x0053D530
+// what: Starts the next command of the sequence being built: takes the next command slot and fills it with a
+// what: new command object.
+// tool: Claude Fable 5.2
+
+// AICommandSequencer::Cmd_ExitVehicle (PC 0x0053D530, 165 bytes)
+extern "C" int DAT_00824D10;
+
+struct Vector
+{
+    float x, y, z;
+};
+
+class Class_0043C730
+{
+public:
+    Class_0043C730(int a1) { sub_0043C710(a1); }
+    void sub_0043C710(int);
+    ~Class_0043C730();
+    int m_Field00;
+};
+
+class Class_0053C180
+{
+public:
+    Class_0053C180(int);
+    char m_pad00[0xc];
+};
+
+struct Command
+{
+    void* m_Cmd;                  // +0x00
+    char m_pad04[0x8];
+    signed char m_FirstModifier;  // +0x0C
+    signed char m_FirstWait;      // +0x0D
+    char m_pad0E[2];
+};
+
+class AICommandSequencer
+{
+public:
+    void Cmd_ExitVehicle(int a1);
+    char m_pad00[0x64];
+    Command m_Commands[30];       // +0x64
+    void* m_Modifiers[60];        // +0x244
+    void* m_Waits[40];            // +0x334
+    char m_pad3D4[0x1EC];
+    signed char m_CommandCount;   // +0x5C0
+    signed char m_ModifierCount;  // +0x5C1
+    signed char m_WaitCount;      // +0x5C2
+    char m_pad5C3[2];
+    bool m_Building;              // +0x5C5
+};
+
+void AICommandSequencer::Cmd_ExitVehicle(int a1)
+{
+    if (m_Building) {
+        if (m_CommandCount < 30) {
+            void** slot = &m_Commands[m_CommandCount].m_Cmd;
+            m_CommandCount++;
+            if (slot) {
+                Class_0043C730 heap(DAT_00824D10);
+                *slot = new Class_0053C180(a1);
+            }
+        }
+    }
+}
+
+// ============================================================================
+// [VERIFIED] sub_0053D5E0 = AICommandSequencer::Cmd_IdleWander (0x0053D5E0, 165 B)
+// By: RRutherrfordd (Founder) | Flags: /O2 /Ot /Oy /G7 /Gd /GR /EHsc /Zp4
+// ============================================================================
+// bin: pc
+// va: 0x0053D5E0
+// what: Starts the next command of the sequence being built: takes the next command slot and fills it with a
+// what: new command object.
+// tool: Claude Fable 5.2
+
+// AICommandSequencer::Cmd_IdleWander (PC 0x0053D5E0, 165 bytes)
+extern "C" int DAT_00824D10;
+
+struct Vector
+{
+    float x, y, z;
+};
+
+class Class_0043C730
+{
+public:
+    Class_0043C730(int a1) { sub_0043C710(a1); }
+    void sub_0043C710(int);
+    ~Class_0043C730();
+    int m_Field00;
+};
+
+class Class_0053C500
+{
+public:
+    Class_0053C500(float);
+    char m_pad00[0xc];
+};
+
+struct Command
+{
+    void* m_Cmd;                  // +0x00
+    char m_pad04[0x8];
+    signed char m_FirstModifier;  // +0x0C
+    signed char m_FirstWait;      // +0x0D
+    char m_pad0E[2];
+};
+
+class AICommandSequencer
+{
+public:
+    void Cmd_IdleWander(float a1);
+    char m_pad00[0x64];
+    Command m_Commands[30];       // +0x64
+    void* m_Modifiers[60];        // +0x244
+    void* m_Waits[40];            // +0x334
+    char m_pad3D4[0x1EC];
+    signed char m_CommandCount;   // +0x5C0
+    signed char m_ModifierCount;  // +0x5C1
+    signed char m_WaitCount;      // +0x5C2
+    char m_pad5C3[2];
+    bool m_Building;              // +0x5C5
+};
+
+void AICommandSequencer::Cmd_IdleWander(float a1)
+{
+    if (m_Building) {
+        if (m_CommandCount < 30) {
+            void** slot = &m_Commands[m_CommandCount].m_Cmd;
+            m_CommandCount++;
+            if (slot) {
+                Class_0043C730 heap(DAT_00824D10);
+                *slot = new Class_0053C500(a1);
+            }
+        }
+    }
+}
+
+// ============================================================================
+// [VERIFIED] sub_0053D690 = AICommandSequencer::Cmd_MoveToPosition (0x0053D690, 184 B)
+// By: RRutherrfordd (Founder) | Flags: /O2 /Ot /Oy /G7 /Gd /GR /EHsc /Zp4
+// ============================================================================
+// bin: pc
+// va: 0x0053D690
+// what: Starts the next command of the sequence being built: takes the next command slot and fills it with a
+// what: new command object.
+// tool: Claude Fable 5.2
+
+// AICommandSequencer::Cmd_MoveToPosition (PC 0x0053D690, 184 bytes)
+extern "C" int DAT_00824D10;
+
+struct Vector
+{
+    float x, y, z;
+};
+
+class Class_0043C730
+{
+public:
+    Class_0043C730(int a1) { sub_0043C710(a1); }
+    void sub_0043C710(int);
+    ~Class_0043C730();
+    int m_Field00;
+};
+
+class Class_0053C560
+{
+public:
+    Class_0053C560(const Vector&, float, float, bool);
+    char m_pad00[0x20];
+};
+
+struct Command
+{
+    void* m_Cmd;                  // +0x00
+    char m_pad04[0x8];
+    signed char m_FirstModifier;  // +0x0C
+    signed char m_FirstWait;      // +0x0D
+    char m_pad0E[2];
+};
+
+class AICommandSequencer
+{
+public:
+    void Cmd_MoveToPosition(Vector a1, float a2, float a3, bool a4);
+    char m_pad00[0x64];
+    Command m_Commands[30];       // +0x64
+    void* m_Modifiers[60];        // +0x244
+    void* m_Waits[40];            // +0x334
+    char m_pad3D4[0x1EC];
+    signed char m_CommandCount;   // +0x5C0
+    signed char m_ModifierCount;  // +0x5C1
+    signed char m_WaitCount;      // +0x5C2
+    char m_pad5C3[2];
+    bool m_Building;              // +0x5C5
+};
+
+void AICommandSequencer::Cmd_MoveToPosition(Vector a1, float a2, float a3, bool a4)
+{
+    if (m_Building) {
+        if (m_CommandCount < 30) {
+            void** slot = &m_Commands[m_CommandCount].m_Cmd;
+            m_CommandCount++;
+            if (slot) {
+                Class_0043C730 heap(DAT_00824D10);
+                *slot = new Class_0053C560(a1, a2, a3, a4);
+            }
+        }
+    }
+}
+
+// ============================================================================
+// [VERIFIED] sub_0053D750 = AICommandSequencer::Cmd_Nil (0x0053D750, 158 B)
+// By: RRutherrfordd (Founder) | Flags: /O2 /Ot /Oy /G7 /Gd /GR /EHsc /Zp4
+// ============================================================================
+// bin: pc
+// va: 0x0053D750
+// what: Starts the next command of the sequence being built: takes the next command slot and fills it with a
+// what: new command object.
+// tool: Claude Fable 5.2
+
+// AICommandSequencer::Cmd_Nil (PC 0x0053D750, 158 bytes)
+extern "C" int DAT_00824D10;
+
+struct Vector
+{
+    float x, y, z;
+};
+
+class Class_0043C730
+{
+public:
+    Class_0043C730(int a1) { sub_0043C710(a1); }
+    void sub_0043C710(int);
+    ~Class_0043C730();
+    int m_Field00;
+};
+
+class Class_0053C5B0
+{
+public:
+    Class_0053C5B0();
+    char m_pad00[0x8];
+};
+
+struct Command
+{
+    void* m_Cmd;                  // +0x00
+    char m_pad04[0x8];
+    signed char m_FirstModifier;  // +0x0C
+    signed char m_FirstWait;      // +0x0D
+    char m_pad0E[2];
+};
+
+class AICommandSequencer
+{
+public:
+    void Cmd_Nil();
+    char m_pad00[0x64];
+    Command m_Commands[30];       // +0x64
+    void* m_Modifiers[60];        // +0x244
+    void* m_Waits[40];            // +0x334
+    char m_pad3D4[0x1EC];
+    signed char m_CommandCount;   // +0x5C0
+    signed char m_ModifierCount;  // +0x5C1
+    signed char m_WaitCount;      // +0x5C2
+    char m_pad5C3[2];
+    bool m_Building;              // +0x5C5
+};
+
+void AICommandSequencer::Cmd_Nil()
+{
+    if (m_Building) {
+        if (m_CommandCount < 30) {
+            void** slot = &m_Commands[m_CommandCount].m_Cmd;
+            m_CommandCount++;
+            if (slot) {
+                Class_0043C730 heap(DAT_00824D10);
+                *slot = new Class_0053C5B0();
+            }
+        }
+    }
+}
+
+// ============================================================================
+// [VERIFIED] sub_0053D7F0 = AICommandSequencer::Cmd_PedTraffic (0x0053D7F0, 158 B)
+// By: RRutherrfordd (Founder) | Flags: /O2 /Ot /Oy /G7 /Gd /GR /EHsc /Zp4
+// ============================================================================
+// bin: pc
+// va: 0x0053D7F0
+// what: Starts the next command of the sequence being built: takes the next command slot and fills it with a
+// what: new command object.
+// tool: Claude Fable 5.2
+
+// AICommandSequencer::Cmd_PedTraffic (PC 0x0053D7F0, 158 bytes)
+extern "C" int DAT_00824D10;
+
+struct Vector
+{
+    float x, y, z;
+};
+
+class Class_0043C730
+{
+public:
+    Class_0043C730(int a1) { sub_0043C710(a1); }
+    void sub_0043C710(int);
+    ~Class_0043C730();
+    int m_Field00;
+};
+
+class Class_0053C5C0
+{
+public:
+    Class_0053C5C0();
+    char m_pad00[0x8];
+};
+
+struct Command
+{
+    void* m_Cmd;                  // +0x00
+    char m_pad04[0x8];
+    signed char m_FirstModifier;  // +0x0C
+    signed char m_FirstWait;      // +0x0D
+    char m_pad0E[2];
+};
+
+class AICommandSequencer
+{
+public:
+    void Cmd_PedTraffic();
+    char m_pad00[0x64];
+    Command m_Commands[30];       // +0x64
+    void* m_Modifiers[60];        // +0x244
+    void* m_Waits[40];            // +0x334
+    char m_pad3D4[0x1EC];
+    signed char m_CommandCount;   // +0x5C0
+    signed char m_ModifierCount;  // +0x5C1
+    signed char m_WaitCount;      // +0x5C2
+    char m_pad5C3[2];
+    bool m_Building;              // +0x5C5
+};
+
+void AICommandSequencer::Cmd_PedTraffic()
+{
+    if (m_Building) {
+        if (m_CommandCount < 30) {
+            void** slot = &m_Commands[m_CommandCount].m_Cmd;
+            m_CommandCount++;
+            if (slot) {
+                Class_0043C730 heap(DAT_00824D10);
+                *slot = new Class_0053C5C0();
+            }
+        }
+    }
+}
+
+// ============================================================================
+// [VERIFIED] sub_0053D890 = AICommandSequencer::Cmd_PlayAnimation (0x0053D890, 175 B)
+// By: RRutherrfordd (Founder) | Flags: /O2 /Ot /Oy /G7 /Gd /GR /EHsc /Zp4
+// ============================================================================
+// bin: pc
+// va: 0x0053D890
+// what: Starts the next command of the sequence being built: takes the next command slot and fills it with a
+// what: new command object.
+// tool: Claude Fable 5.2
+
+// AICommandSequencer::Cmd_PlayAnimation (PC 0x0053D890, 175 bytes)
+extern "C" int DAT_00824D10;
+
+struct Vector
+{
+    float x, y, z;
+};
+
+class Class_0043C730
+{
+public:
+    Class_0043C730(int a1) { sub_0043C710(a1); }
+    void sub_0043C710(int);
+    ~Class_0043C730();
+    int m_Field00;
+};
+
+class Class_0053C5D0
+{
+public:
+    Class_0053C5D0(const char*, unsigned int, int);
+    char m_pad00[0x18];
+};
+
+struct Command
+{
+    void* m_Cmd;                  // +0x00
+    char m_pad04[0x8];
+    signed char m_FirstModifier;  // +0x0C
+    signed char m_FirstWait;      // +0x0D
+    char m_pad0E[2];
+};
+
+class AICommandSequencer
+{
+public:
+    void Cmd_PlayAnimation(const char* a1, unsigned int a2, int a3);
+    char m_pad00[0x64];
+    Command m_Commands[30];       // +0x64
+    void* m_Modifiers[60];        // +0x244
+    void* m_Waits[40];            // +0x334
+    char m_pad3D4[0x1EC];
+    signed char m_CommandCount;   // +0x5C0
+    signed char m_ModifierCount;  // +0x5C1
+    signed char m_WaitCount;      // +0x5C2
+    char m_pad5C3[2];
+    bool m_Building;              // +0x5C5
+};
+
+void AICommandSequencer::Cmd_PlayAnimation(const char* a1, unsigned int a2, int a3)
+{
+    if (m_Building) {
+        if (m_CommandCount < 30) {
+            void** slot = &m_Commands[m_CommandCount].m_Cmd;
+            m_CommandCount++;
+            if (slot) {
+                Class_0043C730 heap(DAT_00824D10);
+                *slot = new Class_0053C5D0(a1, a2, a3);
+            }
+        }
+    }
+}
+
+// ============================================================================
+// [VERIFIED] sub_0053D940 = AICommandSequencer::Mod_CanUse50Cal (0x0053D940, 197 B)
+// By: RRutherrfordd (Founder) | Flags: /O2 /Ot /Oy /G7 /Gd /GR /EHsc /Zp4
+// ============================================================================
+// bin: pc
+// va: 0x0053D940
+// what: Adds this modifier to the command being built: takes the next free modifier slot, notes it as the
+// what: command's first modifier if it has none yet, and fills it with a new modifier object.
+// tool: Claude Fable 5.2
+
+// AICommandSequencer::Mod_CanUse50Cal (PC 0x0053D940, 197 bytes)
+extern "C" int DAT_00824D10;
+
+struct Vector
+{
+    float x, y, z;
+};
+
+class Class_0043C730
+{
+public:
+    Class_0043C730(int a1) { sub_0043C710(a1); }
+    void sub_0043C710(int);
+    ~Class_0043C730();
+    int m_Field00;
+};
+
+class Class_00542AE0
+{
+public:
+    Class_00542AE0();
+    char m_pad00[0xc];
+};
+
+struct Command
+{
+    void* m_Cmd;                  // +0x00
+    char m_pad04[0x8];
+    signed char m_FirstModifier;  // +0x0C
+    signed char m_FirstWait;      // +0x0D
+    char m_pad0E[2];
+};
+
+class AICommandSequencer
+{
+public:
+    void Mod_CanUse50Cal();
+    char m_pad00[0x64];
+    Command m_Commands[30];       // +0x64
+    void* m_Modifiers[60];        // +0x244
+    void* m_Waits[40];            // +0x334
+    char m_pad3D4[0x1EC];
+    signed char m_CommandCount;   // +0x5C0
+    signed char m_ModifierCount;  // +0x5C1
+    signed char m_WaitCount;      // +0x5C2
+    char m_pad5C3[2];
+    bool m_Building;              // +0x5C5
+};
+
+void AICommandSequencer::Mod_CanUse50Cal()
+{
+    if (m_Building) {
+        if (m_CommandCount > 0 && m_ModifierCount < 60) {
+            Command* c = &m_Commands[m_CommandCount - 1];
+            void** slot = &m_Modifiers[m_ModifierCount];
+            if (c->m_FirstModifier == -1) {
+                c->m_FirstModifier = m_ModifierCount;
+            }
+            m_ModifierCount++;
+            if (slot) {
+                Class_0043C730 heap(DAT_00824D10);
+                *slot = new Class_00542AE0();
+            }
+        }
+    }
+}
+
 // ============================================================================
 // [VERIFIED] sub_0053DA10 = AddItemToCurrentGroup (0x0053DA10, 204 B)
 // By: RRutherrfordd (Founder) | Cleaned up by: RRutherrfordd (Founder) | Flags: /O2 /Ot /Oy /G7 /Gd /GR /EHsc /Zp4 | 4 external relocation(s) unchecked
@@ -234977,42 +235629,2778 @@ void Class_0053DAE0::sub_0053DAE0()
     }
 }
 
-// [TODO] 0x0053DBB0 sub_0053DBB0 (197 B)
-// [TODO] 0x0053DC80 sub_0053DC80 (204 B)
-// [TODO] 0x0053DD50 sub_0053DD50 (206 B)
-// [TODO] 0x0053DE20 sub_0053DE20 (213 B)
-// [TODO] 0x0053DF00 sub_0053DF00 (206 B)
-// [TODO] 0x0053DFD0 sub_0053DFD0 (206 B)
-// [TODO] 0x0053E0A0 sub_0053E0A0 (204 B)
-// [TODO] 0x0053E170 sub_0053E170 (228 B)
-// [TODO] 0x0053E260 sub_0053E260 (204 B)
-// [TODO] 0x0053E330 sub_0053E330 (213 B)
-// [TODO] 0x0053E410 sub_0053E410 (204 B)
-// [TODO] 0x0053E4E0 sub_0053E4E0 (197 B)
-// [TODO] 0x0053E5B0 sub_0053E5B0 (218 B)
-// [TODO] 0x0053E690 sub_0053E690 (213 B)
-// [TODO] 0x0053E770 sub_0053E770 (197 B)
-// [TODO] 0x0053E840 sub_0053E840 (197 B)
-// [TODO] 0x0053E910 sub_0053E910 (218 B)
-// [TODO] 0x0053E9F0 sub_0053E9F0 (204 B)
-// [TODO] 0x0053EAC0 sub_0053EAC0 (223 B)
-// [TODO] 0x0053EBA0 sub_0053EBA0 (213 B)
-// [TODO] 0x0053EC80 sub_0053EC80 (204 B)
-// [TODO] 0x0053ED50 sub_0053ED50 (204 B)
-// [TODO] 0x0053EE20 sub_0053EE20 (204 B)
-// [TODO] 0x0053EEF0 sub_0053EEF0 (204 B)
-// [TODO] 0x0053EFC0 sub_0053EFC0 (197 B)
-// [TODO] 0x0053F090 sub_0053F090 (213 B)
-// [TODO] 0x0053F170 sub_0053F170 (197 B)
-// [TODO] 0x0053F240 sub_0053F240 (197 B)
-// [TODO] 0x0053F310 sub_0053F310 (213 B)
-// [TODO] 0x0053F3F0 sub_0053F3F0 (204 B)
-// [TODO] 0x0053F4C0 sub_0053F4C0 (223 B)
-// [TODO] 0x0053F5A0 sub_0053F5A0 (204 B)
-// [TODO] 0x0053F670 sub_0053F670 (197 B)
-// [TODO] 0x0053F740 sub_0053F740 (197 B)
-// [TODO] 0x0053F810 sub_0053F810 (213 B)
-// [TODO] 0x0053F8F0 sub_0053F8F0 (204 B)
+// ============================================================================
+// [VERIFIED] sub_0053DBB0 = AICommandSequencer::Mod_CarApplyWeeble (0x0053DBB0, 197 B)
+// By: RRutherrfordd (Founder) | Flags: /O2 /Ot /Oy /G7 /Gd /GR /EHsc /Zp4
+// ============================================================================
+// bin: pc
+// va: 0x0053DBB0
+// what: Adds this modifier to the command being built: takes the next free modifier slot, notes it as the
+// what: command's first modifier if it has none yet, and fills it with a new modifier object.
+// tool: Claude Fable 5.2
+
+// AICommandSequencer::Mod_CarApplyWeeble (PC 0x0053DBB0, 197 bytes)
+extern "C" int DAT_00824D10;
+
+struct Vector
+{
+    float x, y, z;
+};
+
+class Class_0043C730
+{
+public:
+    Class_0043C730(int a1) { sub_0043C710(a1); }
+    void sub_0043C710(int);
+    ~Class_0043C730();
+    int m_Field00;
+};
+
+class Class_00542BB0
+{
+public:
+    Class_00542BB0();
+    char m_pad00[0x8];
+};
+
+struct Command
+{
+    void* m_Cmd;                  // +0x00
+    char m_pad04[0x8];
+    signed char m_FirstModifier;  // +0x0C
+    signed char m_FirstWait;      // +0x0D
+    char m_pad0E[2];
+};
+
+class AICommandSequencer
+{
+public:
+    void Mod_CarApplyWeeble();
+    char m_pad00[0x64];
+    Command m_Commands[30];       // +0x64
+    void* m_Modifiers[60];        // +0x244
+    void* m_Waits[40];            // +0x334
+    char m_pad3D4[0x1EC];
+    signed char m_CommandCount;   // +0x5C0
+    signed char m_ModifierCount;  // +0x5C1
+    signed char m_WaitCount;      // +0x5C2
+    char m_pad5C3[2];
+    bool m_Building;              // +0x5C5
+};
+
+void AICommandSequencer::Mod_CarApplyWeeble()
+{
+    if (m_Building) {
+        if (m_CommandCount > 0 && m_ModifierCount < 60) {
+            Command* c = &m_Commands[m_CommandCount - 1];
+            void** slot = &m_Modifiers[m_ModifierCount];
+            if (c->m_FirstModifier == -1) {
+                c->m_FirstModifier = m_ModifierCount;
+            }
+            m_ModifierCount++;
+            if (slot) {
+                Class_0043C730 heap(DAT_00824D10);
+                *slot = new Class_00542BB0();
+            }
+        }
+    }
+}
+
+// ============================================================================
+// [VERIFIED] sub_0053DC80 = AICommandSequencer::Mod_CarSteeringAggression (0x0053DC80, 204 B)
+// By: RRutherrfordd (Founder) | Flags: /O2 /Ot /Oy /G7 /Gd /GR /EHsc /Zp4
+// ============================================================================
+// bin: pc
+// va: 0x0053DC80
+// what: Adds this modifier to the command being built: takes the next free modifier slot, notes it as the
+// what: command's first modifier if it has none yet, and fills it with a new modifier object.
+// tool: Claude Fable 5.2
+
+// AICommandSequencer::Mod_CarSteeringAggression (PC 0x0053DC80, 204 bytes)
+extern "C" int DAT_00824D10;
+
+struct Vector
+{
+    float x, y, z;
+};
+
+class Class_0043C730
+{
+public:
+    Class_0043C730(int a1) { sub_0043C710(a1); }
+    void sub_0043C710(int);
+    ~Class_0043C730();
+    int m_Field00;
+};
+
+class Class_00542BC0
+{
+public:
+    Class_00542BC0(float);
+    char m_pad00[0xc];
+};
+
+struct Command
+{
+    void* m_Cmd;                  // +0x00
+    char m_pad04[0x8];
+    signed char m_FirstModifier;  // +0x0C
+    signed char m_FirstWait;      // +0x0D
+    char m_pad0E[2];
+};
+
+class AICommandSequencer
+{
+public:
+    void Mod_CarSteeringAggression(float a1);
+    char m_pad00[0x64];
+    Command m_Commands[30];       // +0x64
+    void* m_Modifiers[60];        // +0x244
+    void* m_Waits[40];            // +0x334
+    char m_pad3D4[0x1EC];
+    signed char m_CommandCount;   // +0x5C0
+    signed char m_ModifierCount;  // +0x5C1
+    signed char m_WaitCount;      // +0x5C2
+    char m_pad5C3[2];
+    bool m_Building;              // +0x5C5
+};
+
+void AICommandSequencer::Mod_CarSteeringAggression(float a1)
+{
+    if (m_Building) {
+        if (m_CommandCount > 0 && m_ModifierCount < 60) {
+            Command* c = &m_Commands[m_CommandCount - 1];
+            void** slot = &m_Modifiers[m_ModifierCount];
+            if (c->m_FirstModifier == -1) {
+                c->m_FirstModifier = m_ModifierCount;
+            }
+            m_ModifierCount++;
+            if (slot) {
+                Class_0043C730 heap(DAT_00824D10);
+                *slot = new Class_00542BC0(a1);
+            }
+        }
+    }
+}
+
+// ============================================================================
+// [VERIFIED] sub_0053DD50 = AICommandSequencer::Mod_DefendCurrentPosition (0x0053DD50, 206 B)
+// By: RRutherrfordd (Founder) | Flags: /O2 /Ot /Oy /G7 /Gd /GR /EHsc /Zp4
+// ============================================================================
+// bin: pc
+// va: 0x0053DD50
+// what: Adds this modifier to the command being built: takes the next free modifier slot, notes it as the
+// what: command's first modifier if it has none yet, and fills it with a new modifier object.
+// tool: Claude Fable 5.2
+
+// AICommandSequencer::Mod_DefendCurrentPosition (PC 0x0053DD50, 206 bytes)
+extern "C" int DAT_00824D10;
+
+struct Vector
+{
+    float x, y, z;
+};
+
+class Class_0043C730
+{
+public:
+    Class_0043C730(int a1) { sub_0043C710(a1); }
+    void sub_0043C710(int);
+    ~Class_0043C730();
+    int m_Field00;
+};
+
+class Class_00542C00
+{
+public:
+    Class_00542C00(float, const Vector*);
+    char m_pad00[0x1c];
+};
+
+struct Command
+{
+    void* m_Cmd;                  // +0x00
+    char m_pad04[0x8];
+    signed char m_FirstModifier;  // +0x0C
+    signed char m_FirstWait;      // +0x0D
+    char m_pad0E[2];
+};
+
+class AICommandSequencer
+{
+public:
+    void Mod_DefendCurrentPosition(float a1);
+    char m_pad00[0x64];
+    Command m_Commands[30];       // +0x64
+    void* m_Modifiers[60];        // +0x244
+    void* m_Waits[40];            // +0x334
+    char m_pad3D4[0x1EC];
+    signed char m_CommandCount;   // +0x5C0
+    signed char m_ModifierCount;  // +0x5C1
+    signed char m_WaitCount;      // +0x5C2
+    char m_pad5C3[2];
+    bool m_Building;              // +0x5C5
+};
+
+void AICommandSequencer::Mod_DefendCurrentPosition(float a1)
+{
+    if (m_Building) {
+        if (m_CommandCount > 0 && m_ModifierCount < 60) {
+            Command* c = &m_Commands[m_CommandCount - 1];
+            void** slot = &m_Modifiers[m_ModifierCount];
+            if (c->m_FirstModifier == -1) {
+                c->m_FirstModifier = m_ModifierCount;
+            }
+            m_ModifierCount++;
+            if (slot) {
+                Class_0043C730 heap(DAT_00824D10);
+                *slot = new Class_00542C00(a1, 0);
+            }
+        }
+    }
+}
+
+// ============================================================================
+// [VERIFIED] sub_0053DE20 = AICommandSequencer::Mod_DefendPosition (0x0053DE20, 213 B)
+// By: RRutherrfordd (Founder) | Flags: /O2 /Ot /Oy /G7 /Gd /GR /EHsc /Zp4
+// ============================================================================
+// bin: pc
+// va: 0x0053DE20
+// what: Adds this modifier to the command being built: takes the next free modifier slot, notes it as the
+// what: command's first modifier if it has none yet, and fills it with a new modifier object.
+// tool: Claude Fable 5.2
+
+// AICommandSequencer::Mod_DefendPosition (PC 0x0053DE20, 213 bytes)
+extern "C" int DAT_00824D10;
+
+struct Vector
+{
+    float x, y, z;
+};
+
+class Class_0043C730
+{
+public:
+    Class_0043C730(int a1) { sub_0043C710(a1); }
+    void sub_0043C710(int);
+    ~Class_0043C730();
+    int m_Field00;
+};
+
+class Class_00542C00
+{
+public:
+    Class_00542C00(float, const Vector*);
+    char m_pad00[0x1c];
+};
+
+struct Command
+{
+    void* m_Cmd;                  // +0x00
+    char m_pad04[0x8];
+    signed char m_FirstModifier;  // +0x0C
+    signed char m_FirstWait;      // +0x0D
+    char m_pad0E[2];
+};
+
+class AICommandSequencer
+{
+public:
+    void Mod_DefendPosition(Vector a1, float a2);
+    char m_pad00[0x64];
+    Command m_Commands[30];       // +0x64
+    void* m_Modifiers[60];        // +0x244
+    void* m_Waits[40];            // +0x334
+    char m_pad3D4[0x1EC];
+    signed char m_CommandCount;   // +0x5C0
+    signed char m_ModifierCount;  // +0x5C1
+    signed char m_WaitCount;      // +0x5C2
+    char m_pad5C3[2];
+    bool m_Building;              // +0x5C5
+};
+
+void AICommandSequencer::Mod_DefendPosition(Vector a1, float a2)
+{
+    if (m_Building) {
+        if (m_CommandCount > 0 && m_ModifierCount < 60) {
+            Command* c = &m_Commands[m_CommandCount - 1];
+            void** slot = &m_Modifiers[m_ModifierCount];
+            if (c->m_FirstModifier == -1) {
+                c->m_FirstModifier = m_ModifierCount;
+            }
+            m_ModifierCount++;
+            if (slot) {
+                Class_0043C730 heap(DAT_00824D10);
+                *slot = new Class_00542C00(a2, &a1);
+            }
+        }
+    }
+}
+
+// ============================================================================
+// [VERIFIED] sub_0053DF00 = AICommandSequencer::Mod_ExecScriptFunction (0x0053DF00, 206 B)
+// By: RRutherrfordd (Founder) | Flags: /O2 /Ot /Oy /G7 /Gd /GR /EHsc /Zp4
+// ============================================================================
+// bin: pc
+// va: 0x0053DF00
+// what: Adds this modifier to the command being built: takes the next free modifier slot, notes it as the
+// what: command's first modifier if it has none yet, and fills it with a new modifier object.
+// tool: Claude Fable 5.2
+
+// AICommandSequencer::Mod_ExecScriptFunction (PC 0x0053DF00, 206 bytes)
+extern "C" int DAT_00824D10;
+
+struct Vector
+{
+    float x, y, z;
+};
+
+class Class_0043C730
+{
+public:
+    Class_0043C730(int a1) { sub_0043C710(a1); }
+    void sub_0043C710(int);
+    ~Class_0043C730();
+    int m_Field00;
+};
+
+class Class_00542C90
+{
+public:
+    Class_00542C90(const char*, bool);
+    char m_pad00[0x10];
+};
+
+struct Command
+{
+    void* m_Cmd;                  // +0x00
+    char m_pad04[0x8];
+    signed char m_FirstModifier;  // +0x0C
+    signed char m_FirstWait;      // +0x0D
+    char m_pad0E[2];
+};
+
+class AICommandSequencer
+{
+public:
+    void Mod_ExecScriptFunction(const char* a1);
+    char m_pad00[0x64];
+    Command m_Commands[30];       // +0x64
+    void* m_Modifiers[60];        // +0x244
+    void* m_Waits[40];            // +0x334
+    char m_pad3D4[0x1EC];
+    signed char m_CommandCount;   // +0x5C0
+    signed char m_ModifierCount;  // +0x5C1
+    signed char m_WaitCount;      // +0x5C2
+    char m_pad5C3[2];
+    bool m_Building;              // +0x5C5
+};
+
+void AICommandSequencer::Mod_ExecScriptFunction(const char* a1)
+{
+    if (m_Building) {
+        if (m_CommandCount > 0 && m_ModifierCount < 60) {
+            Command* c = &m_Commands[m_CommandCount - 1];
+            void** slot = &m_Modifiers[m_ModifierCount];
+            if (c->m_FirstModifier == -1) {
+                c->m_FirstModifier = m_ModifierCount;
+            }
+            m_ModifierCount++;
+            if (slot) {
+                Class_0043C730 heap(DAT_00824D10);
+                *slot = new Class_00542C90(a1, false);
+            }
+        }
+    }
+}
+
+// ============================================================================
+// [VERIFIED] sub_0053DFD0 = AICommandSequencer::Mod_ExecScriptMethod (0x0053DFD0, 206 B)
+// By: RRutherrfordd (Founder) | Flags: /O2 /Ot /Oy /G7 /Gd /GR /EHsc /Zp4
+// ============================================================================
+// bin: pc
+// va: 0x0053DFD0
+// what: Adds this modifier to the command being built: takes the next free modifier slot, notes it as the
+// what: command's first modifier if it has none yet, and fills it with a new modifier object.
+// tool: Claude Fable 5.2
+
+// AICommandSequencer::Mod_ExecScriptMethod (PC 0x0053DFD0, 206 bytes)
+extern "C" int DAT_00824D10;
+
+struct Vector
+{
+    float x, y, z;
+};
+
+class Class_0043C730
+{
+public:
+    Class_0043C730(int a1) { sub_0043C710(a1); }
+    void sub_0043C710(int);
+    ~Class_0043C730();
+    int m_Field00;
+};
+
+class Class_00542C90
+{
+public:
+    Class_00542C90(const char*, bool);
+    char m_pad00[0x10];
+};
+
+struct Command
+{
+    void* m_Cmd;                  // +0x00
+    char m_pad04[0x8];
+    signed char m_FirstModifier;  // +0x0C
+    signed char m_FirstWait;      // +0x0D
+    char m_pad0E[2];
+};
+
+class AICommandSequencer
+{
+public:
+    void Mod_ExecScriptMethod(const char* a1);
+    char m_pad00[0x64];
+    Command m_Commands[30];       // +0x64
+    void* m_Modifiers[60];        // +0x244
+    void* m_Waits[40];            // +0x334
+    char m_pad3D4[0x1EC];
+    signed char m_CommandCount;   // +0x5C0
+    signed char m_ModifierCount;  // +0x5C1
+    signed char m_WaitCount;      // +0x5C2
+    char m_pad5C3[2];
+    bool m_Building;              // +0x5C5
+};
+
+void AICommandSequencer::Mod_ExecScriptMethod(const char* a1)
+{
+    if (m_Building) {
+        if (m_CommandCount > 0 && m_ModifierCount < 60) {
+            Command* c = &m_Commands[m_CommandCount - 1];
+            void** slot = &m_Modifiers[m_ModifierCount];
+            if (c->m_FirstModifier == -1) {
+                c->m_FirstModifier = m_ModifierCount;
+            }
+            m_ModifierCount++;
+            if (slot) {
+                Class_0043C730 heap(DAT_00824D10);
+                *slot = new Class_00542C90(a1, true);
+            }
+        }
+    }
+}
+
+// ============================================================================
+// [VERIFIED] sub_0053E0A0 = AICommandSequencer::Mod_FacePosition (0x0053E0A0, 204 B)
+// By: RRutherrfordd (Founder) | Flags: /O2 /Ot /Oy /G7 /Gd /GR /EHsc /Zp4
+// ============================================================================
+// bin: pc
+// va: 0x0053E0A0
+// what: Adds this modifier to the command being built: takes the next free modifier slot, notes it as the
+// what: command's first modifier if it has none yet, and fills it with a new modifier object.
+// tool: Claude Fable 5.2
+
+// AICommandSequencer::Mod_FacePosition (PC 0x0053E0A0, 204 bytes)
+extern "C" int DAT_00824D10;
+
+struct Vector
+{
+    float x, y, z;
+};
+
+class Class_0043C730
+{
+public:
+    Class_0043C730(int a1) { sub_0043C710(a1); }
+    void sub_0043C710(int);
+    ~Class_0043C730();
+    int m_Field00;
+};
+
+class Class_00542DC0
+{
+public:
+    Class_00542DC0(const Vector&);
+    char m_pad00[0x18];
+};
+
+struct Command
+{
+    void* m_Cmd;                  // +0x00
+    char m_pad04[0x8];
+    signed char m_FirstModifier;  // +0x0C
+    signed char m_FirstWait;      // +0x0D
+    char m_pad0E[2];
+};
+
+class AICommandSequencer
+{
+public:
+    void Mod_FacePosition(Vector a1);
+    char m_pad00[0x64];
+    Command m_Commands[30];       // +0x64
+    void* m_Modifiers[60];        // +0x244
+    void* m_Waits[40];            // +0x334
+    char m_pad3D4[0x1EC];
+    signed char m_CommandCount;   // +0x5C0
+    signed char m_ModifierCount;  // +0x5C1
+    signed char m_WaitCount;      // +0x5C2
+    char m_pad5C3[2];
+    bool m_Building;              // +0x5C5
+};
+
+void AICommandSequencer::Mod_FacePosition(Vector a1)
+{
+    if (m_Building) {
+        if (m_CommandCount > 0 && m_ModifierCount < 60) {
+            Command* c = &m_Commands[m_CommandCount - 1];
+            void** slot = &m_Modifiers[m_ModifierCount];
+            if (c->m_FirstModifier == -1) {
+                c->m_FirstModifier = m_ModifierCount;
+            }
+            m_ModifierCount++;
+            if (slot) {
+                Class_0043C730 heap(DAT_00824D10);
+                *slot = new Class_00542DC0(a1);
+            }
+        }
+    }
+}
+
+// ============================================================================
+// [VERIFIED] sub_0053E170 = AICommandSequencer::Mod_FiringDistance (0x0053E170, 228 B)
+// By: RRutherrfordd (Founder) | Flags: /O2 /Ot /Oy /G7 /Gd /GR /EHsc /Zp4
+// ============================================================================
+// bin: pc
+// va: 0x0053E170
+// what: Adds this modifier to the command being built: takes the next free modifier slot, notes it as the
+// what: command's first modifier if it has none yet, and fills it with a new modifier object.
+// tool: Claude Fable 5.2
+
+// AICommandSequencer::Mod_FiringDistance (PC 0x0053E170, 228 bytes)
+extern "C" int DAT_00824D10;
+
+struct Vector
+{
+    float x, y, z;
+};
+
+class Class_0043C730
+{
+public:
+    Class_0043C730(int a1) { sub_0043C710(a1); }
+    void sub_0043C710(int);
+    ~Class_0043C730();
+    int m_Field00;
+};
+
+class Class_00542E00
+{
+public:
+    Class_00542E00(float, float, float, float, float);
+    char m_pad00[0x1c];
+};
+
+struct Command
+{
+    void* m_Cmd;                  // +0x00
+    char m_pad04[0x8];
+    signed char m_FirstModifier;  // +0x0C
+    signed char m_FirstWait;      // +0x0D
+    char m_pad0E[2];
+};
+
+class AICommandSequencer
+{
+public:
+    void Mod_FiringDistance(float a1, float a2, float a3, float a4, float a5);
+    char m_pad00[0x64];
+    Command m_Commands[30];       // +0x64
+    void* m_Modifiers[60];        // +0x244
+    void* m_Waits[40];            // +0x334
+    char m_pad3D4[0x1EC];
+    signed char m_CommandCount;   // +0x5C0
+    signed char m_ModifierCount;  // +0x5C1
+    signed char m_WaitCount;      // +0x5C2
+    char m_pad5C3[2];
+    bool m_Building;              // +0x5C5
+};
+
+void AICommandSequencer::Mod_FiringDistance(float a1, float a2, float a3, float a4, float a5)
+{
+    if (m_Building) {
+        if (m_CommandCount > 0 && m_ModifierCount < 60) {
+            Command* c = &m_Commands[m_CommandCount - 1];
+            void** slot = &m_Modifiers[m_ModifierCount];
+            if (c->m_FirstModifier == -1) {
+                c->m_FirstModifier = m_ModifierCount;
+            }
+            m_ModifierCount++;
+            if (slot) {
+                Class_0043C730 heap(DAT_00824D10);
+                *slot = new Class_00542E00(a1, a2, a3, a4, a5);
+            }
+        }
+    }
+}
+
+// ============================================================================
+// [VERIFIED] sub_0053E260 = AICommandSequencer::Mod_GroupAttack (0x0053E260, 204 B)
+// By: RRutherrfordd (Founder) | Flags: /O2 /Ot /Oy /G7 /Gd /GR /EHsc /Zp4
+// ============================================================================
+// bin: pc
+// va: 0x0053E260
+// what: Adds this modifier to the command being built: takes the next free modifier slot, notes it as the
+// what: command's first modifier if it has none yet, and fills it with a new modifier object.
+// tool: Claude Fable 5.2
+
+// AICommandSequencer::Mod_GroupAttack (PC 0x0053E260, 204 bytes)
+extern "C" int DAT_00824D10;
+
+struct Vector
+{
+    float x, y, z;
+};
+
+class Class_0043C730
+{
+public:
+    Class_0043C730(int a1) { sub_0043C710(a1); }
+    void sub_0043C710(int);
+    ~Class_0043C730();
+    int m_Field00;
+};
+
+class Class_00542E90
+{
+public:
+    Class_00542E90(float);
+    char m_pad00[0x10];
+};
+
+struct Command
+{
+    void* m_Cmd;                  // +0x00
+    char m_pad04[0x8];
+    signed char m_FirstModifier;  // +0x0C
+    signed char m_FirstWait;      // +0x0D
+    char m_pad0E[2];
+};
+
+class AICommandSequencer
+{
+public:
+    void Mod_GroupAttack(float a1);
+    char m_pad00[0x64];
+    Command m_Commands[30];       // +0x64
+    void* m_Modifiers[60];        // +0x244
+    void* m_Waits[40];            // +0x334
+    char m_pad3D4[0x1EC];
+    signed char m_CommandCount;   // +0x5C0
+    signed char m_ModifierCount;  // +0x5C1
+    signed char m_WaitCount;      // +0x5C2
+    char m_pad5C3[2];
+    bool m_Building;              // +0x5C5
+};
+
+void AICommandSequencer::Mod_GroupAttack(float a1)
+{
+    if (m_Building) {
+        if (m_CommandCount > 0 && m_ModifierCount < 60) {
+            Command* c = &m_Commands[m_CommandCount - 1];
+            void** slot = &m_Modifiers[m_ModifierCount];
+            if (c->m_FirstModifier == -1) {
+                c->m_FirstModifier = m_ModifierCount;
+            }
+            m_ModifierCount++;
+            if (slot) {
+                Class_0043C730 heap(DAT_00824D10);
+                *slot = new Class_00542E90(a1);
+            }
+        }
+    }
+}
+
+// ============================================================================
+// [VERIFIED] sub_0053E330 = AICommandSequencer::Mod_GunUp (0x0053E330, 213 B)
+// By: RRutherrfordd (Founder) | Flags: /O2 /Ot /Oy /G7 /Gd /GR /EHsc /Zp4
+// ============================================================================
+// bin: pc
+// va: 0x0053E330
+// what: Adds this modifier to the command being built: takes the next free modifier slot, notes it as the
+// what: command's first modifier if it has none yet, and fills it with a new modifier object.
+// tool: Claude Fable 5.2
+
+// AICommandSequencer::Mod_GunUp (PC 0x0053E330, 213 bytes)
+extern "C" int DAT_00824D10;
+
+struct Vector
+{
+    float x, y, z;
+};
+
+class Class_0043C730
+{
+public:
+    Class_0043C730(int a1) { sub_0043C710(a1); }
+    void sub_0043C710(int);
+    ~Class_0043C730();
+    int m_Field00;
+};
+
+class Class_00542ED0
+{
+public:
+    Class_00542ED0(bool, bool);
+    char m_pad00[0xc];
+};
+
+struct Command
+{
+    void* m_Cmd;                  // +0x00
+    char m_pad04[0x8];
+    signed char m_FirstModifier;  // +0x0C
+    signed char m_FirstWait;      // +0x0D
+    char m_pad0E[2];
+};
+
+class AICommandSequencer
+{
+public:
+    void Mod_GunUp(bool a1, bool a2);
+    char m_pad00[0x64];
+    Command m_Commands[30];       // +0x64
+    void* m_Modifiers[60];        // +0x244
+    void* m_Waits[40];            // +0x334
+    char m_pad3D4[0x1EC];
+    signed char m_CommandCount;   // +0x5C0
+    signed char m_ModifierCount;  // +0x5C1
+    signed char m_WaitCount;      // +0x5C2
+    char m_pad5C3[2];
+    bool m_Building;              // +0x5C5
+};
+
+void AICommandSequencer::Mod_GunUp(bool a1, bool a2)
+{
+    if (m_Building) {
+        if (m_CommandCount > 0 && m_ModifierCount < 60) {
+            Command* c = &m_Commands[m_CommandCount - 1];
+            void** slot = &m_Modifiers[m_ModifierCount];
+            if (c->m_FirstModifier == -1) {
+                c->m_FirstModifier = m_ModifierCount;
+            }
+            m_ModifierCount++;
+            if (slot) {
+                Class_0043C730 heap(DAT_00824D10);
+                *slot = new Class_00542ED0(a1, a2);
+            }
+        }
+    }
+}
+
+// ============================================================================
+// [VERIFIED] sub_0053E410 = AICommandSequencer::Mod_NextCommand (0x0053E410, 204 B)
+// By: RRutherrfordd (Founder) | Flags: /O2 /Ot /Oy /G7 /Gd /GR /EHsc /Zp4
+// ============================================================================
+// bin: pc
+// va: 0x0053E410
+// what: Adds this modifier to the command being built: takes the next free modifier slot, notes it as the
+// what: command's first modifier if it has none yet, and fills it with a new modifier object.
+// tool: Claude Fable 5.2
+
+// AICommandSequencer::Mod_NextCommand (PC 0x0053E410, 204 bytes)
+extern "C" int DAT_00824D10;
+
+struct Vector
+{
+    float x, y, z;
+};
+
+class Class_0043C730
+{
+public:
+    Class_0043C730(int a1) { sub_0043C710(a1); }
+    void sub_0043C710(int);
+    ~Class_0043C730();
+    int m_Field00;
+};
+
+class Class_00542F90
+{
+public:
+    Class_00542F90(unsigned int);
+    char m_pad00[0xc];
+};
+
+struct Command
+{
+    void* m_Cmd;                  // +0x00
+    char m_pad04[0x8];
+    signed char m_FirstModifier;  // +0x0C
+    signed char m_FirstWait;      // +0x0D
+    char m_pad0E[2];
+};
+
+class AICommandSequencer
+{
+public:
+    void Mod_NextCommand(unsigned int a1);
+    char m_pad00[0x64];
+    Command m_Commands[30];       // +0x64
+    void* m_Modifiers[60];        // +0x244
+    void* m_Waits[40];            // +0x334
+    char m_pad3D4[0x1EC];
+    signed char m_CommandCount;   // +0x5C0
+    signed char m_ModifierCount;  // +0x5C1
+    signed char m_WaitCount;      // +0x5C2
+    char m_pad5C3[2];
+    bool m_Building;              // +0x5C5
+};
+
+void AICommandSequencer::Mod_NextCommand(unsigned int a1)
+{
+    if (m_Building) {
+        if (m_CommandCount > 0 && m_ModifierCount < 60) {
+            Command* c = &m_Commands[m_CommandCount - 1];
+            void** slot = &m_Modifiers[m_ModifierCount];
+            if (c->m_FirstModifier == -1) {
+                c->m_FirstModifier = m_ModifierCount;
+            }
+            m_ModifierCount++;
+            if (slot) {
+                Class_0043C730 heap(DAT_00824D10);
+                *slot = new Class_00542F90(a1);
+            }
+        }
+    }
+}
+
+// ============================================================================
+// [VERIFIED] sub_0053E4E0 = AICommandSequencer::Mod_PedAmbient (0x0053E4E0, 197 B)
+// By: RRutherrfordd (Founder) | Flags: /O2 /Ot /Oy /G7 /Gd /GR /EHsc /Zp4
+// ============================================================================
+// bin: pc
+// va: 0x0053E4E0
+// what: Adds this modifier to the command being built: takes the next free modifier slot, notes it as the
+// what: command's first modifier if it has none yet, and fills it with a new modifier object.
+// tool: Claude Fable 5.2
+
+// AICommandSequencer::Mod_PedAmbient (PC 0x0053E4E0, 197 bytes)
+extern "C" int DAT_00824D10;
+
+struct Vector
+{
+    float x, y, z;
+};
+
+class Class_0043C730
+{
+public:
+    Class_0043C730(int a1) { sub_0043C710(a1); }
+    void sub_0043C710(int);
+    ~Class_0043C730();
+    int m_Field00;
+};
+
+class Class_00542FC0
+{
+public:
+    Class_00542FC0();
+    char m_pad00[0x8];
+};
+
+struct Command
+{
+    void* m_Cmd;                  // +0x00
+    char m_pad04[0x8];
+    signed char m_FirstModifier;  // +0x0C
+    signed char m_FirstWait;      // +0x0D
+    char m_pad0E[2];
+};
+
+class AICommandSequencer
+{
+public:
+    void Mod_PedAmbient();
+    char m_pad00[0x64];
+    Command m_Commands[30];       // +0x64
+    void* m_Modifiers[60];        // +0x244
+    void* m_Waits[40];            // +0x334
+    char m_pad3D4[0x1EC];
+    signed char m_CommandCount;   // +0x5C0
+    signed char m_ModifierCount;  // +0x5C1
+    signed char m_WaitCount;      // +0x5C2
+    char m_pad5C3[2];
+    bool m_Building;              // +0x5C5
+};
+
+void AICommandSequencer::Mod_PedAmbient()
+{
+    if (m_Building) {
+        if (m_CommandCount > 0 && m_ModifierCount < 60) {
+            Command* c = &m_Commands[m_CommandCount - 1];
+            void** slot = &m_Modifiers[m_ModifierCount];
+            if (c->m_FirstModifier == -1) {
+                c->m_FirstModifier = m_ModifierCount;
+            }
+            m_ModifierCount++;
+            if (slot) {
+                Class_0043C730 heap(DAT_00824D10);
+                *slot = new Class_00542FC0();
+            }
+        }
+    }
+}
+
+// ============================================================================
+// [VERIFIED] sub_0053E5B0 = AICommandSequencer::Mod_RequestVocal (0x0053E5B0, 218 B)
+// By: RRutherrfordd (Founder) | Flags: /O2 /Ot /Oy /G7 /Gd /GR /EHsc /Zp4
+// ============================================================================
+// bin: pc
+// va: 0x0053E5B0
+// what: Adds this modifier to the command being built: takes the next free modifier slot, notes it as the
+// what: command's first modifier if it has none yet, and fills it with a new modifier object.
+// tool: Claude Fable 5.2
+
+// AICommandSequencer::Mod_RequestVocal (PC 0x0053E5B0, 218 bytes)
+extern "C" int DAT_00824D10;
+
+struct Vector
+{
+    float x, y, z;
+};
+
+class Class_0043C730
+{
+public:
+    Class_0043C730(int a1) { sub_0043C710(a1); }
+    void sub_0043C710(int);
+    ~Class_0043C730();
+    int m_Field00;
+};
+
+class Class_00542FD0
+{
+public:
+    Class_00542FD0(const char*, float, bool);
+    char m_pad00[0x14];
+};
+
+struct Command
+{
+    void* m_Cmd;                  // +0x00
+    char m_pad04[0x8];
+    signed char m_FirstModifier;  // +0x0C
+    signed char m_FirstWait;      // +0x0D
+    char m_pad0E[2];
+};
+
+class AICommandSequencer
+{
+public:
+    void Mod_RequestVocal(const char* a1, float a2, bool a3);
+    char m_pad00[0x64];
+    Command m_Commands[30];       // +0x64
+    void* m_Modifiers[60];        // +0x244
+    void* m_Waits[40];            // +0x334
+    char m_pad3D4[0x1EC];
+    signed char m_CommandCount;   // +0x5C0
+    signed char m_ModifierCount;  // +0x5C1
+    signed char m_WaitCount;      // +0x5C2
+    char m_pad5C3[2];
+    bool m_Building;              // +0x5C5
+};
+
+void AICommandSequencer::Mod_RequestVocal(const char* a1, float a2, bool a3)
+{
+    if (m_Building) {
+        if (m_CommandCount > 0 && m_ModifierCount < 60) {
+            Command* c = &m_Commands[m_CommandCount - 1];
+            void** slot = &m_Modifiers[m_ModifierCount];
+            if (c->m_FirstModifier == -1) {
+                c->m_FirstModifier = m_ModifierCount;
+            }
+            m_ModifierCount++;
+            if (slot) {
+                Class_0043C730 heap(DAT_00824D10);
+                *slot = new Class_00542FD0(a1, a2, a3);
+            }
+        }
+    }
+}
+
+// ============================================================================
+// [VERIFIED] sub_0053E690 = AICommandSequencer::Mod_Shoot (0x0053E690, 213 B)
+// By: RRutherrfordd (Founder) | Flags: /O2 /Ot /Oy /G7 /Gd /GR /EHsc /Zp4
+// ============================================================================
+// bin: pc
+// va: 0x0053E690
+// what: Adds this modifier to the command being built: takes the next free modifier slot, notes it as the
+// what: command's first modifier if it has none yet, and fills it with a new modifier object.
+// tool: Claude Fable 5.2
+
+// AICommandSequencer::Mod_Shoot (PC 0x0053E690, 213 bytes)
+extern "C" int DAT_00824D10;
+
+struct Vector
+{
+    float x, y, z;
+};
+
+class Class_0043C730
+{
+public:
+    Class_0043C730(int a1) { sub_0043C710(a1); }
+    void sub_0043C710(int);
+    ~Class_0043C730();
+    int m_Field00;
+};
+
+class Class_005430E0
+{
+public:
+    Class_005430E0(bool, bool);
+    char m_pad00[0x10];
+};
+
+struct Command
+{
+    void* m_Cmd;                  // +0x00
+    char m_pad04[0x8];
+    signed char m_FirstModifier;  // +0x0C
+    signed char m_FirstWait;      // +0x0D
+    char m_pad0E[2];
+};
+
+class AICommandSequencer
+{
+public:
+    void Mod_Shoot(bool a1, bool a2);
+    char m_pad00[0x64];
+    Command m_Commands[30];       // +0x64
+    void* m_Modifiers[60];        // +0x244
+    void* m_Waits[40];            // +0x334
+    char m_pad3D4[0x1EC];
+    signed char m_CommandCount;   // +0x5C0
+    signed char m_ModifierCount;  // +0x5C1
+    signed char m_WaitCount;      // +0x5C2
+    char m_pad5C3[2];
+    bool m_Building;              // +0x5C5
+};
+
+void AICommandSequencer::Mod_Shoot(bool a1, bool a2)
+{
+    if (m_Building) {
+        if (m_CommandCount > 0 && m_ModifierCount < 60) {
+            Command* c = &m_Commands[m_CommandCount - 1];
+            void** slot = &m_Modifiers[m_ModifierCount];
+            if (c->m_FirstModifier == -1) {
+                c->m_FirstModifier = m_ModifierCount;
+            }
+            m_ModifierCount++;
+            if (slot) {
+                Class_0043C730 heap(DAT_00824D10);
+                *slot = new Class_005430E0(a1, a2);
+            }
+        }
+    }
+}
+
+// ============================================================================
+// [VERIFIED] sub_0053E770 = AICommandSequencer::Mod_StayInVehicle (0x0053E770, 197 B)
+// By: RRutherrfordd (Founder) | Flags: /O2 /Ot /Oy /G7 /Gd /GR /EHsc /Zp4
+// ============================================================================
+// bin: pc
+// va: 0x0053E770
+// what: Adds this modifier to the command being built: takes the next free modifier slot, notes it as the
+// what: command's first modifier if it has none yet, and fills it with a new modifier object.
+// tool: Claude Fable 5.2
+
+// AICommandSequencer::Mod_StayInVehicle (PC 0x0053E770, 197 bytes)
+extern "C" int DAT_00824D10;
+
+struct Vector
+{
+    float x, y, z;
+};
+
+class Class_0043C730
+{
+public:
+    Class_0043C730(int a1) { sub_0043C710(a1); }
+    void sub_0043C710(int);
+    ~Class_0043C730();
+    int m_Field00;
+};
+
+class Class_00543170
+{
+public:
+    Class_00543170();
+    char m_pad00[0xc];
+};
+
+struct Command
+{
+    void* m_Cmd;                  // +0x00
+    char m_pad04[0x8];
+    signed char m_FirstModifier;  // +0x0C
+    signed char m_FirstWait;      // +0x0D
+    char m_pad0E[2];
+};
+
+class AICommandSequencer
+{
+public:
+    void Mod_StayInVehicle();
+    char m_pad00[0x64];
+    Command m_Commands[30];       // +0x64
+    void* m_Modifiers[60];        // +0x244
+    void* m_Waits[40];            // +0x334
+    char m_pad3D4[0x1EC];
+    signed char m_CommandCount;   // +0x5C0
+    signed char m_ModifierCount;  // +0x5C1
+    signed char m_WaitCount;      // +0x5C2
+    char m_pad5C3[2];
+    bool m_Building;              // +0x5C5
+};
+
+void AICommandSequencer::Mod_StayInVehicle()
+{
+    if (m_Building) {
+        if (m_CommandCount > 0 && m_ModifierCount < 60) {
+            Command* c = &m_Commands[m_CommandCount - 1];
+            void** slot = &m_Modifiers[m_ModifierCount];
+            if (c->m_FirstModifier == -1) {
+                c->m_FirstModifier = m_ModifierCount;
+            }
+            m_ModifierCount++;
+            if (slot) {
+                Class_0043C730 heap(DAT_00824D10);
+                *slot = new Class_00543170();
+            }
+        }
+    }
+}
+
+// ============================================================================
+// [VERIFIED] sub_0053E840 = AICommandSequencer::Mod_Stop (0x0053E840, 197 B)
+// By: RRutherrfordd (Founder) | Flags: /O2 /Ot /Oy /G7 /Gd /GR /EHsc /Zp4
+// ============================================================================
+// bin: pc
+// va: 0x0053E840
+// what: Adds this modifier to the command being built: takes the next free modifier slot, notes it as the
+// what: command's first modifier if it has none yet, and fills it with a new modifier object.
+// tool: Claude Fable 5.2
+
+// AICommandSequencer::Mod_Stop (PC 0x0053E840, 197 bytes)
+extern "C" int DAT_00824D10;
+
+struct Vector
+{
+    float x, y, z;
+};
+
+class Class_0043C730
+{
+public:
+    Class_0043C730(int a1) { sub_0043C710(a1); }
+    void sub_0043C710(int);
+    ~Class_0043C730();
+    int m_Field00;
+};
+
+class Class_005431C0
+{
+public:
+    Class_005431C0();
+    char m_pad00[0x8];
+};
+
+struct Command
+{
+    void* m_Cmd;                  // +0x00
+    char m_pad04[0x8];
+    signed char m_FirstModifier;  // +0x0C
+    signed char m_FirstWait;      // +0x0D
+    char m_pad0E[2];
+};
+
+class AICommandSequencer
+{
+public:
+    void Mod_Stop();
+    char m_pad00[0x64];
+    Command m_Commands[30];       // +0x64
+    void* m_Modifiers[60];        // +0x244
+    void* m_Waits[40];            // +0x334
+    char m_pad3D4[0x1EC];
+    signed char m_CommandCount;   // +0x5C0
+    signed char m_ModifierCount;  // +0x5C1
+    signed char m_WaitCount;      // +0x5C2
+    char m_pad5C3[2];
+    bool m_Building;              // +0x5C5
+};
+
+void AICommandSequencer::Mod_Stop()
+{
+    if (m_Building) {
+        if (m_CommandCount > 0 && m_ModifierCount < 60) {
+            Command* c = &m_Commands[m_CommandCount - 1];
+            void** slot = &m_Modifiers[m_ModifierCount];
+            if (c->m_FirstModifier == -1) {
+                c->m_FirstModifier = m_ModifierCount;
+            }
+            m_ModifierCount++;
+            if (slot) {
+                Class_0043C730 heap(DAT_00824D10);
+                *slot = new Class_005431C0();
+            }
+        }
+    }
+}
+
+// ============================================================================
+// [VERIFIED] sub_0053E910 = AICommandSequencer::Mod_Tunable (0x0053E910, 218 B)
+// By: RRutherrfordd (Founder) | Flags: /O2 /Ot /Oy /G7 /Gd /GR /EHsc /Zp4
+// ============================================================================
+// bin: pc
+// va: 0x0053E910
+// what: Adds this modifier to the command being built: takes the next free modifier slot, notes it as the
+// what: command's first modifier if it has none yet, and fills it with a new modifier object.
+// tool: Claude Fable 5.2
+
+// AICommandSequencer::Mod_Tunable (PC 0x0053E910, 218 bytes)
+extern "C" int DAT_00824D10;
+
+struct Vector
+{
+    float x, y, z;
+};
+
+class Class_0043C730
+{
+public:
+    Class_0043C730(int a1) { sub_0043C710(a1); }
+    void sub_0043C710(int);
+    ~Class_0043C730();
+    int m_Field00;
+};
+
+class Class_00543210
+{
+public:
+    Class_00543210(unsigned int, float, bool);
+    char m_pad00[0x1c];
+};
+
+struct Command
+{
+    void* m_Cmd;                  // +0x00
+    char m_pad04[0x8];
+    signed char m_FirstModifier;  // +0x0C
+    signed char m_FirstWait;      // +0x0D
+    char m_pad0E[2];
+};
+
+class AICommandSequencer
+{
+public:
+    void Mod_Tunable(unsigned int a1, float a2, bool a3);
+    char m_pad00[0x64];
+    Command m_Commands[30];       // +0x64
+    void* m_Modifiers[60];        // +0x244
+    void* m_Waits[40];            // +0x334
+    char m_pad3D4[0x1EC];
+    signed char m_CommandCount;   // +0x5C0
+    signed char m_ModifierCount;  // +0x5C1
+    signed char m_WaitCount;      // +0x5C2
+    char m_pad5C3[2];
+    bool m_Building;              // +0x5C5
+};
+
+void AICommandSequencer::Mod_Tunable(unsigned int a1, float a2, bool a3)
+{
+    if (m_Building) {
+        if (m_CommandCount > 0 && m_ModifierCount < 60) {
+            Command* c = &m_Commands[m_CommandCount - 1];
+            void** slot = &m_Modifiers[m_ModifierCount];
+            if (c->m_FirstModifier == -1) {
+                c->m_FirstModifier = m_ModifierCount;
+            }
+            m_ModifierCount++;
+            if (slot) {
+                Class_0043C730 heap(DAT_00824D10);
+                *slot = new Class_00543210(a1, a2, a3);
+            }
+        }
+    }
+}
+
+// ============================================================================
+// [VERIFIED] sub_0053E9F0 = AICommandSequencer::Mod_UseVehicleExtentsForAccuracy (0x0053E9F0, 204 B)
+// By: RRutherrfordd (Founder) | Flags: /O2 /Ot /Oy /G7 /Gd /GR /EHsc /Zp4
+// ============================================================================
+// bin: pc
+// va: 0x0053E9F0
+// what: Adds this modifier to the command being built: takes the next free modifier slot, notes it as the
+// what: command's first modifier if it has none yet, and fills it with a new modifier object.
+// tool: Claude Fable 5.2
+
+// AICommandSequencer::Mod_UseVehicleExtentsForAccuracy (PC 0x0053E9F0, 204 bytes)
+extern "C" int DAT_00824D10;
+
+struct Vector
+{
+    float x, y, z;
+};
+
+class Class_0043C730
+{
+public:
+    Class_0043C730(int a1) { sub_0043C710(a1); }
+    void sub_0043C710(int);
+    ~Class_0043C730();
+    int m_Field00;
+};
+
+class Class_00543340
+{
+public:
+    Class_00543340(bool);
+    char m_pad00[0xc];
+};
+
+struct Command
+{
+    void* m_Cmd;                  // +0x00
+    char m_pad04[0x8];
+    signed char m_FirstModifier;  // +0x0C
+    signed char m_FirstWait;      // +0x0D
+    char m_pad0E[2];
+};
+
+class AICommandSequencer
+{
+public:
+    void Mod_UseVehicleExtentsForAccuracy(bool a1);
+    char m_pad00[0x64];
+    Command m_Commands[30];       // +0x64
+    void* m_Modifiers[60];        // +0x244
+    void* m_Waits[40];            // +0x334
+    char m_pad3D4[0x1EC];
+    signed char m_CommandCount;   // +0x5C0
+    signed char m_ModifierCount;  // +0x5C1
+    signed char m_WaitCount;      // +0x5C2
+    char m_pad5C3[2];
+    bool m_Building;              // +0x5C5
+};
+
+void AICommandSequencer::Mod_UseVehicleExtentsForAccuracy(bool a1)
+{
+    if (m_Building) {
+        if (m_CommandCount > 0 && m_ModifierCount < 60) {
+            Command* c = &m_Commands[m_CommandCount - 1];
+            void** slot = &m_Modifiers[m_ModifierCount];
+            if (c->m_FirstModifier == -1) {
+                c->m_FirstModifier = m_ModifierCount;
+            }
+            m_ModifierCount++;
+            if (slot) {
+                Class_0043C730 heap(DAT_00824D10);
+                *slot = new Class_00543340(a1);
+            }
+        }
+    }
+}
+
+// ============================================================================
+// [VERIFIED] sub_0053EAC0 = AICommandSequencer::Mod_VehicleCatchUpLogic (0x0053EAC0, 223 B)
+// By: RRutherrfordd (Founder) | Flags: /O2 /Ot /Oy /G7 /Gd /GR /EHsc /Zp4
+// ============================================================================
+// bin: pc
+// va: 0x0053EAC0
+// what: Adds this modifier to the command being built: takes the next free modifier slot, notes it as the
+// what: command's first modifier if it has none yet, and fills it with a new modifier object.
+// tool: Claude Fable 5.2
+
+// AICommandSequencer::Mod_VehicleCatchUpLogic (PC 0x0053EAC0, 223 bytes)
+extern "C" int DAT_00824D10;
+
+struct Vector
+{
+    float x, y, z;
+};
+
+class Class_0043C730
+{
+public:
+    Class_0043C730(int a1) { sub_0043C710(a1); }
+    void sub_0043C710(int);
+    ~Class_0043C730();
+    int m_Field00;
+};
+
+class Class_005433B0
+{
+public:
+    Class_005433B0(float, float, float, float);
+    char m_pad00[0x18];
+};
+
+struct Command
+{
+    void* m_Cmd;                  // +0x00
+    char m_pad04[0x8];
+    signed char m_FirstModifier;  // +0x0C
+    signed char m_FirstWait;      // +0x0D
+    char m_pad0E[2];
+};
+
+class AICommandSequencer
+{
+public:
+    void Mod_VehicleCatchUpLogic(float a1, float a2, float a3, float a4);
+    char m_pad00[0x64];
+    Command m_Commands[30];       // +0x64
+    void* m_Modifiers[60];        // +0x244
+    void* m_Waits[40];            // +0x334
+    char m_pad3D4[0x1EC];
+    signed char m_CommandCount;   // +0x5C0
+    signed char m_ModifierCount;  // +0x5C1
+    signed char m_WaitCount;      // +0x5C2
+    char m_pad5C3[2];
+    bool m_Building;              // +0x5C5
+};
+
+void AICommandSequencer::Mod_VehicleCatchUpLogic(float a1, float a2, float a3, float a4)
+{
+    if (m_Building) {
+        if (m_CommandCount > 0 && m_ModifierCount < 60) {
+            Command* c = &m_Commands[m_CommandCount - 1];
+            void** slot = &m_Modifiers[m_ModifierCount];
+            if (c->m_FirstModifier == -1) {
+                c->m_FirstModifier = m_ModifierCount;
+            }
+            m_ModifierCount++;
+            if (slot) {
+                Class_0043C730 heap(DAT_00824D10);
+                *slot = new Class_005433B0(a1, a2, a3, a4);
+            }
+        }
+    }
+}
+
+// ============================================================================
+// [VERIFIED] sub_0053EBA0 = AICommandSequencer::Mod_VehicleCollisionStun (0x0053EBA0, 213 B)
+// By: RRutherrfordd (Founder) | Flags: /O2 /Ot /Oy /G7 /Gd /GR /EHsc /Zp4
+// ============================================================================
+// bin: pc
+// va: 0x0053EBA0
+// what: Adds this modifier to the command being built: takes the next free modifier slot, notes it as the
+// what: command's first modifier if it has none yet, and fills it with a new modifier object.
+// tool: Claude Fable 5.2
+
+// AICommandSequencer::Mod_VehicleCollisionStun (PC 0x0053EBA0, 213 bytes)
+extern "C" int DAT_00824D10;
+
+struct Vector
+{
+    float x, y, z;
+};
+
+class Class_0043C730
+{
+public:
+    Class_0043C730(int a1) { sub_0043C710(a1); }
+    void sub_0043C710(int);
+    ~Class_0043C730();
+    int m_Field00;
+};
+
+class Class_005433E0
+{
+public:
+    Class_005433E0(float, float);
+    char m_pad00[0x10];
+};
+
+struct Command
+{
+    void* m_Cmd;                  // +0x00
+    char m_pad04[0x8];
+    signed char m_FirstModifier;  // +0x0C
+    signed char m_FirstWait;      // +0x0D
+    char m_pad0E[2];
+};
+
+class AICommandSequencer
+{
+public:
+    void Mod_VehicleCollisionStun(float a1, float a2);
+    char m_pad00[0x64];
+    Command m_Commands[30];       // +0x64
+    void* m_Modifiers[60];        // +0x244
+    void* m_Waits[40];            // +0x334
+    char m_pad3D4[0x1EC];
+    signed char m_CommandCount;   // +0x5C0
+    signed char m_ModifierCount;  // +0x5C1
+    signed char m_WaitCount;      // +0x5C2
+    char m_pad5C3[2];
+    bool m_Building;              // +0x5C5
+};
+
+void AICommandSequencer::Mod_VehicleCollisionStun(float a1, float a2)
+{
+    if (m_Building) {
+        if (m_CommandCount > 0 && m_ModifierCount < 60) {
+            Command* c = &m_Commands[m_CommandCount - 1];
+            void** slot = &m_Modifiers[m_ModifierCount];
+            if (c->m_FirstModifier == -1) {
+                c->m_FirstModifier = m_ModifierCount;
+            }
+            m_ModifierCount++;
+            if (slot) {
+                Class_0043C730 heap(DAT_00824D10);
+                *slot = new Class_005433E0(a1, a2);
+            }
+        }
+    }
+}
+
+// ============================================================================
+// [VERIFIED] sub_0053EC80 = AICommandSequencer::Mod_VehicleContinueAtEndOfPath (0x0053EC80, 204 B)
+// By: RRutherrfordd (Founder) | Flags: /O2 /Ot /Oy /G7 /Gd /GR /EHsc /Zp4
+// ============================================================================
+// bin: pc
+// va: 0x0053EC80
+// what: Adds this modifier to the command being built: takes the next free modifier slot, notes it as the
+// what: command's first modifier if it has none yet, and fills it with a new modifier object.
+// tool: Claude Fable 5.2
+
+// AICommandSequencer::Mod_VehicleContinueAtEndOfPath (PC 0x0053EC80, 204 bytes)
+extern "C" int DAT_00824D10;
+
+struct Vector
+{
+    float x, y, z;
+};
+
+class Class_0043C730
+{
+public:
+    Class_0043C730(int a1) { sub_0043C710(a1); }
+    void sub_0043C710(int);
+    ~Class_0043C730();
+    int m_Field00;
+};
+
+class Class_00543420
+{
+public:
+    Class_00543420(bool);
+    char m_pad00[0xc];
+};
+
+struct Command
+{
+    void* m_Cmd;                  // +0x00
+    char m_pad04[0x8];
+    signed char m_FirstModifier;  // +0x0C
+    signed char m_FirstWait;      // +0x0D
+    char m_pad0E[2];
+};
+
+class AICommandSequencer
+{
+public:
+    void Mod_VehicleContinueAtEndOfPath(bool a1);
+    char m_pad00[0x64];
+    Command m_Commands[30];       // +0x64
+    void* m_Modifiers[60];        // +0x244
+    void* m_Waits[40];            // +0x334
+    char m_pad3D4[0x1EC];
+    signed char m_CommandCount;   // +0x5C0
+    signed char m_ModifierCount;  // +0x5C1
+    signed char m_WaitCount;      // +0x5C2
+    char m_pad5C3[2];
+    bool m_Building;              // +0x5C5
+};
+
+void AICommandSequencer::Mod_VehicleContinueAtEndOfPath(bool a1)
+{
+    if (m_Building) {
+        if (m_CommandCount > 0 && m_ModifierCount < 60) {
+            Command* c = &m_Commands[m_CommandCount - 1];
+            void** slot = &m_Modifiers[m_ModifierCount];
+            if (c->m_FirstModifier == -1) {
+                c->m_FirstModifier = m_ModifierCount;
+            }
+            m_ModifierCount++;
+            if (slot) {
+                Class_0043C730 heap(DAT_00824D10);
+                *slot = new Class_00543420(a1);
+            }
+        }
+    }
+}
+
+// ============================================================================
+// [VERIFIED] sub_0053ED50 = AICommandSequencer::Mod_VehicleMaxSpeedKMH (0x0053ED50, 204 B)
+// By: RRutherrfordd (Founder) | Flags: /O2 /Ot /Oy /G7 /Gd /GR /EHsc /Zp4
+// ============================================================================
+// bin: pc
+// va: 0x0053ED50
+// what: Adds this modifier to the command being built: takes the next free modifier slot, notes it as the
+// what: command's first modifier if it has none yet, and fills it with a new modifier object.
+// tool: Claude Fable 5.2
+
+// AICommandSequencer::Mod_VehicleMaxSpeedKMH (PC 0x0053ED50, 204 bytes)
+extern "C" int DAT_00824D10;
+
+struct Vector
+{
+    float x, y, z;
+};
+
+class Class_0043C730
+{
+public:
+    Class_0043C730(int a1) { sub_0043C710(a1); }
+    void sub_0043C710(int);
+    ~Class_0043C730();
+    int m_Field00;
+};
+
+class Class_00543470
+{
+public:
+    Class_00543470(float);
+    char m_pad00[0xc];
+};
+
+struct Command
+{
+    void* m_Cmd;                  // +0x00
+    char m_pad04[0x8];
+    signed char m_FirstModifier;  // +0x0C
+    signed char m_FirstWait;      // +0x0D
+    char m_pad0E[2];
+};
+
+class AICommandSequencer
+{
+public:
+    void Mod_VehicleMaxSpeedKMH(float a1);
+    char m_pad00[0x64];
+    Command m_Commands[30];       // +0x64
+    void* m_Modifiers[60];        // +0x244
+    void* m_Waits[40];            // +0x334
+    char m_pad3D4[0x1EC];
+    signed char m_CommandCount;   // +0x5C0
+    signed char m_ModifierCount;  // +0x5C1
+    signed char m_WaitCount;      // +0x5C2
+    char m_pad5C3[2];
+    bool m_Building;              // +0x5C5
+};
+
+void AICommandSequencer::Mod_VehicleMaxSpeedKMH(float a1)
+{
+    if (m_Building) {
+        if (m_CommandCount > 0 && m_ModifierCount < 60) {
+            Command* c = &m_Commands[m_CommandCount - 1];
+            void** slot = &m_Modifiers[m_ModifierCount];
+            if (c->m_FirstModifier == -1) {
+                c->m_FirstModifier = m_ModifierCount;
+            }
+            m_ModifierCount++;
+            if (slot) {
+                Class_0043C730 heap(DAT_00824D10);
+                *slot = new Class_00543470(a1);
+            }
+        }
+    }
+}
+
+// ============================================================================
+// [VERIFIED] sub_0053EE20 = AICommandSequencer::Mod_VehicleNumLaps (0x0053EE20, 204 B)
+// By: RRutherrfordd (Founder) | Flags: /O2 /Ot /Oy /G7 /Gd /GR /EHsc /Zp4
+// ============================================================================
+// bin: pc
+// va: 0x0053EE20
+// what: Adds this modifier to the command being built: takes the next free modifier slot, notes it as the
+// what: command's first modifier if it has none yet, and fills it with a new modifier object.
+// tool: Claude Fable 5.2
+
+// AICommandSequencer::Mod_VehicleNumLaps (PC 0x0053EE20, 204 bytes)
+extern "C" int DAT_00824D10;
+
+struct Vector
+{
+    float x, y, z;
+};
+
+class Class_0043C730
+{
+public:
+    Class_0043C730(int a1) { sub_0043C710(a1); }
+    void sub_0043C710(int);
+    ~Class_0043C730();
+    int m_Field00;
+};
+
+class Class_005434C0
+{
+public:
+    Class_005434C0(int);
+    char m_pad00[0xc];
+};
+
+struct Command
+{
+    void* m_Cmd;                  // +0x00
+    char m_pad04[0x8];
+    signed char m_FirstModifier;  // +0x0C
+    signed char m_FirstWait;      // +0x0D
+    char m_pad0E[2];
+};
+
+class AICommandSequencer
+{
+public:
+    void Mod_VehicleNumLaps(int a1);
+    char m_pad00[0x64];
+    Command m_Commands[30];       // +0x64
+    void* m_Modifiers[60];        // +0x244
+    void* m_Waits[40];            // +0x334
+    char m_pad3D4[0x1EC];
+    signed char m_CommandCount;   // +0x5C0
+    signed char m_ModifierCount;  // +0x5C1
+    signed char m_WaitCount;      // +0x5C2
+    char m_pad5C3[2];
+    bool m_Building;              // +0x5C5
+};
+
+void AICommandSequencer::Mod_VehicleNumLaps(int a1)
+{
+    if (m_Building) {
+        if (m_CommandCount > 0 && m_ModifierCount < 60) {
+            Command* c = &m_Commands[m_CommandCount - 1];
+            void** slot = &m_Modifiers[m_ModifierCount];
+            if (c->m_FirstModifier == -1) {
+                c->m_FirstModifier = m_ModifierCount;
+            }
+            m_ModifierCount++;
+            if (slot) {
+                Class_0043C730 heap(DAT_00824D10);
+                *slot = new Class_005434C0(a1);
+            }
+        }
+    }
+}
+
+// ============================================================================
+// [VERIFIED] sub_0053EEF0 = AICommandSequencer::Mod_VehiclePathSetInitialWaypoint (0x0053EEF0, 204 B)
+// By: RRutherrfordd (Founder) | Flags: /O2 /Ot /Oy /G7 /Gd /GR /EHsc /Zp4
+// ============================================================================
+// bin: pc
+// va: 0x0053EEF0
+// what: Adds this modifier to the command being built: takes the next free modifier slot, notes it as the
+// what: command's first modifier if it has none yet, and fills it with a new modifier object.
+// tool: Claude Fable 5.2
+
+// AICommandSequencer::Mod_VehiclePathSetInitialWaypoint (PC 0x0053EEF0, 204 bytes)
+extern "C" int DAT_00824D10;
+
+struct Vector
+{
+    float x, y, z;
+};
+
+class Class_0043C730
+{
+public:
+    Class_0043C730(int a1) { sub_0043C710(a1); }
+    void sub_0043C710(int);
+    ~Class_0043C730();
+    int m_Field00;
+};
+
+class Class_00543510
+{
+public:
+    Class_00543510(int);
+    char m_pad00[0xc];
+};
+
+struct Command
+{
+    void* m_Cmd;                  // +0x00
+    char m_pad04[0x8];
+    signed char m_FirstModifier;  // +0x0C
+    signed char m_FirstWait;      // +0x0D
+    char m_pad0E[2];
+};
+
+class AICommandSequencer
+{
+public:
+    void Mod_VehiclePathSetInitialWaypoint(int a1);
+    char m_pad00[0x64];
+    Command m_Commands[30];       // +0x64
+    void* m_Modifiers[60];        // +0x244
+    void* m_Waits[40];            // +0x334
+    char m_pad3D4[0x1EC];
+    signed char m_CommandCount;   // +0x5C0
+    signed char m_ModifierCount;  // +0x5C1
+    signed char m_WaitCount;      // +0x5C2
+    char m_pad5C3[2];
+    bool m_Building;              // +0x5C5
+};
+
+void AICommandSequencer::Mod_VehiclePathSetInitialWaypoint(int a1)
+{
+    if (m_Building) {
+        if (m_CommandCount > 0 && m_ModifierCount < 60) {
+            Command* c = &m_Commands[m_CommandCount - 1];
+            void** slot = &m_Modifiers[m_ModifierCount];
+            if (c->m_FirstModifier == -1) {
+                c->m_FirstModifier = m_ModifierCount;
+            }
+            m_ModifierCount++;
+            if (slot) {
+                Class_0043C730 heap(DAT_00824D10);
+                *slot = new Class_00543510(a1);
+            }
+        }
+    }
+}
+
+// ============================================================================
+// [VERIFIED] sub_0053EFC0 = AICommandSequencer::Mod_VehicleStateChase (0x0053EFC0, 197 B)
+// By: RRutherrfordd (Founder) | Flags: /O2 /Ot /Oy /G7 /Gd /GR /EHsc /Zp4
+// ============================================================================
+// bin: pc
+// va: 0x0053EFC0
+// what: Adds this modifier to the command being built: takes the next free modifier slot, notes it as the
+// what: command's first modifier if it has none yet, and fills it with a new modifier object.
+// tool: Claude Fable 5.2
+
+// AICommandSequencer::Mod_VehicleStateChase (PC 0x0053EFC0, 197 bytes)
+extern "C" int DAT_00824D10;
+
+struct Vector
+{
+    float x, y, z;
+};
+
+class Class_0043C730
+{
+public:
+    Class_0043C730(int a1) { sub_0043C710(a1); }
+    void sub_0043C710(int);
+    ~Class_0043C730();
+    int m_Field00;
+};
+
+class Class_00543630
+{
+public:
+    Class_00543630();
+    char m_pad00[0x8];
+};
+
+struct Command
+{
+    void* m_Cmd;                  // +0x00
+    char m_pad04[0x8];
+    signed char m_FirstModifier;  // +0x0C
+    signed char m_FirstWait;      // +0x0D
+    char m_pad0E[2];
+};
+
+class AICommandSequencer
+{
+public:
+    void Mod_VehicleStateChase();
+    char m_pad00[0x64];
+    Command m_Commands[30];       // +0x64
+    void* m_Modifiers[60];        // +0x244
+    void* m_Waits[40];            // +0x334
+    char m_pad3D4[0x1EC];
+    signed char m_CommandCount;   // +0x5C0
+    signed char m_ModifierCount;  // +0x5C1
+    signed char m_WaitCount;      // +0x5C2
+    char m_pad5C3[2];
+    bool m_Building;              // +0x5C5
+};
+
+void AICommandSequencer::Mod_VehicleStateChase()
+{
+    if (m_Building) {
+        if (m_CommandCount > 0 && m_ModifierCount < 60) {
+            Command* c = &m_Commands[m_CommandCount - 1];
+            void** slot = &m_Modifiers[m_ModifierCount];
+            if (c->m_FirstModifier == -1) {
+                c->m_FirstModifier = m_ModifierCount;
+            }
+            m_ModifierCount++;
+            if (slot) {
+                Class_0043C730 heap(DAT_00824D10);
+                *slot = new Class_00543630();
+            }
+        }
+    }
+}
+
+// ============================================================================
+// [VERIFIED] sub_0053F090 = AICommandSequencer::Mod_VehicleShootingAggression (0x0053F090, 213 B)
+// By: RRutherrfordd (Founder) | Flags: /O2 /Ot /Oy /G7 /Gd /GR /EHsc /Zp4
+// ============================================================================
+// bin: pc
+// va: 0x0053F090
+// what: Adds this modifier to the command being built: takes the next free modifier slot, notes it as the
+// what: command's first modifier if it has none yet, and fills it with a new modifier object.
+// tool: Claude Fable 5.2
+
+// AICommandSequencer::Mod_VehicleShootingAggression (PC 0x0053F090, 213 bytes)
+extern "C" int DAT_00824D10;
+
+struct Vector
+{
+    float x, y, z;
+};
+
+class Class_0043C730
+{
+public:
+    Class_0043C730(int a1) { sub_0043C710(a1); }
+    void sub_0043C710(int);
+    ~Class_0043C730();
+    int m_Field00;
+};
+
+class Class_00543550
+{
+public:
+    Class_00543550(float, float);
+    char m_pad00[0x14];
+};
+
+struct Command
+{
+    void* m_Cmd;                  // +0x00
+    char m_pad04[0x8];
+    signed char m_FirstModifier;  // +0x0C
+    signed char m_FirstWait;      // +0x0D
+    char m_pad0E[2];
+};
+
+class AICommandSequencer
+{
+public:
+    void Mod_VehicleShootingAggression(float a1, float a2);
+    char m_pad00[0x64];
+    Command m_Commands[30];       // +0x64
+    void* m_Modifiers[60];        // +0x244
+    void* m_Waits[40];            // +0x334
+    char m_pad3D4[0x1EC];
+    signed char m_CommandCount;   // +0x5C0
+    signed char m_ModifierCount;  // +0x5C1
+    signed char m_WaitCount;      // +0x5C2
+    char m_pad5C3[2];
+    bool m_Building;              // +0x5C5
+};
+
+void AICommandSequencer::Mod_VehicleShootingAggression(float a1, float a2)
+{
+    if (m_Building) {
+        if (m_CommandCount > 0 && m_ModifierCount < 60) {
+            Command* c = &m_Commands[m_CommandCount - 1];
+            void** slot = &m_Modifiers[m_ModifierCount];
+            if (c->m_FirstModifier == -1) {
+                c->m_FirstModifier = m_ModifierCount;
+            }
+            m_ModifierCount++;
+            if (slot) {
+                Class_0043C730 heap(DAT_00824D10);
+                *slot = new Class_00543550(a1, a2);
+            }
+        }
+    }
+}
+
+// ============================================================================
+// [VERIFIED] sub_0053F170 = AICommandSequencer::Mod_VehicleStateFlee (0x0053F170, 197 B)
+// By: RRutherrfordd (Founder) | Flags: /O2 /Ot /Oy /G7 /Gd /GR /EHsc /Zp4
+// ============================================================================
+// bin: pc
+// va: 0x0053F170
+// what: Adds this modifier to the command being built: takes the next free modifier slot, notes it as the
+// what: command's first modifier if it has none yet, and fills it with a new modifier object.
+// tool: Claude Fable 5.2
+
+// AICommandSequencer::Mod_VehicleStateFlee (PC 0x0053F170, 197 bytes)
+extern "C" int DAT_00824D10;
+
+struct Vector
+{
+    float x, y, z;
+};
+
+class Class_0043C730
+{
+public:
+    Class_0043C730(int a1) { sub_0043C710(a1); }
+    void sub_0043C710(int);
+    ~Class_0043C730();
+    int m_Field00;
+};
+
+class Class_00543660
+{
+public:
+    Class_00543660();
+    char m_pad00[0x8];
+};
+
+struct Command
+{
+    void* m_Cmd;                  // +0x00
+    char m_pad04[0x8];
+    signed char m_FirstModifier;  // +0x0C
+    signed char m_FirstWait;      // +0x0D
+    char m_pad0E[2];
+};
+
+class AICommandSequencer
+{
+public:
+    void Mod_VehicleStateFlee();
+    char m_pad00[0x64];
+    Command m_Commands[30];       // +0x64
+    void* m_Modifiers[60];        // +0x244
+    void* m_Waits[40];            // +0x334
+    char m_pad3D4[0x1EC];
+    signed char m_CommandCount;   // +0x5C0
+    signed char m_ModifierCount;  // +0x5C1
+    signed char m_WaitCount;      // +0x5C2
+    char m_pad5C3[2];
+    bool m_Building;              // +0x5C5
+};
+
+void AICommandSequencer::Mod_VehicleStateFlee()
+{
+    if (m_Building) {
+        if (m_CommandCount > 0 && m_ModifierCount < 60) {
+            Command* c = &m_Commands[m_CommandCount - 1];
+            void** slot = &m_Modifiers[m_ModifierCount];
+            if (c->m_FirstModifier == -1) {
+                c->m_FirstModifier = m_ModifierCount;
+            }
+            m_ModifierCount++;
+            if (slot) {
+                Class_0043C730 heap(DAT_00824D10);
+                *slot = new Class_00543660();
+            }
+        }
+    }
+}
+
+// ============================================================================
+// [VERIFIED] sub_0053F240 = AICommandSequencer::Wait_And (0x0053F240, 197 B)
+// By: RRutherrfordd (Founder) | Flags: /O2 /Ot /Oy /G7 /Gd /GR /EHsc /Zp4
+// ============================================================================
+// bin: pc
+// va: 0x0053F240
+// what: Adds this wait condition to the command being built: takes the next free wait slot, notes it as the
+// what: command's first wait if it has none yet, and fills it with a new wait object.
+// tool: Claude Fable 5.2
+
+// AICommandSequencer::Wait_And (PC 0x0053F240, 197 bytes)
+extern "C" int DAT_00824D10;
+
+struct Vector
+{
+    float x, y, z;
+};
+
+class Class_0043C730
+{
+public:
+    Class_0043C730(int a1) { sub_0043C710(a1); }
+    void sub_0043C710(int);
+    ~Class_0043C730();
+    int m_Field00;
+};
+
+class Class_00546FE0
+{
+public:
+    Class_00546FE0();
+    char m_pad00[0xc];
+};
+
+struct Command
+{
+    void* m_Cmd;                  // +0x00
+    char m_pad04[0x8];
+    signed char m_FirstModifier;  // +0x0C
+    signed char m_FirstWait;      // +0x0D
+    char m_pad0E[2];
+};
+
+class AICommandSequencer
+{
+public:
+    void Wait_And();
+    char m_pad00[0x64];
+    Command m_Commands[30];       // +0x64
+    void* m_Modifiers[60];        // +0x244
+    void* m_Waits[40];            // +0x334
+    char m_pad3D4[0x1EC];
+    signed char m_CommandCount;   // +0x5C0
+    signed char m_ModifierCount;  // +0x5C1
+    signed char m_WaitCount;      // +0x5C2
+    char m_pad5C3[2];
+    bool m_Building;              // +0x5C5
+};
+
+void AICommandSequencer::Wait_And()
+{
+    if (m_Building) {
+        if (m_CommandCount > 0 && m_WaitCount < 40) {
+            Command* c = &m_Commands[m_CommandCount - 1];
+            void** slot = &m_Waits[m_WaitCount];
+            if (c->m_FirstWait == -1) {
+                c->m_FirstWait = m_WaitCount;
+            }
+            m_WaitCount++;
+            if (slot) {
+                Class_0043C730 heap(DAT_00824D10);
+                *slot = new Class_00546FE0();
+            }
+        }
+    }
+}
+
+// ============================================================================
+// [VERIFIED] sub_0053F310 = AICommandSequencer::Wait_AnimationPriority (0x0053F310, 213 B)
+// By: RRutherrfordd (Founder) | Flags: /O2 /Ot /Oy /G7 /Gd /GR /EHsc /Zp4
+// ============================================================================
+// bin: pc
+// va: 0x0053F310
+// what: Adds this wait condition to the command being built: takes the next free wait slot, notes it as the
+// what: command's first wait if it has none yet, and fills it with a new wait object.
+// tool: Claude Fable 5.2
+
+// AICommandSequencer::Wait_AnimationPriority (PC 0x0053F310, 213 bytes)
+extern "C" int DAT_00824D10;
+
+struct Vector
+{
+    float x, y, z;
+};
+
+class Class_0043C730
+{
+public:
+    Class_0043C730(int a1) { sub_0043C710(a1); }
+    void sub_0043C710(int);
+    ~Class_0043C730();
+    int m_Field00;
+};
+
+class Class_00547000
+{
+public:
+    Class_00547000(unsigned int, unsigned int);
+    char m_pad00[0x10];
+};
+
+struct Command
+{
+    void* m_Cmd;                  // +0x00
+    char m_pad04[0x8];
+    signed char m_FirstModifier;  // +0x0C
+    signed char m_FirstWait;      // +0x0D
+    char m_pad0E[2];
+};
+
+class AICommandSequencer
+{
+public:
+    void Wait_AnimationPriority(unsigned int a1, unsigned int a2);
+    char m_pad00[0x64];
+    Command m_Commands[30];       // +0x64
+    void* m_Modifiers[60];        // +0x244
+    void* m_Waits[40];            // +0x334
+    char m_pad3D4[0x1EC];
+    signed char m_CommandCount;   // +0x5C0
+    signed char m_ModifierCount;  // +0x5C1
+    signed char m_WaitCount;      // +0x5C2
+    char m_pad5C3[2];
+    bool m_Building;              // +0x5C5
+};
+
+void AICommandSequencer::Wait_AnimationPriority(unsigned int a1, unsigned int a2)
+{
+    if (m_Building) {
+        if (m_CommandCount > 0 && m_WaitCount < 40) {
+            Command* c = &m_Commands[m_CommandCount - 1];
+            void** slot = &m_Waits[m_WaitCount];
+            if (c->m_FirstWait == -1) {
+                c->m_FirstWait = m_WaitCount;
+            }
+            m_WaitCount++;
+            if (slot) {
+                Class_0043C730 heap(DAT_00824D10);
+                *slot = new Class_00547000(a1, a2);
+            }
+        }
+    }
+}
+
+// ============================================================================
+// [VERIFIED] sub_0053F3F0 = AICommandSequencer::Wait_Completion (0x0053F3F0, 204 B)
+// By: RRutherrfordd (Founder) | Flags: /O2 /Ot /Oy /G7 /Gd /GR /EHsc /Zp4
+// ============================================================================
+// bin: pc
+// va: 0x0053F3F0
+// what: Adds this wait condition to the command being built: takes the next free wait slot, notes it as the
+// what: command's first wait if it has none yet, and fills it with a new wait object.
+// tool: Claude Fable 5.2
+
+// AICommandSequencer::Wait_Completion (PC 0x0053F3F0, 204 bytes)
+extern "C" int DAT_00824D10;
+
+struct Vector
+{
+    float x, y, z;
+};
+
+class Class_0043C730
+{
+public:
+    Class_0043C730(int a1) { sub_0043C710(a1); }
+    void sub_0043C710(int);
+    ~Class_0043C730();
+    int m_Field00;
+};
+
+class Class_00547170
+{
+public:
+    Class_00547170(unsigned int);
+    char m_pad00[0xc];
+};
+
+struct Command
+{
+    void* m_Cmd;                  // +0x00
+    char m_pad04[0x8];
+    signed char m_FirstModifier;  // +0x0C
+    signed char m_FirstWait;      // +0x0D
+    char m_pad0E[2];
+};
+
+class AICommandSequencer
+{
+public:
+    void Wait_Completion(unsigned int a1);
+    char m_pad00[0x64];
+    Command m_Commands[30];       // +0x64
+    void* m_Modifiers[60];        // +0x244
+    void* m_Waits[40];            // +0x334
+    char m_pad3D4[0x1EC];
+    signed char m_CommandCount;   // +0x5C0
+    signed char m_ModifierCount;  // +0x5C1
+    signed char m_WaitCount;      // +0x5C2
+    char m_pad5C3[2];
+    bool m_Building;              // +0x5C5
+};
+
+void AICommandSequencer::Wait_Completion(unsigned int a1)
+{
+    if (m_Building) {
+        if (m_CommandCount > 0 && m_WaitCount < 40) {
+            Command* c = &m_Commands[m_CommandCount - 1];
+            void** slot = &m_Waits[m_WaitCount];
+            if (c->m_FirstWait == -1) {
+                c->m_FirstWait = m_WaitCount;
+            }
+            m_WaitCount++;
+            if (slot) {
+                Class_0043C730 heap(DAT_00824D10);
+                *slot = new Class_00547170(a1);
+            }
+        }
+    }
+}
+
+// ============================================================================
+// [VERIFIED] sub_0053F4C0 = AICommandSequencer::Wait_DistanceFromPosition (0x0053F4C0, 223 B)
+// By: RRutherrfordd (Founder) | Flags: /O2 /Ot /Oy /G7 /Gd /GR /EHsc /Zp4
+// ============================================================================
+// bin: pc
+// va: 0x0053F4C0
+// what: Adds this wait condition to the command being built: takes the next free wait slot, notes it as the
+// what: command's first wait if it has none yet, and fills it with a new wait object.
+// tool: Claude Fable 5.2
+
+// AICommandSequencer::Wait_DistanceFromPosition (PC 0x0053F4C0, 223 bytes)
+extern "C" int DAT_00824D10;
+
+struct Vector
+{
+    float x, y, z;
+};
+
+class Class_0043C730
+{
+public:
+    Class_0043C730(int a1) { sub_0043C710(a1); }
+    void sub_0043C710(int);
+    ~Class_0043C730();
+    int m_Field00;
+};
+
+class Class_005471D0
+{
+public:
+    Class_005471D0(unsigned int, const Vector&, float, bool);
+    char m_pad00[0x20];
+};
+
+struct Command
+{
+    void* m_Cmd;                  // +0x00
+    char m_pad04[0x8];
+    signed char m_FirstModifier;  // +0x0C
+    signed char m_FirstWait;      // +0x0D
+    char m_pad0E[2];
+};
+
+class AICommandSequencer
+{
+public:
+    void Wait_DistanceFromPosition(unsigned int a1, Vector a2, float a3, bool a4);
+    char m_pad00[0x64];
+    Command m_Commands[30];       // +0x64
+    void* m_Modifiers[60];        // +0x244
+    void* m_Waits[40];            // +0x334
+    char m_pad3D4[0x1EC];
+    signed char m_CommandCount;   // +0x5C0
+    signed char m_ModifierCount;  // +0x5C1
+    signed char m_WaitCount;      // +0x5C2
+    char m_pad5C3[2];
+    bool m_Building;              // +0x5C5
+};
+
+void AICommandSequencer::Wait_DistanceFromPosition(unsigned int a1, Vector a2, float a3, bool a4)
+{
+    if (m_Building) {
+        if (m_CommandCount > 0 && m_WaitCount < 40) {
+            Command* c = &m_Commands[m_CommandCount - 1];
+            void** slot = &m_Waits[m_WaitCount];
+            if (c->m_FirstWait == -1) {
+                c->m_FirstWait = m_WaitCount;
+            }
+            m_WaitCount++;
+            if (slot) {
+                Class_0043C730 heap(DAT_00824D10);
+                *slot = new Class_005471D0(a1, a2, a3, a4);
+            }
+        }
+    }
+}
+
+// ============================================================================
+// [VERIFIED] sub_0053F5A0 = AICommandSequencer::Wait_HearGunshot (0x0053F5A0, 204 B)
+// By: RRutherrfordd (Founder) | Flags: /O2 /Ot /Oy /G7 /Gd /GR /EHsc /Zp4
+// ============================================================================
+// bin: pc
+// va: 0x0053F5A0
+// what: Adds this wait condition to the command being built: takes the next free wait slot, notes it as the
+// what: command's first wait if it has none yet, and fills it with a new wait object.
+// tool: Claude Fable 5.2
+
+// AICommandSequencer::Wait_HearGunshot (PC 0x0053F5A0, 204 bytes)
+extern "C" int DAT_00824D10;
+
+struct Vector
+{
+    float x, y, z;
+};
+
+class Class_0043C730
+{
+public:
+    Class_0043C730(int a1) { sub_0043C710(a1); }
+    void sub_0043C710(int);
+    ~Class_0043C730();
+    int m_Field00;
+};
+
+class Class_00547240
+{
+public:
+    Class_00547240(unsigned int);
+    char m_pad00[0x14];
+};
+
+struct Command
+{
+    void* m_Cmd;                  // +0x00
+    char m_pad04[0x8];
+    signed char m_FirstModifier;  // +0x0C
+    signed char m_FirstWait;      // +0x0D
+    char m_pad0E[2];
+};
+
+class AICommandSequencer
+{
+public:
+    void Wait_HearGunshot(unsigned int a1);
+    char m_pad00[0x64];
+    Command m_Commands[30];       // +0x64
+    void* m_Modifiers[60];        // +0x244
+    void* m_Waits[40];            // +0x334
+    char m_pad3D4[0x1EC];
+    signed char m_CommandCount;   // +0x5C0
+    signed char m_ModifierCount;  // +0x5C1
+    signed char m_WaitCount;      // +0x5C2
+    char m_pad5C3[2];
+    bool m_Building;              // +0x5C5
+};
+
+void AICommandSequencer::Wait_HearGunshot(unsigned int a1)
+{
+    if (m_Building) {
+        if (m_CommandCount > 0 && m_WaitCount < 40) {
+            Command* c = &m_Commands[m_CommandCount - 1];
+            void** slot = &m_Waits[m_WaitCount];
+            if (c->m_FirstWait == -1) {
+                c->m_FirstWait = m_WaitCount;
+            }
+            m_WaitCount++;
+            if (slot) {
+                Class_0043C730 heap(DAT_00824D10);
+                *slot = new Class_00547240(a1);
+            }
+        }
+    }
+}
+
+// ============================================================================
+// [VERIFIED] sub_0053F670 = AICommandSequencer::Wait_Indefinite (0x0053F670, 197 B)
+// By: RRutherrfordd (Founder) | Flags: /O2 /Ot /Oy /G7 /Gd /GR /EHsc /Zp4
+// ============================================================================
+// bin: pc
+// va: 0x0053F670
+// what: Adds this wait condition to the command being built: takes the next free wait slot, notes it as the
+// what: command's first wait if it has none yet, and fills it with a new wait object.
+// tool: Claude Fable 5.2
+
+// AICommandSequencer::Wait_Indefinite (PC 0x0053F670, 197 bytes)
+extern "C" int DAT_00824D10;
+
+struct Vector
+{
+    float x, y, z;
+};
+
+class Class_0043C730
+{
+public:
+    Class_0043C730(int a1) { sub_0043C710(a1); }
+    void sub_0043C710(int);
+    ~Class_0043C730();
+    int m_Field00;
+};
+
+class Class_005473D0
+{
+public:
+    Class_005473D0();
+    char m_pad00[0xc];
+};
+
+struct Command
+{
+    void* m_Cmd;                  // +0x00
+    char m_pad04[0x8];
+    signed char m_FirstModifier;  // +0x0C
+    signed char m_FirstWait;      // +0x0D
+    char m_pad0E[2];
+};
+
+class AICommandSequencer
+{
+public:
+    void Wait_Indefinite();
+    char m_pad00[0x64];
+    Command m_Commands[30];       // +0x64
+    void* m_Modifiers[60];        // +0x244
+    void* m_Waits[40];            // +0x334
+    char m_pad3D4[0x1EC];
+    signed char m_CommandCount;   // +0x5C0
+    signed char m_ModifierCount;  // +0x5C1
+    signed char m_WaitCount;      // +0x5C2
+    char m_pad5C3[2];
+    bool m_Building;              // +0x5C5
+};
+
+void AICommandSequencer::Wait_Indefinite()
+{
+    if (m_Building) {
+        if (m_CommandCount > 0 && m_WaitCount < 40) {
+            Command* c = &m_Commands[m_CommandCount - 1];
+            void** slot = &m_Waits[m_WaitCount];
+            if (c->m_FirstWait == -1) {
+                c->m_FirstWait = m_WaitCount;
+            }
+            m_WaitCount++;
+            if (slot) {
+                Class_0043C730 heap(DAT_00824D10);
+                *slot = new Class_005473D0();
+            }
+        }
+    }
+}
+
+// ============================================================================
+// [VERIFIED] sub_0053F740 = AICommandSequencer::Wait_Not (0x0053F740, 197 B)
+// By: RRutherrfordd (Founder) | Flags: /O2 /Ot /Oy /G7 /Gd /GR /EHsc /Zp4
+// ============================================================================
+// bin: pc
+// va: 0x0053F740
+// what: Adds this wait condition to the command being built: takes the next free wait slot, notes it as the
+// what: command's first wait if it has none yet, and fills it with a new wait object.
+// tool: Claude Fable 5.2
+
+// AICommandSequencer::Wait_Not (PC 0x0053F740, 197 bytes)
+extern "C" int DAT_00824D10;
+
+struct Vector
+{
+    float x, y, z;
+};
+
+class Class_0043C730
+{
+public:
+    Class_0043C730(int a1) { sub_0043C710(a1); }
+    void sub_0043C710(int);
+    ~Class_0043C730();
+    int m_Field00;
+};
+
+class Class_005473F0
+{
+public:
+    Class_005473F0();
+    char m_pad00[0xc];
+};
+
+struct Command
+{
+    void* m_Cmd;                  // +0x00
+    char m_pad04[0x8];
+    signed char m_FirstModifier;  // +0x0C
+    signed char m_FirstWait;      // +0x0D
+    char m_pad0E[2];
+};
+
+class AICommandSequencer
+{
+public:
+    void Wait_Not();
+    char m_pad00[0x64];
+    Command m_Commands[30];       // +0x64
+    void* m_Modifiers[60];        // +0x244
+    void* m_Waits[40];            // +0x334
+    char m_pad3D4[0x1EC];
+    signed char m_CommandCount;   // +0x5C0
+    signed char m_ModifierCount;  // +0x5C1
+    signed char m_WaitCount;      // +0x5C2
+    char m_pad5C3[2];
+    bool m_Building;              // +0x5C5
+};
+
+void AICommandSequencer::Wait_Not()
+{
+    if (m_Building) {
+        if (m_CommandCount > 0 && m_WaitCount < 40) {
+            Command* c = &m_Commands[m_CommandCount - 1];
+            void** slot = &m_Waits[m_WaitCount];
+            if (c->m_FirstWait == -1) {
+                c->m_FirstWait = m_WaitCount;
+            }
+            m_WaitCount++;
+            if (slot) {
+                Class_0043C730 heap(DAT_00824D10);
+                *slot = new Class_005473F0();
+            }
+        }
+    }
+}
+
+// ============================================================================
+// [VERIFIED] sub_0053F810 = AICommandSequencer::Wait_Time (0x0053F810, 213 B)
+// By: RRutherrfordd (Founder) | Flags: /O2 /Ot /Oy /G7 /Gd /GR /EHsc /Zp4
+// ============================================================================
+// bin: pc
+// va: 0x0053F810
+// what: Adds this wait condition to the command being built: takes the next free wait slot, notes it as the
+// what: command's first wait if it has none yet, and fills it with a new wait object.
+// tool: Claude Fable 5.2
+
+// AICommandSequencer::Wait_Time (PC 0x0053F810, 213 bytes)
+extern "C" int DAT_00824D10;
+
+struct Vector
+{
+    float x, y, z;
+};
+
+class Class_0043C730
+{
+public:
+    Class_0043C730(int a1) { sub_0043C710(a1); }
+    void sub_0043C710(int);
+    ~Class_0043C730();
+    int m_Field00;
+};
+
+class Class_00547780
+{
+public:
+    Class_00547780(unsigned int, float);
+    char m_pad00[0x10];
+};
+
+struct Command
+{
+    void* m_Cmd;                  // +0x00
+    char m_pad04[0x8];
+    signed char m_FirstModifier;  // +0x0C
+    signed char m_FirstWait;      // +0x0D
+    char m_pad0E[2];
+};
+
+class AICommandSequencer
+{
+public:
+    void Wait_Time(unsigned int a1, float a2);
+    char m_pad00[0x64];
+    Command m_Commands[30];       // +0x64
+    void* m_Modifiers[60];        // +0x244
+    void* m_Waits[40];            // +0x334
+    char m_pad3D4[0x1EC];
+    signed char m_CommandCount;   // +0x5C0
+    signed char m_ModifierCount;  // +0x5C1
+    signed char m_WaitCount;      // +0x5C2
+    char m_pad5C3[2];
+    bool m_Building;              // +0x5C5
+};
+
+void AICommandSequencer::Wait_Time(unsigned int a1, float a2)
+{
+    if (m_Building) {
+        if (m_CommandCount > 0 && m_WaitCount < 40) {
+            Command* c = &m_Commands[m_CommandCount - 1];
+            void** slot = &m_Waits[m_WaitCount];
+            if (c->m_FirstWait == -1) {
+                c->m_FirstWait = m_WaitCount;
+            }
+            m_WaitCount++;
+            if (slot) {
+                Class_0043C730 heap(DAT_00824D10);
+                *slot = new Class_00547780(a1, a2);
+            }
+        }
+    }
+}
+
+// ============================================================================
+// [VERIFIED] sub_0053F8F0 = AICommandSequencer::Wait_WantToAttack (0x0053F8F0, 204 B)
+// By: RRutherrfordd (Founder) | Flags: /O2 /Ot /Oy /G7 /Gd /GR /EHsc /Zp4
+// ============================================================================
+// bin: pc
+// va: 0x0053F8F0
+// what: Adds this wait condition to the command being built: takes the next free wait slot, notes it as the
+// what: command's first wait if it has none yet, and fills it with a new wait object.
+// tool: Claude Fable 5.2
+
+// AICommandSequencer::Wait_WantToAttack (PC 0x0053F8F0, 204 bytes)
+extern "C" int DAT_00824D10;
+
+struct Vector
+{
+    float x, y, z;
+};
+
+class Class_0043C730
+{
+public:
+    Class_0043C730(int a1) { sub_0043C710(a1); }
+    void sub_0043C710(int);
+    ~Class_0043C730();
+    int m_Field00;
+};
+
+class Class_005477D0
+{
+public:
+    Class_005477D0(unsigned int);
+    char m_pad00[0xc];
+};
+
+struct Command
+{
+    void* m_Cmd;                  // +0x00
+    char m_pad04[0x8];
+    signed char m_FirstModifier;  // +0x0C
+    signed char m_FirstWait;      // +0x0D
+    char m_pad0E[2];
+};
+
+class AICommandSequencer
+{
+public:
+    void Wait_WantToAttack(unsigned int a1);
+    char m_pad00[0x64];
+    Command m_Commands[30];       // +0x64
+    void* m_Modifiers[60];        // +0x244
+    void* m_Waits[40];            // +0x334
+    char m_pad3D4[0x1EC];
+    signed char m_CommandCount;   // +0x5C0
+    signed char m_ModifierCount;  // +0x5C1
+    signed char m_WaitCount;      // +0x5C2
+    char m_pad5C3[2];
+    bool m_Building;              // +0x5C5
+};
+
+void AICommandSequencer::Wait_WantToAttack(unsigned int a1)
+{
+    if (m_Building) {
+        if (m_CommandCount > 0 && m_WaitCount < 40) {
+            Command* c = &m_Commands[m_CommandCount - 1];
+            void** slot = &m_Waits[m_WaitCount];
+            if (c->m_FirstWait == -1) {
+                c->m_FirstWait = m_WaitCount;
+            }
+            m_WaitCount++;
+            if (slot) {
+                Class_0043C730 heap(DAT_00824D10);
+                *slot = new Class_005477D0(a1);
+            }
+        }
+    }
+}
+
 // [TODO] 0x0053F9C0 sub_0053F9C0 (75 B)
 // ============================================================================
 // [VERIFIED] sub_0053FA10 (0x0053FA10, 43 B)
@@ -235322,22 +238710,1634 @@ void Class_00540120::sub_00540120()
     ((Object*)(int)this + 32)->sub_004BF5B0();
 }
 
-// [TODO] 0x00540130 sub_00540130 (217 B)
-// [TODO] 0x00540210 sub_00540210 (222 B)
-// [TODO] 0x005402F0 sub_005402F0 (231 B)
-// [TODO] 0x005403E0 sub_005403E0 (231 B)
-// [TODO] 0x005404D0 sub_005404D0 (251 B)
-// [TODO] 0x005405D0 sub_005405D0 (236 B)
-// [TODO] 0x005406C0 sub_005406C0 (277 B)
-// [TODO] 0x005407E0 sub_005407E0 (280 B)
-// [TODO] 0x00540900 sub_00540900 (277 B)
-// [TODO] 0x00540A20 sub_00540A20 (280 B)
-// [TODO] 0x00540B40 sub_00540B40 (272 B)
-// [TODO] 0x00540D60 sub_00540D60 (282 B)
-// [TODO] 0x00540E80 sub_00540E80 (288 B)
-// [TODO] 0x00540FA0 sub_00540FA0 (277 B)
-// [TODO] 0x005410C0 sub_005410C0 (282 B)
-// [TODO] 0x005411E0 sub_005411E0 (288 B)
+// ============================================================================
+// [VERIFIED] sub_00540130 = AICommandSequencer::Cmd_Engage (0x00540130, 217 B)
+// By: RRutherrfordd (Founder) | Flags: /O2 /Ot /Oy /G7 /Gd /GR /EHsc /Zp4
+// ============================================================================
+// bin: pc
+// va: 0x00540130
+// what: Starts the next command of the sequence being built: takes the next command slot and fills it with a
+// what: new command object.
+// tool: Claude Fable 5.2
+
+// AICommandSequencer::Cmd_Engage (PC 0x00540130, 217 bytes)
+extern "C" int (__cdecl* DAT_0072F1F0)(const char*);
+
+struct ScriptObject
+{
+    char m_pad00[0x10];
+    int m_Id; // +0x10
+};
+
+ScriptObject* __cdecl sub_00444540(const char* name, int a2);   // finds a script object by name
+
+// The id a script names an object by: the number itself, or the id of the object with that name.
+__forceinline int ObjectId(const char* name)
+{
+    if (name == 0) {
+        return 0;
+    }
+    int id = DAT_0072F1F0(name);
+    if (id == 0) {
+        ScriptObject* object = sub_00444540(name, id);
+        if (object) {
+            id = object->m_Id;
+        }
+    }
+    return id;
+}
+
+extern "C" int DAT_00824D10;
+
+struct Vector
+{
+    float x, y, z;
+};
+
+class Class_0043C730
+{
+public:
+    Class_0043C730(int a1) { sub_0043C710(a1); }
+    void sub_0043C710(int);
+    ~Class_0043C730();
+    int m_Field00;
+};
+
+class Class_0053BF60
+{
+public:
+    Class_0053BF60(int);
+    char m_pad00[0xc];
+};
+
+struct Command
+{
+    void* m_Cmd;                  // +0x00
+    char m_pad04[0x8];
+    signed char m_FirstModifier;  // +0x0C
+    signed char m_FirstWait;      // +0x0D
+    char m_pad0E[2];
+};
+
+class AICommandSequencer
+{
+public:
+    void Cmd_Engage(const char* a1);
+    char m_pad00[0x64];
+    Command m_Commands[30];       // +0x64
+    void* m_Modifiers[60];        // +0x244
+    void* m_Waits[40];            // +0x334
+    char m_pad3D4[0x1EC];
+    signed char m_CommandCount;   // +0x5C0
+    signed char m_ModifierCount;  // +0x5C1
+    signed char m_WaitCount;      // +0x5C2
+    char m_pad5C3[2];
+    bool m_Building;              // +0x5C5
+};
+
+void AICommandSequencer::Cmd_Engage(const char* a1)
+{
+    if (m_Building) {
+        if (m_CommandCount < 30) {
+            void** slot = &m_Commands[m_CommandCount].m_Cmd;
+            m_CommandCount++;
+            if (slot) {
+                Class_0043C730 heap(DAT_00824D10);
+                *slot = new Class_0053BF60(ObjectId(a1));
+            }
+        }
+    }
+}
+
+// ============================================================================
+// [VERIFIED] sub_00540210 = AICommandSequencer::Cmd_EnterVehicle (0x00540210, 222 B)
+// By: RRutherrfordd (Founder) | Flags: /O2 /Ot /Oy /G7 /Gd /GR /EHsc /Zp4
+// ============================================================================
+// bin: pc
+// va: 0x00540210
+// what: Starts the next command of the sequence being built: takes the next command slot and fills it with a
+// what: new command object.
+// tool: Claude Fable 5.2
+
+// AICommandSequencer::Cmd_EnterVehicle (PC 0x00540210, 222 bytes)
+extern "C" int (__cdecl* DAT_0072F1F0)(const char*);
+
+struct ScriptObject
+{
+    char m_pad00[0x10];
+    int m_Id; // +0x10
+};
+
+ScriptObject* __cdecl sub_00444540(const char* name, int a2);   // finds a script object by name
+
+// The id a script names an object by: the number itself, or the id of the object with that name.
+__forceinline int ObjectId(const char* name)
+{
+    if (name == 0) {
+        return 0;
+    }
+    int id = DAT_0072F1F0(name);
+    if (id == 0) {
+        ScriptObject* object = sub_00444540(name, id);
+        if (object) {
+            id = object->m_Id;
+        }
+    }
+    return id;
+}
+
+extern "C" int DAT_00824D10;
+
+struct Vector
+{
+    float x, y, z;
+};
+
+class Class_0043C730
+{
+public:
+    Class_0043C730(int a1) { sub_0043C710(a1); }
+    void sub_0043C710(int);
+    ~Class_0043C730();
+    int m_Field00;
+};
+
+class Class_0053C0E0
+{
+public:
+    Class_0053C0E0(int, int);
+    char m_pad00[0x10];
+};
+
+struct Command
+{
+    void* m_Cmd;                  // +0x00
+    char m_pad04[0x8];
+    signed char m_FirstModifier;  // +0x0C
+    signed char m_FirstWait;      // +0x0D
+    char m_pad0E[2];
+};
+
+class AICommandSequencer
+{
+public:
+    void Cmd_EnterVehicle(const char* a1, int a2);
+    char m_pad00[0x64];
+    Command m_Commands[30];       // +0x64
+    void* m_Modifiers[60];        // +0x244
+    void* m_Waits[40];            // +0x334
+    char m_pad3D4[0x1EC];
+    signed char m_CommandCount;   // +0x5C0
+    signed char m_ModifierCount;  // +0x5C1
+    signed char m_WaitCount;      // +0x5C2
+    char m_pad5C3[2];
+    bool m_Building;              // +0x5C5
+};
+
+void AICommandSequencer::Cmd_EnterVehicle(const char* a1, int a2)
+{
+    if (m_Building) {
+        if (m_CommandCount < 30) {
+            void** slot = &m_Commands[m_CommandCount].m_Cmd;
+            m_CommandCount++;
+            if (slot) {
+                Class_0043C730 heap(DAT_00824D10);
+                *slot = new Class_0053C0E0(ObjectId(a1), a2);
+            }
+        }
+    }
+}
+
+// ============================================================================
+// [VERIFIED] sub_005402F0 = AICommandSequencer::Cmd_FleeFromObject (0x005402F0, 231 B)
+// By: RRutherrfordd (Founder) | Flags: /O2 /Ot /Oy /G7 /Gd /GR /EHsc /Zp4
+// ============================================================================
+// bin: pc
+// va: 0x005402F0
+// what: Starts the next command of the sequence being built: takes the next command slot and fills it with a
+// what: new command object.
+// tool: Claude Fable 5.2
+
+// AICommandSequencer::Cmd_FleeFromObject (PC 0x005402F0, 231 bytes)
+extern "C" int (__cdecl* DAT_0072F1F0)(const char*);
+
+struct ScriptObject
+{
+    char m_pad00[0x10];
+    int m_Id; // +0x10
+};
+
+ScriptObject* __cdecl sub_00444540(const char* name, int a2);   // finds a script object by name
+
+// The id a script names an object by: the number itself, or the id of the object with that name.
+__forceinline int ObjectId(const char* name)
+{
+    if (name == 0) {
+        return 0;
+    }
+    int id = DAT_0072F1F0(name);
+    if (id == 0) {
+        ScriptObject* object = sub_00444540(name, id);
+        if (object) {
+            id = object->m_Id;
+        }
+    }
+    return id;
+}
+
+extern "C" int DAT_00824D10;
+
+struct Vector
+{
+    float x, y, z;
+};
+
+class Class_0043C730
+{
+public:
+    Class_0043C730(int a1) { sub_0043C710(a1); }
+    void sub_0043C710(int);
+    ~Class_0043C730();
+    int m_Field00;
+};
+
+class Class_0053C1D0
+{
+public:
+    Class_0053C1D0(int, float, float);
+    char m_pad00[0x20];
+};
+
+struct Command
+{
+    void* m_Cmd;                  // +0x00
+    char m_pad04[0x8];
+    signed char m_FirstModifier;  // +0x0C
+    signed char m_FirstWait;      // +0x0D
+    char m_pad0E[2];
+};
+
+class AICommandSequencer
+{
+public:
+    void Cmd_FleeFromObject(const char* a1, float a2, float a3);
+    char m_pad00[0x64];
+    Command m_Commands[30];       // +0x64
+    void* m_Modifiers[60];        // +0x244
+    void* m_Waits[40];            // +0x334
+    char m_pad3D4[0x1EC];
+    signed char m_CommandCount;   // +0x5C0
+    signed char m_ModifierCount;  // +0x5C1
+    signed char m_WaitCount;      // +0x5C2
+    char m_pad5C3[2];
+    bool m_Building;              // +0x5C5
+};
+
+void AICommandSequencer::Cmd_FleeFromObject(const char* a1, float a2, float a3)
+{
+    if (m_Building) {
+        if (m_CommandCount < 30) {
+            void** slot = &m_Commands[m_CommandCount].m_Cmd;
+            m_CommandCount++;
+            if (slot) {
+                Class_0043C730 heap(DAT_00824D10);
+                *slot = new Class_0053C1D0(ObjectId(a1), a2, a3);
+            }
+        }
+    }
+}
+
+// ============================================================================
+// [VERIFIED] sub_005403E0 = AICommandSequencer::Cmd_FollowActor (0x005403E0, 231 B)
+// By: RRutherrfordd (Founder) | Flags: /O2 /Ot /Oy /G7 /Gd /GR /EHsc /Zp4
+// ============================================================================
+// bin: pc
+// va: 0x005403E0
+// what: Starts the next command of the sequence being built: takes the next command slot and fills it with a
+// what: new command object.
+// tool: Claude Fable 5.2
+
+// AICommandSequencer::Cmd_FollowActor (PC 0x005403E0, 231 bytes)
+extern "C" int (__cdecl* DAT_0072F1F0)(const char*);
+
+struct ScriptObject
+{
+    char m_pad00[0x10];
+    int m_Id; // +0x10
+};
+
+ScriptObject* __cdecl sub_00444540(const char* name, int a2);   // finds a script object by name
+
+// The id a script names an object by: the number itself, or the id of the object with that name.
+__forceinline int ObjectId(const char* name)
+{
+    if (name == 0) {
+        return 0;
+    }
+    int id = DAT_0072F1F0(name);
+    if (id == 0) {
+        ScriptObject* object = sub_00444540(name, id);
+        if (object) {
+            id = object->m_Id;
+        }
+    }
+    return id;
+}
+
+extern "C" int DAT_00824D10;
+
+struct Vector
+{
+    float x, y, z;
+};
+
+class Class_0043C730
+{
+public:
+    Class_0043C730(int a1) { sub_0043C710(a1); }
+    void sub_0043C710(int);
+    ~Class_0043C730();
+    int m_Field00;
+};
+
+class Class_0053C410
+{
+public:
+    Class_0053C410(int, float, float);
+    char m_pad00[0x14];
+};
+
+struct Command
+{
+    void* m_Cmd;                  // +0x00
+    char m_pad04[0x8];
+    signed char m_FirstModifier;  // +0x0C
+    signed char m_FirstWait;      // +0x0D
+    char m_pad0E[2];
+};
+
+class AICommandSequencer
+{
+public:
+    void Cmd_FollowActor(const char* a1, float a2, float a3);
+    char m_pad00[0x64];
+    Command m_Commands[30];       // +0x64
+    void* m_Modifiers[60];        // +0x244
+    void* m_Waits[40];            // +0x334
+    char m_pad3D4[0x1EC];
+    signed char m_CommandCount;   // +0x5C0
+    signed char m_ModifierCount;  // +0x5C1
+    signed char m_WaitCount;      // +0x5C2
+    char m_pad5C3[2];
+    bool m_Building;              // +0x5C5
+};
+
+void AICommandSequencer::Cmd_FollowActor(const char* a1, float a2, float a3)
+{
+    if (m_Building) {
+        if (m_CommandCount < 30) {
+            void** slot = &m_Commands[m_CommandCount].m_Cmd;
+            m_CommandCount++;
+            if (slot) {
+                Class_0043C730 heap(DAT_00824D10);
+                *slot = new Class_0053C410(ObjectId(a1), a2, a3);
+            }
+        }
+    }
+}
+
+// ============================================================================
+// [VERIFIED] sub_005404D0 = AICommandSequencer::Cmd_FollowPath (0x005404D0, 251 B)
+// By: RRutherrfordd (Founder) | Flags: /O2 /Ot /Oy /G7 /Gd /GR /EHsc /Zp4
+// ============================================================================
+// bin: pc
+// va: 0x005404D0
+// what: Starts the next command of the sequence being built: takes the next command slot and fills it with a
+// what: new command object.
+// tool: Claude Fable 5.2
+
+// AICommandSequencer::Cmd_FollowPath (PC 0x005404D0, 251 bytes)
+extern "C" int (__cdecl* DAT_0072F1F0)(const char*);
+
+struct ScriptObject
+{
+    char m_pad00[0x10];
+    int m_Id; // +0x10
+};
+
+ScriptObject* __cdecl sub_00444540(const char* name, int a2);   // finds a script object by name
+
+// The id a script names an object by: the number itself, or the id of the object with that name.
+__forceinline int ObjectId(const char* name)
+{
+    if (name == 0) {
+        return 0;
+    }
+    int id = DAT_0072F1F0(name);
+    if (id == 0) {
+        ScriptObject* object = sub_00444540(name, id);
+        if (object) {
+            id = object->m_Id;
+        }
+    }
+    return id;
+}
+
+extern "C" int DAT_00824D10;
+
+struct Vector
+{
+    float x, y, z;
+};
+
+class Class_0043C730
+{
+public:
+    Class_0043C730(int a1) { sub_0043C710(a1); }
+    void sub_0043C710(int);
+    ~Class_0043C730();
+    int m_Field00;
+};
+
+class Class_0053C2A0
+{
+public:
+    Class_0053C2A0(int, float, bool, bool, bool, bool, bool);
+    char m_pad00[0x1c];
+};
+
+struct Command
+{
+    void* m_Cmd;                  // +0x00
+    char m_pad04[0x8];
+    signed char m_FirstModifier;  // +0x0C
+    signed char m_FirstWait;      // +0x0D
+    char m_pad0E[2];
+};
+
+class AICommandSequencer
+{
+public:
+    void Cmd_FollowPath(const char* a1, float a2, bool a3, bool a4, bool a5, bool a6, bool a7);
+    char m_pad00[0x64];
+    Command m_Commands[30];       // +0x64
+    void* m_Modifiers[60];        // +0x244
+    void* m_Waits[40];            // +0x334
+    char m_pad3D4[0x1EC];
+    signed char m_CommandCount;   // +0x5C0
+    signed char m_ModifierCount;  // +0x5C1
+    signed char m_WaitCount;      // +0x5C2
+    char m_pad5C3[2];
+    bool m_Building;              // +0x5C5
+};
+
+void AICommandSequencer::Cmd_FollowPath(const char* a1, float a2, bool a3, bool a4, bool a5, bool a6, bool a7)
+{
+    if (m_Building) {
+        if (m_CommandCount < 30) {
+            void** slot = &m_Commands[m_CommandCount].m_Cmd;
+            m_CommandCount++;
+            if (slot) {
+                Class_0043C730 heap(DAT_00824D10);
+                *slot = new Class_0053C2A0(ObjectId(a1), a2, a3, a4, a5, a6, a7);
+            }
+        }
+    }
+}
+
+// ============================================================================
+// [VERIFIED] sub_005405D0 = AICommandSequencer::Cmd_MoveToObject (0x005405D0, 236 B)
+// By: RRutherrfordd (Founder) | Flags: /O2 /Ot /Oy /G7 /Gd /GR /EHsc /Zp4
+// ============================================================================
+// bin: pc
+// va: 0x005405D0
+// what: Starts the next command of the sequence being built: takes the next command slot and fills it with a
+// what: new command object.
+// tool: Claude Fable 5.2
+
+// AICommandSequencer::Cmd_MoveToObject (PC 0x005405D0, 236 bytes)
+extern "C" int (__cdecl* DAT_0072F1F0)(const char*);
+
+struct ScriptObject
+{
+    char m_pad00[0x10];
+    int m_Id; // +0x10
+};
+
+ScriptObject* __cdecl sub_00444540(const char* name, int a2);   // finds a script object by name
+
+// The id a script names an object by: the number itself, or the id of the object with that name.
+__forceinline int ObjectId(const char* name)
+{
+    if (name == 0) {
+        return 0;
+    }
+    int id = DAT_0072F1F0(name);
+    if (id == 0) {
+        ScriptObject* object = sub_00444540(name, id);
+        if (object) {
+            id = object->m_Id;
+        }
+    }
+    return id;
+}
+
+extern "C" int DAT_00824D10;
+
+struct Vector
+{
+    float x, y, z;
+};
+
+class Class_0043C730
+{
+public:
+    Class_0043C730(int a1) { sub_0043C710(a1); }
+    void sub_0043C710(int);
+    ~Class_0043C730();
+    int m_Field00;
+};
+
+class Class_0053C520
+{
+public:
+    Class_0053C520(int, float, float, bool);
+    char m_pad00[0x20];
+};
+
+struct Command
+{
+    void* m_Cmd;                  // +0x00
+    char m_pad04[0x8];
+    signed char m_FirstModifier;  // +0x0C
+    signed char m_FirstWait;      // +0x0D
+    char m_pad0E[2];
+};
+
+class AICommandSequencer
+{
+public:
+    void Cmd_MoveToObject(const char* a1, float a2, float a3, bool a4);
+    char m_pad00[0x64];
+    Command m_Commands[30];       // +0x64
+    void* m_Modifiers[60];        // +0x244
+    void* m_Waits[40];            // +0x334
+    char m_pad3D4[0x1EC];
+    signed char m_CommandCount;   // +0x5C0
+    signed char m_ModifierCount;  // +0x5C1
+    signed char m_WaitCount;      // +0x5C2
+    char m_pad5C3[2];
+    bool m_Building;              // +0x5C5
+};
+
+void AICommandSequencer::Cmd_MoveToObject(const char* a1, float a2, float a3, bool a4)
+{
+    if (m_Building) {
+        if (m_CommandCount < 30) {
+            void** slot = &m_Commands[m_CommandCount].m_Cmd;
+            m_CommandCount++;
+            if (slot) {
+                Class_0043C730 heap(DAT_00824D10);
+                *slot = new Class_0053C520(ObjectId(a1), a2, a3, a4);
+            }
+        }
+    }
+}
+
+// ============================================================================
+// [VERIFIED] sub_005406C0 = AICommandSequencer::Mod_DestroyObject (0x005406C0, 277 B)
+// By: RRutherrfordd (Founder) | Flags: /O2 /Ot /Oy /G7 /Gd /GR /EHsc /Zp4
+// ============================================================================
+// bin: pc
+// va: 0x005406C0
+// what: Adds this modifier to the command being built: takes the next free modifier slot, notes it as the
+// what: command's first modifier if it has none yet, and fills it with a new modifier object.
+// tool: Claude Fable 5.2
+
+// AICommandSequencer::Mod_DestroyObject (PC 0x005406C0, 277 bytes)
+extern "C" int (__cdecl* DAT_0072F1F0)(const char*);
+
+struct ScriptObject
+{
+    char m_pad00[0x10];
+    int m_Id; // +0x10
+};
+
+ScriptObject* __cdecl sub_00444540(const char* name, int a2);   // finds a script object by name
+
+// The id a script names an object by: the number itself, or the id of the object with that name.
+__forceinline int ObjectId(const char* name)
+{
+    if (name == 0) {
+        return 0;
+    }
+    int id = DAT_0072F1F0(name);
+    if (id == 0) {
+        ScriptObject* object = sub_00444540(name, id);
+        if (object) {
+            id = object->m_Id;
+        }
+    }
+    return id;
+}
+
+extern "C" int DAT_00824D10;
+
+struct Vector
+{
+    float x, y, z;
+};
+
+class Class_0043C730
+{
+public:
+    Class_0043C730(int a1) { sub_0043C710(a1); }
+    void sub_0043C710(int);
+    ~Class_0043C730();
+    int m_Field00;
+};
+
+class Class_00542C60
+{
+public:
+    Class_00542C60(int, float, bool);
+    char m_pad00[0x18];
+};
+
+struct Command
+{
+    void* m_Cmd;                  // +0x00
+    char m_pad04[0x8];
+    signed char m_FirstModifier;  // +0x0C
+    signed char m_FirstWait;      // +0x0D
+    char m_pad0E[2];
+};
+
+class AICommandSequencer
+{
+public:
+    void Mod_DestroyObject(const char* a1, float a2, bool a3);
+    char m_pad00[0x64];
+    Command m_Commands[30];       // +0x64
+    void* m_Modifiers[60];        // +0x244
+    void* m_Waits[40];            // +0x334
+    char m_pad3D4[0x1EC];
+    signed char m_CommandCount;   // +0x5C0
+    signed char m_ModifierCount;  // +0x5C1
+    signed char m_WaitCount;      // +0x5C2
+    char m_pad5C3[2];
+    bool m_Building;              // +0x5C5
+};
+
+void AICommandSequencer::Mod_DestroyObject(const char* a1, float a2, bool a3)
+{
+    if (m_Building) {
+        if (m_CommandCount > 0 && m_ModifierCount < 60) {
+            Command* c = &m_Commands[m_CommandCount - 1];
+            void** slot = &m_Modifiers[m_ModifierCount];
+            if (c->m_FirstModifier == -1) {
+                c->m_FirstModifier = m_ModifierCount;
+            }
+            m_ModifierCount++;
+            if (slot) {
+                Class_0043C730 heap(DAT_00824D10);
+                *slot = new Class_00542C60(ObjectId(a1), a2, a3);
+            }
+        }
+    }
+}
+
+// ============================================================================
+// [VERIFIED] sub_005407E0 = AICommandSequencer::Mod_FaceObject (0x005407E0, 280 B)
+// By: RRutherrfordd (Founder) | Flags: /O2 /Ot /Oy /G7 /Gd /GR /EHsc /Zp4
+// ============================================================================
+// bin: pc
+// va: 0x005407E0
+// what: Adds this modifier to the command being built: takes the next free modifier slot, notes it as the
+// what: command's first modifier if it has none yet, and fills it with a new modifier object.
+// tool: Claude Fable 5.2
+
+// AICommandSequencer::Mod_FaceObject (PC 0x005407E0, 280 bytes)
+extern "C" int (__cdecl* DAT_0072F1F0)(const char*);
+
+struct ScriptObject
+{
+    char m_pad00[0x10];
+    int m_Id; // +0x10
+};
+
+ScriptObject* __cdecl sub_00444540(const char* name, int a2);   // finds a script object by name
+
+// The id a script names an object by: the number itself, or the id of the object with that name.
+__forceinline int ObjectId(const char* name)
+{
+    if (name == 0) {
+        return 0;
+    }
+    int id = DAT_0072F1F0(name);
+    if (id == 0) {
+        ScriptObject* object = sub_00444540(name, id);
+        if (object) {
+            id = object->m_Id;
+        }
+    }
+    return id;
+}
+
+extern "C" int DAT_00824D10;
+
+struct Vector
+{
+    float x, y, z;
+};
+
+class Class_0043C730
+{
+public:
+    Class_0043C730(int a1) { sub_0043C710(a1); }
+    void sub_0043C710(int);
+    ~Class_0043C730();
+    int m_Field00;
+};
+
+class Class_00542D90
+{
+public:
+    Class_00542D90(int);
+    char m_pad00[0x18];
+};
+
+struct Command
+{
+    void* m_Cmd;                  // +0x00
+    char m_pad04[0x8];
+    signed char m_FirstModifier;  // +0x0C
+    signed char m_FirstWait;      // +0x0D
+    char m_pad0E[2];
+};
+
+class AICommandSequencer
+{
+public:
+    void Mod_FaceObject(const char* a1);
+    char m_pad00[0x64];
+    Command m_Commands[30];       // +0x64
+    void* m_Modifiers[60];        // +0x244
+    void* m_Waits[40];            // +0x334
+    char m_pad3D4[0x1EC];
+    signed char m_CommandCount;   // +0x5C0
+    signed char m_ModifierCount;  // +0x5C1
+    signed char m_WaitCount;      // +0x5C2
+    char m_pad5C3[2];
+    bool m_Building;              // +0x5C5
+};
+
+void AICommandSequencer::Mod_FaceObject(const char* a1)
+{
+    if (m_Building) {
+        if (m_CommandCount > 0 && m_ModifierCount < 60) {
+            Command* c = &m_Commands[m_CommandCount - 1];
+            void** slot = &m_Modifiers[m_ModifierCount];
+            if (c->m_FirstModifier == -1) {
+                c->m_FirstModifier = m_ModifierCount;
+            }
+            m_ModifierCount++;
+            if (slot) {
+                Class_0043C730 heap(DAT_00824D10);
+                *slot = new Class_00542D90(ObjectId(a1));
+            }
+        }
+    }
+}
+
+// ============================================================================
+// [VERIFIED] sub_00540900 = AICommandSequencer::Mod_MaintainDistanceFromObject (0x00540900, 277 B)
+// By: RRutherrfordd (Founder) | Flags: /O2 /Ot /Oy /G7 /Gd /GR /EHsc /Zp4
+// ============================================================================
+// bin: pc
+// va: 0x00540900
+// what: Adds this modifier to the command being built: takes the next free modifier slot, notes it as the
+// what: command's first modifier if it has none yet, and fills it with a new modifier object.
+// tool: Claude Fable 5.2
+
+// AICommandSequencer::Mod_MaintainDistanceFromObject (PC 0x00540900, 277 bytes)
+extern "C" int (__cdecl* DAT_0072F1F0)(const char*);
+
+struct ScriptObject
+{
+    char m_pad00[0x10];
+    int m_Id; // +0x10
+};
+
+ScriptObject* __cdecl sub_00444540(const char* name, int a2);   // finds a script object by name
+
+// The id a script names an object by: the number itself, or the id of the object with that name.
+__forceinline int ObjectId(const char* name)
+{
+    if (name == 0) {
+        return 0;
+    }
+    int id = DAT_0072F1F0(name);
+    if (id == 0) {
+        ScriptObject* object = sub_00444540(name, id);
+        if (object) {
+            id = object->m_Id;
+        }
+    }
+    return id;
+}
+
+extern "C" int DAT_00824D10;
+
+struct Vector
+{
+    float x, y, z;
+};
+
+class Class_0043C730
+{
+public:
+    Class_0043C730(int a1) { sub_0043C710(a1); }
+    void sub_0043C710(int);
+    ~Class_0043C730();
+    int m_Field00;
+};
+
+class Class_00542F60
+{
+public:
+    Class_00542F60(int, float, float);
+    char m_pad00[0x14];
+};
+
+struct Command
+{
+    void* m_Cmd;                  // +0x00
+    char m_pad04[0x8];
+    signed char m_FirstModifier;  // +0x0C
+    signed char m_FirstWait;      // +0x0D
+    char m_pad0E[2];
+};
+
+class AICommandSequencer
+{
+public:
+    void Mod_MaintainDistanceFromObject(const char* a1, float a2, float a3);
+    char m_pad00[0x64];
+    Command m_Commands[30];       // +0x64
+    void* m_Modifiers[60];        // +0x244
+    void* m_Waits[40];            // +0x334
+    char m_pad3D4[0x1EC];
+    signed char m_CommandCount;   // +0x5C0
+    signed char m_ModifierCount;  // +0x5C1
+    signed char m_WaitCount;      // +0x5C2
+    char m_pad5C3[2];
+    bool m_Building;              // +0x5C5
+};
+
+void AICommandSequencer::Mod_MaintainDistanceFromObject(const char* a1, float a2, float a3)
+{
+    if (m_Building) {
+        if (m_CommandCount > 0 && m_ModifierCount < 60) {
+            Command* c = &m_Commands[m_CommandCount - 1];
+            void** slot = &m_Modifiers[m_ModifierCount];
+            if (c->m_FirstModifier == -1) {
+                c->m_FirstModifier = m_ModifierCount;
+            }
+            m_ModifierCount++;
+            if (slot) {
+                Class_0043C730 heap(DAT_00824D10);
+                *slot = new Class_00542F60(ObjectId(a1), a2, a3);
+            }
+        }
+    }
+}
+
+// ============================================================================
+// [VERIFIED] sub_00540A20 = AICommandSequencer::Mod_UseCoverObject (0x00540A20, 280 B)
+// By: RRutherrfordd (Founder) | Flags: /O2 /Ot /Oy /G7 /Gd /GR /EHsc /Zp4
+// ============================================================================
+// bin: pc
+// va: 0x00540A20
+// what: Adds this modifier to the command being built: takes the next free modifier slot, notes it as the
+// what: command's first modifier if it has none yet, and fills it with a new modifier object.
+// tool: Claude Fable 5.2
+
+// AICommandSequencer::Mod_UseCoverObject (PC 0x00540A20, 280 bytes)
+extern "C" int (__cdecl* DAT_0072F1F0)(const char*);
+
+struct ScriptObject
+{
+    char m_pad00[0x10];
+    int m_Id; // +0x10
+};
+
+ScriptObject* __cdecl sub_00444540(const char* name, int a2);   // finds a script object by name
+
+// The id a script names an object by: the number itself, or the id of the object with that name.
+__forceinline int ObjectId(const char* name)
+{
+    if (name == 0) {
+        return 0;
+    }
+    int id = DAT_0072F1F0(name);
+    if (id == 0) {
+        ScriptObject* object = sub_00444540(name, id);
+        if (object) {
+            id = object->m_Id;
+        }
+    }
+    return id;
+}
+
+extern "C" int DAT_00824D10;
+
+struct Vector
+{
+    float x, y, z;
+};
+
+class Class_0043C730
+{
+public:
+    Class_0043C730(int a1) { sub_0043C710(a1); }
+    void sub_0043C710(int);
+    ~Class_0043C730();
+    int m_Field00;
+};
+
+class Class_005432F0
+{
+public:
+    Class_005432F0(int);
+    char m_pad00[0xc];
+};
+
+struct Command
+{
+    void* m_Cmd;                  // +0x00
+    char m_pad04[0x8];
+    signed char m_FirstModifier;  // +0x0C
+    signed char m_FirstWait;      // +0x0D
+    char m_pad0E[2];
+};
+
+class AICommandSequencer
+{
+public:
+    void Mod_UseCoverObject(const char* a1);
+    char m_pad00[0x64];
+    Command m_Commands[30];       // +0x64
+    void* m_Modifiers[60];        // +0x244
+    void* m_Waits[40];            // +0x334
+    char m_pad3D4[0x1EC];
+    signed char m_CommandCount;   // +0x5C0
+    signed char m_ModifierCount;  // +0x5C1
+    signed char m_WaitCount;      // +0x5C2
+    char m_pad5C3[2];
+    bool m_Building;              // +0x5C5
+};
+
+void AICommandSequencer::Mod_UseCoverObject(const char* a1)
+{
+    if (m_Building) {
+        if (m_CommandCount > 0 && m_ModifierCount < 60) {
+            Command* c = &m_Commands[m_CommandCount - 1];
+            void** slot = &m_Modifiers[m_ModifierCount];
+            if (c->m_FirstModifier == -1) {
+                c->m_FirstModifier = m_ModifierCount;
+            }
+            m_ModifierCount++;
+            if (slot) {
+                Class_0043C730 heap(DAT_00824D10);
+                *slot = new Class_005432F0(ObjectId(a1));
+            }
+        }
+    }
+}
+
+// ============================================================================
+// [VERIFIED] sub_00540B40 = AICommandSequencer::Wait_AimingAtMe (0x00540B40, 272 B)
+// By: RRutherrfordd (Founder) | Flags: /O2 /Ot /Oy /G7 /Gd /GR /EHsc /Zp4
+// ============================================================================
+// bin: pc
+// va: 0x00540B40
+// what: Adds this wait condition to the command being built: takes the next free wait slot, notes it as the
+// what: command's first wait if it has none yet, and fills it with a new wait object.
+// tool: Claude Fable 5.2
+
+// AICommandSequencer::Wait_AimingAtMe (PC 0x00540B40, 272 bytes)
+extern "C" int (__cdecl* DAT_0072F1F0)(const char*);
+
+struct ScriptObject
+{
+    char m_pad00[0x10];
+    int m_Id; // +0x10
+};
+
+ScriptObject* __cdecl sub_00444540(const char* name, int a2);   // finds a script object by name
+
+// The id a script names an object by: the number itself, or the id of the object with that name.
+__forceinline int ObjectId(const char* name)
+{
+    if (name == 0) {
+        return 0;
+    }
+    int id = DAT_0072F1F0(name);
+    if (id == 0) {
+        ScriptObject* object = sub_00444540(name, id);
+        if (object) {
+            id = object->m_Id;
+        }
+    }
+    return id;
+}
+
+extern "C" int DAT_00824D10;
+
+struct Vector
+{
+    float x, y, z;
+};
+
+class Class_0043C730
+{
+public:
+    Class_0043C730(int a1) { sub_0043C710(a1); }
+    void sub_0043C710(int);
+    ~Class_0043C730();
+    int m_Field00;
+};
+
+class Class_00546EB0
+{
+public:
+    Class_00546EB0(unsigned int, int);
+    char m_pad00[0x18];
+};
+
+struct Command
+{
+    void* m_Cmd;                  // +0x00
+    char m_pad04[0x8];
+    signed char m_FirstModifier;  // +0x0C
+    signed char m_FirstWait;      // +0x0D
+    char m_pad0E[2];
+};
+
+class AICommandSequencer
+{
+public:
+    void Wait_AimingAtMe(unsigned int a1, const char* a2);
+    char m_pad00[0x64];
+    Command m_Commands[30];       // +0x64
+    void* m_Modifiers[60];        // +0x244
+    void* m_Waits[40];            // +0x334
+    char m_pad3D4[0x1EC];
+    signed char m_CommandCount;   // +0x5C0
+    signed char m_ModifierCount;  // +0x5C1
+    signed char m_WaitCount;      // +0x5C2
+    char m_pad5C3[2];
+    bool m_Building;              // +0x5C5
+};
+
+void AICommandSequencer::Wait_AimingAtMe(unsigned int a1, const char* a2)
+{
+    if (m_Building) {
+        if (m_CommandCount > 0 && m_WaitCount < 40) {
+            Command* c = &m_Commands[m_CommandCount - 1];
+            void** slot = &m_Waits[m_WaitCount];
+            if (c->m_FirstWait == -1) {
+                c->m_FirstWait = m_WaitCount;
+            }
+            m_WaitCount++;
+            if (slot) {
+                Class_0043C730 heap(DAT_00824D10);
+                *slot = new Class_00546EB0(a1, ObjectId(a2));
+            }
+        }
+    }
+}
+
+// ============================================================================
+// [VERIFIED] sub_00540D60 = AICommandSequencer::Wait_DistanceFromObject (0x00540D60, 282 B)
+// By: RRutherrfordd (Founder) | Flags: /O2 /Ot /Oy /G7 /Gd /GR /EHsc /Zp4
+// ============================================================================
+// bin: pc
+// va: 0x00540D60
+// what: Adds this wait condition to the command being built: takes the next free wait slot, notes it as the
+// what: command's first wait if it has none yet, and fills it with a new wait object.
+// tool: Claude Fable 5.2
+
+// AICommandSequencer::Wait_DistanceFromObject (PC 0x00540D60, 282 bytes)
+extern "C" int (__cdecl* DAT_0072F1F0)(const char*);
+
+struct ScriptObject
+{
+    char m_pad00[0x10];
+    int m_Id; // +0x10
+};
+
+ScriptObject* __cdecl sub_00444540(const char* name, int a2);   // finds a script object by name
+
+// The id a script names an object by: the number itself, or the id of the object with that name.
+__forceinline int ObjectId(const char* name)
+{
+    if (name == 0) {
+        return 0;
+    }
+    int id = DAT_0072F1F0(name);
+    if (id == 0) {
+        ScriptObject* object = sub_00444540(name, id);
+        if (object) {
+            id = object->m_Id;
+        }
+    }
+    return id;
+}
+
+extern "C" int DAT_00824D10;
+
+struct Vector
+{
+    float x, y, z;
+};
+
+class Class_0043C730
+{
+public:
+    Class_0043C730(int a1) { sub_0043C710(a1); }
+    void sub_0043C710(int);
+    ~Class_0043C730();
+    int m_Field00;
+};
+
+class Class_005471A0
+{
+public:
+    Class_005471A0(unsigned int, int, float, bool);
+    char m_pad00[0x18];
+};
+
+struct Command
+{
+    void* m_Cmd;                  // +0x00
+    char m_pad04[0x8];
+    signed char m_FirstModifier;  // +0x0C
+    signed char m_FirstWait;      // +0x0D
+    char m_pad0E[2];
+};
+
+class AICommandSequencer
+{
+public:
+    void Wait_DistanceFromObject(unsigned int a1, const char* a2, float a3, bool a4);
+    char m_pad00[0x64];
+    Command m_Commands[30];       // +0x64
+    void* m_Modifiers[60];        // +0x244
+    void* m_Waits[40];            // +0x334
+    char m_pad3D4[0x1EC];
+    signed char m_CommandCount;   // +0x5C0
+    signed char m_ModifierCount;  // +0x5C1
+    signed char m_WaitCount;      // +0x5C2
+    char m_pad5C3[2];
+    bool m_Building;              // +0x5C5
+};
+
+void AICommandSequencer::Wait_DistanceFromObject(unsigned int a1, const char* a2, float a3, bool a4)
+{
+    if (m_Building) {
+        if (m_CommandCount > 0 && m_WaitCount < 40) {
+            Command* c = &m_Commands[m_CommandCount - 1];
+            void** slot = &m_Waits[m_WaitCount];
+            if (c->m_FirstWait == -1) {
+                c->m_FirstWait = m_WaitCount;
+            }
+            m_WaitCount++;
+            if (slot) {
+                Class_0043C730 heap(DAT_00824D10);
+                *slot = new Class_005471A0(a1, ObjectId(a2), a3, a4);
+            }
+        }
+    }
+}
+
+// ============================================================================
+// [VERIFIED] sub_00540E80 = AICommandSequencer::Wait_FacingObject (0x00540E80, 288 B)
+// By: RRutherrfordd (Founder) | Flags: /O2 /Ot /Oy /G7 /Gd /GR /EHsc /Zp4
+// ============================================================================
+// bin: pc
+// va: 0x00540E80
+// what: Adds this wait condition to the command being built: takes the next free wait slot, notes it as the
+// what: command's first wait if it has none yet, and fills it with a new wait object.
+// tool: Claude Fable 5.2
+
+// AICommandSequencer::Wait_FacingObject (PC 0x00540E80, 288 bytes)
+#include <math.h>
+
+extern "C" int (__cdecl* DAT_0072F1F0)(const char*);
+
+struct ScriptObject
+{
+    char m_pad00[0x10];
+    int m_Id; // +0x10
+};
+
+ScriptObject* __cdecl sub_00444540(const char* name, int a2);   // finds a script object by name
+
+// The id a script names an object by: the number itself, or the id of the object with that name.
+__forceinline int ObjectId(const char* name)
+{
+    if (name == 0) {
+        return 0;
+    }
+    int id = DAT_0072F1F0(name);
+    if (id == 0) {
+        ScriptObject* object = sub_00444540(name, id);
+        if (object) {
+            id = object->m_Id;
+        }
+    }
+    return id;
+}
+
+extern "C" int DAT_00824D10;
+
+struct Vector
+{
+    float x, y, z;
+};
+
+class Class_0043C730
+{
+public:
+    Class_0043C730(int a1) { sub_0043C710(a1); }
+    void sub_0043C710(int);
+    ~Class_0043C730();
+    int m_Field00;
+};
+
+class Class_00547210
+{
+public:
+    Class_00547210(unsigned int, int, float);
+    char m_pad00[0x14];
+};
+
+struct Command
+{
+    void* m_Cmd;                  // +0x00
+    char m_pad04[0x8];
+    signed char m_FirstModifier;  // +0x0C
+    signed char m_FirstWait;      // +0x0D
+    char m_pad0E[2];
+};
+
+class AICommandSequencer
+{
+public:
+    void Wait_FacingObject(unsigned int a1, const char* a2, float a3);
+    char m_pad00[0x64];
+    Command m_Commands[30];       // +0x64
+    void* m_Modifiers[60];        // +0x244
+    void* m_Waits[40];            // +0x334
+    char m_pad3D4[0x1EC];
+    signed char m_CommandCount;   // +0x5C0
+    signed char m_ModifierCount;  // +0x5C1
+    signed char m_WaitCount;      // +0x5C2
+    char m_pad5C3[2];
+    bool m_Building;              // +0x5C5
+};
+
+void AICommandSequencer::Wait_FacingObject(unsigned int a1, const char* a2, float a3)
+{
+    if (m_Building) {
+        if (m_CommandCount > 0 && m_WaitCount < 40) {
+            Command* c = &m_Commands[m_CommandCount - 1];
+            void** slot = &m_Waits[m_WaitCount];
+            if (c->m_FirstWait == -1) {
+                c->m_FirstWait = m_WaitCount;
+            }
+            m_WaitCount++;
+            if (slot) {
+                Class_0043C730 heap(DAT_00824D10);
+                *slot = new Class_00547210(a1, ObjectId(a2), (float)cos(a3 * 0.017453292f));
+            }
+        }
+    }
+}
+
+// ============================================================================
+// [VERIFIED] sub_00540FA0 = AICommandSequencer::Wait_InVehicle (0x00540FA0, 277 B)
+// By: RRutherrfordd (Founder) | Flags: /O2 /Ot /Oy /G7 /Gd /GR /EHsc /Zp4
+// ============================================================================
+// bin: pc
+// va: 0x00540FA0
+// what: Adds this wait condition to the command being built: takes the next free wait slot, notes it as the
+// what: command's first wait if it has none yet, and fills it with a new wait object.
+// tool: Claude Fable 5.2
+
+// AICommandSequencer::Wait_InVehicle (PC 0x00540FA0, 277 bytes)
+extern "C" int (__cdecl* DAT_0072F1F0)(const char*);
+
+struct ScriptObject
+{
+    char m_pad00[0x10];
+    int m_Id; // +0x10
+};
+
+ScriptObject* __cdecl sub_00444540(const char* name, int a2);   // finds a script object by name
+
+// The id a script names an object by: the number itself, or the id of the object with that name.
+__forceinline int ObjectId(const char* name)
+{
+    if (name == 0) {
+        return 0;
+    }
+    int id = DAT_0072F1F0(name);
+    if (id == 0) {
+        ScriptObject* object = sub_00444540(name, id);
+        if (object) {
+            id = object->m_Id;
+        }
+    }
+    return id;
+}
+
+extern "C" int DAT_00824D10;
+
+struct Vector
+{
+    float x, y, z;
+};
+
+class Class_0043C730
+{
+public:
+    Class_0043C730(int a1) { sub_0043C710(a1); }
+    void sub_0043C710(int);
+    ~Class_0043C730();
+    int m_Field00;
+};
+
+class Class_00547410
+{
+public:
+    Class_00547410(unsigned int, unsigned int, int);
+    char m_pad00[0x14];
+};
+
+struct Command
+{
+    void* m_Cmd;                  // +0x00
+    char m_pad04[0x8];
+    signed char m_FirstModifier;  // +0x0C
+    signed char m_FirstWait;      // +0x0D
+    char m_pad0E[2];
+};
+
+class AICommandSequencer
+{
+public:
+    void Wait_InVehicle(unsigned int a1, unsigned int a2, const char* a3);
+    char m_pad00[0x64];
+    Command m_Commands[30];       // +0x64
+    void* m_Modifiers[60];        // +0x244
+    void* m_Waits[40];            // +0x334
+    char m_pad3D4[0x1EC];
+    signed char m_CommandCount;   // +0x5C0
+    signed char m_ModifierCount;  // +0x5C1
+    signed char m_WaitCount;      // +0x5C2
+    char m_pad5C3[2];
+    bool m_Building;              // +0x5C5
+};
+
+void AICommandSequencer::Wait_InVehicle(unsigned int a1, unsigned int a2, const char* a3)
+{
+    if (m_Building) {
+        if (m_CommandCount > 0 && m_WaitCount < 40) {
+            Command* c = &m_Commands[m_CommandCount - 1];
+            void** slot = &m_Waits[m_WaitCount];
+            if (c->m_FirstWait == -1) {
+                c->m_FirstWait = m_WaitCount;
+            }
+            m_WaitCount++;
+            if (slot) {
+                Class_0043C730 heap(DAT_00824D10);
+                *slot = new Class_00547410(a1, a2, ObjectId(a3));
+            }
+        }
+    }
+}
+
+// ============================================================================
+// [VERIFIED] sub_005410C0 = AICommandSequencer::Wait_NumAttackers (0x005410C0, 282 B)
+// By: RRutherrfordd (Founder) | Flags: /O2 /Ot /Oy /G7 /Gd /GR /EHsc /Zp4
+// ============================================================================
+// bin: pc
+// va: 0x005410C0
+// what: Adds this wait condition to the command being built: takes the next free wait slot, notes it as the
+// what: command's first wait if it has none yet, and fills it with a new wait object.
+// tool: Claude Fable 5.2
+
+// AICommandSequencer::Wait_NumAttackers (PC 0x005410C0, 282 bytes)
+extern "C" int (__cdecl* DAT_0072F1F0)(const char*);
+
+struct ScriptObject
+{
+    char m_pad00[0x10];
+    int m_Id; // +0x10
+};
+
+ScriptObject* __cdecl sub_00444540(const char* name, int a2);   // finds a script object by name
+
+// The id a script names an object by: the number itself, or the id of the object with that name.
+__forceinline int ObjectId(const char* name)
+{
+    if (name == 0) {
+        return 0;
+    }
+    int id = DAT_0072F1F0(name);
+    if (id == 0) {
+        ScriptObject* object = sub_00444540(name, id);
+        if (object) {
+            id = object->m_Id;
+        }
+    }
+    return id;
+}
+
+extern "C" int DAT_00824D10;
+
+struct Vector
+{
+    float x, y, z;
+};
+
+class Class_0043C730
+{
+public:
+    Class_0043C730(int a1) { sub_0043C710(a1); }
+    void sub_0043C710(int);
+    ~Class_0043C730();
+    int m_Field00;
+};
+
+class Class_00547440
+{
+public:
+    Class_00547440(unsigned int, int, int, bool);
+    char m_pad00[0x18];
+};
+
+struct Command
+{
+    void* m_Cmd;                  // +0x00
+    char m_pad04[0x8];
+    signed char m_FirstModifier;  // +0x0C
+    signed char m_FirstWait;      // +0x0D
+    char m_pad0E[2];
+};
+
+class AICommandSequencer
+{
+public:
+    void Wait_NumAttackers(unsigned int a1, const char* a2, int a3, bool a4);
+    char m_pad00[0x64];
+    Command m_Commands[30];       // +0x64
+    void* m_Modifiers[60];        // +0x244
+    void* m_Waits[40];            // +0x334
+    char m_pad3D4[0x1EC];
+    signed char m_CommandCount;   // +0x5C0
+    signed char m_ModifierCount;  // +0x5C1
+    signed char m_WaitCount;      // +0x5C2
+    char m_pad5C3[2];
+    bool m_Building;              // +0x5C5
+};
+
+void AICommandSequencer::Wait_NumAttackers(unsigned int a1, const char* a2, int a3, bool a4)
+{
+    if (m_Building) {
+        if (m_CommandCount > 0 && m_WaitCount < 40) {
+            Command* c = &m_Commands[m_CommandCount - 1];
+            void** slot = &m_Waits[m_WaitCount];
+            if (c->m_FirstWait == -1) {
+                c->m_FirstWait = m_WaitCount;
+            }
+            m_WaitCount++;
+            if (slot) {
+                Class_0043C730 heap(DAT_00824D10);
+                *slot = new Class_00547440(a1, ObjectId(a2), a3, a4);
+            }
+        }
+    }
+}
+
+// ============================================================================
+// [VERIFIED] sub_005411E0 = AICommandSequencer::Wait_ScriptField (0x005411E0, 288 B)
+// By: RRutherrfordd (Founder) | Flags: /O2 /Ot /Oy /G7 /Gd /GR /EHsc /Zp4
+// ============================================================================
+// bin: pc
+// va: 0x005411E0
+// what: Adds this wait condition to the command being built: takes the next free wait slot, notes it as the
+// what: command's first wait if it has none yet, and fills it with a new wait object.
+// tool: Claude Fable 5.2
+
+// AICommandSequencer::Wait_ScriptField (PC 0x005411E0, 288 bytes)
+extern "C" int (__cdecl* DAT_0072F1F0)(const char*);
+
+struct ScriptObject
+{
+    char m_pad00[0x10];
+    int m_Id; // +0x10
+};
+
+ScriptObject* __cdecl sub_00444540(const char* name, int a2);   // finds a script object by name
+
+// The id a script names an object by: the number itself, or the id of the object with that name.
+__forceinline int ObjectId(const char* name)
+{
+    if (name == 0) {
+        return 0;
+    }
+    int id = DAT_0072F1F0(name);
+    if (id == 0) {
+        ScriptObject* object = sub_00444540(name, id);
+        if (object) {
+            id = object->m_Id;
+        }
+    }
+    return id;
+}
+
+int __cdecl sub_00498B10(const char* text, int a2);   // the id the string table keeps this text under
+
+extern "C" int DAT_00824D10;
+
+struct Vector
+{
+    float x, y, z;
+};
+
+class Class_0043C730
+{
+public:
+    Class_0043C730(int a1) { sub_0043C710(a1); }
+    void sub_0043C710(int);
+    ~Class_0043C730();
+    int m_Field00;
+};
+
+class Class_00547470
+{
+public:
+    Class_00547470(unsigned int, int, int);
+    char m_pad00[0x14];
+};
+
+struct Command
+{
+    void* m_Cmd;                  // +0x00
+    char m_pad04[0x8];
+    signed char m_FirstModifier;  // +0x0C
+    signed char m_FirstWait;      // +0x0D
+    char m_pad0E[2];
+};
+
+class AICommandSequencer
+{
+public:
+    void Wait_ScriptField(unsigned int a1, const char* a2, const char* a3);
+    char m_pad00[0x64];
+    Command m_Commands[30];       // +0x64
+    void* m_Modifiers[60];        // +0x244
+    void* m_Waits[40];            // +0x334
+    char m_pad3D4[0x1EC];
+    signed char m_CommandCount;   // +0x5C0
+    signed char m_ModifierCount;  // +0x5C1
+    signed char m_WaitCount;      // +0x5C2
+    char m_pad5C3[2];
+    bool m_Building;              // +0x5C5
+};
+
+void AICommandSequencer::Wait_ScriptField(unsigned int a1, const char* a2, const char* a3)
+{
+    if (m_Building) {
+        if (m_CommandCount > 0 && m_WaitCount < 40) {
+            Command* c = &m_Commands[m_CommandCount - 1];
+            void** slot = &m_Waits[m_WaitCount];
+            if (c->m_FirstWait == -1) {
+                c->m_FirstWait = m_WaitCount;
+            }
+            m_WaitCount++;
+            if (slot) {
+                Class_0043C730 heap(DAT_00824D10);
+                *slot = new Class_00547470(a1, sub_00498B10(a2, 0), ObjectId(a3));
+            }
+        }
+    }
+}
+
 // [TODO] 0x00541520 sub_00541520 (37 B)
 // ============================================================================
 // [VERIFIED] sub_00541550 (0x00541550, 5 B)
