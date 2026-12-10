@@ -643,6 +643,12 @@
    "va": "0x0068A4D0",
    "value": "0x00FF0000",
    "why": "The red channel's mask in an 8-8-8-8 colour: `and edi, 0xFF0000` in the function that packs a colour, beside the masks 0xFF, 0xFF00 and 0xFF000000."
+  },
+  {
+   "file": "Scarface.exe",
+   "va": "0x0064BF50",
+   "value": "0x00500001",
+   "why": "One of the drawing library's extension numbers: `sub edx, 0x500001` in the switch of the Direct3D context's VerifyExtension, whose other cases are 0x101..0x106, 0x200200, 0x200400 and 0x500004 (three more than this one)."
   }
  ]
 }

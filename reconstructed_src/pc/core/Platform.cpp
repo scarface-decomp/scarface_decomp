@@ -1,9 +1,7 @@
 // ============================================================================
-// SCARFACE: THE WORLD IS YOURS — Retail PC Scarface.exe v1.00.2, core/Platform.cpp (3 verified)
+// SCARFACE: THE WORLD IS YOURS — Retail PC Scarface.exe v1.00.2, core/Platform.cpp (4 verified)
 // GENERATED from reports/verified_registry.json by portal/tools/registry_outputs.py. Do not edit.
-// PROGRESS: 3 of 4 functions matched (75.00%). NOT COMPLETE YET.
-// The 1 still to do are listed in their place in Original_Binary_Order_PC_1002.cpp as "// [TODO] address name (size)"
-// lines, so you can see what is missing and where; matched ones are the C++ itself.
+// PROGRESS: COMPLETE. All 4 functions are matched.
 // Every [VERIFIED] block compiled byte-for-byte with Microsoft (R) 32-bit C/C++ Optimizing Compiler Version 13.10.3052 for 80x86.
 // Blocks marked 'excerpt' are cut from the named source file and are built from that file;
 // every other block compiles on its own. The file as a whole is not one translation unit.
@@ -81,6 +79,55 @@ int Platform::vfunc_04()
     }
 L_17:
     return r_eax;
+}
+
+}
+
+// ============================================================================
+// [VERIFIED] core::Platform::vfunc_07 (0x006DF4E0, 68 B)
+// By: RRutherrfordd (Founder) | Flags: /O2 /Ot /Oy /G7 /Gd /GR /EHsc /Zp4
+// ============================================================================
+// bin: pc
+// va: 0x006DF4E0
+// what: Takes a message handler off the platform's list; when the list is then empty and there is a window,
+// what: gives the window its earlier window procedure back (SetWindowLongA with GWL_WNDPROC).
+// tool: Claude Fable 5.2
+
+// core::Platform::vfunc_07 (PC 0x006DF4E0, 68 bytes)
+extern "C" __declspec(dllimport) long __stdcall SetWindowLongA(void* window, int index, long value);
+
+namespace core {
+
+struct Class_006DF4E0_Handler
+{
+    int m_Field00;
+    Class_006DF4E0_Handler* m_Next;   // +0x04
+};
+
+class Platform
+{
+public:
+    void vfunc_07(Class_006DF4E0_Handler* handler);
+    int m_Field00;
+    void* m_Window;                    // +0x04
+    int m_Field08;
+    long m_WindowProcedure;            // +0x0C: the one the window had before
+    Class_006DF4E0_Handler* m_Handlers;   // +0x10
+};
+
+void Platform::vfunc_07(Class_006DF4E0_Handler* handler)
+{
+    Class_006DF4E0_Handler** link = &m_Handlers;
+    while (*link) {
+        if (*link == handler) {
+            *link = handler->m_Next;
+            break;
+        }
+        link = &(*link)->m_Next;
+    }
+    if (m_Handlers == 0 && m_Window != 0) {
+        SetWindowLongA(m_Window, -4, m_WindowProcedure);
+    }
 }
 
 }

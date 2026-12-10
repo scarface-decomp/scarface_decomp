@@ -1,13 +1,52 @@
 // ============================================================================
-// SCARFACE: THE WORLD IS YOURS — Retail PC Scarface.exe v1.00.2, pure3d/ParticlePointGenerator.cpp (4 verified)
+// SCARFACE: THE WORLD IS YOURS — Retail PC Scarface.exe v1.00.2, pure3d/ParticlePointGenerator.cpp (5 verified)
 // GENERATED from reports/verified_registry.json by portal/tools/registry_outputs.py. Do not edit.
-// PROGRESS: 4 of 7 functions matched (57.14%). NOT COMPLETE YET.
-// The 3 still to do are listed in their place in Original_Binary_Order_PC_1002.cpp as "// [TODO] address name (size)"
+// PROGRESS: 5 of 7 functions matched (71.43%). NOT COMPLETE YET.
+// The 2 still to do are listed in their place in Original_Binary_Order_PC_1002.cpp as "// [TODO] address name (size)"
 // lines, so you can see what is missing and where; matched ones are the C++ itself.
 // Every [VERIFIED] block compiled byte-for-byte with Microsoft (R) 32-bit C/C++ Optimizing Compiler Version 13.10.3052 for 80x86.
 // Blocks marked 'excerpt' are cut from the named source file and are built from that file;
 // every other block compiles on its own. The file as a whole is not one translation unit.
 // ============================================================================
+
+// ============================================================================
+// [VERIFIED] pure3d::ParticlePointGenerator::vfunc_09 (0x006AB7E0, 49 B)
+// By: RRutherrfordd (Founder) | Flags: /O2 /Ot /Oy /G7 /Gd /GR /EHsc /Zp4
+// ============================================================================
+// bin: pc
+// va: 0x006AB7E0
+// what: Sets one of the point generator's three values by number: 1 is +0x3C, 2 is +0x40, 3 is +0x44.
+// tool: Claude Fable 5.2
+
+// pure3d::ParticlePointGenerator::vfunc_09 (PC 0x006AB7E0, 49 bytes)
+namespace pure3d {
+
+class ParticlePointGenerator
+{
+public:
+    void vfunc_09(int which, int value);
+    char m_pad00[0x3C];
+    int m_Field3C;           // +0x3C
+    int m_Field40;           // +0x40
+    int m_Field44;           // +0x44
+};
+
+void ParticlePointGenerator::vfunc_09(int which, int value)
+{
+    switch (which) {
+    case 1:
+        m_Field3C = value;
+        break;
+    case 2:
+        m_Field40 = value;
+        break;
+    case 3:
+        m_Field44 = value;
+        break;
+    }
+}
+
+}
 
 // ============================================================================
 // [VERIFIED] pure3d::ParticlePointGenerator::vfunc_10 (0x006AB820, 46 B)

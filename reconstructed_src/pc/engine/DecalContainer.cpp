@@ -1,8 +1,8 @@
 // ============================================================================
-// SCARFACE: THE WORLD IS YOURS — Retail PC Scarface.exe v1.00.2, engine/DecalContainer.cpp (7 verified)
+// SCARFACE: THE WORLD IS YOURS — Retail PC Scarface.exe v1.00.2, engine/DecalContainer.cpp (8 verified)
 // GENERATED from reports/verified_registry.json by portal/tools/registry_outputs.py. Do not edit.
-// PROGRESS: 7 of 13 functions matched (53.85%). NOT COMPLETE YET.
-// The 6 still to do are listed in their place in Original_Binary_Order_PC_1002.cpp as "// [TODO] address name (size)"
+// PROGRESS: 8 of 13 functions matched (61.54%). NOT COMPLETE YET.
+// The 5 still to do are listed in their place in Original_Binary_Order_PC_1002.cpp as "// [TODO] address name (size)"
 // lines, so you can see what is missing and where; matched ones are the C++ itself.
 // Every [VERIFIED] block compiled byte-for-byte with Microsoft (R) 32-bit C/C++ Optimizing Compiler Version 13.10.3052 for 80x86.
 // Blocks marked 'excerpt' are cut from the named source file and are built from that file;
@@ -264,6 +264,47 @@ extern "C" int __fastcall sub_006832D0(char* value, int unused, int obj)
         }
     }
     return (int)value;
+}
+
+// ============================================================================
+// [VERIFIED] renderer::DecalContainer::vfunc_27 (0x00683600, 40 B)
+// By: RRutherrfordd (Founder) | Flags: /O2 /Ot /Oy /G7 /Gd /GR /EHsc /Zp4
+// ============================================================================
+// bin: pc
+// va: 0x00683600
+// what: How many things the container holds in all: the sum of the sizes of the lists in its 16-byte groups.
+// tool: Claude Fable 5.2
+
+// renderer::DecalContainer::vfunc_27 (PC 0x00683600, 40 bytes)
+namespace renderer {
+
+struct Class_00683600_Group
+{
+    int m_Field00;
+    void** m_Begin;          // +0x04
+    void** m_End;            // +0x08
+    int m_Field0C;
+};
+
+class DecalContainer
+{
+public:
+    int vfunc_27();
+    char m_pad00[0x44];
+    Class_00683600_Group* m_Begin;   // +0x44
+    Class_00683600_Group* m_End;     // +0x48
+};
+
+int DecalContainer::vfunc_27()
+{
+    int total = 0;
+    unsigned int count = m_End - m_Begin;
+    for (unsigned int i = 0; i < count; i++) {
+        total += m_Begin[i].m_End - m_Begin[i].m_Begin;
+    }
+    return total;
+}
+
 }
 
 // ============================================================================

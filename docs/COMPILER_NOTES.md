@@ -362,3 +362,25 @@ All "pc:" (measured on PC functions that VERIFIED; not re-measured on Xbox).
 | `mov [g],eax` after `test eax,eax; je Z; mov ecx,eax; call init` with the rest of the function emitted twice | The made-on-first-use shape also appears for a plain create: `g = memory ? ((T*)memory)->Init() : 0; Use(this); return g;`. |
 | `fnstcw word ptr [esp+8]; fld ..; movzx eax,word ptr [esp+8]; or ah,0Ch; mov [esp],eax; fldcw word ptr [esp]; fistp dword ptr [esp]; mov eax,[esp]; fldcw word ptr [esp+8]` | NOT reproduced: `(int)f` gives `call __ftol2`; an inline function made of `__asm` statements is inlined but passes the float through a temporary (`fstp; fld`) and keeps separate slots. Skip class "inline-ftol" until the examiner rules. |
 
+
+## PC build: idioms from the drawing, core and sound layers (hand matches, December 2026)
+
+Most of `pure3d::d3d*`, `core::` and `audio::` on PC is compiled for the Pentium 4 (`/G7`: `cmp byte ptr [mem], 0`
+instead of `mov al,[mem]; test al,al`, `add eax,eax` three times for `<< 3`, `sub ecx,1` for `--`). The checker
+tries `/G7` by itself; the notes below are about what the source has to look like.
+
+| What the original shows | What the source was |
+|---|---|
+| A 12-byte point copied with the destination in `eax` and the source in `edx` (the plain copy has them the other way round) (0x00657B50, 0x007043E0) | The point has its **own member-by-member assignment**: `Vector& operator=(const Vector& o) { x = o.x; y = o.y; z = o.z; return *this; }`. |
+| `push 1` (or any first argument) **above** a branch, then the rest of the call in both arms (0x0065E890) | The **same call is written in both arms** of the `if`: `if (a) { X = 0; p->f(1,1,1,1); } else { p->g(1); p->f(1,1,1,1); }`. Written once after the `if`, the push stays below it. |
+| `x * a[i] + z * b[i]` evaluated x-first whatever order the source has (0x006A0BC0) | The two floats are **one struct passed by value** (`struct Point { float x, z; }; f(Point where, int n)`). Two separate `float` parameters are always taken second-first. |
+| `xor ebx,ebx; mov edi, offset text; mov ecx, len+1; repe cmpsb` with nothing reading `ebx` (0x006E6790) | `strcmp(buffer, "literal") != 0`, tested only for zero. `memcmp` of the same length compiles to `repe cmpsd`. |
+| `mov eax,[x+n]; shr eax, 11; test al, 1` where a plain test would be `test byte ptr [x+n+1], 8` (0x006FDB80) | A **one-bit bitfield read through an inline function that returns `bool`**: `unsigned m_Low : 11; unsigned m_Bit : 1; bool Bit() const { return m_Bit; }`. |
+| `fld [param]; fmul dword ptr [constant]` (0x0066BE80) | The constant is a **literal** (`time * (1.0f / 33.3f)`). With an `extern` variable in its place the compiler loads the variable first. |
+| Two byte stores of 0xFF written as two immediates, not through one `mov al, 0xFF` (0x006A3000) | The two members have **different types**: `signed char a = -1; unsigned char b = 0xFF;`. Same type, and the compiler shares the register. |
+| A list walk that keeps `je`/`xor reg,reg`/`jmp`/`test reg,reg` for the next entry instead of jumping straight back (0x006F5B70) | The next entry goes through a **local**: `Entry* next = entry->Next(); entry = next;`, with `Next()` an inline `m_Next ? (Entry*)((char*)m_Next - 4) : 0`. |
+| Two float arguments pushed through registers and also stored to two dead locals, before a call on a global object (0x006F90F0) | An **inline wrapper with float parameters** (`inline float Random(float low, float high) { return g->f(low, high); }`) called with locals read high-first: `Data* d = m_Data; float high = d->m_High; float low = d->m_Low; Voice* v = player->m_Voice; v->m_Value = Random(low, high);`. |
+| A constructor whose **vtable store sits in the middle** of its member stores (0x0069CDF0, 0x006ACA20) | Under `/G7` the vtable store slides down past the plain assignments of the body and **stops where the first inlined call begins**. So the stores after it belong to a member's inline function (`m_Field10.Clear();`), the ones before it are plain `m_x = 0;` lines of the body. |
+| The vtable store **first**, before `xor eax,eax` and the member stores (0x006F6020, 0x006A3490) | The first member set is a **member with its own inline constructor** (`Pair m_Field28;` with `Pair(int a, int b)`, or a three-value array class). |
+| The vtable store **last**, after every member store and after an immediate store such as `-1` (0x006A4CD0) | The stores belong to a **class in between** whose constructor is inline: `class Skinned : public Base { Skinned(a, b) : m_x(0), ... {} };` `class SkinnedOptimized : public Skinned { SkinnedOptimized(a, b); };`. Its own vtable store is dropped as dead. |
+| `delete entry` that calls the member's destructor by address and then a free function, not the entry's own destructor (0x006ED6A0) | Written out: `entry->m_Event.sub_006F5C50(); sub_006F5CC0(entry);`. A class with an implicit destructor gets a call to that destructor instead. |

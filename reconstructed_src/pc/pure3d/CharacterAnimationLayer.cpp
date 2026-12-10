@@ -1,8 +1,8 @@
 // ============================================================================
-// SCARFACE: THE WORLD IS YOURS — Retail PC Scarface.exe v1.00.2, pure3d/CharacterAnimationLayer.cpp (7 verified)
+// SCARFACE: THE WORLD IS YOURS — Retail PC Scarface.exe v1.00.2, pure3d/CharacterAnimationLayer.cpp (8 verified)
 // GENERATED from reports/verified_registry.json by portal/tools/registry_outputs.py. Do not edit.
-// PROGRESS: 7 of 9 functions matched (77.78%). NOT COMPLETE YET.
-// The 2 still to do are listed in their place in Original_Binary_Order_PC_1002.cpp as "// [TODO] address name (size)"
+// PROGRESS: 8 of 9 functions matched (88.89%). NOT COMPLETE YET.
+// The 1 still to do are listed in their place in Original_Binary_Order_PC_1002.cpp as "// [TODO] address name (size)"
 // lines, so you can see what is missing and where; matched ones are the C++ itself.
 // Every [VERIFIED] block compiled byte-for-byte with Microsoft (R) 32-bit C/C++ Optimizing Compiler Version 13.10.3052 for 80x86.
 // Blocks marked 'excerpt' are cut from the named source file and are built from that file;
@@ -255,6 +255,68 @@ public:
 void CharacterAnimationLayer::vfunc_07()
 {
     ((Object*)(int)this + 40)->sub_0066CC30();
+}
+
+}
+
+// ============================================================================
+// [VERIFIED] pure3d::CharacterAnimationLayer::vfunc_08 (0x0066BE80, 48 B)
+// By: RRutherrfordd (Founder) | Flags: /O2 /Ot /Oy /G6 /Gd /GR /EHsc /Zp4
+// ============================================================================
+// bin: pc
+// va: 0x0066BE80
+// what: Moves the layer to another animation unless it already plays it: asks its part at +0x28 which one
+// what: is playing (+0x6C) and, when that differs, starts the new one (+0x68) with the time divided by 33.3.
+// tool: Claude Fable 5.2
+
+// pure3d::CharacterAnimationLayer::vfunc_08 (PC 0x0066BE80, 48 bytes)
+namespace pure3d {
+
+struct Class_0066BE80_Part
+{
+    virtual void pad_00();
+    virtual void pad_01();
+    virtual void pad_02();
+    virtual void pad_03();
+    virtual void pad_04();
+    virtual void pad_05();
+    virtual void pad_06();
+    virtual void pad_07();
+    virtual void pad_08();
+    virtual void pad_09();
+    virtual void pad_10();
+    virtual void pad_11();
+    virtual void pad_12();
+    virtual void pad_13();
+    virtual void pad_14();
+    virtual void pad_15();
+    virtual void pad_16();
+    virtual void pad_17();
+    virtual void pad_18();
+    virtual void pad_19();
+    virtual void pad_20();
+    virtual void pad_21();
+    virtual void pad_22();
+    virtual void pad_23();
+    virtual void pad_24();
+    virtual void pad_25();
+    virtual void vfunc_26(void* animation, int a2, float time);   // +0x68
+    virtual void* vfunc_27();                                     // +0x6C
+};
+
+class CharacterAnimationLayer
+{
+public:
+    void vfunc_08(void* animation, float time);
+    char m_pad00[0x28];
+    Class_0066BE80_Part m_Part;    // +0x28
+};
+
+void CharacterAnimationLayer::vfunc_08(void* animation, float time)
+{
+    if (animation != m_Part.vfunc_27()) {
+        m_Part.vfunc_26(animation, 0, time * (1.0f / 33.3f));
+    }
 }
 
 }

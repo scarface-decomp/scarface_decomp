@@ -1,9 +1,7 @@
 // ============================================================================
-// SCARFACE: THE WORLD IS YOURS — Retail PC Scarface.exe v1.00.2, pure3d/win32OceanRenderer.cpp (10 verified)
+// SCARFACE: THE WORLD IS YOURS — Retail PC Scarface.exe v1.00.2, pure3d/win32OceanRenderer.cpp (11 verified)
 // GENERATED from reports/verified_registry.json by portal/tools/registry_outputs.py. Do not edit.
-// PROGRESS: 10 of 11 functions matched (90.91%). NOT COMPLETE YET.
-// The 1 still to do are listed in their place in Original_Binary_Order_PC_1002.cpp as "// [TODO] address name (size)"
-// lines, so you can see what is missing and where; matched ones are the C++ itself.
+// PROGRESS: COMPLETE. All 11 functions are matched.
 // Every [VERIFIED] block compiled byte-for-byte with Microsoft (R) 32-bit C/C++ Optimizing Compiler Version 13.10.3052 for 80x86.
 // Blocks marked 'excerpt' are cut from the named source file and are built from that file;
 // every other block compiles on its own. The file as a whole is not one translation unit.
@@ -107,6 +105,53 @@ extern "C" void __fastcall sub_006A0B60(Self* self, int unused, void* a1, int a2
             self->m20c = (self->m20c + 1) % 30;
         }
     }
+}
+
+// ============================================================================
+// [VERIFIED] pure3d::win32OceanRenderer::vfunc_02 (0x006A0BC0, 69 B)
+// By: RRutherrfordd (Founder) | Flags: /O2 /Ot /Oy /G7 /Gd /GR /EHsc /Zp4
+// ============================================================================
+// bin: pc
+// va: 0x006A0BC0
+// what: The ocean's height at a point: the sum, over up to four waves, of
+// what: amplitude * cos(phase - (x * directionX + z * directionZ)).
+// tool: Claude Fable 5.2
+
+// pure3d::win32OceanRenderer::vfunc_02 (PC 0x006A0BC0, 69 bytes)
+#include <math.h>
+
+namespace pure3d {
+
+struct Point
+{
+    float x, z;
+};
+
+class win32OceanRenderer
+{
+public:
+    float vfunc_02(Point where, int waves);
+    char m_pad00[0x390];
+    float m_Amplitude[4];     // +0x390
+    char m_pad3A0[0x20];
+    float m_DirectionX[4];    // +0x3C0
+    float m_DirectionZ[4];    // +0x3D0
+    char m_pad3E0[0x40];
+    float m_Phase[4];         // +0x420
+};
+
+float win32OceanRenderer::vfunc_02(Point where, int waves)
+{
+    float height = 0.0f;
+    if (waves >= 4) {
+        waves = 4;
+    }
+    for (int i = 0; i < waves; i++) {
+        height += (float)cos(m_Phase[i] - (where.x * m_DirectionX[i] + where.z * m_DirectionZ[i])) * m_Amplitude[i];
+    }
+    return height;
+}
+
 }
 
 // ============================================================================

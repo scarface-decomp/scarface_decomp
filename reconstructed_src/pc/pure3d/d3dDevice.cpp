@@ -1,13 +1,55 @@
 // ============================================================================
-// SCARFACE: THE WORLD IS YOURS — Retail PC Scarface.exe v1.00.2, pure3d/d3dDevice.cpp (6 verified)
+// SCARFACE: THE WORLD IS YOURS — Retail PC Scarface.exe v1.00.2, pure3d/d3dDevice.cpp (8 verified)
 // GENERATED from reports/verified_registry.json by portal/tools/registry_outputs.py. Do not edit.
-// PROGRESS: 6 of 10 functions matched (60.00%). NOT COMPLETE YET.
-// The 4 still to do are listed in their place in Original_Binary_Order_PC_1002.cpp as "// [TODO] address name (size)"
+// PROGRESS: 8 of 10 functions matched (80.00%). NOT COMPLETE YET.
+// The 2 still to do are listed in their place in Original_Binary_Order_PC_1002.cpp as "// [TODO] address name (size)"
 // lines, so you can see what is missing and where; matched ones are the C++ itself.
 // Every [VERIFIED] block compiled byte-for-byte with Microsoft (R) 32-bit C/C++ Optimizing Compiler Version 13.10.3052 for 80x86.
 // Blocks marked 'excerpt' are cut from the named source file and are built from that file;
 // every other block compiles on its own. The file as a whole is not one translation unit.
 // ============================================================================
+
+// ============================================================================
+// [VERIFIED] pure3d::d3dDevice::vfunc_05 (0x00702FE0, 63 B)
+// By: RRutherrfordd (Founder) | Flags: /O2 /Ot /Oy /G7 /Gd /GR /EHsc /Zp4
+// ============================================================================
+// bin: pc
+// va: 0x00702FE0
+// what: Fills in what this drawing library is: version 18.11, build 0, kind 2, and its description text.
+// tool: Claude Fable 5.2
+
+// pure3d::d3dDevice::vfunc_05 (PC 0x00702FE0, 63 bytes)
+#include <string.h>
+
+extern "C" char DAT_007FB4F4[];   // the library's description
+
+namespace pure3d {
+
+struct LibraryInfo
+{
+    int m_Major;              // +0x00
+    int m_Minor;              // +0x04
+    int m_Build;              // +0x08
+    int m_Kind;               // +0x0C
+    char m_Description[1];    // +0x10
+};
+
+class d3dDevice
+{
+public:
+    void vfunc_05(LibraryInfo* info);
+};
+
+void d3dDevice::vfunc_05(LibraryInfo* info)
+{
+    info->m_Kind = 2;
+    info->m_Major = 0x12;
+    info->m_Minor = 0xB;
+    info->m_Build = 0;
+    strcpy(info->m_Description, DAT_007FB4F4);
+}
+
+}
 
 // ============================================================================
 // [VERIFIED] pure3d::d3dDevice::vfunc_06 (0x00703300, 10 B)
@@ -92,6 +134,48 @@ int d3dDevice::vfunc_08(int a1)
         return ((Object*)t2)->sub_00654130(m_Field14 + (((a1 + (a1 * 8) + a1 + (a1 * 8) + a1 + (a1 * 8) + a1 + (a1 * 8) + a1 + (a1 * 8) + a1 + (a1 * 8) + a1 + (a1 * 8) + a1 + (a1 * 8)) - a1) * 4), m_Field18);
     }
     return 0;
+}
+
+}
+
+// ============================================================================
+// [VERIFIED] pure3d::d3dDevice::vfunc_09 (0x00703360, 63 B)
+// By: RRutherrfordd (Founder) | Flags: /O2 /Ot /Oy /G6 /Gd /GR /EHsc /Zp4
+// ============================================================================
+// bin: pc
+// va: 0x00703360
+// what: Makes the device's drawing context for a display: a new 0x558-byte context built from the
+// what: display and this device, one reference taken (0x0064AC70), and returned.
+// tool: Claude Fable 5.2
+
+// pure3d::d3dDevice::NewRenderContext (PC 0x00703360, 63 bytes)
+extern "C" void* __cdecl OperatorNew(unsigned int size);
+
+namespace pure3d {
+
+class d3dDevice;
+
+// The context 0x006517B0 sets up.
+class Class_006517B0
+{
+public:
+    Class_006517B0* sub_006517B0(void* display, d3dDevice* device);
+    void sub_0064AC70();     // takes a reference
+    char m_pad00[0x558];
+};
+
+class d3dDevice
+{
+public:
+    Class_006517B0* NewRenderContext(void* display);
+};
+
+Class_006517B0* d3dDevice::NewRenderContext(void* display)
+{
+    Class_006517B0* context = (Class_006517B0*)OperatorNew(sizeof(Class_006517B0));
+    context = context ? context->sub_006517B0(display, this) : 0;
+    context->sub_0064AC70();
+    return context;
 }
 
 }
