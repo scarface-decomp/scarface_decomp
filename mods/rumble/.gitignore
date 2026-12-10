@@ -1,0 +1,8 @@
+# built files are never committed
+*.asi
+*.dll
+*.obj
+*.exp
+*.lib
+*.pdb
+test_core
