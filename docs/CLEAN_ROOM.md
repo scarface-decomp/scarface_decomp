@@ -15,7 +15,8 @@ reference every function is checked against. So the claim the project makes is n
 worded that way: **no leaked source code is in the repository, nor any code taken from it, nor any name taken from leaked
 *Scarface* material; since 2 December 2026, method names and class shapes taken from the leaked 2003 *Hit & Run*
 development files are used, through a clean-room reference pack, and marked `hnr-src-2003`; what
-examiners learned from leaked material comes in only as reviewed specs; published research whose authors
+examiners learned from leaked material comes in only as specs that are checked before they are used
+(since 10 December 2026 the reader and the writer may be separate sessions of one contributor's AI assistant); published research whose authors
 had leaked source at hand is read, checked against the game and credited; you need your own copy of the
 game.** Don't describe the decompilation itself as "clean room".
 
@@ -93,6 +94,28 @@ take their names from that map where their bytes are found exactly once in Scarf
 Anyone can be an examiner, but once you have read the outside research you can't be the implementer
 for anything it covers. Say which side you are on in your pull request.
 
+**One contributor's AI on both sides, since 10 December 2026.** By the founder's decision the clean room
+no longer needs a second person. One contributor's AI assistant may do the reading and the describing,
+and the same assistant may write the code, as long as the two are **separate sessions**:
+
+* **The reading session** is started for that one job. It opens the outside material, writes the spec
+  (`docs/cleanroom/`) and nothing else: no project code, no work files, no names from the material. It
+  ends when the spec is written. Questions go to a reading session and the answers go into the spec.
+* **The writing session** never opens the outside material and is never shown it. It is given the spec
+  and nothing else from the reading session: no notes, no summary, no chat history, no memory. The folder
+  the material is in is not opened by it.
+* **The wall is between sessions.** A session that has opened the material writes no code for what the
+  material covers, exactly as before. What changed is who may be on each side, not what crosses.
+* **The check that was the reviewer's** is made by the writing session before it builds from a spec: no
+  code and nothing that reads as code with the words changed, and every identifier either already in this
+  repository or text in the game's own files. A spec that fails the check is not used; a new one is asked
+  for. A separate reviewer is welcome and no longer required.
+* **The record says so.** The row names the assistant, the contributor it works for, and that the reader
+  and the writer were separate sessions.
+
+This is a wall between sessions, not between people: one contributor directs both. Say that plainly when
+describing the project; it is a narrower claim than two people who never met.
+
 ## How the clean room is worked
 
 Since 25 November 2026 the examiner and the implementer work as closely as the roles allow. Nothing here
@@ -125,8 +148,10 @@ answer goes into the spec.
 **Names.** The examiner passes no name from leaked material. Names come from the game's own type
 information and text, from builds a contributor holds (see above), and from published research.
 
-**Second review.** A spec built from leaked material is read by a reviewer that has seen neither the
-leaked material nor the implementation, before or soon after it is used. The record says who.
+**Second review.** Until 10 December 2026 a spec built from leaked material was read by a reviewer that
+had seen neither the leaked material nor the implementation, before or soon after it was used. Since
+then the writing session makes that check itself before it builds (see "One contributor's AI on both
+sides" above); the record says who checked.
 
 ## Record
 
