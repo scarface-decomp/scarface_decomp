@@ -1,8 +1,8 @@
 // ============================================================================
-// SCARFACE: THE WORLD IS YOURS — Retail PC Scarface.exe v1.00.2, pure3d/d3dExtWin32Visibility.cpp (3 verified)
+// SCARFACE: THE WORLD IS YOURS — Retail PC Scarface.exe v1.00.2, pure3d/d3dExtWin32Visibility.cpp (4 verified)
 // GENERATED from reports/verified_registry.json by portal/tools/registry_outputs.py. Do not edit.
-// PROGRESS: 3 of 5 functions matched (60.00%). NOT COMPLETE YET.
-// The 2 still to do are listed in their place in Original_Binary_Order_PC_1002.cpp as "// [TODO] address name (size)"
+// PROGRESS: 4 of 5 functions matched (80.00%). NOT COMPLETE YET.
+// The 1 still to do are listed in their place in Original_Binary_Order_PC_1002.cpp as "// [TODO] address name (size)"
 // lines, so you can see what is missing and where; matched ones are the C++ itself.
 // Every [VERIFIED] block compiled byte-for-byte with Microsoft (R) 32-bit C/C++ Optimizing Compiler Version 13.10.3052 for 80x86.
 // Blocks marked 'excerpt' are cut from the named source file and are built from that file;
@@ -63,6 +63,77 @@ public:
 int Class_00649880::sub_00649880(int a1)
 {
     return *(int*)((int)this + (a1 * 4) + 48);
+}
+
+// ============================================================================
+// [VERIFIED] pure3d::d3dExtWin32Visibility::vfunc_03 (0x00649890, 110 B)
+// By: RRutherrfordd (Founder) | Flags: /O2 /Ot /Oy /G7 /Gd /GR /EHsc /Zp4
+// ============================================================================
+// bin: pc
+// va: 0x00649890
+// tool: the portal's starter code (no AI), picked by Claude Fable 5.2
+
+// pure3d::d3dExtWin32Visibility::vfunc_03 (PC 0x00649890, 110 bytes)
+// Starter code written from the disassembly. Names and types are guesses; rename and
+// retype them as you work it out. Calls and globals already use their real addresses.
+
+struct Object
+{
+    virtual void vfunc_00();
+    virtual void vfunc_01();
+    virtual void vfunc_02();
+    virtual void vfunc_03();
+    virtual void vfunc_04();
+    virtual void vfunc_05();
+    virtual void vfunc_06();
+    virtual int __stdcall vfunc_07(int, int, int);
+};
+
+namespace pure3d {
+
+class d3dExtWin32Visibility
+{
+public:
+    virtual void vfunc_00();
+    virtual void vfunc_01();
+    virtual void vfunc_02();
+    virtual void vfunc_03();
+};
+
+void d3dExtWin32Visibility::vfunc_03()
+{
+    int local_4, r_ecx, r_edi, r_esi;
+
+    r_ecx = (int)this;
+    if (!*(unsigned char*)(r_ecx + 88)) {
+        *(int*)(r_ecx + 48) = 0;
+        *(int*)(r_ecx + 52) = 0;
+        *(int*)(r_ecx + 56) = 0;
+        *(int*)(r_ecx + 60) = 0;
+        *(int*)(r_ecx + 64) = 0;
+        *(int*)(r_ecx + 68) = 0;
+        *(int*)(r_ecx + 72) = 0;
+        *(int*)(r_ecx + 76) = 0;
+        *(int*)(r_ecx + 80) = 0;
+        *(int*)(r_ecx + 84) = 0;
+        return;
+    }
+    r_esi = r_ecx + 48;
+    r_edi = 10;
+    do {
+        if (*(int*)(r_esi + -40)) {
+            do {
+                r_ecx = *(int*)*(int*)(r_esi + -40);
+            } while (((Object*)*(int*)(r_esi + -40))->vfunc_07((int)(&local_4), 4, 1) == 1);
+            *(int*)r_esi = local_4;
+        } else {
+            *(int*)r_esi = 0;
+        }
+        r_esi += 4;
+        r_edi -= 1;
+    } while (r_edi);
+}
+
 }
 
 // ============================================================================

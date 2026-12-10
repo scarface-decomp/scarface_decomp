@@ -1,9 +1,7 @@
 // ============================================================================
-// SCARFACE: THE WORLD IS YOURS — Retail PC Scarface.exe v1.00.2, pure3d/PrimGroup.cpp (6 verified)
+// SCARFACE: THE WORLD IS YOURS — Retail PC Scarface.exe v1.00.2, pure3d/PrimGroup.cpp (7 verified)
 // GENERATED from reports/verified_registry.json by portal/tools/registry_outputs.py. Do not edit.
-// PROGRESS: 6 of 7 functions matched (85.71%). NOT COMPLETE YET.
-// The 1 still to do are listed in their place in Original_Binary_Order_PC_1002.cpp as "// [TODO] address name (size)"
-// lines, so you can see what is missing and where; matched ones are the C++ itself.
+// PROGRESS: COMPLETE. All 7 functions are matched.
 // Every [VERIFIED] block compiled byte-for-byte with Microsoft (R) 32-bit C/C++ Optimizing Compiler Version 13.10.3052 for 80x86.
 // Blocks marked 'excerpt' are cut from the named source file and are built from that file;
 // every other block compiles on its own. The file as a whole is not one translation unit.
@@ -268,5 +266,63 @@ void sub_006A4C60_Owner::sub_006A4C60(Ev* p) throw(...) {
         }
     }
     c = 0;
+}
+
+// ============================================================================
+// [VERIFIED] pure3d::PrimGroup::vfunc_03 (0x006A5F80, 57 B)
+// By: RRutherrfordd (Founder) | Flags: /O2 /Ot /Oy /G6 /Gd /GR /EHsc /Zp4
+// ============================================================================
+// bin: pc
+// va: 0x006A5F80
+// tool: the portal's starter code (no AI), picked by Claude Fable 5.2
+
+// pure3d::PrimGroup::vfunc_03 (PC 0x006A5F80, 57 bytes)
+// Starter code written from the disassembly. Names and types are guesses; rename and
+// retype them as you work it out. Calls and globals already use their real addresses.
+
+struct Object
+{
+    virtual void vfunc_00();
+    virtual void vfunc_01();
+};
+
+extern "C" char DAT_0076C07C[];
+extern "C" void __cdecl sub_006E9810(int);
+
+namespace pure3d {
+
+class PrimGroup
+{
+public:
+    virtual void vfunc_00();
+    virtual void vfunc_01();
+    virtual void vfunc_02();
+    virtual PrimGroup* vfunc_03(int a1);
+    void sub_00685FB0();
+    char m_pad04[0x34];
+    int m_Field38; // +0x38
+};
+
+template <class T> inline void Release_01(T*& p)
+{
+    if (p) {
+        p->vfunc_01();
+        p = 0;
+    }
+}
+
+PrimGroup* PrimGroup::vfunc_03(int a1)
+{
+    int t1;
+
+    *(int*)this = (int)DAT_0076C07C;
+    Release_01(*(Object**)&(m_Field38));
+    sub_00685FB0();
+    if (a1 & 1) {
+        sub_006E9810((int)this);
+    }
+    return this;
+}
+
 }
 

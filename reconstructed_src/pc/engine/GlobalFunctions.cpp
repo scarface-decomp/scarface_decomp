@@ -1,8 +1,8 @@
 // ============================================================================
-// SCARFACE: THE WORLD IS YOURS — Retail PC Scarface.exe v1.00.2, engine/GlobalFunctions.cpp (11334 verified)
+// SCARFACE: THE WORLD IS YOURS — Retail PC Scarface.exe v1.00.2, engine/GlobalFunctions.cpp (11371 verified)
 // GENERATED from reports/verified_registry.json by portal/tools/registry_outputs.py. Do not edit.
-// PROGRESS: 11,334 of 16,930 functions matched (66.95%). NOT COMPLETE YET.
-// The 5,596 still to do are listed in their place in Original_Binary_Order_PC_1002.cpp as "// [TODO] address name (size)"
+// PROGRESS: 11,371 of 16,930 functions matched (67.16%). NOT COMPLETE YET.
+// The 5,559 still to do are listed in their place in Original_Binary_Order_PC_1002.cpp as "// [TODO] address name (size)"
 // lines, so you can see what is missing and where; matched ones are the C++ itself.
 // Every [VERIFIED] block compiled byte-for-byte with Microsoft (R) 32-bit C/C++ Optimizing Compiler Version 13.10.3052 for 80x86.
 // Blocks marked 'excerpt' are cut from the named source file and are built from that file;
@@ -17965,6 +17965,200 @@ void Class_0041BD00::sub_0041BD00()
 }
 
 // ============================================================================
+// [VERIFIED] sub_0041BD80 (0x0041BD80, 778 B)
+// By: RRutherrfordd (Founder) | Flags: /O2 /Ot /Oy /G7 /Gd /GR /EHsc /Zp4
+// ============================================================================
+// bin: pc
+// va: 0x0041BD80
+// tool: the portal's starter code (no AI), picked by Claude Fable 5.2
+
+// sub_0041BD80 (PC 0x0041BD80, 778 bytes)
+// Starter code written from the disassembly. Names and types are guesses; rename and
+// retype them as you work it out. Calls and globals already use their real addresses.
+// Note: it has a C++ exception frame for 10 object(s) with destructors (reports/eh_frames_pc.json).
+
+extern "C" char DAT_00730C34[];
+extern "C" char DAT_007313E8[];
+extern "C" char DAT_00731404[];
+extern "C" char DAT_00731428[];
+extern "C" char DAT_00731444[];
+extern "C" char DAT_00731460[];
+extern "C" char DAT_00731474[];
+extern "C" char DAT_00731484[];
+extern "C" char DAT_00731490[];
+extern "C" char DAT_00731498[];
+extern "C" char DAT_007314A4[];
+extern "C" char DAT_007314B0[];
+extern "C" char DAT_007314B8[];
+extern "C" char DAT_007314C8[];
+extern "C" char DAT_007BA974[];
+extern "C" char DAT_007BA984[];
+extern "C" char DAT_007BA994[];
+extern "C" char DAT_007FD554[];
+extern "C" int DAT_007FD558;
+extern "C" char sub_0040F330[];
+extern "C" char sub_0041BC40[];
+extern "C" char sub_0041BC50[];
+extern "C" char sub_0041BC60[];
+extern "C" char sub_0041BC80[];
+extern "C" char sub_0041BCA0[];
+extern "C" char sub_0041BCC0[];
+extern "C" char sub_0041BCE0[];
+extern "C" char sub_00435DC0[];
+extern "C" char sub_004E6DA0[];
+void __cdecl sub_006436B0(int, int, int);
+
+class Class_00643750
+{
+public:
+    Class_00643750(int);
+    virtual void vfunc_00();
+    char m_pad04[0x4];
+};
+
+class Derived_00643750_0041BCE0 : public Class_00643750
+{
+public:
+    Derived_00643750_0041BCE0(int a1) : Class_00643750(a1) { m_Field08 = (int)sub_0041BCE0; }
+    int m_Field08; // +0x08
+};
+
+class Class_006437E0
+{
+public:
+    Class_006437E0(int);
+    virtual void vfunc_00();
+    char m_pad04[0x4];
+};
+
+class Derived_006437E0_0040F330 : public Class_006437E0
+{
+public:
+    Derived_006437E0_0040F330(int a1) : Class_006437E0(a1) { m_Field08 = (int)sub_0040F330; }
+    int m_Field08; // +0x08
+};
+
+class Derived_006437E0_00435DC0 : public Class_006437E0
+{
+public:
+    Derived_006437E0_00435DC0(int a1) : Class_006437E0(a1) { m_Field08 = (int)sub_00435DC0; }
+    int m_Field08; // +0x08
+};
+
+class Derived_006437E0_0041BC40 : public Class_006437E0
+{
+public:
+    Derived_006437E0_0041BC40(int a1) : Class_006437E0(a1) { m_Field08 = (int)sub_0041BC40; }
+    int m_Field08; // +0x08
+};
+
+class Derived_006437E0_0041BC50 : public Class_006437E0
+{
+public:
+    Derived_006437E0_0041BC50(int a1) : Class_006437E0(a1) { m_Field08 = (int)sub_0041BC50; }
+    int m_Field08; // +0x08
+};
+
+class Derived_006437E0_0041BC60 : public Class_006437E0
+{
+public:
+    Derived_006437E0_0041BC60(int a1) : Class_006437E0(a1) { m_Field08 = (int)sub_0041BC60; }
+    int m_Field08; // +0x08
+};
+
+class Class_006438E0
+{
+public:
+    Class_006438E0(int);
+    virtual void vfunc_00();
+    char m_pad04[0x4];
+};
+
+class Derived_006438E0_004E6DA0 : public Class_006438E0
+{
+public:
+    Derived_006438E0_004E6DA0(int a1) : Class_006438E0(a1) { m_Field08 = (int)sub_004E6DA0; }
+    int m_Field08; // +0x08
+};
+
+class Class_00643930
+{
+public:
+    Class_00643930(int);
+    virtual void vfunc_00();
+    char m_pad04[0x4];
+};
+
+class Derived_00643930_007BA974_4_0041BC80 : public Class_00643930
+{
+public:
+    Derived_00643930_007BA974_4_0041BC80(int a1) : Class_00643930(a1) { m_Field08 = (int)DAT_007BA974; m_Field0C = 4; m_Field10 = (int)sub_0041BC80; }
+    int m_Field08; // +0x08
+    int m_Field0C; // +0x0C
+    int m_Field10; // +0x10
+};
+
+class Derived_00643930_007BA984_4_0041BCA0 : public Class_00643930
+{
+public:
+    Derived_00643930_007BA984_4_0041BCA0(int a1) : Class_00643930(a1) { m_Field08 = (int)DAT_007BA984; m_Field0C = 4; m_Field10 = (int)sub_0041BCA0; }
+    int m_Field08; // +0x08
+    int m_Field0C; // +0x0C
+    int m_Field10; // +0x10
+};
+
+class Derived_00643930_007BA994_3_0041BCC0 : public Class_00643930
+{
+public:
+    Derived_00643930_007BA994_3_0041BCC0(int a1) : Class_00643930(a1) { m_Field08 = (int)DAT_007BA994; m_Field0C = 3; m_Field10 = (int)sub_0041BCC0; }
+    int m_Field08; // +0x08
+    int m_Field0C; // +0x0C
+    int m_Field10; // +0x10
+};
+
+void __cdecl sub_0041BD80(void)
+{
+    int local_34[10], local_4, r_edi, r_esi;
+
+    r_edi = 0;
+    if (!DAT_007FD558) {
+        r_esi = (int)(new Derived_006437E0_0040F330((int)DAT_007314C8));
+        r_edi |= -1;
+        local_4 = r_edi;
+        local_34[0] = r_esi;
+        r_esi = (int)(new Derived_006437E0_00435DC0((int)DAT_007314B8));
+        local_4 = r_edi;
+        local_34[1] = r_esi;
+        r_esi = (int)(new Derived_006438E0_004E6DA0((int)DAT_00730C34));
+        local_4 = r_edi;
+        local_34[2] = r_esi;
+        r_esi = (int)(new Derived_006437E0_0041BC40((int)DAT_007314B0));
+        local_4 = r_edi;
+        local_34[3] = r_esi;
+        r_esi = (int)(new Derived_006437E0_0041BC50((int)DAT_007314A4));
+        local_4 = r_edi;
+        local_34[4] = r_esi;
+        r_esi = (int)(new Derived_006437E0_0041BC60((int)DAT_00731498));
+        local_4 = r_edi;
+        local_34[5] = r_esi;
+        r_esi = (int)(new Derived_00643930_007BA974_4_0041BC80((int)DAT_00731490));
+        local_4 = r_edi;
+        local_34[6] = r_esi;
+        r_esi = (int)(new Derived_00643930_007BA984_4_0041BCA0((int)DAT_00731484));
+        local_4 = r_edi;
+        local_34[7] = r_esi;
+        r_esi = (int)(new Derived_00643930_007BA994_3_0041BCC0((int)DAT_00731474));
+        local_4 = r_edi;
+        local_34[8] = r_esi;
+        r_esi = (int)(new Derived_00643750_0041BCE0((int)DAT_00731460));
+        local_4 = r_edi;
+        local_34[9] = r_esi;
+        sub_006436B0((int)DAT_007FD554, (int)(&local_34[0]), 10);
+    }
+    DAT_007FD558 += 1;
+}
+
+// ============================================================================
 // [VERIFIED] sub_0041C090 = AnimationRetargetingTrack::~AnimationRetargetingTrack (0x0041C090, 11 B)
 // By: RRutherrfordd (Founder) | Flags: /O2 /Ot /Oy /G6 /Gd /GR /EHsc /Zp4
 // ============================================================================
@@ -18438,6 +18632,224 @@ bool Class_0041C220::sub_0041C220(int a1)
 }
 
 // ============================================================================
+// [VERIFIED] sub_0041C270 (0x0041C270, 908 B)
+// By: RRutherrfordd (Founder) | Flags: /O2 /Ot /Oy /G7 /Gd /GR /EHsc /Zp4
+// ============================================================================
+// bin: pc
+// va: 0x0041C270
+// tool: the portal's starter code (no AI), picked by Claude Fable 5.2
+
+// sub_0041C270 (PC 0x0041C270, 908 bytes)
+// Starter code written from the disassembly. Names and types are guesses; rename and
+// retype them as you work it out. Calls and globals already use their real addresses.
+// Note: it has a C++ exception frame for 12 object(s) with destructors (reports/eh_frames_pc.json).
+
+extern "C" char DAT_0073155C[];
+extern "C" char DAT_00731668[];
+extern "C" char DAT_00731684[];
+extern "C" char DAT_007316A8[];
+extern "C" char DAT_007316C4[];
+extern "C" char DAT_007316DC[];
+extern "C" char DAT_007316EC[];
+extern "C" char DAT_00731700[];
+extern "C" char DAT_00731714[];
+extern "C" char DAT_00731724[];
+extern "C" char DAT_0073173C[];
+extern "C" char DAT_00731750[];
+extern "C" char DAT_00731760[];
+extern "C" char DAT_00731768[];
+extern "C" char DAT_00731774[];
+extern "C" char DAT_00731780[];
+extern "C" char DAT_007BAAC8[];
+extern "C" char DAT_007BAAE0[];
+extern "C" char DAT_007BAAFC[];
+extern "C" char DAT_007FD55C[];
+extern "C" int DAT_007FD560;
+extern "C" char sub_0040F330[];
+extern "C" char sub_0041BC80[];
+extern "C" char sub_0041C0E0[];
+extern "C" char sub_0041C100[];
+extern "C" char sub_0041C120[];
+extern "C" char sub_0041C130[];
+extern "C" char sub_0041C170[];
+extern "C" char sub_0041C190[];
+extern "C" char sub_0041C1A0[];
+extern "C" char sub_0041C1B0[];
+extern "C" char sub_0041C220[];
+extern "C" char sub_00649070[];
+void __cdecl sub_006436B0(int, int, int);
+
+class Class_00643750
+{
+public:
+    Class_00643750(int);
+    virtual void vfunc_00();
+    char m_pad04[0x4];
+};
+
+class Derived_00643750_0041C0E0 : public Class_00643750
+{
+public:
+    Derived_00643750_0041C0E0(int a1) : Class_00643750(a1) { m_Field08 = (int)sub_0041C0E0; }
+    int m_Field08; // +0x08
+};
+
+class Derived_00643750_0041C100 : public Class_00643750
+{
+public:
+    Derived_00643750_0041C100(int a1) : Class_00643750(a1) { m_Field08 = (int)sub_0041C100; }
+    int m_Field08; // +0x08
+};
+
+class Derived_00643750_0041C120 : public Class_00643750
+{
+public:
+    Derived_00643750_0041C120(int a1) : Class_00643750(a1) { m_Field08 = (int)sub_0041C120; }
+    int m_Field08; // +0x08
+};
+
+class Derived_00643750_0041BC80 : public Class_00643750
+{
+public:
+    Derived_00643750_0041BC80(int a1) : Class_00643750(a1) { m_Field08 = (int)sub_0041BC80; }
+    int m_Field08; // +0x08
+};
+
+class Class_006437E0
+{
+public:
+    Class_006437E0(int);
+    virtual void vfunc_00();
+    char m_pad04[0x4];
+};
+
+class Derived_006437E0_0041C1A0 : public Class_006437E0
+{
+public:
+    Derived_006437E0_0041C1A0(int a1) : Class_006437E0(a1) { m_Field08 = (int)sub_0041C1A0; }
+    int m_Field08; // +0x08
+};
+
+class Derived_006437E0_0041C1B0 : public Class_006437E0
+{
+public:
+    Derived_006437E0_0041C1B0(int a1) : Class_006437E0(a1) { m_Field08 = (int)sub_0041C1B0; }
+    int m_Field08; // +0x08
+};
+
+class Derived_006437E0_0041C130 : public Class_006437E0
+{
+public:
+    Derived_006437E0_0041C130(int a1) : Class_006437E0(a1) { m_Field08 = (int)sub_0041C130; }
+    int m_Field08; // +0x08
+};
+
+class Derived_006437E0_0041C190 : public Class_006437E0
+{
+public:
+    Derived_006437E0_0041C190(int a1) : Class_006437E0(a1) { m_Field08 = (int)sub_0041C190; }
+    int m_Field08; // +0x08
+};
+
+class Class_00643930
+{
+public:
+    Class_00643930(int);
+    virtual void vfunc_00();
+    char m_pad04[0x4];
+};
+
+class Derived_00643930_007BAAC8_6_0040F330 : public Class_00643930
+{
+public:
+    Derived_00643930_007BAAC8_6_0040F330(int a1) : Class_00643930(a1) { m_Field08 = (int)DAT_007BAAC8; m_Field0C = 6; m_Field10 = (int)sub_0040F330; }
+    int m_Field08; // +0x08
+    int m_Field0C; // +0x0C
+    int m_Field10; // +0x10
+};
+
+class Derived_00643930_007BAAE0_7_00649070 : public Class_00643930
+{
+public:
+    Derived_00643930_007BAAE0_7_00649070(int a1) : Class_00643930(a1) { m_Field08 = (int)DAT_007BAAE0; m_Field0C = 7; m_Field10 = (int)sub_00649070; }
+    int m_Field08; // +0x08
+    int m_Field0C; // +0x0C
+    int m_Field10; // +0x10
+};
+
+class Derived_00643930_007BAAFC_4_0041C170 : public Class_00643930
+{
+public:
+    Derived_00643930_007BAAFC_4_0041C170(int a1) : Class_00643930(a1) { m_Field08 = (int)DAT_007BAAFC; m_Field0C = 4; m_Field10 = (int)sub_0041C170; }
+    int m_Field08; // +0x08
+    int m_Field0C; // +0x0C
+    int m_Field10; // +0x10
+};
+
+class Class_00643A60
+{
+public:
+    Class_00643A60(int);
+    virtual void vfunc_00();
+    char m_pad04[0x4];
+};
+
+class Derived_00643A60_0041C220 : public Class_00643A60
+{
+public:
+    Derived_00643A60_0041C220(int a1) : Class_00643A60(a1) { m_Field08 = (int)sub_0041C220; }
+    int m_Field08; // +0x08
+};
+
+void __cdecl sub_0041C270(void)
+{
+    int local_3C[12], local_4, r_edi, r_esi;
+
+    r_edi = 0;
+    if (!DAT_007FD560) {
+        r_esi = (int)(new Derived_006437E0_0041C1A0((int)DAT_00731780));
+        r_edi |= -1;
+        local_4 = r_edi;
+        local_3C[0] = r_esi;
+        r_esi = (int)(new Derived_006437E0_0041C1B0((int)DAT_00731774));
+        local_4 = r_edi;
+        local_3C[1] = r_esi;
+        r_esi = (int)(new Derived_00643930_007BAAC8_6_0040F330((int)DAT_00731768));
+        local_4 = r_edi;
+        local_3C[2] = r_esi;
+        r_esi = (int)(new Derived_00643750_0041C0E0((int)DAT_00731760));
+        local_4 = r_edi;
+        local_3C[3] = r_esi;
+        r_esi = (int)(new Derived_00643750_0041C100((int)DAT_00731750));
+        local_4 = r_edi;
+        local_3C[4] = r_esi;
+        r_esi = (int)(new Derived_00643750_0041C120((int)DAT_0073173C));
+        local_4 = r_edi;
+        local_3C[5] = r_esi;
+        r_esi = (int)(new Derived_00643930_007BAAE0_7_00649070((int)DAT_00731724));
+        local_4 = r_edi;
+        local_3C[6] = r_esi;
+        r_esi = (int)(new Derived_006437E0_0041C130((int)DAT_0073155C));
+        local_4 = r_edi;
+        local_3C[7] = r_esi;
+        r_esi = (int)(new Derived_00643A60_0041C220((int)DAT_00731714));
+        local_4 = r_edi;
+        local_3C[8] = r_esi;
+        r_esi = (int)(new Derived_00643750_0041BC80((int)DAT_00731700));
+        local_4 = r_edi;
+        local_3C[9] = r_esi;
+        r_esi = (int)(new Derived_00643930_007BAAFC_4_0041C170((int)DAT_007316EC));
+        local_4 = r_edi;
+        local_3C[10] = r_esi;
+        r_esi = (int)(new Derived_006437E0_0041C190((int)DAT_007316DC));
+        local_4 = r_edi;
+        local_3C[11] = r_esi;
+        sub_006436B0((int)DAT_007FD55C, (int)(&local_3C[0]), 12);
+    }
+    DAT_007FD560 += 1;
+}
+
+// ============================================================================
 // [VERIFIED] sub_0041C600 = AnimationRewinderTrack::AnimationRewinderTrack (0x0041C600, 50 B)
 // By: dnb4ever | Flags: /O2 /Ot /Oy /G6 /Gd /GR /EHsc /Zp4
 // What it does: Sets up a rewinder track by running its base setup, then storing its default timing values.
@@ -18524,6 +18936,104 @@ extern "C" void __cdecl sub_00643700(int, int);
 void __cdecl sub_0041C650(void)
 {
     sub_00643700((int)DAT_007FD568, (int)DAT_007FD56C);
+}
+
+// ============================================================================
+// [VERIFIED] sub_0041C6A0 (0x0041C6A0, 411 B)
+// By: RRutherrfordd (Founder) | Flags: /O2 /Ot /Oy /G7 /Gd /GR /EHsc /Zp4
+// ============================================================================
+// bin: pc
+// va: 0x0041C6A0
+// tool: the portal's starter code (no AI), picked by Claude Fable 5.2
+
+// sub_0041C6A0 (PC 0x0041C6A0, 411 bytes)
+// Starter code written from the disassembly. Names and types are guesses; rename and
+// retype them as you work it out. Calls and globals already use their real addresses.
+// Note: it has a C++ exception frame for 5 object(s) with destructors (reports/eh_frames_pc.json).
+
+extern "C" char DAT_00731820[];
+extern "C" char DAT_00731838[];
+extern "C" char DAT_00731844[];
+extern "C" char DAT_00731854[];
+extern "C" char DAT_00731864[];
+extern "C" char DAT_00731874[];
+extern "C" char DAT_007FD568[];
+extern "C" int DAT_007FD56C;
+extern "C" char sub_0041BC40[];
+extern "C" char sub_0041BC50[];
+extern "C" char sub_0041BC60[];
+extern "C" char sub_0041C130[];
+extern "C" char sub_00649070[];
+void __cdecl sub_006436B0(int, int, int);
+
+class Class_006437E0
+{
+public:
+    Class_006437E0(int);
+    virtual void vfunc_00();
+    char m_pad04[0x4];
+};
+
+class Derived_006437E0_00649070 : public Class_006437E0
+{
+public:
+    Derived_006437E0_00649070(int a1) : Class_006437E0(a1) { m_Field08 = (int)sub_00649070; }
+    int m_Field08; // +0x08
+};
+
+class Derived_006437E0_0041C130 : public Class_006437E0
+{
+public:
+    Derived_006437E0_0041C130(int a1) : Class_006437E0(a1) { m_Field08 = (int)sub_0041C130; }
+    int m_Field08; // +0x08
+};
+
+class Derived_006437E0_0041BC40 : public Class_006437E0
+{
+public:
+    Derived_006437E0_0041BC40(int a1) : Class_006437E0(a1) { m_Field08 = (int)sub_0041BC40; }
+    int m_Field08; // +0x08
+};
+
+class Derived_006437E0_0041BC50 : public Class_006437E0
+{
+public:
+    Derived_006437E0_0041BC50(int a1) : Class_006437E0(a1) { m_Field08 = (int)sub_0041BC50; }
+    int m_Field08; // +0x08
+};
+
+class Derived_006437E0_0041BC60 : public Class_006437E0
+{
+public:
+    Derived_006437E0_0041BC60(int a1) : Class_006437E0(a1) { m_Field08 = (int)sub_0041BC60; }
+    int m_Field08; // +0x08
+};
+
+void __cdecl sub_0041C6A0(void)
+{
+    int local_20[5], local_4, r_edi, r_esi;
+
+    r_edi = 0;
+    if (!DAT_007FD56C) {
+        r_esi = (int)(new Derived_006437E0_00649070((int)DAT_00731874));
+        r_edi |= -1;
+        local_4 = r_edi;
+        local_20[0] = r_esi;
+        r_esi = (int)(new Derived_006437E0_0041C130((int)DAT_00731864));
+        local_4 = r_edi;
+        local_20[1] = r_esi;
+        r_esi = (int)(new Derived_006437E0_0041BC40((int)DAT_00731854));
+        local_4 = r_edi;
+        local_20[2] = r_esi;
+        r_esi = (int)(new Derived_006437E0_0041BC50((int)DAT_00731844));
+        local_4 = r_edi;
+        local_20[3] = r_esi;
+        r_esi = (int)(new Derived_006437E0_0041BC60((int)DAT_00731838));
+        local_4 = r_edi;
+        local_20[4] = r_esi;
+        sub_006436B0((int)DAT_007FD568, (int)(&local_20[0]), 5);
+    }
+    DAT_007FD56C += 1;
 }
 
 // ============================================================================
@@ -18772,6 +19282,128 @@ extern "C" void __cdecl sub_00643700(int, int);
 void __cdecl sub_0041CA20(void)
 {
     sub_00643700((int)DAT_007FD580, (int)DAT_007FD584);
+}
+
+// ============================================================================
+// [VERIFIED] sub_0041CAA0 (0x0041CAA0, 490 B)
+// By: RRutherrfordd (Founder) | Flags: /O2 /Ot /Oy /G7 /Gd /GR /EHsc /Zp4
+// ============================================================================
+// bin: pc
+// va: 0x0041CAA0
+// tool: the portal's starter code (no AI), picked by Claude Fable 5.2
+
+// sub_0041CAA0 (PC 0x0041CAA0, 490 bytes)
+// Starter code written from the disassembly. Names and types are guesses; rename and
+// retype them as you work it out. Calls and globals already use their real addresses.
+// Note: it has a C++ exception frame for 6 object(s) with destructors (reports/eh_frames_pc.json).
+
+extern "C" char DAT_00731774[];
+extern "C" char DAT_00731780[];
+extern "C" char DAT_00731A48[];
+extern "C" char DAT_00731A64[];
+extern "C" char DAT_00731A84[];
+extern "C" char DAT_00731A90[];
+extern "C" char DAT_00731A9C[];
+extern "C" char DAT_00731AA8[];
+extern "C" char DAT_007BAD10[];
+extern "C" char DAT_007FD580[];
+extern "C" int DAT_007FD584;
+extern "C" char sub_0041BC40[];
+extern "C" char sub_0041BC50[];
+extern "C" char sub_0041C130[];
+extern "C" char sub_0041C1A0[];
+extern "C" char sub_0041C1B0[];
+extern "C" char sub_00649070[];
+void __cdecl sub_006436B0(int, int, int);
+
+class Class_006437E0
+{
+public:
+    Class_006437E0(int);
+    virtual void vfunc_00();
+    char m_pad04[0x4];
+};
+
+class Derived_006437E0_0041C1A0 : public Class_006437E0
+{
+public:
+    Derived_006437E0_0041C1A0(int a1) : Class_006437E0(a1) { m_Field08 = (int)sub_0041C1A0; }
+    int m_Field08; // +0x08
+};
+
+class Derived_006437E0_0041C1B0 : public Class_006437E0
+{
+public:
+    Derived_006437E0_0041C1B0(int a1) : Class_006437E0(a1) { m_Field08 = (int)sub_0041C1B0; }
+    int m_Field08; // +0x08
+};
+
+class Derived_006437E0_0041C130 : public Class_006437E0
+{
+public:
+    Derived_006437E0_0041C130(int a1) : Class_006437E0(a1) { m_Field08 = (int)sub_0041C130; }
+    int m_Field08; // +0x08
+};
+
+class Derived_006437E0_0041BC40 : public Class_006437E0
+{
+public:
+    Derived_006437E0_0041BC40(int a1) : Class_006437E0(a1) { m_Field08 = (int)sub_0041BC40; }
+    int m_Field08; // +0x08
+};
+
+class Derived_006437E0_0041BC50 : public Class_006437E0
+{
+public:
+    Derived_006437E0_0041BC50(int a1) : Class_006437E0(a1) { m_Field08 = (int)sub_0041BC50; }
+    int m_Field08; // +0x08
+};
+
+class Class_00643930
+{
+public:
+    Class_00643930(int);
+    virtual void vfunc_00();
+    char m_pad04[0x4];
+};
+
+class Derived_00643930_007BAD10_6_00649070 : public Class_00643930
+{
+public:
+    Derived_00643930_007BAD10_6_00649070(int a1) : Class_00643930(a1) { m_Field08 = (int)DAT_007BAD10; m_Field0C = 6; m_Field10 = (int)sub_00649070; }
+    int m_Field08; // +0x08
+    int m_Field0C; // +0x0C
+    int m_Field10; // +0x10
+};
+
+void __cdecl sub_0041CAA0(void)
+{
+    int local_24[6], local_4, r_edi, r_esi;
+
+    r_edi = 0;
+    if (!DAT_007FD584) {
+        r_esi = (int)(new Derived_006437E0_0041C1A0((int)DAT_00731780));
+        r_edi |= -1;
+        local_4 = r_edi;
+        local_24[0] = r_esi;
+        r_esi = (int)(new Derived_006437E0_0041C1B0((int)DAT_00731774));
+        local_4 = r_edi;
+        local_24[1] = r_esi;
+        r_esi = (int)(new Derived_00643930_007BAD10_6_00649070((int)DAT_00731AA8));
+        local_4 = r_edi;
+        local_24[2] = r_esi;
+        r_esi = (int)(new Derived_006437E0_0041C130((int)DAT_00731A9C));
+        local_4 = r_edi;
+        local_24[3] = r_esi;
+        r_esi = (int)(new Derived_006437E0_0041BC40((int)DAT_00731A90));
+        local_4 = r_edi;
+        local_24[4] = r_esi;
+        r_esi = (int)(new Derived_006437E0_0041BC50((int)DAT_00731A84));
+        local_4 = r_edi;
+        local_24[5] = r_esi;
+        sub_006436B0((int)DAT_007FD580, (int)(&local_24[0]), 6);
+    }
+    DAT_007FD584 += 1;
 }
 
 // ============================================================================
@@ -19210,6 +19842,155 @@ bool Class_0041D120::sub_0041D120(int* a1)
         *(float*)&m_Field30 = -*(float*)&m_Field30;
     }
     return true;
+}
+
+// ============================================================================
+// [VERIFIED] sub_0041D150 (0x0041D150, 490 B)
+// By: RRutherrfordd (Founder) | Flags: /O2 /Ot /Oy /G7 /Gd /GR /EHsc /Zp4
+// ============================================================================
+// bin: pc
+// va: 0x0041D150
+// tool: the portal's starter code (no AI), picked by Claude Fable 5.2
+
+// sub_0041D150 (PC 0x0041D150, 490 bytes)
+// Starter code written from the disassembly. Names and types are guesses; rename and
+// retype them as you work it out. Calls and globals already use their real addresses.
+// Note: it has a C++ exception frame for 6 object(s) with destructors (reports/eh_frames_pc.json).
+
+extern "C" char DAT_00731C90[];
+extern "C" char DAT_00731CAC[];
+extern "C" char DAT_00731CC8[];
+extern "C" char DAT_00731CEC[];
+extern "C" char DAT_00731D08[];
+extern "C" char DAT_00731D24[];
+extern "C" char DAT_00731D34[];
+extern "C" char DAT_00731D44[];
+extern "C" char DAT_00731D4C[];
+extern "C" char DAT_00731D58[];
+extern "C" char DAT_00731D6C[];
+extern "C" char DAT_007BAE6C[];
+extern "C" char DAT_007FD594[];
+extern "C" int DAT_007FD598;
+extern "C" char sub_0040F330[];
+extern "C" char sub_0041C130[];
+extern "C" char sub_0041CF80[];
+extern "C" char sub_0041CF90[];
+extern "C" char sub_0041D120[];
+extern "C" char sub_0050BCD0[];
+void __cdecl sub_006436B0(int, int, int);
+
+class Class_00643750
+{
+public:
+    Class_00643750(int);
+    virtual void vfunc_00();
+    char m_pad04[0x4];
+};
+
+class Derived_00643750_0041CF90 : public Class_00643750
+{
+public:
+    Derived_00643750_0041CF90(int a1) : Class_00643750(a1) { m_Field08 = (int)sub_0041CF90; }
+    int m_Field08; // +0x08
+};
+
+class Derived_00643750_0041CF80 : public Class_00643750
+{
+public:
+    Derived_00643750_0041CF80(int a1) : Class_00643750(a1) { m_Field08 = (int)sub_0041CF80; }
+    int m_Field08; // +0x08
+};
+
+class Class_006437E0
+{
+public:
+    Class_006437E0(int);
+    virtual void vfunc_00();
+    char m_pad04[0x4];
+};
+
+class Derived_006437E0_0040F330 : public Class_006437E0
+{
+public:
+    Derived_006437E0_0040F330(int a1) : Class_006437E0(a1) { m_Field08 = (int)sub_0040F330; }
+    int m_Field08; // +0x08
+};
+
+class Class_006438E0
+{
+public:
+    Class_006438E0(int);
+    virtual void vfunc_00();
+    char m_pad04[0x4];
+};
+
+class Derived_006438E0_0050BCD0 : public Class_006438E0
+{
+public:
+    Derived_006438E0_0050BCD0(int a1) : Class_006438E0(a1) { m_Field08 = (int)sub_0050BCD0; }
+    int m_Field08; // +0x08
+};
+
+class Class_00643930
+{
+public:
+    Class_00643930(int);
+    virtual void vfunc_00();
+    char m_pad04[0x4];
+};
+
+class Derived_00643930_007BAE6C_7_0041C130 : public Class_00643930
+{
+public:
+    Derived_00643930_007BAE6C_7_0041C130(int a1) : Class_00643930(a1) { m_Field08 = (int)DAT_007BAE6C; m_Field0C = 7; m_Field10 = (int)sub_0041C130; }
+    int m_Field08; // +0x08
+    int m_Field0C; // +0x0C
+    int m_Field10; // +0x10
+};
+
+class Class_00643A60
+{
+public:
+    Class_00643A60(int);
+    virtual void vfunc_00();
+    char m_pad04[0x4];
+};
+
+class Derived_00643A60_0041D120 : public Class_00643A60
+{
+public:
+    Derived_00643A60_0041D120(int a1) : Class_00643A60(a1) { m_Field08 = (int)sub_0041D120; }
+    int m_Field08; // +0x08
+};
+
+void __cdecl sub_0041D150(void)
+{
+    int local_24[6], local_4, r_edi, r_esi;
+
+    r_edi = 0;
+    if (!DAT_007FD598) {
+        r_esi = (int)(new Derived_006437E0_0040F330((int)DAT_00731D6C));
+        r_edi |= -1;
+        local_4 = r_edi;
+        local_24[0] = r_esi;
+        r_esi = (int)(new Derived_00643750_0041CF90((int)DAT_00731D58));
+        local_4 = r_edi;
+        local_24[1] = r_esi;
+        r_esi = (int)(new Derived_00643750_0041CF80((int)DAT_00731D4C));
+        local_4 = r_edi;
+        local_24[2] = r_esi;
+        r_esi = (int)(new Derived_00643930_007BAE6C_7_0041C130((int)DAT_00731D44));
+        local_4 = r_edi;
+        local_24[3] = r_esi;
+        r_esi = (int)(new Derived_006438E0_0050BCD0((int)DAT_00731D34));
+        local_4 = r_edi;
+        local_24[4] = r_esi;
+        r_esi = (int)(new Derived_00643A60_0041D120((int)DAT_00731D24));
+        local_4 = r_edi;
+        local_24[5] = r_esi;
+        sub_006436B0((int)DAT_007FD594, (int)(&local_24[0]), 6);
+    }
+    DAT_007FD598 += 1;
 }
 
 // ============================================================================
@@ -20053,6 +20834,395 @@ bool Class_0041D600::sub_0041D600(int index)
 }
 
 // ============================================================================
+// [VERIFIED] sub_0041D720 (0x0041D720, 2006 B)
+// By: RRutherrfordd (Founder) | Flags: /O2 /Ot /Oy /G7 /Gd /GR /EHsc /Zp4
+// ============================================================================
+// bin: pc
+// va: 0x0041D720
+// tool: the portal's starter code (no AI), picked by Claude Fable 5.2
+
+// sub_0041D720 (PC 0x0041D720, 2006 bytes)
+// Starter code written from the disassembly. Names and types are guesses; rename and
+// retype them as you work it out. Calls and globals already use their real addresses.
+// Note: it has a C++ exception frame for 27 object(s) with destructors (reports/eh_frames_pc.json).
+
+extern "C" char DAT_00731774[];
+extern "C" char DAT_00731780[];
+extern "C" char DAT_00731E10[];
+extern "C" char DAT_00731E2C[];
+extern "C" char DAT_00731E48[];
+extern "C" char DAT_00731E64[];
+extern "C" char DAT_00731E80[];
+extern "C" char DAT_00731E90[];
+extern "C" char DAT_00731EA0[];
+extern "C" char DAT_00731EA8[];
+extern "C" char DAT_00731EB4[];
+extern "C" char DAT_00731EC0[];
+extern "C" char DAT_00731ED0[];
+extern "C" char DAT_00731EE0[];
+extern "C" char DAT_00731EE8[];
+extern "C" char DAT_00731EF4[];
+extern "C" char DAT_00731F00[];
+extern "C" char DAT_00731F10[];
+extern "C" char DAT_00731F20[];
+extern "C" char DAT_00731F28[];
+extern "C" char DAT_00731F34[];
+extern "C" char DAT_00731F40[];
+extern "C" char DAT_00731F50[];
+extern "C" char DAT_00731F60[];
+extern "C" char DAT_00731F68[];
+extern "C" char DAT_00731F74[];
+extern "C" char DAT_00731F80[];
+extern "C" char DAT_00731F8C[];
+extern "C" char DAT_00731FA4[];
+extern "C" char DAT_00731FB4[];
+extern "C" char DAT_00731FBC[];
+extern "C" char DAT_007FD5A0[];
+extern "C" int DAT_007FD5A4;
+extern "C" char sub_0041BC60[];
+extern "C" char sub_0041C190[];
+extern "C" char sub_0041C1A0[];
+extern "C" char sub_0041C1B0[];
+extern "C" char sub_0041D340[];
+extern "C" char sub_0041D350[];
+extern "C" char sub_0041D360[];
+extern "C" char sub_0041D370[];
+extern "C" char sub_0041D380[];
+extern "C" char sub_0041D390[];
+extern "C" char sub_0041D3A0[];
+extern "C" char sub_0041D3B0[];
+extern "C" char sub_0041D3C0[];
+extern "C" char sub_0041D3D0[];
+extern "C" char sub_0041D3E0[];
+extern "C" char sub_0041D3F0[];
+extern "C" char sub_0041D400[];
+extern "C" char sub_0041D410[];
+extern "C" char sub_0041D420[];
+extern "C" char sub_0041D430[];
+extern "C" char sub_0041D440[];
+extern "C" char sub_0041D450[];
+extern "C" char sub_0041D460[];
+extern "C" char sub_0041D470[];
+extern "C" char sub_0041D480[];
+extern "C" char sub_0041D490[];
+extern "C" char sub_00599520[];
+void __cdecl sub_006436B0(int, int, int);
+
+class Class_00643750
+{
+public:
+    Class_00643750(int);
+    virtual void vfunc_00();
+    char m_pad04[0x4];
+};
+
+class Derived_00643750_0041D340 : public Class_00643750
+{
+public:
+    Derived_00643750_0041D340(int a1) : Class_00643750(a1) { m_Field08 = (int)sub_0041D340; }
+    int m_Field08; // +0x08
+};
+
+class Derived_00643750_0041D350 : public Class_00643750
+{
+public:
+    Derived_00643750_0041D350(int a1) : Class_00643750(a1) { m_Field08 = (int)sub_0041D350; }
+    int m_Field08; // +0x08
+};
+
+class Derived_00643750_0041D390 : public Class_00643750
+{
+public:
+    Derived_00643750_0041D390(int a1) : Class_00643750(a1) { m_Field08 = (int)sub_0041D390; }
+    int m_Field08; // +0x08
+};
+
+class Derived_00643750_0041D3A0 : public Class_00643750
+{
+public:
+    Derived_00643750_0041D3A0(int a1) : Class_00643750(a1) { m_Field08 = (int)sub_0041D3A0; }
+    int m_Field08; // +0x08
+};
+
+class Derived_00643750_0041D3E0 : public Class_00643750
+{
+public:
+    Derived_00643750_0041D3E0(int a1) : Class_00643750(a1) { m_Field08 = (int)sub_0041D3E0; }
+    int m_Field08; // +0x08
+};
+
+class Derived_00643750_0041D3F0 : public Class_00643750
+{
+public:
+    Derived_00643750_0041D3F0(int a1) : Class_00643750(a1) { m_Field08 = (int)sub_0041D3F0; }
+    int m_Field08; // +0x08
+};
+
+class Derived_00643750_0041D430 : public Class_00643750
+{
+public:
+    Derived_00643750_0041D430(int a1) : Class_00643750(a1) { m_Field08 = (int)sub_0041D430; }
+    int m_Field08; // +0x08
+};
+
+class Derived_00643750_0041D440 : public Class_00643750
+{
+public:
+    Derived_00643750_0041D440(int a1) : Class_00643750(a1) { m_Field08 = (int)sub_0041D440; }
+    int m_Field08; // +0x08
+};
+
+class Derived_00643750_0041D480 : public Class_00643750
+{
+public:
+    Derived_00643750_0041D480(int a1) : Class_00643750(a1) { m_Field08 = (int)sub_0041D480; }
+    int m_Field08; // +0x08
+};
+
+class Derived_00643750_0041D490 : public Class_00643750
+{
+public:
+    Derived_00643750_0041D490(int a1) : Class_00643750(a1) { m_Field08 = (int)sub_0041D490; }
+    int m_Field08; // +0x08
+};
+
+class Class_006437E0
+{
+public:
+    Class_006437E0(int);
+    virtual void vfunc_00();
+    char m_pad04[0x4];
+};
+
+class Derived_006437E0_0041C1A0 : public Class_006437E0
+{
+public:
+    Derived_006437E0_0041C1A0(int a1) : Class_006437E0(a1) { m_Field08 = (int)sub_0041C1A0; }
+    int m_Field08; // +0x08
+};
+
+class Derived_006437E0_0041C1B0 : public Class_006437E0
+{
+public:
+    Derived_006437E0_0041C1B0(int a1) : Class_006437E0(a1) { m_Field08 = (int)sub_0041C1B0; }
+    int m_Field08; // +0x08
+};
+
+class Derived_006437E0_0041BC60 : public Class_006437E0
+{
+public:
+    Derived_006437E0_0041BC60(int a1) : Class_006437E0(a1) { m_Field08 = (int)sub_0041BC60; }
+    int m_Field08; // +0x08
+};
+
+class Derived_006437E0_0041D360 : public Class_006437E0
+{
+public:
+    Derived_006437E0_0041D360(int a1) : Class_006437E0(a1) { m_Field08 = (int)sub_0041D360; }
+    int m_Field08; // +0x08
+};
+
+class Derived_006437E0_0041C190 : public Class_006437E0
+{
+public:
+    Derived_006437E0_0041C190(int a1) : Class_006437E0(a1) { m_Field08 = (int)sub_0041C190; }
+    int m_Field08; // +0x08
+};
+
+class Derived_006437E0_0041D380 : public Class_006437E0
+{
+public:
+    Derived_006437E0_0041D380(int a1) : Class_006437E0(a1) { m_Field08 = (int)sub_0041D380; }
+    int m_Field08; // +0x08
+};
+
+class Derived_006437E0_0041D3C0 : public Class_006437E0
+{
+public:
+    Derived_006437E0_0041D3C0(int a1) : Class_006437E0(a1) { m_Field08 = (int)sub_0041D3C0; }
+    int m_Field08; // +0x08
+};
+
+class Derived_006437E0_0041D3D0 : public Class_006437E0
+{
+public:
+    Derived_006437E0_0041D3D0(int a1) : Class_006437E0(a1) { m_Field08 = (int)sub_0041D3D0; }
+    int m_Field08; // +0x08
+};
+
+class Derived_006437E0_0041D410 : public Class_006437E0
+{
+public:
+    Derived_006437E0_0041D410(int a1) : Class_006437E0(a1) { m_Field08 = (int)sub_0041D410; }
+    int m_Field08; // +0x08
+};
+
+class Derived_006437E0_0041D420 : public Class_006437E0
+{
+public:
+    Derived_006437E0_0041D420(int a1) : Class_006437E0(a1) { m_Field08 = (int)sub_0041D420; }
+    int m_Field08; // +0x08
+};
+
+class Derived_006437E0_0041D460 : public Class_006437E0
+{
+public:
+    Derived_006437E0_0041D460(int a1) : Class_006437E0(a1) { m_Field08 = (int)sub_0041D460; }
+    int m_Field08; // +0x08
+};
+
+class Derived_006437E0_0041D470 : public Class_006437E0
+{
+public:
+    Derived_006437E0_0041D470(int a1) : Class_006437E0(a1) { m_Field08 = (int)sub_0041D470; }
+    int m_Field08; // +0x08
+};
+
+class Class_006438E0
+{
+public:
+    Class_006438E0(int);
+    virtual void vfunc_00();
+    char m_pad04[0x4];
+};
+
+class Derived_006438E0_0041D370 : public Class_006438E0
+{
+public:
+    Derived_006438E0_0041D370(int a1) : Class_006438E0(a1) { m_Field08 = (int)sub_0041D370; }
+    int m_Field08; // +0x08
+};
+
+class Derived_006438E0_0041D3B0 : public Class_006438E0
+{
+public:
+    Derived_006438E0_0041D3B0(int a1) : Class_006438E0(a1) { m_Field08 = (int)sub_0041D3B0; }
+    int m_Field08; // +0x08
+};
+
+class Derived_006438E0_0041D400 : public Class_006438E0
+{
+public:
+    Derived_006438E0_0041D400(int a1) : Class_006438E0(a1) { m_Field08 = (int)sub_0041D400; }
+    int m_Field08; // +0x08
+};
+
+class Derived_006438E0_0041D450 : public Class_006438E0
+{
+public:
+    Derived_006438E0_0041D450(int a1) : Class_006438E0(a1) { m_Field08 = (int)sub_0041D450; }
+    int m_Field08; // +0x08
+};
+
+class Class_00643A60
+{
+public:
+    Class_00643A60(int);
+    virtual void vfunc_00();
+    char m_pad04[0x4];
+};
+
+class Derived_00643A60_00599520 : public Class_00643A60
+{
+public:
+    Derived_00643A60_00599520(int a1) : Class_00643A60(a1) { m_Field08 = (int)sub_00599520; }
+    int m_Field08; // +0x08
+};
+
+void __cdecl sub_0041D720(void)
+{
+    int local_4, local_78[27], r_edi, r_esi;
+
+    r_edi = 0;
+    if (!DAT_007FD5A4) {
+        r_esi = (int)(new Derived_006437E0_0041C1A0((int)DAT_00731780));
+        r_edi |= -1;
+        local_4 = r_edi;
+        local_78[0] = r_esi;
+        r_esi = (int)(new Derived_006437E0_0041C1B0((int)DAT_00731774));
+        local_4 = r_edi;
+        local_78[1] = r_esi;
+        r_esi = (int)(new Derived_006437E0_0041BC60((int)DAT_00731FBC));
+        local_4 = r_edi;
+        local_78[2] = r_esi;
+        r_esi = (int)(new Derived_00643A60_00599520((int)DAT_00731FB4));
+        local_4 = r_edi;
+        local_78[3] = r_esi;
+        r_esi = (int)(new Derived_00643750_0041D340((int)DAT_00731FA4));
+        local_4 = r_edi;
+        local_78[4] = r_esi;
+        r_esi = (int)(new Derived_00643750_0041D350((int)DAT_00731F8C));
+        local_4 = r_edi;
+        local_78[5] = r_esi;
+        r_esi = (int)(new Derived_006437E0_0041D360((int)DAT_00731F80));
+        local_4 = r_edi;
+        local_78[6] = r_esi;
+        r_esi = (int)(new Derived_006438E0_0041D370((int)DAT_00731F74));
+        local_4 = r_edi;
+        local_78[7] = r_esi;
+        r_esi = (int)(new Derived_006437E0_0041C190((int)DAT_00731F68));
+        local_4 = r_edi;
+        local_78[8] = r_esi;
+        r_esi = (int)(new Derived_006437E0_0041D380((int)DAT_00731F60));
+        local_4 = r_edi;
+        local_78[9] = r_esi;
+        r_esi = (int)(new Derived_00643750_0041D390((int)DAT_00731F50));
+        local_4 = r_edi;
+        local_78[10] = r_esi;
+        r_esi = (int)(new Derived_00643750_0041D3A0((int)DAT_00731F40));
+        local_4 = r_edi;
+        local_78[11] = r_esi;
+        r_esi = (int)(new Derived_006438E0_0041D3B0((int)DAT_00731F34));
+        local_4 = r_edi;
+        local_78[12] = r_esi;
+        r_esi = (int)(new Derived_006437E0_0041D3C0((int)DAT_00731F28));
+        local_4 = r_edi;
+        local_78[13] = r_esi;
+        r_esi = (int)(new Derived_006437E0_0041D3D0((int)DAT_00731F20));
+        local_4 = r_edi;
+        local_78[14] = r_esi;
+        r_esi = (int)(new Derived_00643750_0041D3E0((int)DAT_00731F10));
+        local_4 = r_edi;
+        local_78[15] = r_esi;
+        r_esi = (int)(new Derived_00643750_0041D3F0((int)DAT_00731F00));
+        local_4 = r_edi;
+        local_78[16] = r_esi;
+        r_esi = (int)(new Derived_006438E0_0041D400((int)DAT_00731EF4));
+        local_4 = r_edi;
+        local_78[17] = r_esi;
+        r_esi = (int)(new Derived_006437E0_0041D410((int)DAT_00731EE8));
+        local_4 = r_edi;
+        local_78[18] = r_esi;
+        r_esi = (int)(new Derived_006437E0_0041D420((int)DAT_00731EE0));
+        local_4 = r_edi;
+        local_78[19] = r_esi;
+        r_esi = (int)(new Derived_00643750_0041D430((int)DAT_00731ED0));
+        local_4 = r_edi;
+        local_78[20] = r_esi;
+        r_esi = (int)(new Derived_00643750_0041D440((int)DAT_00731EC0));
+        local_4 = r_edi;
+        local_78[21] = r_esi;
+        r_esi = (int)(new Derived_006438E0_0041D450((int)DAT_00731EB4));
+        local_4 = r_edi;
+        local_78[22] = r_esi;
+        r_esi = (int)(new Derived_006437E0_0041D460((int)DAT_00731EA8));
+        local_4 = r_edi;
+        local_78[23] = r_esi;
+        r_esi = (int)(new Derived_006437E0_0041D470((int)DAT_00731EA0));
+        local_4 = r_edi;
+        local_78[24] = r_esi;
+        r_esi = (int)(new Derived_00643750_0041D480((int)DAT_00731E90));
+        local_4 = r_edi;
+        local_78[25] = r_esi;
+        r_esi = (int)(new Derived_00643750_0041D490((int)DAT_00731E80));
+        local_4 = r_edi;
+        local_78[26] = r_esi;
+        sub_006436B0((int)DAT_007FD5A0, (int)(&local_78[0]), 27);
+    }
+    DAT_007FD5A4 += 1;
+}
+
+// ============================================================================
 // [VERIFIED] sub_0041DF00 (0x0041DF00, 12 B)
 // By: RRutherrfordd (Founder) | Flags: /O2 /Ot /Oy /G6 /Gd /GR /EHsc /Zp4
 // ============================================================================
@@ -20234,6 +21404,179 @@ public:
 Class_0041DFE0::~Class_0041DFE0()
 {
     m_Field3C.sub_006457E0();
+}
+
+// ============================================================================
+// [VERIFIED] sub_0041E0F0 (0x0041E0F0, 671 B)
+// By: RRutherrfordd (Founder) | Flags: /O2 /Ot /Oy /G7 /Gd /GR /EHsc /Zp4
+// ============================================================================
+// bin: pc
+// va: 0x0041E0F0
+// tool: the portal's starter code (no AI), picked by Claude Fable 5.2
+
+// sub_0041E0F0 (PC 0x0041E0F0, 671 bytes)
+// Starter code written from the disassembly. Names and types are guesses; rename and
+// retype them as you work it out. Calls and globals already use their real addresses.
+// Note: it has a C++ exception frame for 9 object(s) with destructors (reports/eh_frames_pc.json).
+
+extern "C" char DAT_00731774[];
+extern "C" char DAT_00731780[];
+extern "C" char DAT_00732058[];
+extern "C" char DAT_00732074[];
+extern "C" char DAT_00732090[];
+extern "C" char DAT_007320AC[];
+extern "C" char DAT_007320C4[];
+extern "C" char DAT_007320D4[];
+extern "C" char DAT_007320E0[];
+extern "C" char DAT_007320F0[];
+extern "C" char DAT_007320F8[];
+extern "C" char DAT_00732104[];
+extern "C" char DAT_00732110[];
+extern "C" char DAT_007FD5A8[];
+extern "C" int DAT_007FD5AC;
+extern "C" char sub_0041BC40[];
+extern "C" char sub_0041BC50[];
+extern "C" char sub_0041BC60[];
+extern "C" char sub_0041C1A0[];
+extern "C" char sub_0041C1B0[];
+extern "C" char sub_0041DF00[];
+extern "C" char sub_0041DF10[];
+extern "C" char sub_0050C210[];
+extern "C" char sub_00610D40[];
+void __cdecl sub_006436B0(int, int, int);
+
+class Class_00643750
+{
+public:
+    Class_00643750(int);
+    virtual void vfunc_00();
+    char m_pad04[0x4];
+};
+
+class Derived_00643750_0041DF00 : public Class_00643750
+{
+public:
+    Derived_00643750_0041DF00(int a1) : Class_00643750(a1) { m_Field08 = (int)sub_0041DF00; }
+    int m_Field08; // +0x08
+};
+
+class Derived_00643750_0041DF10 : public Class_00643750
+{
+public:
+    Derived_00643750_0041DF10(int a1) : Class_00643750(a1) { m_Field08 = (int)sub_0041DF10; }
+    int m_Field08; // +0x08
+};
+
+class Class_006437E0
+{
+public:
+    Class_006437E0(int);
+    virtual void vfunc_00();
+    char m_pad04[0x4];
+};
+
+class Derived_006437E0_0041C1A0 : public Class_006437E0
+{
+public:
+    Derived_006437E0_0041C1A0(int a1) : Class_006437E0(a1) { m_Field08 = (int)sub_0041C1A0; }
+    int m_Field08; // +0x08
+};
+
+class Derived_006437E0_0041C1B0 : public Class_006437E0
+{
+public:
+    Derived_006437E0_0041C1B0(int a1) : Class_006437E0(a1) { m_Field08 = (int)sub_0041C1B0; }
+    int m_Field08; // +0x08
+};
+
+class Derived_006437E0_0041BC40 : public Class_006437E0
+{
+public:
+    Derived_006437E0_0041BC40(int a1) : Class_006437E0(a1) { m_Field08 = (int)sub_0041BC40; }
+    int m_Field08; // +0x08
+};
+
+class Derived_006437E0_0041BC50 : public Class_006437E0
+{
+public:
+    Derived_006437E0_0041BC50(int a1) : Class_006437E0(a1) { m_Field08 = (int)sub_0041BC50; }
+    int m_Field08; // +0x08
+};
+
+class Derived_006437E0_0041BC60 : public Class_006437E0
+{
+public:
+    Derived_006437E0_0041BC60(int a1) : Class_006437E0(a1) { m_Field08 = (int)sub_0041BC60; }
+    int m_Field08; // +0x08
+};
+
+class Class_00643B90
+{
+public:
+    Class_00643B90(int);
+    virtual void vfunc_00();
+    char m_pad04[0x4];
+};
+
+class Derived_00643B90_0050C210 : public Class_00643B90
+{
+public:
+    Derived_00643B90_0050C210(int a1) : Class_00643B90(a1) { m_Field08 = (int)sub_0050C210; }
+    int m_Field08; // +0x08
+};
+
+class Class_00643C40
+{
+public:
+    Class_00643C40(int);
+    virtual void vfunc_00();
+    char m_pad04[0x4];
+};
+
+class Derived_00643C40_00610D40 : public Class_00643C40
+{
+public:
+    Derived_00643C40_00610D40(int a1) : Class_00643C40(a1) { m_Field08 = (int)sub_00610D40; }
+    int m_Field08; // +0x08
+};
+
+void __cdecl sub_0041E0F0(void)
+{
+    int local_30[9], local_4, r_edi, r_esi;
+
+    r_edi = 0;
+    if (!DAT_007FD5AC) {
+        r_esi = (int)(new Derived_006437E0_0041C1A0((int)DAT_00731780));
+        r_edi |= -1;
+        local_4 = r_edi;
+        local_30[0] = r_esi;
+        r_esi = (int)(new Derived_006437E0_0041C1B0((int)DAT_00731774));
+        local_4 = r_edi;
+        local_30[1] = r_esi;
+        r_esi = (int)(new Derived_006437E0_0041BC40((int)DAT_00732110));
+        local_4 = r_edi;
+        local_30[2] = r_esi;
+        r_esi = (int)(new Derived_006437E0_0041BC50((int)DAT_00732104));
+        local_4 = r_edi;
+        local_30[3] = r_esi;
+        r_esi = (int)(new Derived_006437E0_0041BC60((int)DAT_007320F8));
+        local_4 = r_edi;
+        local_30[4] = r_esi;
+        r_esi = (int)(new Derived_00643B90_0050C210((int)DAT_007320F0));
+        local_4 = r_edi;
+        local_30[5] = r_esi;
+        r_esi = (int)(new Derived_00643750_0041DF00((int)DAT_007320E0));
+        local_4 = r_edi;
+        local_30[6] = r_esi;
+        r_esi = (int)(new Derived_00643750_0041DF10((int)DAT_007320D4));
+        local_4 = r_edi;
+        local_30[7] = r_esi;
+        r_esi = (int)(new Derived_00643C40_00610D40((int)DAT_007320C4));
+        local_4 = r_edi;
+        local_30[8] = r_esi;
+        sub_006436B0((int)DAT_007FD5A8, (int)(&local_30[0]), 9);
+    }
+    DAT_007FD5AC += 1;
 }
 
 // ============================================================================
@@ -20430,6 +21773,134 @@ bool Class_0041E510::sub_0041E510(int a1)
 {
     m_Field29 = (unsigned char)(m_Field29 ^ ((unsigned char)(((unsigned char)(m_Field29 ^ a1)) & 1)));
     return true;
+}
+
+// ============================================================================
+// [VERIFIED] sub_0041E560 (0x0041E560, 425 B)
+// By: RRutherrfordd (Founder) | Flags: /O2 /Ot /Oy /G7 /Gd /GR /EHsc /Zp4
+// ============================================================================
+// bin: pc
+// va: 0x0041E560
+// tool: the portal's starter code (no AI), picked by Claude Fable 5.2
+
+// sub_0041E560 (PC 0x0041E560, 425 bytes)
+// Starter code written from the disassembly. Names and types are guesses; rename and
+// retype them as you work it out. Calls and globals already use their real addresses.
+// Note: it has a C++ exception frame for 5 object(s) with destructors (reports/eh_frames_pc.json).
+
+extern "C" char DAT_00730C34[];
+extern "C" char DAT_00731484[];
+extern "C" char DAT_007321B0[];
+extern "C" char DAT_007321CC[];
+extern "C" char DAT_007321F0[];
+extern "C" char DAT_0073220C[];
+extern "C" char DAT_00732228[];
+extern "C" char DAT_00732240[];
+extern "C" char DAT_00732250[];
+extern "C" char DAT_007BB228[];
+extern "C" char DAT_007FD5B8[];
+extern "C" int DAT_007FD5BC;
+extern "C" char sub_0041BC40[];
+extern "C" char sub_0041C130[];
+extern "C" char sub_0041D340[];
+extern "C" char sub_0041E510[];
+extern "C" char sub_004E6DA0[];
+void __cdecl sub_006436B0(int, int, int);
+
+class Class_00643750
+{
+public:
+    Class_00643750(int);
+    virtual void vfunc_00();
+    char m_pad04[0x4];
+};
+
+class Derived_00643750_0041E510 : public Class_00643750
+{
+public:
+    Derived_00643750_0041E510(int a1) : Class_00643750(a1) { m_Field08 = (int)sub_0041E510; }
+    int m_Field08; // +0x08
+};
+
+class Class_006437E0
+{
+public:
+    Class_006437E0(int);
+    virtual void vfunc_00();
+    char m_pad04[0x4];
+};
+
+class Derived_006437E0_0041C130 : public Class_006437E0
+{
+public:
+    Derived_006437E0_0041C130(int a1) : Class_006437E0(a1) { m_Field08 = (int)sub_0041C130; }
+    int m_Field08; // +0x08
+};
+
+class Derived_006437E0_0041BC40 : public Class_006437E0
+{
+public:
+    Derived_006437E0_0041BC40(int a1) : Class_006437E0(a1) { m_Field08 = (int)sub_0041BC40; }
+    int m_Field08; // +0x08
+};
+
+class Class_006438E0
+{
+public:
+    Class_006438E0(int);
+    virtual void vfunc_00();
+    char m_pad04[0x4];
+};
+
+class Derived_006438E0_004E6DA0 : public Class_006438E0
+{
+public:
+    Derived_006438E0_004E6DA0(int a1) : Class_006438E0(a1) { m_Field08 = (int)sub_004E6DA0; }
+    int m_Field08; // +0x08
+};
+
+class Class_00643930
+{
+public:
+    Class_00643930(int);
+    virtual void vfunc_00();
+    char m_pad04[0x4];
+};
+
+class Derived_00643930_007BB228_5_0041D340 : public Class_00643930
+{
+public:
+    Derived_00643930_007BB228_5_0041D340(int a1) : Class_00643930(a1) { m_Field08 = (int)DAT_007BB228; m_Field0C = 5; m_Field10 = (int)sub_0041D340; }
+    int m_Field08; // +0x08
+    int m_Field0C; // +0x0C
+    int m_Field10; // +0x10
+};
+
+void __cdecl sub_0041E560(void)
+{
+    int local_20[5], local_4, r_edi, r_esi;
+
+    r_edi = 0;
+    if (!DAT_007FD5BC) {
+        r_esi = (int)(new Derived_006438E0_004E6DA0((int)DAT_00730C34));
+        r_edi |= -1;
+        local_4 = r_edi;
+        local_20[0] = r_esi;
+        r_esi = (int)(new Derived_006437E0_0041C130((int)DAT_00732250));
+        local_4 = r_edi;
+        local_20[1] = r_esi;
+        r_esi = (int)(new Derived_006437E0_0041BC40((int)DAT_00732240));
+        local_4 = r_edi;
+        local_20[2] = r_esi;
+        r_esi = (int)(new Derived_00643930_007BB228_5_0041D340((int)DAT_00731484));
+        local_4 = r_edi;
+        local_20[3] = r_esi;
+        r_esi = (int)(new Derived_00643750_0041E510((int)DAT_00732228));
+        local_4 = r_edi;
+        local_20[4] = r_esi;
+        sub_006436B0((int)DAT_007FD5B8, (int)(&local_20[0]), 5);
+    }
+    DAT_007FD5BC += 1;
 }
 
 // ============================================================================
@@ -21645,6 +23116,190 @@ bool Class_0041F040::sub_0041F040(bool a1)
 {
     m_Field20 = a1;
     return true;
+}
+
+// ============================================================================
+// [VERIFIED] sub_0041F1B0 (0x0041F1B0, 302 B)
+// By: RRutherrfordd (Founder) | Flags: /O2 /Ot /Oy /G7 /Gd /GR /EHsc /Zp4
+// ============================================================================
+// bin: pc
+// va: 0x0041F1B0
+// tool: the portal's starter code (no AI), picked by Claude Fable 5.2
+
+// sub_0041F1B0 (PC 0x0041F1B0, 302 bytes)
+// Starter code written from the disassembly. Names and types are guesses; rename and
+// retype them as you work it out. Calls and globals already use their real addresses.
+// Note: it has a C++ exception frame for 3 object(s) with destructors (reports/eh_frames_pc.json).
+
+extern "C" char DAT_007314C8[];
+extern "C" char DAT_00732770[];
+extern "C" char DAT_0073278C[];
+extern "C" char DAT_007327B0[];
+extern "C" char DAT_00732878[];
+extern "C" char DAT_00732884[];
+extern "C" char DAT_007FD698[];
+extern "C" int DAT_007FD69C;
+extern "C" char sub_0040F330[];
+extern "C" char sub_0041C260[];
+extern "C" char sub_0041EE00[];
+extern "C" char sub_0041F0B0[];
+extern "C" char sub_00649070[];
+void __cdecl sub_006436B0(int, int, int);
+
+class Class_006437E0
+{
+public:
+    Class_006437E0(int);
+    virtual void vfunc_00();
+    char m_pad04[0x4];
+};
+
+class Derived_006437E0_0040F330 : public Class_006437E0
+{
+public:
+    Derived_006437E0_0040F330(int a1) : Class_006437E0(a1) { m_Field08 = (int)sub_0040F330; }
+    int m_Field08; // +0x08
+};
+
+class Class_00643850
+{
+public:
+    Class_00643850(int);
+    virtual void vfunc_00();
+    char m_pad04[0x4];
+};
+
+class Derived_00643850_0041F0B0 : public Class_00643850
+{
+public:
+    Derived_00643850_0041F0B0(int a1) : Class_00643850(a1) { m_Field08 = (int)sub_0041F0B0; }
+    int m_Field08; // +0x08
+};
+
+class Class_00643930
+{
+public:
+    Class_00643930(int);
+    virtual void vfunc_00();
+    char m_pad04[0x4];
+};
+
+class Derived_00643930_0041EE00_0041C260_00649070 : public Class_00643930
+{
+public:
+    Derived_00643930_0041EE00_0041C260_00649070(int a1) : Class_00643930(a1) { m_Field08 = (int)sub_0041EE00; m_Field0C = (int)sub_0041C260; m_Field10 = (int)sub_00649070; }
+    int m_Field08; // +0x08
+    int m_Field0C; // +0x0C
+    int m_Field10; // +0x10
+};
+
+void __cdecl sub_0041F1B0(void)
+{
+    int local_18[3], r_esi;
+
+    if (!DAT_007FD69C) {
+        r_esi = (int)(new Derived_006437E0_0040F330((int)DAT_007314C8));
+        local_18[0] = r_esi;
+        r_esi = (int)(new Derived_00643930_0041EE00_0041C260_00649070((int)DAT_00732884));
+        local_18[1] = r_esi;
+        r_esi = (int)(new Derived_00643850_0041F0B0((int)DAT_00732878));
+        local_18[2] = r_esi;
+        sub_006436B0((int)DAT_007FD698, (int)(&local_18[0]), 3);
+    }
+    DAT_007FD69C += 1;
+}
+
+// ============================================================================
+// [VERIFIED] sub_0041F2E0 (0x0041F2E0, 302 B)
+// By: RRutherrfordd (Founder) | Flags: /O2 /Ot /Oy /G7 /Gd /GR /EHsc /Zp4
+// ============================================================================
+// Same machine code as sub_0041F1B0 (PC 0x0041F1B0), which was matched first;
+// its addresses and names were swapped for this function's.
+// bin: pc
+// va: 0x0041F2E0
+// tool: the portal's starter code (no AI), picked by Claude Fable 5.2
+
+// sub_0041F2E0 (PC 0x0041F2E0, 302 bytes)
+// Starter code written from the disassembly. Names and types are guesses; rename and
+// retype them as you work it out. Calls and globals already use their real addresses.
+// Note: it has a C++ exception frame for 3 object(s) with destructors (reports/eh_frames_pc.json).
+
+extern "C" char DAT_007314C8[];
+extern "C" char DAT_007327CC[];
+extern "C" char DAT_007327E8[];
+extern "C" char DAT_0073280C[];
+extern "C" char DAT_00732878[];
+extern "C" char DAT_00732884[];
+extern "C" char DAT_007FD6A0[];
+extern "C" int DAT_007FD6A4;
+extern "C" char sub_0040F330[];
+extern "C" char sub_0050DF80[];
+extern "C" char sub_0041EF30[];
+extern "C" char sub_0041F0B0[];
+extern "C" char sub_00649070[];
+void __cdecl sub_006436B0(int, int, int);
+
+class Class_006437E0
+{
+public:
+    Class_006437E0(int);
+    virtual void vfunc_00();
+    char m_pad04[0x4];
+};
+
+class Derived_006437E0_0040F330 : public Class_006437E0
+{
+public:
+    Derived_006437E0_0040F330(int a1) : Class_006437E0(a1) { m_Field08 = (int)sub_0040F330; }
+    int m_Field08; // +0x08
+};
+
+class Class_00643850
+{
+public:
+    Class_00643850(int);
+    virtual void vfunc_00();
+    char m_pad04[0x4];
+};
+
+class Derived_00643850_0041F0B0 : public Class_00643850
+{
+public:
+    Derived_00643850_0041F0B0(int a1) : Class_00643850(a1) { m_Field08 = (int)sub_0041F0B0; }
+    int m_Field08; // +0x08
+};
+
+class Class_00643930
+{
+public:
+    Class_00643930(int);
+    virtual void vfunc_00();
+    char m_pad04[0x4];
+};
+
+class Derived_00643930_0041EF30_0050DF80_00649070 : public Class_00643930
+{
+public:
+    Derived_00643930_0041EF30_0050DF80_00649070(int a1) : Class_00643930(a1) { m_Field08 = (int)sub_0041EF30; m_Field0C = (int)sub_0050DF80; m_Field10 = (int)sub_00649070; }
+    int m_Field08; // +0x08
+    int m_Field0C; // +0x0C
+    int m_Field10; // +0x10
+};
+
+void __cdecl sub_0041F2E0(void)
+{
+    int local_18[3], r_esi;
+
+    if (!DAT_007FD6A4) {
+        r_esi = (int)(new Derived_006437E0_0040F330((int)DAT_007314C8));
+        local_18[0] = r_esi;
+        r_esi = (int)(new Derived_00643930_0041EF30_0050DF80_00649070((int)DAT_00732884));
+        local_18[1] = r_esi;
+        r_esi = (int)(new Derived_00643850_0041F0B0((int)DAT_00732878));
+        local_18[2] = r_esi;
+        sub_006436B0((int)DAT_007FD6A0, (int)(&local_18[0]), 3);
+    }
+    DAT_007FD6A4 += 1;
 }
 
 // ============================================================================
@@ -122885,6 +124540,111 @@ int Class_004E2140::sub_004E2140()
 }
 
 // ============================================================================
+// [VERIFIED] sub_004E22E0 (0x004E22E0, 229 B)
+// By: RRutherrfordd (Founder) | Flags: /O2 /Ot /Oy /G7 /Gd /GR /EHsc /Zp4
+// ============================================================================
+// bin: pc
+// va: 0x004E22E0
+// tool: the portal's starter code (no AI), picked by Claude Fable 5.2
+
+// sub_004E22E0 (PC 0x004E22E0, 229 bytes)
+// Starter code written from the disassembly. Names and types are guesses; rename and
+// retype them as you work it out. Calls and globals already use their real addresses.
+// Note: it has a C++ exception frame for 6 object(s) with destructors (reports/eh_frames_pc.json).
+
+struct Object
+{
+    void sub_004DE490();
+};
+
+class Class_004D6DD0
+{
+public:
+    ~Class_004D6DD0();
+    char m_pad00[0x1];
+};
+
+class Class_004D6E70
+{
+public:
+    ~Class_004D6E70();
+    char m_pad00[0x1];
+};
+
+class Class_004DE970
+{
+public:
+    ~Class_004DE970();
+    char m_pad00[0x1];
+};
+
+class Class_004DFB90
+{
+public:
+    ~Class_004DFB90();
+    char m_pad00[0x1];
+};
+
+class Class_004E0F20
+{
+public:
+    ~Class_004E0F20();
+    char m_pad00[0x1];
+};
+
+class Class_004DA2E0
+{
+public:
+    ~Class_004DA2E0() {}
+    Class_004DE970 m_Field00; // +0x00
+};
+
+void __cdecl sub_00420750(int);
+void __cdecl sub_0043CE70(int);
+void __cdecl sub_004D07C0(void);
+
+class Class_004E22E0
+{
+public:
+    virtual void vfunc_00();
+    ~Class_004E22E0();
+    char m_pad04[0x88];
+    int m_Field8C; // +0x8C
+    char m_pad90[0x10];
+    int m_FieldA0; // +0xA0
+    Class_004D6DD0 m_FieldA4; // +0xA4
+    char m_padA5[0x2F];
+    Class_004D6E70 m_FieldD4; // +0xD4
+    char m_padD5[0xB];
+    Class_004E0F20 m_FieldE0; // +0xE0
+    char m_padE1[0x27];
+    Class_004DFB90 m_Field108; // +0x108
+    char m_pad109[0x7];
+    Class_004DE970 m_Field110; // +0x110
+    char m_pad111[0x7];
+    Class_004DA2E0 m_Field118; // +0x118
+};
+
+Class_004E22E0::~Class_004E22E0()
+{
+    int t1, t4;
+
+    t1 = m_FieldA0;
+    if (m_FieldA0) {
+        sub_00420750(t1);
+    }
+    if (m_Field8C) {
+        sub_004D07C0();
+        t4 = m_Field8C;
+        if (m_Field8C) {
+            ((Object*)t4)->sub_004DE490();
+            sub_0043CE70(t4);
+        }
+        m_Field8C = 0;
+    }
+}
+
+// ============================================================================
 // [VERIFIED] sub_004E35A0 (0x004E35A0, 78 B)
 // By: dnb4ever | Flags: /O2 /Ot /Oy /G6 /Gd /GR /EHsc /Zp4
 // What it does: Probably forwards a scaled value to a helper when a linked object and a threshold are satisfied.
@@ -185646,6 +187406,94 @@ void Class_0057AD90::sub_0057AD90(int* a1)
 }
 
 // ============================================================================
+// [VERIFIED] sub_0057BBF0 (0x0057BBF0, 341 B)
+// By: RRutherrfordd (Founder) | Flags: /O2 /Ot /Oy /G7 /Gd /GR /EHsc /Zp4
+// ============================================================================
+// bin: pc
+// va: 0x0057BBF0
+// tool: the portal's starter code (no AI), picked by Claude Fable 5.2
+
+// sub_0057BBF0 (PC 0x0057BBF0, 341 bytes)
+// Starter code written from the disassembly. Names and types are guesses; rename and
+// retype them as you work it out. Calls and globals already use their real addresses.
+// Note: it has a C++ exception frame for 1 object(s) with destructors (reports/eh_frames_pc.json).
+
+struct Field3A8
+{
+    void sub_0052C390(int);
+    void sub_0052C3F0();
+};
+
+struct Field3AC
+{
+    int sub_00401240();
+    bool sub_00401260();
+};
+
+extern "C" char DAT_00748444[];
+extern "C" int DAT_0080AC04;
+int __cdecl sub_004920B0(int, int);
+bool __cdecl sub_004A1790(int);
+int __cdecl sub_004A2220(int);
+
+class Class_0057BBF0
+{
+public:
+    void sub_0057BBF0();
+    void sub_00579F40();
+    char m_pad00[0x1AC];
+    int m_Field1AC; // +0x1AC
+    char m_pad1B0[0x1F8];
+    Field3A8 m_Field3A8; // +0x3A8
+    char m_pad3A9[0x3];
+    Field3AC m_Field3AC; // +0x3AC
+    char m_pad3AD[0x7];
+    unsigned char m_Field3B4; // +0x3B4
+    unsigned char m_Field3B5; // +0x3B5
+};
+
+void Class_0057BBF0::sub_0057BBF0()
+{
+    int r_ebp, r_edi, t1, t2, t4, t5;
+
+    r_ebp = *(int*)(DAT_0080AC04 + 44);
+    t1 = m_Field1AC;
+    if (m_Field1AC) {
+        t2 = *(int*)(t1 + 372);
+        if (!*(int*)(t1 + 372)) goto L_EF;
+        if (!sub_004A1790(t2)) goto L_EF;
+        t4 = m_Field1AC;
+        if (!m_Field1AC) goto L_143;
+        t5 = *(int*)(t4 + 372);
+        if (!*(int*)(t4 + 372)) goto L_143;
+        r_edi = sub_004A2220(t5);
+        if (r_edi == -1) goto L_143;
+        static int s_00825CD8 = sub_004920B0((int)DAT_00748444, 0);
+        if (m_Field3B4) {
+            m_Field3A8.sub_0052C390((r_edi - s_00825CD8) + r_ebp);
+            m_Field3B4 = 0;
+        }
+        if (!m_Field3B5) goto L_143;
+        if (r_edi > s_00825CD8) goto L_143;
+        goto L_13C;
+    }
+L_EF:
+    if (m_Field3B4) {
+        r_edi = (int)(&m_Field3A8);
+        m_Field3A8.sub_0052C390(*(int*)(DAT_0080AC04 + 44));
+        m_Field3A8.sub_0052C3F0();
+        m_Field3B4 = 0;
+    }
+    r_edi = (int)(&m_Field3AC);
+    if (!m_Field3AC.sub_00401260()) goto L_143;
+    if (m_Field3AC.sub_00401240() <= 1000) goto L_143;
+L_13C:
+    sub_00579F40();
+L_143:
+    ;
+}
+
+// ============================================================================
 // [VERIFIED] sub_0057BD50 (0x0057BD50, 290 B)
 // By: RRutherrfordd (Founder) | Flags: /O2 /Ot /Oy /G7 /Gd /GR /EHsc /Zp4
 // ============================================================================
@@ -206325,6 +208173,523 @@ Class_005999A0::Class_005999A0()
 }
 
 // ============================================================================
+// [VERIFIED] sub_00599A70 (0x00599A70, 541 B)
+// By: RRutherrfordd (Founder) | Flags: /O2 /Ot /Oy /G7 /Gd /GR /EHsc /Zp4
+// ============================================================================
+// bin: pc
+// va: 0x00599A70
+// tool: the portal's starter code (no AI), picked by Claude Fable 5.2
+
+// sub_00599A70 (PC 0x00599A70, 541 bytes)
+// Starter code written from the disassembly. Names and types are guesses; rename and
+// retype them as you work it out. Calls and globals already use their real addresses.
+// Note: it has a C++ exception frame for 7 object(s) with destructors (reports/eh_frames_pc.json).
+
+extern "C" char DAT_00731B90[];
+extern "C" char DAT_0074BE68[];
+extern "C" char DAT_0074BE84[];
+extern "C" char DAT_0074C248[];
+extern "C" char DAT_0074C250[];
+extern "C" char DAT_0074C258[];
+extern "C" char DAT_0074C25C[];
+extern "C" char DAT_0074C26C[];
+extern "C" char DAT_0074C27C[];
+extern "C" char DAT_00827390[];
+extern "C" int DAT_00827394;
+extern "C" char sub_0040F330[];
+extern "C" char sub_0041BC40[];
+extern "C" char sub_0041BC50[];
+extern "C" char sub_0041C130[];
+extern "C" char sub_0041C1A0[];
+extern "C" char sub_00435DC0[];
+extern "C" char sub_00649070[];
+void __cdecl sub_006436B0(int, int, int);
+
+class Class_00643770
+{
+public:
+    Class_00643770(int);
+    virtual void vfunc_00();
+    char m_pad04[0x4];
+};
+
+class Derived_00643770_0041C130 : public Class_00643770
+{
+public:
+    Derived_00643770_0041C130(int a1) : Class_00643770(a1) { m_Field08 = (int)sub_0041C130; }
+    int m_Field08; // +0x08
+};
+
+class Derived_00643770_0041BC40 : public Class_00643770
+{
+public:
+    Derived_00643770_0041BC40(int a1) : Class_00643770(a1) { m_Field08 = (int)sub_0041BC40; }
+    int m_Field08; // +0x08
+};
+
+class Derived_00643770_0041BC50 : public Class_00643770
+{
+public:
+    Derived_00643770_0041BC50(int a1) : Class_00643770(a1) { m_Field08 = (int)sub_0041BC50; }
+    int m_Field08; // +0x08
+};
+
+class Class_006437E0
+{
+public:
+    Class_006437E0(int);
+    virtual void vfunc_00();
+    char m_pad04[0x4];
+};
+
+class Derived_006437E0_0041C1A0 : public Class_006437E0
+{
+public:
+    Derived_006437E0_0041C1A0(int a1) : Class_006437E0(a1) { m_Field08 = (int)sub_0041C1A0; }
+    int m_Field08; // +0x08
+};
+
+class Derived_006437E0_0040F330 : public Class_006437E0
+{
+public:
+    Derived_006437E0_0040F330(int a1) : Class_006437E0(a1) { m_Field08 = (int)sub_0040F330; }
+    int m_Field08; // +0x08
+};
+
+class Derived_006437E0_00435DC0 : public Class_006437E0
+{
+public:
+    Derived_006437E0_00435DC0(int a1) : Class_006437E0(a1) { m_Field08 = (int)sub_00435DC0; }
+    int m_Field08; // +0x08
+};
+
+class Derived_006437E0_00649070 : public Class_006437E0
+{
+public:
+    Derived_006437E0_00649070(int a1) : Class_006437E0(a1) { m_Field08 = (int)sub_00649070; }
+    int m_Field08; // +0x08
+};
+
+void __cdecl sub_00599A70(void)
+{
+    int local_28[7], local_4, r_edi, r_esi;
+
+    r_edi = 0;
+    if (!DAT_00827394) {
+        r_esi = (int)(new Derived_006437E0_0041C1A0((int)DAT_00731B90));
+        r_edi |= -1;
+        local_4 = r_edi;
+        local_28[0] = r_esi;
+        r_esi = (int)(new Derived_006437E0_0040F330((int)DAT_0074C27C));
+        local_4 = r_edi;
+        local_28[1] = r_esi;
+        r_esi = (int)(new Derived_006437E0_00435DC0((int)DAT_0074C26C));
+        local_4 = r_edi;
+        local_28[2] = r_esi;
+        r_esi = (int)(new Derived_006437E0_00649070((int)DAT_0074C25C));
+        local_4 = r_edi;
+        local_28[3] = r_esi;
+        r_esi = (int)(new Derived_00643770_0041C130((int)DAT_0074C258));
+        local_4 = r_edi;
+        local_28[4] = r_esi;
+        r_esi = (int)(new Derived_00643770_0041BC40((int)DAT_0074C250));
+        local_4 = r_edi;
+        local_28[5] = r_esi;
+        r_esi = (int)(new Derived_00643770_0041BC50((int)DAT_0074C248));
+        local_4 = r_edi;
+        local_28[6] = r_esi;
+        sub_006436B0((int)DAT_00827390, (int)(&local_28[0]), 7);
+    }
+    DAT_00827394 += 1;
+}
+
+// ============================================================================
+// [VERIFIED] sub_00599C90 (0x00599C90, 411 B)
+// By: RRutherrfordd (Founder) | Flags: /O2 /Ot /Oy /G7 /Gd /GR /EHsc /Zp4
+// ============================================================================
+// bin: pc
+// va: 0x00599C90
+// tool: the portal's starter code (no AI), picked by Claude Fable 5.2
+
+// sub_00599C90 (PC 0x00599C90, 411 bytes)
+// Starter code written from the disassembly. Names and types are guesses; rename and
+// retype them as you work it out. Calls and globals already use their real addresses.
+// Note: it has a C++ exception frame for 5 object(s) with destructors (reports/eh_frames_pc.json).
+
+extern "C" char DAT_00731B90[];
+extern "C" char DAT_00732370[];
+extern "C" char DAT_0074BF34[];
+extern "C" char DAT_0074BF50[];
+extern "C" char DAT_0074BF6C[];
+extern "C" char DAT_0074C28C[];
+extern "C" char DAT_0074C298[];
+extern "C" char DAT_0074C2B0[];
+extern "C" char DAT_008273A8[];
+extern "C" int DAT_008273AC;
+extern "C" char sub_0041C1A0[];
+extern "C" char sub_00597D20[];
+extern "C" char sub_00598A10[];
+extern "C" char sub_00599480[];
+extern "C" char sub_005994B0[];
+void __cdecl sub_006436B0(int, int, int);
+
+class Class_006437E0
+{
+public:
+    Class_006437E0(int);
+    virtual void vfunc_00();
+    char m_pad04[0x4];
+};
+
+class Derived_006437E0_0041C1A0 : public Class_006437E0
+{
+public:
+    Derived_006437E0_0041C1A0(int a1) : Class_006437E0(a1) { m_Field08 = (int)sub_0041C1A0; }
+    int m_Field08; // +0x08
+};
+
+class Class_00643850
+{
+public:
+    Class_00643850(int);
+    virtual void vfunc_00();
+    char m_pad04[0x4];
+};
+
+class Derived_00643850_00598A10 : public Class_00643850
+{
+public:
+    Derived_00643850_00598A10(int a1) : Class_00643850(a1) { m_Field08 = (int)sub_00598A10; }
+    int m_Field08; // +0x08
+};
+
+class Derived_00643850_00597D20 : public Class_00643850
+{
+public:
+    Derived_00643850_00597D20(int a1) : Class_00643850(a1) { m_Field08 = (int)sub_00597D20; }
+    int m_Field08; // +0x08
+};
+
+class Class_00643A60
+{
+public:
+    Class_00643A60(int);
+    virtual void vfunc_00();
+    char m_pad04[0x4];
+};
+
+class Derived_00643A60_00599480 : public Class_00643A60
+{
+public:
+    Derived_00643A60_00599480(int a1) : Class_00643A60(a1) { m_Field08 = (int)sub_00599480; }
+    int m_Field08; // +0x08
+};
+
+class Derived_00643A60_005994B0 : public Class_00643A60
+{
+public:
+    Derived_00643A60_005994B0(int a1) : Class_00643A60(a1) { m_Field08 = (int)sub_005994B0; }
+    int m_Field08; // +0x08
+};
+
+void __cdecl sub_00599C90(void)
+{
+    int local_20[5], local_4, r_edi, r_esi;
+
+    r_edi = 0;
+    if (!DAT_008273AC) {
+        r_esi = (int)(new Derived_00643850_00598A10((int)DAT_0074C2B0));
+        r_edi |= -1;
+        local_4 = r_edi;
+        local_20[0] = r_esi;
+        r_esi = (int)(new Derived_00643850_00597D20((int)DAT_0074C298));
+        local_4 = r_edi;
+        local_20[1] = r_esi;
+        r_esi = (int)(new Derived_00643A60_00599480((int)DAT_0074C28C));
+        local_4 = r_edi;
+        local_20[2] = r_esi;
+        r_esi = (int)(new Derived_00643A60_005994B0((int)DAT_00732370));
+        local_4 = r_edi;
+        local_20[3] = r_esi;
+        r_esi = (int)(new Derived_006437E0_0041C1A0((int)DAT_00731B90));
+        local_4 = r_edi;
+        local_20[4] = r_esi;
+        sub_006436B0((int)DAT_008273A8, (int)(&local_20[0]), 5);
+    }
+    DAT_008273AC += 1;
+}
+
+// ============================================================================
+// [VERIFIED] sub_00599E30 (0x00599E30, 219 B)
+// By: RRutherrfordd (Founder) | Flags: /O2 /Ot /Oy /G7 /Gd /GR /EHsc /Zp4
+// ============================================================================
+// bin: pc
+// va: 0x00599E30
+// tool: the portal's starter code (no AI), picked by Claude Fable 5.2
+
+// sub_00599E30 (PC 0x00599E30, 219 bytes)
+// Starter code written from the disassembly. Names and types are guesses; rename and
+// retype them as you work it out. Calls and globals already use their real addresses.
+// Note: it has a C++ exception frame for 2 object(s) with destructors (reports/eh_frames_pc.json).
+
+extern "C" char DAT_0074C0E0[];
+extern "C" char DAT_0074C2C0[];
+extern "C" char DAT_0074C2D0[];
+extern "C" char DAT_00827410[];
+extern "C" int DAT_00827414;
+extern "C" char sub_00598C10[];
+extern "C" char sub_00598C60[];
+void __cdecl sub_006436B0(int, int, int);
+
+class Class_00643850
+{
+public:
+    Class_00643850(int);
+    virtual void vfunc_00();
+    char m_pad04[0x4];
+};
+
+class Derived_00643850_00598C10 : public Class_00643850
+{
+public:
+    Derived_00643850_00598C10(int a1) : Class_00643850(a1) { m_Field08 = (int)sub_00598C10; }
+    int m_Field08; // +0x08
+};
+
+class Derived_00643850_00598C60 : public Class_00643850
+{
+public:
+    Derived_00643850_00598C60(int a1) : Class_00643850(a1) { m_Field08 = (int)sub_00598C60; }
+    int m_Field08; // +0x08
+};
+
+void __cdecl sub_00599E30(void)
+{
+    int local_14[2], r_esi;
+
+    if (!DAT_00827414) {
+        r_esi = (int)(new Derived_00643850_00598C10((int)DAT_0074C2D0));
+        local_14[0] = r_esi;
+        r_esi = (int)(new Derived_00643850_00598C60((int)DAT_0074C2C0));
+        local_14[1] = r_esi;
+        sub_006436B0((int)DAT_00827410, (int)(&local_14[0]), 2);
+    }
+    DAT_00827414 += 1;
+}
+
+// ============================================================================
+// [VERIFIED] sub_00599F10 (0x00599F10, 288 B)
+// By: RRutherrfordd (Founder) | Flags: /O2 /Ot /Oy /G7 /Gd /GR /EHsc /Zp4
+// ============================================================================
+// bin: pc
+// va: 0x00599F10
+// tool: the portal's starter code (no AI), picked by Claude Fable 5.2
+
+// sub_00599F10 (PC 0x00599F10, 288 bytes)
+// Starter code written from the disassembly. Names and types are guesses; rename and
+// retype them as you work it out. Calls and globals already use their real addresses.
+// Note: it has a C++ exception frame for 3 object(s) with destructors (reports/eh_frames_pc.json).
+
+extern "C" char DAT_00732370[];
+extern "C" char DAT_0074C150[];
+extern "C" char DAT_0074C16C[];
+extern "C" char DAT_0074C28C[];
+extern "C" char DAT_0074C2D8[];
+extern "C" char DAT_00827438[];
+extern "C" int DAT_0082743C;
+extern "C" char sub_005976B0[];
+extern "C" char sub_00599440[];
+extern "C" char sub_00599500[];
+void __cdecl sub_006436B0(int, int, int);
+
+class Class_00643750
+{
+public:
+    Class_00643750(int);
+    virtual void vfunc_00();
+    char m_pad04[0x4];
+};
+
+class Derived_00643750_005976B0 : public Class_00643750
+{
+public:
+    Derived_00643750_005976B0(int a1) : Class_00643750(a1) { m_Field08 = (int)sub_005976B0; }
+    int m_Field08; // +0x08
+};
+
+class Class_00643A60
+{
+public:
+    Class_00643A60(int);
+    virtual void vfunc_00();
+    char m_pad04[0x4];
+};
+
+class Derived_00643A60_00599500 : public Class_00643A60
+{
+public:
+    Derived_00643A60_00599500(int a1) : Class_00643A60(a1) { m_Field08 = (int)sub_00599500; }
+    int m_Field08; // +0x08
+};
+
+class Derived_00643A60_00599440 : public Class_00643A60
+{
+public:
+    Derived_00643A60_00599440(int a1) : Class_00643A60(a1) { m_Field08 = (int)sub_00599440; }
+    int m_Field08; // +0x08
+};
+
+void __cdecl sub_00599F10(void)
+{
+    int local_18[3], r_esi;
+
+    if (!DAT_0082743C) {
+        r_esi = (int)(new Derived_00643A60_00599500((int)DAT_0074C28C));
+        local_18[0] = r_esi;
+        r_esi = (int)(new Derived_00643A60_00599440((int)DAT_00732370));
+        local_18[1] = r_esi;
+        r_esi = (int)(new Derived_00643750_005976B0((int)DAT_0074C2D8));
+        local_18[2] = r_esi;
+        sub_006436B0((int)DAT_00827438, (int)(&local_18[0]), 3);
+    }
+    DAT_0082743C += 1;
+}
+
+// ============================================================================
+// [VERIFIED] sub_0059A030 (0x0059A030, 219 B)
+// By: RRutherrfordd (Founder) | Flags: /O2 /Ot /Oy /G7 /Gd /GR /EHsc /Zp4
+// ============================================================================
+// bin: pc
+// va: 0x0059A030
+// tool: the portal's starter code (no AI), picked by Claude Fable 5.2
+
+// sub_0059A030 (PC 0x0059A030, 219 bytes)
+// Starter code written from the disassembly. Names and types are guesses; rename and
+// retype them as you work it out. Calls and globals already use their real addresses.
+// Note: it has a C++ exception frame for 2 object(s) with destructors (reports/eh_frames_pc.json).
+
+extern "C" char DAT_00731B90[];
+extern "C" char DAT_0074C188[];
+extern "C" char DAT_0074C1A4[];
+extern "C" char DAT_0074C2E4[];
+extern "C" char DAT_00827440[];
+extern "C" int DAT_00827444;
+extern "C" char sub_0041C1A0[];
+extern "C" char sub_005991A0[];
+void __cdecl sub_006436B0(int, int, int);
+
+class Class_006437E0
+{
+public:
+    Class_006437E0(int);
+    virtual void vfunc_00();
+    char m_pad04[0x4];
+};
+
+class Derived_006437E0_0041C1A0 : public Class_006437E0
+{
+public:
+    Derived_006437E0_0041C1A0(int a1) : Class_006437E0(a1) { m_Field08 = (int)sub_0041C1A0; }
+    int m_Field08; // +0x08
+};
+
+class Class_00643850
+{
+public:
+    Class_00643850(int);
+    virtual void vfunc_00();
+    char m_pad04[0x4];
+};
+
+class Derived_00643850_005991A0 : public Class_00643850
+{
+public:
+    Derived_00643850_005991A0(int a1) : Class_00643850(a1) { m_Field08 = (int)sub_005991A0; }
+    int m_Field08; // +0x08
+};
+
+void __cdecl sub_0059A030(void)
+{
+    int local_14[2], r_esi;
+
+    if (!DAT_00827444) {
+        r_esi = (int)(new Derived_006437E0_0041C1A0((int)DAT_00731B90));
+        local_14[0] = r_esi;
+        r_esi = (int)(new Derived_00643850_005991A0((int)DAT_0074C2E4));
+        local_14[1] = r_esi;
+        sub_006436B0((int)DAT_00827440, (int)(&local_14[0]), 2);
+    }
+    DAT_00827444 += 1;
+}
+
+// ============================================================================
+// [VERIFIED] sub_0059A110 (0x0059A110, 219 B)
+// By: RRutherrfordd (Founder) | Flags: /O2 /Ot /Oy /G7 /Gd /GR /EHsc /Zp4
+// ============================================================================
+// bin: pc
+// va: 0x0059A110
+// tool: the portal's starter code (no AI), picked by Claude Fable 5.2
+
+// sub_0059A110 (PC 0x0059A110, 219 bytes)
+// Starter code written from the disassembly. Names and types are guesses; rename and
+// retype them as you work it out. Calls and globals already use their real addresses.
+// Note: it has a C++ exception frame for 2 object(s) with destructors (reports/eh_frames_pc.json).
+
+extern "C" char DAT_00731B90[];
+extern "C" char DAT_0074C1F8[];
+extern "C" char DAT_0074C214[];
+extern "C" char DAT_0074C2F8[];
+extern "C" char DAT_00827450[];
+extern "C" int DAT_00827454;
+extern "C" char sub_0041C1A0[];
+extern "C" char sub_006E6420[];
+void __cdecl sub_006436B0(int, int, int);
+
+class Class_006437E0
+{
+public:
+    Class_006437E0(int);
+    virtual void vfunc_00();
+    char m_pad04[0x4];
+};
+
+class Derived_006437E0_0041C1A0 : public Class_006437E0
+{
+public:
+    Derived_006437E0_0041C1A0(int a1) : Class_006437E0(a1) { m_Field08 = (int)sub_0041C1A0; }
+    int m_Field08; // +0x08
+};
+
+class Class_00643B90
+{
+public:
+    Class_00643B90(int);
+    virtual void vfunc_00();
+    char m_pad04[0x4];
+};
+
+class Derived_00643B90_006E6420 : public Class_00643B90
+{
+public:
+    Derived_00643B90_006E6420(int a1) : Class_00643B90(a1) { m_Field08 = (int)sub_006E6420; }
+    int m_Field08; // +0x08
+};
+
+void __cdecl sub_0059A110(void)
+{
+    int local_14[2], r_esi;
+
+    if (!DAT_00827454) {
+        r_esi = (int)(new Derived_00643B90_006E6420((int)DAT_0074C2F8));
+        local_14[0] = r_esi;
+        r_esi = (int)(new Derived_006437E0_0041C1A0((int)DAT_00731B90));
+        local_14[1] = r_esi;
+        sub_006436B0((int)DAT_00827450, (int)(&local_14[0]), 2);
+    }
+    DAT_00827454 += 1;
+}
+
+// ============================================================================
 // [VERIFIED] sub_0059A1F0 = CreateCallbackOnZeroCount (0x0059A1F0, 146 B)
 // By: RRutherrfordd (Founder) | Flags: /O2 /Ot /Oy /G7 /Gd /GR /EHsc /Zp4 | 1 external relocation(s) unchecked
 // ============================================================================
@@ -206389,6 +208754,1383 @@ void __cdecl sub_0059A1F0(void)
         sub_006436B0(DAT_00827458, &callback, 1);
     }
     DAT_0082745C++;
+}
+
+// ============================================================================
+// [VERIFIED] sub_0059A290 (0x0059A290, 346 B)
+// By: RRutherrfordd (Founder) | Flags: /O2 /Ot /Oy /G7 /Gd /GR /EHsc /Zp4
+// ============================================================================
+// bin: pc
+// va: 0x0059A290
+// tool: the portal's starter code (no AI), picked by Claude Fable 5.2
+
+// sub_0059A290 (PC 0x0059A290, 346 bytes)
+// Starter code written from the disassembly. Names and types are guesses; rename and
+// retype them as you work it out. Calls and globals already use their real addresses.
+// Note: it has a C++ exception frame for 4 object(s) with destructors (reports/eh_frames_pc.json).
+
+extern "C" char DAT_00731B78[];
+extern "C" char DAT_00731B90[];
+extern "C" char DAT_0073557C[];
+extern "C" char DAT_0074BE30[];
+extern "C" char DAT_0074C30C[];
+extern "C" char DAT_0074C5A8[];
+extern "C" char DAT_00827380[];
+extern "C" int DAT_00827384;
+extern "C" char sub_0041C1A0[];
+extern "C" char sub_0058E810[];
+extern "C" char sub_00649070[];
+extern "C" char sub_006E6420[];
+void __cdecl sub_006436B0(int, int, int);
+
+class Class_006437E0
+{
+public:
+    Class_006437E0(int);
+    virtual void vfunc_00();
+    char m_pad04[0x4];
+};
+
+class Derived_006437E0_00649070 : public Class_006437E0
+{
+public:
+    Derived_006437E0_00649070(int a1) : Class_006437E0(a1) { m_Field08 = (int)sub_00649070; }
+    int m_Field08; // +0x08
+};
+
+class Derived_006437E0_0041C1A0 : public Class_006437E0
+{
+public:
+    Derived_006437E0_0041C1A0(int a1) : Class_006437E0(a1) { m_Field08 = (int)sub_0041C1A0; }
+    int m_Field08; // +0x08
+};
+
+class Class_006438E0
+{
+public:
+    Class_006438E0(int);
+    virtual void vfunc_00();
+    char m_pad04[0x4];
+};
+
+class Derived_006438E0_006E6420 : public Class_006438E0
+{
+public:
+    Derived_006438E0_006E6420(int a1) : Class_006438E0(a1) { m_Field08 = (int)sub_006E6420; }
+    int m_Field08; // +0x08
+};
+
+class Derived_006438E0_0058E810 : public Class_006438E0
+{
+public:
+    Derived_006438E0_0058E810(int a1) : Class_006438E0(a1) { m_Field08 = (int)sub_0058E810; }
+    int m_Field08; // +0x08
+};
+
+void __cdecl sub_0059A290(void)
+{
+    int local_1C[4], local_4, r_edi, r_esi;
+
+    r_edi = 0;
+    if (!DAT_00827384) {
+        r_esi = (int)(new Derived_006438E0_006E6420((int)DAT_0073557C));
+        r_edi |= -1;
+        local_4 = r_edi;
+        local_1C[0] = r_esi;
+        r_esi = (int)(new Derived_006438E0_0058E810((int)DAT_00731B78));
+        local_4 = r_edi;
+        local_1C[1] = r_esi;
+        r_esi = (int)(new Derived_006437E0_00649070((int)DAT_0074C5A8));
+        local_4 = r_edi;
+        local_1C[2] = r_esi;
+        r_esi = (int)(new Derived_006437E0_0041C1A0((int)DAT_00731B90));
+        local_4 = r_edi;
+        local_1C[3] = r_esi;
+        sub_006436B0((int)DAT_00827380, (int)(&local_1C[0]), 4);
+    }
+    DAT_00827384 += 1;
+}
+
+// ============================================================================
+// [VERIFIED] sub_0059A3F0 (0x0059A3F0, 288 B)
+// By: RRutherrfordd (Founder) | Flags: /O2 /Ot /Oy /G7 /Gd /GR /EHsc /Zp4
+// ============================================================================
+// bin: pc
+// va: 0x0059A3F0
+// tool: the portal's starter code (no AI), picked by Claude Fable 5.2
+
+// sub_0059A3F0 (PC 0x0059A3F0, 288 bytes)
+// Starter code written from the disassembly. Names and types are guesses; rename and
+// retype them as you work it out. Calls and globals already use their real addresses.
+// Note: it has a C++ exception frame for 3 object(s) with destructors (reports/eh_frames_pc.json).
+
+extern "C" char DAT_00731B90[];
+extern "C" char DAT_0074BE4C[];
+extern "C" char DAT_0074C32C[];
+extern "C" char DAT_0074C5B0[];
+extern "C" char DAT_0074C5C0[];
+extern "C" char DAT_00827388[];
+extern "C" int DAT_0082738C;
+extern "C" char sub_0041C1A0[];
+extern "C" char sub_00435DC0[];
+extern "C" char sub_006E6420[];
+void __cdecl sub_006436B0(int, int, int);
+
+class Class_006437E0
+{
+public:
+    Class_006437E0(int);
+    virtual void vfunc_00();
+    char m_pad04[0x4];
+};
+
+class Derived_006437E0_0041C1A0 : public Class_006437E0
+{
+public:
+    Derived_006437E0_0041C1A0(int a1) : Class_006437E0(a1) { m_Field08 = (int)sub_0041C1A0; }
+    int m_Field08; // +0x08
+};
+
+class Derived_006437E0_00435DC0 : public Class_006437E0
+{
+public:
+    Derived_006437E0_00435DC0(int a1) : Class_006437E0(a1) { m_Field08 = (int)sub_00435DC0; }
+    int m_Field08; // +0x08
+};
+
+class Class_006438E0
+{
+public:
+    Class_006438E0(int);
+    virtual void vfunc_00();
+    char m_pad04[0x4];
+};
+
+class Derived_006438E0_006E6420 : public Class_006438E0
+{
+public:
+    Derived_006438E0_006E6420(int a1) : Class_006438E0(a1) { m_Field08 = (int)sub_006E6420; }
+    int m_Field08; // +0x08
+};
+
+void __cdecl sub_0059A3F0(void)
+{
+    int local_18[3], r_esi;
+
+    if (!DAT_0082738C) {
+        r_esi = (int)(new Derived_006438E0_006E6420((int)DAT_0074C5C0));
+        local_18[0] = r_esi;
+        r_esi = (int)(new Derived_006437E0_0041C1A0((int)DAT_00731B90));
+        local_18[1] = r_esi;
+        r_esi = (int)(new Derived_006437E0_00435DC0((int)DAT_0074C5B0));
+        local_18[2] = r_esi;
+        sub_006436B0((int)DAT_00827388, (int)(&local_18[0]), 3);
+    }
+    DAT_0082738C += 1;
+}
+
+// ============================================================================
+// [VERIFIED] sub_0059A510 (0x0059A510, 425 B)
+// By: RRutherrfordd (Founder) | Flags: /O2 /Ot /Oy /G7 /Gd /GR /EHsc /Zp4
+// ============================================================================
+// bin: pc
+// va: 0x0059A510
+// tool: the portal's starter code (no AI), picked by Claude Fable 5.2
+
+// sub_0059A510 (PC 0x0059A510, 425 bytes)
+// Starter code written from the disassembly. Names and types are guesses; rename and
+// retype them as you work it out. Calls and globals already use their real addresses.
+// Note: it has a C++ exception frame for 5 object(s) with destructors (reports/eh_frames_pc.json).
+
+extern "C" char DAT_00731B78[];
+extern "C" char DAT_00731B90[];
+extern "C" char DAT_0073557C[];
+extern "C" char DAT_0074BEA0[];
+extern "C" char DAT_0074BEC4[];
+extern "C" char DAT_0074C34C[];
+extern "C" char DAT_0074C5CC[];
+extern "C" char DAT_0074C5E0[];
+extern "C" char DAT_00827398[];
+extern "C" int DAT_0082739C;
+extern "C" char sub_0041C1A0[];
+extern "C" char sub_0041C260[];
+extern "C" char sub_00435DC0[];
+extern "C" char sub_004E6DA0[];
+extern "C" char sub_004E7D90[];
+extern "C" char sub_00597690[];
+extern "C" char sub_006E6420[];
+void __cdecl sub_006436B0(int, int, int);
+
+class Class_006437E0
+{
+public:
+    Class_006437E0(int);
+    virtual void vfunc_00();
+    char m_pad04[0x4];
+};
+
+class Derived_006437E0_0041C1A0 : public Class_006437E0
+{
+public:
+    Derived_006437E0_0041C1A0(int a1) : Class_006437E0(a1) { m_Field08 = (int)sub_0041C1A0; }
+    int m_Field08; // +0x08
+};
+
+class Class_006438E0
+{
+public:
+    Class_006438E0(int);
+    virtual void vfunc_00();
+    char m_pad04[0x4];
+};
+
+class Derived_006438E0_006E6420 : public Class_006438E0
+{
+public:
+    Derived_006438E0_006E6420(int a1) : Class_006438E0(a1) { m_Field08 = (int)sub_006E6420; }
+    int m_Field08; // +0x08
+};
+
+class Derived_006438E0_004E6DA0 : public Class_006438E0
+{
+public:
+    Derived_006438E0_004E6DA0(int a1) : Class_006438E0(a1) { m_Field08 = (int)sub_004E6DA0; }
+    int m_Field08; // +0x08
+};
+
+class Derived_006438E0_004E7D90 : public Class_006438E0
+{
+public:
+    Derived_006438E0_004E7D90(int a1) : Class_006438E0(a1) { m_Field08 = (int)sub_004E7D90; }
+    int m_Field08; // +0x08
+};
+
+class Class_00643930
+{
+public:
+    Class_00643930(int);
+    virtual void vfunc_00();
+    char m_pad04[0x4];
+};
+
+class Derived_00643930_00597690_0041C260_00435DC0 : public Class_00643930
+{
+public:
+    Derived_00643930_00597690_0041C260_00435DC0(int a1) : Class_00643930(a1) { m_Field08 = (int)sub_00597690; m_Field0C = (int)sub_0041C260; m_Field10 = (int)sub_00435DC0; }
+    int m_Field08; // +0x08
+    int m_Field0C; // +0x0C
+    int m_Field10; // +0x10
+};
+
+void __cdecl sub_0059A510(void)
+{
+    int local_20[5], local_4, r_edi, r_esi;
+
+    r_edi = 0;
+    if (!DAT_0082739C) {
+        r_esi = (int)(new Derived_006438E0_006E6420((int)DAT_0073557C));
+        r_edi |= -1;
+        local_4 = r_edi;
+        local_20[0] = r_esi;
+        r_esi = (int)(new Derived_00643930_00597690_0041C260_00435DC0((int)DAT_0074C5E0));
+        local_4 = r_edi;
+        local_20[1] = r_esi;
+        r_esi = (int)(new Derived_006438E0_004E6DA0((int)DAT_00731B78));
+        local_4 = r_edi;
+        local_20[2] = r_esi;
+        r_esi = (int)(new Derived_006438E0_004E7D90((int)DAT_0074C5CC));
+        local_4 = r_edi;
+        local_20[3] = r_esi;
+        r_esi = (int)(new Derived_006437E0_0041C1A0((int)DAT_00731B90));
+        local_4 = r_edi;
+        local_20[4] = r_esi;
+        sub_006436B0((int)DAT_00827398, (int)(&local_20[0]), 5);
+    }
+    DAT_0082739C += 1;
+}
+
+// ============================================================================
+// [VERIFIED] sub_0059A6C0 (0x0059A6C0, 541 B)
+// By: RRutherrfordd (Founder) | Flags: /O2 /Ot /Oy /G7 /Gd /GR /EHsc /Zp4
+// ============================================================================
+// bin: pc
+// va: 0x0059A6C0
+// tool: the portal's starter code (no AI), picked by Claude Fable 5.2
+
+// sub_0059A6C0 (PC 0x0059A6C0, 541 bytes)
+// Starter code written from the disassembly. Names and types are guesses; rename and
+// retype them as you work it out. Calls and globals already use their real addresses.
+// Note: it has a C++ exception frame for 7 object(s) with destructors (reports/eh_frames_pc.json).
+
+extern "C" char DAT_00731B90[];
+extern "C" char DAT_0073557C[];
+extern "C" char DAT_0074BEE0[];
+extern "C" char DAT_0074BEFC[];
+extern "C" char DAT_0074BF18[];
+extern "C" char DAT_0074C36C[];
+extern "C" char DAT_0074C5EC[];
+extern "C" char DAT_0074C5F4[];
+extern "C" char DAT_0074C604[];
+extern "C" char DAT_0074C614[];
+extern "C" char DAT_0074C628[];
+extern "C" char DAT_008273A0[];
+extern "C" int DAT_008273A4;
+extern "C" char sub_0041C1A0[];
+extern "C" char sub_0041DF00[];
+extern "C" char sub_004E6DA0[];
+extern "C" char sub_0058E810[];
+extern "C" char sub_00599440[];
+extern "C" char sub_00599460[];
+extern "C" char sub_006E6420[];
+void __cdecl sub_006436B0(int, int, int);
+
+class Class_00643750
+{
+public:
+    Class_00643750(int);
+    virtual void vfunc_00();
+    char m_pad04[0x4];
+};
+
+class Derived_00643750_0041DF00 : public Class_00643750
+{
+public:
+    Derived_00643750_0041DF00(int a1) : Class_00643750(a1) { m_Field08 = (int)sub_0041DF00; }
+    int m_Field08; // +0x08
+};
+
+class Class_006437E0
+{
+public:
+    Class_006437E0(int);
+    virtual void vfunc_00();
+    char m_pad04[0x4];
+};
+
+class Derived_006437E0_0041C1A0 : public Class_006437E0
+{
+public:
+    Derived_006437E0_0041C1A0(int a1) : Class_006437E0(a1) { m_Field08 = (int)sub_0041C1A0; }
+    int m_Field08; // +0x08
+};
+
+class Class_006438E0
+{
+public:
+    Class_006438E0(int);
+    virtual void vfunc_00();
+    char m_pad04[0x4];
+};
+
+class Derived_006438E0_006E6420 : public Class_006438E0
+{
+public:
+    Derived_006438E0_006E6420(int a1) : Class_006438E0(a1) { m_Field08 = (int)sub_006E6420; }
+    int m_Field08; // +0x08
+};
+
+class Derived_006438E0_0058E810 : public Class_006438E0
+{
+public:
+    Derived_006438E0_0058E810(int a1) : Class_006438E0(a1) { m_Field08 = (int)sub_0058E810; }
+    int m_Field08; // +0x08
+};
+
+class Derived_006438E0_004E6DA0 : public Class_006438E0
+{
+public:
+    Derived_006438E0_004E6DA0(int a1) : Class_006438E0(a1) { m_Field08 = (int)sub_004E6DA0; }
+    int m_Field08; // +0x08
+};
+
+class Class_00643A60
+{
+public:
+    Class_00643A60(int);
+    virtual void vfunc_00();
+    char m_pad04[0x4];
+};
+
+class Derived_00643A60_00599440 : public Class_00643A60
+{
+public:
+    Derived_00643A60_00599440(int a1) : Class_00643A60(a1) { m_Field08 = (int)sub_00599440; }
+    int m_Field08; // +0x08
+};
+
+class Derived_00643A60_00599460 : public Class_00643A60
+{
+public:
+    Derived_00643A60_00599460(int a1) : Class_00643A60(a1) { m_Field08 = (int)sub_00599460; }
+    int m_Field08; // +0x08
+};
+
+void __cdecl sub_0059A6C0(void)
+{
+    int local_28[7], local_4, r_edi, r_esi;
+
+    r_edi = 0;
+    if (!DAT_008273A4) {
+        r_esi = (int)(new Derived_006438E0_006E6420((int)DAT_0073557C));
+        r_edi |= -1;
+        local_4 = r_edi;
+        local_28[0] = r_esi;
+        r_esi = (int)(new Derived_006438E0_0058E810((int)DAT_0074C628));
+        local_4 = r_edi;
+        local_28[1] = r_esi;
+        r_esi = (int)(new Derived_006438E0_004E6DA0((int)DAT_0074C614));
+        local_4 = r_edi;
+        local_28[2] = r_esi;
+        r_esi = (int)(new Derived_00643A60_00599440((int)DAT_0074C604));
+        local_4 = r_edi;
+        local_28[3] = r_esi;
+        r_esi = (int)(new Derived_00643A60_00599460((int)DAT_0074C5F4));
+        local_4 = r_edi;
+        local_28[4] = r_esi;
+        r_esi = (int)(new Derived_00643750_0041DF00((int)DAT_0074C5EC));
+        local_4 = r_edi;
+        local_28[5] = r_esi;
+        r_esi = (int)(new Derived_006437E0_0041C1A0((int)DAT_00731B90));
+        local_4 = r_edi;
+        local_28[6] = r_esi;
+        sub_006436B0((int)DAT_008273A0, (int)(&local_28[0]), 7);
+    }
+    DAT_008273A4 += 1;
+}
+
+// ============================================================================
+// [VERIFIED] sub_0059A8E0 (0x0059A8E0, 288 B)
+// By: RRutherrfordd (Founder) | Flags: /O2 /Ot /Oy /G7 /Gd /GR /EHsc /Zp4
+// ============================================================================
+// Same machine code as sub_00599F10 (PC 0x00599F10), which was matched first;
+// its addresses and names were swapped for this function's.
+// bin: pc
+// va: 0x0059A8E0
+// tool: the portal's starter code (no AI), picked by Claude Fable 5.2
+
+// sub_0059A8E0 (PC 0x0059A8E0, 288 bytes)
+// Starter code written from the disassembly. Names and types are guesses; rename and
+// retype them as you work it out. Calls and globals already use their real addresses.
+// Note: it has a C++ exception frame for 3 object(s) with destructors (reports/eh_frames_pc.json).
+
+extern "C" char DAT_0074C634[];
+extern "C" char DAT_0074C38C[];
+extern "C" char DAT_0074BF88[];
+extern "C" char DAT_0074C2B0[];
+extern "C" char DAT_00731B90[];
+extern "C" char DAT_008273B0[];
+extern "C" int DAT_008273B4;
+extern "C" char sub_0041C1A0[];
+extern "C" char sub_0058E810[];
+extern "C" char sub_006E6420[];
+void __cdecl sub_006436B0(int, int, int);
+
+class Class_006437E0
+{
+public:
+    Class_006437E0(int);
+    virtual void vfunc_00();
+    char m_pad04[0x4];
+};
+
+class Derived_006437E0_0041C1A0 : public Class_006437E0
+{
+public:
+    Derived_006437E0_0041C1A0(int a1) : Class_006437E0(a1) { m_Field08 = (int)sub_0041C1A0; }
+    int m_Field08; // +0x08
+};
+
+class Class_006438E0
+{
+public:
+    Class_006438E0(int);
+    virtual void vfunc_00();
+    char m_pad04[0x4];
+};
+
+class Derived_006438E0_006E6420 : public Class_006438E0
+{
+public:
+    Derived_006438E0_006E6420(int a1) : Class_006438E0(a1) { m_Field08 = (int)sub_006E6420; }
+    int m_Field08; // +0x08
+};
+
+class Derived_006438E0_0058E810 : public Class_006438E0
+{
+public:
+    Derived_006438E0_0058E810(int a1) : Class_006438E0(a1) { m_Field08 = (int)sub_0058E810; }
+    int m_Field08; // +0x08
+};
+
+void __cdecl sub_0059A8E0(void)
+{
+    int local_18[3], r_esi;
+
+    if (!DAT_008273B4) {
+        r_esi = (int)(new Derived_006438E0_006E6420((int)DAT_0074C2B0));
+        local_18[0] = r_esi;
+        r_esi = (int)(new Derived_006438E0_0058E810((int)DAT_0074C634));
+        local_18[1] = r_esi;
+        r_esi = (int)(new Derived_006437E0_0041C1A0((int)DAT_00731B90));
+        local_18[2] = r_esi;
+        sub_006436B0((int)DAT_008273B0, (int)(&local_18[0]), 3);
+    }
+    DAT_008273B4 += 1;
+}
+
+// ============================================================================
+// [VERIFIED] sub_0059AA00 (0x0059AA00, 288 B)
+// By: RRutherrfordd (Founder) | Flags: /O2 /Ot /Oy /G7 /Gd /GR /EHsc /Zp4
+// ============================================================================
+// bin: pc
+// va: 0x0059AA00
+// tool: the portal's starter code (no AI), picked by Claude Fable 5.2
+
+// sub_0059AA00 (PC 0x0059AA00, 288 bytes)
+// Starter code written from the disassembly. Names and types are guesses; rename and
+// retype them as you work it out. Calls and globals already use their real addresses.
+// Note: it has a C++ exception frame for 3 object(s) with destructors (reports/eh_frames_pc.json).
+
+extern "C" char DAT_00731B90[];
+extern "C" char DAT_0073557C[];
+extern "C" char DAT_0074BFA4[];
+extern "C" char DAT_0074BFC0[];
+extern "C" char DAT_0074C3AC[];
+extern "C" char DAT_0074C640[];
+extern "C" char DAT_008273B8[];
+extern "C" int DAT_008273BC;
+extern "C" char sub_0041C0E0[];
+extern "C" char sub_0041C1A0[];
+extern "C" char sub_006E6420[];
+void __cdecl sub_006436B0(int, int, int);
+
+class Class_00643750
+{
+public:
+    Class_00643750(int);
+    virtual void vfunc_00();
+    char m_pad04[0x4];
+};
+
+class Derived_00643750_0041C0E0 : public Class_00643750
+{
+public:
+    Derived_00643750_0041C0E0(int a1) : Class_00643750(a1) { m_Field08 = (int)sub_0041C0E0; }
+    int m_Field08; // +0x08
+};
+
+class Class_006437E0
+{
+public:
+    Class_006437E0(int);
+    virtual void vfunc_00();
+    char m_pad04[0x4];
+};
+
+class Derived_006437E0_0041C1A0 : public Class_006437E0
+{
+public:
+    Derived_006437E0_0041C1A0(int a1) : Class_006437E0(a1) { m_Field08 = (int)sub_0041C1A0; }
+    int m_Field08; // +0x08
+};
+
+class Class_006438E0
+{
+public:
+    Class_006438E0(int);
+    virtual void vfunc_00();
+    char m_pad04[0x4];
+};
+
+class Derived_006438E0_006E6420 : public Class_006438E0
+{
+public:
+    Derived_006438E0_006E6420(int a1) : Class_006438E0(a1) { m_Field08 = (int)sub_006E6420; }
+    int m_Field08; // +0x08
+};
+
+void __cdecl sub_0059AA00(void)
+{
+    int local_18[3], r_esi;
+
+    if (!DAT_008273BC) {
+        r_esi = (int)(new Derived_006438E0_006E6420((int)DAT_0073557C));
+        local_18[0] = r_esi;
+        r_esi = (int)(new Derived_00643750_0041C0E0((int)DAT_0074C640));
+        local_18[1] = r_esi;
+        r_esi = (int)(new Derived_006437E0_0041C1A0((int)DAT_00731B90));
+        local_18[2] = r_esi;
+        sub_006436B0((int)DAT_008273B8, (int)(&local_18[0]), 3);
+    }
+    DAT_008273BC += 1;
+}
+
+// ============================================================================
+// [VERIFIED] sub_0059AB20 (0x0059AB20, 288 B)
+// By: RRutherrfordd (Founder) | Flags: /O2 /Ot /Oy /G7 /Gd /GR /EHsc /Zp4
+// ============================================================================
+// Same machine code as sub_00599F10 (PC 0x00599F10), which was matched first;
+// its addresses and names were swapped for this function's.
+// bin: pc
+// va: 0x0059AB20
+// tool: the portal's starter code (no AI), picked by Claude Fable 5.2
+
+// sub_0059AB20 (PC 0x0059AB20, 288 bytes)
+// Starter code written from the disassembly. Names and types are guesses; rename and
+// retype them as you work it out. Calls and globals already use their real addresses.
+// Note: it has a C++ exception frame for 3 object(s) with destructors (reports/eh_frames_pc.json).
+
+extern "C" char DAT_0074C64C[];
+extern "C" char DAT_0074C3CC[];
+extern "C" char DAT_0074BFDC[];
+extern "C" char DAT_0073557C[];
+extern "C" char DAT_00731B90[];
+extern "C" char DAT_008273C0[];
+extern "C" int DAT_008273C4;
+extern "C" char sub_0041C1A0[];
+extern "C" char sub_0058E810[];
+extern "C" char sub_006E6420[];
+void __cdecl sub_006436B0(int, int, int);
+
+class Class_006437E0
+{
+public:
+    Class_006437E0(int);
+    virtual void vfunc_00();
+    char m_pad04[0x4];
+};
+
+class Derived_006437E0_0041C1A0 : public Class_006437E0
+{
+public:
+    Derived_006437E0_0041C1A0(int a1) : Class_006437E0(a1) { m_Field08 = (int)sub_0041C1A0; }
+    int m_Field08; // +0x08
+};
+
+class Class_006438E0
+{
+public:
+    Class_006438E0(int);
+    virtual void vfunc_00();
+    char m_pad04[0x4];
+};
+
+class Derived_006438E0_006E6420 : public Class_006438E0
+{
+public:
+    Derived_006438E0_006E6420(int a1) : Class_006438E0(a1) { m_Field08 = (int)sub_006E6420; }
+    int m_Field08; // +0x08
+};
+
+class Derived_006438E0_0058E810 : public Class_006438E0
+{
+public:
+    Derived_006438E0_0058E810(int a1) : Class_006438E0(a1) { m_Field08 = (int)sub_0058E810; }
+    int m_Field08; // +0x08
+};
+
+void __cdecl sub_0059AB20(void)
+{
+    int local_18[3], r_esi;
+
+    if (!DAT_008273C4) {
+        r_esi = (int)(new Derived_006438E0_006E6420((int)DAT_0073557C));
+        local_18[0] = r_esi;
+        r_esi = (int)(new Derived_006438E0_0058E810((int)DAT_0074C64C));
+        local_18[1] = r_esi;
+        r_esi = (int)(new Derived_006437E0_0041C1A0((int)DAT_00731B90));
+        local_18[2] = r_esi;
+        sub_006436B0((int)DAT_008273C0, (int)(&local_18[0]), 3);
+    }
+    DAT_008273C4 += 1;
+}
+
+// ============================================================================
+// [VERIFIED] sub_0059AC40 (0x0059AC40, 346 B)
+// By: RRutherrfordd (Founder) | Flags: /O2 /Ot /Oy /G7 /Gd /GR /EHsc /Zp4
+// ============================================================================
+// bin: pc
+// va: 0x0059AC40
+// tool: the portal's starter code (no AI), picked by Claude Fable 5.2
+
+// sub_0059AC40 (PC 0x0059AC40, 346 bytes)
+// Starter code written from the disassembly. Names and types are guesses; rename and
+// retype them as you work it out. Calls and globals already use their real addresses.
+// Note: it has a C++ exception frame for 4 object(s) with destructors (reports/eh_frames_pc.json).
+
+extern "C" char DAT_00731B84[];
+extern "C" char DAT_00731B90[];
+extern "C" char DAT_0073557C[];
+extern "C" char DAT_0074BFF8[];
+extern "C" char DAT_0074C014[];
+extern "C" char DAT_0074C3EC[];
+extern "C" char DAT_0074C660[];
+extern "C" char DAT_008273C8[];
+extern "C" int DAT_008273CC;
+extern "C" char sub_0041C0E0[];
+extern "C" char sub_0041C1A0[];
+extern "C" char sub_0041C1B0[];
+extern "C" char sub_006E6420[];
+void __cdecl sub_006436B0(int, int, int);
+
+class Class_00643750
+{
+public:
+    Class_00643750(int);
+    virtual void vfunc_00();
+    char m_pad04[0x4];
+};
+
+class Derived_00643750_0041C0E0 : public Class_00643750
+{
+public:
+    Derived_00643750_0041C0E0(int a1) : Class_00643750(a1) { m_Field08 = (int)sub_0041C0E0; }
+    int m_Field08; // +0x08
+};
+
+class Class_006437E0
+{
+public:
+    Class_006437E0(int);
+    virtual void vfunc_00();
+    char m_pad04[0x4];
+};
+
+class Derived_006437E0_0041C1A0 : public Class_006437E0
+{
+public:
+    Derived_006437E0_0041C1A0(int a1) : Class_006437E0(a1) { m_Field08 = (int)sub_0041C1A0; }
+    int m_Field08; // +0x08
+};
+
+class Derived_006437E0_0041C1B0 : public Class_006437E0
+{
+public:
+    Derived_006437E0_0041C1B0(int a1) : Class_006437E0(a1) { m_Field08 = (int)sub_0041C1B0; }
+    int m_Field08; // +0x08
+};
+
+class Class_006438E0
+{
+public:
+    Class_006438E0(int);
+    virtual void vfunc_00();
+    char m_pad04[0x4];
+};
+
+class Derived_006438E0_006E6420 : public Class_006438E0
+{
+public:
+    Derived_006438E0_006E6420(int a1) : Class_006438E0(a1) { m_Field08 = (int)sub_006E6420; }
+    int m_Field08; // +0x08
+};
+
+void __cdecl sub_0059AC40(void)
+{
+    int local_1C[4], local_4, r_edi, r_esi;
+
+    r_edi = 0;
+    if (!DAT_008273CC) {
+        r_esi = (int)(new Derived_006438E0_006E6420((int)DAT_0073557C));
+        r_edi |= -1;
+        local_4 = r_edi;
+        local_1C[0] = r_esi;
+        r_esi = (int)(new Derived_00643750_0041C0E0((int)DAT_0074C660));
+        local_4 = r_edi;
+        local_1C[1] = r_esi;
+        r_esi = (int)(new Derived_006437E0_0041C1A0((int)DAT_00731B90));
+        local_4 = r_edi;
+        local_1C[2] = r_esi;
+        r_esi = (int)(new Derived_006437E0_0041C1B0((int)DAT_00731B84));
+        local_4 = r_edi;
+        local_1C[3] = r_esi;
+        sub_006436B0((int)DAT_008273C8, (int)(&local_1C[0]), 4);
+    }
+    DAT_008273CC += 1;
+}
+
+// ============================================================================
+// [VERIFIED] sub_0059ADA0 (0x0059ADA0, 219 B)
+// By: RRutherrfordd (Founder) | Flags: /O2 /Ot /Oy /G7 /Gd /GR /EHsc /Zp4
+// ============================================================================
+// Same machine code as sub_0059A030 (PC 0x0059A030), which was matched first;
+// its addresses and names were swapped for this function's.
+// bin: pc
+// va: 0x0059ADA0
+// tool: the portal's starter code (no AI), picked by Claude Fable 5.2
+
+// sub_0059ADA0 (PC 0x0059ADA0, 219 bytes)
+// Starter code written from the disassembly. Names and types are guesses; rename and
+// retype them as you work it out. Calls and globals already use their real addresses.
+// Note: it has a C++ exception frame for 2 object(s) with destructors (reports/eh_frames_pc.json).
+
+extern "C" char DAT_0074C68C[];
+extern "C" char DAT_0074C40C[];
+extern "C" char DAT_0074C030[];
+extern "C" char DAT_0074C674[];
+extern "C" char DAT_008273D0[];
+extern "C" int DAT_008273D4;
+extern "C" char sub_0058E820[];
+extern "C" char sub_00598300[];
+void __cdecl sub_006436B0(int, int, int);
+
+class Class_006438E0
+{
+public:
+    Class_006438E0(int);
+    virtual void vfunc_00();
+    char m_pad04[0x4];
+};
+
+class Derived_006438E0_0058E820 : public Class_006438E0
+{
+public:
+    Derived_006438E0_0058E820(int a1) : Class_006438E0(a1) { m_Field08 = (int)sub_0058E820; }
+    int m_Field08; // +0x08
+};
+
+class Class_00643850
+{
+public:
+    Class_00643850(int);
+    virtual void vfunc_00();
+    char m_pad04[0x4];
+};
+
+class Derived_00643850_00598300 : public Class_00643850
+{
+public:
+    Derived_00643850_00598300(int a1) : Class_00643850(a1) { m_Field08 = (int)sub_00598300; }
+    int m_Field08; // +0x08
+};
+
+void __cdecl sub_0059ADA0(void)
+{
+    int local_14[2], r_esi;
+
+    if (!DAT_008273D4) {
+        r_esi = (int)(new Derived_006438E0_0058E820((int)DAT_0074C68C));
+        local_14[0] = r_esi;
+        r_esi = (int)(new Derived_00643850_00598300((int)DAT_0074C674));
+        local_14[1] = r_esi;
+        sub_006436B0((int)DAT_008273D0, (int)(&local_14[0]), 2);
+    }
+    DAT_008273D4 += 1;
+}
+
+// ============================================================================
+// [VERIFIED] sub_0059AE80 (0x0059AE80, 219 B)
+// By: RRutherrfordd (Founder) | Flags: /O2 /Ot /Oy /G7 /Gd /GR /EHsc /Zp4
+// ============================================================================
+// Same machine code as sub_00599E30 (PC 0x00599E30), which was matched first;
+// its addresses and names were swapped for this function's.
+// bin: pc
+// va: 0x0059AE80
+// tool: the portal's starter code (no AI), picked by Claude Fable 5.2
+
+// sub_0059AE80 (PC 0x0059AE80, 219 bytes)
+// Starter code written from the disassembly. Names and types are guesses; rename and
+// retype them as you work it out. Calls and globals already use their real addresses.
+// Note: it has a C++ exception frame for 2 object(s) with destructors (reports/eh_frames_pc.json).
+
+extern "C" char DAT_0074C42C[];
+extern "C" char DAT_0074C69C[];
+extern "C" char DAT_0074C68C[];
+extern "C" char DAT_008273D8[];
+extern "C" int DAT_008273DC;
+extern "C" char sub_006E6420[];
+extern "C" char sub_0058E810[];
+void __cdecl sub_006436B0(int, int, int);
+
+class Class_006438E0
+{
+public:
+    Class_006438E0(int);
+    virtual void vfunc_00();
+    char m_pad04[0x4];
+};
+
+class Derived_006438E0_006E6420 : public Class_006438E0
+{
+public:
+    Derived_006438E0_006E6420(int a1) : Class_006438E0(a1) { m_Field08 = (int)sub_006E6420; }
+    int m_Field08; // +0x08
+};
+
+class Derived_006438E0_0058E810 : public Class_006438E0
+{
+public:
+    Derived_006438E0_0058E810(int a1) : Class_006438E0(a1) { m_Field08 = (int)sub_0058E810; }
+    int m_Field08; // +0x08
+};
+
+void __cdecl sub_0059AE80(void)
+{
+    int local_14[2], r_esi;
+
+    if (!DAT_008273DC) {
+        r_esi = (int)(new Derived_006438E0_006E6420((int)DAT_0074C68C));
+        local_14[0] = r_esi;
+        r_esi = (int)(new Derived_006438E0_0058E810((int)DAT_0074C69C));
+        local_14[1] = r_esi;
+        sub_006436B0((int)DAT_008273D8, (int)(&local_14[0]), 2);
+    }
+    DAT_008273DC += 1;
+}
+
+// ============================================================================
+// [VERIFIED] sub_0059AF60 (0x0059AF60, 219 B)
+// By: RRutherrfordd (Founder) | Flags: /O2 /Ot /Oy /G7 /Gd /GR /EHsc /Zp4
+// ============================================================================
+// Same machine code as sub_00599E30 (PC 0x00599E30), which was matched first;
+// its addresses and names were swapped for this function's.
+// bin: pc
+// va: 0x0059AF60
+// tool: the portal's starter code (no AI), picked by Claude Fable 5.2
+
+// sub_0059AF60 (PC 0x0059AF60, 219 bytes)
+// Starter code written from the disassembly. Names and types are guesses; rename and
+// retype them as you work it out. Calls and globals already use their real addresses.
+// Note: it has a C++ exception frame for 2 object(s) with destructors (reports/eh_frames_pc.json).
+
+extern "C" char DAT_0074C44C[];
+extern "C" char DAT_0074C69C[];
+extern "C" char DAT_0074C5C0[];
+extern "C" char DAT_008273E0[];
+extern "C" int DAT_008273E4;
+extern "C" char sub_006E6420[];
+extern "C" char sub_0058E810[];
+void __cdecl sub_006436B0(int, int, int);
+
+class Class_006438E0
+{
+public:
+    Class_006438E0(int);
+    virtual void vfunc_00();
+    char m_pad04[0x4];
+};
+
+class Derived_006438E0_006E6420 : public Class_006438E0
+{
+public:
+    Derived_006438E0_006E6420(int a1) : Class_006438E0(a1) { m_Field08 = (int)sub_006E6420; }
+    int m_Field08; // +0x08
+};
+
+class Derived_006438E0_0058E810 : public Class_006438E0
+{
+public:
+    Derived_006438E0_0058E810(int a1) : Class_006438E0(a1) { m_Field08 = (int)sub_0058E810; }
+    int m_Field08; // +0x08
+};
+
+void __cdecl sub_0059AF60(void)
+{
+    int local_14[2], r_esi;
+
+    if (!DAT_008273E4) {
+        r_esi = (int)(new Derived_006438E0_006E6420((int)DAT_0074C5C0));
+        local_14[0] = r_esi;
+        r_esi = (int)(new Derived_006438E0_0058E810((int)DAT_0074C69C));
+        local_14[1] = r_esi;
+        sub_006436B0((int)DAT_008273E0, (int)(&local_14[0]), 2);
+    }
+    DAT_008273E4 += 1;
+}
+
+// ============================================================================
+// [VERIFIED] sub_0059B040 (0x0059B040, 302 B)
+// By: RRutherrfordd (Founder) | Flags: /O2 /Ot /Oy /G7 /Gd /GR /EHsc /Zp4
+// ============================================================================
+// Same machine code as sub_0041F1B0 (PC 0x0041F1B0), which was matched first;
+// its addresses and names were swapped for this function's.
+// bin: pc
+// va: 0x0059B040
+// tool: the portal's starter code (no AI), picked by Claude Fable 5.2
+
+// sub_0059B040 (PC 0x0059B040, 302 bytes)
+// Starter code written from the disassembly. Names and types are guesses; rename and
+// retype them as you work it out. Calls and globals already use their real addresses.
+// Note: it has a C++ exception frame for 3 object(s) with destructors (reports/eh_frames_pc.json).
+
+extern "C" char DAT_0074C5C0[];
+extern "C" char DAT_0074C46C[];
+extern "C" char DAT_0074C04C[];
+extern "C" char DAT_0074C070[];
+extern "C" char DAT_0074C6AC[];
+extern "C" char DAT_0074C6B8[];
+extern "C" char DAT_008273E8[];
+extern "C" int DAT_008273EC;
+extern "C" char sub_006E6420[];
+extern "C" char sub_006936B0[];
+extern "C" char sub_005976A0[];
+extern "C" char sub_00649070[];
+extern "C" char sub_00435DC0[];
+void __cdecl sub_006436B0(int, int, int);
+
+class Class_006438E0
+{
+public:
+    Class_006438E0(int);
+    virtual void vfunc_00();
+    char m_pad04[0x4];
+};
+
+class Derived_006438E0_006E6420 : public Class_006438E0
+{
+public:
+    Derived_006438E0_006E6420(int a1) : Class_006438E0(a1) { m_Field08 = (int)sub_006E6420; }
+    int m_Field08; // +0x08
+};
+
+class Class_00643770
+{
+public:
+    Class_00643770(int);
+    virtual void vfunc_00();
+    char m_pad04[0x4];
+};
+
+class Derived_00643770_00649070 : public Class_00643770
+{
+public:
+    Derived_00643770_00649070(int a1) : Class_00643770(a1) { m_Field08 = (int)sub_00649070; }
+    int m_Field08; // +0x08
+};
+
+class Class_00643930
+{
+public:
+    Class_00643930(int);
+    virtual void vfunc_00();
+    char m_pad04[0x4];
+};
+
+class Derived_00643930_005976A0_006936B0_00435DC0 : public Class_00643930
+{
+public:
+    Derived_00643930_005976A0_006936B0_00435DC0(int a1) : Class_00643930(a1) { m_Field08 = (int)sub_005976A0; m_Field0C = (int)sub_006936B0; m_Field10 = (int)sub_00435DC0; }
+    int m_Field08; // +0x08
+    int m_Field0C; // +0x0C
+    int m_Field10; // +0x10
+};
+
+void __cdecl sub_0059B040(void)
+{
+    int local_18[3], r_esi;
+
+    if (!DAT_008273EC) {
+        r_esi = (int)(new Derived_006438E0_006E6420((int)DAT_0074C5C0));
+        local_18[0] = r_esi;
+        r_esi = (int)(new Derived_00643930_005976A0_006936B0_00435DC0((int)DAT_0074C6B8));
+        local_18[1] = r_esi;
+        r_esi = (int)(new Derived_00643770_00649070((int)DAT_0074C6AC));
+        local_18[2] = r_esi;
+        sub_006436B0((int)DAT_008273E8, (int)(&local_18[0]), 3);
+    }
+    DAT_008273EC += 1;
+}
+
+// ============================================================================
+// [VERIFIED] sub_0059B170 (0x0059B170, 346 B)
+// By: RRutherrfordd (Founder) | Flags: /O2 /Ot /Oy /G7 /Gd /GR /EHsc /Zp4
+// ============================================================================
+// bin: pc
+// va: 0x0059B170
+// tool: the portal's starter code (no AI), picked by Claude Fable 5.2
+
+// sub_0059B170 (PC 0x0059B170, 346 bytes)
+// Starter code written from the disassembly. Names and types are guesses; rename and
+// retype them as you work it out. Calls and globals already use their real addresses.
+// Note: it has a C++ exception frame for 4 object(s) with destructors (reports/eh_frames_pc.json).
+
+extern "C" char DAT_00731B90[];
+extern "C" char DAT_0074C08C[];
+extern "C" char DAT_0074C0A8[];
+extern "C" char DAT_0074C28C[];
+extern "C" char DAT_0074C48C[];
+extern "C" char DAT_0074C628[];
+extern "C" char DAT_0074C6C4[];
+extern "C" char DAT_008273F0[];
+extern "C" int DAT_008273F4;
+extern "C" char sub_0041BC40[];
+extern "C" char sub_0041C1A0[];
+extern "C" char sub_005994E0[];
+extern "C" char sub_006E6420[];
+void __cdecl sub_006436B0(int, int, int);
+
+class Class_006437E0
+{
+public:
+    Class_006437E0(int);
+    virtual void vfunc_00();
+    char m_pad04[0x4];
+};
+
+class Derived_006437E0_0041C1A0 : public Class_006437E0
+{
+public:
+    Derived_006437E0_0041C1A0(int a1) : Class_006437E0(a1) { m_Field08 = (int)sub_0041C1A0; }
+    int m_Field08; // +0x08
+};
+
+class Derived_006437E0_0041BC40 : public Class_006437E0
+{
+public:
+    Derived_006437E0_0041BC40(int a1) : Class_006437E0(a1) { m_Field08 = (int)sub_0041BC40; }
+    int m_Field08; // +0x08
+};
+
+class Class_006438E0
+{
+public:
+    Class_006438E0(int);
+    virtual void vfunc_00();
+    char m_pad04[0x4];
+};
+
+class Derived_006438E0_006E6420 : public Class_006438E0
+{
+public:
+    Derived_006438E0_006E6420(int a1) : Class_006438E0(a1) { m_Field08 = (int)sub_006E6420; }
+    int m_Field08; // +0x08
+};
+
+class Class_00643A60
+{
+public:
+    Class_00643A60(int);
+    virtual void vfunc_00();
+    char m_pad04[0x4];
+};
+
+class Derived_00643A60_005994E0 : public Class_00643A60
+{
+public:
+    Derived_00643A60_005994E0(int a1) : Class_00643A60(a1) { m_Field08 = (int)sub_005994E0; }
+    int m_Field08; // +0x08
+};
+
+void __cdecl sub_0059B170(void)
+{
+    int local_1C[4], local_4, r_edi, r_esi;
+
+    r_edi = 0;
+    if (!DAT_008273F4) {
+        r_esi = (int)(new Derived_006437E0_0041C1A0((int)DAT_00731B90));
+        r_edi |= -1;
+        local_4 = r_edi;
+        local_1C[0] = r_esi;
+        r_esi = (int)(new Derived_006438E0_006E6420((int)DAT_0074C628));
+        local_4 = r_edi;
+        local_1C[1] = r_esi;
+        r_esi = (int)(new Derived_00643A60_005994E0((int)DAT_0074C28C));
+        local_4 = r_edi;
+        local_1C[2] = r_esi;
+        r_esi = (int)(new Derived_006437E0_0041BC40((int)DAT_0074C6C4));
+        local_4 = r_edi;
+        local_1C[3] = r_esi;
+        sub_006436B0((int)DAT_008273F0, (int)(&local_1C[0]), 4);
+    }
+    DAT_008273F4 += 1;
+}
+
+// ============================================================================
+// [VERIFIED] sub_0059B2D0 (0x0059B2D0, 219 B)
+// By: RRutherrfordd (Founder) | Flags: /O2 /Ot /Oy /G7 /Gd /GR /EHsc /Zp4
+// ============================================================================
+// Same machine code as sub_00599E30 (PC 0x00599E30), which was matched first;
+// its addresses and names were swapped for this function's.
+// bin: pc
+// va: 0x0059B2D0
+// tool: the portal's starter code (no AI), picked by Claude Fable 5.2
+
+// sub_0059B2D0 (PC 0x0059B2D0, 219 bytes)
+// Starter code written from the disassembly. Names and types are guesses; rename and
+// retype them as you work it out. Calls and globals already use their real addresses.
+// Note: it has a C++ exception frame for 2 object(s) with destructors (reports/eh_frames_pc.json).
+
+extern "C" char DAT_0074C4AC[];
+extern "C" char DAT_0074C69C[];
+extern "C" char DAT_0073557C[];
+extern "C" char DAT_008273F8[];
+extern "C" int DAT_008273FC;
+extern "C" char sub_006E6420[];
+extern "C" char sub_0058E810[];
+void __cdecl sub_006436B0(int, int, int);
+
+class Class_006438E0
+{
+public:
+    Class_006438E0(int);
+    virtual void vfunc_00();
+    char m_pad04[0x4];
+};
+
+class Derived_006438E0_006E6420 : public Class_006438E0
+{
+public:
+    Derived_006438E0_006E6420(int a1) : Class_006438E0(a1) { m_Field08 = (int)sub_006E6420; }
+    int m_Field08; // +0x08
+};
+
+class Derived_006438E0_0058E810 : public Class_006438E0
+{
+public:
+    Derived_006438E0_0058E810(int a1) : Class_006438E0(a1) { m_Field08 = (int)sub_0058E810; }
+    int m_Field08; // +0x08
+};
+
+void __cdecl sub_0059B2D0(void)
+{
+    int local_14[2], r_esi;
+
+    if (!DAT_008273FC) {
+        r_esi = (int)(new Derived_006438E0_006E6420((int)DAT_0073557C));
+        local_14[0] = r_esi;
+        r_esi = (int)(new Derived_006438E0_0058E810((int)DAT_0074C69C));
+        local_14[1] = r_esi;
+        sub_006436B0((int)DAT_008273F8, (int)(&local_14[0]), 2);
+    }
+    DAT_008273FC += 1;
+}
+
+// ============================================================================
+// [VERIFIED] sub_0059B3B0 (0x0059B3B0, 219 B)
+// By: RRutherrfordd (Founder) | Flags: /O2 /Ot /Oy /G7 /Gd /GR /EHsc /Zp4
+// ============================================================================
+// Same machine code as sub_0059A030 (PC 0x0059A030), which was matched first;
+// its addresses and names were swapped for this function's.
+// bin: pc
+// va: 0x0059B3B0
+// tool: the portal's starter code (no AI), picked by Claude Fable 5.2
+
+// sub_0059B3B0 (PC 0x0059B3B0, 219 bytes)
+// Starter code written from the disassembly. Names and types are guesses; rename and
+// retype them as you work it out. Calls and globals already use their real addresses.
+// Note: it has a C++ exception frame for 2 object(s) with destructors (reports/eh_frames_pc.json).
+
+extern "C" char DAT_0072F5C4[];
+extern "C" char DAT_0074C4CC[];
+extern "C" char DAT_0074C0C4[];
+extern "C" char DAT_0074C6CC[];
+extern "C" char DAT_00827400[];
+extern "C" int DAT_00827404;
+extern "C" char sub_0041D400[];
+extern "C" char sub_00598A10[];
+void __cdecl sub_006436B0(int, int, int);
+
+class Class_006438E0
+{
+public:
+    Class_006438E0(int);
+    virtual void vfunc_00();
+    char m_pad04[0x4];
+};
+
+class Derived_006438E0_0041D400 : public Class_006438E0
+{
+public:
+    Derived_006438E0_0041D400(int a1) : Class_006438E0(a1) { m_Field08 = (int)sub_0041D400; }
+    int m_Field08; // +0x08
+};
+
+class Class_00643850
+{
+public:
+    Class_00643850(int);
+    virtual void vfunc_00();
+    char m_pad04[0x4];
+};
+
+class Derived_00643850_00598A10 : public Class_00643850
+{
+public:
+    Derived_00643850_00598A10(int a1) : Class_00643850(a1) { m_Field08 = (int)sub_00598A10; }
+    int m_Field08; // +0x08
+};
+
+void __cdecl sub_0059B3B0(void)
+{
+    int local_14[2], r_esi;
+
+    if (!DAT_00827404) {
+        r_esi = (int)(new Derived_006438E0_0041D400((int)DAT_0072F5C4));
+        local_14[0] = r_esi;
+        r_esi = (int)(new Derived_00643850_00598A10((int)DAT_0074C6CC));
+        local_14[1] = r_esi;
+        sub_006436B0((int)DAT_00827400, (int)(&local_14[0]), 2);
+    }
+    DAT_00827404 += 1;
+}
+
+// ============================================================================
+// [VERIFIED] sub_0059B490 (0x0059B490, 288 B)
+// By: RRutherrfordd (Founder) | Flags: /O2 /Ot /Oy /G7 /Gd /GR /EHsc /Zp4
+// ============================================================================
+// bin: pc
+// va: 0x0059B490
+// tool: the portal's starter code (no AI), picked by Claude Fable 5.2
+
+// sub_0059B490 (PC 0x0059B490, 288 bytes)
+// Starter code written from the disassembly. Names and types are guesses; rename and
+// retype them as you work it out. Calls and globals already use their real addresses.
+// Note: it has a C++ exception frame for 3 object(s) with destructors (reports/eh_frames_pc.json).
+
+extern "C" char DAT_0073557C[];
+extern "C" char DAT_0074C4EC[];
+extern "C" char DAT_0074C69C[];
+extern "C" char DAT_0074C6D8[];
+extern "C" char DAT_00827408[];
+extern "C" int DAT_0082740C;
+extern "C" char sub_004E6DA0[];
+extern "C" char sub_0058E810[];
+extern "C" char sub_006E6420[];
+void __cdecl sub_006436B0(int, int, int);
+
+class Class_006438E0
+{
+public:
+    Class_006438E0(int);
+    virtual void vfunc_00();
+    char m_pad04[0x4];
+};
+
+class Derived_006438E0_006E6420 : public Class_006438E0
+{
+public:
+    Derived_006438E0_006E6420(int a1) : Class_006438E0(a1) { m_Field08 = (int)sub_006E6420; }
+    int m_Field08; // +0x08
+};
+
+class Derived_006438E0_0058E810 : public Class_006438E0
+{
+public:
+    Derived_006438E0_0058E810(int a1) : Class_006438E0(a1) { m_Field08 = (int)sub_0058E810; }
+    int m_Field08; // +0x08
+};
+
+class Derived_006438E0_004E6DA0 : public Class_006438E0
+{
+public:
+    Derived_006438E0_004E6DA0(int a1) : Class_006438E0(a1) { m_Field08 = (int)sub_004E6DA0; }
+    int m_Field08; // +0x08
+};
+
+void __cdecl sub_0059B490(void)
+{
+    int local_18[3], r_esi;
+
+    if (!DAT_0082740C) {
+        r_esi = (int)(new Derived_006438E0_006E6420((int)DAT_0073557C));
+        local_18[0] = r_esi;
+        r_esi = (int)(new Derived_006438E0_0058E810((int)DAT_0074C69C));
+        local_18[1] = r_esi;
+        r_esi = (int)(new Derived_006438E0_004E6DA0((int)DAT_0074C6D8));
+        local_18[2] = r_esi;
+        sub_006436B0((int)DAT_00827408, (int)(&local_18[0]), 3);
+    }
+    DAT_0082740C += 1;
 }
 
 // ============================================================================
@@ -206550,6 +210292,235 @@ void __cdecl sub_0059B6F0(void)
         sub_006436B0(DAT_00827428, &callback, 1);
     }
     DAT_0082742C++;
+}
+
+// ============================================================================
+// [VERIFIED] sub_0059B790 (0x0059B790, 346 B)
+// By: RRutherrfordd (Founder) | Flags: /O2 /Ot /Oy /G7 /Gd /GR /EHsc /Zp4
+// ============================================================================
+// bin: pc
+// va: 0x0059B790
+// tool: the portal's starter code (no AI), picked by Claude Fable 5.2
+
+// sub_0059B790 (PC 0x0059B790, 346 bytes)
+// Starter code written from the disassembly. Names and types are guesses; rename and
+// retype them as you work it out. Calls and globals already use their real addresses.
+// Note: it has a C++ exception frame for 4 object(s) with destructors (reports/eh_frames_pc.json).
+
+extern "C" char DAT_0073557C[];
+extern "C" char DAT_0074C0FC[];
+extern "C" char DAT_0074C118[];
+extern "C" char DAT_0074C134[];
+extern "C" char DAT_0074C28C[];
+extern "C" char DAT_0074C56C[];
+extern "C" char DAT_0074C6C4[];
+extern "C" char DAT_0074C6E8[];
+extern "C" char DAT_00827430[];
+extern "C" int DAT_00827434;
+extern "C" char sub_0041BC40[];
+extern "C" char sub_0041BC50[];
+extern "C" char sub_005994E0[];
+extern "C" char sub_006E6420[];
+void __cdecl sub_006436B0(int, int, int);
+
+class Class_00643770
+{
+public:
+    Class_00643770(int);
+    virtual void vfunc_00();
+    char m_pad04[0x4];
+};
+
+class Derived_00643770_0041BC50 : public Class_00643770
+{
+public:
+    Derived_00643770_0041BC50(int a1) : Class_00643770(a1) { m_Field08 = (int)sub_0041BC50; }
+    int m_Field08; // +0x08
+};
+
+class Class_006437E0
+{
+public:
+    Class_006437E0(int);
+    virtual void vfunc_00();
+    char m_pad04[0x4];
+};
+
+class Derived_006437E0_0041BC40 : public Class_006437E0
+{
+public:
+    Derived_006437E0_0041BC40(int a1) : Class_006437E0(a1) { m_Field08 = (int)sub_0041BC40; }
+    int m_Field08; // +0x08
+};
+
+class Class_006438E0
+{
+public:
+    Class_006438E0(int);
+    virtual void vfunc_00();
+    char m_pad04[0x4];
+};
+
+class Derived_006438E0_006E6420 : public Class_006438E0
+{
+public:
+    Derived_006438E0_006E6420(int a1) : Class_006438E0(a1) { m_Field08 = (int)sub_006E6420; }
+    int m_Field08; // +0x08
+};
+
+class Class_00643A60
+{
+public:
+    Class_00643A60(int);
+    virtual void vfunc_00();
+    char m_pad04[0x4];
+};
+
+class Derived_00643A60_005994E0 : public Class_00643A60
+{
+public:
+    Derived_00643A60_005994E0(int a1) : Class_00643A60(a1) { m_Field08 = (int)sub_005994E0; }
+    int m_Field08; // +0x08
+};
+
+void __cdecl sub_0059B790(void)
+{
+    int local_1C[4], local_4, r_edi, r_esi;
+
+    r_edi = 0;
+    if (!DAT_00827434) {
+        r_esi = (int)(new Derived_006438E0_006E6420((int)DAT_0073557C));
+        r_edi |= -1;
+        local_4 = r_edi;
+        local_1C[0] = r_esi;
+        r_esi = (int)(new Derived_00643A60_005994E0((int)DAT_0074C28C));
+        local_4 = r_edi;
+        local_1C[1] = r_esi;
+        r_esi = (int)(new Derived_006437E0_0041BC40((int)DAT_0074C6C4));
+        local_4 = r_edi;
+        local_1C[2] = r_esi;
+        r_esi = (int)(new Derived_00643770_0041BC50((int)DAT_0074C6E8));
+        local_4 = r_edi;
+        local_1C[3] = r_esi;
+        sub_006436B0((int)DAT_00827430, (int)(&local_1C[0]), 4);
+    }
+    DAT_00827434 += 1;
+}
+
+// ============================================================================
+// [VERIFIED] sub_0059B8F0 (0x0059B8F0, 411 B)
+// By: RRutherrfordd (Founder) | Flags: /O2 /Ot /Oy /G7 /Gd /GR /EHsc /Zp4
+// ============================================================================
+// bin: pc
+// va: 0x0059B8F0
+// tool: the portal's starter code (no AI), picked by Claude Fable 5.2
+
+// sub_0059B8F0 (PC 0x0059B8F0, 411 bytes)
+// Starter code written from the disassembly. Names and types are guesses; rename and
+// retype them as you work it out. Calls and globals already use their real addresses.
+// Note: it has a C++ exception frame for 5 object(s) with destructors (reports/eh_frames_pc.json).
+
+extern "C" char DAT_00731B90[];
+extern "C" char DAT_0074A63C[];
+extern "C" char DAT_0074C1C0[];
+extern "C" char DAT_0074C1DC[];
+extern "C" char DAT_0074C28C[];
+extern "C" char DAT_0074C58C[];
+extern "C" char DAT_0074C6C4[];
+extern "C" char DAT_0074C6F0[];
+extern "C" char DAT_00827448[];
+extern "C" int DAT_0082744C;
+extern "C" char sub_0041BC50[];
+extern "C" char sub_0041C1A0[];
+extern "C" char sub_0058E810[];
+extern "C" char sub_00599520[];
+extern "C" char sub_006E6420[];
+void __cdecl sub_006436B0(int, int, int);
+
+class Class_006437E0
+{
+public:
+    Class_006437E0(int);
+    virtual void vfunc_00();
+    char m_pad04[0x4];
+};
+
+class Derived_006437E0_0041C1A0 : public Class_006437E0
+{
+public:
+    Derived_006437E0_0041C1A0(int a1) : Class_006437E0(a1) { m_Field08 = (int)sub_0041C1A0; }
+    int m_Field08; // +0x08
+};
+
+class Derived_006437E0_0041BC50 : public Class_006437E0
+{
+public:
+    Derived_006437E0_0041BC50(int a1) : Class_006437E0(a1) { m_Field08 = (int)sub_0041BC50; }
+    int m_Field08; // +0x08
+};
+
+class Class_006438E0
+{
+public:
+    Class_006438E0(int);
+    virtual void vfunc_00();
+    char m_pad04[0x4];
+};
+
+class Derived_006438E0_006E6420 : public Class_006438E0
+{
+public:
+    Derived_006438E0_006E6420(int a1) : Class_006438E0(a1) { m_Field08 = (int)sub_006E6420; }
+    int m_Field08; // +0x08
+};
+
+class Derived_006438E0_0058E810 : public Class_006438E0
+{
+public:
+    Derived_006438E0_0058E810(int a1) : Class_006438E0(a1) { m_Field08 = (int)sub_0058E810; }
+    int m_Field08; // +0x08
+};
+
+class Class_00643A60
+{
+public:
+    Class_00643A60(int);
+    virtual void vfunc_00();
+    char m_pad04[0x4];
+};
+
+class Derived_00643A60_00599520 : public Class_00643A60
+{
+public:
+    Derived_00643A60_00599520(int a1) : Class_00643A60(a1) { m_Field08 = (int)sub_00599520; }
+    int m_Field08; // +0x08
+};
+
+void __cdecl sub_0059B8F0(void)
+{
+    int local_20[5], local_4, r_edi, r_esi;
+
+    r_edi = 0;
+    if (!DAT_0082744C) {
+        r_esi = (int)(new Derived_006438E0_006E6420((int)DAT_0074C6F0));
+        r_edi |= -1;
+        local_4 = r_edi;
+        local_20[0] = r_esi;
+        r_esi = (int)(new Derived_006438E0_0058E810((int)DAT_0074A63C));
+        local_4 = r_edi;
+        local_20[1] = r_esi;
+        r_esi = (int)(new Derived_006437E0_0041C1A0((int)DAT_00731B90));
+        local_4 = r_edi;
+        local_20[2] = r_esi;
+        r_esi = (int)(new Derived_00643A60_00599520((int)DAT_0074C28C));
+        local_4 = r_edi;
+        local_20[3] = r_esi;
+        r_esi = (int)(new Derived_006437E0_0041BC50((int)DAT_0074C6C4));
+        local_4 = r_edi;
+        local_20[4] = r_esi;
+        sub_006436B0((int)DAT_00827448, (int)(&local_20[0]), 5);
+    }
+    DAT_0082744C += 1;
 }
 
 // ============================================================================
@@ -296411,6 +300382,95 @@ Class_00649260::~Class_00649260()
         m_Field0C = 0;
     }
     m_Field08->vfunc_01();
+}
+
+// ============================================================================
+// [VERIFIED] sub_006492D0 (0x006492D0, 292 B)
+// By: RRutherrfordd (Founder) | Flags: /O2 /Ot /Oy /G6 /Gd /GR /EHsc /Zp4
+// ============================================================================
+// bin: pc
+// va: 0x006492D0
+// tool: the portal's starter code (no AI), picked by Claude Fable 5.2
+
+// sub_006492D0 (PC 0x006492D0, 292 bytes)
+// Starter code written from the disassembly. Names and types are guesses; rename and
+// retype them as you work it out. Calls and globals already use their real addresses.
+// Note: it has a C++ exception frame for 3 object(s) with destructors (reports/eh_frames_pc.json).
+
+extern "C" char DAT_007320C4[];
+extern "C" char DAT_007320F0[];
+extern "C" char DAT_0075719C[];
+extern "C" char DAT_007671B4[];
+extern "C" char DAT_007671D0[];
+extern "C" char DAT_007671EC[];
+extern "C" char DAT_0083088C[];
+extern "C" int DAT_00830890;
+extern "C" char sub_004E7D90[];
+extern "C" char sub_00649070[];
+extern "C" char sub_006E6420[];
+void __cdecl sub_006436B0(int, int, int);
+
+class Class_00643770
+{
+public:
+    Class_00643770(int);
+    virtual void vfunc_00();
+    char m_pad04[0x4];
+};
+
+class Derived_00643770_00649070 : public Class_00643770
+{
+public:
+    Derived_00643770_00649070(int a1) : Class_00643770(a1) { m_Field08 = (int)sub_00649070; }
+    int m_Field08; // +0x08
+};
+
+class Class_00643B90
+{
+public:
+    Class_00643B90(int);
+    virtual void vfunc_00();
+    char m_pad04[0x4];
+};
+
+class Derived_00643B90_006E6420 : public Class_00643B90
+{
+public:
+    Derived_00643B90_006E6420(int a1) : Class_00643B90(a1) { m_Field08 = (int)sub_006E6420; }
+    int m_Field08; // +0x08
+};
+
+class Class_00643C40
+{
+public:
+    Class_00643C40(int);
+    virtual void vfunc_00();
+    char m_pad04[0x4];
+};
+
+class Derived_00643C40_004E7D90 : public Class_00643C40
+{
+public:
+    Derived_00643C40_004E7D90(int a1) : Class_00643C40(a1) { m_Field08 = (int)sub_004E7D90; }
+    int m_Field08; // +0x08
+};
+
+int __cdecl sub_006492D0(void)
+{
+    int local_18[3], r_esi, t9;
+
+    if (!DAT_00830890) {
+        r_esi = (int)(new Derived_00643B90_006E6420((int)DAT_007320F0));
+        local_18[0] = r_esi;
+        r_esi = (int)(new Derived_00643770_00649070((int)DAT_0075719C));
+        local_18[1] = r_esi;
+        r_esi = (int)(new Derived_00643C40_004E7D90((int)DAT_007320C4));
+        local_18[2] = r_esi;
+        sub_006436B0((int)DAT_0083088C, (int)(&local_18[0]), 3);
+    }
+    t9 = DAT_00830890 + 1;
+    DAT_00830890 = DAT_00830890 + 1;
+    return t9;
 }
 
 // ============================================================================

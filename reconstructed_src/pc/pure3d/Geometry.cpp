@@ -1,8 +1,8 @@
 // ============================================================================
-// SCARFACE: THE WORLD IS YOURS — Retail PC Scarface.exe v1.00.2, pure3d/Geometry.cpp (9 verified)
+// SCARFACE: THE WORLD IS YOURS — Retail PC Scarface.exe v1.00.2, pure3d/Geometry.cpp (10 verified)
 // GENERATED from reports/verified_registry.json by portal/tools/registry_outputs.py. Do not edit.
-// PROGRESS: 9 of 11 functions matched (81.82%). NOT COMPLETE YET.
-// The 2 still to do are listed in their place in Original_Binary_Order_PC_1002.cpp as "// [TODO] address name (size)"
+// PROGRESS: 10 of 11 functions matched (90.91%). NOT COMPLETE YET.
+// The 1 still to do are listed in their place in Original_Binary_Order_PC_1002.cpp as "// [TODO] address name (size)"
 // lines, so you can see what is missing and where; matched ones are the C++ itself.
 // Every [VERIFIED] block compiled byte-for-byte with Microsoft (R) 32-bit C/C++ Optimizing Compiler Version 13.10.3052 for 80x86.
 // Blocks marked 'excerpt' are cut from the named source file and are built from that file;
@@ -330,6 +330,68 @@ bool Obj::sub_0069C6C0() {
     return ((VB*)*(void**)(self + 0x64))->v24();
   }
   return true;
+}
+
+// ============================================================================
+// [VERIFIED] pure3d::Geometry::vfunc_03 (0x0069CC80, 95 B)
+// By: RRutherrfordd (Founder) | Flags: /O2 /Ot /Oy /G6 /Gd /GR /EHsc /Zp4
+// ============================================================================
+// bin: pc
+// va: 0x0069CC80
+// tool: the portal's starter code (no AI), picked by Claude Fable 5.2
+
+// pure3d::Geometry::vfunc_03 (PC 0x0069CC80, 95 bytes)
+// Starter code written from the disassembly. Names and types are guesses; rename and
+// retype them as you work it out. Calls and globals already use their real addresses.
+
+struct Object
+{
+    virtual void vfunc_00();
+    virtual void vfunc_01();
+};
+
+extern "C" char DAT_0076B37C[];
+extern "C" void __cdecl sub_006E9810(int);
+
+namespace pure3d {
+
+class Geometry
+{
+public:
+    virtual void vfunc_00();
+    virtual void vfunc_01();
+    virtual void vfunc_02();
+    virtual Geometry* vfunc_03(int a1);
+    void sub_00683D30();
+    char m_pad04[0x58];
+    int m_Field5C; // +0x5C
+    int m_Field60; // +0x60
+    int m_Field64; // +0x64
+};
+
+template <class T> inline void Release_01(T*& p)
+{
+    if (p) {
+        p->vfunc_01();
+        p = 0;
+    }
+}
+
+Geometry* Geometry::vfunc_03(int a1)
+{
+    int t1, t3, t5;
+
+    *(int*)this = (int)DAT_0076B37C;
+    Release_01(*(Object**)&(m_Field5C));
+    Release_01(*(Object**)&(m_Field60));
+    Release_01(*(Object**)&(m_Field64));
+    sub_00683D30();
+    if (a1 & 1) {
+        sub_006E9810((int)this);
+    }
+    return this;
+}
+
 }
 
 // ============================================================================
