@@ -513,6 +513,13 @@ def select_function(funcs: List[ObjFunction], match_substr: str = "",
         own = [f for f in main if f.name.startswith(("??0Class_" + m.group(1).upper() + "@", "??1Class_" + m.group(1).upper() + "@"))]
         if len(own) == 1:
             return own[0], ""
+    if re.fullmatch(r"sub_[0-9A-Fa-f]{8}", match_substr or "") and not any(match_substr in f.name for f in main):
+        # The start-up code of a global (its dynamic initializer) cannot carry a sub_ name either: the
+        # compiler writes it and calls it _$E1, _$E2... A file that defines one global with start-up code
+        # has exactly one, and that is the target; the inline constructors it expands may sit beside it.
+        starts = [f for f in main if re.fullmatch(r"_\$E\d+", f.name)]
+        if len(starts) == 1:
+            return starts[0], ""
     m = re.match(r"vfunc_[0-9]+@(.+)$", match_substr or "")
     if m and not any(match_substr in f.name for f in main):
         # A virtual slot not yet named is often the class's deleting destructor: written as a destructor,
@@ -1232,6 +1239,14 @@ def compare_function(target: bytes, fn: ObjFunction, coff: CoffObject, fn_va: Op
                         why = f"+0x{off:X}: {why}"
                 elif image is None:
                     verdict = "unverified"
+                elif not payload and address_named(sym.name) is not None:
+                    # A global defined here without start bytes (its start-up code is what is being checked)
+                    # and named for an address: the name says where it is, as for a global defined elsewhere.
+                    if address_named(sym.name) == sym_va_in_orig:
+                        verdict = "ok"
+                    else:
+                        verdict, why = "bad", (f"+0x{off:X}: '{sym.name}' is named for 0x{address_named(sym.name):08X}, "
+                                               f"but the original uses 0x{sym_va_in_orig:08X} here")
                 elif not payload:
                     verdict = "unverified"
                 else:

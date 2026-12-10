@@ -54,6 +54,18 @@ def test_select_function_alternatives_and_ambiguity():
     assert fn is None                                                   # several and no hint: no fallback
 
 
+def test_the_start_up_code_of_a_global_stands_for_the_address_name():
+    """A dynamic initializer cannot be named sub_XXXXXXXX: the compiler calls it _$E1. With one in the object
+    and nothing carrying the address name, it is the target; with two, nothing is guessed."""
+    funcs = [_fn("??0Row@@QAE@P8Owner@@AEXXZ@Z"), _fn("_$E1")]
+    fn, why = MV.select_function(funcs, "sub_0072A950")
+    assert fn is funcs[1] and why == ""
+    fn, why = MV.select_function(funcs + [_fn("_$E2")], "sub_0072A950")
+    assert fn is None
+    fn, why = MV.select_function(funcs + [_fn("_sub_0072A950")], "sub_0072A950")
+    assert fn.name == "_sub_0072A950"
+
+
 def test_select_function_ignores_eh_helpers():
     funcs = [_fn("?f@A@@QAEXXZ"), _fn("__ehhandler$?f@A@@QAEXXZ"), _fn("__unwindfunclet$?f@A@@QAEXXZ$0")]
     fn, _ = MV.select_function(funcs, "")

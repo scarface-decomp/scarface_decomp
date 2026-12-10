@@ -201,6 +201,11 @@ Constructors and destructors:
 * A call to a **constructor** of a class without type information is checked the same way when the class
   is called `Class_<address of its constructor>` (`struct Class_0040E880 { Class_0040E880(); ... };` is
   checked against 0x0040E880, whatever the constructor's arguments).
+* The **start-up code of a global** (the function the compiler writes to fill a global that cannot be plain
+  data) has no name of its own in C++: the file defines the global under its address name
+  (`extern "C" { Row DAT_007F0520[3] = { ... }; }`), the compiler calls the function `_$E1`, and the checker
+  takes it as the file's target when the file has exactly one. The global is tied by its name, like one
+  declared `extern`.
 * A class that needs **both** checked is named for both, constructor first:
   `Class_0052C260_and_0052C290` (constructor at 0x0052C260, destructor at 0x0052C290). Each call is compared
   with its own address. This is the name for a member or local that the game builds with a real call to the
