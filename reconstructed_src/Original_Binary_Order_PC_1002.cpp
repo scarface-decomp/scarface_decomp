@@ -1,8 +1,8 @@
 // ============================================================================
 // SCARFACE: THE WORLD IS YOURS — Retail PC Scarface.exe v1.00.2, every function in address order
 // GENERATED from reports/verified_registry.json by portal/tools/registry_outputs.py. Do not edit.
-// PROGRESS: 17,240 of 23,797 functions matched (72.45%). NOT COMPLETE YET.
-// The 6,557 still to do are listed in their place below as "// [TODO] address name (size)"
+// PROGRESS: 17,273 of 23,797 functions matched (72.58%). NOT COMPLETE YET.
+// The 6,524 still to do are listed in their place below as "// [TODO] address name (size)"
 // lines, so you can see what is missing and where; matched ones are the C++ itself.
 // Every [VERIFIED] block compiled byte-for-byte with Microsoft (R) 32-bit C/C++ Optimizing Compiler Version 13.10.3052 for 80x86.
 // Blocks marked 'excerpt' are cut from the named source file and are built from that file;
@@ -496563,7 +496563,49 @@ void* pure3d::d3dContext::sub_0064BD30()
 
 // [TODO] 0x0064BD40 sub_0064BD40 (230 B)
 // [TODO] 0x0064BE30 pure3d::d3dContext::vfunc_100 (284 B)
-// [TODO] 0x0064BF50 pure3d::d3dContext::vfunc_101 (72 B)
+// ============================================================================
+// [VERIFIED] pure3d::d3dContext::vfunc_101 (0x0064BF50, 72 B)
+// By: RRutherrfordd (Founder) | Flags: /O2 /Ot /Oy /G6 /Gd /GR /EHsc /Zp4
+// ============================================================================
+// bin: pc
+// va: 0x0064BF50
+// what: Whether this Direct3D context has a given extension: yes for the eight it implements itself
+// what: (0x101..0x103, 0x106, 0x200200, 0x200400, 0x500001, 0x500004); the base context answers the rest.
+// tool: Claude Fable 5.2
+
+// pure3d::d3dContext::VerifyExtension (PC 0x0064BF50, 72 bytes)
+namespace pure3d {
+
+class pddiBaseContext
+{
+public:
+    bool sub_00659EC0(unsigned int extension);   // pddiBaseContext::VerifyExtension
+};
+
+class d3dContext : public pddiBaseContext
+{
+public:
+    bool VerifyExtension(unsigned int extension);
+};
+
+bool d3dContext::VerifyExtension(unsigned int extension)
+{
+    switch (extension) {
+    case 0x101:
+    case 0x102:
+    case 0x103:
+    case 0x106:
+    case 0x200200:
+    case 0x200400:
+    case 0x500001:
+    case 0x500004:
+        return true;
+    }
+    return sub_00659EC0(extension);
+}
+
+}
+
 // ============================================================================
 // [VERIFIED] pure3d::d3dContext::vfunc_109 (0x0064BFA0, 13 B)
 // By: RRutherrfordd (Founder) | Flags: /O2 /Ot /Oy /G6 /Gd /GR /EHsc /Zp4
@@ -501853,7 +501895,79 @@ void Class_006561A0::sub_006561A0(int arg0) {
     }
 }
 
-// [TODO] 0x006561E0 pure3d::d3dTexture::vfunc_21 (51 B)
+// ============================================================================
+// [VERIFIED] pure3d::d3dTexture::vfunc_21 (0x006561E0, 51 B)
+// By: RRutherrfordd (Founder) | Flags: /O2 /Ot /Oy /G6 /Gd /GR /EHsc /Zp4
+// ============================================================================
+// bin: pc
+// va: 0x006561E0
+// what: Puts this texture on one of the device's texture stages: whichever of its three Direct3D
+// what: textures it has (the one at +0x14 first, then +0x18, then +0x10); nothing when it has none.
+// tool: Claude Fable 5.2
+
+// pure3d::d3dTexture::SetTexture (PC 0x006561E0, 51 bytes)
+// The part of IDirect3DDevice9 this uses: SetTexture is its 66th function.
+struct IDirect3DDevice9
+{
+    virtual void pad_00(); virtual void pad_01(); virtual void pad_02(); virtual void pad_03();
+    virtual void pad_04(); virtual void pad_05(); virtual void pad_06(); virtual void pad_07();
+    virtual void pad_08(); virtual void pad_09(); virtual void pad_10(); virtual void pad_11();
+    virtual void pad_12(); virtual void pad_13(); virtual void pad_14(); virtual void pad_15();
+    virtual void pad_16(); virtual void pad_17(); virtual void pad_18(); virtual void pad_19();
+    virtual void pad_20(); virtual void pad_21(); virtual void pad_22(); virtual void pad_23();
+    virtual void pad_24(); virtual void pad_25(); virtual void pad_26(); virtual void pad_27();
+    virtual void pad_28(); virtual void pad_29(); virtual void pad_30(); virtual void pad_31();
+    virtual void pad_32(); virtual void pad_33(); virtual void pad_34(); virtual void pad_35();
+    virtual void pad_36(); virtual void pad_37(); virtual void pad_38(); virtual void pad_39();
+    virtual void pad_40(); virtual void pad_41(); virtual void pad_42(); virtual void pad_43();
+    virtual void pad_44(); virtual void pad_45(); virtual void pad_46(); virtual void pad_47();
+    virtual void pad_48(); virtual void pad_49(); virtual void pad_50(); virtual void pad_51();
+    virtual void pad_52(); virtual void pad_53(); virtual void pad_54(); virtual void pad_55();
+    virtual void pad_56(); virtual void pad_57(); virtual void pad_58(); virtual void pad_59();
+    virtual void pad_60(); virtual void pad_61(); virtual void pad_62(); virtual void pad_63();
+    virtual void pad_64();
+    virtual long __stdcall SetTexture(unsigned int stage, void* texture);   // +0x104
+};
+
+namespace pure3d {
+
+struct Class_006561E0_Display
+{
+    char m_pad00[0x10];
+    IDirect3DDevice9* m_Device;   // +0x10
+};
+
+struct Class_006561E0_Context
+{
+    IDirect3DDevice9* Device() { return m_Display->m_Device; }
+    char m_pad00[0x21C];
+    Class_006561E0_Display* m_Display;   // +0x21C
+};
+
+class d3dTexture
+{
+public:
+    void SetTexture(unsigned int stage);
+    char m_pad00[0xC];
+    Class_006561E0_Context* m_Context;   // +0x0C
+    void* m_Texture;       // +0x10
+    void* m_Field14;       // +0x14
+    void* m_Field18;       // +0x18
+};
+
+void d3dTexture::SetTexture(unsigned int stage)
+{
+    if (m_Field14) {
+        m_Context->Device()->SetTexture(stage, m_Field14);
+    } else if (m_Field18) {
+        m_Context->Device()->SetTexture(stage, m_Field18);
+    } else if (m_Texture) {
+        m_Context->Device()->SetTexture(stage, m_Texture);
+    }
+}
+
+}
+
 // [TODO] 0x00656220 sub_00656220 (257 B)
 // ============================================================================
 // [VERIFIED] pure3d::d3dTexture::vfunc_03 (0x00656330, 30 B)
@@ -502728,8 +502842,97 @@ void Class_00657B10::sub_00657B10(int a1, int a2)
 
 }
 
-// [TODO] 0x00657B50 pure3d::d3dPrimStream::vfunc_12 (50 B)
-// [TODO] 0x00657B90 pure3d::d3dPrimStream::vfunc_11 (59 B)
+// ============================================================================
+// [VERIFIED] pure3d::d3dPrimStream::vfunc_12 (0x00657B50, 50 B)
+// By: RRutherrfordd (Founder) | Flags: /O2 /Ot /Oy /G6 /Gd /GR /EHsc /Zp4
+// ============================================================================
+// bin: pc
+// va: 0x00657B50
+// what: Writes one vertex with a position and a texture coordinate into the stream, and moves on.
+// tool: Claude Fable 5.2
+
+// pure3d::d3dPrimStream::vfunc_12 (PC 0x00657B50, 50 bytes)
+namespace pure3d {
+
+struct Vector
+{
+    float x, y, z;
+    Vector& operator=(const Vector& o) { x = o.x; y = o.y; z = o.z; return *this; }
+};
+
+struct Vector2
+{
+    float u, v;
+};
+
+class d3dPrimStream
+{
+public:
+    void vfunc_12(const Vector* position, const Vector2* uv);
+    void vfunc_11(const Vector* position, unsigned int colour, const Vector2* uv);
+    void sub_00657A00();     // d3dBasePrimStream::NextVertex
+    char m_pad00[0x8];
+    Vector* m_Position;      // +0x08: where the vertex being written keeps each part
+    int m_Field0C;
+    unsigned int* m_Colour;  // +0x10
+    Vector2* m_UV;           // +0x14
+};
+
+void d3dPrimStream::vfunc_12(const Vector* position, const Vector2* uv)
+{
+    *m_Position = *position;
+    *m_UV = *uv;
+    sub_00657A00();
+}
+
+}
+
+// ============================================================================
+// [VERIFIED] pure3d::d3dPrimStream::vfunc_11 (0x00657B90, 59 B)
+// By: RRutherrfordd (Founder) | Flags: /O2 /Ot /Oy /G6 /Gd /GR /EHsc /Zp4
+// ============================================================================
+// bin: pc
+// va: 0x00657B90
+// what: Writes one vertex with a position, a colour and a texture coordinate into the stream, and moves on.
+// tool: Claude Fable 5.2
+
+// pure3d::d3dPrimStream::vfunc_11 (PC 0x00657B90, 59 bytes)
+namespace pure3d {
+
+struct Vector
+{
+    float x, y, z;
+    Vector& operator=(const Vector& o) { x = o.x; y = o.y; z = o.z; return *this; }
+};
+
+struct Vector2
+{
+    float u, v;
+};
+
+class d3dPrimStream
+{
+public:
+    void vfunc_12(const Vector* position, const Vector2* uv);
+    void vfunc_11(const Vector* position, unsigned int colour, const Vector2* uv);
+    void sub_00657A00();     // d3dBasePrimStream::NextVertex
+    char m_pad00[0x8];
+    Vector* m_Position;      // +0x08: where the vertex being written keeps each part
+    int m_Field0C;
+    unsigned int* m_Colour;  // +0x10
+    Vector2* m_UV;           // +0x14
+};
+
+void d3dPrimStream::vfunc_11(const Vector* position, unsigned int colour, const Vector2* uv)
+{
+    *m_Position = *position;
+    *m_Colour = colour;
+    *m_UV = *uv;
+    sub_00657A00();
+}
+
+}
+
 // ============================================================================
 // [VERIFIED] pure3d::d3dPrimStream::vfunc_10 (0x00657BD0, 73 B)
 // By: dnb4ever | Flags: /O2 /Ot /Oy /G6 /Gd /GR /EHsc /Zp4
@@ -521159,7 +521362,117 @@ void d3dExtWin32Control::vfunc_28(int a1)
 
 }
 
-// [TODO] 0x0065E890 pure3d::d3dExtWin32Control::vfunc_32 (66 B)
+// ============================================================================
+// [VERIFIED] pure3d::d3dExtWin32Control::vfunc_32 (0x0065E890, 66 B)
+// By: RRutherrfordd (Founder) | Flags: /O2 /Ot /Oy /G7 /Gd /GR /EHsc /Zp4
+// ============================================================================
+// bin: pc
+// va: 0x0065E890
+// what: Sets 0x007EC4B8 and clears 0x00830A29; with a zero argument also clears 0x00830A31, otherwise calls
+// what: the object at +0x10 through +0x118 with 1. Then calls it through +0x100 with four 1s.
+// tool: Claude Fable 5.2
+
+// pure3d::d3dExtWin32Control::vfunc_32 (PC 0x0065E890, 66 bytes)
+extern "C" bool DAT_007EC4B8;
+extern "C" bool DAT_00830A29;
+extern "C" bool DAT_00830A31;
+
+namespace pure3d {
+
+struct Class_0065E890_Context
+{
+    virtual void pad_00();
+    virtual void pad_01();
+    virtual void pad_02();
+    virtual void pad_03();
+    virtual void pad_04();
+    virtual void pad_05();
+    virtual void pad_06();
+    virtual void pad_07();
+    virtual void pad_08();
+    virtual void pad_09();
+    virtual void pad_10();
+    virtual void pad_11();
+    virtual void pad_12();
+    virtual void pad_13();
+    virtual void pad_14();
+    virtual void pad_15();
+    virtual void pad_16();
+    virtual void pad_17();
+    virtual void pad_18();
+    virtual void pad_19();
+    virtual void pad_20();
+    virtual void pad_21();
+    virtual void pad_22();
+    virtual void pad_23();
+    virtual void pad_24();
+    virtual void pad_25();
+    virtual void pad_26();
+    virtual void pad_27();
+    virtual void pad_28();
+    virtual void pad_29();
+    virtual void pad_30();
+    virtual void pad_31();
+    virtual void pad_32();
+    virtual void pad_33();
+    virtual void pad_34();
+    virtual void pad_35();
+    virtual void pad_36();
+    virtual void pad_37();
+    virtual void pad_38();
+    virtual void pad_39();
+    virtual void pad_40();
+    virtual void pad_41();
+    virtual void pad_42();
+    virtual void pad_43();
+    virtual void pad_44();
+    virtual void pad_45();
+    virtual void pad_46();
+    virtual void pad_47();
+    virtual void pad_48();
+    virtual void pad_49();
+    virtual void pad_50();
+    virtual void pad_51();
+    virtual void pad_52();
+    virtual void pad_53();
+    virtual void pad_54();
+    virtual void pad_55();
+    virtual void pad_56();
+    virtual void pad_57();
+    virtual void pad_58();
+    virtual void pad_59();
+    virtual void pad_60();
+    virtual void pad_61();
+    virtual void pad_62();
+    virtual void pad_63();
+    virtual void vfunc_64(int a1, int a2, int a3, int a4);   // +0x100
+    virtual void pad_65(); virtual void pad_66(); virtual void pad_67(); virtual void pad_68(); virtual void pad_69();
+    virtual void vfunc_70(int a1);                           // +0x118
+};
+
+class d3dExtWin32Control
+{
+public:
+    void vfunc_32(int a1);
+    char m_pad00[0x10];
+    Class_0065E890_Context* m_Context;   // +0x10
+};
+
+void d3dExtWin32Control::vfunc_32(int a1)
+{
+    DAT_007EC4B8 = true;
+    DAT_00830A29 = false;
+    if (a1 == 0) {
+        DAT_00830A31 = false;
+        m_Context->vfunc_64(1, 1, 1, 1);
+        return;
+    }
+    m_Context->vfunc_70(1);
+    m_Context->vfunc_64(1, 1, 1, 1);
+}
+
+}
+
 // ============================================================================
 // [VERIFIED] pure3d::d3dExtWin32Control::vfunc_30 (0x0065E8E0, 20 B)
 // By: RRutherrfordd (Founder) | Flags: /O2 /Ot /Oy /G6 /Gd /GR /EHsc /Zp4
@@ -530130,7 +530443,68 @@ void CharacterAnimationLayer::vfunc_07()
 
 }
 
-// [TODO] 0x0066BE80 pure3d::CharacterAnimationLayer::vfunc_08 (48 B)
+// ============================================================================
+// [VERIFIED] pure3d::CharacterAnimationLayer::vfunc_08 (0x0066BE80, 48 B)
+// By: RRutherrfordd (Founder) | Flags: /O2 /Ot /Oy /G6 /Gd /GR /EHsc /Zp4
+// ============================================================================
+// bin: pc
+// va: 0x0066BE80
+// what: Moves the layer to another animation unless it already plays it: asks its part at +0x28 which one
+// what: is playing (+0x6C) and, when that differs, starts the new one (+0x68) with the time divided by 33.3.
+// tool: Claude Fable 5.2
+
+// pure3d::CharacterAnimationLayer::vfunc_08 (PC 0x0066BE80, 48 bytes)
+namespace pure3d {
+
+struct Class_0066BE80_Part
+{
+    virtual void pad_00();
+    virtual void pad_01();
+    virtual void pad_02();
+    virtual void pad_03();
+    virtual void pad_04();
+    virtual void pad_05();
+    virtual void pad_06();
+    virtual void pad_07();
+    virtual void pad_08();
+    virtual void pad_09();
+    virtual void pad_10();
+    virtual void pad_11();
+    virtual void pad_12();
+    virtual void pad_13();
+    virtual void pad_14();
+    virtual void pad_15();
+    virtual void pad_16();
+    virtual void pad_17();
+    virtual void pad_18();
+    virtual void pad_19();
+    virtual void pad_20();
+    virtual void pad_21();
+    virtual void pad_22();
+    virtual void pad_23();
+    virtual void pad_24();
+    virtual void pad_25();
+    virtual void vfunc_26(void* animation, int a2, float time);   // +0x68
+    virtual void* vfunc_27();                                     // +0x6C
+};
+
+class CharacterAnimationLayer
+{
+public:
+    void vfunc_08(void* animation, float time);
+    char m_pad00[0x28];
+    Class_0066BE80_Part m_Part;    // +0x28
+};
+
+void CharacterAnimationLayer::vfunc_08(void* animation, float time)
+{
+    if (animation != m_Part.vfunc_27()) {
+        m_Part.vfunc_26(animation, 0, time * (1.0f / 33.3f));
+    }
+}
+
+}
+
 // ============================================================================
 // [VERIFIED] pure3d::CharacterAnimationLayer::vfunc_09 (0x0066BEB0, 35 B)
 // By: RRutherrfordd (Founder) | Flags: /O2 /Ot /Oy /G6 /Gd /GR /EHsc /Zp4
@@ -535616,7 +535990,46 @@ void Class_00673C10::sub_00673C10()
     }
 }
 
-// [TODO] 0x00673C30 sub_00673C30 (68 B)
+// ============================================================================
+// [VERIFIED] sub_00673C30 (0x00673C30, 68 B)
+// By: RRutherrfordd (Founder) | Flags: /O2 /Ot /Oy /G7 /Gd /GR /EHsc /Zp4
+// ============================================================================
+// verify: python portal/verify.py reports/to_submit/pc_00673C30.cpp --va 0x00673C30 --bin pc --match '??0FeHardCodedString'
+// bin: pc
+// va: 0x00673C30
+// what: Sets up a front-end string from plain text: makes room for it as 16-bit characters and converts it.
+// tool: Claude Fable 5.2
+
+// pure3d::frontend::FeHardCodedString::FeHardCodedString (PC 0x00673C30, 68 bytes)
+#include <string.h>
+
+extern "C" void* __cdecl OperatorNew(unsigned int size);
+
+namespace p3d {
+int AsciiToUnicode(const char* from, unsigned short* to, int count);
+}
+
+namespace pure3d {
+namespace frontend {
+
+class FeHardCodedString
+{
+public:
+    FeHardCodedString(const char* text);
+    virtual void vfunc_00();
+    unsigned short* m_Text;      // +0x04
+};
+
+FeHardCodedString::FeHardCodedString(const char* text)
+{
+    int length = strlen(text);
+    m_Text = (unsigned short*)OperatorNew(length * 2 + 2);
+    p3d::AsciiToUnicode(text, m_Text, length + 1);
+}
+
+}
+}
+
 // ============================================================================
 // [VERIFIED] pure3d::frontend::FeHardCodedString::vfunc_01 (0x00673C80, 49 B)
 // By: dnb4ever | Flags: /O2 /Ot /Oy /G7 /Gd /GR /EHsc /Zp4
@@ -542235,7 +542648,49 @@ void Class_0067E820::sub_0067E820(bool a1)
 }
 
 // [TODO] 0x0067E850 sub_0067E850 (94 B)
-// [TODO] 0x0067E8B0 sub_0067E8B0 (45 B)
+// ============================================================================
+// [VERIFIED] sub_0067E8B0 (0x0067E8B0, 45 B)
+// By: RRutherrfordd (Founder) | Flags: /O2 /Ot /Oy /G7 /Gd /GR /EHsc /Zp4
+// ============================================================================
+// bin: pc
+// va: 0x0067E8B0
+// what: Turns alpha testing on or off for the shader being loaded: sets its 'ATST' value and keeps the
+// what: choice in bit 3 of the flags at +0x16.
+// tool: Claude Fable 5.2
+
+// pure3d::ShaderLoader::sub_0067E8B0 (PC 0x0067E8B0, 45 bytes)
+namespace pure3d {
+
+struct Class_0067E8B0_Shader
+{
+    virtual void vfunc_00();
+    virtual void vfunc_01();
+    virtual void vfunc_02();
+    virtual void vfunc_03();
+    virtual void vfunc_04();
+    virtual void vfunc_05();
+    virtual void vfunc_06(unsigned int key, int value);
+};
+
+class ShaderLoader
+{
+public:
+    void sub_0067E8B0(bool on);
+    char m_pad00[0xC];
+    Class_0067E8B0_Shader* m_Shader;   // +0x0C
+    char m_pad10[0x6];
+    unsigned char m_Bit0 : 3;          // +0x16
+    unsigned char m_AlphaTest : 1;
+};
+
+void ShaderLoader::sub_0067E8B0(bool on)
+{
+    m_Shader->vfunc_06(0x54535441, on);
+    m_AlphaTest = on;
+}
+
+}
+
 // ============================================================================
 // [VERIFIED] sub_0067E8E0 (0x0067E8E0, 59 B)
 // By: RRutherrfordd (Founder) | Flags: /O2 /Ot /Oy /G6 /Gd /GR /EHsc /Zp4
@@ -544145,7 +544600,47 @@ void sub_00683340_Vec::sub_00683340() {
 // [TODO] 0x00683430 renderer::DecalContainer::vfunc_09 (134 B)
 // [TODO] 0x006834C0 sub_006834C0 (201 B)
 // [TODO] 0x00683590 renderer::DecalContainer::vfunc_11 (99 B)
-// [TODO] 0x00683600 renderer::DecalContainer::vfunc_27 (40 B)
+// ============================================================================
+// [VERIFIED] renderer::DecalContainer::vfunc_27 (0x00683600, 40 B)
+// By: RRutherrfordd (Founder) | Flags: /O2 /Ot /Oy /G7 /Gd /GR /EHsc /Zp4
+// ============================================================================
+// bin: pc
+// va: 0x00683600
+// what: How many things the container holds in all: the sum of the sizes of the lists in its 16-byte groups.
+// tool: Claude Fable 5.2
+
+// renderer::DecalContainer::vfunc_27 (PC 0x00683600, 40 bytes)
+namespace renderer {
+
+struct Class_00683600_Group
+{
+    int m_Field00;
+    void** m_Begin;          // +0x04
+    void** m_End;            // +0x08
+    int m_Field0C;
+};
+
+class DecalContainer
+{
+public:
+    int vfunc_27();
+    char m_pad00[0x44];
+    Class_00683600_Group* m_Begin;   // +0x44
+    Class_00683600_Group* m_End;     // +0x48
+};
+
+int DecalContainer::vfunc_27()
+{
+    int total = 0;
+    unsigned int count = m_End - m_Begin;
+    for (unsigned int i = 0; i < count; i++) {
+        total += m_Begin[i].m_End - m_Begin[i].m_Begin;
+    }
+    return total;
+}
+
+}
+
 // [TODO] 0x00683630 renderer::DecalContainer::vfunc_28 (96 B)
 // [TODO] 0x00683690 renderer::DecalContainer::vfunc_29 (80 B)
 // ============================================================================
@@ -547661,8 +548156,100 @@ LightGroup* LightGroup::vfunc_03(int a1)
 
 }
 
-// [TODO] 0x006892A0 sub_006892A0 (40 B)
-// [TODO] 0x006892D0 sub_006892D0 (56 B)
+// ============================================================================
+// [VERIFIED] sub_006892A0 (0x006892A0, 40 B)
+// By: RRutherrfordd (Founder) | Flags: /O2 /Ot /Oy /G6 /Gd /GR /EHsc /Zp4
+// ============================================================================
+// verify: python portal/verify.py reports/to_submit/pc_006892A0.cpp --va 0x006892A0 --bin pc --match '??0DirectionalLight'
+// bin: pc
+// va: 0x006892A0
+// what: Sets up a directional light on top of the plain light: direction (0, 0, 1), and kind 2 at +0x50.
+// tool: Claude Fable 5.2
+
+// pure3d::DirectionalLight::DirectionalLight (PC 0x006892A0, 40 bytes)
+namespace pure3d {
+
+// A direction.
+struct Vector
+{
+    Vector(float a, float b, float c) : x(a), y(b), z(c) {}
+    Vector(const Vector& o) : x(o.x), y(o.y), z(o.z) {}
+    float x, y, z;
+};
+
+// The light this one builds on, named here for its constructor (0x00688CE0).
+class Class_00688CE0
+{
+public:
+    Class_00688CE0();
+    virtual void vfunc_00();
+    char m_pad04[0x4C];
+    int m_Kind;              // +0x50
+};
+
+class DirectionalLight : public Class_00688CE0
+{
+public:
+    DirectionalLight();
+    virtual void vfunc_00();
+    Vector m_Direction;      // +0x54
+};
+
+DirectionalLight::DirectionalLight()
+    : m_Direction(0.0f, 0.0f, 1.0f)
+{
+    m_Kind = 2;
+}
+
+}
+
+// ============================================================================
+// [VERIFIED] sub_006892D0 (0x006892D0, 56 B)
+// By: RRutherrfordd (Founder) | Flags: /O2 /Ot /Oy /G6 /Gd /GR /EHsc /Zp4
+// ============================================================================
+// verify: python portal/verify.py reports/to_submit/pc_006892D0.cpp --va 0x006892D0 --bin pc --match '??0DirectionalLight'
+// bin: pc
+// va: 0x006892D0
+// what: Copies a directional light: the plain light's part (0x00688D70), the direction, and kind 2 at +0x50.
+// tool: Claude Fable 5.2
+
+// pure3d::DirectionalLight's copy constructor (PC 0x006892D0, 56 bytes)
+namespace pure3d {
+
+// A direction.
+struct Vector
+{
+    float x, y, z;
+};
+
+// The light this one builds on, named here for its copy constructor (0x00688D70).
+class Class_00688D70
+{
+public:
+    Class_00688D70(const Class_00688D70& other);
+    virtual void vfunc_00();
+    char m_pad04[0x4C];
+    int m_Kind;              // +0x50
+};
+
+class DirectionalLight : public Class_00688D70
+{
+public:
+    DirectionalLight(const DirectionalLight& other);
+    virtual void vfunc_00();
+    Vector m_Direction;      // +0x54
+    const Vector* GetDirection() const { return &m_Direction; }
+};
+
+DirectionalLight::DirectionalLight(const DirectionalLight& other)
+    : Class_00688D70(other)
+{
+    m_Direction = *other.GetDirection();
+    m_Kind = 2;
+}
+
+}
+
 // ============================================================================
 // [VERIFIED] sub_00689310 (0x00689310, 44 B)
 // By: NoahBPeterson | Flags: /O2 /Ot /Oy /G6 /Gd /GR /EHsc /Zp4
@@ -551003,7 +551590,45 @@ Image* Image::vfunc_03(int a1)
 
 // [TODO] 0x0068C700 pure3d::Image8::vfunc_14 (190 B)
 // [TODO] 0x0068C7C0 pure3d::Image32::vfunc_14 (353 B)
-// [TODO] 0x0068C930 pure3d::ImageLoader::vfunc_06 (36 B)
+// ============================================================================
+// [VERIFIED] pure3d::ImageLoader::vfunc_06 (0x0068C930, 36 B)
+// By: RRutherrfordd (Founder) | Flags: /O2 /Ot /Oy /G6 /Gd /GR /EHsc /Zp4
+// ============================================================================
+// bin: pc
+// va: 0x0068C930
+// what: Loads an image from a chunk (0x0068C4D0 with the loader's +0x18); when that gives one, hands back
+// what: the image and the value at its +8.
+// tool: Claude Fable 5.2
+
+// pure3d::ImageLoader::Load (PC 0x0068C930, 36 bytes)
+namespace pure3d {
+
+struct Class_0068C930_Image
+{
+    char m_pad00[0x8];
+    int m_Field08;           // +0x08
+};
+
+class ImageLoader
+{
+public:
+    void Load(Class_0068C930_Image** image, int* a2, void* chunk, int a4);
+    Class_0068C930_Image* sub_0068C4D0(void* chunk, int a2);
+    char m_pad00[0x18];
+    int m_Field18;           // +0x18
+};
+
+void ImageLoader::Load(Class_0068C930_Image** image, int* a2, void* chunk, int a4)
+{
+    Class_0068C930_Image* loaded = sub_0068C4D0(chunk, m_Field18);
+    if (loaded) {
+        *image = loaded;
+        *a2 = loaded->m_Field08;
+    }
+}
+
+}
+
 // ============================================================================
 // [VERIFIED] sub_0068C960 = pure3d::ImageLoader::ImageLoader (0x0068C960, 84 B)
 // By: RRutherrfordd (Founder) | Flags: /O2 /Ot /Oy /G6 /Gd /GR /EHsc /Zp4 | 1 external relocation(s) unchecked
@@ -560478,7 +561103,68 @@ GeometryLoader* GeometryLoader::vfunc_03(int flags)
 
 }
 
-// [TODO] 0x0069CDF0 sub_0069CDF0 (57 B)
+// ============================================================================
+// [VERIFIED] sub_0069CDF0 = pure3d::DrawableHierarchy::DrawableHierarchy (0x0069CDF0, 57 B)
+// By: RRutherrfordd (Founder) | Flags: /O2 /Ot /Oy /G6 /Gd /GR /EHsc /Zp4
+// ============================================================================
+// verify: python portal/verify.py reports/to_submit/pc_0069CDF0.cpp --va 0x0069CDF0 --bin pc --match '??0DrawableHierarchy'
+// bin: pc
+// va: 0x0069CDF0
+// what: Sets up an empty drawable hierarchy: the eleven values from +0x0C to +0x34 zero, and the low four
+// what: bits of the flags at +0x38 clear.
+// tool: Claude Fable 5.2
+
+// pure3d::DrawableHierarchy::DrawableHierarchy (PC 0x0069CDF0, 57 bytes)
+namespace pure3d {
+
+// The engine's named, counted object; only its constructor is used here.
+class Entity
+{
+public:
+    Entity();
+    virtual void vfunc_00();
+    int m_References;        // +0x04
+    unsigned int m_Name;     // +0x08
+};
+
+// Three values cleared together (a growing array, by its shape).
+struct Class_0069CDF0_Array
+{
+    void Clear() { m_A = 0; m_B = 0; m_C = 0; }
+    int m_A;
+    int m_B;
+    int m_C;
+};
+
+class DrawableHierarchy : public Entity
+{
+public:
+    DrawableHierarchy();
+    virtual void vfunc_00();
+    int m_Field0C;
+    Class_0069CDF0_Array m_Field10;
+    Class_0069CDF0_Array m_Field1C;
+    int m_Field28;
+    int m_Field2C;
+    int m_Field30;
+    int m_Field34;
+    unsigned char m_Flags : 4;     // +0x38
+};
+
+DrawableHierarchy::DrawableHierarchy()
+{
+    m_Flags = 0;
+    m_Field0C = 0;
+    m_Field10.Clear();
+    m_Field1C.Clear();
+    m_Field28 = 0;
+    m_Field2C = 0;
+    m_Field30 = 0;
+    m_Field34 = 0;
+}
+
+}
+
 // ============================================================================
 // [VERIFIED] sub_0069CE30 (0x0069CE30, 9 B)
 // By: RRutherrfordd (Founder) | Flags: /O2 /Ot /Oy /G6 /Gd /GR /EHsc /Zp4
@@ -565735,7 +566421,53 @@ extern "C" void __fastcall sub_006A0B60(Self* self, int unused, void* a1, int a2
     }
 }
 
-// [TODO] 0x006A0BC0 pure3d::win32OceanRenderer::vfunc_02 (69 B)
+// ============================================================================
+// [VERIFIED] pure3d::win32OceanRenderer::vfunc_02 (0x006A0BC0, 69 B)
+// By: RRutherrfordd (Founder) | Flags: /O2 /Ot /Oy /G7 /Gd /GR /EHsc /Zp4
+// ============================================================================
+// bin: pc
+// va: 0x006A0BC0
+// what: The ocean's height at a point: the sum, over up to four waves, of
+// what: amplitude * cos(phase - (x * directionX + z * directionZ)).
+// tool: Claude Fable 5.2
+
+// pure3d::win32OceanRenderer::vfunc_02 (PC 0x006A0BC0, 69 bytes)
+#include <math.h>
+
+namespace pure3d {
+
+struct Point
+{
+    float x, z;
+};
+
+class win32OceanRenderer
+{
+public:
+    float vfunc_02(Point where, int waves);
+    char m_pad00[0x390];
+    float m_Amplitude[4];     // +0x390
+    char m_pad3A0[0x20];
+    float m_DirectionX[4];    // +0x3C0
+    float m_DirectionZ[4];    // +0x3D0
+    char m_pad3E0[0x40];
+    float m_Phase[4];         // +0x420
+};
+
+float win32OceanRenderer::vfunc_02(Point where, int waves)
+{
+    float height = 0.0f;
+    if (waves >= 4) {
+        waves = 4;
+    }
+    for (int i = 0; i < waves; i++) {
+        height += (float)cos(m_Phase[i] - (where.x * m_DirectionX[i] + where.z * m_DirectionZ[i])) * m_Amplitude[i];
+    }
+    return height;
+}
+
+}
+
 // ============================================================================
 // [VERIFIED] pure3d::win32OceanRenderer::vfunc_07 (0x006A0C10, 28 B)
 // By: dnb4ever | Flags: /O2 /Ot /Oy /G7 /Gd /GR /EHsc /Zp4
@@ -568343,7 +569075,64 @@ void BillboardQuadGroupAnimationController::vfunc_07(int a1)
 
 }
 
-// [TODO] 0x006A3000 sub_006A3000 (53 B)
+// ============================================================================
+// [VERIFIED] sub_006A3000 = pure3d::frontend::Child::Child (0x006A3000, 53 B)
+// By: RRutherrfordd (Founder) | Flags: /O2 /Ot /Oy /G6 /Gd /GR /EHsc /Zp4
+// ============================================================================
+// verify: python portal/verify.py reports/to_submit/pc_006A3000.cpp --va 0x006A3000 --bin pc --match '??0Child'
+// bin: pc
+// va: 0x006A3000
+// what: Sets up a front-end child: no parent at +0x0C, the two bytes at +0x10 and +0x11 at 0xFF, +0x12 off,
+// what: +0x13 on, and its name (+8) set from the argument by 0x006683C0.
+// tool: Claude Fable 5.2
+
+// pure3d::frontend::Child::Child (PC 0x006A3000, 53 bytes)
+namespace pure3d {
+
+// The engine's named, counted object; only its constructor is used here.
+class Entity
+{
+public:
+    Entity();
+    virtual void vfunc_00();
+    int m_References;        // +0x04
+};
+
+// The name at +8 of an entity; 0x006683C0 sets it.
+class Class_006A3000_Name
+{
+public:
+    void sub_006683C0(void* name);
+    unsigned int m_Key;
+};
+
+namespace frontend {
+
+class Child : public Entity
+{
+public:
+    Child(void* name);
+    virtual void vfunc_00();
+    Class_006A3000_Name m_Name;   // +0x08
+    int m_Field0C;                // +0x0C
+    signed char m_Field10;        // +0x10
+    unsigned char m_Field11;      // +0x11
+    bool m_Field12;               // +0x12
+    bool m_Field13;               // +0x13
+};
+
+Child::Child(void* name)
+    : m_Field0C(0), m_Field12(false)
+{
+    m_Field10 = -1;
+    m_Field11 = 0xFF;
+    m_Field13 = true;
+    m_Name.sub_006683C0(name);
+}
+
+}
+}
+
 // ============================================================================
 // [VERIFIED] sub_006A3040 = pure3d::frontend::Drawable::~Drawable (0x006A3040, 11 B)
 // By: RRutherrfordd (Founder) | Flags: /O2 /Ot /Oy /G6 /Gd /GR /EHsc /Zp4
@@ -568934,7 +569723,54 @@ L_24:
     ((Object*)a1)->vfunc_00();
 }
 
-// [TODO] 0x006A3490 sub_006A3490 (36 B)
+// ============================================================================
+// [VERIFIED] sub_006A3490 = pure3d::frontend::Parent::Parent (0x006A3490, 36 B)
+// By: RRutherrfordd (Founder) | Flags: /O2 /Ot /Oy /G6 /Gd /GR /EHsc /Zp4
+// ============================================================================
+// verify: python portal/verify.py reports/to_submit/pc_006A3490.cpp --va 0x006A3490 --bin pc --match '??0Parent'
+// bin: pc
+// va: 0x006A3490
+// what: Sets up a front-end parent on top of a child: its three values at +0x14 start at zero.
+// tool: Claude Fable 5.2
+
+// pure3d::frontend::Parent::Parent (PC 0x006A3490, 36 bytes)
+namespace pure3d {
+namespace frontend {
+
+// pure3d::frontend::Child, named here for its constructor (0x006A3000), which takes one argument.
+class Class_006A3000
+{
+public:
+    Class_006A3000(void* a1);
+    virtual void vfunc_00();
+    char m_pad04[0x10];
+};
+
+// Three values that start at zero (a growing array, by its shape).
+struct Class_006A3490_Array
+{
+    Class_006A3490_Array() : m_Field00(0), m_Field04(0), m_Field08(0) {}
+    int m_Field00;
+    int m_Field04;
+    int m_Field08;
+};
+
+class Parent : public Class_006A3000
+{
+public:
+    Parent(void* a1);
+    virtual void vfunc_00();
+    Class_006A3490_Array m_Children;   // +0x14
+};
+
+Parent::Parent(void* a1)
+    : Class_006A3000(a1)
+{
+}
+
+}
+}
+
 // ============================================================================
 // [VERIFIED] sub_006A34C0 = pure3d::frontend::Layer::~Layer (0x006A34C0, 92 B)
 // By: RRutherrfordd (Founder) | Flags: /O2 /Ot /Oy /G7 /Gd /GR /EHsc /Zp4
@@ -571332,7 +572168,61 @@ void sub_006A4C60_Owner::sub_006A4C60(Ev* p) throw(...) {
     c = 0;
 }
 
-// [TODO] 0x006A4CD0 sub_006A4CD0 (58 B)
+// ============================================================================
+// [VERIFIED] sub_006A4CD0 = pure3d::PrimGroupSkinnedOptimized::PrimGroupSkinnedOptimized (0x006A4CD0, 58 B)
+// By: RRutherrfordd (Founder) | Flags: /O2 /Ot /Oy /G6 /Gd /GR /EHsc /Zp4
+// ============================================================================
+// verify: python portal/verify.py reports/to_submit/pc_006A4CD0.cpp --va 0x006A4CD0 --bin pc --match '??0PrimGroupSkinnedOptimized'
+// bin: pc
+// va: 0x006A4CD0
+// what: Sets up an optimized skinned primitive group on top of a drawable primitive: keeps its two
+// what: arguments at +0x40 and +0x44, -1 at +0x48, and zeroes the rest.
+// tool: Claude Fable 5.2
+
+// pure3d::PrimGroupSkinnedOptimized::PrimGroupSkinnedOptimized (PC 0x006A4CD0, 58 bytes)
+namespace pure3d {
+
+class DrawablePrimitive
+{
+public:
+    DrawablePrimitive();
+    virtual void vfunc_00();
+    char m_pad04[0x34];
+};
+
+// The class in between, whose constructor is written out inside the one below.
+class Class_006A4CD0_Skinned : public DrawablePrimitive
+{
+public:
+    Class_006A4CD0_Skinned(int a1, int a2)
+        : m_Field38(0), m_Field3C(0), m_Field40(a1), m_Field44(a2), m_Field48(-1), m_Field4C(0), m_Field50(0), m_Field54(0)
+    {
+    }
+    virtual void vfunc_00();
+    int m_Field38;           // +0x38
+    int m_Field3C;           // +0x3C
+    int m_Field40;           // +0x40
+    int m_Field44;           // +0x44
+    int m_Field48;           // +0x48
+    int m_Field4C;           // +0x4C
+    int m_Field50;           // +0x50
+    int m_Field54;           // +0x54
+};
+
+class PrimGroupSkinnedOptimized : public Class_006A4CD0_Skinned
+{
+public:
+    PrimGroupSkinnedOptimized(int a1, int a2);
+    virtual void vfunc_00();
+};
+
+PrimGroupSkinnedOptimized::PrimGroupSkinnedOptimized(int a1, int a2)
+    : Class_006A4CD0_Skinned(a1, a2)
+{
+}
+
+}
+
 // ============================================================================
 // [VERIFIED] sub_006A4D10 (0x006A4D10, 112 B)
 // By: NoahBPeterson | Flags: /O2 /Ot /Oy /G6 /Gd /GR /EHsc /Zp4
@@ -573775,7 +574665,45 @@ Class_006AB440* Class_006AB440::sub_006AB440(int a1)
 }
 
 // [TODO] 0x006AB4B0 pure3d::ParticlePointGenerator::vfunc_08 (807 B)
-// [TODO] 0x006AB7E0 pure3d::ParticlePointGenerator::vfunc_09 (49 B)
+// ============================================================================
+// [VERIFIED] pure3d::ParticlePointGenerator::vfunc_09 (0x006AB7E0, 49 B)
+// By: RRutherrfordd (Founder) | Flags: /O2 /Ot /Oy /G7 /Gd /GR /EHsc /Zp4
+// ============================================================================
+// bin: pc
+// va: 0x006AB7E0
+// what: Sets one of the point generator's three values by number: 1 is +0x3C, 2 is +0x40, 3 is +0x44.
+// tool: Claude Fable 5.2
+
+// pure3d::ParticlePointGenerator::vfunc_09 (PC 0x006AB7E0, 49 bytes)
+namespace pure3d {
+
+class ParticlePointGenerator
+{
+public:
+    void vfunc_09(int which, int value);
+    char m_pad00[0x3C];
+    int m_Field3C;           // +0x3C
+    int m_Field40;           // +0x40
+    int m_Field44;           // +0x44
+};
+
+void ParticlePointGenerator::vfunc_09(int which, int value)
+{
+    switch (which) {
+    case 1:
+        m_Field3C = value;
+        break;
+    case 2:
+        m_Field40 = value;
+        break;
+    case 3:
+        m_Field44 = value;
+        break;
+    }
+}
+
+}
+
 // ============================================================================
 // [VERIFIED] pure3d::ParticlePointGenerator::vfunc_10 (0x006AB820, 46 B)
 // By: dnb4ever | Flags: /O2 /Ot /Oy /G7 /Gd /GR /EHsc /Zp4
@@ -574620,7 +575548,78 @@ int ParticlePlaneGenerator::vfunc_05()
 
 }
 
-// [TODO] 0x006ACA20 sub_006ACA20 (61 B)
+// ============================================================================
+// [VERIFIED] sub_006ACA20 (0x006ACA20, 61 B)
+// By: RRutherrfordd (Founder) | Flags: /O2 /Ot /Oy /G6 /Gd /GR /EHsc /Zp4
+// ============================================================================
+// verify: python portal/verify.py reports/to_submit/pc_006ACA20.cpp --va 0x006ACA20 --bin pc --match '??0ParticleSphereGenerator'
+// bin: pc
+// va: 0x006ACA20
+// what: Sets up a sphere particle generator: everything zero except the three values at +0x30, +0x38
+// what: and +0x3C, which start at 1.0.
+// tool: Claude Fable 5.2
+
+// pure3d::ParticleSphereGenerator::ParticleSphereGenerator (PC 0x006ACA20, 61 bytes)
+namespace pure3d {
+
+// The engine's named, counted object; only its constructor is used here.
+class Entity
+{
+public:
+    Entity();
+    virtual void vfunc_00();
+    int m_References;        // +0x04
+    unsigned int m_Name;     // +0x08
+};
+
+// Two values cleared together.
+struct Class_006ACA20_Pair
+{
+    void Clear() { m_Field00 = 0; m_Field04 = 0; }
+    int m_Field00;
+    int m_Field04;
+};
+
+// Four numbers that start as (1, 0, 1, 1).
+struct Class_006ACA20_Four
+{
+    void Reset() { m_Field00 = 1.0f; m_Field04 = 0.0f; m_Field08 = 1.0f; m_Field0C = 1.0f; }
+    float m_Field00;
+    float m_Field04;
+    float m_Field08;
+    float m_Field0C;
+};
+
+class ParticleSphereGenerator : public Entity
+{
+public:
+    ParticleSphereGenerator();
+    virtual void vfunc_00();
+    bool m_Field0C;                  // +0x0C
+    int m_Field10;                   // +0x10
+    int m_Field14;                   // +0x14
+    int m_Field18;                   // +0x18
+    int m_Field1C;                   // +0x1C
+    int m_Field20;                   // +0x20
+    Class_006ACA20_Pair m_Field24;   // +0x24
+    int m_Field2C;                   // +0x2C
+    Class_006ACA20_Four m_Field30;   // +0x30
+};
+
+ParticleSphereGenerator::ParticleSphereGenerator()
+{
+    m_Field0C = false;
+    m_Field10 = 0;
+    m_Field14 = 0;
+    m_Field18 = 0;
+    m_Field1C = 0;
+    m_Field20 = 0;
+    m_Field24.Clear();
+    m_Field30.Reset();
+}
+
+}
+
 // [TODO] 0x006ACA60 sub_006ACA60 (254 B)
 // ============================================================================
 // [VERIFIED] sub_006ACB60 = pure3d::ParticleSphereGenerator::~ParticleSphereGenerator (0x006ACB60, 100 B)
@@ -588590,7 +589589,55 @@ L_17:
 
 }
 
-// [TODO] 0x006DF4E0 core::Platform::vfunc_07 (68 B)
+// ============================================================================
+// [VERIFIED] core::Platform::vfunc_07 (0x006DF4E0, 68 B)
+// By: RRutherrfordd (Founder) | Flags: /O2 /Ot /Oy /G7 /Gd /GR /EHsc /Zp4
+// ============================================================================
+// bin: pc
+// va: 0x006DF4E0
+// what: Takes a message handler off the platform's list; when the list is then empty and there is a window,
+// what: gives the window its earlier window procedure back (SetWindowLongA with GWL_WNDPROC).
+// tool: Claude Fable 5.2
+
+// core::Platform::vfunc_07 (PC 0x006DF4E0, 68 bytes)
+extern "C" __declspec(dllimport) long __stdcall SetWindowLongA(void* window, int index, long value);
+
+namespace core {
+
+struct Class_006DF4E0_Handler
+{
+    int m_Field00;
+    Class_006DF4E0_Handler* m_Next;   // +0x04
+};
+
+class Platform
+{
+public:
+    void vfunc_07(Class_006DF4E0_Handler* handler);
+    int m_Field00;
+    void* m_Window;                    // +0x04
+    int m_Field08;
+    long m_WindowProcedure;            // +0x0C: the one the window had before
+    Class_006DF4E0_Handler* m_Handlers;   // +0x10
+};
+
+void Platform::vfunc_07(Class_006DF4E0_Handler* handler)
+{
+    Class_006DF4E0_Handler** link = &m_Handlers;
+    while (*link) {
+        if (*link == handler) {
+            *link = handler->m_Next;
+            break;
+        }
+        link = &(*link)->m_Next;
+    }
+    if (m_Handlers == 0 && m_Window != 0) {
+        SetWindowLongA(m_Window, -4, m_WindowProcedure);
+    }
+}
+
+}
+
 // ============================================================================
 // [VERIFIED] sub_006DF530 (0x006DF530, 84 B)
 // By: dnb4ever | Flags: /O2 /Ot /Oy /G6 /Gd /GR /EHsc /Zp4
@@ -607558,7 +608605,54 @@ void CementLibrary::vfunc_06(int a1, int a2)
 
 }
 
-// [TODO] 0x006E6790 sub_006E6790 (62 B)
+// ============================================================================
+// [VERIFIED] sub_006E6790 (0x006E6790, 62 B)
+// By: RRutherrfordd (Founder) | Flags: /O2 /Ot /Oy /G7 /Gd /GR /EHsc /Zp4
+// ============================================================================
+// bin: pc
+// va: 0x006E6790
+// what: Whether a cement library's header is one this game reads: its mark is the text
+// what: "ATG CORE CEMENT LIBRARY", and the four version bytes at +0x44 are 2, less than 2, 0 and not 0.
+// tool: Claude Fable 5.2
+
+// core::CementLibrary::sub_006E6790 (PC 0x006E6790, 62 bytes)
+#include <string.h>
+
+namespace core {
+
+class CementLibrary
+{
+public:
+    bool sub_006E6790();
+    char m_pad00[0x24];
+    char m_Mark[0x18];         // +0x24
+    char m_pad3C[0x8];
+    unsigned char m_Field44;   // +0x44
+    unsigned char m_Field45;   // +0x45
+    unsigned char m_Field46;   // +0x46
+    unsigned char m_Field47;   // +0x47
+};
+
+bool CementLibrary::sub_006E6790()
+{
+    bool ok = true;
+    if (strcmp(m_Mark, "ATG CORE CEMENT LIBRARY") != 0) {
+        ok = false;
+    }
+    if (m_Field44 != 2 || m_Field47 == 0) {
+        ok = false;
+    }
+    if (m_Field45 >= 2) {
+        ok = false;
+    }
+    if (m_Field46 != 0) {
+        ok = false;
+    }
+    return ok;
+}
+
+}
+
 // ============================================================================
 // [VERIFIED] sub_006E67D0 (0x006E67D0, 52 B)
 // By: RRutherrfordd (Founder) | Flags: /O2 /Ot /Oy /G6 /Gd /GR /EHsc /Zp4
@@ -615684,7 +616778,79 @@ void SeqActionChannelSendVolumes::vfunc_00()
 
 // [TODO] 0x006ED660 om::TRbTree<audio::SeqTrack, 0>::Comp<audio::SeqTrack, 0, om::Name<om::CaseSensitive32BitKey>>::vfunc_00 (29 B)
 // [TODO] 0x006ED680 om::TRbTree<audio::SeqBuss, 0>::Comp<audio::SeqBuss, 0, om::Name<om::CaseSensitive32BitKey>>::vfunc_00 (29 B)
-// [TODO] 0x006ED6A0 sub_006ED6A0 (62 B)
+// ============================================================================
+// [VERIFIED] sub_006ED6A0 (0x006ED6A0, 62 B)
+// By: RRutherrfordd (Founder) | Flags: /O2 /Ot /Oy /G6 /Gd /GR /EHsc /Zp4
+// ============================================================================
+// bin: pc
+// va: 0x006ED6A0
+// what: Empties a sequence: clears the member at +0x28 (0x006F2430), then takes every entry off the list
+// what: at +0x3C and deletes it (its event at +0x18 ended by 0x006F5C50, its memory freed by 0x006F5CC0).
+// tool: Claude Fable 5.2
+
+// audio::Sequence::sub_006ED6A0 (PC 0x006ED6A0, 62 bytes)
+extern "C" void __cdecl sub_006F5CC0(void* p);   // frees an entry
+
+namespace audio {
+
+// The event inside an entry; 0x006F5C50 ends it.
+class Class_006F5C50
+{
+public:
+    void sub_006F5C50();
+    int m_Field00;
+};
+
+struct Class_006ED6A0_Link
+{
+    Class_006ED6A0_Link* m_Next;
+};
+
+struct Class_006ED6A0_Entry
+{
+    char m_pad00[0x10];
+    Class_006ED6A0_Link m_Link;     // +0x10
+    int m_Field14;
+    Class_006F5C50 m_Event;         // +0x18
+};
+
+class Class_006ED6A0_List
+{
+public:
+    void sub_006F2C40(Class_006ED6A0_Link* link);
+    Class_006ED6A0_Link* m_First;
+    Class_006ED6A0_Entry* First() { return m_First ? (Class_006ED6A0_Entry*)((char*)m_First - 0x10) : 0; }
+};
+
+class Class_006ED6A0_Member
+{
+public:
+    void sub_006F2430();
+    char m_pad00[0x14];
+};
+
+class Sequence
+{
+public:
+    void sub_006ED6A0();
+    char m_pad00[0x28];
+    Class_006ED6A0_Member m_Field28;   // +0x28
+    Class_006ED6A0_List m_Entries;     // +0x3C
+};
+
+void Sequence::sub_006ED6A0()
+{
+    m_Field28.sub_006F2430();
+    Class_006ED6A0_Entry* entry;
+    while ((entry = m_Entries.First()) != 0) {
+        m_Entries.sub_006F2C40(&entry->m_Link);
+        entry->m_Event.sub_006F5C50();
+        sub_006F5CC0(entry);
+    }
+}
+
+}
+
 // ============================================================================
 // [VERIFIED] audio::Sequence::vfunc_05 (0x006ED6E0, 32 B)
 // By: RRutherrfordd (Founder) | Flags: /O2 /Ot /Oy /G6 /Gd /GR /EHsc /Zp4
@@ -622661,7 +623827,53 @@ extern "C" int __cdecl sub_006F51D0(int a1, int* a2, int* a3)
 
 // [TODO] 0x006F5260 sub_006F5260 (298 B)
 // [TODO] 0x006F5390 audio::HalRadicalAdpcmDecodeStream::vfunc_11 (212 B)
-// [TODO] 0x006F5470 audio::HalRadicalAdpcmDecodeStream::vfunc_08 (65 B)
+// ============================================================================
+// [VERIFIED] audio::HalRadicalAdpcmDecodeStream::vfunc_08 (0x006F5470, 65 B)
+// By: RRutherrfordd (Founder) | Flags: /O2 /Ot /Oy /G6 /Gd /GR /EHsc /Zp4
+// ============================================================================
+// bin: pc
+// va: 0x006F5470
+// what: Starts the next read of an ADPCM stream: nothing (false) in state 3; otherwise asks 0x006F1440 for a
+// what: read into the buffer at +8, sized by 0x006F1490 from the source's answer and +0x18, hands the
+// what: caller its result, moves to state 2 and returns true.
+// tool: Claude Fable 5.2
+
+// audio::HalRadicalAdpcmDecodeStream::vfunc_08 (PC 0x006F5470, 65 bytes)
+extern "C" int __cdecl sub_006F1490(int a1, int a2);
+extern "C" int __cdecl sub_006F1440(void* buffer, int a2);
+
+namespace audio {
+
+struct Class_006F5470_Source
+{
+    virtual void vfunc_00();
+    virtual void vfunc_01();
+    virtual int vfunc_02();
+};
+
+class HalRadicalAdpcmDecodeStream
+{
+public:
+    bool vfunc_08(int* result);
+    int m_Field00;
+    Class_006F5470_Source* m_Source;   // +0x04
+    char m_Buffer[0x10];               // +0x08
+    int m_Field18;                     // +0x18
+    int m_State;                       // +0x1C
+};
+
+bool HalRadicalAdpcmDecodeStream::vfunc_08(int* result)
+{
+    if (m_State == 3) {
+        return false;
+    }
+    *result = sub_006F1440(m_Buffer, sub_006F1490(m_Source->vfunc_02(), m_Field18));
+    m_State = 2;
+    return true;
+}
+
+}
+
 // ============================================================================
 // [VERIFIED] audio::HalRadicalAdpcmDecodeStream::vfunc_00 (0x006F54C0, 32 B)
 // By: NoahBPeterson | Flags: /O2 /Ot /Oy /G6 /Gd /GR /EHsc /Zp4
@@ -623271,7 +624483,67 @@ void Class_006F59B0::sub_006F59B0()
 // [TODO] 0x006F59E0 sub_006F59E0 (119 B)
 // [TODO] 0x006F5A60 audio::SeqEventContainer::vfunc_00 (90 B)
 // [TODO] 0x006F5AC0 audio::SeqEventContainer::vfunc_01 (173 B)
-// [TODO] 0x006F5B70 audio::SeqEventContainer::vfunc_05 (59 B)
+// ============================================================================
+// [VERIFIED] audio::SeqEventContainer::vfunc_05 (0x006F5B70, 59 B)
+// By: RRutherrfordd (Founder) | Flags: /O2 /Ot /Oy /G6 /Gd /GR /EHsc /Zp4
+// ============================================================================
+// bin: pc
+// va: 0x006F5B70
+// what: How deep this container of events goes: one more than the largest answer its events give to the
+// what: same question (their function at +0x14).
+// tool: Claude Fable 5.2
+
+// audio::SeqEventContainer::vfunc_05 (PC 0x006F5B70, 59 bytes)
+namespace audio {
+
+struct Class_006F5B70_Event;
+
+// What links the events of one container; it sits at +4 of an event.
+struct Class_006F5B70_Link
+{
+    Class_006F5B70_Link* m_Next;
+    inline Class_006F5B70_Event* Event();
+};
+
+struct Class_006F5B70_Event
+{
+    virtual void vfunc_00();
+    virtual void vfunc_01();
+    virtual void vfunc_02();
+    virtual void vfunc_03();
+    virtual void vfunc_04();
+    virtual unsigned int vfunc_05();
+    Class_006F5B70_Link* m_Next;     // +0x04
+    Class_006F5B70_Event* Next() { return m_Next ? (Class_006F5B70_Event*)((char*)m_Next - 4) : 0; }
+};
+
+class SeqEventContainer
+{
+public:
+    unsigned int vfunc_05();
+    int m_Field00;
+    int m_Field04;
+    Class_006F5B70_Link* m_First;    // +0x08
+    Class_006F5B70_Event* First() { return m_First ? (Class_006F5B70_Event*)((char*)m_First - 4) : 0; }
+};
+
+unsigned int SeqEventContainer::vfunc_05()
+{
+    Class_006F5B70_Event* event = First();
+    unsigned int depth = 0;
+    while (event) {
+        unsigned int d = event->vfunc_05();
+        if (d > depth) {
+            depth = d;
+        }
+        Class_006F5B70_Event* next = event->Next();
+        event = next;
+    }
+    return depth + 1;
+}
+
+}
+
 // [TODO] 0x006F5BB0 sub_006F5BB0 (88 B)
 // ============================================================================
 // [VERIFIED] audio::SeqEventTypeBase::vfunc_00 (0x006F5C10, 61 B)
@@ -623668,7 +624940,66 @@ void Class_006F5FE0::sub_006F5FE0(int a1)
     }
 }
 
-// [TODO] 0x006F6020 sub_006F6020 (52 B)
+// ============================================================================
+// [VERIFIED] sub_006F6020 = audio::Mix::Mix (0x006F6020, 52 B)
+// By: RRutherrfordd (Founder) | Flags: /O2 /Ot /Oy /G6 /Gd /GR /EHsc /Zp4
+// ============================================================================
+// verify: python portal/verify.py reports/to_submit/pc_006F6020.cpp --va 0x006F6020 --bin pc --match '??0Mix@audio'
+// bin: pc
+// va: 0x006F6020
+// what: Sets up a mix on top of an entity: +0x28 and +0x2C zero, +0x30 and +0x34 one thousand, and the
+// what: member at +0x38 set up by 0x006F2A20.
+// tool: Claude Fable 5.2
+
+// audio::Mix::Mix (PC 0x006F6020, 52 bytes)
+
+// om::Entity, named here for its constructor (0x006ED3E0), which takes one argument.
+class Class_006ED3E0
+{
+public:
+    Class_006ED3E0(void* a1);
+    virtual void vfunc_00();
+    char m_pad04[0x24];
+};
+
+// The member 0x006F2A20 sets up.
+class Class_006F2A20
+{
+public:
+    Class_006F2A20();
+    int m_Field00;
+};
+
+namespace audio {
+
+// Two values set together; the one at +0x28 starts as two zeros.
+struct Pair
+{
+    Pair(int a, int b) : m_A(a), m_B(b) {}
+    int m_A;
+    int m_B;
+};
+
+
+
+class Mix : public Class_006ED3E0
+{
+public:
+    Mix(void* a1);
+    virtual void vfunc_00();
+    Pair m_Field28;            // +0x28
+    int m_Field30;             // +0x30
+    int m_Field34;             // +0x34
+    Class_006F2A20 m_Field38;  // +0x38
+};
+
+Mix::Mix(void* a1)
+    : Class_006ED3E0(a1), m_Field28(0, 0), m_Field30(1000), m_Field34(1000)
+{
+}
+
+}
+
 // ============================================================================
 // [VERIFIED] audio::Mix::vfunc_12 (0x006F6060, 6 B)
 // By: RRutherrfordd (Founder) | Flags: /O2 /Ot /Oy /G6 /Gd /GR /EHsc /Zp4
@@ -628452,7 +629783,75 @@ void SeqEventVarVolumeRand::vfunc_02(int a1)
 
 }
 
-// [TODO] 0x006F90F0 audio::SeqActionVarVolumeRand::vfunc_06 (51 B)
+// ============================================================================
+// [VERIFIED] audio::SeqActionVarVolumeRand::vfunc_06 (0x006F90F0, 51 B)
+// By: RRutherrfordd (Founder) | Flags: /O2 /Ot /Oy /G6 /Gd /GR /EHsc /Zp4
+// ============================================================================
+// bin: pc
+// va: 0x006F90F0
+// what: Starts this action on a player: picks a random volume in the range the action's data keeps at +8
+// what: (0x0042B070 on the generator at 0x00831660) and stores it at +0x1C of the player's +4.
+// tool: Claude Fable 5.2
+
+// audio::SeqActionVarVolumeRand::vfunc_06 (PC 0x006F90F0, 51 bytes)
+struct Class_006F90F0_Range
+{
+    float m_Low;
+    float m_High;
+};
+
+class Class_006F90F0_Random
+{
+public:
+    float sub_0042B070(float low, float high);
+};
+
+extern "C" Class_006F90F0_Random* DAT_00831660;
+
+inline float Random(float low, float high)
+{
+    return DAT_00831660->sub_0042B070(low, high);
+}
+
+namespace audio {
+
+struct Class_006F90F0_Voice
+{
+    char m_pad00[0x1C];
+    float m_Value;            // +0x1C
+};
+
+struct Class_006F90F0_Player
+{
+    int m_Field00;
+    Class_006F90F0_Voice* m_Voice;    // +0x04
+};
+
+struct Class_006F90F0_Data
+{
+    char m_pad00[0x8];
+    Class_006F90F0_Range m_Range;     // +0x08
+};
+
+class SeqActionVarVolumeRand
+{
+public:
+    void vfunc_06(Class_006F90F0_Player* player);
+    int m_Field00;
+    Class_006F90F0_Data* m_Data;      // +0x04
+};
+
+void SeqActionVarVolumeRand::vfunc_06(Class_006F90F0_Player* player)
+{
+    Class_006F90F0_Data* data = m_Data;
+    float high = data->m_Range.m_High;
+    float low = data->m_Range.m_Low;
+    Class_006F90F0_Voice* voice = player->m_Voice;
+    voice->m_Value = Random(low, high);
+}
+
+}
+
 // ============================================================================
 // [VERIFIED] audio::SeqEventType<audio::SeqEventVarVolumeRand>::vfunc_01 (0x006F9130, 55 B)
 // By: RRutherrfordd (Founder) | Flags: /O2 /Ot /Oy /G6 /Gd /GR /EHsc /Zp4
@@ -629769,7 +631168,75 @@ void SeqEventVarPitchRand::vfunc_02(int a1)
 
 }
 
-// [TODO] 0x006F9940 audio::SeqActionVarPitchRand::vfunc_06 (51 B)
+// ============================================================================
+// [VERIFIED] audio::SeqActionVarPitchRand::vfunc_06 (0x006F9940, 51 B)
+// By: RRutherrfordd (Founder) | Flags: /O2 /Ot /Oy /G6 /Gd /GR /EHsc /Zp4
+// ============================================================================
+// bin: pc
+// va: 0x006F9940
+// what: Starts this action on a player: picks a random pitch in the range the action's data keeps at +8
+// what: (0x0042B070 on the generator at 0x00831660) and stores it at +0x30 of the player's +4.
+// tool: Claude Fable 5.2
+
+// audio::SeqActionVarPitchRand::vfunc_06 (PC 0x006F9940, 51 bytes)
+struct Class_006F9940_Range
+{
+    float m_Low;
+    float m_High;
+};
+
+class Class_006F9940_Random
+{
+public:
+    float sub_0042B070(float low, float high);
+};
+
+extern "C" Class_006F9940_Random* DAT_00831660;
+
+inline float Random(float low, float high)
+{
+    return DAT_00831660->sub_0042B070(low, high);
+}
+
+namespace audio {
+
+struct Class_006F9940_Voice
+{
+    char m_pad00[0x30];
+    float m_Value;            // +0x30
+};
+
+struct Class_006F9940_Player
+{
+    int m_Field00;
+    Class_006F9940_Voice* m_Voice;    // +0x04
+};
+
+struct Class_006F9940_Data
+{
+    char m_pad00[0x8];
+    Class_006F9940_Range m_Range;     // +0x08
+};
+
+class SeqActionVarPitchRand
+{
+public:
+    void vfunc_06(Class_006F9940_Player* player);
+    int m_Field00;
+    Class_006F9940_Data* m_Data;      // +0x04
+};
+
+void SeqActionVarPitchRand::vfunc_06(Class_006F9940_Player* player)
+{
+    Class_006F9940_Data* data = m_Data;
+    float high = data->m_Range.m_High;
+    float low = data->m_Range.m_Low;
+    Class_006F9940_Voice* voice = player->m_Voice;
+    voice->m_Value = Random(low, high);
+}
+
+}
+
 // ============================================================================
 // [VERIFIED] audio::SeqEventType<audio::SeqEventVarPitchRand>::vfunc_01 (0x006F9980, 55 B)
 // By: RRutherrfordd (Founder) | Flags: /O2 /Ot /Oy /G6 /Gd /GR /EHsc /Zp4
@@ -632965,7 +634432,56 @@ unsigned short Class_006FDA00::sub_006FDA00()
 
 // [TODO] 0x006FDA10 sub_006FDA10 (221 B)
 // [TODO] 0x006FDAF0 sub_006FDAF0 (135 B)
-// [TODO] 0x006FDB80 sub_006FDB80 (40 B)
+// ============================================================================
+// [VERIFIED] sub_006FDB80 (0x006FDB80, 40 B)
+// By: RRutherrfordd (Founder) | Flags: /O2 /Ot /Oy /G7 /Gd /GR /EHsc /Zp4
+// ============================================================================
+// bin: pc
+// va: 0x006FDB80
+// what: Counts the cross-fade's 16-bit counter at +0x34 down; when it reaches zero with the low four bits
+// what: of +0x38 clear and bit 11 of its owner's flags clear, goes on to 0x006FDAF0.
+// tool: Claude Fable 5.2
+
+// audio::SeqActionCrossFade::sub_006FDB80 (PC 0x006FDB80, 40 bytes)
+namespace audio {
+
+struct Class_006FDB80_Flags
+{
+    char m_pad00[0x34];
+    unsigned int m_Low : 11;     // +0x34
+    unsigned int m_Bit11 : 1;
+    bool Bit11() const { return m_Bit11; }
+};
+
+struct Class_006FDB80_Owner
+{
+    char m_pad00[0x30];
+    Class_006FDB80_Flags* m_Field30;   // +0x30
+};
+
+class SeqActionCrossFade
+{
+public:
+    void sub_006FDB80();
+    void sub_006FDAF0();
+    char m_pad00[0x24];
+    Class_006FDB80_Owner* m_Owner;   // +0x24
+    char m_pad28[0xC];
+    short m_Count;                   // +0x34
+    short m_pad36;
+    unsigned char m_Field38;         // +0x38
+};
+
+void SeqActionCrossFade::sub_006FDB80()
+{
+    m_Count--;
+    if (m_Count == 0 && (m_Field38 & 0xF) == 0 && !m_Owner->m_Field30->Bit11()) {
+        sub_006FDAF0();
+    }
+}
+
+}
+
 // [TODO] 0x006FDBB0 sub_006FDBB0 (179 B)
 // [TODO] 0x006FDC70 sub_006FDC70 (336 B)
 // [TODO] 0x006FDDC0 sub_006FDDC0 (249 B)
@@ -636733,7 +638249,48 @@ pddiDevice* pddiDevice::vfunc_03(int a1)
 }
 
 // [TODO] 0x00702F70 sub_00702F70 (107 B)
-// [TODO] 0x00702FE0 pure3d::d3dDevice::vfunc_05 (63 B)
+// ============================================================================
+// [VERIFIED] pure3d::d3dDevice::vfunc_05 (0x00702FE0, 63 B)
+// By: RRutherrfordd (Founder) | Flags: /O2 /Ot /Oy /G7 /Gd /GR /EHsc /Zp4
+// ============================================================================
+// bin: pc
+// va: 0x00702FE0
+// what: Fills in what this drawing library is: version 18.11, build 0, kind 2, and its description text.
+// tool: Claude Fable 5.2
+
+// pure3d::d3dDevice::vfunc_05 (PC 0x00702FE0, 63 bytes)
+#include <string.h>
+
+extern "C" char DAT_007FB4F4[];   // the library's description
+
+namespace pure3d {
+
+struct LibraryInfo
+{
+    int m_Major;              // +0x00
+    int m_Minor;              // +0x04
+    int m_Build;              // +0x08
+    int m_Kind;               // +0x0C
+    char m_Description[1];    // +0x10
+};
+
+class d3dDevice
+{
+public:
+    void vfunc_05(LibraryInfo* info);
+};
+
+void d3dDevice::vfunc_05(LibraryInfo* info)
+{
+    info->m_Kind = 2;
+    info->m_Major = 0x12;
+    info->m_Minor = 0xB;
+    info->m_Build = 0;
+    strcpy(info->m_Description, DAT_007FB4F4);
+}
+
+}
+
 // [TODO] 0x00703020 pure3d::d3dDevice::vfunc_04 (728 B)
 // ============================================================================
 // [VERIFIED] pure3d::d3dDevice::vfunc_06 (0x00703300, 10 B)
@@ -636822,7 +638379,48 @@ int d3dDevice::vfunc_08(int a1)
 
 }
 
-// [TODO] 0x00703360 pure3d::d3dDevice::vfunc_09 (63 B)
+// ============================================================================
+// [VERIFIED] pure3d::d3dDevice::vfunc_09 (0x00703360, 63 B)
+// By: RRutherrfordd (Founder) | Flags: /O2 /Ot /Oy /G6 /Gd /GR /EHsc /Zp4
+// ============================================================================
+// bin: pc
+// va: 0x00703360
+// what: Makes the device's drawing context for a display: a new 0x558-byte context built from the
+// what: display and this device, one reference taken (0x0064AC70), and returned.
+// tool: Claude Fable 5.2
+
+// pure3d::d3dDevice::NewRenderContext (PC 0x00703360, 63 bytes)
+extern "C" void* __cdecl OperatorNew(unsigned int size);
+
+namespace pure3d {
+
+class d3dDevice;
+
+// The context 0x006517B0 sets up.
+class Class_006517B0
+{
+public:
+    Class_006517B0* sub_006517B0(void* display, d3dDevice* device);
+    void sub_0064AC70();     // takes a reference
+    char m_pad00[0x558];
+};
+
+class d3dDevice
+{
+public:
+    Class_006517B0* NewRenderContext(void* display);
+};
+
+Class_006517B0* d3dDevice::NewRenderContext(void* display)
+{
+    Class_006517B0* context = (Class_006517B0*)OperatorNew(sizeof(Class_006517B0));
+    context = context ? context->sub_006517B0(display, this) : 0;
+    context->sub_0064AC70();
+    return context;
+}
+
+}
+
 // [TODO] 0x007033A0 pure3d::d3dDevice::vfunc_10 (183 B)
 // ============================================================================
 // [VERIFIED] pure3d::d3dDevice::vfunc_11 (0x00703460, 109 B)
@@ -638497,8 +640095,107 @@ void d3dPrimBufferStream::vfunc_22(int a1, int a2)
 
 }
 
-// [TODO] 0x007043E0 pure3d::d3dPrimBufferStream::vfunc_21 (59 B)
-// [TODO] 0x00704420 pure3d::d3dPrimBufferStream::vfunc_20 (68 B)
+// ============================================================================
+// [VERIFIED] pure3d::d3dPrimBufferStream::vfunc_21 (0x007043E0, 59 B)
+// By: RRutherrfordd (Founder) | Flags: /O2 /Ot /Oy /G6 /Gd /GR /EHsc /Zp4
+// ============================================================================
+// bin: pc
+// va: 0x007043E0
+// what: Writes one vertex with a position and a texture coordinate into the buffer's stream:
+// what: 0x00703DE0 first, then the two parts, then 0x007037B0 moves on to the next vertex.
+// tool: Claude Fable 5.2
+
+// pure3d::d3dPrimBufferStream::vfunc_21 (PC 0x007043E0, 59 bytes)
+namespace pure3d {
+
+// A point with its own member-by-member assignment.
+struct Vector
+{
+    float x, y, z;
+    Vector& operator=(const Vector& o) { x = o.x; y = o.y; z = o.z; return *this; }
+};
+
+struct Vector2
+{
+    float u, v;
+};
+
+class d3dPrimBufferStream
+{
+public:
+    void vfunc_21(const Vector* position, const Vector2* uv);
+    void vfunc_20(const Vector* position, unsigned int colour, const Vector2* uv);
+    void sub_00703DE0();
+    void sub_007037B0();
+    char m_pad00[0x24];
+    Vector* m_Position;      // +0x24: where the vertex being written keeps each part
+    char m_pad28[0x8];
+    unsigned int* m_Colour;  // +0x30
+    int m_Field34;
+    Vector2* m_UV;           // +0x38
+};
+
+void d3dPrimBufferStream::vfunc_21(const Vector* position, const Vector2* uv)
+{
+    sub_00703DE0();
+    *m_Position = *position;
+    *m_UV = *uv;
+    sub_007037B0();
+}
+
+}
+
+// ============================================================================
+// [VERIFIED] pure3d::d3dPrimBufferStream::vfunc_20 (0x00704420, 68 B)
+// By: RRutherrfordd (Founder) | Flags: /O2 /Ot /Oy /G6 /Gd /GR /EHsc /Zp4
+// ============================================================================
+// bin: pc
+// va: 0x00704420
+// what: Writes one vertex with a position, a colour and a texture coordinate into the buffer's stream:
+// what: 0x00703DE0 first, then the three parts, then 0x007037B0 moves on to the next vertex.
+// tool: Claude Fable 5.2
+
+// pure3d::d3dPrimBufferStream::vfunc_20 (PC 0x00704420, 68 bytes)
+namespace pure3d {
+
+// A point with its own member-by-member assignment.
+struct Vector
+{
+    float x, y, z;
+    Vector& operator=(const Vector& o) { x = o.x; y = o.y; z = o.z; return *this; }
+};
+
+struct Vector2
+{
+    float u, v;
+};
+
+class d3dPrimBufferStream
+{
+public:
+    void vfunc_21(const Vector* position, const Vector2* uv);
+    void vfunc_20(const Vector* position, unsigned int colour, const Vector2* uv);
+    void sub_00703DE0();
+    void sub_007037B0();
+    char m_pad00[0x24];
+    Vector* m_Position;      // +0x24: where the vertex being written keeps each part
+    char m_pad28[0x8];
+    unsigned int* m_Colour;  // +0x30
+    int m_Field34;
+    Vector2* m_UV;           // +0x38
+};
+
+void d3dPrimBufferStream::vfunc_20(const Vector* position, unsigned int colour, const Vector2* uv)
+{
+    sub_00703DE0();
+    *m_Position = *position;
+    *m_Colour = colour;
+    *m_UV = *uv;
+    sub_007037B0();
+}
+
+}
+
 // [TODO] 0x00704470 pure3d::d3dPrimBufferStream::vfunc_19 (81 B)
 // ============================================================================
 // [VERIFIED] sub_007044D0 (0x007044D0, 33 B)
@@ -643950,7 +645647,59 @@ int d3dVertexFadeShader::vfunc_24()
 }
 
 // [TODO] 0x007094D0 sub_007094D0 (1239 B)
-// [TODO] 0x007099B0 sub_007099B0 (63 B)
+// ============================================================================
+// [VERIFIED] sub_007099B0 = pure3d::d3dVertexFadeShader::d3dVertexFadeShader (0x007099B0, 63 B)
+// By: RRutherrfordd (Founder) | Flags: /O2 /Ot /Oy /G6 /Gd /GR /EHsc /Zp4
+// ============================================================================
+// verify: python portal/verify.py reports/to_submit/pc_007099B0.cpp --va 0x007099B0 --bin pc --match '??0d3dVertexFadeShader'
+// bin: pc
+// va: 0x007099B0
+// what: Sets up a vertex-fade shader on top of the plain Direct3D shader: flag +0x48 on, white diffuse,
+// what: black emissive, and +0x80 cleared.
+// tool: Claude Fable 5.2
+
+// pure3d::d3dVertexFadeShader::d3dVertexFadeShader (PC 0x007099B0, 63 bytes)
+namespace pure3d {
+
+// A colour packed as 0xAARRGGBB.
+struct pddiColour
+{
+    pddiColour(int r, int g, int b, int a = 255) : m_Value((a << 24) | (r << 16) | (g << 8) | b) {}
+    unsigned int m_Value;
+};
+
+// pure3d::d3dShader, named here for its constructor (0x006524F0), which takes the context.
+class Class_006524F0
+{
+public:
+    Class_006524F0(void* context);
+    virtual void vfunc_00();
+    void sub_00652720(pddiColour colour);    // pure3d::d3dShader::SetDiffuse
+    void sub_00652740(pddiColour colour);    // pure3d::d3dShader::SetEmissive
+    char m_pad04[0x44];
+    bool m_Field48;          // +0x48
+    char m_pad49[0x37];
+};
+
+class d3dVertexFadeShader : public Class_006524F0
+{
+public:
+    d3dVertexFadeShader(void* context);
+    virtual void vfunc_00();
+    int m_Field80;           // +0x80
+};
+
+d3dVertexFadeShader::d3dVertexFadeShader(void* context)
+    : Class_006524F0(context)
+{
+    m_Field48 = true;
+    sub_00652720(pddiColour(255, 255, 255));
+    sub_00652740(pddiColour(0, 0, 0));
+    m_Field80 = 0;
+}
+
+}
+
 // ============================================================================
 // [VERIFIED] pure3d::d3dVertexFadeShader::vfunc_16 (0x007099F0, 6 B)
 // By: RRutherrfordd (Founder) | Flags: /O2 /Ot /Oy /G6 /Gd /GR /EHsc /Zp4

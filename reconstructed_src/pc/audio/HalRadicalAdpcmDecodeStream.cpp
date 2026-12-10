@@ -1,8 +1,8 @@
 // ============================================================================
-// SCARFACE: THE WORLD IS YOURS — Retail PC Scarface.exe v1.00.2, audio/HalRadicalAdpcmDecodeStream.cpp (6 verified)
+// SCARFACE: THE WORLD IS YOURS — Retail PC Scarface.exe v1.00.2, audio/HalRadicalAdpcmDecodeStream.cpp (7 verified)
 // GENERATED from reports/verified_registry.json by portal/tools/registry_outputs.py. Do not edit.
-// PROGRESS: 6 of 10 functions matched (60.00%). NOT COMPLETE YET.
-// The 4 still to do are listed in their place in Original_Binary_Order_PC_1002.cpp as "// [TODO] address name (size)"
+// PROGRESS: 7 of 10 functions matched (70.00%). NOT COMPLETE YET.
+// The 3 still to do are listed in their place in Original_Binary_Order_PC_1002.cpp as "// [TODO] address name (size)"
 // lines, so you can see what is missing and where; matched ones are the C++ itself.
 // Every [VERIFIED] block compiled byte-for-byte with Microsoft (R) 32-bit C/C++ Optimizing Compiler Version 13.10.3052 for 80x86.
 // Blocks marked 'excerpt' are cut from the named source file and are built from that file;
@@ -34,6 +34,53 @@ public:
 void* HalRadicalAdpcmDecodeStream::vfunc_02()
 {
     return &m_Field08;
+}
+
+}
+
+// ============================================================================
+// [VERIFIED] audio::HalRadicalAdpcmDecodeStream::vfunc_08 (0x006F5470, 65 B)
+// By: RRutherrfordd (Founder) | Flags: /O2 /Ot /Oy /G6 /Gd /GR /EHsc /Zp4
+// ============================================================================
+// bin: pc
+// va: 0x006F5470
+// what: Starts the next read of an ADPCM stream: nothing (false) in state 3; otherwise asks 0x006F1440 for a
+// what: read into the buffer at +8, sized by 0x006F1490 from the source's answer and +0x18, hands the
+// what: caller its result, moves to state 2 and returns true.
+// tool: Claude Fable 5.2
+
+// audio::HalRadicalAdpcmDecodeStream::vfunc_08 (PC 0x006F5470, 65 bytes)
+extern "C" int __cdecl sub_006F1490(int a1, int a2);
+extern "C" int __cdecl sub_006F1440(void* buffer, int a2);
+
+namespace audio {
+
+struct Class_006F5470_Source
+{
+    virtual void vfunc_00();
+    virtual void vfunc_01();
+    virtual int vfunc_02();
+};
+
+class HalRadicalAdpcmDecodeStream
+{
+public:
+    bool vfunc_08(int* result);
+    int m_Field00;
+    Class_006F5470_Source* m_Source;   // +0x04
+    char m_Buffer[0x10];               // +0x08
+    int m_Field18;                     // +0x18
+    int m_State;                       // +0x1C
+};
+
+bool HalRadicalAdpcmDecodeStream::vfunc_08(int* result)
+{
+    if (m_State == 3) {
+        return false;
+    }
+    *result = sub_006F1440(m_Buffer, sub_006F1490(m_Source->vfunc_02(), m_Field18));
+    m_State = 2;
+    return true;
 }
 
 }

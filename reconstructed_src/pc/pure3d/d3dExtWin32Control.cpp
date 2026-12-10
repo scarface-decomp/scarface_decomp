@@ -1,8 +1,8 @@
 // ============================================================================
-// SCARFACE: THE WORLD IS YOURS — Retail PC Scarface.exe v1.00.2, pure3d/d3dExtWin32Control.cpp (35 verified)
+// SCARFACE: THE WORLD IS YOURS — Retail PC Scarface.exe v1.00.2, pure3d/d3dExtWin32Control.cpp (36 verified)
 // GENERATED from reports/verified_registry.json by portal/tools/registry_outputs.py. Do not edit.
-// PROGRESS: 35 of 43 functions matched (81.40%). NOT COMPLETE YET.
-// The 8 still to do are listed in their place in Original_Binary_Order_PC_1002.cpp as "// [TODO] address name (size)"
+// PROGRESS: 36 of 43 functions matched (83.72%). NOT COMPLETE YET.
+// The 7 still to do are listed in their place in Original_Binary_Order_PC_1002.cpp as "// [TODO] address name (size)"
 // lines, so you can see what is missing and where; matched ones are the C++ itself.
 // Every [VERIFIED] block compiled byte-for-byte with Microsoft (R) 32-bit C/C++ Optimizing Compiler Version 13.10.3052 for 80x86.
 // Blocks marked 'excerpt' are cut from the named source file and are built from that file;
@@ -960,6 +960,117 @@ void d3dExtWin32Control::vfunc_28(int a1)
 {
     DAT_007EC4B8 = true;
     DAT_00830A29 = false;
+}
+
+}
+
+// ============================================================================
+// [VERIFIED] pure3d::d3dExtWin32Control::vfunc_32 (0x0065E890, 66 B)
+// By: RRutherrfordd (Founder) | Flags: /O2 /Ot /Oy /G7 /Gd /GR /EHsc /Zp4
+// ============================================================================
+// bin: pc
+// va: 0x0065E890
+// what: Sets 0x007EC4B8 and clears 0x00830A29; with a zero argument also clears 0x00830A31, otherwise calls
+// what: the object at +0x10 through +0x118 with 1. Then calls it through +0x100 with four 1s.
+// tool: Claude Fable 5.2
+
+// pure3d::d3dExtWin32Control::vfunc_32 (PC 0x0065E890, 66 bytes)
+extern "C" bool DAT_007EC4B8;
+extern "C" bool DAT_00830A29;
+extern "C" bool DAT_00830A31;
+
+namespace pure3d {
+
+struct Class_0065E890_Context
+{
+    virtual void pad_00();
+    virtual void pad_01();
+    virtual void pad_02();
+    virtual void pad_03();
+    virtual void pad_04();
+    virtual void pad_05();
+    virtual void pad_06();
+    virtual void pad_07();
+    virtual void pad_08();
+    virtual void pad_09();
+    virtual void pad_10();
+    virtual void pad_11();
+    virtual void pad_12();
+    virtual void pad_13();
+    virtual void pad_14();
+    virtual void pad_15();
+    virtual void pad_16();
+    virtual void pad_17();
+    virtual void pad_18();
+    virtual void pad_19();
+    virtual void pad_20();
+    virtual void pad_21();
+    virtual void pad_22();
+    virtual void pad_23();
+    virtual void pad_24();
+    virtual void pad_25();
+    virtual void pad_26();
+    virtual void pad_27();
+    virtual void pad_28();
+    virtual void pad_29();
+    virtual void pad_30();
+    virtual void pad_31();
+    virtual void pad_32();
+    virtual void pad_33();
+    virtual void pad_34();
+    virtual void pad_35();
+    virtual void pad_36();
+    virtual void pad_37();
+    virtual void pad_38();
+    virtual void pad_39();
+    virtual void pad_40();
+    virtual void pad_41();
+    virtual void pad_42();
+    virtual void pad_43();
+    virtual void pad_44();
+    virtual void pad_45();
+    virtual void pad_46();
+    virtual void pad_47();
+    virtual void pad_48();
+    virtual void pad_49();
+    virtual void pad_50();
+    virtual void pad_51();
+    virtual void pad_52();
+    virtual void pad_53();
+    virtual void pad_54();
+    virtual void pad_55();
+    virtual void pad_56();
+    virtual void pad_57();
+    virtual void pad_58();
+    virtual void pad_59();
+    virtual void pad_60();
+    virtual void pad_61();
+    virtual void pad_62();
+    virtual void pad_63();
+    virtual void vfunc_64(int a1, int a2, int a3, int a4);   // +0x100
+    virtual void pad_65(); virtual void pad_66(); virtual void pad_67(); virtual void pad_68(); virtual void pad_69();
+    virtual void vfunc_70(int a1);                           // +0x118
+};
+
+class d3dExtWin32Control
+{
+public:
+    void vfunc_32(int a1);
+    char m_pad00[0x10];
+    Class_0065E890_Context* m_Context;   // +0x10
+};
+
+void d3dExtWin32Control::vfunc_32(int a1)
+{
+    DAT_007EC4B8 = true;
+    DAT_00830A29 = false;
+    if (a1 == 0) {
+        DAT_00830A31 = false;
+        m_Context->vfunc_64(1, 1, 1, 1);
+        return;
+    }
+    m_Context->vfunc_70(1);
+    m_Context->vfunc_64(1, 1, 1, 1);
 }
 
 }

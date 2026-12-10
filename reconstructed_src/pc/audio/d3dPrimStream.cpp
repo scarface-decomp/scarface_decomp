@@ -1,8 +1,8 @@
 // ============================================================================
-// SCARFACE: THE WORLD IS YOURS — Retail PC Scarface.exe v1.00.2, audio/d3dPrimStream.cpp (8 verified)
+// SCARFACE: THE WORLD IS YOURS — Retail PC Scarface.exe v1.00.2, audio/d3dPrimStream.cpp (10 verified)
 // GENERATED from reports/verified_registry.json by portal/tools/registry_outputs.py. Do not edit.
-// PROGRESS: 8 of 12 functions matched (66.67%). NOT COMPLETE YET.
-// The 4 still to do are listed in their place in Original_Binary_Order_PC_1002.cpp as "// [TODO] address name (size)"
+// PROGRESS: 10 of 12 functions matched (83.33%). NOT COMPLETE YET.
+// The 2 still to do are listed in their place in Original_Binary_Order_PC_1002.cpp as "// [TODO] address name (size)"
 // lines, so you can see what is missing and where; matched ones are the C++ itself.
 // Every [VERIFIED] block compiled byte-for-byte with Microsoft (R) 32-bit C/C++ Optimizing Compiler Version 13.10.3052 for 80x86.
 // Blocks marked 'excerpt' are cut from the named source file and are built from that file;
@@ -283,6 +283,97 @@ void Class_00657B10::sub_00657B10(int a1, int a2)
     *(int*)(t2 + 4) = *(int*)(a2 + 4);
     *(int*)(t2 + 8) = *(int*)(a2 + 8);
     ((d3dBasePrimStream*)this)->NextVertex();
+}
+
+}
+
+// ============================================================================
+// [VERIFIED] pure3d::d3dPrimStream::vfunc_12 (0x00657B50, 50 B)
+// By: RRutherrfordd (Founder) | Flags: /O2 /Ot /Oy /G6 /Gd /GR /EHsc /Zp4
+// ============================================================================
+// bin: pc
+// va: 0x00657B50
+// what: Writes one vertex with a position and a texture coordinate into the stream, and moves on.
+// tool: Claude Fable 5.2
+
+// pure3d::d3dPrimStream::vfunc_12 (PC 0x00657B50, 50 bytes)
+namespace pure3d {
+
+struct Vector
+{
+    float x, y, z;
+    Vector& operator=(const Vector& o) { x = o.x; y = o.y; z = o.z; return *this; }
+};
+
+struct Vector2
+{
+    float u, v;
+};
+
+class d3dPrimStream
+{
+public:
+    void vfunc_12(const Vector* position, const Vector2* uv);
+    void vfunc_11(const Vector* position, unsigned int colour, const Vector2* uv);
+    void sub_00657A00();     // d3dBasePrimStream::NextVertex
+    char m_pad00[0x8];
+    Vector* m_Position;      // +0x08: where the vertex being written keeps each part
+    int m_Field0C;
+    unsigned int* m_Colour;  // +0x10
+    Vector2* m_UV;           // +0x14
+};
+
+void d3dPrimStream::vfunc_12(const Vector* position, const Vector2* uv)
+{
+    *m_Position = *position;
+    *m_UV = *uv;
+    sub_00657A00();
+}
+
+}
+
+// ============================================================================
+// [VERIFIED] pure3d::d3dPrimStream::vfunc_11 (0x00657B90, 59 B)
+// By: RRutherrfordd (Founder) | Flags: /O2 /Ot /Oy /G6 /Gd /GR /EHsc /Zp4
+// ============================================================================
+// bin: pc
+// va: 0x00657B90
+// what: Writes one vertex with a position, a colour and a texture coordinate into the stream, and moves on.
+// tool: Claude Fable 5.2
+
+// pure3d::d3dPrimStream::vfunc_11 (PC 0x00657B90, 59 bytes)
+namespace pure3d {
+
+struct Vector
+{
+    float x, y, z;
+    Vector& operator=(const Vector& o) { x = o.x; y = o.y; z = o.z; return *this; }
+};
+
+struct Vector2
+{
+    float u, v;
+};
+
+class d3dPrimStream
+{
+public:
+    void vfunc_12(const Vector* position, const Vector2* uv);
+    void vfunc_11(const Vector* position, unsigned int colour, const Vector2* uv);
+    void sub_00657A00();     // d3dBasePrimStream::NextVertex
+    char m_pad00[0x8];
+    Vector* m_Position;      // +0x08: where the vertex being written keeps each part
+    int m_Field0C;
+    unsigned int* m_Colour;  // +0x10
+    Vector2* m_UV;           // +0x14
+};
+
+void d3dPrimStream::vfunc_11(const Vector* position, unsigned int colour, const Vector2* uv)
+{
+    *m_Position = *position;
+    *m_Colour = colour;
+    *m_UV = *uv;
+    sub_00657A00();
 }
 
 }

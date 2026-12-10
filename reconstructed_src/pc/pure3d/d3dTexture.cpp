@@ -1,8 +1,8 @@
 // ============================================================================
-// SCARFACE: THE WORLD IS YOURS — Retail PC Scarface.exe v1.00.2, pure3d/d3dTexture.cpp (10 verified)
+// SCARFACE: THE WORLD IS YOURS — Retail PC Scarface.exe v1.00.2, pure3d/d3dTexture.cpp (11 verified)
 // GENERATED from reports/verified_registry.json by portal/tools/registry_outputs.py. Do not edit.
-// PROGRESS: 10 of 12 functions matched (83.33%). NOT COMPLETE YET.
-// The 2 still to do are listed in their place in Original_Binary_Order_PC_1002.cpp as "// [TODO] address name (size)"
+// PROGRESS: 11 of 12 functions matched (91.67%). NOT COMPLETE YET.
+// The 1 still to do are listed in their place in Original_Binary_Order_PC_1002.cpp as "// [TODO] address name (size)"
 // lines, so you can see what is missing and where; matched ones are the C++ itself.
 // Every [VERIFIED] block compiled byte-for-byte with Microsoft (R) 32-bit C/C++ Optimizing Compiler Version 13.10.3052 for 80x86.
 // Blocks marked 'excerpt' are cut from the named source file and are built from that file;
@@ -294,6 +294,79 @@ void Class_006561A0::sub_006561A0(int arg0) {
             ((Unk_006561A0 *)m_Field18)->vfunc_20(m_Field18, arg0);
         }
     }
+}
+
+// ============================================================================
+// [VERIFIED] pure3d::d3dTexture::vfunc_21 (0x006561E0, 51 B)
+// By: RRutherrfordd (Founder) | Flags: /O2 /Ot /Oy /G6 /Gd /GR /EHsc /Zp4
+// ============================================================================
+// bin: pc
+// va: 0x006561E0
+// what: Puts this texture on one of the device's texture stages: whichever of its three Direct3D
+// what: textures it has (the one at +0x14 first, then +0x18, then +0x10); nothing when it has none.
+// tool: Claude Fable 5.2
+
+// pure3d::d3dTexture::SetTexture (PC 0x006561E0, 51 bytes)
+// The part of IDirect3DDevice9 this uses: SetTexture is its 66th function.
+struct IDirect3DDevice9
+{
+    virtual void pad_00(); virtual void pad_01(); virtual void pad_02(); virtual void pad_03();
+    virtual void pad_04(); virtual void pad_05(); virtual void pad_06(); virtual void pad_07();
+    virtual void pad_08(); virtual void pad_09(); virtual void pad_10(); virtual void pad_11();
+    virtual void pad_12(); virtual void pad_13(); virtual void pad_14(); virtual void pad_15();
+    virtual void pad_16(); virtual void pad_17(); virtual void pad_18(); virtual void pad_19();
+    virtual void pad_20(); virtual void pad_21(); virtual void pad_22(); virtual void pad_23();
+    virtual void pad_24(); virtual void pad_25(); virtual void pad_26(); virtual void pad_27();
+    virtual void pad_28(); virtual void pad_29(); virtual void pad_30(); virtual void pad_31();
+    virtual void pad_32(); virtual void pad_33(); virtual void pad_34(); virtual void pad_35();
+    virtual void pad_36(); virtual void pad_37(); virtual void pad_38(); virtual void pad_39();
+    virtual void pad_40(); virtual void pad_41(); virtual void pad_42(); virtual void pad_43();
+    virtual void pad_44(); virtual void pad_45(); virtual void pad_46(); virtual void pad_47();
+    virtual void pad_48(); virtual void pad_49(); virtual void pad_50(); virtual void pad_51();
+    virtual void pad_52(); virtual void pad_53(); virtual void pad_54(); virtual void pad_55();
+    virtual void pad_56(); virtual void pad_57(); virtual void pad_58(); virtual void pad_59();
+    virtual void pad_60(); virtual void pad_61(); virtual void pad_62(); virtual void pad_63();
+    virtual void pad_64();
+    virtual long __stdcall SetTexture(unsigned int stage, void* texture);   // +0x104
+};
+
+namespace pure3d {
+
+struct Class_006561E0_Display
+{
+    char m_pad00[0x10];
+    IDirect3DDevice9* m_Device;   // +0x10
+};
+
+struct Class_006561E0_Context
+{
+    IDirect3DDevice9* Device() { return m_Display->m_Device; }
+    char m_pad00[0x21C];
+    Class_006561E0_Display* m_Display;   // +0x21C
+};
+
+class d3dTexture
+{
+public:
+    void SetTexture(unsigned int stage);
+    char m_pad00[0xC];
+    Class_006561E0_Context* m_Context;   // +0x0C
+    void* m_Texture;       // +0x10
+    void* m_Field14;       // +0x14
+    void* m_Field18;       // +0x18
+};
+
+void d3dTexture::SetTexture(unsigned int stage)
+{
+    if (m_Field14) {
+        m_Context->Device()->SetTexture(stage, m_Field14);
+    } else if (m_Field18) {
+        m_Context->Device()->SetTexture(stage, m_Field18);
+    } else if (m_Texture) {
+        m_Context->Device()->SetTexture(stage, m_Texture);
+    }
+}
+
 }
 
 // ============================================================================

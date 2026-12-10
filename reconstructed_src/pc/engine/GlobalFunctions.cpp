@@ -1,8 +1,8 @@
 // ============================================================================
-// SCARFACE: THE WORLD IS YOURS — Retail PC Scarface.exe v1.00.2, engine/GlobalFunctions.cpp (11583 verified)
+// SCARFACE: THE WORLD IS YOURS — Retail PC Scarface.exe v1.00.2, engine/GlobalFunctions.cpp (11597 verified)
 // GENERATED from reports/verified_registry.json by portal/tools/registry_outputs.py. Do not edit.
-// PROGRESS: 11,583 of 16,930 functions matched (68.42%). NOT COMPLETE YET.
-// The 5,347 still to do are listed in their place in Original_Binary_Order_PC_1002.cpp as "// [TODO] address name (size)"
+// PROGRESS: 11,597 of 16,930 functions matched (68.50%). NOT COMPLETE YET.
+// The 5,333 still to do are listed in their place in Original_Binary_Order_PC_1002.cpp as "// [TODO] address name (size)"
 // lines, so you can see what is missing and where; matched ones are the C++ itself.
 // Every [VERIFIED] block compiled byte-for-byte with Microsoft (R) 32-bit C/C++ Optimizing Compiler Version 13.10.3052 for 80x86.
 // Blocks marked 'excerpt' are cut from the named source file and are built from that file;
@@ -323732,6 +323732,46 @@ Class_00673BC0* Class_00673BC0::sub_00673BC0(int a1)
 }
 
 // ============================================================================
+// [VERIFIED] sub_00673C30 (0x00673C30, 68 B)
+// By: RRutherrfordd (Founder) | Flags: /O2 /Ot /Oy /G7 /Gd /GR /EHsc /Zp4
+// ============================================================================
+// verify: python portal/verify.py reports/to_submit/pc_00673C30.cpp --va 0x00673C30 --bin pc --match '??0FeHardCodedString'
+// bin: pc
+// va: 0x00673C30
+// what: Sets up a front-end string from plain text: makes room for it as 16-bit characters and converts it.
+// tool: Claude Fable 5.2
+
+// pure3d::frontend::FeHardCodedString::FeHardCodedString (PC 0x00673C30, 68 bytes)
+#include <string.h>
+
+extern "C" void* __cdecl OperatorNew(unsigned int size);
+
+namespace p3d {
+int AsciiToUnicode(const char* from, unsigned short* to, int count);
+}
+
+namespace pure3d {
+namespace frontend {
+
+class FeHardCodedString
+{
+public:
+    FeHardCodedString(const char* text);
+    virtual void vfunc_00();
+    unsigned short* m_Text;      // +0x04
+};
+
+FeHardCodedString::FeHardCodedString(const char* text)
+{
+    int length = strlen(text);
+    m_Text = (unsigned short*)OperatorNew(length * 2 + 2);
+    p3d::AsciiToUnicode(text, m_Text, length + 1);
+}
+
+}
+}
+
+// ============================================================================
 // [VERIFIED] sub_00673CE0 (0x00673CE0, 74 B)
 // By: RRutherrfordd (Founder) | Flags: /O2 /Ot /Oy /G6 /Gd /GR /EHsc /Zp4
 // ============================================================================
@@ -328373,6 +328413,49 @@ void Class_0067E820::sub_0067E820(bool a1)
 }
 
 // ============================================================================
+// [VERIFIED] sub_0067E8B0 (0x0067E8B0, 45 B)
+// By: RRutherrfordd (Founder) | Flags: /O2 /Ot /Oy /G7 /Gd /GR /EHsc /Zp4
+// ============================================================================
+// bin: pc
+// va: 0x0067E8B0
+// what: Turns alpha testing on or off for the shader being loaded: sets its 'ATST' value and keeps the
+// what: choice in bit 3 of the flags at +0x16.
+// tool: Claude Fable 5.2
+
+// pure3d::ShaderLoader::sub_0067E8B0 (PC 0x0067E8B0, 45 bytes)
+namespace pure3d {
+
+struct Class_0067E8B0_Shader
+{
+    virtual void vfunc_00();
+    virtual void vfunc_01();
+    virtual void vfunc_02();
+    virtual void vfunc_03();
+    virtual void vfunc_04();
+    virtual void vfunc_05();
+    virtual void vfunc_06(unsigned int key, int value);
+};
+
+class ShaderLoader
+{
+public:
+    void sub_0067E8B0(bool on);
+    char m_pad00[0xC];
+    Class_0067E8B0_Shader* m_Shader;   // +0x0C
+    char m_pad10[0x6];
+    unsigned char m_Bit0 : 3;          // +0x16
+    unsigned char m_AlphaTest : 1;
+};
+
+void ShaderLoader::sub_0067E8B0(bool on)
+{
+    m_Shader->vfunc_06(0x54535441, on);
+    m_AlphaTest = on;
+}
+
+}
+
+// ============================================================================
 // [VERIFIED] sub_0067E8E0 (0x0067E8E0, 59 B)
 // By: RRutherrfordd (Founder) | Flags: /O2 /Ot /Oy /G6 /Gd /GR /EHsc /Zp4
 // ============================================================================
@@ -331267,6 +331350,100 @@ sub_006891C0_Obj::sub_006891C0_Obj(int a1)
     e[1] = zero;
     a1 = 0;
     ((S_006891C0*)((char*)this + 0x14))->sub_00468D60(orig, &a1);
+}
+
+// ============================================================================
+// [VERIFIED] sub_006892A0 (0x006892A0, 40 B)
+// By: RRutherrfordd (Founder) | Flags: /O2 /Ot /Oy /G6 /Gd /GR /EHsc /Zp4
+// ============================================================================
+// verify: python portal/verify.py reports/to_submit/pc_006892A0.cpp --va 0x006892A0 --bin pc --match '??0DirectionalLight'
+// bin: pc
+// va: 0x006892A0
+// what: Sets up a directional light on top of the plain light: direction (0, 0, 1), and kind 2 at +0x50.
+// tool: Claude Fable 5.2
+
+// pure3d::DirectionalLight::DirectionalLight (PC 0x006892A0, 40 bytes)
+namespace pure3d {
+
+// A direction.
+struct Vector
+{
+    Vector(float a, float b, float c) : x(a), y(b), z(c) {}
+    Vector(const Vector& o) : x(o.x), y(o.y), z(o.z) {}
+    float x, y, z;
+};
+
+// The light this one builds on, named here for its constructor (0x00688CE0).
+class Class_00688CE0
+{
+public:
+    Class_00688CE0();
+    virtual void vfunc_00();
+    char m_pad04[0x4C];
+    int m_Kind;              // +0x50
+};
+
+class DirectionalLight : public Class_00688CE0
+{
+public:
+    DirectionalLight();
+    virtual void vfunc_00();
+    Vector m_Direction;      // +0x54
+};
+
+DirectionalLight::DirectionalLight()
+    : m_Direction(0.0f, 0.0f, 1.0f)
+{
+    m_Kind = 2;
+}
+
+}
+
+// ============================================================================
+// [VERIFIED] sub_006892D0 (0x006892D0, 56 B)
+// By: RRutherrfordd (Founder) | Flags: /O2 /Ot /Oy /G6 /Gd /GR /EHsc /Zp4
+// ============================================================================
+// verify: python portal/verify.py reports/to_submit/pc_006892D0.cpp --va 0x006892D0 --bin pc --match '??0DirectionalLight'
+// bin: pc
+// va: 0x006892D0
+// what: Copies a directional light: the plain light's part (0x00688D70), the direction, and kind 2 at +0x50.
+// tool: Claude Fable 5.2
+
+// pure3d::DirectionalLight's copy constructor (PC 0x006892D0, 56 bytes)
+namespace pure3d {
+
+// A direction.
+struct Vector
+{
+    float x, y, z;
+};
+
+// The light this one builds on, named here for its copy constructor (0x00688D70).
+class Class_00688D70
+{
+public:
+    Class_00688D70(const Class_00688D70& other);
+    virtual void vfunc_00();
+    char m_pad04[0x4C];
+    int m_Kind;              // +0x50
+};
+
+class DirectionalLight : public Class_00688D70
+{
+public:
+    DirectionalLight(const DirectionalLight& other);
+    virtual void vfunc_00();
+    Vector m_Direction;      // +0x54
+    const Vector* GetDirection() const { return &m_Direction; }
+};
+
+DirectionalLight::DirectionalLight(const DirectionalLight& other)
+    : Class_00688D70(other)
+{
+    m_Direction = *other.GetDirection();
+    m_Kind = 2;
+}
+
 }
 
 // ============================================================================
@@ -335995,6 +336172,68 @@ TextureLoader::TextureLoader()
 }
 
 // ============================================================================
+// [VERIFIED] sub_0069CDF0 = pure3d::DrawableHierarchy::DrawableHierarchy (0x0069CDF0, 57 B)
+// By: RRutherrfordd (Founder) | Flags: /O2 /Ot /Oy /G6 /Gd /GR /EHsc /Zp4
+// ============================================================================
+// verify: python portal/verify.py reports/to_submit/pc_0069CDF0.cpp --va 0x0069CDF0 --bin pc --match '??0DrawableHierarchy'
+// bin: pc
+// va: 0x0069CDF0
+// what: Sets up an empty drawable hierarchy: the eleven values from +0x0C to +0x34 zero, and the low four
+// what: bits of the flags at +0x38 clear.
+// tool: Claude Fable 5.2
+
+// pure3d::DrawableHierarchy::DrawableHierarchy (PC 0x0069CDF0, 57 bytes)
+namespace pure3d {
+
+// The engine's named, counted object; only its constructor is used here.
+class Entity
+{
+public:
+    Entity();
+    virtual void vfunc_00();
+    int m_References;        // +0x04
+    unsigned int m_Name;     // +0x08
+};
+
+// Three values cleared together (a growing array, by its shape).
+struct Class_0069CDF0_Array
+{
+    void Clear() { m_A = 0; m_B = 0; m_C = 0; }
+    int m_A;
+    int m_B;
+    int m_C;
+};
+
+class DrawableHierarchy : public Entity
+{
+public:
+    DrawableHierarchy();
+    virtual void vfunc_00();
+    int m_Field0C;
+    Class_0069CDF0_Array m_Field10;
+    Class_0069CDF0_Array m_Field1C;
+    int m_Field28;
+    int m_Field2C;
+    int m_Field30;
+    int m_Field34;
+    unsigned char m_Flags : 4;     // +0x38
+};
+
+DrawableHierarchy::DrawableHierarchy()
+{
+    m_Flags = 0;
+    m_Field0C = 0;
+    m_Field10.Clear();
+    m_Field1C.Clear();
+    m_Field28 = 0;
+    m_Field2C = 0;
+    m_Field30 = 0;
+    m_Field34 = 0;
+}
+
+}
+
+// ============================================================================
 // [VERIFIED] sub_0069CE30 (0x0069CE30, 9 B)
 // By: RRutherrfordd (Founder) | Flags: /O2 /Ot /Oy /G6 /Gd /GR /EHsc /Zp4
 // What it does: Reads flag bit 2 of the byte at +0x38.
@@ -339682,6 +339921,64 @@ Class_006A2C90* Class_006A2C90::sub_006A2C90()
 }
 
 // ============================================================================
+// [VERIFIED] sub_006A3000 = pure3d::frontend::Child::Child (0x006A3000, 53 B)
+// By: RRutherrfordd (Founder) | Flags: /O2 /Ot /Oy /G6 /Gd /GR /EHsc /Zp4
+// ============================================================================
+// verify: python portal/verify.py reports/to_submit/pc_006A3000.cpp --va 0x006A3000 --bin pc --match '??0Child'
+// bin: pc
+// va: 0x006A3000
+// what: Sets up a front-end child: no parent at +0x0C, the two bytes at +0x10 and +0x11 at 0xFF, +0x12 off,
+// what: +0x13 on, and its name (+8) set from the argument by 0x006683C0.
+// tool: Claude Fable 5.2
+
+// pure3d::frontend::Child::Child (PC 0x006A3000, 53 bytes)
+namespace pure3d {
+
+// The engine's named, counted object; only its constructor is used here.
+class Entity
+{
+public:
+    Entity();
+    virtual void vfunc_00();
+    int m_References;        // +0x04
+};
+
+// The name at +8 of an entity; 0x006683C0 sets it.
+class Class_006A3000_Name
+{
+public:
+    void sub_006683C0(void* name);
+    unsigned int m_Key;
+};
+
+namespace frontend {
+
+class Child : public Entity
+{
+public:
+    Child(void* name);
+    virtual void vfunc_00();
+    Class_006A3000_Name m_Name;   // +0x08
+    int m_Field0C;                // +0x0C
+    signed char m_Field10;        // +0x10
+    unsigned char m_Field11;      // +0x11
+    bool m_Field12;               // +0x12
+    bool m_Field13;               // +0x13
+};
+
+Child::Child(void* name)
+    : m_Field0C(0), m_Field12(false)
+{
+    m_Field10 = -1;
+    m_Field11 = 0xFF;
+    m_Field13 = true;
+    m_Name.sub_006683C0(name);
+}
+
+}
+}
+
+// ============================================================================
 // [VERIFIED] sub_006A3040 = pure3d::frontend::Drawable::~Drawable (0x006A3040, 11 B)
 // By: RRutherrfordd (Founder) | Flags: /O2 /Ot /Oy /G6 /Gd /GR /EHsc /Zp4
 // ============================================================================
@@ -339911,6 +340208,54 @@ void Class_006A3460::sub_006A3460(int a1)
     }
 L_24:
     ((Object*)a1)->vfunc_00();
+}
+
+// ============================================================================
+// [VERIFIED] sub_006A3490 = pure3d::frontend::Parent::Parent (0x006A3490, 36 B)
+// By: RRutherrfordd (Founder) | Flags: /O2 /Ot /Oy /G6 /Gd /GR /EHsc /Zp4
+// ============================================================================
+// verify: python portal/verify.py reports/to_submit/pc_006A3490.cpp --va 0x006A3490 --bin pc --match '??0Parent'
+// bin: pc
+// va: 0x006A3490
+// what: Sets up a front-end parent on top of a child: its three values at +0x14 start at zero.
+// tool: Claude Fable 5.2
+
+// pure3d::frontend::Parent::Parent (PC 0x006A3490, 36 bytes)
+namespace pure3d {
+namespace frontend {
+
+// pure3d::frontend::Child, named here for its constructor (0x006A3000), which takes one argument.
+class Class_006A3000
+{
+public:
+    Class_006A3000(void* a1);
+    virtual void vfunc_00();
+    char m_pad04[0x10];
+};
+
+// Three values that start at zero (a growing array, by its shape).
+struct Class_006A3490_Array
+{
+    Class_006A3490_Array() : m_Field00(0), m_Field04(0), m_Field08(0) {}
+    int m_Field00;
+    int m_Field04;
+    int m_Field08;
+};
+
+class Parent : public Class_006A3000
+{
+public:
+    Parent(void* a1);
+    virtual void vfunc_00();
+    Class_006A3490_Array m_Children;   // +0x14
+};
+
+Parent::Parent(void* a1)
+    : Class_006A3000(a1)
+{
+}
+
+}
 }
 
 // ============================================================================
@@ -340563,6 +340908,61 @@ Class_006A4C00* Class_006A4C00::sub_006A4C00(int a1)
     }
     m_Field38 = r_edi;
     return this;
+}
+
+// ============================================================================
+// [VERIFIED] sub_006A4CD0 = pure3d::PrimGroupSkinnedOptimized::PrimGroupSkinnedOptimized (0x006A4CD0, 58 B)
+// By: RRutherrfordd (Founder) | Flags: /O2 /Ot /Oy /G6 /Gd /GR /EHsc /Zp4
+// ============================================================================
+// verify: python portal/verify.py reports/to_submit/pc_006A4CD0.cpp --va 0x006A4CD0 --bin pc --match '??0PrimGroupSkinnedOptimized'
+// bin: pc
+// va: 0x006A4CD0
+// what: Sets up an optimized skinned primitive group on top of a drawable primitive: keeps its two
+// what: arguments at +0x40 and +0x44, -1 at +0x48, and zeroes the rest.
+// tool: Claude Fable 5.2
+
+// pure3d::PrimGroupSkinnedOptimized::PrimGroupSkinnedOptimized (PC 0x006A4CD0, 58 bytes)
+namespace pure3d {
+
+class DrawablePrimitive
+{
+public:
+    DrawablePrimitive();
+    virtual void vfunc_00();
+    char m_pad04[0x34];
+};
+
+// The class in between, whose constructor is written out inside the one below.
+class Class_006A4CD0_Skinned : public DrawablePrimitive
+{
+public:
+    Class_006A4CD0_Skinned(int a1, int a2)
+        : m_Field38(0), m_Field3C(0), m_Field40(a1), m_Field44(a2), m_Field48(-1), m_Field4C(0), m_Field50(0), m_Field54(0)
+    {
+    }
+    virtual void vfunc_00();
+    int m_Field38;           // +0x38
+    int m_Field3C;           // +0x3C
+    int m_Field40;           // +0x40
+    int m_Field44;           // +0x44
+    int m_Field48;           // +0x48
+    int m_Field4C;           // +0x4C
+    int m_Field50;           // +0x50
+    int m_Field54;           // +0x54
+};
+
+class PrimGroupSkinnedOptimized : public Class_006A4CD0_Skinned
+{
+public:
+    PrimGroupSkinnedOptimized(int a1, int a2);
+    virtual void vfunc_00();
+};
+
+PrimGroupSkinnedOptimized::PrimGroupSkinnedOptimized(int a1, int a2)
+    : Class_006A4CD0_Skinned(a1, a2)
+{
+}
+
 }
 
 // ============================================================================
@@ -342089,6 +342489,78 @@ void Class_006AC990::sub_006AC990()
     }
     m_Field00 = (int)DAT_0076C73C;
     Base_0043D6E0::sub_0043D6E0();
+}
+
+// ============================================================================
+// [VERIFIED] sub_006ACA20 (0x006ACA20, 61 B)
+// By: RRutherrfordd (Founder) | Flags: /O2 /Ot /Oy /G6 /Gd /GR /EHsc /Zp4
+// ============================================================================
+// verify: python portal/verify.py reports/to_submit/pc_006ACA20.cpp --va 0x006ACA20 --bin pc --match '??0ParticleSphereGenerator'
+// bin: pc
+// va: 0x006ACA20
+// what: Sets up a sphere particle generator: everything zero except the three values at +0x30, +0x38
+// what: and +0x3C, which start at 1.0.
+// tool: Claude Fable 5.2
+
+// pure3d::ParticleSphereGenerator::ParticleSphereGenerator (PC 0x006ACA20, 61 bytes)
+namespace pure3d {
+
+// The engine's named, counted object; only its constructor is used here.
+class Entity
+{
+public:
+    Entity();
+    virtual void vfunc_00();
+    int m_References;        // +0x04
+    unsigned int m_Name;     // +0x08
+};
+
+// Two values cleared together.
+struct Class_006ACA20_Pair
+{
+    void Clear() { m_Field00 = 0; m_Field04 = 0; }
+    int m_Field00;
+    int m_Field04;
+};
+
+// Four numbers that start as (1, 0, 1, 1).
+struct Class_006ACA20_Four
+{
+    void Reset() { m_Field00 = 1.0f; m_Field04 = 0.0f; m_Field08 = 1.0f; m_Field0C = 1.0f; }
+    float m_Field00;
+    float m_Field04;
+    float m_Field08;
+    float m_Field0C;
+};
+
+class ParticleSphereGenerator : public Entity
+{
+public:
+    ParticleSphereGenerator();
+    virtual void vfunc_00();
+    bool m_Field0C;                  // +0x0C
+    int m_Field10;                   // +0x10
+    int m_Field14;                   // +0x14
+    int m_Field18;                   // +0x18
+    int m_Field1C;                   // +0x1C
+    int m_Field20;                   // +0x20
+    Class_006ACA20_Pair m_Field24;   // +0x24
+    int m_Field2C;                   // +0x2C
+    Class_006ACA20_Four m_Field30;   // +0x30
+};
+
+ParticleSphereGenerator::ParticleSphereGenerator()
+{
+    m_Field0C = false;
+    m_Field10 = 0;
+    m_Field14 = 0;
+    m_Field18 = 0;
+    m_Field1C = 0;
+    m_Field20 = 0;
+    m_Field24.Clear();
+    m_Field30.Reset();
+}
+
 }
 
 // ============================================================================
@@ -356573,6 +357045,54 @@ core::Drive* core::Drive::sub_006E64B0()
 }
 
 // ============================================================================
+// [VERIFIED] sub_006E6790 (0x006E6790, 62 B)
+// By: RRutherrfordd (Founder) | Flags: /O2 /Ot /Oy /G7 /Gd /GR /EHsc /Zp4
+// ============================================================================
+// bin: pc
+// va: 0x006E6790
+// what: Whether a cement library's header is one this game reads: its mark is the text
+// what: "ATG CORE CEMENT LIBRARY", and the four version bytes at +0x44 are 2, less than 2, 0 and not 0.
+// tool: Claude Fable 5.2
+
+// core::CementLibrary::sub_006E6790 (PC 0x006E6790, 62 bytes)
+#include <string.h>
+
+namespace core {
+
+class CementLibrary
+{
+public:
+    bool sub_006E6790();
+    char m_pad00[0x24];
+    char m_Mark[0x18];         // +0x24
+    char m_pad3C[0x8];
+    unsigned char m_Field44;   // +0x44
+    unsigned char m_Field45;   // +0x45
+    unsigned char m_Field46;   // +0x46
+    unsigned char m_Field47;   // +0x47
+};
+
+bool CementLibrary::sub_006E6790()
+{
+    bool ok = true;
+    if (strcmp(m_Mark, "ATG CORE CEMENT LIBRARY") != 0) {
+        ok = false;
+    }
+    if (m_Field44 != 2 || m_Field47 == 0) {
+        ok = false;
+    }
+    if (m_Field45 >= 2) {
+        ok = false;
+    }
+    if (m_Field46 != 0) {
+        ok = false;
+    }
+    return ok;
+}
+
+}
+
+// ============================================================================
 // [VERIFIED] sub_006E67D0 (0x006E67D0, 52 B)
 // By: RRutherrfordd (Founder) | Flags: /O2 /Ot /Oy /G6 /Gd /GR /EHsc /Zp4
 // ============================================================================
@@ -362167,6 +362687,79 @@ void SeqActionChannelSendVolumes::vfunc_00()
 }
 
 // ============================================================================
+// [VERIFIED] sub_006ED6A0 (0x006ED6A0, 62 B)
+// By: RRutherrfordd (Founder) | Flags: /O2 /Ot /Oy /G6 /Gd /GR /EHsc /Zp4
+// ============================================================================
+// bin: pc
+// va: 0x006ED6A0
+// what: Empties a sequence: clears the member at +0x28 (0x006F2430), then takes every entry off the list
+// what: at +0x3C and deletes it (its event at +0x18 ended by 0x006F5C50, its memory freed by 0x006F5CC0).
+// tool: Claude Fable 5.2
+
+// audio::Sequence::sub_006ED6A0 (PC 0x006ED6A0, 62 bytes)
+extern "C" void __cdecl sub_006F5CC0(void* p);   // frees an entry
+
+namespace audio {
+
+// The event inside an entry; 0x006F5C50 ends it.
+class Class_006F5C50
+{
+public:
+    void sub_006F5C50();
+    int m_Field00;
+};
+
+struct Class_006ED6A0_Link
+{
+    Class_006ED6A0_Link* m_Next;
+};
+
+struct Class_006ED6A0_Entry
+{
+    char m_pad00[0x10];
+    Class_006ED6A0_Link m_Link;     // +0x10
+    int m_Field14;
+    Class_006F5C50 m_Event;         // +0x18
+};
+
+class Class_006ED6A0_List
+{
+public:
+    void sub_006F2C40(Class_006ED6A0_Link* link);
+    Class_006ED6A0_Link* m_First;
+    Class_006ED6A0_Entry* First() { return m_First ? (Class_006ED6A0_Entry*)((char*)m_First - 0x10) : 0; }
+};
+
+class Class_006ED6A0_Member
+{
+public:
+    void sub_006F2430();
+    char m_pad00[0x14];
+};
+
+class Sequence
+{
+public:
+    void sub_006ED6A0();
+    char m_pad00[0x28];
+    Class_006ED6A0_Member m_Field28;   // +0x28
+    Class_006ED6A0_List m_Entries;     // +0x3C
+};
+
+void Sequence::sub_006ED6A0()
+{
+    m_Field28.sub_006F2430();
+    Class_006ED6A0_Entry* entry;
+    while ((entry = m_Entries.First()) != 0) {
+        m_Entries.sub_006F2C40(&entry->m_Link);
+        entry->m_Event.sub_006F5C50();
+        sub_006F5CC0(entry);
+    }
+}
+
+}
+
+// ============================================================================
 // [VERIFIED] sub_006ED820 (0x006ED820, 98 B)
 // By: NoahBPeterson | Flags: /O2 /Ot /Oy /G6 /Gd /GR /EHsc /Zp4
 // ============================================================================
@@ -367269,6 +367862,66 @@ void Class_006F5FE0::sub_006F5FE0(int a1)
 }
 
 // ============================================================================
+// [VERIFIED] sub_006F6020 = audio::Mix::Mix (0x006F6020, 52 B)
+// By: RRutherrfordd (Founder) | Flags: /O2 /Ot /Oy /G6 /Gd /GR /EHsc /Zp4
+// ============================================================================
+// verify: python portal/verify.py reports/to_submit/pc_006F6020.cpp --va 0x006F6020 --bin pc --match '??0Mix@audio'
+// bin: pc
+// va: 0x006F6020
+// what: Sets up a mix on top of an entity: +0x28 and +0x2C zero, +0x30 and +0x34 one thousand, and the
+// what: member at +0x38 set up by 0x006F2A20.
+// tool: Claude Fable 5.2
+
+// audio::Mix::Mix (PC 0x006F6020, 52 bytes)
+
+// om::Entity, named here for its constructor (0x006ED3E0), which takes one argument.
+class Class_006ED3E0
+{
+public:
+    Class_006ED3E0(void* a1);
+    virtual void vfunc_00();
+    char m_pad04[0x24];
+};
+
+// The member 0x006F2A20 sets up.
+class Class_006F2A20
+{
+public:
+    Class_006F2A20();
+    int m_Field00;
+};
+
+namespace audio {
+
+// Two values set together; the one at +0x28 starts as two zeros.
+struct Pair
+{
+    Pair(int a, int b) : m_A(a), m_B(b) {}
+    int m_A;
+    int m_B;
+};
+
+
+
+class Mix : public Class_006ED3E0
+{
+public:
+    Mix(void* a1);
+    virtual void vfunc_00();
+    Pair m_Field28;            // +0x28
+    int m_Field30;             // +0x30
+    int m_Field34;             // +0x34
+    Class_006F2A20 m_Field38;  // +0x38
+};
+
+Mix::Mix(void* a1)
+    : Class_006ED3E0(a1), m_Field28(0, 0), m_Field30(1000), m_Field34(1000)
+{
+}
+
+}
+
+// ============================================================================
 // [VERIFIED] sub_006F6070 (0x006F6070, 38 B)
 // By: RRutherrfordd (Founder) | Flags: /O2 /Ot /Oy /G6 /Gd /GR /EHsc /Zp4
 // ============================================================================
@@ -369236,6 +369889,56 @@ public:
 unsigned short Class_006FDA00::sub_006FDA00()
 {
     return m_Field34;
+}
+
+// ============================================================================
+// [VERIFIED] sub_006FDB80 (0x006FDB80, 40 B)
+// By: RRutherrfordd (Founder) | Flags: /O2 /Ot /Oy /G7 /Gd /GR /EHsc /Zp4
+// ============================================================================
+// bin: pc
+// va: 0x006FDB80
+// what: Counts the cross-fade's 16-bit counter at +0x34 down; when it reaches zero with the low four bits
+// what: of +0x38 clear and bit 11 of its owner's flags clear, goes on to 0x006FDAF0.
+// tool: Claude Fable 5.2
+
+// audio::SeqActionCrossFade::sub_006FDB80 (PC 0x006FDB80, 40 bytes)
+namespace audio {
+
+struct Class_006FDB80_Flags
+{
+    char m_pad00[0x34];
+    unsigned int m_Low : 11;     // +0x34
+    unsigned int m_Bit11 : 1;
+    bool Bit11() const { return m_Bit11; }
+};
+
+struct Class_006FDB80_Owner
+{
+    char m_pad00[0x30];
+    Class_006FDB80_Flags* m_Field30;   // +0x30
+};
+
+class SeqActionCrossFade
+{
+public:
+    void sub_006FDB80();
+    void sub_006FDAF0();
+    char m_pad00[0x24];
+    Class_006FDB80_Owner* m_Owner;   // +0x24
+    char m_pad28[0xC];
+    short m_Count;                   // +0x34
+    short m_pad36;
+    unsigned char m_Field38;         // +0x38
+};
+
+void SeqActionCrossFade::sub_006FDB80()
+{
+    m_Count--;
+    if (m_Count == 0 && (m_Field38 & 0xF) == 0 && !m_Owner->m_Field30->Bit11()) {
+        sub_006FDAF0();
+    }
+}
+
 }
 
 // ============================================================================
@@ -374362,6 +375065,59 @@ Class_00709350* Class_00709350::sub_00709350(int a1)
     sub_0065BD30(a1);
     m_Field00 = (int)DAT_00774EA4;
     return this;
+}
+
+// ============================================================================
+// [VERIFIED] sub_007099B0 = pure3d::d3dVertexFadeShader::d3dVertexFadeShader (0x007099B0, 63 B)
+// By: RRutherrfordd (Founder) | Flags: /O2 /Ot /Oy /G6 /Gd /GR /EHsc /Zp4
+// ============================================================================
+// verify: python portal/verify.py reports/to_submit/pc_007099B0.cpp --va 0x007099B0 --bin pc --match '??0d3dVertexFadeShader'
+// bin: pc
+// va: 0x007099B0
+// what: Sets up a vertex-fade shader on top of the plain Direct3D shader: flag +0x48 on, white diffuse,
+// what: black emissive, and +0x80 cleared.
+// tool: Claude Fable 5.2
+
+// pure3d::d3dVertexFadeShader::d3dVertexFadeShader (PC 0x007099B0, 63 bytes)
+namespace pure3d {
+
+// A colour packed as 0xAARRGGBB.
+struct pddiColour
+{
+    pddiColour(int r, int g, int b, int a = 255) : m_Value((a << 24) | (r << 16) | (g << 8) | b) {}
+    unsigned int m_Value;
+};
+
+// pure3d::d3dShader, named here for its constructor (0x006524F0), which takes the context.
+class Class_006524F0
+{
+public:
+    Class_006524F0(void* context);
+    virtual void vfunc_00();
+    void sub_00652720(pddiColour colour);    // pure3d::d3dShader::SetDiffuse
+    void sub_00652740(pddiColour colour);    // pure3d::d3dShader::SetEmissive
+    char m_pad04[0x44];
+    bool m_Field48;          // +0x48
+    char m_pad49[0x37];
+};
+
+class d3dVertexFadeShader : public Class_006524F0
+{
+public:
+    d3dVertexFadeShader(void* context);
+    virtual void vfunc_00();
+    int m_Field80;           // +0x80
+};
+
+d3dVertexFadeShader::d3dVertexFadeShader(void* context)
+    : Class_006524F0(context)
+{
+    m_Field48 = true;
+    sub_00652720(pddiColour(255, 255, 255));
+    sub_00652740(pddiColour(0, 0, 0));
+    m_Field80 = 0;
+}
+
 }
 
 // ============================================================================

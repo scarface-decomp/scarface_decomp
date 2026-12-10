@@ -1,8 +1,8 @@
 // ============================================================================
-// SCARFACE: THE WORLD IS YOURS — Retail PC Scarface.exe v1.00.2, audio/d3dPrimBufferStream.cpp (14 verified)
+// SCARFACE: THE WORLD IS YOURS — Retail PC Scarface.exe v1.00.2, audio/d3dPrimBufferStream.cpp (16 verified)
 // GENERATED from reports/verified_registry.json by portal/tools/registry_outputs.py. Do not edit.
-// PROGRESS: 14 of 18 functions matched (77.78%). NOT COMPLETE YET.
-// The 4 still to do are listed in their place in Original_Binary_Order_PC_1002.cpp as "// [TODO] address name (size)"
+// PROGRESS: 16 of 18 functions matched (88.89%). NOT COMPLETE YET.
+// The 2 still to do are listed in their place in Original_Binary_Order_PC_1002.cpp as "// [TODO] address name (size)"
 // lines, so you can see what is missing and where; matched ones are the C++ itself.
 // Every [VERIFIED] block compiled byte-for-byte with Microsoft (R) 32-bit C/C++ Optimizing Compiler Version 13.10.3052 for 80x86.
 // Blocks marked 'excerpt' are cut from the named source file and are built from that file;
@@ -656,6 +656,107 @@ void d3dPrimBufferStream::vfunc_22(int a1, int a2)
     *(int*)(t2 + 4) = *(int*)(a1 + 4);
     *(int*)(t2 + 8) = *(int*)(a1 + 8);
     vfunc_01(*(int*)a2, *(int*)(a2 + 4), *(int*)(a2 + 8));
+    sub_007037B0();
+}
+
+}
+
+// ============================================================================
+// [VERIFIED] pure3d::d3dPrimBufferStream::vfunc_21 (0x007043E0, 59 B)
+// By: RRutherrfordd (Founder) | Flags: /O2 /Ot /Oy /G6 /Gd /GR /EHsc /Zp4
+// ============================================================================
+// bin: pc
+// va: 0x007043E0
+// what: Writes one vertex with a position and a texture coordinate into the buffer's stream:
+// what: 0x00703DE0 first, then the two parts, then 0x007037B0 moves on to the next vertex.
+// tool: Claude Fable 5.2
+
+// pure3d::d3dPrimBufferStream::vfunc_21 (PC 0x007043E0, 59 bytes)
+namespace pure3d {
+
+// A point with its own member-by-member assignment.
+struct Vector
+{
+    float x, y, z;
+    Vector& operator=(const Vector& o) { x = o.x; y = o.y; z = o.z; return *this; }
+};
+
+struct Vector2
+{
+    float u, v;
+};
+
+class d3dPrimBufferStream
+{
+public:
+    void vfunc_21(const Vector* position, const Vector2* uv);
+    void vfunc_20(const Vector* position, unsigned int colour, const Vector2* uv);
+    void sub_00703DE0();
+    void sub_007037B0();
+    char m_pad00[0x24];
+    Vector* m_Position;      // +0x24: where the vertex being written keeps each part
+    char m_pad28[0x8];
+    unsigned int* m_Colour;  // +0x30
+    int m_Field34;
+    Vector2* m_UV;           // +0x38
+};
+
+void d3dPrimBufferStream::vfunc_21(const Vector* position, const Vector2* uv)
+{
+    sub_00703DE0();
+    *m_Position = *position;
+    *m_UV = *uv;
+    sub_007037B0();
+}
+
+}
+
+// ============================================================================
+// [VERIFIED] pure3d::d3dPrimBufferStream::vfunc_20 (0x00704420, 68 B)
+// By: RRutherrfordd (Founder) | Flags: /O2 /Ot /Oy /G6 /Gd /GR /EHsc /Zp4
+// ============================================================================
+// bin: pc
+// va: 0x00704420
+// what: Writes one vertex with a position, a colour and a texture coordinate into the buffer's stream:
+// what: 0x00703DE0 first, then the three parts, then 0x007037B0 moves on to the next vertex.
+// tool: Claude Fable 5.2
+
+// pure3d::d3dPrimBufferStream::vfunc_20 (PC 0x00704420, 68 bytes)
+namespace pure3d {
+
+// A point with its own member-by-member assignment.
+struct Vector
+{
+    float x, y, z;
+    Vector& operator=(const Vector& o) { x = o.x; y = o.y; z = o.z; return *this; }
+};
+
+struct Vector2
+{
+    float u, v;
+};
+
+class d3dPrimBufferStream
+{
+public:
+    void vfunc_21(const Vector* position, const Vector2* uv);
+    void vfunc_20(const Vector* position, unsigned int colour, const Vector2* uv);
+    void sub_00703DE0();
+    void sub_007037B0();
+    char m_pad00[0x24];
+    Vector* m_Position;      // +0x24: where the vertex being written keeps each part
+    char m_pad28[0x8];
+    unsigned int* m_Colour;  // +0x30
+    int m_Field34;
+    Vector2* m_UV;           // +0x38
+};
+
+void d3dPrimBufferStream::vfunc_20(const Vector* position, unsigned int colour, const Vector2* uv)
+{
+    sub_00703DE0();
+    *m_Position = *position;
+    *m_Colour = colour;
+    *m_UV = *uv;
     sub_007037B0();
 }
 

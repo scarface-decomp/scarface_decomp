@@ -1,8 +1,8 @@
 // ============================================================================
-// SCARFACE: THE WORLD IS YOURS — Retail PC Scarface.exe v1.00.2, pure3d/d3dContext.cpp (98 verified)
+// SCARFACE: THE WORLD IS YOURS — Retail PC Scarface.exe v1.00.2, pure3d/d3dContext.cpp (99 verified)
 // GENERATED from reports/verified_registry.json by portal/tools/registry_outputs.py. Do not edit.
-// PROGRESS: 98 of 122 functions matched (80.33%). NOT COMPLETE YET.
-// The 24 still to do are listed in their place in Original_Binary_Order_PC_1002.cpp as "// [TODO] address name (size)"
+// PROGRESS: 99 of 122 functions matched (81.15%). NOT COMPLETE YET.
+// The 23 still to do are listed in their place in Original_Binary_Order_PC_1002.cpp as "// [TODO] address name (size)"
 // lines, so you can see what is missing and where; matched ones are the C++ itself.
 // Every [VERIFIED] block compiled byte-for-byte with Microsoft (R) 32-bit C/C++ Optimizing Compiler Version 13.10.3052 for 80x86.
 // Blocks marked 'excerpt' are cut from the named source file and are built from that file;
@@ -3578,6 +3578,49 @@ namespace pure3d
 void* pure3d::d3dContext::sub_0064BD30()
 {
     return m_Field2D4->sub_00656C50();
+}
+
+// ============================================================================
+// [VERIFIED] pure3d::d3dContext::vfunc_101 (0x0064BF50, 72 B)
+// By: RRutherrfordd (Founder) | Flags: /O2 /Ot /Oy /G6 /Gd /GR /EHsc /Zp4
+// ============================================================================
+// bin: pc
+// va: 0x0064BF50
+// what: Whether this Direct3D context has a given extension: yes for the eight it implements itself
+// what: (0x101..0x103, 0x106, 0x200200, 0x200400, 0x500001, 0x500004); the base context answers the rest.
+// tool: Claude Fable 5.2
+
+// pure3d::d3dContext::VerifyExtension (PC 0x0064BF50, 72 bytes)
+namespace pure3d {
+
+class pddiBaseContext
+{
+public:
+    bool sub_00659EC0(unsigned int extension);   // pddiBaseContext::VerifyExtension
+};
+
+class d3dContext : public pddiBaseContext
+{
+public:
+    bool VerifyExtension(unsigned int extension);
+};
+
+bool d3dContext::VerifyExtension(unsigned int extension)
+{
+    switch (extension) {
+    case 0x101:
+    case 0x102:
+    case 0x103:
+    case 0x106:
+    case 0x200200:
+    case 0x200400:
+    case 0x500001:
+    case 0x500004:
+        return true;
+    }
+    return sub_00659EC0(extension);
+}
+
 }
 
 // ============================================================================
