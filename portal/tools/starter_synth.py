@@ -1061,14 +1061,18 @@ def name_at(game: str, va: Optional[int]) -> str:
     return e.get("name", "") if isinstance(e, dict) else ""
 
 
-def eh_class(game: str, ctor: Optional[int], dtor: int) -> Tuple[List[str], str, bool, str]:
+def eh_class(game: str, ctor: Optional[int], dtor: int, real: bool = False) -> Tuple[List[str], str, bool, str]:
     """(namespaces, class, named, known as) for a class known by its destructor's address. It is written
     Class_<destructor's address>: the one name from which the checker can read where the destructor is (a
     destructor cannot carry a sub_ name, and names.json's `X::~X` names the deleting destructor, not this
     one). Its constructor is written as an inline one that calls sub_<address>, which compiles to the same
     call and is checked like any other. `known as` is the class's name in names.json, for a comment."""
     m = re.fullmatch(r"((?:\w+::)*)(\w+)::~(\w+)", name_at(game, dtor))
-    return [], f"Class_{dtor:08X}", False, (m.group(1) + m.group(2)) if m and m.group(2) == m.group(3) else ""
+    aka = (m.group(1) + m.group(2)) if m and m.group(2) == m.group(3) else ""
+    if real and ctor is not None:
+        # the other reading: the constructor is called as a real function, so the class is named for both
+        return [], f"Class_{ctor:08X}_and_{dtor:08X}", True, aka
+    return [], f"Class_{dtor:08X}", False, aka
 
 
 def _is_fs0(o) -> bool:
@@ -2200,7 +2204,7 @@ class Lifter:
             if to == dtor or to is None:
                 return None
             o["built"] = True
-            ns, cls, named, aka = eh_class(getattr(self, "game", ""), to, dtor)
+            ns, cls, named, aka = eh_class(getattr(self, "game", ""), to, dtor, getattr(self, "real_ctors", False))
             t = self.eh_types.setdefault(cls, {"ns": ns, "named": named, "dtor": dtor, "ctors": {}, "size": 0,
                                                "aka": aka})
             t["ctors"].setdefault(len(args), (to, ["double" if a.t(self) in ("float", "double") else "int" for a in args]))
@@ -2230,8 +2234,8 @@ class Lifter:
                 self.var_val[r] = None
 
     def _member_class(self, off: int, dtor: int, ctor: Optional[int], args: List[E]) -> str:
-        _ns, cls, _named, aka = eh_class(getattr(self, "game", ""), ctor, dtor)
-        t = self.eh_types.setdefault(cls, {"ns": [], "named": False, "dtor": dtor, "ctors": {}, "size": 0, "aka": aka})
+        _ns, cls, named, aka = eh_class(getattr(self, "game", ""), ctor, dtor, getattr(self, "real_ctors", False))
+        t = self.eh_types.setdefault(cls, {"ns": [], "named": named, "dtor": dtor, "ctors": {}, "size": 0, "aka": aka})
         if ctor is not None:
             t["ctors"].setdefault(len(args), (ctor, ["double" if a.t(self) in ("float", "double") else "int" for a in args]))
         self.fields[off] = {"size": 1, "kind": "obj:" + cls}
@@ -3665,6 +3669,17 @@ def synthesize_variants(symbol: str, va_label: str, target: bytes, disasm: Seque
                     k += 1
             except Exception:
                 pass
+    if out and "exception frame" in out[0]:
+        # an object with a destructor, built by a real call to its constructor instead of an inline
+        # constructor that forwards: the arguments are pushed before the object's address is worked out
+        for kw in ({}, {"flip_value": True}, {"ctor_inits": True}, {"base_stores": True},
+                   {"ctor_inits": True, "base_stores": True}):
+            try:
+                code = synthesize(symbol, va_label, target, disasm, relocs, real_ctors=True, **kw)
+                if code not in out:
+                    out.append(code)
+            except Exception:
+                pass
     if out and "    switch (" in out[0]:
         try:                                # the switch with its cases as gotos, as before
             code = synthesize(symbol, va_label, target, disasm, relocs, switch_goto=True)
@@ -3685,7 +3700,27 @@ def synthesize_variants(symbol: str, va_label: str, target: bytes, disasm: Seque
                 kept = standin_reading(base)
                 if kept and kept not in out:
                     out.append(kept)
+        key = "pc" if (va_label or "").startswith("PC ") else "proto" if (va_label or "").startswith("Proto ") else "xb"
+        for base in list(out):              # `delete p` where the game's operator delete is called
+            freed = delete_reading(base, key)
+            if freed and freed not in out:
+                out.append(freed)
     return out
+
+
+def delete_reading(cpp: str, game: str) -> Optional[str]:
+    """The same code with each plain call to the game's operator delete written as a delete-expression:
+    `sub_0043CE70(m_Field6C);` becomes `delete (char*)(m_Field6C);`. Both call the same function, but the
+    compiler takes the pointer of a delete-expression through eax, and the argument of a call through the
+    next free register (0x0043D730: `mov eax,[esi+0x6c]; push eax` against `mov ecx,..; push ecx`). The
+    deleting destructor's `OperatorDelete(this)` is left as it is."""
+    names = _report("names.json").get("names") or {}
+    at = [k.split(":0x")[1].upper() for k, e in names.items()
+          if k.startswith(game + ":0x") and isinstance(e, dict) and e.get("name") == "OperatorDelete"]
+    if len(at) != 1:
+        return None
+    out, n = re.subn(r"^([ \t]+)sub_" + at[0] + r"\((?!\(int\)this\))(.+)\);$", r"\1delete (char*)(\2);", cpp, flags=re.M)
+    return out if n else None
 
 
 _REL_T = re.compile(r"(?P<i>[ \t]*)(?P<t>t\d+) = (?P<X>[^;\n]+);\n(?P=i)if \((?P=X)\) \{\n"
@@ -3786,7 +3821,7 @@ def member_order(cpp: str) -> str:
 
 def synthesize(symbol: str, va_label: str, target: bytes, disasm: Sequence[str], relocs=None,
                flip_value: bool = False, pass_this: bool = False, switch_goto: bool = False,
-               ctor_inits: bool = False, base_stores: bool = False) -> str:
+               ctor_inits: bool = False, base_stores: bool = False, real_ctors: bool = False) -> str:
     m = re.search(r"0x([0-9A-Fa-f]+)", va_label or "")
     va = int(m.group(1), 16) if m else None
     thunk = adjustor_thunk(target, va)
@@ -3801,6 +3836,7 @@ def synthesize(symbol: str, va_label: str, target: bytes, disasm: Sequence[str],
     lf.switch_goto = switch_goto
     lf.ctor_inits = ctor_inits
     lf.base_stores = base_stores
+    lf.real_ctors = real_ctors
     lf.game = (va_label or "").split(" 0x")[0].strip().lower() if " 0x" in (va_label or "") else ""
     lf.eh = eh_frame_for(lf.game, va)
     lf.has_vptr = lf.own_slot is not None
@@ -4166,6 +4202,9 @@ def render(lf: Lifter, symbol: str, va_label: str, n: int) -> str:
         own_decl = f"{cls}({plist})" if lf.cdtor == "ctor" else (f"~{cls}()" if written_dtor else f"{cls}()")
         if lf.base is not None:
             base_cls = f"Class_{lf.base['dtor'] if lf.base['dtor'] is not None else lf.base['ctor']:08X}"
+            if getattr(lf, "real_ctors", False) and lf.cdtor == "ctor" and lf.base["dtor"] is not None \
+                    and lf.base["ctor"] is not None and not lf.base.get("stores"):
+                base_cls = f"Class_{lf.base['ctor']:08X}_and_{lf.base['dtor']:08X}"
             out += cdtor_base_decl(lf, base_cls, written_dtor) + [""]
         elif lf.has_vptr and not virt and lf.own_slot is None:
             members.append("    virtual void vfunc_00();")
@@ -4481,6 +4520,9 @@ def cdtor_base_decl(lf, base_cls: str, written_dtor: bool) -> List[str]:
             return [f"class {base_cls}", "{", "public:", f"    {base_cls}({', '.join(ctype(t) for t in types)});"] \
                 + ([virt] if lf.has_vptr else []) + ["};"]
         stores = b.get("stores") or []
+        if "_and_" in base_cls:              # the base's constructor called as the real function it is
+            return [f"class {base_cls}", "{", "public:", f"    {base_cls}({', '.join(ctype(t) for t in types)});",
+                    f"    ~{base_cls}();"] + ([virt] if lf.has_vptr else []) + ["};"]
         params = ", ".join([f"{ctype(t)} a{k + 1}" for k, t in enumerate(types)]
                            + [f"{ctype(l.t(lf))} b{k + 1}" for k, (l, _r) in enumerate(stores)])
         sets = "".join(f" m_Field{l.off:02X} = b{k + 1};" for k, (l, _r) in enumerate(stores))

@@ -623739,7 +623739,7 @@ void Class_00702F00::sub_00702F00()
 }
 
 // ============================================================================
-// [VERIFIED] sub_00702F06 (0x00702F06, 18 B)
+// [VERIFIED] sub_00702F06 = _setdefaultprecision (0x00702F06, 18 B)
 // By: dnb4ever | Flags: /O2 /Ot /Oy /G6 /Gd /GR /EHsc /Zp4
 // What it does: Sets the floating-point control word to a fixed precision mode.
 // ============================================================================

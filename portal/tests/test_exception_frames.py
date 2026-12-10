@@ -194,6 +194,11 @@ def test_a_class_named_for_its_destructor_is_checked_against_that_address():
     assert MV.constructor_named_for("??0Class_00603000@@QAE@HPBD@Z") == MEMBER_DTOR
     assert MV.constructor_named_for("??0Class_00603000_Part@@QAE@XZ") is None
     assert MV.constructor_named_for("??1Class_00603000@@QAE@XZ") is None
+    # a class that needs both checked is named for both, constructor first
+    assert MV.constructor_named_for("??0Class_00602000_and_00603000@@QAE@H@Z") == 0x00602000
+    assert MV.destructor_named_for("??1Class_00602000_and_00603000@@QAE@XZ") == MEMBER_DTOR
+    assert MV.destructor_named_for("??1Class_00602000_00603000@@QAE@XZ") is None
+    assert MV.constructor_named_for("??0Class_00602000_and_Part@@QAE@XZ") is None
 
     image, va, code, _ = original(MEMBER, "??1Holder@@", {"??1Class_00603000@@QAE@XZ": 0x00603400})
     r = check(image, va, code, MEMBER, "??1Holder@@")           # the original's member destructor is elsewhere
