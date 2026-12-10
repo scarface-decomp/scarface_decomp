@@ -13,11 +13,11 @@
     "stubs": 2230
   },
   "readable": {
-    "pc": 207,
+    "pc": 208,
     "xb": 153,
     "proto": 30,
     "ps2": 866,
-    "total": 360
+    "total": 361
   },
   "source": {
     "member_functions": {
@@ -33,10 +33,10 @@
       "total": 3032
     },
     "named": {
-      "pc": 5713,
+      "pc": 5761,
       "xb": 2928,
       "proto": 2395,
-      "total": 8641
+      "total": 8689
     }
   },
   "described": {
@@ -135,7 +135,7 @@
     "verified_bytes": 959079,
     "bytes": 3087613,
     "described": 4894,
-    "readable": 207
+    "readable": 208
   },
   "archived": {
     "proto": 12776,

@@ -14,6 +14,10 @@ often the very C++ of its twin in the others. This pairs them from the code alon
 2b. **Name.** The same name in reports/names.json in both builds, on one function only in each, when the
    two also agree in shape or both names were read from the game's own tables (see `named`). This tells
    apart functions that share a shape: every `ConcreteClassRep<T>::Init`, every one-line setter.
+2c. **Table.** The virtual tables, from the run-time type information each build carries: slot N of class
+   C's table in one build is slot N of C's table in the other, when the two tables have as many slots (see
+   `tabled`). This needs no likeness in the code at all, so it pairs the virtual functions the two
+   compilers wrote differently (the PC's have exception frames the Xbox's do not).
 3. **Calls.** For each pair, the functions they call, in order: where both call lists have the same
    length, the n-th callee on each side pairs with the other when their loose shapes (mnemonics only)
    agree. Repeated until nothing new pairs.
@@ -217,10 +221,44 @@ def named(first: str, second: str, a: Dict[int, Function], b: Dict[int, Function
     return sorted(out)
 
 
-def pair(a: Dict[int, Function], b: Dict[int, Function],
-         by_name: Sequence[Tuple[int, int]] = ()) -> Dict[int, Tuple[int, str]]:
-    """{a's address: (b's address, how)}: shape, text, name, calls, order and loose shape, in that order of
-    trust."""
+def virtual_tables(img: BinaryImage) -> Dict[Tuple[str, int], List[List[int]]]:
+    """{(class, where its table sits in the object): [the table's functions by slot, ...]} from the program's
+    run-time type information (class_map.Rtti). A class with several bases has a table for each part."""
+    import struct
+    import class_map as CM
+    rtti = CM.Rtti(img)
+    out: Dict[Tuple[str, int], List[List[int]]] = defaultdict(list)
+    for vt, cls in rtti.vt_class.items():
+        locator = rtti.u32(vt - 4)
+        part = rtti.u32(locator + 4) if locator else None
+        if part is not None:
+            out[(cls, part)].append(rtti.vt_slots[vt])
+    return out
+
+
+def tabled(ta: Dict[Tuple[str, int], List[List[int]]], tb: Dict[Tuple[str, int], List[List[int]]],
+           a: Dict[int, Function], b: Dict[int, Function]) -> List[Tuple[int, int]]:
+    """[(a's address, b's address)] from the virtual tables: slot N of class C's table in one build is slot N
+    of C's table in the other, when C has that table once in each build with as many slots. A function sits
+    in many tables (inherited, or folded with its copies), so every table votes, and a pair is taken only
+    when all of one function's votes name the same twin and all of the twin's name it back."""
+    votes: Dict[int, Set[int]] = defaultdict(set)
+    back: Dict[int, Set[int]] = defaultdict(set)
+    for key, tables in ta.items():
+        others = tb.get(key) or []
+        if len(tables) != 1 or len(others) != 1 or len(tables[0]) != len(others[0]):
+            continue
+        for x, y in zip(tables[0], others[0]):
+            votes[x].add(y)
+            back[y].add(x)
+    return sorted((x, next(iter(ys))) for x, ys in votes.items()
+                  if len(ys) == 1 and len(back[next(iter(ys))]) == 1 and x in a and next(iter(ys)) in b)
+
+
+def pair(a: Dict[int, Function], b: Dict[int, Function], by_name: Sequence[Tuple[int, int]] = (),
+         by_table: Sequence[Tuple[int, int]] = ()) -> Dict[int, Tuple[int, str]]:
+    """{a's address: (b's address, how)}: shape, text, name, table, calls, order and loose shape, in that
+    order of trust."""
     pairs: Dict[int, Tuple[int, str]] = {}
     taken: Set[int] = set()
 
@@ -242,6 +280,8 @@ def pair(a: Dict[int, Function], b: Dict[int, Function],
             add(x, tb[k], "text")
     for x, y in by_name:
         add(x, y, "name")
+    for x, y in by_table:
+        add(x, y, "table")
 
     def by_calls(todo):
         # the n-th callee of a pair is the n-th callee of its twin
@@ -294,7 +334,11 @@ def report(bin_dir: Path, first: str, second: str, lists: Optional[Path] = None)
     la, lb = listed(lists / LISTS[first]), listed(lists / LISTS[second])
     a_img, b_img = BinaryImage(bin_dir / FILES[first]), BinaryImage(bin_dir / FILES[second])
     a, b = functions(a_img, la), functions(b_img, lb)
-    got = pair(a, b, named(first, second, a, b))
+    try:
+        by_table = tabled(virtual_tables(a_img), virtual_tables(b_img), a, b)
+    except Exception:                    # a build without readable type information pairs without it
+        by_table = []
+    got = pair(a, b, named(first, second, a, b), by_table)
     hows = Counter(how for _y, how in got.values())
     done = lambda lst, va: bool(lst.get(va, (0, False))[1])
     ports = [(x, y) for x, (y, _how) in got.items() if done(la, x) != done(lb, y)]

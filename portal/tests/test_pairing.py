@@ -54,6 +54,24 @@ def test_the_same_name_in_both_builds_tells_copies_apart():
     assert (3, 13) not in P.named("xb", "pc", a, b, twice)
 
 
+def test_the_same_slot_of_the_same_class_in_both_builds():
+    """Slot N of a class's virtual table pairs with slot N of that class's table in the other build, however
+    unlike the two functions are. Tables of different lengths say nothing; a function whose tables disagree
+    about its twin (folded copies) is left; an inherited function has one vote from every table it is in."""
+    a = {va: F(va, 30, "a%d" % va, "la%d" % va) for va in (1, 2, 3, 4, 5, 6)}
+    b = {va: F(va, 44, "b%d" % va, "lb%d" % va) for va in (11, 12, 13, 14, 15, 16, 17)}
+    ta = {("Base", 0): [[1, 2]], ("Thing", 0): [[1, 3, 4]], ("Other", 0): [[5, 6]], ("Thing", 8): [[6]],
+          ("Twice", 0): [[2], [2]]}
+    tb = {("Base", 0): [[11, 12]], ("Thing", 0): [[11, 13, 14]], ("Other", 0): [[15, 16, 17]], ("Thing", 8): [[16]],
+          ("Twice", 0): [[17]]}
+    got = P.tabled(ta, tb, a, b)
+    assert got == [(1, 11), (2, 12), (3, 13), (4, 14), (6, 16)]     # Other's tables differ in length: 5 unpaired
+    tb[("Fold", 0)], ta[("Fold", 0)] = [[13]], [[4]]                  # 4 would also be 13, and 13 also 4's
+    assert P.tabled(ta, tb, a, b) == [(1, 11), (2, 12), (6, 16)]
+    pairs = P.pair(a, b, by_table=got)
+    assert pairs[3] == (13, "table") and 5 not in pairs
+
+
 def test_a_shape_found_twice_pairs_nothing_by_shape():
     a = {1: F(1, 40, "s", "l"), 2: F(2, 40, "s", "l")}
     b = {11: F(11, 40, "s", "l")}
