@@ -1,8 +1,8 @@
 // ============================================================================
 // SCARFACE: THE WORLD IS YOURS — Retail PC Scarface.exe v1.00.2, every function in address order
 // GENERATED from reports/verified_registry.json by portal/tools/registry_outputs.py. Do not edit.
-// PROGRESS: 17,163 of 23,797 functions matched (72.12%). NOT COMPLETE YET.
-// The 6,634 still to do are listed in their place below as "// [TODO] address name (size)"
+// PROGRESS: 17,206 of 23,797 functions matched (72.30%). NOT COMPLETE YET.
+// The 6,591 still to do are listed in their place below as "// [TODO] address name (size)"
 // lines, so you can see what is missing and where; matched ones are the C++ itself.
 // Every [VERIFIED] block compiled byte-for-byte with Microsoft (R) 32-bit C/C++ Optimizing Compiler Version 13.10.3052 for 80x86.
 // Blocks marked 'excerpt' are cut from the named source file and are built from that file;
@@ -692134,15 +692134,358 @@ void Class_0072A850::sub_0072A850()
     sub_0070276E((int)DAT_0072E930);
 }
 
-// [TODO] 0x0072A860 sub_0072A860 (65 B)
-// [TODO] 0x0072A8B0 sub_0072A8B0 (149 B)
-// [TODO] 0x0072A950 sub_0072A950 (93 B)
-// [TODO] 0x0072A9B0 sub_0072A9B0 (65 B)
-// [TODO] 0x0072AA00 sub_0072AA00 (65 B)
-// [TODO] 0x0072AA50 sub_0072AA50 (345 B)
-// [TODO] 0x0072ABB0 sub_0072ABB0 (93 B)
-// [TODO] 0x0072AC10 sub_0072AC10 (65 B)
-// [TODO] 0x0072AC60 sub_0072AC60 (289 B)
+// ============================================================================
+// [VERIFIED] sub_0072A860 (0x0072A860, 65 B)
+// By: RRutherrfordd (Founder) | Flags: /O2 /Ot /Oy /G6 /Gd /GR /EHsc /Zp4
+// ============================================================================
+// bin: pc
+// va: 0x0072A860
+// what: The start-up code of the 2-row table at 0x007F0560 that says which member function handles
+// what: which four-letter key ('TINT'): fills in the rows' functions; the keys are plain data.
+// tool: Claude Fable 5.2
+
+// sub_0072A860 (PC 0x0072A860, 65 bytes): the dynamic initializer the compiler writes for the table
+class Class_0072A860;
+
+// Declared while the class is not known yet: the member pointer takes its general, 16-byte form.
+struct Row
+{
+    unsigned int m_Key;                      // +0x00  four letters, or 0 in the row that ends the table
+    int m_Field04;                           // +0x04
+    void (Class_0072A860::*m_Function)();   // +0x08
+};
+
+class Class_0072A860
+{
+public:
+    void sub_0065AE30();
+};
+
+extern "C" {
+Row DAT_007F0560[2] = {
+    { 0x544E4954, 0, &Class_0072A860::sub_0065AE30 },   // 'TINT'
+    { 0x00000000, 0, 0 },   // none
+};
+}
+
+// ============================================================================
+// [VERIFIED] sub_0072A8B0 (0x0072A8B0, 149 B)
+// By: RRutherrfordd (Founder) | Flags: /O2 /Ot /Oy /G6 /Gd /GR /EHsc /Zp4
+// ============================================================================
+// bin: pc
+// va: 0x0072A8B0
+// what: The start-up code of the 5-row table at 0x007F0590 that says which member function handles
+// what: which four-letter key (0x544153, 'BRIT', 'MDPT', 'CONT'): fills in the rows' functions; the keys are plain data.
+// tool: Claude Fable 5.2
+
+// sub_0072A8B0 (PC 0x0072A8B0, 149 bytes): the dynamic initializer the compiler writes for the table
+class Class_0072A8B0;
+
+// Declared while the class is not known yet: the member pointer takes its general, 16-byte form.
+struct Row
+{
+    unsigned int m_Key;                      // +0x00  four letters, or 0 in the row that ends the table
+    int m_Field04;                           // +0x04
+    void (Class_0072A8B0::*m_Function)();   // +0x08
+};
+
+class Class_0072A8B0
+{
+public:
+    void sub_0065AE00();
+    void sub_0065AE10();
+    void sub_0065AE20();
+    void sub_00708120();
+};
+
+extern "C" {
+Row DAT_007F0590[5] = {
+    { 0x00544153, 0, &Class_0072A8B0::sub_0065AE00 },   // 0x544153
+    { 0x54495242, 0, &Class_0072A8B0::sub_0065AE10 },   // 'BRIT'
+    { 0x5450444D, 0, &Class_0072A8B0::sub_00708120 },   // 'MDPT'
+    { 0x544E4F43, 0, &Class_0072A8B0::sub_0065AE20 },   // 'CONT'
+    { 0x00000000, 0, 0 },   // none
+};
+}
+
+// ============================================================================
+// [VERIFIED] sub_0072A950 (0x0072A950, 93 B)
+// By: RRutherrfordd (Founder) | Flags: /O2 /Ot /Oy /G6 /Gd /GR /EHsc /Zp4
+// ============================================================================
+// bin: pc
+// va: 0x0072A950
+// what: The start-up code of the 3-row table at 0x007F0518 that says which member function handles
+// what: which four-letter key ('CLRE', 'UPDT'): fills in the rows' functions; the keys are plain data.
+// tool: Claude Fable 5.2
+
+// sub_0072A950 (PC 0x0072A950, 93 bytes): the dynamic initializer the compiler writes for the table
+class Class_0072A950;
+
+// Declared while the class is not known yet: the member pointer takes its general, 16-byte form.
+struct Row
+{
+    unsigned int m_Key;                      // +0x00  four letters, or 0 in the row that ends the table
+    int m_Field04;                           // +0x04
+    void (Class_0072A950::*m_Function)();   // +0x08
+};
+
+class Class_0072A950
+{
+public:
+    void sub_0065AE40();
+    void sub_00705470();
+};
+
+extern "C" {
+Row DAT_007F0518[3] = {
+    { 0x45524C43, 0, &Class_0072A950::sub_00705470 },   // 'CLRE'
+    { 0x54445055, 0, &Class_0072A950::sub_0065AE40 },   // 'UPDT'
+    { 0x00000000, 0, 0 },   // none
+};
+}
+
+// ============================================================================
+// [VERIFIED] sub_0072A9B0 (0x0072A9B0, 65 B)
+// By: RRutherrfordd (Founder) | Flags: /O2 /Ot /Oy /G6 /Gd /GR /EHsc /Zp4
+// ============================================================================
+// bin: pc
+// va: 0x0072A9B0
+// what: The start-up code of the 2-row table at 0x007F0878 that says which member function handles
+// what: which four-letter key ('SCMD'): fills in the rows' functions; the keys are plain data.
+// tool: Claude Fable 5.2
+
+// sub_0072A9B0 (PC 0x0072A9B0, 65 bytes): the dynamic initializer the compiler writes for the table
+class Class_0072A9B0;
+
+// Declared while the class is not known yet: the member pointer takes its general, 16-byte form.
+struct Row
+{
+    unsigned int m_Key;                      // +0x00  four letters, or 0 in the row that ends the table
+    int m_Field04;                           // +0x04
+    void (Class_0072A9B0::*m_Function)();   // +0x08
+};
+
+class Class_0072A9B0
+{
+public:
+    void sub_00708110();
+};
+
+extern "C" {
+Row DAT_007F0878[2] = {
+    { 0x444D4353, 0, &Class_0072A9B0::sub_00708110 },   // 'SCMD'
+    { 0x00000000, 0, 0 },   // none
+};
+}
+
+// ============================================================================
+// [VERIFIED] sub_0072AA00 (0x0072AA00, 65 B)
+// By: RRutherrfordd (Founder) | Flags: /O2 /Ot /Oy /G6 /Gd /GR /EHsc /Zp4
+// ============================================================================
+// bin: pc
+// va: 0x0072AA00
+// what: The start-up code of the 2-row table at 0x007F08A8 that says which member function handles
+// what: which four-letter key (0x584554): fills in the rows' functions; the keys are plain data.
+// tool: Claude Fable 5.2
+
+// sub_0072AA00 (PC 0x0072AA00, 65 bytes): the dynamic initializer the compiler writes for the table
+class Class_0072AA00;
+
+// Declared while the class is not known yet: the member pointer takes its general, 16-byte form.
+struct Row
+{
+    unsigned int m_Key;                      // +0x00  four letters, or 0 in the row that ends the table
+    int m_Field04;                           // +0x04
+    void (Class_0072AA00::*m_Function)();   // +0x08
+};
+
+class Class_0072AA00
+{
+public:
+    void sub_00709480();
+};
+
+extern "C" {
+Row DAT_007F08A8[2] = {
+    { 0x00584554, 0, &Class_0072AA00::sub_00709480 },   // 0x584554
+    { 0x00000000, 0, 0 },   // none
+};
+}
+
+// ============================================================================
+// [VERIFIED] sub_0072AA50 (0x0072AA50, 345 B)
+// By: RRutherrfordd (Founder) | Flags: /O2 /Ot /Oy /G6 /Gd /GR /EHsc /Zp4
+// ============================================================================
+// bin: pc
+// va: 0x0072AA50
+// what: The start-up code of the 12-row table at 0x007F0758 that says which member function handles
+// what: which four-letter key ('UVMD', 'FIMD', 'SHMD', 0x54494c, 'BLMD', 'ATST', 'ACMP', '2SID', 'MCBV', 'ALUM', 'ECMD'): fills in the rows' functions; the keys are plain data.
+// tool: Claude Fable 5.2
+
+// sub_0072AA50 (PC 0x0072AA50, 345 bytes): the dynamic initializer the compiler writes for the table
+class Class_0072AA50;
+
+// Declared while the class is not known yet: the member pointer takes its general, 16-byte form.
+struct Row
+{
+    unsigned int m_Key;                      // +0x00  four letters, or 0 in the row that ends the table
+    int m_Field04;                           // +0x04
+    void (Class_0072AA50::*m_Function)();   // +0x08
+};
+
+class Class_0072AA50
+{
+public:
+    void sub_00447FF0();
+    void sub_00517CD0();
+    void sub_00517CE0();
+    void sub_006524C0();
+    void sub_006524D0();
+    void sub_006524E0();
+    void sub_00652650();
+    void sub_006526F0();
+    void sub_0065B5F0();
+    void sub_0065B670();
+    void sub_0065B690();
+};
+
+extern "C" {
+Row DAT_007F0758[12] = {
+    { 0x444D5655, 0, &Class_0072AA50::sub_006524D0 },   // 'UVMD'
+    { 0x444D4946, 0, &Class_0072AA50::sub_00517CD0 },   // 'FIMD'
+    { 0x444D4853, 0, &Class_0072AA50::sub_00517CE0 },   // 'SHMD'
+    { 0x0054494C, 0, &Class_0072AA50::sub_006526F0 },   // 0x54494c
+    { 0x444D4C42, 0, &Class_0072AA50::sub_00652650 },   // 'BLMD'
+    { 0x54535441, 0, &Class_0072AA50::sub_006524C0 },   // 'ATST'
+    { 0x504D4341, 0, &Class_0072AA50::sub_00447FF0 },   // 'ACMP'
+    { 0x44495332, 0, &Class_0072AA50::sub_006524E0 },   // '2SID'
+    { 0x5642434D, 0, &Class_0072AA50::sub_0065B5F0 },   // 'MCBV'
+    { 0x4D554C41, 0, &Class_0072AA50::sub_0065B670 },   // 'ALUM'
+    { 0x444D4345, 0, &Class_0072AA50::sub_0065B690 },   // 'ECMD'
+    { 0x00000000, 0, 0 },   // none
+};
+}
+
+// ============================================================================
+// [VERIFIED] sub_0072ABB0 (0x0072ABB0, 93 B)
+// By: RRutherrfordd (Founder) | Flags: /O2 /Ot /Oy /G6 /Gd /GR /EHsc /Zp4
+// ============================================================================
+// bin: pc
+// va: 0x0072ABB0
+// what: The start-up code of the 3-row table at 0x007F0710 that says which member function handles
+// what: which four-letter key ('ACTH', 'FADE'): fills in the rows' functions; the keys are plain data.
+// tool: Claude Fable 5.2
+
+// sub_0072ABB0 (PC 0x0072ABB0, 93 bytes): the dynamic initializer the compiler writes for the table
+class Class_0072ABB0;
+
+// Declared while the class is not known yet: the member pointer takes its general, 16-byte form.
+struct Row
+{
+    unsigned int m_Key;                      // +0x00  four letters, or 0 in the row that ends the table
+    int m_Field04;                           // +0x04
+    void (Class_0072ABB0::*m_Function)();   // +0x08
+};
+
+class Class_0072ABB0
+{
+public:
+    void sub_00652660();
+    void sub_00652750();
+};
+
+extern "C" {
+Row DAT_007F0710[3] = {
+    { 0x48544341, 0, &Class_0072ABB0::sub_00652660 },   // 'ACTH'
+    { 0x45444146, 0, &Class_0072ABB0::sub_00652750 },   // 'FADE'
+    { 0x00000000, 0, 0 },   // none
+};
+}
+
+// ============================================================================
+// [VERIFIED] sub_0072AC10 (0x0072AC10, 65 B)
+// By: RRutherrfordd (Founder) | Flags: /O2 /Ot /Oy /G6 /Gd /GR /EHsc /Zp4
+// ============================================================================
+// bin: pc
+// va: 0x0072AC10
+// what: The start-up code of the 2-row table at 0x007F1A70 that says which member function handles
+// what: which four-letter key (0x584554): fills in the rows' functions; the keys are plain data.
+// tool: Claude Fable 5.2
+
+// sub_0072AC10 (PC 0x0072AC10, 65 bytes): the dynamic initializer the compiler writes for the table
+class Class_0072AC10;
+
+// Declared while the class is not known yet: the member pointer takes its general, 16-byte form.
+struct Row
+{
+    unsigned int m_Key;                      // +0x00  four letters, or 0 in the row that ends the table
+    int m_Field04;                           // +0x04
+    void (Class_0072AC10::*m_Function)();   // +0x08
+};
+
+class Class_0072AC10
+{
+public:
+    void sub_0065F8E0();
+};
+
+extern "C" {
+Row DAT_007F1A70[2] = {
+    { 0x00584554, 0, &Class_0072AC10::sub_0065F8E0 },   // 0x584554
+    { 0x00000000, 0, 0 },   // none
+};
+}
+
+// ============================================================================
+// [VERIFIED] sub_0072AC60 (0x0072AC60, 289 B)
+// By: RRutherrfordd (Founder) | Flags: /O2 /Ot /Oy /G6 /Gd /GR /EHsc /Zp4
+// ============================================================================
+// bin: pc
+// va: 0x0072AC60
+// what: The start-up code of the 10-row table at 0x007F1AA0 that says which member function handles
+// what: which four-letter key ('UVMD', 'FIMD', 'SHMD', 0x54494c, 'BLMD', 'ATST', 'ACMP', '2SID', 'PLMD'): fills in the rows' functions; the keys are plain data.
+// tool: Claude Fable 5.2
+
+// sub_0072AC60 (PC 0x0072AC60, 289 bytes): the dynamic initializer the compiler writes for the table
+class Class_0072AC60;
+
+// Declared while the class is not known yet: the member pointer takes its general, 16-byte form.
+struct Row
+{
+    unsigned int m_Key;                      // +0x00  four letters, or 0 in the row that ends the table
+    int m_Field04;                           // +0x04
+    void (Class_0072AC60::*m_Function)();   // +0x08
+};
+
+class Class_0072AC60
+{
+public:
+    void sub_00447FF0();
+    void sub_00517CD0();
+    void sub_00517CE0();
+    void sub_006524C0();
+    void sub_006524D0();
+    void sub_006524E0();
+    void sub_00652650();
+    void sub_006526F0();
+    void sub_0065FD40();
+};
+
+extern "C" {
+Row DAT_007F1AA0[10] = {
+    { 0x444D5655, 0, &Class_0072AC60::sub_006524D0 },   // 'UVMD'
+    { 0x444D4946, 0, &Class_0072AC60::sub_00517CD0 },   // 'FIMD'
+    { 0x444D4853, 0, &Class_0072AC60::sub_00517CE0 },   // 'SHMD'
+    { 0x0054494C, 0, &Class_0072AC60::sub_006526F0 },   // 0x54494c
+    { 0x444D4C42, 0, &Class_0072AC60::sub_00652650 },   // 'BLMD'
+    { 0x54535441, 0, &Class_0072AC60::sub_006524C0 },   // 'ATST'
+    { 0x504D4341, 0, &Class_0072AC60::sub_00447FF0 },   // 'ACMP'
+    { 0x44495332, 0, &Class_0072AC60::sub_006524E0 },   // '2SID'
+    { 0x444D4C50, 0, &Class_0072AC60::sub_0065FD40 },   // 'PLMD'
+    { 0x00000000, 0, 0 },   // none
+};
+}
+
 // ============================================================================
 // [VERIFIED] sub_0072AD90 (0x0072AD90, 35 B)
 // By: dnb4ever | Flags: /O2 /Ot /Oy /G6 /Gd /GR /EHsc /Zp4
@@ -692163,7 +692506,42 @@ extern "C" void sub_0072AD90()
     DAT_00831648 = v;
 }
 
-// [TODO] 0x0072ADC0 sub_0072ADC0 (93 B)
+// ============================================================================
+// [VERIFIED] sub_0072ADC0 (0x0072ADC0, 93 B)
+// By: RRutherrfordd (Founder) | Flags: /O2 /Ot /Oy /G6 /Gd /GR /EHsc /Zp4
+// ============================================================================
+// bin: pc
+// va: 0x0072ADC0
+// what: The start-up code of the 3-row table at 0x007F1A28 that says which member function handles
+// what: which four-letter key ('ACTH', 'FADE'): fills in the rows' functions; the keys are plain data.
+// tool: Claude Fable 5.2
+
+// sub_0072ADC0 (PC 0x0072ADC0, 93 bytes): the dynamic initializer the compiler writes for the table
+class Class_0072ADC0;
+
+// Declared while the class is not known yet: the member pointer takes its general, 16-byte form.
+struct Row
+{
+    unsigned int m_Key;                      // +0x00  four letters, or 0 in the row that ends the table
+    int m_Field04;                           // +0x04
+    void (Class_0072ADC0::*m_Function)();   // +0x08
+};
+
+class Class_0072ADC0
+{
+public:
+    void sub_00652660();
+    void sub_00652750();
+};
+
+extern "C" {
+Row DAT_007F1A28[3] = {
+    { 0x48544341, 0, &Class_0072ADC0::sub_00652660 },   // 'ACTH'
+    { 0x45444146, 0, &Class_0072ADC0::sub_00652750 },   // 'FADE'
+    { 0x00000000, 0, 0 },   // none
+};
+}
+
 // ============================================================================
 // [VERIFIED] sub_0072AE20 (0x0072AE20, 13 B)
 // By: RRutherrfordd (Founder) | Flags: /O2 /Ot /Oy /G6 /Gd /GR /EHsc /Zp4
@@ -693199,21 +693577,614 @@ void sub_0072B2B0() {
   } while (n != 0);
 }
 
-// [TODO] 0x0072B310 sub_0072B310 (93 B)
-// [TODO] 0x0072B370 sub_0072B370 (177 B)
-// [TODO] 0x0072B430 sub_0072B430 (261 B)
-// [TODO] 0x0072B540 sub_0072B540 (93 B)
-// [TODO] 0x0072B5A0 sub_0072B5A0 (65 B)
-// [TODO] 0x0072B5F0 sub_0072B5F0 (149 B)
-// [TODO] 0x0072B690 sub_0072B690 (233 B)
-// [TODO] 0x0072B780 sub_0072B780 (93 B)
-// [TODO] 0x0072B7E0 sub_0072B7E0 (401 B)
-// [TODO] 0x0072B980 sub_0072B980 (149 B)
-// [TODO] 0x0072BA20 sub_0072BA20 (121 B)
-// [TODO] 0x0072BAA0 sub_0072BAA0 (121 B)
-// [TODO] 0x0072BB20 sub_0072BB20 (93 B)
-// [TODO] 0x0072BB80 sub_0072BB80 (205 B)
-// [TODO] 0x0072BC50 sub_0072BC50 (93 B)
+// ============================================================================
+// [VERIFIED] sub_0072B310 (0x0072B310, 93 B)
+// By: RRutherrfordd (Founder) | Flags: /O2 /Ot /Oy /G6 /Gd /GR /EHsc /Zp4
+// ============================================================================
+// bin: pc
+// va: 0x0072B310
+// what: The start-up code of the 3-row table at 0x007FB7F0 that says which member function handles
+// what: which four-letter key (0x584554, 'REFL'): fills in the rows' functions; the keys are plain data.
+// tool: Claude Fable 5.2
+
+// sub_0072B310 (PC 0x0072B310, 93 bytes): the dynamic initializer the compiler writes for the table
+class Class_0072B310;
+
+// Declared while the class is not known yet: the member pointer takes its general, 16-byte form.
+struct Row
+{
+    unsigned int m_Key;                      // +0x00  four letters, or 0 in the row that ends the table
+    int m_Field04;                           // +0x04
+    void (Class_0072B310::*m_Function)();   // +0x08
+};
+
+class Class_0072B310
+{
+public:
+    void sub_00705440();
+    void sub_00709480();
+};
+
+extern "C" {
+Row DAT_007FB7F0[3] = {
+    { 0x00584554, 0, &Class_0072B310::sub_00709480 },   // 0x584554
+    { 0x4C464552, 0, &Class_0072B310::sub_00705440 },   // 'REFL'
+    { 0x00000000, 0, 0 },   // none
+};
+}
+
+// ============================================================================
+// [VERIFIED] sub_0072B370 (0x0072B370, 177 B)
+// By: RRutherrfordd (Founder) | Flags: /O2 /Ot /Oy /G6 /Gd /GR /EHsc /Zp4
+// ============================================================================
+// bin: pc
+// va: 0x0072B370
+// what: The start-up code of the 6-row table at 0x007FB838 that says which member function handles
+// what: which four-letter key ('AMBI', 'DIFF', 'EMIS', 'SPEC', 'ENVB'): fills in the rows' functions; the keys are plain data.
+// tool: Claude Fable 5.2
+
+// sub_0072B370 (PC 0x0072B370, 177 bytes): the dynamic initializer the compiler writes for the table
+class Class_0072B370;
+
+// Declared while the class is not known yet: the member pointer takes its general, 16-byte form.
+struct Row
+{
+    unsigned int m_Key;                      // +0x00  four letters, or 0 in the row that ends the table
+    int m_Field04;                           // +0x04
+    void (Class_0072B370::*m_Function)();   // +0x08
+};
+
+class Class_0072B370
+{
+public:
+    void sub_00652710();
+    void sub_00652720();
+    void sub_00652730();
+    void sub_00652740();
+    void sub_00708120();
+};
+
+extern "C" {
+Row DAT_007FB838[6] = {
+    { 0x49424D41, 0, &Class_0072B370::sub_00652710 },   // 'AMBI'
+    { 0x46464944, 0, &Class_0072B370::sub_00652720 },   // 'DIFF'
+    { 0x53494D45, 0, &Class_0072B370::sub_00652740 },   // 'EMIS'
+    { 0x43455053, 0, &Class_0072B370::sub_00652730 },   // 'SPEC'
+    { 0x42564E45, 0, &Class_0072B370::sub_00708120 },   // 'ENVB'
+    { 0x00000000, 0, 0 },   // none
+};
+}
+
+// ============================================================================
+// [VERIFIED] sub_0072B430 (0x0072B430, 261 B)
+// By: RRutherrfordd (Founder) | Flags: /O2 /Ot /Oy /G6 /Gd /GR /EHsc /Zp4
+// ============================================================================
+// bin: pc
+// va: 0x0072B430
+// what: The start-up code of the 9-row table at 0x007FB718 that says which member function handles
+// what: which four-letter key ('UVMD', 'FIMD', 'SHMD', 0x54494c, 'BLMD', 'ATST', 'ACMP', '2SID'): fills in the rows' functions; the keys are plain data.
+// tool: Claude Fable 5.2
+
+// sub_0072B430 (PC 0x0072B430, 261 bytes): the dynamic initializer the compiler writes for the table
+class Class_0072B430;
+
+// Declared while the class is not known yet: the member pointer takes its general, 16-byte form.
+struct Row
+{
+    unsigned int m_Key;                      // +0x00  four letters, or 0 in the row that ends the table
+    int m_Field04;                           // +0x04
+    void (Class_0072B430::*m_Function)();   // +0x08
+};
+
+class Class_0072B430
+{
+public:
+    void sub_00447FF0();
+    void sub_00517CD0();
+    void sub_00517CE0();
+    void sub_006524C0();
+    void sub_006524D0();
+    void sub_006524E0();
+    void sub_00652650();
+    void sub_006526F0();
+};
+
+extern "C" {
+Row DAT_007FB718[9] = {
+    { 0x444D5655, 0, &Class_0072B430::sub_006524D0 },   // 'UVMD'
+    { 0x444D4946, 0, &Class_0072B430::sub_00517CD0 },   // 'FIMD'
+    { 0x444D4853, 0, &Class_0072B430::sub_00517CE0 },   // 'SHMD'
+    { 0x0054494C, 0, &Class_0072B430::sub_006526F0 },   // 0x54494c
+    { 0x444D4C42, 0, &Class_0072B430::sub_00652650 },   // 'BLMD'
+    { 0x54535441, 0, &Class_0072B430::sub_006524C0 },   // 'ATST'
+    { 0x504D4341, 0, &Class_0072B430::sub_00447FF0 },   // 'ACMP'
+    { 0x44495332, 0, &Class_0072B430::sub_006524E0 },   // '2SID'
+    { 0x00000000, 0, 0 },   // none
+};
+}
+
+// ============================================================================
+// [VERIFIED] sub_0072B540 (0x0072B540, 93 B)
+// By: RRutherrfordd (Founder) | Flags: /O2 /Ot /Oy /G6 /Gd /GR /EHsc /Zp4
+// ============================================================================
+// bin: pc
+// va: 0x0072B540
+// what: The start-up code of the 3-row table at 0x007FB6D0 that says which member function handles
+// what: which four-letter key ('ACTH', 'FADE'): fills in the rows' functions; the keys are plain data.
+// tool: Claude Fable 5.2
+
+// sub_0072B540 (PC 0x0072B540, 93 bytes): the dynamic initializer the compiler writes for the table
+class Class_0072B540;
+
+// Declared while the class is not known yet: the member pointer takes its general, 16-byte form.
+struct Row
+{
+    unsigned int m_Key;                      // +0x00  four letters, or 0 in the row that ends the table
+    int m_Field04;                           // +0x04
+    void (Class_0072B540::*m_Function)();   // +0x08
+};
+
+class Class_0072B540
+{
+public:
+    void sub_00652660();
+    void sub_00652750();
+};
+
+extern "C" {
+Row DAT_007FB6D0[3] = {
+    { 0x48544341, 0, &Class_0072B540::sub_00652660 },   // 'ACTH'
+    { 0x45444146, 0, &Class_0072B540::sub_00652750 },   // 'FADE'
+    { 0x00000000, 0, 0 },   // none
+};
+}
+
+// ============================================================================
+// [VERIFIED] sub_0072B5A0 (0x0072B5A0, 65 B)
+// By: RRutherrfordd (Founder) | Flags: /O2 /Ot /Oy /G6 /Gd /GR /EHsc /Zp4
+// ============================================================================
+// bin: pc
+// va: 0x0072B5A0
+// what: The start-up code of the 2-row table at 0x007FB9D8 that says which member function handles
+// what: which four-letter key (0x584554): fills in the rows' functions; the keys are plain data.
+// tool: Claude Fable 5.2
+
+// sub_0072B5A0 (PC 0x0072B5A0, 65 bytes): the dynamic initializer the compiler writes for the table
+class Class_0072B5A0;
+
+// Declared while the class is not known yet: the member pointer takes its general, 16-byte form.
+struct Row
+{
+    unsigned int m_Key;                      // +0x00  four letters, or 0 in the row that ends the table
+    int m_Field04;                           // +0x04
+    void (Class_0072B5A0::*m_Function)();   // +0x08
+};
+
+class Class_0072B5A0
+{
+public:
+    void sub_00709480();
+};
+
+extern "C" {
+Row DAT_007FB9D8[2] = {
+    { 0x00584554, 0, &Class_0072B5A0::sub_00709480 },   // 0x584554
+    { 0x00000000, 0, 0 },   // none
+};
+}
+
+// ============================================================================
+// [VERIFIED] sub_0072B5F0 (0x0072B5F0, 149 B)
+// By: RRutherrfordd (Founder) | Flags: /O2 /Ot /Oy /G6 /Gd /GR /EHsc /Zp4
+// ============================================================================
+// bin: pc
+// va: 0x0072B5F0
+// what: The start-up code of the 5-row table at 0x007FBA08 that says which member function handles
+// what: which four-letter key ('PSCE', 'BLMD', 'ATST', 'ACMP'): fills in the rows' functions; the keys are plain data.
+// tool: Claude Fable 5.2
+
+// sub_0072B5F0 (PC 0x0072B5F0, 149 bytes): the dynamic initializer the compiler writes for the table
+class Class_0072B5F0;
+
+// Declared while the class is not known yet: the member pointer takes its general, 16-byte form.
+struct Row
+{
+    unsigned int m_Key;                      // +0x00  four letters, or 0 in the row that ends the table
+    int m_Field04;                           // +0x04
+    void (Class_0072B5F0::*m_Function)();   // +0x08
+};
+
+class Class_0072B5F0
+{
+public:
+    void sub_00447FF0();
+    void sub_006524C0();
+    void sub_00652650();
+    void sub_0065B5F0();
+};
+
+extern "C" {
+Row DAT_007FBA08[5] = {
+    { 0x45435350, 0, &Class_0072B5F0::sub_0065B5F0 },   // 'PSCE'
+    { 0x444D4C42, 0, &Class_0072B5F0::sub_00652650 },   // 'BLMD'
+    { 0x54535441, 0, &Class_0072B5F0::sub_006524C0 },   // 'ATST'
+    { 0x504D4341, 0, &Class_0072B5F0::sub_00447FF0 },   // 'ACMP'
+    { 0x00000000, 0, 0 },   // none
+};
+}
+
+// ============================================================================
+// [VERIFIED] sub_0072B690 (0x0072B690, 233 B)
+// By: RRutherrfordd (Founder) | Flags: /O2 /Ot /Oy /G6 /Gd /GR /EHsc /Zp4
+// ============================================================================
+// bin: pc
+// va: 0x0072B690
+// what: The start-up code of the 8-row table at 0x007FB918 that says which member function handles
+// what: which four-letter key ('PSSZ', 'PSSA', 'PSSB', 'PSCA', 'PSCB', 'PSCC', 'PSCS'): fills in the rows' functions; the keys are plain data.
+// tool: Claude Fable 5.2
+
+// sub_0072B690 (PC 0x0072B690, 233 bytes): the dynamic initializer the compiler writes for the table
+class Class_0072B690;
+
+// Declared while the class is not known yet: the member pointer takes its general, 16-byte form.
+struct Row
+{
+    unsigned int m_Key;                      // +0x00  four letters, or 0 in the row that ends the table
+    int m_Field04;                           // +0x04
+    void (Class_0072B690::*m_Function)();   // +0x08
+};
+
+class Class_0072B690
+{
+public:
+    void sub_0065AE20();
+    void sub_0065AE30();
+    void sub_007050D0();
+    void sub_007050E0();
+    void sub_00708100();
+    void sub_00708110();
+    void sub_00708120();
+};
+
+extern "C" {
+Row DAT_007FB918[8] = {
+    { 0x5A535350, 0, &Class_0072B690::sub_00708120 },   // 'PSSZ'
+    { 0x41535350, 0, &Class_0072B690::sub_0065AE20 },   // 'PSSA'
+    { 0x42535350, 0, &Class_0072B690::sub_0065AE30 },   // 'PSSB'
+    { 0x41435350, 0, &Class_0072B690::sub_00708100 },   // 'PSCA'
+    { 0x42435350, 0, &Class_0072B690::sub_00708110 },   // 'PSCB'
+    { 0x43435350, 0, &Class_0072B690::sub_007050D0 },   // 'PSCC'
+    { 0x53435350, 0, &Class_0072B690::sub_007050E0 },   // 'PSCS'
+    { 0x00000000, 0, 0 },   // none
+};
+}
+
+// ============================================================================
+// [VERIFIED] sub_0072B780 (0x0072B780, 93 B)
+// By: RRutherrfordd (Founder) | Flags: /O2 /Ot /Oy /G6 /Gd /GR /EHsc /Zp4
+// ============================================================================
+// bin: pc
+// va: 0x0072B780
+// what: The start-up code of the 3-row table at 0x007FBC28 that says which member function handles
+// what: which four-letter key (0x584554, 'TTEX'): fills in the rows' functions; the keys are plain data.
+// tool: Claude Fable 5.2
+
+// sub_0072B780 (PC 0x0072B780, 93 bytes): the dynamic initializer the compiler writes for the table
+class Class_0072B780;
+
+// Declared while the class is not known yet: the member pointer takes its general, 16-byte form.
+struct Row
+{
+    unsigned int m_Key;                      // +0x00  four letters, or 0 in the row that ends the table
+    int m_Field04;                           // +0x04
+    void (Class_0072B780::*m_Function)();   // +0x08
+};
+
+class Class_0072B780
+{
+public:
+    void sub_00705440();
+    void sub_00709480();
+};
+
+extern "C" {
+Row DAT_007FBC28[3] = {
+    { 0x00584554, 0, &Class_0072B780::sub_00709480 },   // 0x584554
+    { 0x58455454, 0, &Class_0072B780::sub_00705440 },   // 'TTEX'
+    { 0x00000000, 0, 0 },   // none
+};
+}
+
+// ============================================================================
+// [VERIFIED] sub_0072B7E0 (0x0072B7E0, 401 B)
+// By: RRutherrfordd (Founder) | Flags: /O2 /Ot /Oy /G6 /Gd /GR /EHsc /Zp4
+// ============================================================================
+// bin: pc
+// va: 0x0072B7E0
+// what: The start-up code of the 14-row table at 0x007FBC70 that says which member function handles
+// what: which four-letter key ('UVMD', 'FIMD', 'SHMD', 0x54494c, 'BLMD', 'ATST', 'ACMP', '2SID', 'TBLM', 'CLYR', 'MCBV', 'CBVP', 'CBVY'): fills in the rows' functions; the keys are plain data.
+// tool: Claude Fable 5.2
+
+// sub_0072B7E0 (PC 0x0072B7E0, 401 bytes): the dynamic initializer the compiler writes for the table
+class Class_0072B7E0;
+
+// Declared while the class is not known yet: the member pointer takes its general, 16-byte form.
+struct Row
+{
+    unsigned int m_Key;                      // +0x00  four letters, or 0 in the row that ends the table
+    int m_Field04;                           // +0x04
+    void (Class_0072B7E0::*m_Function)();   // +0x08
+};
+
+class Class_0072B7E0
+{
+public:
+    void sub_00447FF0();
+    void sub_00517CD0();
+    void sub_00517CE0();
+    void sub_006524C0();
+    void sub_006524D0();
+    void sub_006524E0();
+    void sub_00652650();
+    void sub_006526F0();
+    void sub_0065AE20();
+    void sub_00705470();
+    void sub_00705490();
+    void sub_00708110();
+    void sub_00708120();
+};
+
+extern "C" {
+Row DAT_007FBC70[14] = {
+    { 0x444D5655, 0, &Class_0072B7E0::sub_006524D0 },   // 'UVMD'
+    { 0x444D4946, 0, &Class_0072B7E0::sub_00517CD0 },   // 'FIMD'
+    { 0x444D4853, 0, &Class_0072B7E0::sub_00517CE0 },   // 'SHMD'
+    { 0x0054494C, 0, &Class_0072B7E0::sub_006526F0 },   // 0x54494c
+    { 0x444D4C42, 0, &Class_0072B7E0::sub_00652650 },   // 'BLMD'
+    { 0x54535441, 0, &Class_0072B7E0::sub_006524C0 },   // 'ATST'
+    { 0x504D4341, 0, &Class_0072B7E0::sub_00447FF0 },   // 'ACMP'
+    { 0x44495332, 0, &Class_0072B7E0::sub_006524E0 },   // '2SID'
+    { 0x4D4C4254, 0, &Class_0072B7E0::sub_00708120 },   // 'TBLM'
+    { 0x52594C43, 0, &Class_0072B7E0::sub_0065AE20 },   // 'CLYR'
+    { 0x5642434D, 0, &Class_0072B7E0::sub_00705470 },   // 'MCBV'
+    { 0x50564243, 0, &Class_0072B7E0::sub_00705490 },   // 'CBVP'
+    { 0x59564243, 0, &Class_0072B7E0::sub_00708110 },   // 'CBVY'
+    { 0x00000000, 0, 0 },   // none
+};
+}
+
+// ============================================================================
+// [VERIFIED] sub_0072B980 (0x0072B980, 149 B)
+// By: RRutherrfordd (Founder) | Flags: /O2 /Ot /Oy /G6 /Gd /GR /EHsc /Zp4
+// ============================================================================
+// bin: pc
+// va: 0x0072B980
+// what: The start-up code of the 5-row table at 0x007FBBB0 that says which member function handles
+// what: which four-letter key ('AMBI', 'DIFF', 'EMIS', 'SPEC'): fills in the rows' functions; the keys are plain data.
+// tool: Claude Fable 5.2
+
+// sub_0072B980 (PC 0x0072B980, 149 bytes): the dynamic initializer the compiler writes for the table
+class Class_0072B980;
+
+// Declared while the class is not known yet: the member pointer takes its general, 16-byte form.
+struct Row
+{
+    unsigned int m_Key;                      // +0x00  four letters, or 0 in the row that ends the table
+    int m_Field04;                           // +0x04
+    void (Class_0072B980::*m_Function)();   // +0x08
+};
+
+class Class_0072B980
+{
+public:
+    void sub_00652710();
+    void sub_00652720();
+    void sub_00652730();
+    void sub_00652740();
+};
+
+extern "C" {
+Row DAT_007FBBB0[5] = {
+    { 0x49424D41, 0, &Class_0072B980::sub_00652710 },   // 'AMBI'
+    { 0x46464944, 0, &Class_0072B980::sub_00652720 },   // 'DIFF'
+    { 0x53494D45, 0, &Class_0072B980::sub_00652740 },   // 'EMIS'
+    { 0x43455053, 0, &Class_0072B980::sub_00652730 },   // 'SPEC'
+    { 0x00000000, 0, 0 },   // none
+};
+}
+
+// ============================================================================
+// [VERIFIED] sub_0072BA20 (0x0072BA20, 121 B)
+// By: RRutherrfordd (Founder) | Flags: /O2 /Ot /Oy /G6 /Gd /GR /EHsc /Zp4
+// ============================================================================
+// bin: pc
+// va: 0x0072BA20
+// what: The start-up code of the 4-row table at 0x007FBB50 that says which member function handles
+// what: which four-letter key ('ACTH', 'FADE', 'CBVV'): fills in the rows' functions; the keys are plain data.
+// tool: Claude Fable 5.2
+
+// sub_0072BA20 (PC 0x0072BA20, 121 bytes): the dynamic initializer the compiler writes for the table
+class Class_0072BA20;
+
+// Declared while the class is not known yet: the member pointer takes its general, 16-byte form.
+struct Row
+{
+    unsigned int m_Key;                      // +0x00  four letters, or 0 in the row that ends the table
+    int m_Field04;                           // +0x04
+    void (Class_0072BA20::*m_Function)();   // +0x08
+};
+
+class Class_0072BA20
+{
+public:
+    void sub_00652660();
+    void sub_00652750();
+    void sub_00705F50();
+};
+
+extern "C" {
+Row DAT_007FBB50[4] = {
+    { 0x48544341, 0, &Class_0072BA20::sub_00652660 },   // 'ACTH'
+    { 0x45444146, 0, &Class_0072BA20::sub_00652750 },   // 'FADE'
+    { 0x56564243, 0, &Class_0072BA20::sub_00705F50 },   // 'CBVV'
+    { 0x00000000, 0, 0 },   // none
+};
+}
+
+// ============================================================================
+// [VERIFIED] sub_0072BAA0 (0x0072BAA0, 121 B)
+// By: RRutherrfordd (Founder) | Flags: /O2 /Ot /Oy /G6 /Gd /GR /EHsc /Zp4
+// ============================================================================
+// bin: pc
+// va: 0x0072BAA0
+// what: The start-up code of the 4-row table at 0x007FBF40 that says which member function handles
+// what: which four-letter key ('DIFF', 'SPEC', 'EMIS'): fills in the rows' functions; the keys are plain data.
+// tool: Claude Fable 5.2
+
+// sub_0072BAA0 (PC 0x0072BAA0, 121 bytes): the dynamic initializer the compiler writes for the table
+class Class_0072BAA0;
+
+// Declared while the class is not known yet: the member pointer takes its general, 16-byte form.
+struct Row
+{
+    unsigned int m_Key;                      // +0x00  four letters, or 0 in the row that ends the table
+    int m_Field04;                           // +0x04
+    void (Class_0072BAA0::*m_Function)();   // +0x08
+};
+
+class Class_0072BAA0
+{
+public:
+    void sub_00652720();
+    void sub_00652740();
+    void sub_00706660();
+};
+
+extern "C" {
+Row DAT_007FBF40[4] = {
+    { 0x46464944, 0, &Class_0072BAA0::sub_00652720 },   // 'DIFF'
+    { 0x43455053, 0, &Class_0072BAA0::sub_00706660 },   // 'SPEC'
+    { 0x53494D45, 0, &Class_0072BAA0::sub_00652740 },   // 'EMIS'
+    { 0x00000000, 0, 0 },   // none
+};
+}
+
+// ============================================================================
+// [VERIFIED] sub_0072BB20 (0x0072BB20, 93 B)
+// By: RRutherrfordd (Founder) | Flags: /O2 /Ot /Oy /G6 /Gd /GR /EHsc /Zp4
+// ============================================================================
+// bin: pc
+// va: 0x0072BB20
+// what: The start-up code of the 3-row table at 0x007FBFA0 that says which member function handles
+// what: which four-letter key (0x584554, 'TTEX'): fills in the rows' functions; the keys are plain data.
+// tool: Claude Fable 5.2
+
+// sub_0072BB20 (PC 0x0072BB20, 93 bytes): the dynamic initializer the compiler writes for the table
+class Class_0072BB20;
+
+// Declared while the class is not known yet: the member pointer takes its general, 16-byte form.
+struct Row
+{
+    unsigned int m_Key;                      // +0x00  four letters, or 0 in the row that ends the table
+    int m_Field04;                           // +0x04
+    void (Class_0072BB20::*m_Function)();   // +0x08
+};
+
+class Class_0072BB20
+{
+public:
+    void sub_00706630();
+    void sub_00709480();
+};
+
+extern "C" {
+Row DAT_007FBFA0[3] = {
+    { 0x00584554, 0, &Class_0072BB20::sub_00709480 },   // 0x584554
+    { 0x58455454, 0, &Class_0072BB20::sub_00706630 },   // 'TTEX'
+    { 0x00000000, 0, 0 },   // none
+};
+}
+
+// ============================================================================
+// [VERIFIED] sub_0072BB80 (0x0072BB80, 205 B)
+// By: RRutherrfordd (Founder) | Flags: /O2 /Ot /Oy /G6 /Gd /GR /EHsc /Zp4
+// ============================================================================
+// bin: pc
+// va: 0x0072BB80
+// what: The start-up code of the 7-row table at 0x007FBE98 that says which member function handles
+// what: which four-letter key ('UVMD', 'FIMD', 'SHMD', 'BLMD', 'ATST', 'ACMP'): fills in the rows' functions; the keys are plain data.
+// tool: Claude Fable 5.2
+
+// sub_0072BB80 (PC 0x0072BB80, 205 bytes): the dynamic initializer the compiler writes for the table
+class Class_0072BB80;
+
+// Declared while the class is not known yet: the member pointer takes its general, 16-byte form.
+struct Row
+{
+    unsigned int m_Key;                      // +0x00  four letters, or 0 in the row that ends the table
+    int m_Field04;                           // +0x04
+    void (Class_0072BB80::*m_Function)();   // +0x08
+};
+
+class Class_0072BB80
+{
+public:
+    void sub_00447FF0();
+    void sub_00517CD0();
+    void sub_00517CE0();
+    void sub_006524C0();
+    void sub_006524D0();
+    void sub_00652650();
+};
+
+extern "C" {
+Row DAT_007FBE98[7] = {
+    { 0x444D5655, 0, &Class_0072BB80::sub_006524D0 },   // 'UVMD'
+    { 0x444D4946, 0, &Class_0072BB80::sub_00517CD0 },   // 'FIMD'
+    { 0x444D4853, 0, &Class_0072BB80::sub_00517CE0 },   // 'SHMD'
+    { 0x444D4C42, 0, &Class_0072BB80::sub_00652650 },   // 'BLMD'
+    { 0x54535441, 0, &Class_0072BB80::sub_006524C0 },   // 'ATST'
+    { 0x504D4341, 0, &Class_0072BB80::sub_00447FF0 },   // 'ACMP'
+    { 0x00000000, 0, 0 },   // none
+};
+}
+
+// ============================================================================
+// [VERIFIED] sub_0072BC50 (0x0072BC50, 93 B)
+// By: RRutherrfordd (Founder) | Flags: /O2 /Ot /Oy /G6 /Gd /GR /EHsc /Zp4
+// ============================================================================
+// bin: pc
+// va: 0x0072BC50
+// what: The start-up code of the 3-row table at 0x007FBE50 that says which member function handles
+// what: which four-letter key ('SHIN', 'FADE'): fills in the rows' functions; the keys are plain data.
+// tool: Claude Fable 5.2
+
+// sub_0072BC50 (PC 0x0072BC50, 93 bytes): the dynamic initializer the compiler writes for the table
+class Class_0072BC50;
+
+// Declared while the class is not known yet: the member pointer takes its general, 16-byte form.
+struct Row
+{
+    unsigned int m_Key;                      // +0x00  four letters, or 0 in the row that ends the table
+    int m_Field04;                           // +0x04
+    void (Class_0072BC50::*m_Function)();   // +0x08
+};
+
+class Class_0072BC50
+{
+public:
+    void sub_00438400();
+    void sub_00652750();
+};
+
+extern "C" {
+Row DAT_007FBE50[3] = {
+    { 0x4E494853, 0, &Class_0072BC50::sub_00438400 },   // 'SHIN'
+    { 0x45444146, 0, &Class_0072BC50::sub_00652750 },   // 'FADE'
+    { 0x00000000, 0, 0 },   // none
+};
+}
+
 // ============================================================================
 // [VERIFIED] sub_0072BCB0 (0x0072BCB0, 35 B)
 // By: dnb4ever | Flags: /O2 /Ot /Oy /G6 /Gd /GR /EHsc /Zp4
@@ -693235,17 +694206,439 @@ extern "C" void sub_0072BCB0()
     DAT_0085D768 = v;
 }
 
-// [TODO] 0x0072BCE0 sub_0072BCE0 (93 B)
-// [TODO] 0x0072BD40 sub_0072BD40 (261 B)
-// [TODO] 0x0072BE50 sub_0072BE50 (93 B)
-// [TODO] 0x0072BEB0 sub_0072BEB0 (93 B)
-// [TODO] 0x0072BF10 sub_0072BF10 (149 B)
-// [TODO] 0x0072BFB0 sub_0072BFB0 (93 B)
-// [TODO] 0x0072C010 sub_0072C010 (205 B)
-// [TODO] 0x0072C0E0 sub_0072C0E0 (149 B)
-// [TODO] 0x0072C180 sub_0072C180 (65 B)
-// [TODO] 0x0072C1D0 sub_0072C1D0 (261 B)
-// [TODO] 0x0072C2E0 sub_0072C2E0 (93 B)
+// ============================================================================
+// [VERIFIED] sub_0072BCE0 (0x0072BCE0, 93 B)
+// By: RRutherrfordd (Founder) | Flags: /O2 /Ot /Oy /G6 /Gd /GR /EHsc /Zp4
+// ============================================================================
+// bin: pc
+// va: 0x0072BCE0
+// what: The start-up code of the 3-row table at 0x007FC198 that says which member function handles
+// what: which four-letter key (0x584554, 'TTEX'): fills in the rows' functions; the keys are plain data.
+// tool: Claude Fable 5.2
+
+// sub_0072BCE0 (PC 0x0072BCE0, 93 bytes): the dynamic initializer the compiler writes for the table
+class Class_0072BCE0;
+
+// Declared while the class is not known yet: the member pointer takes its general, 16-byte form.
+struct Row
+{
+    unsigned int m_Key;                      // +0x00  four letters, or 0 in the row that ends the table
+    int m_Field04;                           // +0x04
+    void (Class_0072BCE0::*m_Function)();   // +0x08
+};
+
+class Class_0072BCE0
+{
+public:
+    void sub_00705440();
+    void sub_00709480();
+};
+
+extern "C" {
+Row DAT_007FC198[3] = {
+    { 0x00584554, 0, &Class_0072BCE0::sub_00709480 },   // 0x584554
+    { 0x58455454, 0, &Class_0072BCE0::sub_00705440 },   // 'TTEX'
+    { 0x00000000, 0, 0 },   // none
+};
+}
+
+// ============================================================================
+// [VERIFIED] sub_0072BD40 (0x0072BD40, 261 B)
+// By: RRutherrfordd (Founder) | Flags: /O2 /Ot /Oy /G6 /Gd /GR /EHsc /Zp4
+// ============================================================================
+// bin: pc
+// va: 0x0072BD40
+// what: The start-up code of the 9-row table at 0x007FC0C0 that says which member function handles
+// what: which four-letter key ('UVMD', 'FIMD', 'SHMD', 0x54494c, 'BLMD', 'ATST', 'ACMP', '2SID'): fills in the rows' functions; the keys are plain data.
+// tool: Claude Fable 5.2
+
+// sub_0072BD40 (PC 0x0072BD40, 261 bytes): the dynamic initializer the compiler writes for the table
+class Class_0072BD40;
+
+// Declared while the class is not known yet: the member pointer takes its general, 16-byte form.
+struct Row
+{
+    unsigned int m_Key;                      // +0x00  four letters, or 0 in the row that ends the table
+    int m_Field04;                           // +0x04
+    void (Class_0072BD40::*m_Function)();   // +0x08
+};
+
+class Class_0072BD40
+{
+public:
+    void sub_00447FF0();
+    void sub_00517CD0();
+    void sub_00517CE0();
+    void sub_006524C0();
+    void sub_006524D0();
+    void sub_006524E0();
+    void sub_00652650();
+    void sub_006526F0();
+};
+
+extern "C" {
+Row DAT_007FC0C0[9] = {
+    { 0x444D5655, 0, &Class_0072BD40::sub_006524D0 },   // 'UVMD'
+    { 0x444D4946, 0, &Class_0072BD40::sub_00517CD0 },   // 'FIMD'
+    { 0x444D4853, 0, &Class_0072BD40::sub_00517CE0 },   // 'SHMD'
+    { 0x0054494C, 0, &Class_0072BD40::sub_006526F0 },   // 0x54494c
+    { 0x444D4C42, 0, &Class_0072BD40::sub_00652650 },   // 'BLMD'
+    { 0x54535441, 0, &Class_0072BD40::sub_006524C0 },   // 'ATST'
+    { 0x504D4341, 0, &Class_0072BD40::sub_00447FF0 },   // 'ACMP'
+    { 0x44495332, 0, &Class_0072BD40::sub_006524E0 },   // '2SID'
+    { 0x00000000, 0, 0 },   // none
+};
+}
+
+// ============================================================================
+// [VERIFIED] sub_0072BE50 (0x0072BE50, 93 B)
+// By: RRutherrfordd (Founder) | Flags: /O2 /Ot /Oy /G6 /Gd /GR /EHsc /Zp4
+// ============================================================================
+// bin: pc
+// va: 0x0072BE50
+// what: The start-up code of the 3-row table at 0x007FC078 that says which member function handles
+// what: which four-letter key ('ACTH', 'FADE'): fills in the rows' functions; the keys are plain data.
+// tool: Claude Fable 5.2
+
+// sub_0072BE50 (PC 0x0072BE50, 93 bytes): the dynamic initializer the compiler writes for the table
+class Class_0072BE50;
+
+// Declared while the class is not known yet: the member pointer takes its general, 16-byte form.
+struct Row
+{
+    unsigned int m_Key;                      // +0x00  four letters, or 0 in the row that ends the table
+    int m_Field04;                           // +0x04
+    void (Class_0072BE50::*m_Function)();   // +0x08
+};
+
+class Class_0072BE50
+{
+public:
+    void sub_00652660();
+    void sub_00652750();
+};
+
+extern "C" {
+Row DAT_007FC078[3] = {
+    { 0x48544341, 0, &Class_0072BE50::sub_00652660 },   // 'ACTH'
+    { 0x45444146, 0, &Class_0072BE50::sub_00652750 },   // 'FADE'
+    { 0x00000000, 0, 0 },   // none
+};
+}
+
+// ============================================================================
+// [VERIFIED] sub_0072BEB0 (0x0072BEB0, 93 B)
+// By: RRutherrfordd (Founder) | Flags: /O2 /Ot /Oy /G6 /Gd /GR /EHsc /Zp4
+// ============================================================================
+// bin: pc
+// va: 0x0072BEB0
+// what: The start-up code of the 3-row table at 0x007FC508 that says which member function handles
+// what: which four-letter key ('DIFF', 'EMIS'): fills in the rows' functions; the keys are plain data.
+// tool: Claude Fable 5.2
+
+// sub_0072BEB0 (PC 0x0072BEB0, 93 bytes): the dynamic initializer the compiler writes for the table
+class Class_0072BEB0;
+
+// Declared while the class is not known yet: the member pointer takes its general, 16-byte form.
+struct Row
+{
+    unsigned int m_Key;                      // +0x00  four letters, or 0 in the row that ends the table
+    int m_Field04;                           // +0x04
+    void (Class_0072BEB0::*m_Function)();   // +0x08
+};
+
+class Class_0072BEB0
+{
+public:
+    void sub_00438400();
+};
+
+extern "C" {
+Row DAT_007FC508[3] = {
+    { 0x46464944, 0, &Class_0072BEB0::sub_00438400 },   // 'DIFF'
+    { 0x53494D45, 0, &Class_0072BEB0::sub_00438400 },   // 'EMIS'
+    { 0x00000000, 0, 0 },   // none
+};
+}
+
+// ============================================================================
+// [VERIFIED] sub_0072BF10 (0x0072BF10, 149 B)
+// By: RRutherrfordd (Founder) | Flags: /O2 /Ot /Oy /G6 /Gd /GR /EHsc /Zp4
+// ============================================================================
+// bin: pc
+// va: 0x0072BF10
+// what: The start-up code of the 5-row table at 0x007FC550 that says which member function handles
+// what: which four-letter key (0x584554, 'REFL', 'SPCT', 'DMGT'): fills in the rows' functions; the keys are plain data.
+// tool: Claude Fable 5.2
+
+// sub_0072BF10 (PC 0x0072BF10, 149 bytes): the dynamic initializer the compiler writes for the table
+class Class_0072BF10;
+
+// Declared while the class is not known yet: the member pointer takes its general, 16-byte form.
+struct Row
+{
+    unsigned int m_Key;                      // +0x00  four letters, or 0 in the row that ends the table
+    int m_Field04;                           // +0x04
+    void (Class_0072BF10::*m_Function)();   // +0x08
+};
+
+class Class_0072BF10
+{
+public:
+    void sub_00708E30();
+    void sub_00708E60();
+    void sub_00708E90();
+    void sub_00708EC0();
+};
+
+extern "C" {
+Row DAT_007FC550[5] = {
+    { 0x00584554, 0, &Class_0072BF10::sub_00708E30 },   // 0x584554
+    { 0x4C464552, 0, &Class_0072BF10::sub_00708E60 },   // 'REFL'
+    { 0x54435053, 0, &Class_0072BF10::sub_00708E90 },   // 'SPCT'
+    { 0x54474D44, 0, &Class_0072BF10::sub_00708EC0 },   // 'DMGT'
+    { 0x00000000, 0, 0 },   // none
+};
+}
+
+// ============================================================================
+// [VERIFIED] sub_0072BFB0 (0x0072BFB0, 93 B)
+// By: RRutherrfordd (Founder) | Flags: /O2 /Ot /Oy /G6 /Gd /GR /EHsc /Zp4
+// ============================================================================
+// bin: pc
+// va: 0x0072BFB0
+// what: The start-up code of the 3-row table at 0x007FC4C0 that says which member function handles
+// what: which four-letter key ('UVMD', 'BLMD'): fills in the rows' functions; the keys are plain data.
+// tool: Claude Fable 5.2
+
+// sub_0072BFB0 (PC 0x0072BFB0, 93 bytes): the dynamic initializer the compiler writes for the table
+class Class_0072BFB0;
+
+// Declared while the class is not known yet: the member pointer takes its general, 16-byte form.
+struct Row
+{
+    unsigned int m_Key;                      // +0x00  four letters, or 0 in the row that ends the table
+    int m_Field04;                           // +0x04
+    void (Class_0072BFB0::*m_Function)();   // +0x08
+};
+
+class Class_0072BFB0
+{
+public:
+    void sub_00438400();
+    void sub_0065AE10();
+};
+
+extern "C" {
+Row DAT_007FC4C0[3] = {
+    { 0x444D5655, 0, &Class_0072BFB0::sub_00438400 },   // 'UVMD'
+    { 0x444D4C42, 0, &Class_0072BFB0::sub_0065AE10 },   // 'BLMD'
+    { 0x00000000, 0, 0 },   // none
+};
+}
+
+// ============================================================================
+// [VERIFIED] sub_0072C010 (0x0072C010, 205 B)
+// By: RRutherrfordd (Founder) | Flags: /O2 /Ot /Oy /G6 /Gd /GR /EHsc /Zp4
+// ============================================================================
+// bin: pc
+// va: 0x0072C010
+// what: The start-up code of the 7-row table at 0x007FC418 that says which member function handles
+// what: which four-letter key ('SHIN', 'FADE', 'SPEC', 'RFLC', 'TRAN', 'DMGE'): fills in the rows' functions; the keys are plain data.
+// tool: Claude Fable 5.2
+
+// sub_0072C010 (PC 0x0072C010, 205 bytes): the dynamic initializer the compiler writes for the table
+class Class_0072C010;
+
+// Declared while the class is not known yet: the member pointer takes its general, 16-byte form.
+struct Row
+{
+    unsigned int m_Key;                      // +0x00  four letters, or 0 in the row that ends the table
+    int m_Field04;                           // +0x04
+    void (Class_0072C010::*m_Function)();   // +0x08
+};
+
+class Class_0072C010
+{
+public:
+    void sub_00558E30();
+    void sub_0066D260();
+    void sub_00708780();
+    void sub_00708790();
+    void sub_007087A0();
+    void sub_00708EF0();
+};
+
+extern "C" {
+Row DAT_007FC418[7] = {
+    { 0x4E494853, 0, &Class_0072C010::sub_00708790 },   // 'SHIN'
+    { 0x45444146, 0, &Class_0072C010::sub_00708EF0 },   // 'FADE'
+    { 0x43455053, 0, &Class_0072C010::sub_00708780 },   // 'SPEC'
+    { 0x434C4652, 0, &Class_0072C010::sub_0066D260 },   // 'RFLC'
+    { 0x4E415254, 0, &Class_0072C010::sub_007087A0 },   // 'TRAN'
+    { 0x45474D44, 0, &Class_0072C010::sub_00558E30 },   // 'DMGE'
+    { 0x00000000, 0, 0 },   // none
+};
+}
+
+// ============================================================================
+// [VERIFIED] sub_0072C0E0 (0x0072C0E0, 149 B)
+// By: RRutherrfordd (Founder) | Flags: /O2 /Ot /Oy /G6 /Gd /GR /EHsc /Zp4
+// ============================================================================
+// bin: pc
+// va: 0x0072C0E0
+// what: The start-up code of the 5-row table at 0x007FC768 that says which member function handles
+// what: which four-letter key ('AMBI', 'DIFF', 'EMIS', 'SPEC'): fills in the rows' functions; the keys are plain data.
+// tool: Claude Fable 5.2
+
+// sub_0072C0E0 (PC 0x0072C0E0, 149 bytes): the dynamic initializer the compiler writes for the table
+class Class_0072C0E0;
+
+// Declared while the class is not known yet: the member pointer takes its general, 16-byte form.
+struct Row
+{
+    unsigned int m_Key;                      // +0x00  four letters, or 0 in the row that ends the table
+    int m_Field04;                           // +0x04
+    void (Class_0072C0E0::*m_Function)();   // +0x08
+};
+
+class Class_0072C0E0
+{
+public:
+    void sub_00652710();
+    void sub_00652720();
+    void sub_00652730();
+    void sub_00652740();
+};
+
+extern "C" {
+Row DAT_007FC768[5] = {
+    { 0x49424D41, 0, &Class_0072C0E0::sub_00652710 },   // 'AMBI'
+    { 0x46464944, 0, &Class_0072C0E0::sub_00652720 },   // 'DIFF'
+    { 0x53494D45, 0, &Class_0072C0E0::sub_00652740 },   // 'EMIS'
+    { 0x43455053, 0, &Class_0072C0E0::sub_00652730 },   // 'SPEC'
+    { 0x00000000, 0, 0 },   // none
+};
+}
+
+// ============================================================================
+// [VERIFIED] sub_0072C180 (0x0072C180, 65 B)
+// By: RRutherrfordd (Founder) | Flags: /O2 /Ot /Oy /G6 /Gd /GR /EHsc /Zp4
+// ============================================================================
+// bin: pc
+// va: 0x0072C180
+// what: The start-up code of the 2-row table at 0x007FC7E0 that says which member function handles
+// what: which four-letter key (0x584554): fills in the rows' functions; the keys are plain data.
+// tool: Claude Fable 5.2
+
+// sub_0072C180 (PC 0x0072C180, 65 bytes): the dynamic initializer the compiler writes for the table
+class Class_0072C180;
+
+// Declared while the class is not known yet: the member pointer takes its general, 16-byte form.
+struct Row
+{
+    unsigned int m_Key;                      // +0x00  four letters, or 0 in the row that ends the table
+    int m_Field04;                           // +0x04
+    void (Class_0072C180::*m_Function)();   // +0x08
+};
+
+class Class_0072C180
+{
+public:
+    void sub_00438400();
+};
+
+extern "C" {
+Row DAT_007FC7E0[2] = {
+    { 0x00584554, 0, &Class_0072C180::sub_00438400 },   // 0x584554
+    { 0x00000000, 0, 0 },   // none
+};
+}
+
+// ============================================================================
+// [VERIFIED] sub_0072C1D0 (0x0072C1D0, 261 B)
+// By: RRutherrfordd (Founder) | Flags: /O2 /Ot /Oy /G6 /Gd /GR /EHsc /Zp4
+// ============================================================================
+// bin: pc
+// va: 0x0072C1D0
+// what: The start-up code of the 9-row table at 0x007FC690 that says which member function handles
+// what: which four-letter key ('UVMD', 'FIMD', 'SHMD', 0x54494c, 'BLMD', 'ATST', 'ACMP', '2SID'): fills in the rows' functions; the keys are plain data.
+// tool: Claude Fable 5.2
+
+// sub_0072C1D0 (PC 0x0072C1D0, 261 bytes): the dynamic initializer the compiler writes for the table
+class Class_0072C1D0;
+
+// Declared while the class is not known yet: the member pointer takes its general, 16-byte form.
+struct Row
+{
+    unsigned int m_Key;                      // +0x00  four letters, or 0 in the row that ends the table
+    int m_Field04;                           // +0x04
+    void (Class_0072C1D0::*m_Function)();   // +0x08
+};
+
+class Class_0072C1D0
+{
+public:
+    void sub_00447FF0();
+    void sub_00517CD0();
+    void sub_00517CE0();
+    void sub_006524C0();
+    void sub_006524D0();
+    void sub_006524E0();
+    void sub_00652650();
+    void sub_006526F0();
+};
+
+extern "C" {
+Row DAT_007FC690[9] = {
+    { 0x444D5655, 0, &Class_0072C1D0::sub_006524D0 },   // 'UVMD'
+    { 0x444D4946, 0, &Class_0072C1D0::sub_00517CD0 },   // 'FIMD'
+    { 0x444D4853, 0, &Class_0072C1D0::sub_00517CE0 },   // 'SHMD'
+    { 0x0054494C, 0, &Class_0072C1D0::sub_006526F0 },   // 0x54494c
+    { 0x444D4C42, 0, &Class_0072C1D0::sub_00652650 },   // 'BLMD'
+    { 0x54535441, 0, &Class_0072C1D0::sub_006524C0 },   // 'ATST'
+    { 0x504D4341, 0, &Class_0072C1D0::sub_00447FF0 },   // 'ACMP'
+    { 0x44495332, 0, &Class_0072C1D0::sub_006524E0 },   // '2SID'
+    { 0x00000000, 0, 0 },   // none
+};
+}
+
+// ============================================================================
+// [VERIFIED] sub_0072C2E0 (0x0072C2E0, 93 B)
+// By: RRutherrfordd (Founder) | Flags: /O2 /Ot /Oy /G6 /Gd /GR /EHsc /Zp4
+// ============================================================================
+// bin: pc
+// va: 0x0072C2E0
+// what: The start-up code of the 3-row table at 0x007FC648 that says which member function handles
+// what: which four-letter key ('ACTH', 'FADE'): fills in the rows' functions; the keys are plain data.
+// tool: Claude Fable 5.2
+
+// sub_0072C2E0 (PC 0x0072C2E0, 93 bytes): the dynamic initializer the compiler writes for the table
+class Class_0072C2E0;
+
+// Declared while the class is not known yet: the member pointer takes its general, 16-byte form.
+struct Row
+{
+    unsigned int m_Key;                      // +0x00  four letters, or 0 in the row that ends the table
+    int m_Field04;                           // +0x04
+    void (Class_0072C2E0::*m_Function)();   // +0x08
+};
+
+class Class_0072C2E0
+{
+public:
+    void sub_00652660();
+    void sub_00652750();
+};
+
+extern "C" {
+Row DAT_007FC648[3] = {
+    { 0x48544341, 0, &Class_0072C2E0::sub_00652660 },   // 'ACTH'
+    { 0x45444146, 0, &Class_0072C2E0::sub_00652750 },   // 'FADE'
+    { 0x00000000, 0, 0 },   // none
+};
+}
+
 // ============================================================================
 // [VERIFIED] sub_0072C340 (0x0072C340, 35 B)
 // By: dnb4ever | Flags: /O2 /Ot /Oy /G6 /Gd /GR /EHsc /Zp4
@@ -693267,13 +694660,272 @@ extern "C" void sub_0072C340()
     DAT_0085D790 = v;
 }
 
-// [TODO] 0x0072C370 sub_0072C370 (65 B)
-// [TODO] 0x0072C3C0 sub_0072C3C0 (261 B)
-// [TODO] 0x0072C4D0 sub_0072C4D0 (93 B)
-// [TODO] 0x0072C530 sub_0072C530 (93 B)
-// [TODO] 0x0072C590 sub_0072C590 (65 B)
-// [TODO] 0x0072C5E0 sub_0072C5E0 (205 B)
-// [TODO] 0x0072C6B0 sub_0072C6B0 (65 B)
+// ============================================================================
+// [VERIFIED] sub_0072C370 (0x0072C370, 65 B)
+// By: RRutherrfordd (Founder) | Flags: /O2 /Ot /Oy /G6 /Gd /GR /EHsc /Zp4
+// ============================================================================
+// bin: pc
+// va: 0x0072C370
+// what: The start-up code of the 2-row table at 0x007FC968 that says which member function handles
+// what: which four-letter key (0x584554): fills in the rows' functions; the keys are plain data.
+// tool: Claude Fable 5.2
+
+// sub_0072C370 (PC 0x0072C370, 65 bytes): the dynamic initializer the compiler writes for the table
+class Class_0072C370;
+
+// Declared while the class is not known yet: the member pointer takes its general, 16-byte form.
+struct Row
+{
+    unsigned int m_Key;                      // +0x00  four letters, or 0 in the row that ends the table
+    int m_Field04;                           // +0x04
+    void (Class_0072C370::*m_Function)();   // +0x08
+};
+
+class Class_0072C370
+{
+public:
+    void sub_00709480();
+};
+
+extern "C" {
+Row DAT_007FC968[2] = {
+    { 0x00584554, 0, &Class_0072C370::sub_00709480 },   // 0x584554
+    { 0x00000000, 0, 0 },   // none
+};
+}
+
+// ============================================================================
+// [VERIFIED] sub_0072C3C0 (0x0072C3C0, 261 B)
+// By: RRutherrfordd (Founder) | Flags: /O2 /Ot /Oy /G6 /Gd /GR /EHsc /Zp4
+// ============================================================================
+// bin: pc
+// va: 0x0072C3C0
+// what: The start-up code of the 9-row table at 0x007FC890 that says which member function handles
+// what: which four-letter key ('UVMD', 'FIMD', 'SHMD', 0x54494c, 'BLMD', 'ATST', 'ACMP', '2SID'): fills in the rows' functions; the keys are plain data.
+// tool: Claude Fable 5.2
+
+// sub_0072C3C0 (PC 0x0072C3C0, 261 bytes): the dynamic initializer the compiler writes for the table
+class Class_0072C3C0;
+
+// Declared while the class is not known yet: the member pointer takes its general, 16-byte form.
+struct Row
+{
+    unsigned int m_Key;                      // +0x00  four letters, or 0 in the row that ends the table
+    int m_Field04;                           // +0x04
+    void (Class_0072C3C0::*m_Function)();   // +0x08
+};
+
+class Class_0072C3C0
+{
+public:
+    void sub_00447FF0();
+    void sub_00517CD0();
+    void sub_00517CE0();
+    void sub_006524C0();
+    void sub_006524D0();
+    void sub_006524E0();
+    void sub_00652650();
+    void sub_006526F0();
+};
+
+extern "C" {
+Row DAT_007FC890[9] = {
+    { 0x444D5655, 0, &Class_0072C3C0::sub_006524D0 },   // 'UVMD'
+    { 0x444D4946, 0, &Class_0072C3C0::sub_00517CD0 },   // 'FIMD'
+    { 0x444D4853, 0, &Class_0072C3C0::sub_00517CE0 },   // 'SHMD'
+    { 0x0054494C, 0, &Class_0072C3C0::sub_006526F0 },   // 0x54494c
+    { 0x444D4C42, 0, &Class_0072C3C0::sub_00652650 },   // 'BLMD'
+    { 0x54535441, 0, &Class_0072C3C0::sub_006524C0 },   // 'ATST'
+    { 0x504D4341, 0, &Class_0072C3C0::sub_00447FF0 },   // 'ACMP'
+    { 0x44495332, 0, &Class_0072C3C0::sub_006524E0 },   // '2SID'
+    { 0x00000000, 0, 0 },   // none
+};
+}
+
+// ============================================================================
+// [VERIFIED] sub_0072C4D0 (0x0072C4D0, 93 B)
+// By: RRutherrfordd (Founder) | Flags: /O2 /Ot /Oy /G6 /Gd /GR /EHsc /Zp4
+// ============================================================================
+// bin: pc
+// va: 0x0072C4D0
+// what: The start-up code of the 3-row table at 0x007FC848 that says which member function handles
+// what: which four-letter key ('ACTH', 'FADE'): fills in the rows' functions; the keys are plain data.
+// tool: Claude Fable 5.2
+
+// sub_0072C4D0 (PC 0x0072C4D0, 93 bytes): the dynamic initializer the compiler writes for the table
+class Class_0072C4D0;
+
+// Declared while the class is not known yet: the member pointer takes its general, 16-byte form.
+struct Row
+{
+    unsigned int m_Key;                      // +0x00  four letters, or 0 in the row that ends the table
+    int m_Field04;                           // +0x04
+    void (Class_0072C4D0::*m_Function)();   // +0x08
+};
+
+class Class_0072C4D0
+{
+public:
+    void sub_00652660();
+    void sub_00652750();
+};
+
+extern "C" {
+Row DAT_007FC848[3] = {
+    { 0x48544341, 0, &Class_0072C4D0::sub_00652660 },   // 'ACTH'
+    { 0x45444146, 0, &Class_0072C4D0::sub_00652750 },   // 'FADE'
+    { 0x00000000, 0, 0 },   // none
+};
+}
+
+// ============================================================================
+// [VERIFIED] sub_0072C530 (0x0072C530, 93 B)
+// By: RRutherrfordd (Founder) | Flags: /O2 /Ot /Oy /G6 /Gd /GR /EHsc /Zp4
+// ============================================================================
+// bin: pc
+// va: 0x0072C530
+// what: The start-up code of the 3-row table at 0x007FCB28 that says which member function handles
+// what: which four-letter key ('DIFF', 'EMIS'): fills in the rows' functions; the keys are plain data.
+// tool: Claude Fable 5.2
+
+// sub_0072C530 (PC 0x0072C530, 93 bytes): the dynamic initializer the compiler writes for the table
+class Class_0072C530;
+
+// Declared while the class is not known yet: the member pointer takes its general, 16-byte form.
+struct Row
+{
+    unsigned int m_Key;                      // +0x00  four letters, or 0 in the row that ends the table
+    int m_Field04;                           // +0x04
+    void (Class_0072C530::*m_Function)();   // +0x08
+};
+
+class Class_0072C530
+{
+public:
+    void sub_00652720();
+    void sub_00652740();
+};
+
+extern "C" {
+Row DAT_007FCB28[3] = {
+    { 0x46464944, 0, &Class_0072C530::sub_00652720 },   // 'DIFF'
+    { 0x53494D45, 0, &Class_0072C530::sub_00652740 },   // 'EMIS'
+    { 0x00000000, 0, 0 },   // none
+};
+}
+
+// ============================================================================
+// [VERIFIED] sub_0072C590 (0x0072C590, 65 B)
+// By: RRutherrfordd (Founder) | Flags: /O2 /Ot /Oy /G6 /Gd /GR /EHsc /Zp4
+// ============================================================================
+// bin: pc
+// va: 0x0072C590
+// what: The start-up code of the 2-row table at 0x007FCAF8 that says which member function handles
+// what: which four-letter key (0x584554): fills in the rows' functions; the keys are plain data.
+// tool: Claude Fable 5.2
+
+// sub_0072C590 (PC 0x0072C590, 65 bytes): the dynamic initializer the compiler writes for the table
+class Class_0072C590;
+
+// Declared while the class is not known yet: the member pointer takes its general, 16-byte form.
+struct Row
+{
+    unsigned int m_Key;                      // +0x00  four letters, or 0 in the row that ends the table
+    int m_Field04;                           // +0x04
+    void (Class_0072C590::*m_Function)();   // +0x08
+};
+
+class Class_0072C590
+{
+public:
+    void sub_00709480();
+};
+
+extern "C" {
+Row DAT_007FCAF8[2] = {
+    { 0x00584554, 0, &Class_0072C590::sub_00709480 },   // 0x584554
+    { 0x00000000, 0, 0 },   // none
+};
+}
+
+// ============================================================================
+// [VERIFIED] sub_0072C5E0 (0x0072C5E0, 205 B)
+// By: RRutherrfordd (Founder) | Flags: /O2 /Ot /Oy /G6 /Gd /GR /EHsc /Zp4
+// ============================================================================
+// bin: pc
+// va: 0x0072C5E0
+// what: The start-up code of the 7-row table at 0x007FCA50 that says which member function handles
+// what: which four-letter key ('UVMD', 'FIMD', 'SHMD', 'BLMD', 'ATST', 'ACMP'): fills in the rows' functions; the keys are plain data.
+// tool: Claude Fable 5.2
+
+// sub_0072C5E0 (PC 0x0072C5E0, 205 bytes): the dynamic initializer the compiler writes for the table
+class Class_0072C5E0;
+
+// Declared while the class is not known yet: the member pointer takes its general, 16-byte form.
+struct Row
+{
+    unsigned int m_Key;                      // +0x00  four letters, or 0 in the row that ends the table
+    int m_Field04;                           // +0x04
+    void (Class_0072C5E0::*m_Function)();   // +0x08
+};
+
+class Class_0072C5E0
+{
+public:
+    void sub_00447FF0();
+    void sub_00517CD0();
+    void sub_00517CE0();
+    void sub_006524C0();
+    void sub_006524D0();
+    void sub_00652650();
+};
+
+extern "C" {
+Row DAT_007FCA50[7] = {
+    { 0x444D5655, 0, &Class_0072C5E0::sub_006524D0 },   // 'UVMD'
+    { 0x444D4946, 0, &Class_0072C5E0::sub_00517CD0 },   // 'FIMD'
+    { 0x444D4853, 0, &Class_0072C5E0::sub_00517CE0 },   // 'SHMD'
+    { 0x444D4C42, 0, &Class_0072C5E0::sub_00652650 },   // 'BLMD'
+    { 0x54535441, 0, &Class_0072C5E0::sub_006524C0 },   // 'ATST'
+    { 0x504D4341, 0, &Class_0072C5E0::sub_00447FF0 },   // 'ACMP'
+    { 0x00000000, 0, 0 },   // none
+};
+}
+
+// ============================================================================
+// [VERIFIED] sub_0072C6B0 (0x0072C6B0, 65 B)
+// By: RRutherrfordd (Founder) | Flags: /O2 /Ot /Oy /G6 /Gd /GR /EHsc /Zp4
+// ============================================================================
+// bin: pc
+// va: 0x0072C6B0
+// what: The start-up code of the 2-row table at 0x007FCB70 that says which member function handles
+// what: which four-letter key ('FADE'): fills in the rows' functions; the keys are plain data.
+// tool: Claude Fable 5.2
+
+// sub_0072C6B0 (PC 0x0072C6B0, 65 bytes): the dynamic initializer the compiler writes for the table
+class Class_0072C6B0;
+
+// Declared while the class is not known yet: the member pointer takes its general, 16-byte form.
+struct Row
+{
+    unsigned int m_Key;                      // +0x00  four letters, or 0 in the row that ends the table
+    int m_Field04;                           // +0x04
+    void (Class_0072C6B0::*m_Function)();   // +0x08
+};
+
+class Class_0072C6B0
+{
+public:
+    void sub_00652750();
+};
+
+extern "C" {
+Row DAT_007FCB70[2] = {
+    { 0x45444146, 0, &Class_0072C6B0::sub_00652750 },   // 'FADE'
+    { 0x00000000, 0, 0 },   // none
+};
+}
+
 // ============================================================================
 // [VERIFIED] sub_0072C700 (0x0072C700, 27 B)
 // By: dnb4ever | Flags: /O2 /Ot /Oy /G6 /Gd /GR /EHsc /Zp4
