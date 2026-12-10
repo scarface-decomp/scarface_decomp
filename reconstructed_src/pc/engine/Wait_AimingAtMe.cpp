@@ -1,8 +1,8 @@
 // ============================================================================
-// SCARFACE: THE WORLD IS YOURS — Retail PC Scarface.exe v1.00.2, engine/Wait_AimingAtMe.cpp (1 verified)
+// SCARFACE: THE WORLD IS YOURS — Retail PC Scarface.exe v1.00.2, engine/Wait_AimingAtMe.cpp (2 verified)
 // GENERATED from reports/verified_registry.json by portal/tools/registry_outputs.py. Do not edit.
-// PROGRESS: 1 of 3 functions matched (33.33%). NOT COMPLETE YET.
-// The 2 still to do are listed in their place in Original_Binary_Order_PC_1002.cpp as "// [TODO] address name (size)"
+// PROGRESS: 2 of 3 functions matched (66.67%). NOT COMPLETE YET.
+// The 1 still to do are listed in their place in Original_Binary_Order_PC_1002.cpp as "// [TODO] address name (size)"
 // lines, so you can see what is missing and where; matched ones are the C++ itself.
 // Every [VERIFIED] block compiled byte-for-byte with Microsoft (R) 32-bit C/C++ Optimizing Compiler Version 13.10.3052 for 80x86.
 // Blocks marked 'excerpt' are cut from the named source file and are built from that file;
@@ -48,5 +48,64 @@ bool Class_00546FA0::sub_00546FA0(int arg0, int arg1) {
         }
     }
     return false;
+}
+
+// ============================================================================
+// [VERIFIED] AICommandWaits::Wait_AimingAtMe::vfunc_02 (0x00547700, 123 B)
+// By: RRutherrfordd (Founder) | Flags: /O2 /Ot /Oy /G6 /Gd /GR /EHsc /Zp4
+// ============================================================================
+// bin: pc
+// va: 0x00547700
+// tool: the portal's starter code (no AI), picked by Claude Fable 5.2
+
+// AICommandWaits::Wait_AimingAtMe::vfunc_02 (PC 0x00547700, 123 bytes)
+// Starter code written from the disassembly. Names and types are guesses; rename and
+// retype them as you work it out. Calls and globals already use their real addresses.
+// Note: it has a C++ exception frame for 1 object(s) with destructors (reports/eh_frames_pc.json).
+
+struct Object
+{
+    virtual void vfunc_00(int);
+};
+
+class Class_0043C820
+{
+public:
+    Class_0043C820(int a1) { sub_0043C800(a1); }
+    void sub_0043C800(int);
+    ~Class_0043C820();
+    char m_pad00[0x4];
+};
+
+namespace AICommandWaits {
+
+class Wait_AimingAtMe
+{
+public:
+    virtual void vfunc_00();
+    virtual void vfunc_01();
+    virtual void vfunc_02(int a1, int a2);
+    char m_pad04[0x8];
+    int m_Field0C; // +0x0C
+    int m_Field10; // +0x10
+};
+
+void Wait_AimingAtMe::vfunc_02(int a1, int a2)
+{
+    int t1, t3;
+
+    Class_0043C820 local_10(10);
+    t1 = m_Field10;
+    if (m_Field10) {
+        ((Object*)t1)->vfunc_00(1);
+    }
+    t3 = m_Field0C;
+    m_Field10 = 0;
+    if (m_Field0C) {
+        ((Object*)(t3 + 4))->vfunc_00(1);
+    }
+    m_Field0C = 0;
+}
+
 }
 

@@ -1,8 +1,8 @@
 // ============================================================================
 // SCARFACE: THE WORLD IS YOURS — Retail PC Scarface.exe v1.00.2, every function in address order
 // GENERATED from reports/verified_registry.json by portal/tools/registry_outputs.py. Do not edit.
-// PROGRESS: 16,841 of 23,797 functions matched (70.77%). NOT COMPLETE YET.
-// The 6,956 still to do are listed in their place below as "// [TODO] address name (size)"
+// PROGRESS: 16,937 of 23,797 functions matched (71.17%). NOT COMPLETE YET.
+// The 6,860 still to do are listed in their place below as "// [TODO] address name (size)"
 // lines, so you can see what is missing and where; matched ones are the C++ itself.
 // Every [VERIFIED] block compiled byte-for-byte with Microsoft (R) 32-bit C/C++ Optimizing Compiler Version 13.10.3052 for 80x86.
 // Blocks marked 'excerpt' are cut from the named source file and are built from that file;
@@ -12616,7 +12616,91 @@ ButtonEventCondition* ButtonEventCondition::vfunc_03(int a1)
 // [TODO] 0x004107F0 ButtonEventCondition::vfunc_15 (184 B)
 // [TODO] 0x004108B0 sub_004108B0 (232 B)
 // [TODO] 0x004109A0 sub_004109A0 (232 B)
-// [TODO] 0x00410A90 sub_00410A90 (188 B)
+// ============================================================================
+// [VERIFIED] sub_00410A90 (0x00410A90, 188 B)
+// By: RRutherrfordd (Founder) | Flags: /O2 /Ot /Oy /G7 /Gd /GR /EHsc /Zp4
+// ============================================================================
+// bin: pc
+// va: 0x00410A90
+// tool: the portal's starter code (no AI), picked by Claude Fable 5.2
+
+// sub_00410A90 (PC 0x00410A90, 188 bytes)
+// Starter code written from the disassembly. Names and types are guesses; rename and
+// retype them as you work it out. Calls and globals already use their real addresses.
+// Note: it has a C++ exception frame for 2 object(s) with destructors (reports/eh_frames_pc.json).
+
+struct Field14
+{
+    void sub_0066D550(int);
+};
+
+struct Object
+{
+    virtual void vfunc_00();
+};
+
+class Class_0043C7A0
+{
+public:
+    Class_0043C7A0(int a1) { sub_0043C740(a1); }
+    void sub_0043C740(int);
+    ~Class_0043C7A0();
+    char m_pad00[0x8];
+};
+
+extern "C" int DAT_007FD518;
+int __cdecl sub_006E97D0(int);
+
+class Class_006E9810
+{
+public:
+    static void* operator new(unsigned int n) { return (void*)sub_006E97D0(n); }
+    static void operator delete(void* p);
+};
+
+class Class_0066CBB0 : public Class_006E9810
+{
+public:
+    Class_0066CBB0();
+    char m_pad00[0xD8];
+};
+
+class Class_00410A90
+{
+public:
+    int sub_00410A90(int a1, int a2, int a3, bool a4);
+    int m_Field00; // +0x00
+    int m_Field04; // +0x04
+    char m_pad08[0x8];
+    int m_Field10; // +0x10
+    Field14* m_Field14; // +0x14
+    char m_pad18[0x4];
+    bool m_Field1C; // +0x1C
+};
+
+int Class_00410A90::sub_00410A90(int a1, int a2, int a3, bool a4)
+{
+    int r_eax;
+
+    r_eax = a1;
+    Class_0043C7A0 local_14(a1);
+    m_Field00 = a2;
+    r_eax = (int)(new Class_0066CBB0());
+    m_Field14 = (Field14*)r_eax;
+    ((Object*)r_eax)->vfunc_00();
+    r_eax = a3;
+    m_Field14->sub_0066D550(a3);
+    r_eax = a4;
+    m_Field04 = 0x3F000000;
+    m_Field10 = 0;
+    m_Field1C = a4;
+    if (a4) {
+        DAT_007FD518 += 1;
+    }
+    r_eax = (int)this;
+    return r_eax;
+}
+
 // ============================================================================
 // [VERIFIED] sub_00410B50 (0x00410B50, 26 B)
 // By: RRutherrfordd (Founder) | Flags: /O2 /Ot /Oy /G7 /Gd /GR /EHsc /Zp4
@@ -19432,7 +19516,70 @@ template <> fight::TrackFactoryTemplate<SoundFadeTrack>::~TrackFactoryTemplate()
     sub_0041EF80();
 }
 
-// [TODO] 0x004136E0 fight::TrackFactoryTemplate<SoundFadeTrack>::vfunc_07 (111 B)
+// ============================================================================
+// [VERIFIED] fight::TrackFactoryTemplate<SoundFadeTrack>::vfunc_07 (0x004136E0, 111 B)
+// By: RRutherrfordd (Founder) | Flags: /O2 /Ot /Oy /G6 /Gd /GR /EHsc /Zp4
+// ============================================================================
+// bin: pc
+// va: 0x004136E0
+// tool: the portal's starter code (no AI), picked by Claude Fable 5.2
+
+// fight::TrackFactoryTemplate<SoundFadeTrack>::vfunc_07 (PC 0x004136E0, 111 bytes)
+// Starter code written from the disassembly. Names and types are guesses; rename and
+// retype them as you work it out. Calls and globals already use their real addresses.
+// Note: it has a C++ exception frame for 1 object(s) with destructors (reports/eh_frames_pc.json).
+
+struct Object
+{
+    void sub_00668370(int);
+};
+
+int __cdecl sub_006E97D0(int);
+
+class Class_006E9810
+{
+public:
+    static void* operator new(unsigned int n) { return (void*)sub_006E97D0(n); }
+    static void operator delete(void* p);
+};
+
+class Class_0041EFB0 : public Class_006E9810
+{
+public:
+    Class_0041EFB0();
+    char m_pad00[0x124];
+};
+
+class SoundFadeTrack;
+
+namespace fight { 
+template <class T0> class TrackFactoryTemplate
+{
+public:
+    virtual void vfunc_00();
+    virtual void vfunc_01();
+    virtual void vfunc_02();
+    virtual void vfunc_03();
+    virtual void vfunc_04();
+    virtual void vfunc_05();
+    virtual void vfunc_06();
+    virtual int vfunc_07();
+};
+}
+
+template <> int fight::TrackFactoryTemplate<SoundFadeTrack>::vfunc_07()
+{
+    int r_edi, r_esi;
+
+    r_edi = (int)this;
+    r_esi = (int)(new Class_0041EFB0());
+    if (r_edi) {
+        r_edi += 8;
+        ((Object*)(r_esi + 8))->sub_00668370(r_edi);
+    }
+    return r_esi;
+}
+
 // ============================================================================
 // [VERIFIED] sub_00413750 = fight::TrackFactoryTemplate<TargetAnimationTrack>::TrackFactoryTemplate (0x00413750, 86 B)
 // By: RRutherrfordd (Founder) | Flags: /O2 /Ot /Oy /G6 /Gd /GR /EHsc /Zp4
@@ -30993,8 +31140,52 @@ void __cdecl sub_0041EB70(void)
     sub_0041EB30();
 }
 
-// [TODO] 0x0041EB80 sub_0041EB80 (86 B)
-// [TODO] 0x0041EBE0 sub_0041EBE0 (86 B)
+// ============================================================================
+// [VERIFIED] sub_0041EB80 (0x0041EB80, 86 B)
+// By: RRutherrfordd (Founder) | Flags: /O2 /Ot /Oy /G7 /Gd /GR /EHsc /Zp4
+// ============================================================================
+// bin: pc
+// va: 0x0041EB80
+// tool: the portal's starter code (no AI), picked by Claude Fable 5.2
+
+// sub_0041EB80 (PC 0x0041EB80, 86 bytes)
+// Starter code written from the disassembly. Names and types are guesses; rename and
+// retype them as you work it out. Calls and globals already use their real addresses.
+// Note: it has a C++ exception frame for 1 object(s) with destructors (reports/eh_frames_pc.json).
+
+int __cdecl sub_0041EAF0(void);
+int __cdecl sub_006683B0(int);
+
+void* __cdecl sub_0041EB80(void)
+{
+    static int s_007FD67C = sub_006683B0(sub_0041EAF0());
+    return &s_007FD67C;
+}
+
+// ============================================================================
+// [VERIFIED] sub_0041EBE0 (0x0041EBE0, 86 B)
+// By: RRutherrfordd (Founder) | Flags: /O2 /Ot /Oy /G7 /Gd /GR /EHsc /Zp4
+// ============================================================================
+// Same machine code as sub_0041EB80 (PC 0x0041EB80), which was matched first;
+// its addresses and names were swapped for this function's.
+// bin: pc
+// va: 0x0041EBE0
+// tool: the portal's starter code (no AI), picked by Claude Fable 5.2
+
+// sub_0041EBE0 (PC 0x0041EBE0, 86 bytes)
+// Starter code written from the disassembly. Names and types are guesses; rename and
+// retype them as you work it out. Calls and globals already use their real addresses.
+// Note: it has a C++ exception frame for 1 object(s) with destructors (reports/eh_frames_pc.json).
+
+int __cdecl sub_0041EB30(void);
+int __cdecl sub_006683B0(int);
+
+void* __cdecl sub_0041EBE0(void)
+{
+    static int s_007FD684 = sub_006683B0(sub_0041EB30());
+    return &s_007FD684;
+}
+
 // ============================================================================
 // [VERIFIED] sub_0041EC40 = ExecScriptFunctionTrack::ExecScriptFunctionTrack (0x0041EC40, 22 B)
 // By: RRutherrfordd (Founder) | Flags: /O2 /Ot /Oy /G6 /Gd /GR /EHsc /Zp4
@@ -33921,7 +34112,54 @@ void Class_00420280::sub_00420280(Vec3* a1) {
 
 // [TODO] 0x004202D0 sub_004202D0 (217 B)
 // [TODO] 0x004203B0 sub_004203B0 (202 B)
-// [TODO] 0x00420480 sub_00420480 (107 B)
+// ============================================================================
+// [VERIFIED] sub_00420480 (0x00420480, 107 B)
+// By: RRutherrfordd (Founder) | Flags: /O2 /Ot /Oy /G7 /Gd /GR /EHsc /Zp4
+// ============================================================================
+// bin: pc
+// va: 0x00420480
+// tool: the portal's starter code (no AI), picked by Claude Fable 5.2
+
+// sub_00420480 (PC 0x00420480, 107 bytes)
+// Starter code written from the disassembly. Names and types are guesses; rename and
+// retype them as you work it out. Calls and globals already use their real addresses.
+// Note: it has a C++ exception frame for 1 object(s) with destructors (reports/eh_frames_pc.json).
+
+int __cdecl sub_006E97D0(int);
+
+class Class_006E9810
+{
+public:
+    static void* operator new(unsigned int n) { return (void*)sub_006E97D0(n); }
+    static void operator delete(void* p);
+};
+
+class Class_006C5530 : public Class_006E9810
+{
+public:
+    Class_006C5530(int);
+    char m_pad00[0x60];
+};
+
+class Class_00420480
+{
+public:
+    void sub_00420480(int a1);
+    void sub_00420020(int);
+    char m_pad00[0x1C];
+    int m_Field1C; // +0x1C
+};
+
+void Class_00420480::sub_00420480(int a1)
+{
+    int r_eax;
+
+    if (!m_Field1C) {
+        r_eax = (int)(new Class_006C5530(a1));
+        sub_00420020(r_eax);
+    }
+}
+
 // ============================================================================
 // [VERIFIED] Collidable::vfunc_03 (0x004204F0, 30 B)
 // By: RRutherrfordd (Founder) | Flags: /O2 /Ot /Oy /G6 /Gd /GR /EHsc /Zp4
@@ -35194,7 +35432,61 @@ extern "C" void* __cdecl sub_00421E50(int index)
     return result;
 }
 
-// [TODO] 0x00421E90 sub_00421E90 (163 B)
+// ============================================================================
+// [VERIFIED] sub_00421E90 (0x00421E90, 163 B)
+// By: RRutherrfordd (Founder) | Flags: /O2 /Ot /Oy /G7 /Gd /GR /EHsc /Zp4
+// ============================================================================
+// bin: pc
+// va: 0x00421E90
+// tool: the portal's starter code (no AI), picked by Claude Fable 5.2
+
+// sub_00421E90 (PC 0x00421E90, 163 bytes)
+// Starter code written from the disassembly. Names and types are guesses; rename and
+// retype them as you work it out. Calls and globals already use their real addresses.
+// Note: it has a C++ exception frame for 1 object(s) with destructors (reports/eh_frames_pc.json).
+
+struct Object
+{
+    int sub_00425BE0();
+    void sub_00425C00(int);
+};
+
+extern "C" int DAT_00800A80[];
+extern "C" int DAT_00801774;
+extern "C" int DAT_00801790;
+int __cdecl sub_004208F0(int);
+int __cdecl sub_0043CE20(int, int);
+void __cdecl sub_005E1BB0(...);
+
+class Class_004B4250
+{
+public:
+    Class_004B4250(int a1) { sub_005E1BB0(a1); }
+    ~Class_004B4250() { sub_005E1BB0(); }
+    char m_pad00[0x4];
+};
+
+void __cdecl sub_00421E90(int a1, int a2)
+{
+    int t3, t4, t6;
+
+    Class_004B4250 local_10(9);
+    if (sub_004208F0(a1) == -1) {
+        if (DAT_00801790 >= 64) goto L_87;
+        t3 = sub_0043CE20(132, DAT_00801774);
+        if (!t3) goto L_87;
+        t4 = ((Object*)t3)->sub_00425BE0();
+        if (t4) {
+            ((Object*)t4)->sub_00425C00(a2);
+            t6 = DAT_00801790;
+            DAT_00800A80[DAT_00801790] = t4;
+            DAT_00801790 = t6 + 1;
+        }
+    }
+L_87:
+    ;
+}
+
 // [TODO] 0x00421F40 sub_00421F40 (233 B)
 // [TODO] 0x00422030 sub_00422030 (26 B)
 // [TODO] 0x00422050 sub_00422050 (26 B)
@@ -41251,7 +41543,46 @@ extern "C" int __fastcall sub_00430DB0(char* value, int unused)
 }
 
 // [TODO] 0x00430E50 sub_00430E50 (170 B)
-// [TODO] 0x00430F00 DataBroker::vfunc_02 (88 B)
+// ============================================================================
+// [VERIFIED] DataBroker::vfunc_02 (0x00430F00, 88 B)
+// By: RRutherrfordd (Founder) | Flags: /O2 /Ot /Oy /G6 /Gd /GR /EHsc /Zp4
+// ============================================================================
+// bin: pc
+// va: 0x00430F00
+// tool: the portal's starter code (no AI), picked by Claude Fable 5.2
+
+// DataBroker::vfunc_02 (PC 0x00430F00, 88 bytes)
+// Starter code written from the disassembly. Names and types are guesses; rename and
+// retype them as you work it out. Calls and globals already use their real addresses.
+// Note: it has a C++ exception frame for 1 object(s) with destructors (reports/eh_frames_pc.json).
+
+void __cdecl sub_005E1BB0(...);
+
+class Class_004B4250
+{
+public:
+    Class_004B4250(int a1) { sub_005E1BB0(a1); }
+    ~Class_004B4250() { sub_005E1BB0(); }
+    char m_pad00[0x4];
+};
+
+class DataBroker
+{
+public:
+    virtual void vfunc_00();
+    virtual void vfunc_01();
+    virtual void vfunc_02(int a1, int a2, int a3);
+    void sub_00430A70();
+    void sub_00430DB0();
+};
+
+void DataBroker::vfunc_02(int a1, int a2, int a3)
+{
+    Class_004B4250 local_10(6);
+    sub_00430DB0();
+    sub_00430A70();
+}
+
 // [TODO] 0x00430F60 sub_00430F60 (351 B)
 // ============================================================================
 // [VERIFIED] sub_004310C0 (0x004310C0, 75 B)
@@ -46396,7 +46727,78 @@ template <> fight::TrackFactoryTemplate<FightTree::FightActionController<fight::
     sub_005E1BB0();
 }
 
-// [TODO] 0x004359C0 fight::TrackFactoryTemplate<FightTree::FightActionController<fight::EnterExitScriptTrack>>::vfunc_07 (117 B)
+// ============================================================================
+// [VERIFIED] fight::TrackFactoryTemplate<FightTree::FightActionController<fight::EnterExitScriptTrack>>::vfunc_07 (0x004359C0, 117 B)
+// By: RRutherrfordd (Founder) | Flags: /O2 /Ot /Oy /G6 /Gd /GR /EHsc /Zp4
+// ============================================================================
+// bin: pc
+// va: 0x004359C0
+// tool: the portal's starter code (no AI), picked by Claude Fable 5.2
+
+// fight::TrackFactoryTemplate<FightTree::FightActionController<fight::EnterExitScriptTrack>>::vfunc_07 (PC 0x004359C0, 117 bytes)
+// Starter code written from the disassembly. Names and types are guesses; rename and
+// retype them as you work it out. Calls and globals already use their real addresses.
+// Note: it has a C++ exception frame for 1 object(s) with destructors (reports/eh_frames_pc.json).
+
+struct Object
+{
+    void sub_00668370(int);
+};
+
+extern "C" char DAT_007352F4[];
+int __cdecl sub_006E97D0(int);
+
+class Class_006E9810
+{
+public:
+    static void* operator new(unsigned int n) { return (void*)sub_006E97D0(n); }
+    static void operator delete(void* p);
+};
+
+class Class_00645400 : public Class_006E9810
+{
+public:
+    Class_00645400();
+    virtual void vfunc_00();
+    char m_pad04[0x90];
+};
+
+class Derived_00645400 : public Class_00645400
+{
+public:
+    Derived_00645400() {}
+};
+
+namespace fight {
+
+class TrackFactoryTemplate_FightTree__FightActionController_fight__EnterExitScriptTrack__
+{
+public:
+    virtual void vfunc_00();
+    virtual void vfunc_01();
+    virtual void vfunc_02();
+    virtual void vfunc_03();
+    virtual void vfunc_04();
+    virtual void vfunc_05();
+    virtual void vfunc_06();
+    virtual int vfunc_07();
+};
+
+int TrackFactoryTemplate_FightTree__FightActionController_fight__EnterExitScriptTrack__::vfunc_07()
+{
+    int r_edi, r_esi;
+
+    r_edi = (int)this;
+    r_esi = (int)(new Derived_00645400());
+    if (r_edi) {
+        r_edi += 8;
+        ((Object*)(r_esi + 8))->sub_00668370(r_edi);
+    }
+    return r_esi;
+}
+
+}
+
 // ============================================================================
 // [VERIFIED] sub_00435A40 = fight::TrackFactoryTemplate<FightTree::FightActionController<fight::SequenceTrack>>::FightActionController (0x00435A40, 86 B)
 // By: RRutherrfordd (Founder) | Flags: /O2 /Ot /Oy /G6 /Gd /GR /EHsc /Zp4
@@ -46531,7 +46933,78 @@ template <> fight::TrackFactoryTemplate<FightTree::FightActionController<fight::
     sub_00649080();
 }
 
-// [TODO] 0x00435B10 fight::TrackFactoryTemplate<FightTree::FightActionController<fight::SequenceTrack>>::vfunc_07 (114 B)
+// ============================================================================
+// [VERIFIED] fight::TrackFactoryTemplate<FightTree::FightActionController<fight::SequenceTrack>>::vfunc_07 (0x00435B10, 114 B)
+// By: RRutherrfordd (Founder) | Flags: /O2 /Ot /Oy /G6 /Gd /GR /EHsc /Zp4
+// ============================================================================
+// bin: pc
+// va: 0x00435B10
+// tool: the portal's starter code (no AI), picked by Claude Fable 5.2
+
+// fight::TrackFactoryTemplate<FightTree::FightActionController<fight::SequenceTrack>>::vfunc_07 (PC 0x00435B10, 114 bytes)
+// Starter code written from the disassembly. Names and types are guesses; rename and
+// retype them as you work it out. Calls and globals already use their real addresses.
+// Note: it has a C++ exception frame for 1 object(s) with destructors (reports/eh_frames_pc.json).
+
+struct Object
+{
+    void sub_00668370(int);
+};
+
+extern "C" char DAT_0073539C[];
+int __cdecl sub_006E97D0(int);
+
+class Class_006E9810
+{
+public:
+    static void* operator new(unsigned int n) { return (void*)sub_006E97D0(n); }
+    static void operator delete(void* p);
+};
+
+class Class_006490B0 : public Class_006E9810
+{
+public:
+    Class_006490B0();
+    virtual void vfunc_00();
+    char m_pad04[0x28];
+};
+
+class Derived_006490B0 : public Class_006490B0
+{
+public:
+    Derived_006490B0() {}
+};
+
+namespace fight {
+
+class TrackFactoryTemplate_FightTree__FightActionController_fight__SequenceTrack__
+{
+public:
+    virtual void vfunc_00();
+    virtual void vfunc_01();
+    virtual void vfunc_02();
+    virtual void vfunc_03();
+    virtual void vfunc_04();
+    virtual void vfunc_05();
+    virtual void vfunc_06();
+    virtual int vfunc_07();
+};
+
+int TrackFactoryTemplate_FightTree__FightActionController_fight__SequenceTrack__::vfunc_07()
+{
+    int r_edi, r_esi;
+
+    r_edi = (int)this;
+    r_esi = (int)(new Derived_006490B0());
+    if (r_edi) {
+        r_edi += 8;
+        ((Object*)(r_esi + 8))->sub_00668370(r_edi);
+    }
+    return r_esi;
+}
+
+}
+
 // ============================================================================
 // [VERIFIED] FightTree::FightActionController<fight::EnterExitScriptTrack>::vfunc_03 (0x00435B90, 30 B)
 // By: RRutherrfordd (Founder) | Flags: /O2 /Ot /Oy /G6 /Gd /GR /EHsc /Zp4
@@ -57420,7 +57893,64 @@ int GameSegmentAllocatorCreator::vfunc_00()
 
 }
 
-// [TODO] 0x0043C950 MemoryManager::GameSegmentAllocatorCreator::vfunc_01 (144 B)
+// ============================================================================
+// [VERIFIED] MemoryManager::GameSegmentAllocatorCreator::vfunc_01 (0x0043C950, 144 B)
+// By: RRutherrfordd (Founder) | Flags: /O2 /Ot /Oy /G6 /Gd /GR /EHsc /Zp4
+// ============================================================================
+// bin: pc
+// va: 0x0043C950
+// tool: the portal's starter code (no AI), picked by Claude Fable 5.2
+
+// MemoryManager::GameSegmentAllocatorCreator::vfunc_01 (PC 0x0043C950, 144 bytes)
+// Starter code written from the disassembly. Names and types are guesses; rename and
+// retype them as you work it out. Calls and globals already use their real addresses.
+// Note: it has a C++ exception frame for 1 object(s) with destructors (reports/eh_frames_pc.json).
+
+struct Object
+{
+    int sub_0043C520();
+    void sub_0043C620(int, int, int, int);
+};
+
+// ScopedHeap, written under the name that carries its destructor's address
+class Class_0043C730
+{
+public:
+    Class_0043C730(int a1) { sub_0043C710(a1); }
+    void sub_0043C710(int);
+    ~Class_0043C730();
+    char m_pad00[0x4];
+};
+
+extern "C" int DAT_007F5A70;
+int __cdecl sub_006DC390(int, int);
+
+namespace MemoryManager {
+
+class GameSegmentAllocatorCreator
+{
+public:
+    virtual void vfunc_00();
+    virtual int vfunc_01(int a1, int a2, int a3);
+    int m_Field04; // +0x04
+    int m_Field08; // +0x08
+};
+
+int GameSegmentAllocatorCreator::vfunc_01(int a1, int a2, int a3)
+{
+    int r_esi, t1;
+
+    r_esi = a2;
+    Class_0043C730 local_a2(a2);
+    DAT_007F5A70 = a2;
+    int mem1 = sub_006DC390(a2, 44);
+    r_esi = mem1 ? (((Object*)mem1)->sub_0043C520()) : 0;
+    ((Object*)r_esi)->sub_0043C620(a1, m_Field04, m_Field08, a3);
+    return r_esi;
+}
+
+}
+
 // ============================================================================
 // [VERIFIED] sub_0043C9E0 (0x0043C9E0, 6 B)
 // By: RRutherrfordd (Founder) | Flags: /O2 /Ot /Oy /G6 /Gd /GR /EHsc /Zp4
@@ -86304,7 +86834,66 @@ L_90:
     return 0;
 }
 
-// [TODO] 0x00465C80 sub_00465C80 (198 B)
+// ============================================================================
+// [VERIFIED] sub_00465C80 (0x00465C80, 198 B)
+// By: RRutherrfordd (Founder) | Flags: /O2 /Ot /Oy /G6 /Gd /GR /EHsc /Zp4
+// ============================================================================
+// bin: pc
+// va: 0x00465C80
+// tool: the portal's starter code (no AI), picked by Claude Fable 5.2
+
+// sub_00465C80 (PC 0x00465C80, 198 bytes)
+// Starter code written from the disassembly. Names and types are guesses; rename and
+// retype them as you work it out. Calls and globals already use their real addresses.
+// Note: it has a C++ exception frame for 2 object(s) with destructors (reports/eh_frames_pc.json).
+
+struct Object
+{
+    virtual void vfunc_00();
+    virtual void vfunc_01();
+    virtual void vfunc_02();
+    virtual void vfunc_03();
+    virtual int vfunc_04(int, int);
+    int sub_004675B0(int);
+};
+
+// ScopedHeap, written under the name that carries its destructor's address
+class Class_0043C730
+{
+public:
+    Class_0043C730(int a1) { sub_0043C710(a1); }
+    void sub_0043C710(int);
+    ~Class_0043C730();
+    char m_pad00[0x4];
+};
+
+extern "C" char DAT_00737850[];
+extern "C" int DAT_008111D0;
+int __cdecl sub_006DC230(int, int);
+
+class Class_00464690
+{
+public:
+    Class_00464690(int, int);
+    char m_pad00[0x14];
+};
+
+int __cdecl sub_00465C80(int a1, int a2)
+{
+    int local_14, r_esi, t1, t3;
+
+    t1 = sub_006DC230(a1, 0);
+    local_14 = (int)DAT_00737850;
+    t3 = ((Object*)a2)->vfunc_04((int)(&local_14), t1);
+    r_esi = t3;
+    if (!r_esi) {
+        return t3;
+    }
+    Class_0043C730 local_10(((Object*)DAT_008111D0)->sub_004675B0(10));
+    r_esi = (int)(new Class_00464690(*(int*)(DAT_008111D0 + 48), r_esi));
+    return r_esi;
+}
+
 // [TODO] 0x00465D50 sub_00465D50 (268 B)
 // [TODO] 0x00465E60 sub_00465E60 (466 B)
 // [TODO] 0x00466040 sub_00466040 (169 B)
@@ -88018,7 +88607,35 @@ void Vec::sub_00469070(int n) {
 // [TODO] 0x004691D0 sub_004691D0 (338 B)
 // [TODO] 0x00469330 sub_00469330 (365 B)
 // [TODO] 0x004694A0 sub_004694A0 (602 B)
-// [TODO] 0x00469700 sub_00469700 (105 B)
+// ============================================================================
+// [VERIFIED] sub_00469700 (0x00469700, 105 B)
+// By: RRutherrfordd (Founder) | Flags: /O2 /Ot /Oy /G6 /Gd /GR /EHsc /Zp4
+// ============================================================================
+// bin: pc
+// va: 0x00469700
+// tool: the portal's starter code (no AI), picked by Claude Fable 5.2
+
+// sub_00469700 (PC 0x00469700, 105 bytes)
+// Starter code written from the disassembly. Names and types are guesses; rename and
+// retype them as you work it out. Calls and globals already use their real addresses.
+// Note: it has a C++ exception frame for 1 object(s) with destructors (reports/eh_frames_pc.json).
+
+extern "C" int DAT_0081120C;
+
+class Class_00469330
+{
+public:
+    Class_00469330();
+    char m_pad00[0x40];
+};
+
+void __cdecl sub_00469700(void)
+{
+    if (!DAT_0081120C) {
+        DAT_0081120C = (int)(new Class_00469330());
+    }
+}
+
 // ============================================================================
 // [VERIFIED] sub_00469770 = Script::SRC_SetNumLayers (0x00469770, 31 B)
 // By: RRutherrfordd (Founder) | Flags: /O2 /Ot /Oy /G6 /Gd /GR /EHsc /Zp4
@@ -99095,7 +99712,46 @@ int __cdecl sub_0047BF00(void)
     return DAT_008118B8;
 }
 
-// [TODO] 0x0047BF10 sub_0047BF10 (87 B)
+// ============================================================================
+// [VERIFIED] sub_0047BF10 = CementLoadTracker::~CementLoadTracker (0x0047BF10, 87 B)
+// By: RRutherrfordd (Founder) | Flags: /O2 /Ot /Oy /G6 /Gd /GR /EHsc /Zp4
+// ============================================================================
+// bin: pc
+// va: 0x0047BF10
+// tool: the portal's starter code (no AI), picked by Claude Fable 5.2
+
+// sub_0047BF10 (PC 0x0047BF10, 87 bytes)
+// Starter code written from the disassembly. Names and types are guesses; rename and
+// retype them as you work it out. Calls and globals already use their real addresses.
+// Note: it has a C++ exception frame for 1 object(s) with destructors (reports/eh_frames_pc.json).
+
+struct Object
+{
+    void sub_0047BE60(int);
+};
+
+extern "C" int DAT_008118B0;
+
+class Class_0043D6E0
+{
+public:
+    virtual ~Class_0043D6E0() {}
+};
+
+class Class_0047BF10 : public Class_0043D6E0
+{
+public:
+    ~Class_0047BF10();
+    char m_pad04[0x4];
+    int m_Field08; // +0x08
+};
+
+Class_0047BF10::~Class_0047BF10()
+{
+    ((Object*)DAT_008118B0)->sub_0047BE60(m_Field08);
+    m_Field08 = 0;
+}
+
 // ============================================================================
 // [VERIFIED] CementLoadTracker::vfunc_01 (0x0047BF70, 21 B)
 // By: RRutherrfordd (Founder) | Flags: /O2 /Ot /Oy /G7 /Gd /GR /EHsc /Zp4
@@ -107037,7 +107693,52 @@ void Class_004842C0::sub_004842C0()
     }
 }
 
-// [TODO] 0x00484300 SaveGameManagerFlowClient::vfunc_02 (100 B)
+// ============================================================================
+// [VERIFIED] SaveGameManagerFlowClient::vfunc_02 (0x00484300, 100 B)
+// By: RRutherrfordd (Founder) | Flags: /O2 /Ot /Oy /G6 /Gd /GR /EHsc /Zp4
+// ============================================================================
+// bin: pc
+// va: 0x00484300
+// tool: the portal's starter code (no AI), picked by Claude Fable 5.2
+
+// SaveGameManagerFlowClient::vfunc_02 (PC 0x00484300, 100 bytes)
+// Starter code written from the disassembly. Names and types are guesses; rename and
+// retype them as you work it out. Calls and globals already use their real addresses.
+// Note: it has a C++ exception frame for 1 object(s) with destructors (reports/eh_frames_pc.json).
+
+struct Object
+{
+    void sub_00487980(int);
+    void sub_004F1A90(int);
+};
+
+extern "C" int DAT_00811DFC;
+extern "C" int DAT_00811E00;
+void __cdecl sub_005E1BB0(...);
+
+class Class_004B4250
+{
+public:
+    Class_004B4250(int a1) { sub_005E1BB0(a1); }
+    ~Class_004B4250() { sub_005E1BB0(); }
+    char m_pad00[0x4];
+};
+
+class SaveGameManagerFlowClient
+{
+public:
+    virtual void vfunc_00();
+    virtual void vfunc_01();
+    virtual void vfunc_02(int a1, int a2, int a3);
+};
+
+void SaveGameManagerFlowClient::vfunc_02(int a1, int a2, int a3)
+{
+    Class_004B4250 local_10(6);
+    ((Object*)DAT_00811E00)->sub_004F1A90(a1);
+    ((Object*)DAT_00811DFC)->sub_00487980(a1);
+}
+
 // [TODO] 0x00484370 sub_00484370 (240 B)
 // [TODO] 0x00484460 sub_00484460 (131 B)
 // ============================================================================
@@ -111346,7 +112047,45 @@ int Class_00489720::sub_00489720(int a1, int a2)
     return a2;
 }
 
-// [TODO] 0x00489760 sub_00489760 (81 B)
+// ============================================================================
+// [VERIFIED] sub_00489760 = ScriptFileObject::~ScriptFileObject (0x00489760, 81 B)
+// By: RRutherrfordd (Founder) | Flags: /O2 /Ot /Oy /G6 /Gd /GR /EHsc /Zp4
+// ============================================================================
+// bin: pc
+// va: 0x00489760
+// tool: the portal's starter code (no AI), picked by Claude Fable 5.2
+
+// sub_00489760 (PC 0x00489760, 81 bytes)
+// Starter code written from the disassembly. Names and types are guesses; rename and
+// retype them as you work it out. Calls and globals already use their real addresses.
+// Note: it has a C++ exception frame for 1 object(s) with destructors (reports/eh_frames_pc.json).
+
+int __cdecl sub_006DC500(int);
+
+class Class_0043D6E0
+{
+public:
+    virtual ~Class_0043D6E0() {}
+};
+
+class Class_00489760 : public Class_0043D6E0
+{
+public:
+    ~Class_00489760();
+    char m_pad04[0x4];
+    int m_Field08; // +0x08
+};
+
+Class_00489760::~Class_00489760()
+{
+    int r_eax;
+
+    r_eax = m_Field08;
+    if (r_eax) {
+        r_eax = sub_006DC500(r_eax);
+    }
+}
+
 // ============================================================================
 // [VERIFIED] sub_004897C0 = ScriptFileObject::ScriptFileObject (0x004897C0, 20 B)
 // By: RRutherrfordd (Founder) | Flags: /O2 /Ot /Oy /G6 /Gd /GR /EHsc /Zp4
@@ -116383,7 +117122,75 @@ L_28:
 
 // [TODO] 0x00492270 sub_00492270 (85 B)
 // [TODO] 0x004922D0 sub_004922D0 (274 B)
-// [TODO] 0x004923F0 sub_004923F0 (300 B)
+// ============================================================================
+// [VERIFIED] sub_004923F0 (0x004923F0, 300 B)
+// By: RRutherrfordd (Founder) | Flags: /O2 /Ot /Oy /G7 /Gd /GR /EHsc /Zp4
+// ============================================================================
+// bin: pc
+// va: 0x004923F0
+// tool: the portal's starter code (no AI), picked by Claude Fable 5.2
+
+// sub_004923F0 (PC 0x004923F0, 300 bytes)
+// Starter code written from the disassembly. Names and types are guesses; rename and
+// retype them as you work it out. Calls and globals already use their real addresses.
+// Note: it has a C++ exception frame for 1 object(s) with destructors (reports/eh_frames_pc.json).
+
+struct Object
+{
+    int sub_00494740(int);
+    int sub_00494D40(int, int, int);
+};
+
+extern "C" char DAT_0072FC64[];
+extern "C" char DAT_007331C8[];
+extern "C" int DAT_00816680;
+extern "C" char DAT_0081669C[];
+void __cdecl sub_0048A320(int, int, int, int);
+int __cdecl sub_00498B10(int, int);
+void __cdecl sub_005E1BB0(...);
+
+class Class_004B4250
+{
+public:
+    Class_004B4250(int a1) { sub_005E1BB0(a1); }
+    ~Class_004B4250() { sub_005E1BB0(); }
+    char m_pad00[0x4];
+};
+
+int __cdecl sub_004923F0(int a1, int a2, int a3)
+{
+    int r_eax, r_edi, r_esi, t6;
+
+    Class_004B4250 local_10(16);
+    if (a2 < 2) {
+        r_eax = (int)DAT_0072FC64;
+        return r_eax;
+    }
+    r_esi = a1;
+    if (*(int*)(r_esi + 20)) {
+        r_eax = *(int*)(r_esi + 16);
+        sub_0048A320((int)DAT_0081669C, 12, (int)DAT_007331C8, r_eax);
+        r_edi = a3;
+        r_eax = *(int*)r_edi;
+        *(int*)(r_edi + 4) = (int)DAT_0081669C;
+        r_eax = sub_00498B10(r_eax, 0);
+        r_eax = ((Object*)*(int*)(r_esi + 20))->sub_00494740(r_eax);
+        if (!r_eax) {
+            r_eax = (int)DAT_0072FC64;
+            return r_eax;
+        }
+        t6 = *(int*)DAT_00816680;
+        *(int*)DAT_00816680 = r_esi;
+        r_eax = ((Object*)r_eax)->sub_00494D40(a2, r_edi, DAT_00816680);
+        r_esi = r_eax;
+        *(int*)DAT_00816680 = t6;
+        r_eax = r_esi;
+        return r_eax;
+    }
+    r_eax = (int)DAT_0072FC64;
+    return r_eax;
+}
+
 // [TODO] 0x00492520 sub_00492520 (157 B)
 // ============================================================================
 // [VERIFIED] sub_004925C0 (0x004925C0, 15 B)
@@ -120654,7 +121461,69 @@ class Class_00499280;
 // std::_Rotate for random-access iterators, instantiated for an array of Class_00499280 pointers.
 template void std::_Rotate<Class_00499280 **, int, Class_00499280 *>(Class_00499280 **, Class_00499280 **, Class_00499280 **, int *, Class_00499280 **);
 
-// [TODO] 0x00499320 ScriptContextProperties::vfunc_04 (204 B)
+// ============================================================================
+// [VERIFIED] ScriptContextProperties::vfunc_04 (0x00499320, 204 B)
+// By: RRutherrfordd (Founder) | Flags: /O2 /Ot /Oy /G7 /Gd /GR /EHsc /Zp4
+// ============================================================================
+// bin: pc
+// va: 0x00499320
+// tool: the portal's starter code (no AI), picked by Claude Fable 5.2
+
+// ScriptContextProperties::vfunc_04 (PC 0x00499320, 204 bytes)
+// Starter code written from the disassembly. Names and types are guesses; rename and
+// retype them as you work it out. Calls and globals already use their real addresses.
+// Note: it has a C++ exception frame for 2 object(s) with destructors (reports/eh_frames_pc.json).
+
+extern "C" char DAT_0073AB14[];
+extern "C" char DAT_0073AB30[];
+void __stdcall sub_004444D0(int);
+int __cdecl sub_005D87E0(int);
+int __cdecl sub_006DC230(int, int);
+
+class ScriptContextProperties
+{
+public:
+    virtual void vfunc_00();
+    virtual void vfunc_01();
+    virtual void vfunc_02();
+    virtual void vfunc_03();
+    virtual int vfunc_04(int a1);
+    char m_pad04[0x8];
+    int m_Field0C; // +0x0C
+    char m_pad10[0x10];
+    int m_Field20; // +0x20
+    char m_pad24[0x8];
+    float m_Field2C; // +0x2C
+    float m_Field30; // +0x30
+    char m_pad34[0xC];
+    int m_Field40; // +0x40
+    unsigned char m_Field44; // +0x44
+    char m_pad45[0x4];
+    bool m_Field49; // +0x49
+};
+
+int ScriptContextProperties::vfunc_04(int a1)
+{
+    int r_eax;
+
+    r_eax = a1;
+    sub_004444D0(a1);
+    m_Field30 = m_Field2C * m_Field2C;
+    r_eax = sub_005D87E0(m_Field20);
+    m_Field44 = (unsigned char)r_eax;
+    static int s_0081C6E4 = sub_006DC230((int)DAT_0073AB30, 0);
+    r_eax = 2;
+    static int s_0081C6E0 = sub_006DC230((int)DAT_0073AB14, 0);
+    r_eax = m_Field0C;
+    if (r_eax == s_0081C6E4) {
+        m_Field40 = 1;
+    }
+    if (r_eax == s_0081C6E0) {
+        m_Field49 = true;
+    }
+    return r_eax;
+}
+
 // [TODO] 0x004993F0 sub_004993F0 (79 B)
 // [TODO] 0x00499440 ScriptContextProperties::vfunc_29 (59 B)
 // ============================================================================
@@ -123665,7 +124534,43 @@ sub_0049C620_Obj* sub_0049C620_Obj::sub_0049C620(int a1)
     return this;
 }
 
-// [TODO] 0x0049C670 sub_0049C670 (73 B)
+// ============================================================================
+// [VERIFIED] sub_0049C670 = om::DynAttrT<om::String>::~DynAttrT (0x0049C670, 73 B)
+// By: RRutherrfordd (Founder) | Flags: /O2 /Ot /Oy /G6 /Gd /GR /EHsc /Zp4
+// ============================================================================
+// bin: pc
+// va: 0x0049C670
+// tool: the portal's starter code (no AI), picked by Claude Fable 5.2
+
+// sub_0049C670 (PC 0x0049C670, 73 bytes)
+// Starter code written from the disassembly. Names and types are guesses; rename and
+// retype them as you work it out. Calls and globals already use their real addresses.
+// Note: it has a C++ exception frame for 1 object(s) with destructors (reports/eh_frames_pc.json).
+
+struct Field0C
+{
+    void sub_006EBBD0();
+};
+
+class Class_0049A7C0
+{
+public:
+    virtual ~Class_0049A7C0() {}
+};
+
+class Class_0049C670 : public Class_0049A7C0
+{
+public:
+    ~Class_0049C670();
+    char m_pad04[0x8];
+    Field0C m_Field0C; // +0x0C
+};
+
+Class_0049C670::~Class_0049C670()
+{
+    m_Field0C.sub_006EBBD0();
+}
+
 // [TODO] 0x0049C6C0 sub_0049C6C0 (675 B)
 // [TODO] 0x0049C970 sub_0049C970 (236 B)
 // [TODO] 0x0049CA60 sub_0049CA60 (243 B)
@@ -123829,7 +124734,105 @@ void __cdecl sub_0049D1D0(int a1)
 }
 
 // [TODO] 0x0049D1E0 sub_0049D1E0 (1155 B)
-// [TODO] 0x0049D670 sub_0049D670 (268 B)
+// ============================================================================
+// [VERIFIED] sub_0049D670 = BoatSoundPlayer::~BoatSoundPlayer (0x0049D670, 268 B)
+// By: RRutherrfordd (Founder) | Flags: /O2 /Ot /Oy /G6 /Gd /GR /EHsc /Zp4
+// ============================================================================
+// bin: pc
+// va: 0x0049D670
+// tool: the portal's starter code (no AI), picked by Claude Fable 5.2
+
+// sub_0049D670 (PC 0x0049D670, 268 bytes)
+// Starter code written from the disassembly. Names and types are guesses; rename and
+// retype them as you work it out. Calls and globals already use their real addresses.
+// Note: it has a C++ exception frame for 1 object(s) with destructors (reports/eh_frames_pc.json).
+
+struct Object
+{
+    void sub_004A5C70();
+};
+
+extern "C" int DAT_0081CC1C;
+void __cdecl sub_004A5480(int);
+
+class Class_0049A7D0
+{
+public:
+    virtual ~Class_0049A7D0() {}
+};
+
+class Class_0049D670 : public Class_0049A7D0
+{
+public:
+    ~Class_0049D670();
+    int m_Field04; // +0x04
+    int m_Field08; // +0x08
+    char m_pad0C[0x18];
+    int m_Field24; // +0x24
+    int m_Field28; // +0x28
+    int m_Field2C; // +0x2C
+    int m_Field30; // +0x30
+    int m_Field34; // +0x34
+    int m_Field38; // +0x38
+    int m_Field3C; // +0x3C
+};
+
+Class_0049D670::~Class_0049D670()
+{
+    int r_eax, t1, t4, t7, t10, t13, t16;
+
+    t1 = m_Field2C;
+    if (m_Field2C) {
+        ((Object*)t1)->sub_004A5C70();
+        sub_004A5480(t1);
+        m_Field2C = 0;
+    }
+    t4 = m_Field30;
+    if (m_Field30) {
+        ((Object*)t4)->sub_004A5C70();
+        sub_004A5480(t4);
+        m_Field30 = 0;
+    }
+    t7 = m_Field38;
+    if (m_Field38) {
+        ((Object*)t7)->sub_004A5C70();
+        sub_004A5480(t7);
+        m_Field38 = 0;
+    }
+    t10 = m_Field3C;
+    if (m_Field3C) {
+        ((Object*)t10)->sub_004A5C70();
+        sub_004A5480(t10);
+        m_Field3C = 0;
+    }
+    t13 = m_Field34;
+    if (m_Field34) {
+        ((Object*)t13)->sub_004A5C70();
+        sub_004A5480(t13);
+        m_Field34 = 0;
+    }
+    t16 = m_Field28;
+    if (m_Field28) {
+        ((Object*)t16)->sub_004A5C70();
+        sub_004A5480(t16);
+        m_Field28 = 0;
+    }
+    r_eax = m_Field04;
+    m_Field24 = 0;
+    if (r_eax) {
+        *(int*)(r_eax + 8) = m_Field08;
+    }
+    r_eax = m_Field08;
+    if (r_eax) {
+        *(int*)(r_eax + 4) = m_Field04;
+    } else {
+        r_eax = m_Field04;
+        DAT_0081CC1C = r_eax;
+    }
+    m_Field04 = 0;
+    m_Field08 = 0;
+}
+
 // [TODO] 0x0049D780 sub_0049D780 (141 B)
 // [TODO] 0x0049D810 sub_0049D810 (197 B)
 // [TODO] 0x0049D8E0 sub_0049D8E0 (1676 B)
@@ -124211,7 +125214,128 @@ void Class_0049E5D0::sub_0049E5D0(int arg0, int arg1) {
 // [TODO] 0x0049E970 sub_0049E970 (560 B)
 // [TODO] 0x0049EBA0 sub_0049EBA0 (159 B)
 // [TODO] 0x0049EC40 sub_0049EC40 (1117 B)
-// [TODO] 0x0049F0A0 sub_0049F0A0 (356 B)
+// ============================================================================
+// [VERIFIED] sub_0049F0A0 = CarSoundPlayer::~CarSoundPlayer (0x0049F0A0, 356 B)
+// By: RRutherrfordd (Founder) | Flags: /O2 /Ot /Oy /G6 /Gd /GR /EHsc /Zp4
+// ============================================================================
+// bin: pc
+// va: 0x0049F0A0
+// tool: the portal's starter code (no AI), picked by Claude Fable 5.2
+
+// sub_0049F0A0 (PC 0x0049F0A0, 356 bytes)
+// Starter code written from the disassembly. Names and types are guesses; rename and
+// retype them as you work it out. Calls and globals already use their real addresses.
+// Note: it has a C++ exception frame for 1 object(s) with destructors (reports/eh_frames_pc.json).
+
+struct Object
+{
+    virtual void vfunc_00();
+    virtual void vfunc_01();
+    void sub_004A5C70();
+};
+
+extern "C" int DAT_0081CC28;
+void __cdecl sub_004A5480(int);
+
+class Class_0049A7D0
+{
+public:
+    virtual ~Class_0049A7D0() {}
+};
+
+class Class_0049F0A0 : public Class_0049A7D0
+{
+public:
+    ~Class_0049F0A0();
+    int m_Field04; // +0x04
+    int m_Field08; // +0x08
+    char m_pad0C[0x58];
+    int m_Field64; // +0x64
+    int m_Field68; // +0x68
+    int m_Field6C; // +0x6C
+    int m_Field70; // +0x70
+    int m_Field74; // +0x74
+    int m_Field78; // +0x78
+    int m_Field7C; // +0x7C
+    int m_Field80; // +0x80
+    int m_Field84; // +0x84
+    int m_Field88; // +0x88
+    int m_Field8C; // +0x8C
+};
+
+Class_0049F0A0::~Class_0049F0A0()
+{
+    int r_eax, t1, t4, t7, t10, t13, t16, t19, t22, t25;
+
+    t1 = m_Field70;
+    if (m_Field70) {
+        ((Object*)t1)->sub_004A5C70();
+        sub_004A5480(t1);
+    }
+    t4 = m_Field74;
+    m_Field70 = 0;
+    if (m_Field74) {
+        ((Object*)t4)->sub_004A5C70();
+        sub_004A5480(t4);
+    }
+    t7 = m_Field78;
+    m_Field74 = 0;
+    if (m_Field78) {
+        ((Object*)t7)->sub_004A5C70();
+        sub_004A5480(t7);
+    }
+    t10 = m_Field7C;
+    m_Field78 = 0;
+    if (m_Field7C) {
+        ((Object*)t10)->sub_004A5C70();
+        sub_004A5480(t10);
+    }
+    t13 = m_Field80;
+    m_Field7C = 0;
+    if (m_Field80) {
+        ((Object*)t13)->sub_004A5C70();
+        sub_004A5480(t13);
+    }
+    t16 = m_Field84;
+    m_Field80 = 0;
+    if (m_Field84) {
+        ((Object*)t16)->sub_004A5C70();
+        sub_004A5480(t16);
+    }
+    t19 = m_Field88;
+    m_Field84 = 0;
+    if (m_Field88) {
+        ((Object*)t19)->sub_004A5C70();
+        sub_004A5480(t19);
+    }
+    t22 = m_Field8C;
+    m_Field88 = 0;
+    if (m_Field8C) {
+        ((Object*)t22)->sub_004A5C70();
+        sub_004A5480(t22);
+    }
+    t25 = m_Field64;
+    m_Field6C = 0;
+    m_Field68 = 0;
+    if (m_Field64) {
+        ((Object*)t25)->vfunc_01();
+    }
+    r_eax = m_Field04;
+    m_Field64 = 0;
+    if (r_eax) {
+        *(int*)(r_eax + 8) = m_Field08;
+    }
+    r_eax = m_Field08;
+    if (r_eax) {
+        *(int*)(r_eax + 4) = m_Field04;
+    } else {
+        r_eax = m_Field04;
+        DAT_0081CC28 = r_eax;
+    }
+    m_Field04 = 0;
+    m_Field08 = 0;
+}
+
 // [TODO] 0x0049F210 sub_0049F210 (365 B)
 // [TODO] 0x0049F380 sub_0049F380 (208 B)
 // [TODO] 0x0049F450 sub_0049F450 (464 B)
@@ -125035,7 +126159,38 @@ extern "C" bool __cdecl sub_004A2B50(int obj, int value)
 }
 
 // [TODO] 0x004A2B80 sub_004A2B80 (159 B)
-// [TODO] 0x004A2C20 sub_004A2C20 (77 B)
+// ============================================================================
+// [VERIFIED] sub_004A2C20 (0x004A2C20, 77 B)
+// By: RRutherrfordd (Founder) | Flags: /O2 /Ot /Oy /G7 /Gd /GR /EHsc /Zp4
+// ============================================================================
+// bin: pc
+// va: 0x004A2C20
+// tool: the portal's starter code (no AI), picked by Claude Fable 5.2
+
+// sub_004A2C20 (PC 0x004A2C20, 77 bytes)
+// Starter code written from the disassembly. Names and types are guesses; rename and
+// retype them as you work it out. Calls and globals already use their real addresses.
+// Note: it has a C++ exception frame for 1 object(s) with destructors (reports/eh_frames_pc.json).
+
+struct Object
+{
+    void sub_004A2B80();
+};
+
+
+class Class_004A2B80
+{
+public:
+    Class_004A2B80();
+    char m_pad00[0x4];
+};
+
+Object* __cdecl sub_004A2C20(void)
+{
+    static Class_004A2B80 s_0081CD4C;
+    return (Object*)&s_0081CD4C;
+}
+
 // [TODO] 0x004A2C70 sub_004A2C70 (143 B)
 // [TODO] 0x004A2D00 sub_004A2D00 (73 B)
 // [TODO] 0x004A2D50 sub_004A2D50 (40 B)
@@ -125205,7 +126360,59 @@ void __cdecl sub_004A32E0(int a1)
 }
 
 // [TODO] 0x004A3300 sub_004A3300 (156 B)
-// [TODO] 0x004A33A0 sub_004A33A0 (124 B)
+// ============================================================================
+// [VERIFIED] sub_004A33A0 = CollisionSoundPlayer::~CollisionSoundPlayer (0x004A33A0, 124 B)
+// By: RRutherrfordd (Founder) | Flags: /O2 /Ot /Oy /G7 /Gd /GR /EHsc /Zp4
+// ============================================================================
+// bin: pc
+// va: 0x004A33A0
+// tool: the portal's starter code (no AI), picked by Claude Fable 5.2
+
+// sub_004A33A0 (PC 0x004A33A0, 124 bytes)
+// Starter code written from the disassembly. Names and types are guesses; rename and
+// retype them as you work it out. Calls and globals already use their real addresses.
+// Note: it has a C++ exception frame for 1 object(s) with destructors (reports/eh_frames_pc.json).
+
+struct Object
+{
+    void sub_004A5C70();
+};
+
+void __cdecl sub_004A5480(int);
+
+class Class_0049A7D0
+{
+public:
+    virtual ~Class_0049A7D0() {}
+};
+
+class Class_004A33A0 : public Class_0049A7D0
+{
+public:
+    ~Class_004A33A0();
+    int m_Field04; // +0x04
+    int m_Field08; // +0x08
+};
+
+Class_004A33A0::~Class_004A33A0()
+{
+    int r_ebx, r_edi, t1;
+
+    r_edi = (int)(&m_Field08);
+    r_ebx = 5;
+    do {
+        t1 = *(int*)r_edi;
+        if (*(int*)r_edi) {
+            ((Object*)t1)->sub_004A5C70();
+            sub_004A5480(t1);
+            *(int*)r_edi = 0;
+        }
+        r_edi += 20;
+        r_ebx -= 1;
+    } while (r_ebx);
+    m_Field04 = 0;
+}
+
 // ============================================================================
 // [VERIFIED] CollisionSoundPlayer::vfunc_00 (0x004A3420, 35 B)
 // By: RRutherrfordd (Founder) | Flags: /O2 /Ot /Oy /G6 /Gd /GR /EHsc /Zp4
@@ -125374,7 +126581,161 @@ bool __cdecl sub_004A35E0(int a1, int a2)
 }
 
 // [TODO] 0x004A3600 sub_004A3600 (1810 B)
-// [TODO] 0x004A3D20 sub_004A3D20 (500 B)
+// ============================================================================
+// [VERIFIED] sub_004A3D20 = FeHudSoundPlayer::~FeHudSoundPlayer (0x004A3D20, 500 B)
+// By: RRutherrfordd (Founder) | Flags: /O2 /Ot /Oy /G7 /Gd /GR /EHsc /Zp4
+// ============================================================================
+// bin: pc
+// va: 0x004A3D20
+// tool: the portal's starter code (no AI), picked by Claude Fable 5.2
+
+// sub_004A3D20 (PC 0x004A3D20, 500 bytes)
+// Starter code written from the disassembly. Names and types are guesses; rename and
+// retype them as you work it out. Calls and globals already use their real addresses.
+// Note: it has a C++ exception frame for 1 object(s) with destructors (reports/eh_frames_pc.json).
+
+struct Object
+{
+    void sub_004A5C70();
+};
+
+extern "C" int DAT_0081CD60;
+void __cdecl sub_004A5480(int);
+
+class Class_0049A7D0
+{
+public:
+    virtual ~Class_0049A7D0() {}
+};
+
+class Class_004A3D20 : public Class_0049A7D0
+{
+public:
+    ~Class_004A3D20();
+    int m_Field04; // +0x04
+    int m_Field08; // +0x08
+    int m_Field0C; // +0x0C
+    char m_pad10[0xC];
+    int m_Field1C; // +0x1C
+    char m_pad20[0xC];
+    int m_Field2C; // +0x2C
+    char m_pad30[0x3C];
+    int m_Field6C; // +0x6C
+    char m_pad70[0xC];
+    int m_Field7C; // +0x7C
+    char m_pad80[0xBC];
+    int m_Field13C; // +0x13C
+    char m_pad140[0xC];
+    int m_Field14C; // +0x14C
+    char m_pad150[0xC];
+    int m_Field15C; // +0x15C
+    char m_pad160[0xC];
+    int m_Field16C; // +0x16C
+    char m_pad170[0xC];
+    int m_Field17C; // +0x17C
+    char m_pad180[0xC];
+    int m_Field18C; // +0x18C
+    int m_Field190; // +0x190
+};
+
+Class_004A3D20::~Class_004A3D20()
+{
+    int local_14, local_C, r_edi, t10, t17;
+
+    r_edi = m_Field08;
+    if (r_edi) {
+        ((Object*)r_edi)->sub_004A5C70();
+        sub_004A5480(r_edi);
+        m_Field08 = 0;
+    }
+    r_edi = m_Field0C;
+    if (r_edi) {
+        ((Object*)r_edi)->sub_004A5C70();
+        sub_004A5480(r_edi);
+        m_Field0C = 0;
+    }
+    r_edi = m_Field1C;
+    if (r_edi) {
+        ((Object*)r_edi)->sub_004A5C70();
+        sub_004A5480(r_edi);
+    }
+    m_Field1C = 0;
+    r_edi = (int)(&m_Field2C);
+    local_14 = 4;
+    do {
+        t10 = *(int*)r_edi;
+        if (*(int*)r_edi) {
+            ((Object*)t10)->sub_004A5C70();
+            sub_004A5480(t10);
+        }
+        *(int*)r_edi = 0;
+        r_edi += 16;
+        local_14 -= 1;
+    } while (local_14);
+    r_edi = m_Field6C;
+    if (r_edi) {
+        ((Object*)r_edi)->sub_004A5C70();
+        sub_004A5480(r_edi);
+    }
+    m_Field6C = 0;
+    r_edi = (int)(&m_Field7C);
+    local_14 = 12;
+    do {
+        t17 = *(int*)r_edi;
+        if (*(int*)r_edi) {
+            ((Object*)t17)->sub_004A5C70();
+            sub_004A5480(t17);
+        }
+        *(int*)r_edi = 0;
+        r_edi += 16;
+        local_14 -= 1;
+    } while (local_14);
+    r_edi = m_Field13C;
+    if (r_edi) {
+        ((Object*)r_edi)->sub_004A5C70();
+        sub_004A5480(r_edi);
+    }
+    r_edi = m_Field14C;
+    m_Field13C = 0;
+    if (r_edi) {
+        ((Object*)r_edi)->sub_004A5C70();
+        sub_004A5480(r_edi);
+    }
+    r_edi = m_Field15C;
+    m_Field14C = 0;
+    if (r_edi) {
+        ((Object*)r_edi)->sub_004A5C70();
+        sub_004A5480(r_edi);
+    }
+    r_edi = m_Field16C;
+    m_Field15C = 0;
+    if (r_edi) {
+        ((Object*)r_edi)->sub_004A5C70();
+        sub_004A5480(r_edi);
+    }
+    r_edi = m_Field17C;
+    m_Field16C = 0;
+    if (r_edi) {
+        ((Object*)r_edi)->sub_004A5C70();
+        sub_004A5480(r_edi);
+    }
+    r_edi = m_Field18C;
+    m_Field17C = 0;
+    if (r_edi) {
+        ((Object*)r_edi)->sub_004A5C70();
+        sub_004A5480(r_edi);
+    }
+    r_edi = m_Field190;
+    m_Field18C = 0;
+    if (r_edi) {
+        ((Object*)r_edi)->sub_004A5C70();
+        sub_004A5480(r_edi);
+    }
+    m_Field190 = 0;
+    m_Field04 = 0;
+    DAT_0081CD60 = 0;
+}
+
 // [TODO] 0x004A3F20 sub_004A3F20 (323 B)
 // [TODO] 0x004A4070 sub_004A4070 (191 B)
 // [TODO] 0x004A4130 sub_004A4130 (126 B)
@@ -126338,7 +127699,68 @@ int Class_004A51B0::sub_004A51B0(int a1, int a2, int a3, int a4, int a5, int a6,
 }
 
 // [TODO] 0x004A51F0 sub_004A51F0 (286 B)
-// [TODO] 0x004A5310 sub_004A5310 (135 B)
+// ============================================================================
+// [VERIFIED] sub_004A5310 = PlaneSoundPlayer::~PlaneSoundPlayer (0x004A5310, 135 B)
+// By: RRutherrfordd (Founder) | Flags: /O2 /Ot /Oy /G6 /Gd /GR /EHsc /Zp4
+// ============================================================================
+// bin: pc
+// va: 0x004A5310
+// tool: the portal's starter code (no AI), picked by Claude Fable 5.2
+
+// sub_004A5310 (PC 0x004A5310, 135 bytes)
+// Starter code written from the disassembly. Names and types are guesses; rename and
+// retype them as you work it out. Calls and globals already use their real addresses.
+// Note: it has a C++ exception frame for 1 object(s) with destructors (reports/eh_frames_pc.json).
+
+struct Object
+{
+    void sub_004A5C70();
+};
+
+extern "C" int DAT_0081CD7C;
+void __cdecl sub_004A5480(int);
+
+class Class_0049A7D0
+{
+public:
+    virtual ~Class_0049A7D0() {}
+};
+
+class Class_004A5310 : public Class_0049A7D0
+{
+public:
+    ~Class_004A5310();
+    int m_Field04; // +0x04
+    int m_Field08; // +0x08
+    char m_pad0C[0x18];
+    int m_Field24; // +0x24
+};
+
+Class_004A5310::~Class_004A5310()
+{
+    int r_eax, t1;
+
+    t1 = m_Field24;
+    if (m_Field24) {
+        ((Object*)t1)->sub_004A5C70();
+        sub_004A5480(t1);
+        m_Field24 = 0;
+    }
+    r_eax = m_Field04;
+    if (r_eax) {
+        *(int*)(r_eax + 8) = m_Field08;
+    }
+    r_eax = m_Field08;
+    if (r_eax) {
+        *(int*)(r_eax + 4) = m_Field04;
+    } else {
+        r_eax = m_Field04;
+        DAT_0081CD7C = r_eax;
+    }
+    m_Field04 = 0;
+    m_Field08 = 0;
+}
+
 // [TODO] 0x004A53A0 sub_004A53A0 (152 B)
 // ============================================================================
 // [VERIFIED] PlaneSoundPlayer::vfunc_00 (0x004A5440, 35 B)
@@ -126747,7 +128169,89 @@ Class_004A62D0* Class_004A62D0::sub_004A62D0()
     return this;
 }
 
-// [TODO] 0x004A6310 sub_004A6310 (202 B)
+// ============================================================================
+// [VERIFIED] sub_004A6310 = SoundManager::StatePropSoundPlayer::~StatePropSoundPlayer (0x004A6310, 202 B)
+// By: RRutherrfordd (Founder) | Flags: /O2 /Ot /Oy /G6 /Gd /GR /EHsc /Zp4
+// ============================================================================
+// bin: pc
+// va: 0x004A6310
+// tool: the portal's starter code (no AI), picked by Claude Fable 5.2
+
+// sub_004A6310 (PC 0x004A6310, 202 bytes)
+// Starter code written from the disassembly. Names and types are guesses; rename and
+// retype them as you work it out. Calls and globals already use their real addresses.
+// Note: it has a C++ exception frame for 1 object(s) with destructors (reports/eh_frames_pc.json).
+
+struct Object
+{
+    virtual void vfunc_00();
+    virtual void vfunc_01();
+    void sub_004A5C70();
+};
+
+extern "C" int DAT_0081CD94;
+void __cdecl sub_004A5480(int);
+
+class Class_0049A7D0
+{
+public:
+    virtual ~Class_0049A7D0() {}
+};
+
+class Class_004A6310 : public Class_0049A7D0
+{
+public:
+    ~Class_004A6310();
+    int m_Field04; // +0x04
+    int m_Field08; // +0x08
+    int m_Field0C; // +0x0C
+    int m_Field10; // +0x10
+    int m_Field14; // +0x14
+    int m_Field18; // +0x18
+};
+
+Class_004A6310::~Class_004A6310()
+{
+    int r_eax, t1, t4, t7, t10;
+
+    t1 = m_Field10;
+    if (m_Field10) {
+        ((Object*)t1)->sub_004A5C70();
+        sub_004A5480(t1);
+        m_Field10 = 0;
+    }
+    t4 = m_Field14;
+    if (m_Field14) {
+        ((Object*)t4)->sub_004A5C70();
+        sub_004A5480(t4);
+        m_Field14 = 0;
+    }
+    t7 = m_Field18;
+    if (m_Field18) {
+        ((Object*)t7)->sub_004A5C70();
+        sub_004A5480(t7);
+        m_Field18 = 0;
+    }
+    t10 = m_Field0C;
+    if (m_Field0C) {
+        ((Object*)t10)->vfunc_01();
+        m_Field0C = 0;
+    }
+    r_eax = m_Field04;
+    if (r_eax) {
+        *(int*)(r_eax + 8) = m_Field08;
+    }
+    r_eax = m_Field08;
+    if (r_eax) {
+        *(int*)(r_eax + 4) = m_Field04;
+    } else {
+        r_eax = m_Field04;
+        DAT_0081CD94 = r_eax;
+    }
+    m_Field04 = 0;
+    m_Field08 = 0;
+}
+
 // [TODO] 0x004A63E0 sub_004A63E0 (97 B)
 // ============================================================================
 // [VERIFIED] sub_004A6450 (0x004A6450, 15 B)
@@ -134242,7 +135746,111 @@ int __cdecl sub_004B39E0(int a1, int a2, int a3)
 }
 
 // [TODO] 0x004B3A90 sub_004B3A90 (917 B)
-// [TODO] 0x004B3E30 StatePropManagerFlowClient::vfunc_02 (312 B)
+// ============================================================================
+// [VERIFIED] StatePropManagerFlowClient::vfunc_02 (0x004B3E30, 312 B)
+// By: RRutherrfordd (Founder) | Flags: /O2 /Ot /Oy /G7 /Gd /GR /EHsc /Zp4
+// ============================================================================
+// bin: pc
+// va: 0x004B3E30
+// tool: the portal's starter code (no AI), picked by Claude Fable 5.2
+
+// StatePropManagerFlowClient::vfunc_02 (PC 0x004B3E30, 312 bytes)
+// Starter code written from the disassembly. Names and types are guesses; rename and
+// retype them as you work it out. Calls and globals already use their real addresses.
+// Note: it has a C++ exception frame for 1 object(s) with destructors (reports/eh_frames_pc.json).
+
+struct Object
+{
+    virtual void vfunc_00();
+    virtual void vfunc_01();
+    virtual void vfunc_02();
+    virtual void vfunc_03();
+    virtual void vfunc_04();
+    virtual void vfunc_05();
+    virtual void vfunc_06();
+    virtual void vfunc_07();
+    virtual void vfunc_08(int);
+    virtual void vfunc_09(int);
+    void sub_004B3A90(int);
+};
+
+int __cdecl sub_0042A180(void);
+int __cdecl sub_005601F0(void);
+void __cdecl sub_005E1BB0(...);
+void __cdecl sub_0060C690(void);
+void __cdecl sub_0060C9F0(int);
+
+class Class_004B4250
+{
+public:
+    Class_004B4250(int a1) { sub_005E1BB0(a1); }
+    ~Class_004B4250() { sub_005E1BB0(); }
+    char m_pad00[0x4];
+};
+
+class StatePropManagerFlowClient
+{
+public:
+    virtual void vfunc_00();
+    virtual void vfunc_01();
+    virtual void vfunc_02(int a1, int a2, int a3);
+};
+
+void StatePropManagerFlowClient::vfunc_02(int a1, int a2, int a3)
+{
+    int r_eax, r_ebx, r_edi, r_esi, t7, t19;
+
+    Class_004B4250 local_10(7);
+    if (a2 & 80) {
+        r_eax = a3;
+        r_ebx = 1;
+        if (a3 == 1) {
+            sub_0060C690();
+            r_eax = sub_0042A180();
+            r_eax = *(int*)(r_eax + 11644);
+            r_esi = *(short*)(r_eax + 56);
+            if (!r_esi) goto L_117;
+            r_edi = a1;
+            do {
+                r_esi -= r_ebx;
+                r_eax = sub_0042A180();
+                r_eax = *(int*)(r_eax + 11644);
+                t7 = *(int*)(*(int*)(r_eax + 48) + (((short)((unsigned short)r_esi)) * 4));
+                if (!(*(unsigned char*)(*(int*)(*(int*)(r_eax + 48) + (((short)((unsigned short)r_esi)) * 4)) + 30) & ((unsigned char)r_ebx))) {
+                    ((Object*)t7)->vfunc_08(r_edi);
+                }
+            } while (r_esi);
+            goto L_117;
+        }
+        if (r_eax != 2) goto L_117;
+        r_edi = a1;
+        ((Object*)sub_0042A180())->sub_004B3A90(a1);
+        sub_0060C9F0(sub_005601F0());
+        r_eax = sub_0042A180();
+        r_eax = *(int*)(r_eax + 11648);
+        r_esi = *(short*)(r_eax + 56);
+        if (!r_esi) goto L_117;
+        do {
+            r_esi -= r_ebx;
+            r_eax = sub_0042A180();
+            r_eax = *(int*)(r_eax + 11648);
+            t19 = *(int*)(*(int*)(r_eax + 48) + (((short)((unsigned short)r_esi)) * 4));
+            if (!(*(unsigned char*)(*(int*)(*(int*)(r_eax + 48) + (((short)((unsigned short)r_esi)) * 4)) + 30) & ((unsigned char)r_ebx))) {
+                ((Object*)t19)->vfunc_09(r_edi);
+            }
+        } while (r_esi);
+        goto L_117;
+    }
+    r_eax = sub_0042A180();
+    if (*(unsigned char*)(r_eax + 11652)) {
+        sub_0060C9F0(sub_005601F0());
+        r_eax = sub_0042A180();
+        *(bool*)(r_eax + 11652) = false;
+    }
+L_117:
+    ;
+}
+
 // ============================================================================
 // [VERIFIED] sub_004B3F70 = PropAttachToObjectBehaviour::~PropAttachToObjectBehaviour (0x004B3F70, 11 B)
 // By: RRutherrfordd (Founder) | Flags: /O2 /Ot /Oy /G6 /Gd /GR /EHsc /Zp4
@@ -138462,7 +140070,35 @@ int Class_004BB230::sub_004BB230()
 // [TODO] 0x004BB2C0 sub_004BB2C0 (346 B)
 // [TODO] 0x004BB420 sub_004BB420 (206 B)
 // [TODO] 0x004BB4F0 sub_004BB4F0 (305 B)
-// [TODO] 0x004BB630 sub_004BB630 (105 B)
+// ============================================================================
+// [VERIFIED] sub_004BB630 (0x004BB630, 105 B)
+// By: RRutherrfordd (Founder) | Flags: /O2 /Ot /Oy /G6 /Gd /GR /EHsc /Zp4
+// ============================================================================
+// bin: pc
+// va: 0x004BB630
+// tool: the portal's starter code (no AI), picked by Claude Fable 5.2
+
+// sub_004BB630 (PC 0x004BB630, 105 bytes)
+// Starter code written from the disassembly. Names and types are guesses; rename and
+// retype them as you work it out. Calls and globals already use their real addresses.
+// Note: it has a C++ exception frame for 1 object(s) with destructors (reports/eh_frames_pc.json).
+
+extern "C" int DAT_0081D640;
+
+class Class_004BB420
+{
+public:
+    Class_004BB420();
+    char m_pad00[0x34];
+};
+
+void __cdecl sub_004BB630(void)
+{
+    if (!DAT_0081D640) {
+        DAT_0081D640 = (int)(new Class_004BB420());
+    }
+}
+
 // ============================================================================
 // [VERIFIED] VarietySlotManager::vfunc_00 (0x004BB6A0, 30 B)
 // By: RRutherrfordd (Founder) | Flags: /O2 /Ot /Oy /G6 /Gd /GR /EHsc /Zp4
@@ -157481,7 +159117,81 @@ L_21:
     return 0;
 }
 
-// [TODO] 0x004DA430 sub_004DA430 (290 B)
+// ============================================================================
+// [VERIFIED] sub_004DA430 (0x004DA430, 290 B)
+// By: RRutherrfordd (Founder) | Flags: /O2 /Ot /Oy /G7 /Gd /GR /EHsc /Zp4
+// ============================================================================
+// bin: pc
+// va: 0x004DA430
+// tool: the portal's starter code (no AI), picked by Claude Fable 5.2
+
+// sub_004DA430 (PC 0x004DA430, 290 bytes)
+// Starter code written from the disassembly. Names and types are guesses; rename and
+// retype them as you work it out. Calls and globals already use their real addresses.
+// Note: it has a C++ exception frame for 2 object(s) with destructors (reports/eh_frames_pc.json).
+
+struct Object
+{
+    void sub_004DEE20();
+};
+
+extern "C" char sub_004DA3D0[];
+extern "C" char sub_004DA400[];
+void __cdecl sub_0043CE70(int);
+
+class Class_004DEDB0
+{
+public:
+    Class_004DEDB0(int, int, int);
+    char m_pad00[0x18];
+};
+
+class Class_004DA430
+{
+public:
+    void sub_004DA430(int a1, int a2, int a3);
+    char m_pad00[0x3C];
+    int m_Field3C; // +0x3C
+    int m_Field40; // +0x40
+    char m_pad44[0x50];
+    int m_Field94; // +0x94
+};
+
+void Class_004DA430::sub_004DA430(int a1, int a2, int a3)
+{
+    int r_eax, r_ebx, t1, t4;
+
+    if (a3) {
+        r_eax = a2;
+        if (!a2) goto L_10E;
+        r_ebx = a1;
+        r_eax = r_eax + ((r_ebx + (r_ebx * 2)) * 4);
+        if (m_Field94 == r_eax) goto L_10E;
+        t1 = m_Field40;
+        m_Field94 = r_eax;
+        if (m_Field40) {
+            ((Object*)t1)->sub_004DEE20();
+            sub_0043CE70(t1);
+            m_Field40 = 0;
+        }
+        t4 = m_Field3C;
+        if (m_Field3C) {
+            ((Object*)t4)->sub_004DEE20();
+            sub_0043CE70(t4);
+            m_Field3C = 0;
+        }
+        if (*(int*)m_Field94) {
+            r_eax = (int)(new Class_004DEDB0(r_ebx, a3, (int)sub_004DA400));
+            m_Field40 = r_eax;
+        }
+        if (!*(int*)(m_Field94 + 4)) goto L_10E;
+        r_eax = (int)(new Class_004DEDB0(r_ebx, a3, (int)sub_004DA3D0));
+        m_Field3C = r_eax;
+    }
+L_10E:
+    ;
+}
+
 // ============================================================================
 // [VERIFIED] sub_004DA560 (0x004DA560, 25 B)
 // By: dnb4ever | Flags: /O2 /Ot /Oy /G6 /Gd /GR /EHsc /Zp4
@@ -159109,7 +160819,75 @@ Class_004DCBC0* Class_004DCBC0::sub_004DCBC0()
     return this;
 }
 
-// [TODO] 0x004DCBF0 sub_004DCBF0 (182 B)
+// ============================================================================
+// [VERIFIED] sub_004DCBF0 (0x004DCBF0, 182 B)
+// By: RRutherrfordd (Founder) | Flags: /O2 /Ot /Oy /G6 /Gd /GR /EHsc /Zp4
+// ============================================================================
+// bin: pc
+// va: 0x004DCBF0
+// tool: the portal's starter code (no AI), picked by Claude Fable 5.2
+
+// sub_004DCBF0 (PC 0x004DCBF0, 182 bytes)
+// Starter code written from the disassembly. Names and types are guesses; rename and
+// retype them as you work it out. Calls and globals already use their real addresses.
+// Note: it has a C++ exception frame for 1 object(s) with destructors (reports/eh_frames_pc.json).
+
+struct Object
+{
+    virtual void vfunc_00();
+    virtual void vfunc_01();
+};
+
+void __cdecl sub_004208D0(int, int);
+int __cdecl sub_00421790(int, int, int, int);
+int __cdecl sub_006E97D0(int);
+
+class Class_006E9810
+{
+public:
+    static void* operator new(unsigned int n) { return (void*)sub_006E97D0(n); }
+    static void operator delete(void* p);
+};
+
+class Class_006C5530 : public Class_006E9810
+{
+public:
+    Class_006C5530(int);
+    char m_pad00[0x60];
+};
+
+class Class_004DCBF0
+{
+public:
+    void sub_004DCBF0(int a1, int a2);
+};
+
+void Class_004DCBF0::sub_004DCBF0(int a1, int a2)
+{
+    int r_ebp, r_ebx, r_esi;
+
+    r_ebp = (int)this;
+    if (a1) {
+        *(int*)(r_ebp + 4) = a1;
+        r_esi = *(int*)(a1 + 8);
+        r_ebx = *(int*)a1;
+        if (!r_esi) goto L_A1;
+        if (!r_ebx) goto L_A1;
+        if (!*(unsigned char*)r_ebx) goto L_A1;
+        r_esi = (int)(new Class_006C5530(r_esi));
+        if (r_esi) {
+            ((Object*)r_esi)->vfunc_00();
+            *(int*)r_ebp = sub_00421790(*(int*)(a1 + 4), r_ebx, r_esi, 0);
+            ((Object*)r_esi)->vfunc_01();
+        }
+        r_ebp = *(int*)r_ebp;
+        if (!r_ebp) goto L_A1;
+        sub_004208D0(r_ebp, a2);
+    }
+L_A1:
+    ;
+}
+
 // ============================================================================
 // [VERIFIED] sub_004DCCB0 (0x004DCCB0, 53 B)
 // By: RRutherrfordd (Founder) | Flags: /O2 /Ot /Oy /G6 /Gd /GR /EHsc /Zp4
@@ -163786,7 +165564,98 @@ Class_004E5780* Class_004E5780::sub_004E5780()
 
 // [TODO] 0x004E57B0 sub_004E57B0 (324 B)
 // [TODO] 0x004E5900 sub_004E5900 (623 B)
-// [TODO] 0x004E5B70 sub_004E5B70 (167 B)
+// ============================================================================
+// [VERIFIED] sub_004E5B70 (0x004E5B70, 167 B)
+// By: RRutherrfordd (Founder) | Flags: /O2 /Ot /Oy /G6 /Gd /GR /EHsc /Zp4
+// ============================================================================
+// bin: pc
+// va: 0x004E5B70
+// tool: the portal's starter code (no AI), picked by Claude Fable 5.2
+
+// sub_004E5B70 (PC 0x004E5B70, 167 bytes)
+// Starter code written from the disassembly. Names and types are guesses; rename and
+// retype them as you work it out. Calls and globals already use their real addresses.
+// Note: it has a C++ exception frame for 1 object(s) with destructors (reports/eh_frames_pc.json).
+
+class Class_004DF050
+{
+public:
+    Class_004DF050() { sub_004DEFF0(); }
+    void sub_004DEFF0();
+    ~Class_004DF050();
+    char m_pad00[0x1];
+};
+
+class Class_004DF9E0
+{
+public:
+    Class_004DF9E0();
+    char m_pad00[0x1];
+};
+
+class Class_004E6450
+{
+public:
+    Class_004E6450();
+    char m_pad00[0x1];
+};
+
+class Class_004E6490
+{
+public:
+    Class_004E6490();
+    char m_pad00[0x1];
+};
+
+class Class_004E64E0
+{
+public:
+    Class_004E64E0();
+    char m_pad00[0x1];
+};
+
+class Class_004E5B70
+{
+public:
+    Class_004E5B70(int a1);
+    int m_Field00; // +0x00
+    int m_Field04; // +0x04
+    Class_004E6450 m_Field08; // +0x08
+    char m_pad09[0x17];
+    int m_Field20; // +0x20
+    bool m_Field24; // +0x24
+    char m_pad25[0x3];
+    int m_Field28; // +0x28
+    bool m_Field2C; // +0x2C
+    bool m_Field2D; // +0x2D
+    char m_pad2E[0x2];
+    int m_Field30; // +0x30
+    int m_Field34; // +0x34
+    int m_Field38; // +0x38
+    int m_Field3C; // +0x3C
+    int m_Field40; // +0x40
+    int m_Field44; // +0x44
+    int m_Field48; // +0x48
+    int m_Field4C; // +0x4C
+    int m_Field50; // +0x50
+    bool m_Field54; // +0x54
+    bool m_Field55; // +0x55
+    char m_pad56[0x2];
+    int m_Field58; // +0x58
+    Class_004E6490 m_Field5C; // +0x5C
+    char m_pad5D[0x7];
+    Class_004DF9E0 m_Field64; // +0x64
+    char m_pad65[0x3B];
+    Class_004DF050 m_FieldA0; // +0xA0
+    char m_padA1[0x57];
+    Class_004E64E0 m_FieldF8; // +0xF8
+};
+
+Class_004E5B70::Class_004E5B70(int a1)
+    : m_Field00(a1), m_Field04(0), m_Field20(0x3F000000), m_Field24(false), m_Field28(0), m_Field2C(false), m_Field2D(false), m_Field30(0), m_Field34(0), m_Field38(0), m_Field3C(0), m_Field40(0), m_Field44(0), m_Field48(0), m_Field4C(0), m_Field50(0), m_Field54(false), m_Field55(false), m_Field58(0)
+{
+}
+
 // ============================================================================
 // [VERIFIED] sub_004E5C20 (0x004E5C20, 158 B)
 // By: RRutherrfordd (Founder) | Flags: /O2 /Ot /Oy /G6 /Gd /GR /EHsc /Zp4
@@ -168811,7 +170680,53 @@ extern "C" bool __fastcall sub_004ED1E0(char* self, int edx_unused, int a4, int 
 }
 
 // [TODO] 0x004ED280 sub_004ED280 (69 B)
-// [TODO] 0x004ED2D0 sub_004ED2D0 (146 B)
+// ============================================================================
+// [VERIFIED] sub_004ED2D0 (0x004ED2D0, 146 B)
+// By: RRutherrfordd (Founder) | Flags: /O2 /Ot /Oy /G6 /Gd /GR /EHsc /Zp4
+// ============================================================================
+// bin: pc
+// va: 0x004ED2D0
+// tool: the portal's starter code (no AI), picked by Claude Fable 5.2
+
+// sub_004ED2D0 (PC 0x004ED2D0, 146 bytes)
+// Starter code written from the disassembly. Names and types are guesses; rename and
+// retype them as you work it out. Calls and globals already use their real addresses.
+// Note: it has a C++ exception frame for 1 object(s) with destructors (reports/eh_frames_pc.json).
+
+struct Object
+{
+    void sub_004E8670();
+    int sub_004EC520();
+};
+
+extern "C" char DAT_0073CEF0[];
+extern "C" int DAT_00822AF8;
+int __cdecl sub_0043CE20(int, int);
+void __cdecl sub_004E7CA0(int);
+
+class Class_004E81D0
+{
+public:
+    Class_004E81D0(int);
+    char m_pad00[0x30];
+};
+
+int __cdecl sub_004ED2D0(void)
+{
+    int r_eax;
+
+    int mem1 = sub_0043CE20(984, 9);
+    r_eax = mem1 ? (((Object*)mem1)->sub_004EC520()) : 0;
+    DAT_00822AF8 = r_eax;
+    ((Object*)r_eax)->sub_004E8670();
+    r_eax = (int)(new Class_004E81D0((int)DAT_0073CEF0));
+    if (r_eax) {
+        sub_004E7CA0(r_eax);
+    }
+    r_eax = DAT_00822AF8;
+    return r_eax;
+}
+
 // ============================================================================
 // [VERIFIED] CVManager::vfunc_00 (0x004ED370, 30 B)
 // By: RRutherrfordd (Founder) | Flags: /O2 /Ot /Oy /G6 /Gd /GR /EHsc /Zp4
@@ -176718,7 +178633,41 @@ extern "C" int __cdecl sub_004F76C0(int obj)
     return result;
 }
 
-// [TODO] 0x004F7700 sub_004F7700 (122 B)
+// ============================================================================
+// [VERIFIED] sub_004F7700 (0x004F7700, 122 B)
+// By: RRutherrfordd (Founder) | Flags: /O2 /Ot /Oy /G7 /Gd /GR /EHsc /Zp4
+// ============================================================================
+// bin: pc
+// va: 0x004F7700
+// tool: the portal's starter code (no AI), picked by Claude Fable 5.2
+
+// sub_004F7700 (PC 0x004F7700, 122 bytes)
+// Starter code written from the disassembly. Names and types are guesses; rename and
+// retype them as you work it out. Calls and globals already use their real addresses.
+// Note: it has a C++ exception frame for 1 object(s) with destructors (reports/eh_frames_pc.json).
+
+extern "C" char DAT_0073E70C[];
+extern "C" int DAT_00823508;
+extern "C" int DAT_00827508;
+int __cdecl sub_006DC190(int, int);
+
+int __cdecl sub_004F7700(int a1)
+{
+    int r_eax, t2;
+
+    static int s_00823658 = sub_006DC190((int)DAT_0073E70C, 0);
+    r_eax = a1;
+    r_eax = *(int*)(r_eax + 8);
+    if (r_eax == s_00823658) {
+        if (*(unsigned char*)(DAT_00827508 + 88) & 1) goto L_6C;
+    }
+    t2 = DAT_00823508;
+    *(int*)(DAT_00823508 + 16) = 5;
+    *(int*)(t2 + 28) = r_eax;
+L_6C:
+    return r_eax;
+}
+
 // [TODO] 0x004F7780 sub_004F7780 (124 B)
 // ============================================================================
 // [VERIFIED] TutorialManager::vfunc_00 (0x004F7800, 30 B)
@@ -190283,7 +192232,80 @@ int AITask_Patrol::vfunc_38()
     return 0;
 }
 
-// [TODO] 0x00513760 AITask_Patrol::vfunc_40 (114 B)
+// ============================================================================
+// [VERIFIED] AITask_Patrol::vfunc_40 (0x00513760, 114 B)
+// By: RRutherrfordd (Founder) | Flags: /O2 /Ot /Oy /G7 /Gd /GR /EHsc /Zp4
+// ============================================================================
+// bin: pc
+// va: 0x00513760
+// tool: the portal's starter code (no AI), picked by Claude Fable 5.2
+
+// AITask_Patrol::vfunc_40 (PC 0x00513760, 114 bytes)
+// Starter code written from the disassembly. Names and types are guesses; rename and
+// retype them as you work it out. Calls and globals already use their real addresses.
+// Note: it has a C++ exception frame for 1 object(s) with destructors (reports/eh_frames_pc.json).
+
+extern "C" int DAT_0072F1F0;
+extern "C" char DAT_007400B8[];
+int __cdecl sub_00491F50(int);
+
+class AITask_Patrol
+{
+public:
+    virtual void vfunc_00();
+    virtual void vfunc_01();
+    virtual void vfunc_02();
+    virtual void vfunc_03();
+    virtual void vfunc_04();
+    virtual void vfunc_05();
+    virtual void vfunc_06();
+    virtual void vfunc_07();
+    virtual void vfunc_08();
+    virtual void vfunc_09();
+    virtual void vfunc_10();
+    virtual void vfunc_11();
+    virtual void vfunc_12();
+    virtual void vfunc_13();
+    virtual void vfunc_14();
+    virtual void vfunc_15();
+    virtual void vfunc_16();
+    virtual void vfunc_17();
+    virtual void vfunc_18();
+    virtual void vfunc_19();
+    virtual void vfunc_20();
+    virtual void vfunc_21();
+    virtual void vfunc_22();
+    virtual void vfunc_23();
+    virtual void vfunc_24();
+    virtual void vfunc_25();
+    virtual void vfunc_26();
+    virtual void vfunc_27();
+    virtual void vfunc_28();
+    virtual void vfunc_29();
+    virtual void vfunc_30();
+    virtual void vfunc_31();
+    virtual void vfunc_32();
+    virtual void vfunc_33();
+    virtual void vfunc_34();
+    virtual void vfunc_35();
+    virtual void vfunc_36();
+    virtual void vfunc_37();
+    virtual void vfunc_38();
+    virtual void vfunc_39();
+    virtual int vfunc_40();
+    char m_pad04[0x78];
+    unsigned char m_Field7C; // +0x7C
+};
+
+int AITask_Patrol::vfunc_40()
+{
+    if (m_Field7C) {
+        return 0;
+    }
+    static int s_00823888 = ((int (__cdecl*)(int))DAT_0072F1F0)(sub_00491F50((int)DAT_007400B8));
+    return s_00823888;
+}
+
 // ============================================================================
 // [VERIFIED] sub_005137E0 (0x005137E0, 4 B)
 // By: NoahBPeterson | Flags: /O2 /Ot /Oy /G6 /Gd /GR /EHsc /Zp4
@@ -190401,7 +192423,94 @@ void Class_005139B0::sub_005139B0()
 // [TODO] 0x005143A0 sub_005143A0 (115 B)
 // [TODO] 0x00514420 sub_00514420 (174 B)
 // [TODO] 0x005144D0 AITask_Patrol::vfunc_37 (310 B)
-// [TODO] 0x00514610 AITask_DestroyObject::vfunc_40 (180 B)
+// ============================================================================
+// [VERIFIED] AITask_DestroyObject::vfunc_40 (0x00514610, 180 B)
+// By: RRutherrfordd (Founder) | Flags: /O2 /Ot /Oy /G7 /Gd /GR /EHsc /Zp4
+// ============================================================================
+// bin: pc
+// va: 0x00514610
+// tool: the portal's starter code (no AI), picked by Claude Fable 5.2
+
+// AITask_DestroyObject::vfunc_40 (PC 0x00514610, 180 bytes)
+// Starter code written from the disassembly. Names and types are guesses; rename and
+// retype them as you work it out. Calls and globals already use their real addresses.
+// Note: it has a C++ exception frame for 1 object(s) with destructors (reports/eh_frames_pc.json).
+
+struct Object
+{
+    void sub_004FF6C0(int, int, int);
+};
+
+extern "C" int DAT_0072F1F0;
+extern "C" char DAT_007400F0[];
+int __cdecl sub_00443A00(int);
+int __cdecl sub_00491F50(int);
+bool __cdecl sub_005143A0(int);
+
+class AITask_DestroyObject
+{
+public:
+    virtual void vfunc_00();
+    virtual void vfunc_01();
+    virtual void vfunc_02();
+    virtual void vfunc_03();
+    virtual void vfunc_04();
+    virtual void vfunc_05();
+    virtual void vfunc_06();
+    virtual void vfunc_07();
+    virtual void vfunc_08();
+    virtual void vfunc_09();
+    virtual void vfunc_10();
+    virtual void vfunc_11();
+    virtual void vfunc_12();
+    virtual void vfunc_13();
+    virtual void vfunc_14();
+    virtual void vfunc_15();
+    virtual void vfunc_16();
+    virtual void vfunc_17();
+    virtual void vfunc_18();
+    virtual void vfunc_19();
+    virtual void vfunc_20();
+    virtual void vfunc_21();
+    virtual void vfunc_22();
+    virtual void vfunc_23();
+    virtual void vfunc_24();
+    virtual void vfunc_25();
+    virtual void vfunc_26();
+    virtual void vfunc_27();
+    virtual void vfunc_28();
+    virtual void vfunc_29();
+    virtual void vfunc_30();
+    virtual void vfunc_31();
+    virtual void vfunc_32();
+    virtual void vfunc_33();
+    virtual void vfunc_34();
+    virtual void vfunc_35();
+    virtual void vfunc_36();
+    virtual void vfunc_37();
+    virtual void vfunc_38();
+    virtual void vfunc_39();
+    virtual int vfunc_40();
+};
+
+int AITask_DestroyObject::vfunc_40()
+{
+    int r_esi, t3;
+
+    r_esi = (int)this;
+    sub_00443A00(*(int*)(r_esi + 32));
+    r_esi = sub_00443A00(*(int*)(r_esi + 36));
+    t3 = sub_00443A00(*(int*)(r_esi + 796));
+    if (t3) {
+        if (!sub_005143A0(t3)) {
+            static int s_00823898 = ((int (__cdecl*)(int))DAT_0072F1F0)(sub_00491F50((int)DAT_007400F0));
+            return s_00823898;
+        }
+        ((Object*)r_esi)->sub_004FF6C0(0, 0, 1);
+    }
+    return 0;
+}
+
 // [TODO] 0x005146D0 AITask_Patrol::vfunc_41 (998 B)
 // ============================================================================
 // [VERIFIED] sub_00514AC0 = AITask_Dummy::~AITask_Dummy (0x00514AC0, 82 B)
@@ -194763,7 +196872,99 @@ void Class_00519830::sub_00519830(int a1)
     ((Helper_00519830*)a1)->sub_00519060(r);
 }
 
-// [TODO] 0x00519860 sub_00519860 (241 B)
+// ============================================================================
+// [VERIFIED] sub_00519860 (0x00519860, 241 B)
+// By: RRutherrfordd (Founder) | Flags: /O2 /Ot /Oy /G6 /Gd /GR /EHsc /Zp4
+// ============================================================================
+// bin: pc
+// va: 0x00519860
+// tool: the portal's starter code (no AI), picked by Claude Fable 5.2
+
+// sub_00519860 (PC 0x00519860, 241 bytes)
+// Starter code written from the disassembly. Names and types are guesses; rename and
+// retype them as you work it out. Calls and globals already use their real addresses.
+// Note: it has a C++ exception frame for 2 object(s) with destructors (reports/eh_frames_pc.json).
+
+struct Object
+{
+    virtual void vfunc_00();
+    virtual void vfunc_01();
+    virtual void vfunc_02();
+    virtual void vfunc_03();
+    virtual void vfunc_04();
+    virtual void vfunc_05();
+    virtual void vfunc_06();
+    virtual void vfunc_07();
+    virtual void vfunc_08();
+    virtual void vfunc_09();
+    virtual void vfunc_10();
+    virtual void vfunc_11();
+    virtual void vfunc_12();
+    virtual void vfunc_13();
+    virtual void vfunc_14();
+    virtual void vfunc_15();
+    virtual void vfunc_16();
+    virtual void vfunc_17();
+    virtual void vfunc_18();
+    virtual void vfunc_19();
+    virtual void vfunc_20();
+    virtual void vfunc_21();
+    virtual void vfunc_22();
+    virtual void vfunc_23();
+    virtual void vfunc_24();
+    virtual void vfunc_25();
+    virtual void vfunc_26();
+    virtual void vfunc_27();
+    virtual void vfunc_28();
+    virtual void vfunc_29(int);
+    virtual void vfunc_30(int);
+    virtual void vfunc_31(int);
+    void sub_00517DC0();
+};
+
+// ScopedHeap, written under the name that carries its destructor's address
+class Class_0043C730
+{
+public:
+    Class_0043C730(int a1) { sub_0043C710(a1); }
+    void sub_0043C710(int);
+    ~Class_0043C730();
+    char m_pad00[0x4];
+};
+
+extern "C" int DAT_007C93DC;
+int __stdcall sub_00518510(int, int, int);
+int __cdecl sub_00518E30(void);
+
+class Class_00518350
+{
+public:
+    Class_00518350(int, int);
+    char m_pad00[0x98];
+};
+
+void __stdcall sub_00519860(int a1, int a2, int a3)
+{
+    int r_esi, t1, t3;
+
+    r_esi = a3;
+    t1 = sub_00518510(a1, a2, a3);
+    if (t1) {
+        *(unsigned char*)(t1 + 148) |= 2;
+        ((Object*)t1)->sub_00517DC0();
+        return;
+    }
+    t3 = sub_00518E30();
+    if (*(int*)(t3 + 196) != *(int*)(t3 + 200)) {
+        Class_0043C730 local_a3(DAT_007C93DC);
+        r_esi = (int)(new Class_00518350(r_esi, 0));
+        ((Object*)r_esi)->vfunc_29(a1);
+        ((Object*)r_esi)->vfunc_30(a2);
+        ((Object*)r_esi)->vfunc_31(0);
+        ((Object*)r_esi)->vfunc_13();
+    }
+}
+
 // [TODO] 0x00519960 sub_00519960 (170 B)
 // [TODO] 0x00519A10 sub_00519A10 (109 B)
 // [TODO] 0x00519A80 sub_00519A80 (76 B)
@@ -210697,7 +212898,50 @@ void AIStimulusDetector::vfunc_01(int a1)
 
 // [TODO] 0x00529030 AIStimulusDetectorBasicType::vfunc_03 (44 B)
 // [TODO] 0x00529060 AIStimulusDetectorReactType::vfunc_03 (46 B)
-// [TODO] 0x00529090 sub_00529090 (92 B)
+// ============================================================================
+// [VERIFIED] sub_00529090 = AIStimulusDetector::~AIStimulusDetector (0x00529090, 92 B)
+// By: RRutherrfordd (Founder) | Flags: /O2 /Ot /Oy /G6 /Gd /GR /EHsc /Zp4
+// ============================================================================
+// bin: pc
+// va: 0x00529090
+// tool: the portal's starter code (no AI), picked by Claude Fable 5.2
+
+// sub_00529090 (PC 0x00529090, 92 bytes)
+// Starter code written from the disassembly. Names and types are guesses; rename and
+// retype them as you work it out. Calls and globals already use their real addresses.
+// Note: it has a C++ exception frame for 1 object(s) with destructors (reports/eh_frames_pc.json).
+
+struct Field04
+{
+    int sub_00574010();
+};
+
+struct Object
+{
+    void sub_004FF170(int);
+};
+
+class Class_004F7B40
+{
+public:
+    virtual ~Class_004F7B40() {}
+};
+
+class Class_00529090 : public Class_004F7B40
+{
+public:
+    ~Class_00529090();
+    Field04* m_Field04; // +0x04
+};
+
+Class_00529090::~Class_00529090()
+{
+    if (m_Field04) {
+        ((Object*)m_Field04->sub_00574010())->sub_004FF170((int)this);
+        m_Field04 = 0;
+    }
+}
+
 // ============================================================================
 // [VERIFIED] sub_005290F0 (0x005290F0, 52 B)
 // By: RRutherrfordd (Founder) | Flags: /O2 /Ot /Oy /G6 /Gd /GR /EHsc /Zp4
@@ -211447,7 +213691,41 @@ void __cdecl sub_00529560(void)
 // [TODO] 0x005296A0 sub_005296A0 (105 B)
 // [TODO] 0x00529710 sub_00529710 (95 B)
 // [TODO] 0x00529770 sub_00529770 (95 B)
-// [TODO] 0x005297D0 sub_005297D0 (108 B)
+// ============================================================================
+// [VERIFIED] sub_005297D0 (0x005297D0, 108 B)
+// By: RRutherrfordd (Founder) | Flags: /O2 /Ot /Oy /G6 /Gd /GR /EHsc /Zp4
+// ============================================================================
+// bin: pc
+// va: 0x005297D0
+// tool: the portal's starter code (no AI), picked by Claude Fable 5.2
+
+// sub_005297D0 (PC 0x005297D0, 108 bytes)
+// Starter code written from the disassembly. Names and types are guesses; rename and
+// retype them as you work it out. Calls and globals already use their real addresses.
+// Note: it has a C++ exception frame for 1 object(s) with destructors (reports/eh_frames_pc.json).
+
+class Class_0052BC80
+{
+public:
+    Class_0052BC80(int, int, int);
+    char m_pad00[0x14];
+};
+
+class Class_005297D0
+{
+public:
+    void sub_005297D0(int a1, int a2);
+    void sub_00529770(int);
+};
+
+void Class_005297D0::sub_005297D0(int a1, int a2)
+{
+    int r_eax;
+
+    r_eax = (int)(new Class_0052BC80(a1, a2, 1));
+    sub_00529770(r_eax);
+}
+
 // [TODO] 0x00529840 sub_00529840 (119 B)
 // [TODO] 0x005298C0 sub_005298C0 (109 B)
 // [TODO] 0x00529930 sub_00529930 (111 B)
@@ -211655,7 +213933,44 @@ void Class_0052A2E0::sub_0052A2E0()
 }
 
 // [TODO] 0x0052A300 sub_0052A300 (145 B)
-// [TODO] 0x0052A3A0 sub_0052A3A0 (124 B)
+// ============================================================================
+// [VERIFIED] sub_0052A3A0 (0x0052A3A0, 124 B)
+// By: RRutherrfordd (Founder) | Flags: /O2 /Ot /Oy /G6 /Gd /GR /EHsc /Zp4
+// ============================================================================
+// bin: pc
+// va: 0x0052A3A0
+// tool: the portal's starter code (no AI), picked by Claude Fable 5.2
+
+// sub_0052A3A0 (PC 0x0052A3A0, 124 bytes)
+// Starter code written from the disassembly. Names and types are guesses; rename and
+// retype them as you work it out. Calls and globals already use their real addresses.
+// Note: it has a C++ exception frame for 1 object(s) with destructors (reports/eh_frames_pc.json).
+
+class Class_0052B860
+{
+public:
+    Class_0052B860(int);
+    char m_pad00[0x10];
+};
+
+class Class_0052A3A0
+{
+public:
+    void sub_0052A3A0(int a1, int a2, int a3);
+    void sub_005296A0(int, int, int);
+    int sub_00529F40(int, int);
+};
+
+void Class_0052A3A0::sub_0052A3A0(int a1, int a2, int a3)
+{
+    int r_eax;
+
+    r_eax = a2;
+    r_eax = sub_00529F40(a1, a2);
+    r_eax = (int)(new Class_0052B860(r_eax));
+    sub_005296A0(a3, r_eax, 2);
+}
+
 // [TODO] 0x0052A420 sub_0052A420 (188 B)
 // [TODO] 0x0052A4E0 sub_0052A4E0 (164 B)
 // [TODO] 0x0052A590 sub_0052A590 (174 B)
@@ -212894,7 +215209,42 @@ void Class_0052BFD0::sub_0052BFD0()
 // [TODO] 0x0052C040 sub_0052C040 (119 B)
 // [TODO] 0x0052C0C0 sub_0052C0C0 (165 B)
 // [TODO] 0x0052C170 sub_0052C170 (101 B)
-// [TODO] 0x0052C1E0 sub_0052C1E0 (90 B)
+// ============================================================================
+// [VERIFIED] sub_0052C1E0 (0x0052C1E0, 90 B)
+// By: RRutherrfordd (Founder) | Flags: /O2 /Ot /Oy /G7 /Gd /GR /EHsc /Zp4
+// ============================================================================
+// bin: pc
+// va: 0x0052C1E0
+// tool: the portal's starter code (no AI), picked by Claude Fable 5.2
+
+// sub_0052C1E0 (PC 0x0052C1E0, 90 bytes)
+// Starter code written from the disassembly. Names and types are guesses; rename and
+// retype them as you work it out. Calls and globals already use their real addresses.
+// Note: it has a C++ exception frame for 1 object(s) with destructors (reports/eh_frames_pc.json).
+
+struct Object
+{
+    void sub_0052C040();
+};
+
+extern "C" char sub_0072D200[];
+void __cdecl sub_0070276E(int);
+
+class Class_0052BFD0
+{
+public:
+    Class_0052BFD0() { sub_0052C040(); }
+    void sub_0052C040();
+    ~Class_0052BFD0();
+    char m_pad00[0x4];
+};
+
+Object* __cdecl sub_0052C1E0(void)
+{
+    static Class_0052BFD0 s_0082497C;
+    return (Object*)&s_0082497C;
+}
+
 // ============================================================================
 // [VERIFIED] sub_0052C240 (0x0052C240, 29 B)
 // By: NoahBPeterson | Flags: /O2 /Ot /Oy /G6 /Gd /GR /EHsc /Zp4
@@ -214737,7 +217087,47 @@ AIActionBroadcastStimulus* AIActionBroadcastStimulus::vfunc_00(int a1)
     return this;
 }
 
-// [TODO] 0x0052D380 sub_0052D380 (67 B)
+// ============================================================================
+// [VERIFIED] sub_0052D380 = AIActionBroadcastStimulus::~AIActionBroadcastStimulus (0x0052D380, 67 B)
+// By: RRutherrfordd (Founder) | Flags: /O2 /Ot /Oy /G6 /Gd /GR /EHsc /Zp4
+// ============================================================================
+// bin: pc
+// va: 0x0052D380
+// tool: the portal's starter code (no AI), picked by Claude Fable 5.2
+
+// verify: python portal/verify.py x --match '??1Class_0052D380@@'
+// sub_0052D380 (PC 0x0052D380, 67 bytes)
+// Starter code written from the disassembly. Names and types are guesses; rename and
+// retype them as you work it out. Calls and globals already use their real addresses.
+// Note: it has a C++ exception frame for 1 object(s) with destructors (reports/eh_frames_pc.json).
+
+class Class_0052C290
+{
+public:
+    ~Class_0052C290();
+    char m_pad00[0x1];
+};
+
+class Class_0052C550
+{
+public:
+    virtual ~Class_0052C550() {}
+};
+
+class Class_0052D380 : public Class_0052C550
+{
+public:
+    Class_0052D380();
+    char m_pad04[0x10];
+    Class_0052C290 m_Field14; // +0x14
+};
+
+// The class declares no destructor, so the compiler writes the one here itself. This constructor
+// is not the game's: it only makes the compiler write that destructor out.
+Class_0052D380::Class_0052D380()
+{
+}
+
 // [TODO] 0x0052D3D0 AIActionBroadcastStimulus::vfunc_06 (124 B)
 // ============================================================================
 // [VERIFIED] sub_0052D450 = AIActionExecuteSimpleScriptMethod::AIActionExecuteSimpleScriptMethod (0x0052D450, 88 B)
@@ -215037,7 +217427,47 @@ AIActionDecloneSharedIntSafely* AIActionDecloneSharedIntSafely::vfunc_00(int a1)
     return this;
 }
 
-// [TODO] 0x0052D670 sub_0052D670 (67 B)
+// ============================================================================
+// [VERIFIED] sub_0052D670 = AIActionDecloneSharedIntSafely::~AIActionDecloneSharedIntSafely (0x0052D670, 67 B)
+// By: RRutherrfordd (Founder) | Flags: /O2 /Ot /Oy /G6 /Gd /GR /EHsc /Zp4
+// ============================================================================
+// bin: pc
+// va: 0x0052D670
+// tool: the portal's starter code (no AI), picked by Claude Fable 5.2
+
+// verify: python portal/verify.py x --match '??1Class_0052D670@@'
+// sub_0052D670 (PC 0x0052D670, 67 bytes)
+// Starter code written from the disassembly. Names and types are guesses; rename and
+// retype them as you work it out. Calls and globals already use their real addresses.
+// Note: it has a C++ exception frame for 1 object(s) with destructors (reports/eh_frames_pc.json).
+
+class Class_0052C290
+{
+public:
+    ~Class_0052C290();
+    char m_pad00[0x1];
+};
+
+class Class_0052C550
+{
+public:
+    virtual ~Class_0052C550() {}
+};
+
+class Class_0052D670 : public Class_0052C550
+{
+public:
+    Class_0052D670();
+    char m_pad04[0x8];
+    Class_0052C290 m_Field0C; // +0x0C
+};
+
+// The class declares no destructor, so the compiler writes the one here itself. This constructor
+// is not the game's: it only makes the compiler write that destructor out.
+Class_0052D670::Class_0052D670()
+{
+}
+
 // ============================================================================
 // [VERIFIED] sub_0052D6C0 = AIActionRequestRepeatTaskProcess::AIActionRequestRepeatTaskProcess (0x0052D6C0, 27 B)
 // By: RRutherrfordd (Founder) | Flags: /O2 /Ot /Oy /G6 /Gd /GR /EHsc /Zp4
@@ -218783,7 +221213,42 @@ void Class_00531DB0::sub_00531DB0()
     sub_00531BA0();
 }
 
-// [TODO] 0x00531DC0 sub_00531DC0 (90 B)
+// ============================================================================
+// [VERIFIED] sub_00531DC0 (0x00531DC0, 90 B)
+// By: RRutherrfordd (Founder) | Flags: /O2 /Ot /Oy /G7 /Gd /GR /EHsc /Zp4
+// ============================================================================
+// bin: pc
+// va: 0x00531DC0
+// tool: the portal's starter code (no AI), picked by Claude Fable 5.2
+
+// sub_00531DC0 (PC 0x00531DC0, 90 bytes)
+// Starter code written from the disassembly. Names and types are guesses; rename and
+// retype them as you work it out. Calls and globals already use their real addresses.
+// Note: it has a C++ exception frame for 1 object(s) with destructors (reports/eh_frames_pc.json).
+
+struct Object
+{
+    void sub_00531C70();
+};
+
+extern "C" char sub_0072D210[];
+void __cdecl sub_0070276E(int);
+
+class Class_00531DB0
+{
+public:
+    Class_00531DB0() { sub_00531C70(); }
+    void sub_00531C70();
+    ~Class_00531DB0();
+    char m_pad00[0x4];
+};
+
+Object* __cdecl sub_00531DC0(void)
+{
+    static Class_00531DB0 s_00824A14;
+    return (Object*)&s_00824A14;
+}
+
 // [TODO] 0x00531E20 AITask_GawkAtCorpse::vfunc_45 (83 B)
 // [TODO] 0x00531E80 AITask_RunToAssistCorpse::vfunc_45 (111 B)
 // ============================================================================
@@ -220668,7 +223133,84 @@ void* AITask_IdleChatInitiate::vfunc_61()
     return DAT_00743054;
 }
 
-// [TODO] 0x00532FC0 sub_00532FC0 (101 B)
+// ============================================================================
+// [VERIFIED] sub_00532FC0 (0x00532FC0, 101 B)
+// By: RRutherrfordd (Founder) | Flags: /O2 /Ot /Oy /G7 /Gd /GR /EHsc /Zp4
+// ============================================================================
+// bin: pc
+// va: 0x00532FC0
+// tool: claude-fable-5-2
+// Same machine code as sub_0052FCC0 (PC 0x0052FCC0), which was matched first;
+// its addresses and names were swapped for this function's.
+// verify: python portal/verify.py reports/to_submit/pc_00532FC0.cpp --va 0x00532FC0 --bin pc --size 101 --match 'vfunc_47@AITask_BumpReflex@@|vfunc_47@AITask_BumpReflex@' --flags '/O2 /Ot /Oy /G7 /Gd /GR /EHsc /Zp4'
+// bin: pc
+// va: 0x00532FC0
+// what: Returns the id 0x4920B0 gives for "gAIAvgSupprInterval_IdleConvInitiate" (and 0), made on the first call and kept in a static.
+// unit: PC build of xb 0x00123570 (AITask_BumpReflex::vfunc_47): the same function-local static, with the exception frame the PC build adds (portal/scripts/families/pc_static_id.py)
+// tool: claude-fable-5-2
+
+// Same machine code as AITask_BasicInVehicle::vfunc_40 (0x0010CDB0), which was matched first;
+// its addresses and names were swapped for this function's.
+// AITask_BumpReflex::vfunc_47 (0x00123570, 56 bytes)
+// Starter code written from the disassembly. Names and types are guesses; rename and
+// retype them as you work it out. Calls and globals already use their real addresses.
+
+
+class AITask_BumpReflex
+{
+public:
+    virtual void vfunc_00();
+    virtual void vfunc_01();
+    virtual void vfunc_02();
+    virtual void vfunc_03();
+    virtual void vfunc_04();
+    virtual void vfunc_05();
+    virtual void vfunc_06();
+    virtual void vfunc_07();
+    virtual void vfunc_08();
+    virtual void vfunc_09();
+    virtual void vfunc_10();
+    virtual void vfunc_11();
+    virtual void vfunc_12();
+    virtual void vfunc_13();
+    virtual void vfunc_14();
+    virtual void vfunc_15();
+    virtual void vfunc_16();
+    virtual void vfunc_17();
+    virtual void vfunc_18();
+    virtual void vfunc_19();
+    virtual void vfunc_20();
+    virtual void vfunc_21();
+    virtual void vfunc_22();
+    virtual void vfunc_23();
+    virtual void vfunc_24();
+    virtual void vfunc_25();
+    virtual void vfunc_26();
+    virtual void vfunc_27();
+    virtual void vfunc_28();
+    virtual void vfunc_29();
+    virtual void vfunc_30();
+    virtual void vfunc_31();
+    virtual void vfunc_32();
+    virtual void vfunc_33();
+    virtual void vfunc_34();
+    virtual void vfunc_35();
+    virtual void vfunc_36();
+    virtual void vfunc_37();
+    virtual void vfunc_38();
+    virtual void vfunc_39();
+    virtual int vfunc_47();
+};
+
+// C++ linkage: it may throw, so the PC build guards the first call with an exception frame.
+int __cdecl sub_004920B0(const char* name, int a2);
+
+int AITask_BumpReflex::vfunc_47()
+{
+    static int id = sub_004920B0("gAIAvgSupprInterval_IdleConvInitiate", 0);
+    return id;
+}
+
 // ============================================================================
 // [VERIFIED] AITask_IdleChatInitiate::vfunc_47 (0x00533030, 101 B)
 // By: RRutherrfordd (Founder) | Flags: /O2 /Ot /Oy /G7 /Gd /GR /EHsc /Zp4 | 9 external relocation(s) unchecked
@@ -220949,7 +223491,84 @@ void* AITask_ProvokeAnotherPed::vfunc_61()
     return DAT_0073E830;
 }
 
-// [TODO] 0x005330F0 sub_005330F0 (101 B)
+// ============================================================================
+// [VERIFIED] sub_005330F0 (0x005330F0, 101 B)
+// By: RRutherrfordd (Founder) | Flags: /O2 /Ot /Oy /G7 /Gd /GR /EHsc /Zp4
+// ============================================================================
+// bin: pc
+// va: 0x005330F0
+// tool: claude-fable-5-2
+// Same machine code as sub_0052FCC0 (PC 0x0052FCC0), which was matched first;
+// its addresses and names were swapped for this function's.
+// verify: python portal/verify.py reports/to_submit/pc_005330F0.cpp --va 0x005330F0 --bin pc --size 101 --match 'vfunc_47@AITask_BumpReflex@@|vfunc_47@AITask_BumpReflex@' --flags '/O2 /Ot /Oy /G7 /Gd /GR /EHsc /Zp4'
+// bin: pc
+// va: 0x005330F0
+// what: Returns the id 0x4920B0 gives for "gAIAvgSupprInterval_ProvokeAnotherNPC" (and 0), made on the first call and kept in a static.
+// unit: PC build of xb 0x00123570 (AITask_BumpReflex::vfunc_47): the same function-local static, with the exception frame the PC build adds (portal/scripts/families/pc_static_id.py)
+// tool: claude-fable-5-2
+
+// Same machine code as AITask_BasicInVehicle::vfunc_40 (0x0010CDB0), which was matched first;
+// its addresses and names were swapped for this function's.
+// AITask_BumpReflex::vfunc_47 (0x00123570, 56 bytes)
+// Starter code written from the disassembly. Names and types are guesses; rename and
+// retype them as you work it out. Calls and globals already use their real addresses.
+
+
+class AITask_BumpReflex
+{
+public:
+    virtual void vfunc_00();
+    virtual void vfunc_01();
+    virtual void vfunc_02();
+    virtual void vfunc_03();
+    virtual void vfunc_04();
+    virtual void vfunc_05();
+    virtual void vfunc_06();
+    virtual void vfunc_07();
+    virtual void vfunc_08();
+    virtual void vfunc_09();
+    virtual void vfunc_10();
+    virtual void vfunc_11();
+    virtual void vfunc_12();
+    virtual void vfunc_13();
+    virtual void vfunc_14();
+    virtual void vfunc_15();
+    virtual void vfunc_16();
+    virtual void vfunc_17();
+    virtual void vfunc_18();
+    virtual void vfunc_19();
+    virtual void vfunc_20();
+    virtual void vfunc_21();
+    virtual void vfunc_22();
+    virtual void vfunc_23();
+    virtual void vfunc_24();
+    virtual void vfunc_25();
+    virtual void vfunc_26();
+    virtual void vfunc_27();
+    virtual void vfunc_28();
+    virtual void vfunc_29();
+    virtual void vfunc_30();
+    virtual void vfunc_31();
+    virtual void vfunc_32();
+    virtual void vfunc_33();
+    virtual void vfunc_34();
+    virtual void vfunc_35();
+    virtual void vfunc_36();
+    virtual void vfunc_37();
+    virtual void vfunc_38();
+    virtual void vfunc_39();
+    virtual int vfunc_47();
+};
+
+// C++ linkage: it may throw, so the PC build guards the first call with an exception frame.
+int __cdecl sub_004920B0(const char* name, int a2);
+
+int AITask_BumpReflex::vfunc_47()
+{
+    static int id = sub_004920B0("gAIAvgSupprInterval_ProvokeAnotherNPC", 0);
+    return id;
+}
+
 // ============================================================================
 // [VERIFIED] AITask_ProvokeAnotherPed::vfunc_47 (0x00533160, 101 B)
 // By: RRutherrfordd (Founder) | Flags: /O2 /Ot /Oy /G7 /Gd /GR /EHsc /Zp4 | 9 external relocation(s) unchecked
@@ -223954,7 +226573,84 @@ int AITask_PossibleMildInterest::vfunc_47()
 }
 
 // [TODO] 0x00534CE0 AITask_PossibleMildInterest::vfunc_48 (156 B)
-// [TODO] 0x00534D80 sub_00534D80 (101 B)
+// ============================================================================
+// [VERIFIED] sub_00534D80 (0x00534D80, 101 B)
+// By: RRutherrfordd (Founder) | Flags: /O2 /Ot /Oy /G7 /Gd /GR /EHsc /Zp4
+// ============================================================================
+// bin: pc
+// va: 0x00534D80
+// tool: claude-fable-5-2
+// Same machine code as sub_0052FCC0 (PC 0x0052FCC0), which was matched first;
+// its addresses and names were swapped for this function's.
+// verify: python portal/verify.py reports/to_submit/pc_00534D80.cpp --va 0x00534D80 --bin pc --size 101 --match 'vfunc_47@AITask_BumpReflex@@|vfunc_47@AITask_BumpReflex@' --flags '/O2 /Ot /Oy /G7 /Gd /GR /EHsc /Zp4'
+// bin: pc
+// va: 0x00534D80
+// what: Returns the id 0x4920B0 gives for "$gMildInterestPOMI" (and 0), made on the first call and kept in a static.
+// unit: PC build of xb 0x00123570 (AITask_BumpReflex::vfunc_47): the same function-local static, with the exception frame the PC build adds (portal/scripts/families/pc_static_id.py)
+// tool: claude-fable-5-2
+
+// Same machine code as AITask_BasicInVehicle::vfunc_40 (0x0010CDB0), which was matched first;
+// its addresses and names were swapped for this function's.
+// AITask_BumpReflex::vfunc_47 (0x00123570, 56 bytes)
+// Starter code written from the disassembly. Names and types are guesses; rename and
+// retype them as you work it out. Calls and globals already use their real addresses.
+
+
+class AITask_BumpReflex
+{
+public:
+    virtual void vfunc_00();
+    virtual void vfunc_01();
+    virtual void vfunc_02();
+    virtual void vfunc_03();
+    virtual void vfunc_04();
+    virtual void vfunc_05();
+    virtual void vfunc_06();
+    virtual void vfunc_07();
+    virtual void vfunc_08();
+    virtual void vfunc_09();
+    virtual void vfunc_10();
+    virtual void vfunc_11();
+    virtual void vfunc_12();
+    virtual void vfunc_13();
+    virtual void vfunc_14();
+    virtual void vfunc_15();
+    virtual void vfunc_16();
+    virtual void vfunc_17();
+    virtual void vfunc_18();
+    virtual void vfunc_19();
+    virtual void vfunc_20();
+    virtual void vfunc_21();
+    virtual void vfunc_22();
+    virtual void vfunc_23();
+    virtual void vfunc_24();
+    virtual void vfunc_25();
+    virtual void vfunc_26();
+    virtual void vfunc_27();
+    virtual void vfunc_28();
+    virtual void vfunc_29();
+    virtual void vfunc_30();
+    virtual void vfunc_31();
+    virtual void vfunc_32();
+    virtual void vfunc_33();
+    virtual void vfunc_34();
+    virtual void vfunc_35();
+    virtual void vfunc_36();
+    virtual void vfunc_37();
+    virtual void vfunc_38();
+    virtual void vfunc_39();
+    virtual int vfunc_47();
+};
+
+// C++ linkage: it may throw, so the PC build guards the first call with an exception frame.
+int __cdecl sub_004920B0(const char* name, int a2);
+
+int AITask_BumpReflex::vfunc_47()
+{
+    static int id = sub_004920B0("$gMildInterestPOMI", 0);
+    return id;
+}
+
 // [TODO] 0x00534DF0 sub_00534DF0 (103 B)
 // [TODO] 0x00534E60 AITask_ReactToVisibleGun::vfunc_45 (103 B)
 // [TODO] 0x00534ED0 AITask_ReactToVisibleGun::vfunc_48 (253 B)
@@ -230683,7 +233379,54 @@ Class_00542C60* Class_00542C60::sub_00542C60(int a1, float a2, bool a3)
 }
 
 // [TODO] 0x00542C90 sub_00542C90 (135 B)
-// [TODO] 0x00542D20 sub_00542D20 (103 B)
+// ============================================================================
+// [VERIFIED] sub_00542D20 = AICommandMods::Mod_ExecScript::~Mod_ExecScript (0x00542D20, 103 B)
+// By: RRutherrfordd (Founder) | Flags: /O2 /Ot /Oy /G6 /Gd /GR /EHsc /Zp4
+// ============================================================================
+// bin: pc
+// va: 0x00542D20
+// tool: gemini-4 (high effort)
+// Same machine code as sub_00543070 (PC 0x00543070), which was matched first;
+// its addresses and names were swapped for this function's.
+// bin: pc
+// va: 0x00542D20
+// what: Destroys this object under a lock, releasing its owned buffer.
+// how: read
+// tool: gemini-4 (high effort)
+// verify: python portal/verify.py x --match '??1sub_00542D20@@UAE@XZ'
+extern "C" int DAT_00824D14;
+extern "C" void __cdecl OperatorDelete(void*);
+
+class LockGuard
+{
+public:
+    LockGuard(int x) { sub_0043C800(x); }
+    ~LockGuard() { sub_0043C820(); }
+    void sub_0043C800(int x);
+    void sub_0043C820();
+    int m_Field00;
+};
+
+class Base_00542D20
+{
+public:
+    virtual ~Base_00542D20() {}
+    int m_Field04;
+};
+
+class sub_00542D20 : public Base_00542D20
+{
+public:
+    virtual ~sub_00542D20();
+    int m_Field08;
+};
+
+sub_00542D20::~sub_00542D20()
+{
+    LockGuard guard(DAT_00824D14);
+    OperatorDelete((void*)m_Field08);
+}
+
 // ============================================================================
 // [VERIFIED] sub_00542D90 (0x00542D90, 36 B)
 // By: RRutherrfordd (Founder) | Flags: /O2 /Ot /Oy /G6 /Gd /GR /EHsc /Zp4
@@ -236151,7 +238894,65 @@ bool Class_005476B0::sub_005476B0(int a1, int a2)
     return done;
 }
 
-// [TODO] 0x00547700 AICommandWaits::Wait_AimingAtMe::vfunc_02 (123 B)
+// ============================================================================
+// [VERIFIED] AICommandWaits::Wait_AimingAtMe::vfunc_02 (0x00547700, 123 B)
+// By: RRutherrfordd (Founder) | Flags: /O2 /Ot /Oy /G6 /Gd /GR /EHsc /Zp4
+// ============================================================================
+// bin: pc
+// va: 0x00547700
+// tool: the portal's starter code (no AI), picked by Claude Fable 5.2
+
+// AICommandWaits::Wait_AimingAtMe::vfunc_02 (PC 0x00547700, 123 bytes)
+// Starter code written from the disassembly. Names and types are guesses; rename and
+// retype them as you work it out. Calls and globals already use their real addresses.
+// Note: it has a C++ exception frame for 1 object(s) with destructors (reports/eh_frames_pc.json).
+
+struct Object
+{
+    virtual void vfunc_00(int);
+};
+
+class Class_0043C820
+{
+public:
+    Class_0043C820(int a1) { sub_0043C800(a1); }
+    void sub_0043C800(int);
+    ~Class_0043C820();
+    char m_pad00[0x4];
+};
+
+namespace AICommandWaits {
+
+class Wait_AimingAtMe
+{
+public:
+    virtual void vfunc_00();
+    virtual void vfunc_01();
+    virtual void vfunc_02(int a1, int a2);
+    char m_pad04[0x8];
+    int m_Field0C; // +0x0C
+    int m_Field10; // +0x10
+};
+
+void Wait_AimingAtMe::vfunc_02(int a1, int a2)
+{
+    int t1, t3;
+
+    Class_0043C820 local_10(10);
+    t1 = m_Field10;
+    if (m_Field10) {
+        ((Object*)t1)->vfunc_00(1);
+    }
+    t3 = m_Field0C;
+    m_Field10 = 0;
+    if (m_Field0C) {
+        ((Object*)(t3 + 4))->vfunc_00(1);
+    }
+    m_Field0C = 0;
+}
+
+}
+
 // ============================================================================
 // [VERIFIED] sub_00547780 = AICommandWaits::Wait_Time::Wait_Time (0x00547780, 32 B)
 // By: RRutherrfordd (Founder) | Flags: /O2 /Ot /Oy /G6 /Gd /GR /EHsc /Zp4
@@ -244952,7 +247753,42 @@ void Class_0055C310::sub_0055C310()
 }
 
 // [TODO] 0x0055C350 sub_0055C350 (225 B)
-// [TODO] 0x0055C440 sub_0055C440 (90 B)
+// ============================================================================
+// [VERIFIED] sub_0055C440 (0x0055C440, 90 B)
+// By: RRutherrfordd (Founder) | Flags: /O2 /Ot /Oy /G7 /Gd /GR /EHsc /Zp4
+// ============================================================================
+// bin: pc
+// va: 0x0055C440
+// tool: the portal's starter code (no AI), picked by Claude Fable 5.2
+
+// sub_0055C440 (PC 0x0055C440, 90 bytes)
+// Starter code written from the disassembly. Names and types are guesses; rename and
+// retype them as you work it out. Calls and globals already use their real addresses.
+// Note: it has a C++ exception frame for 1 object(s) with destructors (reports/eh_frames_pc.json).
+
+struct Object
+{
+    void sub_0055C1A0();
+};
+
+extern "C" char sub_0072D360[];
+void __cdecl sub_0070276E(int);
+
+class Class_0055C310
+{
+public:
+    Class_0055C310() { sub_0055C1A0(); }
+    void sub_0055C1A0();
+    ~Class_0055C310();
+    char m_pad00[0x4];
+};
+
+Object* __cdecl sub_0055C440(void)
+{
+    static Class_0055C310 s_00825104;
+    return (Object*)&s_00825104;
+}
+
 // [TODO] 0x0055C4A0 sub_0055C4A0 (2073 B)
 // [TODO] 0x0055CCC0 WaterDataObstacleLoader::vfunc_06 (393 B)
 // [TODO] 0x0055CE50 sub_0055CE50 (1102 B)
@@ -245801,11 +248637,196 @@ bool __cdecl sub_0055E3E0(Object* object)
     return true;
 }
 
-// [TODO] 0x0055E480 sub_0055E480 (156 B)
-// [TODO] 0x0055E520 sub_0055E520 (156 B)
-// [TODO] 0x0055E5C0 sub_0055E5C0 (156 B)
-// [TODO] 0x0055E660 sub_0055E660 (156 B)
-// [TODO] 0x0055E700 sub_0055E700 (156 B)
+// ============================================================================
+// [VERIFIED] sub_0055E480 (0x0055E480, 156 B)
+// By: RRutherrfordd (Founder) | Flags: /O2 /Ot /Oy /G7 /Gd /GR /EHsc /Zp4
+// ============================================================================
+// bin: pc
+// va: 0x0055E480
+// tool: claude-fable-5-2
+// Same machine code as sub_0055E3E0 (PC 0x0055E3E0), which was matched first;
+// its addresses and names were swapped for this function's.
+// sub_0055E480 (PC 0x0055E480, 156 bytes)
+// Looks up a float attribute on the object by a lazily-initialised key and
+// reports whether it differs from two sentinel values.
+
+struct Object
+{
+    float sub_0042C690(int key);
+};
+
+extern "C" float DAT_0072F994;
+extern "C" float DAT_00746D84;
+extern "C" char DAT_00746D98[];
+
+// C++ linkage on purpose: the call may throw, so the static-local guard gets an unwind state.
+int __cdecl sub_006DC190(const char* name, int seed);
+
+bool __cdecl sub_0055E480(Object* object)
+{
+    static int key = sub_006DC190(DAT_00746D98, 0);
+
+    float value = object->sub_0042C690(key);
+
+    if (value == DAT_00746D84)
+        return false;
+    if (value == DAT_0072F994)
+        return false;
+    return true;
+}
+
+// ============================================================================
+// [VERIFIED] sub_0055E520 (0x0055E520, 156 B)
+// By: RRutherrfordd (Founder) | Flags: /O2 /Ot /Oy /G7 /Gd /GR /EHsc /Zp4
+// ============================================================================
+// bin: pc
+// va: 0x0055E520
+// tool: claude-fable-5-2
+// Same machine code as sub_0055E3E0 (PC 0x0055E3E0), which was matched first;
+// its addresses and names were swapped for this function's.
+// sub_0055E520 (PC 0x0055E520, 156 bytes)
+// Looks up a float attribute on the object by a lazily-initialised key and
+// reports whether it differs from two sentinel values.
+
+struct Object
+{
+    float sub_0042C690(int key);
+};
+
+extern "C" float DAT_0072F994;
+extern "C" float DAT_00746D84;
+extern "C" char DAT_00746DA8[];
+
+// C++ linkage on purpose: the call may throw, so the static-local guard gets an unwind state.
+int __cdecl sub_006DC190(const char* name, int seed);
+
+bool __cdecl sub_0055E520(Object* object)
+{
+    static int key = sub_006DC190(DAT_00746DA8, 0);
+
+    float value = object->sub_0042C690(key);
+
+    if (value == DAT_00746D84)
+        return false;
+    if (value == DAT_0072F994)
+        return false;
+    return true;
+}
+
+// ============================================================================
+// [VERIFIED] sub_0055E5C0 (0x0055E5C0, 156 B)
+// By: RRutherrfordd (Founder) | Flags: /O2 /Ot /Oy /G7 /Gd /GR /EHsc /Zp4
+// ============================================================================
+// bin: pc
+// va: 0x0055E5C0
+// tool: claude-fable-5-2
+// Same machine code as sub_0055E3E0 (PC 0x0055E3E0), which was matched first;
+// its addresses and names were swapped for this function's.
+// sub_0055E5C0 (PC 0x0055E5C0, 156 bytes)
+// Looks up a float attribute on the object by a lazily-initialised key and
+// reports whether it differs from two sentinel values.
+
+struct Object
+{
+    float sub_0042C690(int key);
+};
+
+extern "C" float DAT_0072F994;
+extern "C" float DAT_00746D84;
+extern "C" char DAT_0073C644[];
+
+// C++ linkage on purpose: the call may throw, so the static-local guard gets an unwind state.
+int __cdecl sub_006DC190(const char* name, int seed);
+
+bool __cdecl sub_0055E5C0(Object* object)
+{
+    static int key = sub_006DC190(DAT_0073C644, 0);
+
+    float value = object->sub_0042C690(key);
+
+    if (value == DAT_00746D84)
+        return false;
+    if (value == DAT_0072F994)
+        return false;
+    return true;
+}
+
+// ============================================================================
+// [VERIFIED] sub_0055E660 (0x0055E660, 156 B)
+// By: RRutherrfordd (Founder) | Flags: /O2 /Ot /Oy /G7 /Gd /GR /EHsc /Zp4
+// ============================================================================
+// bin: pc
+// va: 0x0055E660
+// tool: claude-fable-5-2
+// Same machine code as sub_0055E3E0 (PC 0x0055E3E0), which was matched first;
+// its addresses and names were swapped for this function's.
+// sub_0055E660 (PC 0x0055E660, 156 bytes)
+// Looks up a float attribute on the object by a lazily-initialised key and
+// reports whether it differs from two sentinel values.
+
+struct Object
+{
+    float sub_0042C690(int key);
+};
+
+extern "C" float DAT_0072F994;
+extern "C" float DAT_00746D84;
+extern "C" char DAT_0073C64C[];
+
+// C++ linkage on purpose: the call may throw, so the static-local guard gets an unwind state.
+int __cdecl sub_006DC190(const char* name, int seed);
+
+bool __cdecl sub_0055E660(Object* object)
+{
+    static int key = sub_006DC190(DAT_0073C64C, 0);
+
+    float value = object->sub_0042C690(key);
+
+    if (value == DAT_00746D84)
+        return false;
+    if (value == DAT_0072F994)
+        return false;
+    return true;
+}
+
+// ============================================================================
+// [VERIFIED] sub_0055E700 (0x0055E700, 156 B)
+// By: RRutherrfordd (Founder) | Flags: /O2 /Ot /Oy /G7 /Gd /GR /EHsc /Zp4
+// ============================================================================
+// bin: pc
+// va: 0x0055E700
+// tool: claude-fable-5-2
+// Same machine code as sub_0055E3E0 (PC 0x0055E3E0), which was matched first;
+// its addresses and names were swapped for this function's.
+// sub_0055E700 (PC 0x0055E700, 156 bytes)
+// Looks up a float attribute on the object by a lazily-initialised key and
+// reports whether it differs from two sentinel values.
+
+struct Object
+{
+    float sub_0042C690(int key);
+};
+
+extern "C" float DAT_0072F994;
+extern "C" float DAT_00746D84;
+extern "C" char DAT_0073C654[];
+
+// C++ linkage on purpose: the call may throw, so the static-local guard gets an unwind state.
+int __cdecl sub_006DC190(const char* name, int seed);
+
+bool __cdecl sub_0055E700(Object* object)
+{
+    static int key = sub_006DC190(DAT_0073C654, 0);
+
+    float value = object->sub_0042C690(key);
+
+    if (value == DAT_00746D84)
+        return false;
+    if (value == DAT_0072F994)
+        return false;
+    return true;
+}
+
 // [TODO] 0x0055E7A0 sub_0055E7A0 (768 B)
 // [TODO] 0x0055EAA0 sub_0055EAA0 (1086 B)
 // ============================================================================
@@ -252947,7 +255968,46 @@ void Class_0056DE30::sub_0056DE30()
     sub_00442C20();
 }
 
-// [TODO] 0x0056DE40 DanceState::vfunc_04 (91 B)
+// ============================================================================
+// [VERIFIED] DanceState::vfunc_04 (0x0056DE40, 91 B)
+// By: RRutherrfordd (Founder) | Flags: /O2 /Ot /Oy /G6 /Gd /GR /EHsc /Zp4
+// ============================================================================
+// bin: pc
+// va: 0x0056DE40
+// tool: the portal's starter code (no AI), picked by Claude Fable 5.2
+
+// DanceState::vfunc_04 (PC 0x0056DE40, 91 bytes)
+// Starter code written from the disassembly. Names and types are guesses; rename and
+// retype them as you work it out. Calls and globals already use their real addresses.
+// Note: it has a C++ exception frame for 1 object(s) with destructors (reports/eh_frames_pc.json).
+
+// ScopedHeap, written under the name that carries its destructor's address
+class Class_0043C730
+{
+public:
+    Class_0043C730(int a1) { sub_0043C710(a1); }
+    void sub_0043C710(int);
+    ~Class_0043C730();
+    char m_pad00[0x4];
+};
+
+class DanceState
+{
+public:
+    virtual void vfunc_00();
+    virtual void vfunc_01();
+    virtual void vfunc_02();
+    virtual void vfunc_03();
+    virtual void vfunc_04(int a1);
+    void sub_004444D0(int);
+};
+
+void DanceState::vfunc_04(int a1)
+{
+    Class_0043C730 local_10(10);
+    sub_004444D0(a1);
+}
+
 // ============================================================================
 // [VERIFIED] sub_0056DEA0 (0x0056DEA0, 10 B)
 // By: NoahBPeterson | Flags: /O2 /Ot /Oy /G6 /Gd /GR /EHsc /Zp4
@@ -253190,7 +256250,39 @@ Class_0056DFB0* Class_0056DFB0::sub_0056DFB0(int a1, int a2)
     return this;
 }
 
-// [TODO] 0x0056DFE0 sub_0056DFE0 (114 B)
+// ============================================================================
+// [VERIFIED] sub_0056DFE0 (0x0056DFE0, 114 B)
+// By: RRutherrfordd (Founder) | Flags: /O2 /Ot /Oy /G7 /Gd /GR /EHsc /Zp4
+// ============================================================================
+// bin: pc
+// va: 0x0056DFE0
+// tool: the portal's starter code (no AI), picked by Claude Fable 5.2
+
+// sub_0056DFE0 (PC 0x0056DFE0, 114 bytes)
+// Starter code written from the disassembly. Names and types are guesses; rename and
+// retype them as you work it out. Calls and globals already use their real addresses.
+// Note: it has a C++ exception frame for 1 object(s) with destructors (reports/eh_frames_pc.json).
+
+extern "C" char DAT_00747878[];
+extern "C" int DAT_0080AC04;
+int __cdecl sub_004920B0(int, int);
+
+class Class_0056DFE0
+{
+public:
+    void sub_0056DFE0(int a1);
+    char m_pad00[0x30];
+    int m_Field30; // +0x30
+    int m_Field34; // +0x34
+};
+
+void Class_0056DFE0::sub_0056DFE0(int a1)
+{
+    m_Field30 = a1;
+    static int s_008259A4 = sub_004920B0((int)DAT_00747878, 0);
+    m_Field34 = *(int*)(DAT_0080AC04 + 44) + s_008259A4;
+}
+
 // ============================================================================
 // [VERIFIED] sub_0056E060 = Stamina::Stamina (0x0056E060, 57 B)
 // By: dnb4ever | Flags: /O2 /Ot /Oy /G6 /Gd /GR /EHsc /Zp4
@@ -253546,7 +256638,46 @@ void Class_0056EFB0::sub_0056EFB0()
     sub_00442C20();
 }
 
-// [TODO] 0x0056EFC0 CameraState::vfunc_04 (91 B)
+// ============================================================================
+// [VERIFIED] CameraState::vfunc_04 (0x0056EFC0, 91 B)
+// By: RRutherrfordd (Founder) | Flags: /O2 /Ot /Oy /G6 /Gd /GR /EHsc /Zp4
+// ============================================================================
+// bin: pc
+// va: 0x0056EFC0
+// tool: the portal's starter code (no AI), picked by Claude Fable 5.2
+
+// CameraState::vfunc_04 (PC 0x0056EFC0, 91 bytes)
+// Starter code written from the disassembly. Names and types are guesses; rename and
+// retype them as you work it out. Calls and globals already use their real addresses.
+// Note: it has a C++ exception frame for 1 object(s) with destructors (reports/eh_frames_pc.json).
+
+// ScopedHeap, written under the name that carries its destructor's address
+class Class_0043C730
+{
+public:
+    Class_0043C730(int a1) { sub_0043C710(a1); }
+    void sub_0043C710(int);
+    ~Class_0043C730();
+    char m_pad00[0x4];
+};
+
+class CameraState
+{
+public:
+    virtual void vfunc_00();
+    virtual void vfunc_01();
+    virtual void vfunc_02();
+    virtual void vfunc_03();
+    virtual void vfunc_04(int a1);
+    void sub_004444D0(int);
+};
+
+void CameraState::vfunc_04(int a1)
+{
+    Class_0043C730 local_10(10);
+    sub_004444D0(a1);
+}
+
 // [TODO] 0x0056F020 sub_0056F020 (348 B)
 // ============================================================================
 // [VERIFIED] sub_0056F180 (0x0056F180, 94 B)
@@ -253781,7 +256912,48 @@ void Class_0056F3E0::sub_0056F3E0()
     sub_00442C20();
 }
 
-// [TODO] 0x0056F3F0 CellPhoneState::vfunc_04 (91 B)
+// ============================================================================
+// [VERIFIED] CellPhoneState::vfunc_04 (0x0056F3F0, 91 B)
+// By: RRutherrfordd (Founder) | Flags: /O2 /Ot /Oy /G6 /Gd /GR /EHsc /Zp4
+// ============================================================================
+// Same machine code as DanceState::vfunc_04 (PC 0x0056DE40), which was matched first;
+// its addresses and names were swapped for this function's.
+// bin: pc
+// va: 0x0056F3F0
+// tool: the portal's starter code (no AI), picked by Claude Fable 5.2
+
+// CellPhoneState::vfunc_04 (PC 0x0056F3F0, 91 bytes)
+// Starter code written from the disassembly. Names and types are guesses; rename and
+// retype them as you work it out. Calls and globals already use their real addresses.
+// Note: it has a C++ exception frame for 1 object(s) with destructors (reports/eh_frames_pc.json).
+
+// ScopedHeap, written under the name that carries its destructor's address
+class Class_0043C730
+{
+public:
+    Class_0043C730(int a1) { sub_0043C710(a1); }
+    void sub_0043C710(int);
+    ~Class_0043C730();
+    char m_pad00[0x4];
+};
+
+class CellPhoneState
+{
+public:
+    virtual void vfunc_00();
+    virtual void vfunc_01();
+    virtual void vfunc_02();
+    virtual void vfunc_03();
+    virtual void vfunc_04(int a1);
+    void sub_004444D0(int);
+};
+
+void CellPhoneState::vfunc_04(int a1)
+{
+    Class_0043C730 local_10(10);
+    sub_004444D0(a1);
+}
+
 // ============================================================================
 // [VERIFIED] sub_0056F450 (0x0056F450, 48 B)
 // By: RRutherrfordd (Founder) | Flags: /O2 /Ot /Oy /G7 /Gd /GR /EHsc /Zp4
@@ -261983,7 +265155,42 @@ Class_005745C0::Class_005745C0(int a1)
 
 // [TODO] 0x00574640 sub_00574640 (171 B)
 // [TODO] 0x005746F0 sub_005746F0 (87 B)
-// [TODO] 0x00574750 sub_00574750 (92 B)
+// ============================================================================
+// [VERIFIED] sub_00574750 (0x00574750, 92 B)
+// By: RRutherrfordd (Founder) | Flags: /O2 /Ot /Oy /G7 /Gd /GR /EHsc /Zp4
+// ============================================================================
+// bin: pc
+// va: 0x00574750
+// tool: the portal's starter code (no AI), picked by Claude Fable 5.2
+
+// sub_00574750 (PC 0x00574750, 92 bytes)
+// Starter code written from the disassembly. Names and types are guesses; rename and
+// retype them as you work it out. Calls and globals already use their real addresses.
+// Note: it has a C++ exception frame for 1 object(s) with destructors (reports/eh_frames_pc.json).
+
+struct Object
+{
+    void sub_0052C240(int);
+};
+
+extern "C" char sub_0072D4C0[];
+void __cdecl sub_0070276E(int);
+
+class Class_0052C290
+{
+public:
+    Class_0052C290(int a1) { sub_0052C240(a1); }
+    void sub_0052C240(int);
+    ~Class_0052C290();
+    char m_pad00[0x4];
+};
+
+Object* __cdecl sub_00574750(void)
+{
+    static Class_0052C290 s_00825BA4(0);
+    return (Object*)&s_00825BA4;
+}
+
 // ============================================================================
 // [VERIFIED] sub_005747B0 (0x005747B0, 64 B)
 // By: RRutherrfordd (Founder) | Flags: /O2 /Ot /Oy /G6 /Gd /GR /EHsc /Zp4
@@ -263708,8 +266915,88 @@ L_2F:
 
 // [TODO] 0x00576A70 sub_00576A70 (561 B)
 // [TODO] 0x00576CB0 sub_00576CB0 (94 B)
-// [TODO] 0x00576D10 sub_00576D10 (156 B)
-// [TODO] 0x00576DB0 sub_00576DB0 (90 B)
+// ============================================================================
+// [VERIFIED] sub_00576D10 = CharacterObject::IsSuppressingTonyDialogue (0x00576D10, 156 B)
+// By: RRutherrfordd (Founder) | Flags: /O2 /Ot /Oy /G7 /Gd /GR /EHsc /Zp4
+// ============================================================================
+// bin: pc
+// va: 0x00576D10
+// tool: the portal's starter code (no AI), picked by Claude Fable 5.2
+
+// sub_00576D10 (PC 0x00576D10, 156 bytes)
+// Starter code written from the disassembly. Names and types are guesses; rename and
+// retype them as you work it out. Calls and globals already use their real addresses.
+// Note: it has a C++ exception frame for 1 object(s) with destructors (reports/eh_frames_pc.json).
+
+struct Object
+{
+    int sub_0052C360();
+};
+
+extern "C" char DAT_00747FA4[];
+extern "C" int DAT_0080AC04;
+int __cdecl sub_004920B0(int, int);
+int __cdecl sub_00576CB0(void);
+
+class Class_00576D10
+{
+public:
+    bool sub_00576D10();
+    char m_pad00[0x10];
+    int m_Field10; // +0x10
+};
+
+bool Class_00576D10::sub_00576D10()
+{
+    int r_esi, t3;
+
+    r_esi = m_Field10;
+    if (*(int*)sub_00576CB0() != r_esi) {
+        return false;
+    }
+    t3 = *(int*)(DAT_0080AC04 + 44);
+    r_esi = ((Object*)(sub_00576CB0() + 4))->sub_0052C360();
+    r_esi -= t3;
+    static int s_00825C5C = sub_004920B0((int)DAT_00747FA4, 0);
+    return r_esi > s_00825C5C;
+}
+
+// ============================================================================
+// [VERIFIED] sub_00576DB0 (0x00576DB0, 90 B)
+// By: RRutherrfordd (Founder) | Flags: /O2 /Ot /Oy /G7 /Gd /GR /EHsc /Zp4
+// ============================================================================
+// bin: pc
+// va: 0x00576DB0
+// tool: the portal's starter code (no AI), picked by Claude Fable 5.2
+
+// sub_00576DB0 (PC 0x00576DB0, 90 bytes)
+// Starter code written from the disassembly. Names and types are guesses; rename and
+// retype them as you work it out. Calls and globals already use their real addresses.
+// Note: it has a C++ exception frame for 1 object(s) with destructors (reports/eh_frames_pc.json).
+
+struct Object
+{
+    void sub_00573700();
+};
+
+extern "C" char sub_0072D4F0[];
+void __cdecl sub_0070276E(int);
+
+class Class_00572040
+{
+public:
+    Class_00572040() { sub_00573700(); }
+    void sub_00573700();
+    ~Class_00572040();
+    char m_pad00[0x4];
+};
+
+Object* __cdecl sub_00576DB0(void)
+{
+    static Class_00572040 s_00825C64;
+    return (Object*)&s_00825C64;
+}
+
 // [TODO] 0x00576E10 sub_00576E10 (93 B)
 // ============================================================================
 // [VERIFIED] sub_00576E70 (0x00576E70, 20 B)
@@ -265178,7 +268465,117 @@ extern "C" void __cdecl sub_0057BE80(int value)
     return;
 }
 
-// [TODO] 0x0057BFC0 CharacterObject::vfunc_08 (291 B)
+// ============================================================================
+// [VERIFIED] CharacterObject::vfunc_08 (0x0057BFC0, 291 B)
+// By: RRutherrfordd (Founder) | Flags: /O2 /Ot /Oy /G7 /Gd /GR /EHsc /Zp4
+// ============================================================================
+// bin: pc
+// va: 0x0057BFC0
+// tool: the portal's starter code (no AI), picked by Claude Fable 5.2
+
+// CharacterObject::vfunc_08 (PC 0x0057BFC0, 291 bytes)
+// Starter code written from the disassembly. Names and types are guesses; rename and
+// retype them as you work it out. Calls and globals already use their real addresses.
+// Note: it has a C++ exception frame for 1 object(s) with destructors (reports/eh_frames_pc.json).
+
+struct Object
+{
+    int sub_0052C360();
+    void sub_0052C390(int);
+};
+
+// ScopedHeap, written under the name that carries its destructor's address
+class Class_0043C730
+{
+public:
+    Class_0043C730(int a1) { sub_0043C710(a1); }
+    void sub_0043C710(int);
+    ~Class_0043C730();
+    char m_pad00[0x4];
+};
+
+extern "C" int DAT_0080AC04;
+extern "C" int DAT_00825A78;
+int __cdecl sub_00576DB0(void);
+
+class CharacterObject
+{
+public:
+    virtual void vfunc_00();
+    virtual void vfunc_01();
+    virtual void vfunc_02();
+    virtual void vfunc_03();
+    virtual void vfunc_04();
+    virtual void vfunc_05();
+    virtual void vfunc_06();
+    virtual void vfunc_07();
+    virtual void vfunc_08(int a1);
+    void sub_00571F50(int);
+    void sub_00576400(int);
+    void sub_00577040(int, int);
+    void sub_0057AB60(int);
+    void sub_0057BBF0();
+    char m_pad04[0xC];
+    int m_Field10; // +0x10
+    char m_pad14[0xF8];
+    float m_Field10C; // +0x10C
+    char m_pad110[0x1];
+    unsigned char m_Field111; // +0x111
+    char m_pad112[0x82];
+    int m_Field194; // +0x194
+    char m_pad198[0x21C];
+    unsigned char m_Field3B4; // +0x3B4
+    unsigned char m_Field3B5; // +0x3B5
+    unsigned char m_Field3B6; // +0x3B6
+    char m_pad3B7[0x1];
+    int m_Field3B8; // +0x3B8
+    int m_Field3BC; // +0x3BC
+};
+
+void CharacterObject::vfunc_08(int a1)
+{
+    int r_edi, t2, t5, t7, t11;
+
+    if (m_Field111) {
+        m_Field10C = *(float*)(a1 + 12) + m_Field10C;
+    }
+    if (!m_Field3B4) {
+        if (!m_Field3B5) goto L_4F;
+    }
+    sub_0057BBF0();
+L_4F:
+    t2 = *(int*)(DAT_0080AC04 + 44);
+    if (m_Field3B6) {
+        if (t2 < m_Field3BC) goto L_79;
+        sub_00577040(m_Field3B8, 0);
+    }
+L_79:
+    r_edi = sub_00576DB0();
+    t5 = *(int*)(r_edi + 52);
+    if ((unsigned int)*(int*)(r_edi + 52) > (unsigned int)0) {
+        if (t5 != m_Field10) goto L_C1;
+        t7 = *(int*)(DAT_0080AC04 + 44);
+        if (t7 >= ((Object*)(r_edi + 48))->sub_0052C360()) {
+            sub_00571F50(r_edi + 4);
+            ((Object*)(r_edi + 48))->sub_0052C390(0);
+            *(int*)(r_edi + 52) = 0;
+        }
+    }
+L_C1:
+    Class_0043C730 local_10(10);
+    r_edi = 0;
+    t11 = DAT_00825A78;
+    if (DAT_00825A78) {
+        if ((int)this != t11) goto L_ED;
+        sub_0057AB60(a1);
+        goto L_F9;
+    }
+L_ED:
+    sub_00576400(a1);
+L_F9:
+    m_Field194 = r_edi;
+}
+
 // [TODO] 0x0057C0F0 sub_0057C0F0 (953 B)
 // ============================================================================
 // [VERIFIED] sub_0057C4B0 (0x0057C4B0, 66 B)
@@ -266745,8 +270142,182 @@ void Class_0057CCC0::sub_0057CCC0()
 // [TODO] 0x0057CFF0 sub_0057CFF0 (456 B)
 // [TODO] 0x0057D1C0 CriminalDealDefcon::vfunc_00 (299 B)
 // [TODO] 0x0057D2F0 sub_0057D2F0 (480 B)
-// [TODO] 0x0057D4D0 sub_0057D4D0 (301 B)
-// [TODO] 0x0057D600 CivilianBase::vfunc_13 (397 B)
+// ============================================================================
+// [VERIFIED] sub_0057D4D0 = CDT_Initialize (0x0057D4D0, 301 B)
+// By: RRutherrfordd (Founder) | Flags: /O2 /Ot /Oy /G7 /Gd /GR /EHsc /Zp4
+// ============================================================================
+// bin: pc
+// va: 0x0057D4D0
+// tool: the portal's starter code (no AI), picked by Claude Fable 5.2
+
+// sub_0057D4D0 (PC 0x0057D4D0, 301 bytes)
+// Starter code written from the disassembly. Names and types are guesses; rename and
+// retype them as you work it out. Calls and globals already use their real addresses.
+// Note: it has a C++ exception frame for 2 object(s) with destructors (reports/eh_frames_pc.json).
+
+struct Object
+{
+    void sub_004FA210(int, int);
+    void sub_005010F0(int);
+    int sub_00574010();
+};
+
+extern "C" char DAT_00732BE8[];
+extern "C" char DAT_00748D9C[];
+extern "C" char DAT_00748F20[];
+int __cdecl sub_004920B0(int, int);
+void __cdecl sub_0057C880(int, int, int);
+
+void __cdecl sub_0057D4D0(int a1, int a2)
+{
+    int r_edi;
+
+    r_edi = ((Object*)a1)->sub_00574010();
+    if (r_edi) {
+        ((Object*)r_edi)->sub_005010F0((int)DAT_00732BE8);
+        static int s_00825D5C = sub_004920B0((int)DAT_00748F20, 0);
+        ((Object*)r_edi)->sub_004FA210(s_00825D5C, a2);
+        static int s_00825D58 = sub_004920B0((int)DAT_00748D9C, 0);
+        ((Object*)r_edi)->sub_004FA210(s_00825D58, -1);
+        sub_0057C880(a1, 1, 0);
+        sub_0057C880(a1, 4, 0);
+        sub_0057C880(a1, 5, 0);
+        sub_0057C880(a1, 6, 0);
+        sub_0057C880(a1, 7, 0);
+        sub_0057C880(a1, 8, 0);
+        sub_0057C880(a1, 9, 0);
+        sub_0057C880(a1, 10, 0);
+    }
+}
+
+// ============================================================================
+// [VERIFIED] CivilianBase::vfunc_13 (0x0057D600, 397 B)
+// By: RRutherrfordd (Founder) | Flags: /O2 /Ot /Oy /G7 /Gd /GR /EHsc /Zp4
+// ============================================================================
+// bin: pc
+// va: 0x0057D600
+// tool: the portal's starter code (no AI), picked by Claude Fable 5.2
+
+// CivilianBase::vfunc_13 (PC 0x0057D600, 397 bytes)
+// Starter code written from the disassembly. Names and types are guesses; rename and
+// retype them as you work it out. Calls and globals already use their real addresses.
+// Note: it has a C++ exception frame for 4 object(s) with destructors (reports/eh_frames_pc.json).
+
+struct Object
+{
+    virtual void vfunc_00();
+    virtual void vfunc_01();
+    virtual void vfunc_02();
+    virtual void vfunc_03();
+    virtual void vfunc_04();
+    virtual void vfunc_05();
+    virtual void vfunc_06();
+    virtual void vfunc_07();
+    virtual void vfunc_08();
+    virtual void vfunc_09();
+    virtual void vfunc_10();
+    virtual void vfunc_11();
+    virtual void vfunc_12();
+    virtual void vfunc_13();
+    virtual void vfunc_14();
+    virtual void vfunc_15();
+    virtual void vfunc_16();
+    virtual void vfunc_17();
+    virtual void vfunc_18();
+    virtual void vfunc_19();
+    virtual void vfunc_20();
+    virtual void vfunc_21();
+    virtual void vfunc_22();
+    virtual void vfunc_23();
+    virtual void vfunc_24();
+    virtual void vfunc_25();
+    virtual void vfunc_26();
+    virtual void vfunc_27();
+    virtual void vfunc_28();
+    virtual void vfunc_29(int);
+    int sub_004BF5D0(int);
+    void sub_004FEE50(int, int);
+};
+
+// ScopedHeap, written under the name that carries its destructor's address
+class Class_0043C730
+{
+public:
+    Class_0043C730(int a1) { sub_0043C710(a1); }
+    void sub_0043C710(int);
+    ~Class_0043C730();
+    char m_pad00[0x4];
+};
+
+extern "C" float DAT_00730C8C;
+extern "C" char DAT_0073CF48[];
+extern "C" char DAT_00748F34[];
+extern "C" char DAT_00748F4C[];
+extern "C" Object DAT_0082FE98;
+extern "C" int DAT_0082FE9C;
+int __cdecl sub_004920B0(int, int);
+float __cdecl sub_004C10F0(void);
+void __cdecl sub_00577F20(void);
+void __cdecl sub_0057D4D0(int, int);
+int __cdecl sub_006DC230(int, int);
+
+class CivilianBase
+{
+public:
+    virtual void vfunc_00();
+    virtual void vfunc_01();
+    virtual void vfunc_02();
+    virtual void vfunc_03();
+    virtual void vfunc_04();
+    virtual void vfunc_05();
+    virtual void vfunc_06();
+    virtual void vfunc_07();
+    virtual void vfunc_08();
+    virtual void vfunc_09();
+    virtual void vfunc_10();
+    virtual void vfunc_11();
+    virtual void vfunc_12();
+    virtual void vfunc_13();
+    void sub_00572730(int);
+    void sub_00573300(int);
+    int sub_00574010();
+    void sub_005758F0(int, int);
+    void sub_00577040(int, int);
+    void sub_005776B0(int);
+    char m_pad04[0xAC];
+    int m_FieldB0; // +0xB0
+};
+
+void CivilianBase::vfunc_13()
+{
+    int r_edi;
+
+    m_FieldB0 = 0;
+    sub_00577F20();
+    r_edi = sub_00574010();
+    Class_0043C730 local_10(10);
+    static int s_00825D6C = sub_004920B0((int)DAT_00748F4C, 0);
+    sub_0057D4D0((int)this, s_00825D6C);
+    static int s_00825D68 = sub_006DC230((int)DAT_0073CF48, 0);
+    sub_005758F0(1, s_00825D68);
+    static int s_00825D64 = sub_004920B0((int)DAT_00748F34, 0);
+    ((Object*)r_edi)->sub_004FEE50(s_00825D64, 0);
+    if (sub_004C10F0() < DAT_00730C8C) {
+        sub_00577040(1, 0);
+    }
+    sub_00573300(0);
+    ((Object*)DAT_0082FE98.sub_004BF5D0(DAT_0082FE9C))->vfunc_29((int)this);
+    sub_00572730(30);
+    sub_005776B0(30);
+    *(int*)(r_edi + 44) = 0x3E99999A;
+    *(int*)(r_edi + 76) = 0x3F19999A;
+    *(int*)(r_edi + 80) = 0x3F000000;
+    *(int*)(r_edi + 84) = 0;
+    *(int*)(r_edi + 88) = 0;
+    *(int*)(r_edi + 96) = 0;
+    *(bool*)(r_edi + 1344) = true;
+}
+
 // ============================================================================
 // [VERIFIED] CivilianInterior::vfunc_13 (0x0057D790, 117 B)
 // By: RRutherrfordd (Founder) | Cleaned up by: RRutherrfordd (Founder) | Flags: /O2 /Ot /Oy /G7 /Gd /GR /EHsc /Zp4 | 5 external relocation(s) unchecked
@@ -267025,10 +270596,270 @@ L_25:
     ;
 }
 
-// [TODO] 0x0057D920 GangMember::vfunc_13 (343 B)
+// ============================================================================
+// [VERIFIED] GangMember::vfunc_13 (0x0057D920, 343 B)
+// By: RRutherrfordd (Founder) | Flags: /O2 /Ot /Oy /G7 /Gd /GR /EHsc /Zp4
+// ============================================================================
+// bin: pc
+// va: 0x0057D920
+// tool: the portal's starter code (no AI), picked by Claude Fable 5.2
+
+// GangMember::vfunc_13 (PC 0x0057D920, 343 bytes)
+// Starter code written from the disassembly. Names and types are guesses; rename and
+// retype them as you work it out. Calls and globals already use their real addresses.
+// Note: it has a C++ exception frame for 2 object(s) with destructors (reports/eh_frames_pc.json).
+
+struct Object
+{
+    virtual void vfunc_00();
+    virtual void vfunc_01();
+    virtual void vfunc_02();
+    virtual void vfunc_03();
+    virtual void vfunc_04();
+    virtual void vfunc_05();
+    virtual void vfunc_06();
+    virtual void vfunc_07();
+    virtual void vfunc_08();
+    virtual void vfunc_09();
+    virtual void vfunc_10();
+    virtual void vfunc_11();
+    virtual void vfunc_12();
+    virtual void vfunc_13();
+    virtual void vfunc_14();
+    virtual void vfunc_15();
+    virtual void vfunc_16();
+    virtual void vfunc_17();
+    virtual void vfunc_18();
+    virtual void vfunc_19();
+    virtual void vfunc_20();
+    virtual void vfunc_21();
+    virtual void vfunc_22();
+    virtual void vfunc_23();
+    virtual void vfunc_24();
+    virtual void vfunc_25();
+    virtual void vfunc_26();
+    virtual void vfunc_27();
+    virtual void vfunc_28();
+    virtual void vfunc_29(int);
+    int sub_004BF5D0(int);
+    void sub_004F9D10(int);
+    void sub_004FEE50(int, int);
+    void sub_0051D490(int);
+    void sub_0051DCB0(int);
+};
+
+extern "C" char DAT_007490AC[];
+extern "C" char DAT_007490C4[];
+extern "C" int DAT_00823A20;
+extern "C" Object DAT_00825CF4;
+extern "C" int DAT_00825CF8;
+extern "C" Object DAT_0082FEC8;
+extern "C" int DAT_0082FECC;
+int __cdecl sub_004920B0(int, int);
+void __cdecl sub_00577F20(void);
+void __cdecl sub_0057C880(int, int, int);
+void __cdecl sub_0057D4D0(int, int);
+
+class GangMember
+{
+public:
+    virtual void vfunc_00();
+    virtual void vfunc_01();
+    virtual void vfunc_02();
+    virtual void vfunc_03();
+    virtual void vfunc_04();
+    virtual void vfunc_05();
+    virtual void vfunc_06();
+    virtual void vfunc_07();
+    virtual void vfunc_08();
+    virtual void vfunc_09();
+    virtual void vfunc_10();
+    virtual void vfunc_11();
+    virtual void vfunc_12();
+    virtual void vfunc_13();
+    int sub_00574010();
+    char m_pad04[0xAC];
+    int m_FieldB0; // +0xB0
+    char m_padB4[0x37C];
+    bool m_Field430; // +0x430
+};
+
+void GangMember::vfunc_13()
+{
+    int r_edi;
+
+    m_FieldB0 = 3;
+    sub_00577F20();
+    ((Object*)DAT_00823A20)->sub_0051DCB0((int)this);
+    r_edi = sub_00574010();
+    static int s_00825D80 = sub_004920B0((int)DAT_007490C4, 0);
+    ((Object*)r_edi)->sub_004FEE50(s_00825D80, 1);
+    static int s_00825D7C = sub_004920B0((int)DAT_007490AC, 0);
+    sub_0057D4D0((int)this, s_00825D7C);
+    sub_0057C880((int)this, 10, 1);
+    sub_0057C880((int)this, 9, 0);
+    sub_0057C880((int)this, 8, 0);
+    sub_0057C880((int)this, 7, 0);
+    sub_0057C880((int)this, 6, 0);
+    ((Object*)DAT_00823A20)->sub_0051D490((int)this);
+    ((Object*)DAT_00825CF4.sub_004BF5D0(DAT_00825CF8))->vfunc_29((int)this);
+    ((Object*)r_edi)->sub_004F9D10(1);
+    ((Object*)DAT_0082FEC8.sub_004BF5D0(DAT_0082FECC))->vfunc_29((int)this);
+    m_Field430 = false;
+}
+
 // [TODO] 0x0057DA80 sub_0057DA80 (602 B)
 // [TODO] 0x0057DCE0 sub_0057DCE0 (49 B)
-// [TODO] 0x0057DD20 DWHenchman::vfunc_13 (479 B)
+// ============================================================================
+// [VERIFIED] DWHenchman::vfunc_13 (0x0057DD20, 479 B)
+// By: RRutherrfordd (Founder) | Flags: /O2 /Ot /Oy /G7 /Gd /GR /EHsc /Zp4
+// ============================================================================
+// bin: pc
+// va: 0x0057DD20
+// tool: the portal's starter code (no AI), picked by Claude Fable 5.2
+
+// DWHenchman::vfunc_13 (PC 0x0057DD20, 479 bytes)
+// Starter code written from the disassembly. Names and types are guesses; rename and
+// retype them as you work it out. Calls and globals already use their real addresses.
+// Note: it has a C++ exception frame for 3 object(s) with destructors (reports/eh_frames_pc.json).
+// Note: eax is not known here (left as 0).
+
+struct Object
+{
+    virtual void vfunc_00();
+    virtual void vfunc_01();
+    virtual void vfunc_02();
+    virtual void vfunc_03();
+    virtual void vfunc_04();
+    virtual void vfunc_05();
+    virtual void vfunc_06();
+    virtual void vfunc_07();
+    virtual void vfunc_08();
+    virtual void vfunc_09();
+    virtual void vfunc_10();
+    virtual void vfunc_11();
+    virtual void vfunc_12();
+    virtual void vfunc_13();
+    virtual void vfunc_14();
+    virtual void vfunc_15();
+    virtual void vfunc_16();
+    virtual void vfunc_17();
+    virtual void vfunc_18();
+    virtual void vfunc_19();
+    virtual void vfunc_20();
+    virtual void vfunc_21();
+    virtual void vfunc_22();
+    virtual void vfunc_23();
+    virtual void vfunc_24();
+    virtual void vfunc_25();
+    virtual void vfunc_26();
+    virtual void vfunc_27();
+    virtual void vfunc_28();
+    virtual void vfunc_29(int);
+    int sub_004BF5D0(int);
+    void sub_004F9D10(int);
+    void sub_004FDB50(int);
+    void sub_004FEE50(int, int);
+    void sub_0051D490(int);
+    void sub_0051DCB0(int);
+    int sub_00574010();
+    void sub_0057CCD0(int);
+};
+
+// ScopedHeap, written under the name that carries its destructor's address
+class Class_0043C730
+{
+public:
+    Class_0043C730(int a1) { sub_0043C710(a1); }
+    void sub_0043C710(int);
+    ~Class_0043C730();
+    char m_pad00[0x4];
+};
+
+extern "C" int DAT_0072F20C;
+extern "C" char DAT_00748018[];
+extern "C" char DAT_00749124[];
+extern "C" char DAT_00749140[];
+extern "C" double DAT_00749158;
+extern "C" int DAT_00823A20;
+extern "C" unsigned char DAT_00825CF0;
+extern "C" Object DAT_0082FEE8;
+extern "C" int DAT_0082FEEC;
+int __cdecl sub_004920B0(int, int);
+void __cdecl sub_00577F20(void);
+void __cdecl sub_0057C880(int, int, int);
+void __cdecl sub_0057D4D0(int, int);
+void __cdecl sub_005AED20(int, int, int, int, int, int, int, int);
+
+class DWHenchman
+{
+public:
+    virtual void vfunc_00();
+    virtual void vfunc_01();
+    virtual void vfunc_02();
+    virtual void vfunc_03();
+    virtual void vfunc_04();
+    virtual void vfunc_05();
+    virtual void vfunc_06();
+    virtual void vfunc_07();
+    virtual void vfunc_08();
+    virtual void vfunc_09();
+    virtual void vfunc_10();
+    virtual void vfunc_11();
+    virtual void vfunc_12();
+    virtual void vfunc_13();
+    void sub_00572730(int);
+    void sub_00575260();
+    void sub_005776B0(int);
+    int sub_006E51D0();
+};
+
+void DWHenchman::vfunc_13()
+{
+    int local_14, local_18, r_edi, r_esi;
+    float t4;
+
+    r_esi = (int)this;
+    *(int*)(r_esi + 176) = 1;
+    sub_00577F20();
+    ((Object*)DAT_00823A20)->sub_0051DCB0((int)this);
+    if (DAT_00825CF0) {
+        local_18 = sub_006E51D0();
+        t4 = ((float (__cdecl*)(double))DAT_0072F20C)((double)(((float)local_18) * DAT_00749158));
+        // TODO: fnstcw word ptr [esp+0x14]
+        // TODO: or ah, 0xc
+        local_14 = 0;
+        // TODO: fldcw word ptr [esp+0x10]
+        local_14 = (int)t4;
+        r_edi = local_14;
+        // TODO: fldcw word ptr [esp+0x10]
+        sub_00572730(r_edi);
+        sub_005776B0(r_edi);
+        sub_00575260();
+    }
+    r_edi = ((Object*)r_esi)->sub_00574010();
+    Class_0043C730 local_10(10);
+    static int s_00825D98 = sub_004920B0((int)DAT_00749140, 0);
+    sub_0057D4D0(r_esi, s_00825D98);
+    sub_0057C880(r_esi, 3, 0);
+    sub_0057C880(r_esi, 9, 0);
+    static int s_00825D94 = sub_004920B0((int)DAT_00749124, 0);
+    ((Object*)r_edi)->sub_004FEE50(s_00825D94, 1);
+    ((Object*)DAT_00823A20)->sub_0051D490(r_esi);
+    *(int*)(r_esi + 412) = 3;
+    ((Object*)DAT_0082FEE8.sub_004BF5D0(DAT_0082FEEC))->vfunc_29(r_esi);
+    ((Object*)r_edi)->sub_004FDB50(0);
+    ((Object*)r_edi)->sub_004F9D10(1);
+    if (*(int*)(r_esi + 1084)) {
+        *(int*)(r_esi + 1084) = 0;
+        if (*(unsigned char*)(r_esi + 1096)) goto L_19E;
+        ((Object*)r_esi)->sub_0057CCD0(0);
+    }
+L_19E:
+    r_esi = *(int*)(r_esi + 16);
+    sub_005AED20(r_esi, 26, (int)DAT_00748018, 1, 0, 0, 1, 2000);
+}
+
 // [TODO] 0x0057DF00 GangMember::vfunc_67 (259 B)
 // [TODO] 0x0057E010 sub_0057E010 (315 B)
 // ============================================================================
@@ -269900,7 +273731,48 @@ void* RageState::vfunc_00()
     return DAT_00827174;
 }
 
-// [TODO] 0x005862C0 RageState::vfunc_04 (91 B)
+// ============================================================================
+// [VERIFIED] RageState::vfunc_04 (0x005862C0, 91 B)
+// By: RRutherrfordd (Founder) | Flags: /O2 /Ot /Oy /G6 /Gd /GR /EHsc /Zp4
+// ============================================================================
+// Same machine code as DanceState::vfunc_04 (PC 0x0056DE40), which was matched first;
+// its addresses and names were swapped for this function's.
+// bin: pc
+// va: 0x005862C0
+// tool: the portal's starter code (no AI), picked by Claude Fable 5.2
+
+// RageState::vfunc_04 (PC 0x005862C0, 91 bytes)
+// Starter code written from the disassembly. Names and types are guesses; rename and
+// retype them as you work it out. Calls and globals already use their real addresses.
+// Note: it has a C++ exception frame for 1 object(s) with destructors (reports/eh_frames_pc.json).
+
+// ScopedHeap, written under the name that carries its destructor's address
+class Class_0043C730
+{
+public:
+    Class_0043C730(int a1) { sub_0043C710(a1); }
+    void sub_0043C710(int);
+    ~Class_0043C730();
+    char m_pad00[0x4];
+};
+
+class RageState
+{
+public:
+    virtual void vfunc_00();
+    virtual void vfunc_01();
+    virtual void vfunc_02();
+    virtual void vfunc_03();
+    virtual void vfunc_04(int a1);
+    void sub_004444D0(int);
+};
+
+void RageState::vfunc_04(int a1)
+{
+    Class_0043C730 local_10(10);
+    sub_004444D0(a1);
+}
+
 // ============================================================================
 // [VERIFIED] sub_00586320 (0x00586320, 7 B)
 // By: RRutherrfordd (Founder) | Flags: /O2 /Ot /Oy /G6 /Gd /GR /EHsc /Zp4
@@ -277558,7 +281430,48 @@ bool Class_0058ACC0::sub_0058ACC0()
     return m_Field34 == 1;
 }
 
-// [TODO] 0x0058ACD0 SniperState::vfunc_04 (91 B)
+// ============================================================================
+// [VERIFIED] SniperState::vfunc_04 (0x0058ACD0, 91 B)
+// By: RRutherrfordd (Founder) | Flags: /O2 /Ot /Oy /G6 /Gd /GR /EHsc /Zp4
+// ============================================================================
+// Same machine code as DanceState::vfunc_04 (PC 0x0056DE40), which was matched first;
+// its addresses and names were swapped for this function's.
+// bin: pc
+// va: 0x0058ACD0
+// tool: the portal's starter code (no AI), picked by Claude Fable 5.2
+
+// SniperState::vfunc_04 (PC 0x0058ACD0, 91 bytes)
+// Starter code written from the disassembly. Names and types are guesses; rename and
+// retype them as you work it out. Calls and globals already use their real addresses.
+// Note: it has a C++ exception frame for 1 object(s) with destructors (reports/eh_frames_pc.json).
+
+// ScopedHeap, written under the name that carries its destructor's address
+class Class_0043C730
+{
+public:
+    Class_0043C730(int a1) { sub_0043C710(a1); }
+    void sub_0043C710(int);
+    ~Class_0043C730();
+    char m_pad00[0x4];
+};
+
+class SniperState
+{
+public:
+    virtual void vfunc_00();
+    virtual void vfunc_01();
+    virtual void vfunc_02();
+    virtual void vfunc_03();
+    virtual void vfunc_04(int a1);
+    void sub_004444D0(int);
+};
+
+void SniperState::vfunc_04(int a1)
+{
+    Class_0043C730 local_10(10);
+    sub_004444D0(a1);
+}
+
 // ============================================================================
 // [VERIFIED] sub_0058AD30 (0x0058AD30, 7 B)
 // By: NoahBPeterson | Flags: /O2 /Ot /Oy /G6 /Gd /GR /EHsc /Zp4
@@ -289403,7 +293316,70 @@ template <> fight::TrackFactoryTemplate<NISRenderableTrack>::~TrackFactoryTempla
     sub_005981E0();
 }
 
-// [TODO] 0x00595B30 fight::TrackFactoryTemplate<NISRenderableTrack>::vfunc_07 (111 B)
+// ============================================================================
+// [VERIFIED] fight::TrackFactoryTemplate<NISRenderableTrack>::vfunc_07 (0x00595B30, 111 B)
+// By: RRutherrfordd (Founder) | Flags: /O2 /Ot /Oy /G6 /Gd /GR /EHsc /Zp4
+// ============================================================================
+// bin: pc
+// va: 0x00595B30
+// tool: the portal's starter code (no AI), picked by Claude Fable 5.2
+
+// fight::TrackFactoryTemplate<NISRenderableTrack>::vfunc_07 (PC 0x00595B30, 111 bytes)
+// Starter code written from the disassembly. Names and types are guesses; rename and
+// retype them as you work it out. Calls and globals already use their real addresses.
+// Note: it has a C++ exception frame for 1 object(s) with destructors (reports/eh_frames_pc.json).
+
+struct Object
+{
+    void sub_00668370(int);
+};
+
+int __cdecl sub_006E97D0(int);
+
+class Class_006E9810
+{
+public:
+    static void* operator new(unsigned int n) { return (void*)sub_006E97D0(n); }
+    static void operator delete(void* p);
+};
+
+class Class_00598210 : public Class_006E9810
+{
+public:
+    Class_00598210();
+    char m_pad00[0x98];
+};
+
+class NISRenderableTrack;
+
+namespace fight { 
+template <class T0> class TrackFactoryTemplate
+{
+public:
+    virtual void vfunc_00();
+    virtual void vfunc_01();
+    virtual void vfunc_02();
+    virtual void vfunc_03();
+    virtual void vfunc_04();
+    virtual void vfunc_05();
+    virtual void vfunc_06();
+    virtual int vfunc_07();
+};
+}
+
+template <> int fight::TrackFactoryTemplate<NISRenderableTrack>::vfunc_07()
+{
+    int r_edi, r_esi;
+
+    r_edi = (int)this;
+    r_esi = (int)(new Class_00598210());
+    if (r_edi) {
+        r_edi += 8;
+        ((Object*)(r_esi + 8))->sub_00668370(r_edi);
+    }
+    return r_esi;
+}
+
 // ============================================================================
 // [VERIFIED] sub_00595BA0 = fight::TrackFactoryTemplate<NISResourceLoaderTrack>::TrackFactoryTemplate (0x00595BA0, 86 B)
 // By: RRutherrfordd (Founder) | Flags: /O2 /Ot /Oy /G6 /Gd /GR /EHsc /Zp4
@@ -289534,7 +293510,70 @@ template <> fight::TrackFactoryTemplate<NISResourceLoaderTrack>::~TrackFactoryTe
     sub_00598B80();
 }
 
-// [TODO] 0x00595C70 fight::TrackFactoryTemplate<NISResourceLoaderTrack>::vfunc_07 (111 B)
+// ============================================================================
+// [VERIFIED] fight::TrackFactoryTemplate<NISResourceLoaderTrack>::vfunc_07 (0x00595C70, 111 B)
+// By: RRutherrfordd (Founder) | Flags: /O2 /Ot /Oy /G6 /Gd /GR /EHsc /Zp4
+// ============================================================================
+// bin: pc
+// va: 0x00595C70
+// tool: the portal's starter code (no AI), picked by Claude Fable 5.2
+
+// fight::TrackFactoryTemplate<NISResourceLoaderTrack>::vfunc_07 (PC 0x00595C70, 111 bytes)
+// Starter code written from the disassembly. Names and types are guesses; rename and
+// retype them as you work it out. Calls and globals already use their real addresses.
+// Note: it has a C++ exception frame for 1 object(s) with destructors (reports/eh_frames_pc.json).
+
+struct Object
+{
+    void sub_00668370(int);
+};
+
+int __cdecl sub_006E97D0(int);
+
+class Class_006E9810
+{
+public:
+    static void* operator new(unsigned int n) { return (void*)sub_006E97D0(n); }
+    static void operator delete(void* p);
+};
+
+class Class_00598BB0 : public Class_006E9810
+{
+public:
+    Class_00598BB0();
+    char m_pad00[0x94];
+};
+
+class NISResourceLoaderTrack;
+
+namespace fight { 
+template <class T0> class TrackFactoryTemplate
+{
+public:
+    virtual void vfunc_00();
+    virtual void vfunc_01();
+    virtual void vfunc_02();
+    virtual void vfunc_03();
+    virtual void vfunc_04();
+    virtual void vfunc_05();
+    virtual void vfunc_06();
+    virtual int vfunc_07();
+};
+}
+
+template <> int fight::TrackFactoryTemplate<NISResourceLoaderTrack>::vfunc_07()
+{
+    int r_edi, r_esi;
+
+    r_edi = (int)this;
+    r_esi = (int)(new Class_00598BB0());
+    if (r_edi) {
+        r_edi += 8;
+        ((Object*)(r_esi + 8))->sub_00668370(r_edi);
+    }
+    return r_esi;
+}
+
 // ============================================================================
 // [VERIFIED] sub_00595CE0 = fight::TrackFactoryTemplate<NISScriptFunctionCallTrack>::TrackFactoryTemplate (0x00595CE0, 86 B)
 // By: RRutherrfordd (Founder) | Flags: /O2 /Ot /Oy /G6 /Gd /GR /EHsc /Zp4
@@ -289665,7 +293704,70 @@ template <> fight::TrackFactoryTemplate<NISScriptFunctionCallTrack>::~TrackFacto
     sub_00599110();
 }
 
-// [TODO] 0x00595DB0 fight::TrackFactoryTemplate<NISScriptFunctionCallTrack>::vfunc_07 (111 B)
+// ============================================================================
+// [VERIFIED] fight::TrackFactoryTemplate<NISScriptFunctionCallTrack>::vfunc_07 (0x00595DB0, 111 B)
+// By: RRutherrfordd (Founder) | Flags: /O2 /Ot /Oy /G6 /Gd /GR /EHsc /Zp4
+// ============================================================================
+// bin: pc
+// va: 0x00595DB0
+// tool: the portal's starter code (no AI), picked by Claude Fable 5.2
+
+// fight::TrackFactoryTemplate<NISScriptFunctionCallTrack>::vfunc_07 (PC 0x00595DB0, 111 bytes)
+// Starter code written from the disassembly. Names and types are guesses; rename and
+// retype them as you work it out. Calls and globals already use their real addresses.
+// Note: it has a C++ exception frame for 1 object(s) with destructors (reports/eh_frames_pc.json).
+
+struct Object
+{
+    void sub_00668370(int);
+};
+
+int __cdecl sub_006E97D0(int);
+
+class Class_006E9810
+{
+public:
+    static void* operator new(unsigned int n) { return (void*)sub_006E97D0(n); }
+    static void operator delete(void* p);
+};
+
+class Class_00599140 : public Class_006E9810
+{
+public:
+    Class_00599140();
+    char m_pad00[0x114];
+};
+
+class NISScriptFunctionCallTrack;
+
+namespace fight { 
+template <class T0> class TrackFactoryTemplate
+{
+public:
+    virtual void vfunc_00();
+    virtual void vfunc_01();
+    virtual void vfunc_02();
+    virtual void vfunc_03();
+    virtual void vfunc_04();
+    virtual void vfunc_05();
+    virtual void vfunc_06();
+    virtual int vfunc_07();
+};
+}
+
+template <> int fight::TrackFactoryTemplate<NISScriptFunctionCallTrack>::vfunc_07()
+{
+    int r_edi, r_esi;
+
+    r_edi = (int)this;
+    r_esi = (int)(new Class_00599140());
+    if (r_edi) {
+        r_edi += 8;
+        ((Object*)(r_esi + 8))->sub_00668370(r_edi);
+    }
+    return r_esi;
+}
+
 // ============================================================================
 // [VERIFIED] sub_00595E20 = fight::TrackFactoryTemplate<NISSequenceBranchTrack>::TrackFactoryTemplate (0x00595E20, 86 B)
 // By: RRutherrfordd (Founder) | Flags: /O2 /Ot /Oy /G6 /Gd /GR /EHsc /Zp4
@@ -290584,7 +294686,70 @@ template <> fight::TrackFactoryTemplate<NISStatePropSpawnTrack>::~TrackFactoryTe
     sub_00597C60();
 }
 
-// [TODO] 0x005963F0 fight::TrackFactoryTemplate<NISStatePropSpawnTrack>::vfunc_07 (111 B)
+// ============================================================================
+// [VERIFIED] fight::TrackFactoryTemplate<NISStatePropSpawnTrack>::vfunc_07 (0x005963F0, 111 B)
+// By: RRutherrfordd (Founder) | Flags: /O2 /Ot /Oy /G6 /Gd /GR /EHsc /Zp4
+// ============================================================================
+// bin: pc
+// va: 0x005963F0
+// tool: the portal's starter code (no AI), picked by Claude Fable 5.2
+
+// fight::TrackFactoryTemplate<NISStatePropSpawnTrack>::vfunc_07 (PC 0x005963F0, 111 bytes)
+// Starter code written from the disassembly. Names and types are guesses; rename and
+// retype them as you work it out. Calls and globals already use their real addresses.
+// Note: it has a C++ exception frame for 1 object(s) with destructors (reports/eh_frames_pc.json).
+
+struct Object
+{
+    void sub_00668370(int);
+};
+
+int __cdecl sub_006E97D0(int);
+
+class Class_006E9810
+{
+public:
+    static void* operator new(unsigned int n) { return (void*)sub_006E97D0(n); }
+    static void operator delete(void* p);
+};
+
+class Class_00597C90 : public Class_006E9810
+{
+public:
+    Class_00597C90();
+    char m_pad00[0xEC];
+};
+
+class NISStatePropSpawnTrack;
+
+namespace fight { 
+template <class T0> class TrackFactoryTemplate
+{
+public:
+    virtual void vfunc_00();
+    virtual void vfunc_01();
+    virtual void vfunc_02();
+    virtual void vfunc_03();
+    virtual void vfunc_04();
+    virtual void vfunc_05();
+    virtual void vfunc_06();
+    virtual int vfunc_07();
+};
+}
+
+template <> int fight::TrackFactoryTemplate<NISStatePropSpawnTrack>::vfunc_07()
+{
+    int r_edi, r_esi;
+
+    r_edi = (int)this;
+    r_esi = (int)(new Class_00597C90());
+    if (r_edi) {
+        r_edi += 8;
+        ((Object*)(r_esi + 8))->sub_00668370(r_edi);
+    }
+    return r_esi;
+}
+
 // ============================================================================
 // [VERIFIED] sub_00596460 = fight::TrackFactoryTemplate<NISSwapModelTrack>::TrackFactoryTemplate (0x00596460, 86 B)
 // By: RRutherrfordd (Founder) | Flags: /O2 /Ot /Oy /G6 /Gd /GR /EHsc /Zp4
@@ -297734,8 +301899,100 @@ void __cdecl sub_0059A1F0(void)
 // [TODO] 0x0059B2D0 sub_0059B2D0 (219 B)
 // [TODO] 0x0059B3B0 sub_0059B3B0 (219 B)
 // [TODO] 0x0059B490 sub_0059B490 (288 B)
-// [TODO] 0x0059B5B0 sub_0059B5B0 (146 B)
-// [TODO] 0x0059B650 sub_0059B650 (146 B)
+// ============================================================================
+// [VERIFIED] sub_0059B5B0 (0x0059B5B0, 146 B)
+// By: RRutherrfordd (Founder) | Flags: /O2 /Ot /Oy /G7 /Gd /GR /EHsc /Zp4
+// ============================================================================
+// bin: pc
+// va: 0x0059B5B0
+// tool: the portal's starter code (no AI), picked by Claude Fable 5.2
+
+// sub_0059B5B0 (PC 0x0059B5B0, 146 bytes)
+// Starter code written from the disassembly. Names and types are guesses; rename and
+// retype them as you work it out. Calls and globals already use their real addresses.
+// Note: it has a C++ exception frame for 1 object(s) with destructors (reports/eh_frames_pc.json).
+
+extern "C" char DAT_0074A63C[];
+extern "C" char DAT_0074C50C[];
+extern "C" char DAT_00827418[];
+extern "C" int DAT_0082741C;
+extern "C" char sub_006E6420[];
+void __cdecl sub_006436B0(int, int, int);
+
+class Class_006438E0
+{
+public:
+    Class_006438E0(int);
+    virtual void vfunc_00();
+    char m_pad04[0x4];
+};
+
+class Derived_006438E0_006E6420 : public Class_006438E0
+{
+public:
+    Derived_006438E0_006E6420(int a1) : Class_006438E0(a1) { m_Field08 = (int)sub_006E6420; }
+    int m_Field08; // +0x08
+};
+
+void __cdecl sub_0059B5B0(void)
+{
+    int local_14, r_esi;
+
+    if (!DAT_0082741C) {
+        r_esi = (int)(new Derived_006438E0_006E6420((int)DAT_0074A63C));
+        local_14 = r_esi;
+        sub_006436B0((int)DAT_00827418, (int)(&local_14), 1);
+    }
+    DAT_0082741C += 1;
+}
+
+// ============================================================================
+// [VERIFIED] sub_0059B650 (0x0059B650, 146 B)
+// By: RRutherrfordd (Founder) | Flags: /O2 /Ot /Oy /G7 /Gd /GR /EHsc /Zp4
+// ============================================================================
+// bin: pc
+// va: 0x0059B650
+// tool: the portal's starter code (no AI), picked by Claude Fable 5.2
+
+// sub_0059B650 (PC 0x0059B650, 146 bytes)
+// Starter code written from the disassembly. Names and types are guesses; rename and
+// retype them as you work it out. Calls and globals already use their real addresses.
+// Note: it has a C++ exception frame for 1 object(s) with destructors (reports/eh_frames_pc.json).
+
+extern "C" char DAT_0073557C[];
+extern "C" char DAT_0074C52C[];
+extern "C" char DAT_00827420[];
+extern "C" int DAT_00827424;
+extern "C" char sub_006E6420[];
+void __cdecl sub_006436B0(int, int, int);
+
+class Class_006438E0
+{
+public:
+    Class_006438E0(int);
+    virtual void vfunc_00();
+    char m_pad04[0x4];
+};
+
+class Derived_006438E0_006E6420 : public Class_006438E0
+{
+public:
+    Derived_006438E0_006E6420(int a1) : Class_006438E0(a1) { m_Field08 = (int)sub_006E6420; }
+    int m_Field08; // +0x08
+};
+
+void __cdecl sub_0059B650(void)
+{
+    int local_14, r_esi;
+
+    if (!DAT_00827424) {
+        r_esi = (int)(new Derived_006438E0_006E6420((int)DAT_0073557C));
+        local_14 = r_esi;
+        sub_006436B0((int)DAT_00827420, (int)(&local_14), 1);
+    }
+    DAT_00827424 += 1;
+}
+
 // ============================================================================
 // [VERIFIED] sub_0059B6F0 = CreateCallbackOnFirstCall (0x0059B6F0, 146 B)
 // By: RRutherrfordd (Founder) | Flags: /O2 /Ot /Oy /G7 /Gd /GR /EHsc /Zp4 | 1 external relocation(s) unchecked
@@ -298082,7 +302339,65 @@ void* FireObject::vfunc_00()
     return DAT_0082749C;
 }
 
-// [TODO] 0x0059BC40 FireObject::vfunc_04 (143 B)
+// ============================================================================
+// [VERIFIED] FireObject::vfunc_04 (0x0059BC40, 143 B)
+// By: RRutherrfordd (Founder) | Flags: /O2 /Ot /Oy /G7 /Gd /GR /EHsc /Zp4
+// ============================================================================
+// bin: pc
+// va: 0x0059BC40
+// tool: the portal's starter code (no AI), picked by Claude Fable 5.2
+
+// FireObject::vfunc_04 (PC 0x0059BC40, 143 bytes)
+// Starter code written from the disassembly. Names and types are guesses; rename and
+// retype them as you work it out. Calls and globals already use their real addresses.
+// Note: it has a C++ exception frame for 1 object(s) with destructors (reports/eh_frames_pc.json).
+
+struct Field74
+{
+    void sub_00435F30(int);
+};
+
+// ScopedHeap, written under the name that carries its destructor's address
+class Class_0043C730
+{
+public:
+    Class_0043C730(int a1) { sub_0043C710(a1); }
+    void sub_0043C710(int);
+    ~Class_0043C730();
+    char m_pad00[0x4];
+};
+
+int __cdecl sub_00443A00(int);
+
+class FireObject
+{
+public:
+    virtual void vfunc_00();
+    virtual void vfunc_01();
+    virtual void vfunc_02();
+    virtual void vfunc_03();
+    virtual void vfunc_04(int a1);
+    void sub_004444D0(int);
+    char m_pad04[0x30];
+    int m_Field34; // +0x34
+    char m_pad38[0x3C];
+    Field74 m_Field74; // +0x74
+    char m_pad75[0x17];
+    int m_Field8C; // +0x8C
+};
+
+void FireObject::vfunc_04(int a1)
+{
+    Class_0043C730 local_10(14);
+    sub_004444D0(a1);
+    if (sub_00443A00(m_Field8C)) {
+        if (!*(unsigned char*)(sub_00443A00(m_Field8C) + 34)) goto L_6C;
+        m_Field74.sub_00435F30((int)(&m_Field34));
+    }
+L_6C:
+    ;
+}
+
 // [TODO] 0x0059BCD0 sub_0059BCD0 (306 B)
 // ============================================================================
 // [VERIFIED] FireObject::vfunc_29 (0x0059BE10, 80 B)
@@ -303248,7 +307563,44 @@ L_34:
 }
 
 // [TODO] 0x005A2980 GenericP3DMeter::vfunc_02 (142 B)
-// [TODO] 0x005A2A10 sub_005A2A10 (87 B)
+// ============================================================================
+// [VERIFIED] sub_005A2A10 (0x005A2A10, 87 B)
+// By: RRutherrfordd (Founder) | Flags: /O2 /Ot /Oy /G7 /Gd /GR /EHsc /Zp4
+// ============================================================================
+// bin: pc
+// va: 0x005A2A10
+// tool: the portal's starter code (no AI), picked by Claude Fable 5.2
+
+// sub_005A2A10 (PC 0x005A2A10, 87 bytes)
+// Starter code written from the disassembly. Names and types are guesses; rename and
+// retype them as you work it out. Calls and globals already use their real addresses.
+// Note: it has a C++ exception frame for 1 object(s) with destructors (reports/eh_frames_pc.json).
+
+class Class_005A2340
+{
+public:
+    virtual ~Class_005A2340() {}
+};
+
+class Class_005A2A10 : public Class_005A2340
+{
+public:
+    ~Class_005A2A10();
+    void sub_005A25B0(int);
+    char m_pad04[0x4];
+    int m_Field08; // +0x08
+    char m_pad0C[0x4];
+    int m_Field10; // +0x10
+};
+
+Class_005A2A10::~Class_005A2A10()
+{
+    if (m_Field10) {
+        sub_005A25B0(m_Field08);
+        m_Field10 = 0;
+    }
+}
+
 // ============================================================================
 // [VERIFIED] GenericBarMeter::vfunc_01 (0x005A2A70, 92 B)
 // By: dnb4ever | Flags: /O2 /Ot /Oy /G7 /Gd /GR /EHsc /Zp4
@@ -334810,7 +339162,70 @@ void* HUDFrontMeter::vfunc_00()
     return DAT_0082929C;
 }
 
-// [TODO] 0x005C6EF0 HUDFrontMeter::vfunc_59 (157 B)
+// ============================================================================
+// [VERIFIED] HUDFrontMeter::vfunc_59 (0x005C6EF0, 157 B)
+// By: RRutherrfordd (Founder) | Flags: /O2 /Ot /Oy /G6 /Gd /GR /EHsc /Zp4
+// ============================================================================
+// bin: pc
+// va: 0x005C6EF0
+// tool: the portal's starter code (no AI), picked by Claude Fable 5.2
+
+// sub_005C6EF0 (PC 0x005C6EF0, 157 bytes)
+// Starter code written from the disassembly. Names and types are guesses; rename and
+// retype them as you work it out. Calls and globals already use their real addresses.
+// Note: it has a C++ exception frame for 1 object(s) with destructors (reports/eh_frames_pc.json).
+
+struct Object
+{
+    virtual void vfunc_00();
+    virtual void vfunc_01();
+    virtual void vfunc_02();
+    virtual void vfunc_03();
+    virtual void vfunc_04();
+    virtual void vfunc_05();
+    virtual void vfunc_06();
+    virtual void vfunc_07();
+    virtual void vfunc_08();
+    virtual void vfunc_09();
+    virtual void vfunc_10(int);
+    virtual void vfunc_11(int, int, int);
+    virtual void vfunc_12(int, int);
+    void sub_00703300(int);
+};
+
+class Class_005A24A0
+{
+public:
+    Class_005A24A0();
+    char m_pad00[0x2C];
+};
+
+class Class_005C6EF0
+{
+public:
+    void sub_005C6EF0();
+    char m_pad00[0x68];
+    int m_Field68; // +0x68
+    int m_Field6C; // +0x6C
+    char m_pad70[0x18];
+    int m_Field88; // +0x88
+    int m_Field8C; // +0x8C
+    int m_Field90; // +0x90
+    int m_Field94; // +0x94
+};
+
+void Class_005C6EF0::sub_005C6EF0()
+{
+    int r_esi;
+
+    r_esi = (int)(new Class_005A24A0());
+    ((Object*)r_esi)->vfunc_12(m_Field6C, 0);
+    ((Object*)r_esi)->sub_00703300(0);
+    ((Object*)r_esi)->vfunc_10(m_Field88);
+    ((Object*)r_esi)->vfunc_11(m_Field8C, m_Field90, m_Field94);
+    m_Field68 = r_esi;
+}
+
 // [TODO] 0x005C6F90 HUDFrontMeter::vfunc_35 (198 B)
 // ============================================================================
 // [VERIFIED] HUDFrontMeter::vfunc_44 (0x005C7060, 53 B)
@@ -371653,7 +376068,75 @@ void Class_005EAF30::sub_005EAF30(int a1)
     m_Field124 = (unsigned char)a1;
 }
 
-// [TODO] 0x005EAF70 sub_005EAF70 (164 B)
+// ============================================================================
+// [VERIFIED] sub_005EAF70 = RainObject::RainObject (0x005EAF70, 164 B)
+// By: RRutherrfordd (Founder) | Flags: /O2 /Ot /Oy /G6 /Gd /GR /EHsc /Zp4
+// ============================================================================
+// bin: pc
+// va: 0x005EAF70
+// tool: the portal's starter code (no AI), picked by Claude Fable 5.2
+
+// sub_005EAF70 (PC 0x005EAF70, 164 bytes)
+// Starter code written from the disassembly. Names and types are guesses; rename and
+// retype them as you work it out. Calls and globals already use their real addresses.
+// Note: it has a C++ exception frame for 2 object(s) with destructors (reports/eh_frames_pc.json).
+
+class Class_004729E0
+{
+public:
+    Class_004729E0();
+    char m_pad00[0x1];
+};
+
+class Class_005F11A0
+{
+public:
+    Class_005F11A0() { sub_005F1170(); }
+    void sub_005F1170();
+    ~Class_005F11A0();
+    char m_pad00[0x1];
+};
+
+extern "C" char DAT_0075A5AC[];
+void __cdecl sub_004A4500(int);
+
+class __declspec(novtable) Class_00443450
+{
+public:
+    Class_00443450(int a1, int a2) { sub_00443500(a1, a2); }
+    void sub_00443500(int, int);
+    ~Class_00443450();
+    virtual void vfunc_00();
+};
+
+class Class_005EAF70 : public Class_00443450
+{
+public:
+    Class_005EAF70(int a1, int a2);
+    void sub_00443580(int);
+    char m_pad04[0xAC];
+    int m_FieldB0; // +0xB0
+    int m_FieldB4; // +0xB4
+    bool m_FieldB8; // +0xB8
+    char m_padB9[0x3];
+    Class_004729E0 m_FieldBC; // +0xBC
+    char m_padBD[0x57];
+    Class_005F11A0 m_Field114; // +0x114
+};
+
+Class_005EAF70::Class_005EAF70(int a1, int a2)
+    : Class_00443450(a1, a2), m_FieldB4(0), m_FieldB8(false)
+{
+    int local_18[3];
+
+    m_FieldB0 = 0;
+    local_18[0] = 0;
+    local_18[1] = 0;
+    local_18[2] = 0;
+    sub_00443580((int)(&local_18[0]));
+    sub_004A4500((int)DAT_0075A5AC);
+}
+
 // ============================================================================
 // [VERIFIED] RainObject::vfunc_01 (0x005EB020, 30 B)
 // By: RRutherrfordd (Founder) | Flags: /O2 /Ot /Oy /G6 /Gd /GR /EHsc /Zp4
@@ -403445,7 +407928,57 @@ StatePropAttachmentObject* StatePropAttachmentObject::vfunc_01(int a1)
     return this;
 }
 
-// [TODO] 0x00609E40 StatePropAttachmentObject::vfunc_01 (141 B)
+// ============================================================================
+// [VERIFIED] StatePropAttachmentObject::vfunc_01 (0x00609E40, 141 B)
+// By: RRutherrfordd (Founder) | Flags: /O2 /Ot /Oy /G6 /Gd /GR /EHsc /Zp4
+// ============================================================================
+// bin: pc
+// va: 0x00609E40
+// tool: the portal's starter code (no AI), picked by Claude Fable 5.2
+
+// sub_00609E40 (PC 0x00609E40, 141 bytes)
+// Starter code written from the disassembly. Names and types are guesses; rename and
+// retype them as you work it out. Calls and globals already use their real addresses.
+// Note: it has a C++ exception frame for 1 object(s) with destructors (reports/eh_frames_pc.json).
+
+struct Object
+{
+    void sub_004ACA40(int);
+    void sub_004D1680(int);
+    void sub_00703300(int);
+};
+
+int __cdecl sub_00443A00(int);
+
+class Class_004B4140
+{
+public:
+    Class_004B4140(int);
+    char m_pad00[0x10];
+};
+
+class Class_00609E40
+{
+public:
+    void sub_00609E40(int a1, int a2);
+    char m_pad00[0x4];
+    int m_Field04; // +0x04
+    int m_Field08; // +0x08
+};
+
+void Class_00609E40::sub_00609E40(int a1, int a2)
+{
+    int r_esi;
+
+    r_esi = a1;
+    if (a1) {
+        r_esi = (int)(new Class_004B4140(a1));
+        ((Object*)r_esi)->sub_00703300((int)(&m_Field08));
+        ((Object*)r_esi)->sub_004D1680(sub_00443A00(m_Field04));
+        ((Object*)a2)->sub_004ACA40(r_esi);
+    }
+}
+
 // ============================================================================
 // [VERIFIED] sub_00609ED0 (0x00609ED0, 112 B)
 // By: dnb4ever | Flags: /O2 /Ot /Oy /G6 /Gd /GR /EHsc /Zp4
@@ -405195,7 +409728,76 @@ void StatePropWaterCollisionTemplate::vfunc_04(int a1)
     }
 }
 
-// [TODO] 0x0060CE60 StatePropWaterCollisionTemplate::vfunc_29 (112 B)
+// ============================================================================
+// [VERIFIED] StatePropWaterCollisionTemplate::vfunc_29 (0x0060CE60, 112 B)
+// By: RRutherrfordd (Founder) | Flags: /O2 /Ot /Oy /G6 /Gd /GR /EHsc /Zp4
+// ============================================================================
+// bin: pc
+// va: 0x0060CE60
+// tool: the portal's starter code (no AI), picked by Claude Fable 5.2
+
+// StatePropWaterCollisionTemplate::vfunc_29 (PC 0x0060CE60, 112 bytes)
+// Starter code written from the disassembly. Names and types are guesses; rename and
+// retype them as you work it out. Calls and globals already use their real addresses.
+// Note: it has a C++ exception frame for 1 object(s) with destructors (reports/eh_frames_pc.json).
+
+struct Object
+{
+    void sub_004ACA40(int);
+};
+
+class Class_0060CD40
+{
+public:
+    Class_0060CD40(int, int);
+    char m_pad00[0x14];
+};
+
+class StatePropWaterCollisionTemplate
+{
+public:
+    virtual void vfunc_00();
+    virtual void vfunc_01();
+    virtual void vfunc_02();
+    virtual void vfunc_03();
+    virtual void vfunc_04();
+    virtual void vfunc_05();
+    virtual void vfunc_06();
+    virtual void vfunc_07();
+    virtual void vfunc_08();
+    virtual void vfunc_09();
+    virtual void vfunc_10();
+    virtual void vfunc_11();
+    virtual void vfunc_12();
+    virtual void vfunc_13();
+    virtual void vfunc_14();
+    virtual void vfunc_15();
+    virtual void vfunc_16();
+    virtual void vfunc_17();
+    virtual void vfunc_18();
+    virtual void vfunc_19();
+    virtual void vfunc_20();
+    virtual void vfunc_21();
+    virtual void vfunc_22();
+    virtual void vfunc_23();
+    virtual void vfunc_24();
+    virtual void vfunc_25();
+    virtual void vfunc_26();
+    virtual void vfunc_27();
+    virtual void vfunc_28();
+    virtual void vfunc_29(int a1, int a2);
+};
+
+void StatePropWaterCollisionTemplate::vfunc_29(int a1, int a2)
+{
+    int r_eax;
+
+    if (a1) {
+        r_eax = (int)(new Class_0060CD40(a1, (int)this + 36));
+        ((Object*)a2)->sub_004ACA40(r_eax);
+    }
+}
+
 // ============================================================================
 // [VERIFIED] StatePropDragTemplate::vfunc_01 (0x0060CED0, 30 B)
 // By: RRutherrfordd (Founder) | Flags: /O2 /Ot /Oy /G6 /Gd /GR /EHsc /Zp4
@@ -408743,7 +413345,48 @@ void* Targeting::vfunc_00()
     return DAT_0082CD18;
 }
 
-// [TODO] 0x00610B80 Targeting::vfunc_04 (91 B)
+// ============================================================================
+// [VERIFIED] Targeting::vfunc_04 (0x00610B80, 91 B)
+// By: RRutherrfordd (Founder) | Flags: /O2 /Ot /Oy /G6 /Gd /GR /EHsc /Zp4
+// ============================================================================
+// Same machine code as DanceState::vfunc_04 (PC 0x0056DE40), which was matched first;
+// its addresses and names were swapped for this function's.
+// bin: pc
+// va: 0x00610B80
+// tool: the portal's starter code (no AI), picked by Claude Fable 5.2
+
+// Targeting::vfunc_04 (PC 0x00610B80, 91 bytes)
+// Starter code written from the disassembly. Names and types are guesses; rename and
+// retype them as you work it out. Calls and globals already use their real addresses.
+// Note: it has a C++ exception frame for 1 object(s) with destructors (reports/eh_frames_pc.json).
+
+// ScopedHeap, written under the name that carries its destructor's address
+class Class_0043C730
+{
+public:
+    Class_0043C730(int a1) { sub_0043C710(a1); }
+    void sub_0043C710(int);
+    ~Class_0043C730();
+    char m_pad00[0x4];
+};
+
+class Targeting
+{
+public:
+    virtual void vfunc_00();
+    virtual void vfunc_01();
+    virtual void vfunc_02();
+    virtual void vfunc_03();
+    virtual void vfunc_04(int a1);
+    void sub_004444D0(int);
+};
+
+void Targeting::vfunc_04(int a1)
+{
+    Class_0043C730 local_10(10);
+    sub_004444D0(a1);
+}
+
 // ============================================================================
 // [VERIFIED] Targeting::vfunc_09 (0x00610BE0, 46 B)
 // By: RRutherrfordd (Founder) | Flags: /O2 /Ot /Oy /G7 /Gd /GR /EHsc /Zp4
@@ -409793,7 +414436,48 @@ void* TargetingHUDUpdater::vfunc_00()
     return DAT_0082CD44;
 }
 
-// [TODO] 0x00612D20 TargetingHUDUpdater::vfunc_04 (91 B)
+// ============================================================================
+// [VERIFIED] TargetingHUDUpdater::vfunc_04 (0x00612D20, 91 B)
+// By: RRutherrfordd (Founder) | Flags: /O2 /Ot /Oy /G6 /Gd /GR /EHsc /Zp4
+// ============================================================================
+// Same machine code as DanceState::vfunc_04 (PC 0x0056DE40), which was matched first;
+// its addresses and names were swapped for this function's.
+// bin: pc
+// va: 0x00612D20
+// tool: the portal's starter code (no AI), picked by Claude Fable 5.2
+
+// TargetingHUDUpdater::vfunc_04 (PC 0x00612D20, 91 bytes)
+// Starter code written from the disassembly. Names and types are guesses; rename and
+// retype them as you work it out. Calls and globals already use their real addresses.
+// Note: it has a C++ exception frame for 1 object(s) with destructors (reports/eh_frames_pc.json).
+
+// ScopedHeap, written under the name that carries its destructor's address
+class Class_0043C730
+{
+public:
+    Class_0043C730(int a1) { sub_0043C710(a1); }
+    void sub_0043C710(int);
+    ~Class_0043C730();
+    char m_pad00[0x4];
+};
+
+class TargetingHUDUpdater
+{
+public:
+    virtual void vfunc_00();
+    virtual void vfunc_01();
+    virtual void vfunc_02();
+    virtual void vfunc_03();
+    virtual void vfunc_04(int a1);
+    void sub_004444D0(int);
+};
+
+void TargetingHUDUpdater::vfunc_04(int a1)
+{
+    Class_0043C730 local_10(10);
+    sub_004444D0(a1);
+}
+
 // ============================================================================
 // [VERIFIED] sub_00612D80 (0x00612D80, 5 B)
 // By: NoahBPeterson | Flags: /O2 /Ot /Oy /G6 /Gd /GR /EHsc /Zp4
@@ -416977,7 +421661,51 @@ L_B9:
 }
 
 // [TODO] 0x0061ADE0 WeaponTemplate::vfunc_29 (506 B)
-// [TODO] 0x0061AFE0 sub_0061AFE0 (214 B)
+// ============================================================================
+// [VERIFIED] sub_0061AFE0 (0x0061AFE0, 214 B)
+// By: RRutherrfordd (Founder) | Flags: /O2 /Ot /Oy /G7 /Gd /GR /EHsc /Zp4
+// ============================================================================
+// bin: pc
+// va: 0x0061AFE0
+// tool: the portal's starter code (no AI), picked by Claude Fable 5.2
+
+// sub_0061AFE0 (PC 0x0061AFE0, 214 bytes)
+// Starter code written from the disassembly. Names and types are guesses; rename and
+// retype them as you work it out. Calls and globals already use their real addresses.
+// Note: it has a C++ exception frame for 2 object(s) with destructors (reports/eh_frames_pc.json).
+
+extern "C" char DAT_0075FAB4[];
+extern "C" char DAT_0075FAC4[];
+int __cdecl sub_004447B0(int);
+int __cdecl sub_004C05C0(int);
+int __cdecl sub_006DC230(int, int);
+
+class Class_0061AFE0
+{
+public:
+    int sub_0061AFE0();
+    int sub_00444130(int, int);
+};
+
+int Class_0061AFE0::sub_0061AFE0()
+{
+    int r_eax;
+
+    static int s_0082D320 = sub_006DC230((int)DAT_0075FAC4, 0);
+    r_eax = 2;
+    static int s_0082D31C = sub_006DC230((int)DAT_0075FAB4, 0);
+    r_eax = s_0082D320;
+    r_eax = sub_004C05C0(sub_00444130(r_eax, 0));
+    if (!((unsigned char)r_eax)) {
+        r_eax = sub_00444130(s_0082D31C, 0);
+        r_eax = sub_004447B0(sub_006DC230(r_eax, 0));
+        if (r_eax) goto L_C6;
+    }
+    r_eax = (int)this;
+L_C6:
+    return r_eax;
+}
+
 // ============================================================================
 // [VERIFIED] sub_0061B0C0 = OceanTemplate::OceanTemplate (0x0061B0C0, 58 B)
 // By: NoahBPeterson | Flags: /O2 /Ot /Oy /G6 /Gd /GR /EHsc /Zp4
@@ -418234,7 +422962,43 @@ BoatAITuneablesTemplate* BoatAITuneablesTemplate::vfunc_01(int a1)
     return this;
 }
 
-// [TODO] 0x0061BD90 sub_0061BD90 (97 B)
+// ============================================================================
+// [VERIFIED] sub_0061BD90 (0x0061BD90, 97 B)
+// By: RRutherrfordd (Founder) | Flags: /O2 /Ot /Oy /G7 /Gd /GR /EHsc /Zp4
+// ============================================================================
+// bin: pc
+// va: 0x0061BD90
+// tool: the portal's starter code (no AI), picked by Claude Fable 5.2
+
+// sub_0061BD90 (PC 0x0061BD90, 97 bytes)
+// Starter code written from the disassembly. Names and types are guesses; rename and
+// retype them as you work it out. Calls and globals already use their real addresses.
+// Note: it has a C++ exception frame for 1 object(s) with destructors (reports/eh_frames_pc.json).
+
+struct Object
+{
+    void sub_0061BCF0(int, int);
+};
+
+extern "C" char DAT_0073894C[];
+extern "C" char sub_0072E260[];
+void __cdecl sub_0070276E(int);
+
+class Class_0061BD60
+{
+public:
+    Class_0061BD60(int a1, int a2) { sub_0061BCF0(a1, a2); }
+    void sub_0061BCF0(int, int);
+    ~Class_0061BD60();
+    char m_pad00[0x4];
+};
+
+Object* __cdecl sub_0061BD90(void)
+{
+    static Class_0061BD60 s_0082D380((int)DAT_0073894C,  -1);
+    return (Object*)&s_0082D380;
+}
+
 // ============================================================================
 // [VERIFIED] sub_0061BE00 = BoatArtTemplate::~BoatArtTemplate (0x0061BE00, 11 B)
 // By: RRutherrfordd (Founder) | Flags: /O2 /Ot /Oy /G6 /Gd /GR /EHsc /Zp4
@@ -435799,7 +440563,81 @@ void* VehiclePropellerTemplate::vfunc_00()
     return DAT_0082D954;
 }
 
-// [TODO] 0x0062AFF0 VehiclePropellerTemplate::vfunc_31 (121 B)
+// ============================================================================
+// [VERIFIED] VehiclePropellerTemplate::vfunc_31 (0x0062AFF0, 121 B)
+// By: RRutherrfordd (Founder) | Flags: /O2 /Ot /Oy /G6 /Gd /GR /EHsc /Zp4
+// ============================================================================
+// bin: pc
+// va: 0x0062AFF0
+// tool: the portal's starter code (no AI), picked by Claude Fable 5.2
+
+// VehiclePropellerTemplate::vfunc_31 (PC 0x0062AFF0, 121 bytes)
+// Starter code written from the disassembly. Names and types are guesses; rename and
+// retype them as you work it out. Calls and globals already use their real addresses.
+// Note: it has a C++ exception frame for 1 object(s) with destructors (reports/eh_frames_pc.json).
+
+struct Object
+{
+    void sub_00636590(int);
+};
+
+class Class_004DC120
+{
+public:
+    Class_004DC120(int, int, int);
+    char m_pad00[0x2C];
+};
+
+class VehiclePropellerTemplate
+{
+public:
+    virtual void vfunc_00();
+    virtual void vfunc_01();
+    virtual void vfunc_02();
+    virtual void vfunc_03();
+    virtual void vfunc_04();
+    virtual void vfunc_05();
+    virtual void vfunc_06();
+    virtual void vfunc_07();
+    virtual void vfunc_08();
+    virtual void vfunc_09();
+    virtual void vfunc_10();
+    virtual void vfunc_11();
+    virtual void vfunc_12();
+    virtual void vfunc_13();
+    virtual void vfunc_14();
+    virtual void vfunc_15();
+    virtual void vfunc_16();
+    virtual void vfunc_17();
+    virtual void vfunc_18();
+    virtual void vfunc_19();
+    virtual void vfunc_20();
+    virtual void vfunc_21();
+    virtual void vfunc_22();
+    virtual void vfunc_23();
+    virtual void vfunc_24();
+    virtual void vfunc_25();
+    virtual void vfunc_26();
+    virtual void vfunc_27();
+    virtual void vfunc_28();
+    virtual void vfunc_29();
+    virtual void vfunc_30();
+    virtual void vfunc_31(int a1);
+};
+
+void VehiclePropellerTemplate::vfunc_31(int a1)
+{
+    int r_eax;
+
+    if (a1) {
+        if (!(a1 + 72)) goto L_65;
+        r_eax = (int)(new Class_004DC120(0, (int)this + 36, a1 + 72));
+        ((Object*)a1)->sub_00636590(r_eax);
+    }
+L_65:
+    ;
+}
+
 // ============================================================================
 // [VERIFIED] sub_0062B070 = AirplaneControlFeedbackTemplate::AirplaneControlFeedbackTemplate (0x0062B070, 88 B)
 // By: RRutherrfordd (Founder) | Flags: /O2 /Ot /Oy /G6 /Gd /GR /EHsc /Zp4
@@ -436428,7 +441266,81 @@ void* VehicleSirenTemplate::vfunc_00()
     return DAT_0082DA5C;
 }
 
-// [TODO] 0x0062B3A0 VehicleSirenTemplate::vfunc_31 (119 B)
+// ============================================================================
+// [VERIFIED] VehicleSirenTemplate::vfunc_31 (0x0062B3A0, 119 B)
+// By: RRutherrfordd (Founder) | Flags: /O2 /Ot /Oy /G6 /Gd /GR /EHsc /Zp4
+// ============================================================================
+// bin: pc
+// va: 0x0062B3A0
+// tool: the portal's starter code (no AI), picked by Claude Fable 5.2
+
+// VehicleSirenTemplate::vfunc_31 (PC 0x0062B3A0, 119 bytes)
+// Starter code written from the disassembly. Names and types are guesses; rename and
+// retype them as you work it out. Calls and globals already use their real addresses.
+// Note: it has a C++ exception frame for 1 object(s) with destructors (reports/eh_frames_pc.json).
+
+struct Object
+{
+    void sub_00636590(int);
+};
+
+class Class_004DC3A0
+{
+public:
+    Class_004DC3A0(int, int);
+    char m_pad00[0x34];
+};
+
+class VehicleSirenTemplate
+{
+public:
+    virtual void vfunc_00();
+    virtual void vfunc_01();
+    virtual void vfunc_02();
+    virtual void vfunc_03();
+    virtual void vfunc_04();
+    virtual void vfunc_05();
+    virtual void vfunc_06();
+    virtual void vfunc_07();
+    virtual void vfunc_08();
+    virtual void vfunc_09();
+    virtual void vfunc_10();
+    virtual void vfunc_11();
+    virtual void vfunc_12();
+    virtual void vfunc_13();
+    virtual void vfunc_14();
+    virtual void vfunc_15();
+    virtual void vfunc_16();
+    virtual void vfunc_17();
+    virtual void vfunc_18();
+    virtual void vfunc_19();
+    virtual void vfunc_20();
+    virtual void vfunc_21();
+    virtual void vfunc_22();
+    virtual void vfunc_23();
+    virtual void vfunc_24();
+    virtual void vfunc_25();
+    virtual void vfunc_26();
+    virtual void vfunc_27();
+    virtual void vfunc_28();
+    virtual void vfunc_29();
+    virtual void vfunc_30();
+    virtual void vfunc_31(int a1);
+};
+
+void VehicleSirenTemplate::vfunc_31(int a1)
+{
+    int r_eax;
+
+    if (a1) {
+        if (!(a1 + 72)) goto L_63;
+        r_eax = (int)(new Class_004DC3A0(a1 + 72, (int)this + 36));
+        ((Object*)a1)->sub_00636590(r_eax);
+    }
+L_63:
+    ;
+}
+
 // ============================================================================
 // [VERIFIED] sub_0062B420 = VehicleMountedWeaponTemplate::VehicleMountedWeaponTemplate (0x0062B420, 99 B)
 // By: RRutherrfordd (Founder) | Flags: /O2 /Ot /Oy /G6 /Gd /GR /EHsc /Zp4
@@ -442728,7 +447640,87 @@ void VehicleCameraProperties::vfunc_04(int a1)
     }
 }
 
-// [TODO] 0x0062F5A0 sub_0062F5A0 (166 B)
+// ============================================================================
+// [VERIFIED] sub_0062F5A0 = WheeledVehicleArtTemplate::WheeledVehicleArtTemplate (0x0062F5A0, 166 B)
+// By: RRutherrfordd (Founder) | Flags: /O2 /Ot /Oy /G6 /Gd /GR /EHsc /Zp4
+// ============================================================================
+// bin: pc
+// va: 0x0062F5A0
+// tool: the portal's starter code (no AI), picked by Claude Fable 5.2
+
+// sub_0062F5A0 (PC 0x0062F5A0, 166 bytes)
+// Starter code written from the disassembly. Names and types are guesses; rename and
+// retype them as you work it out. Calls and globals already use their real addresses.
+// Note: it has a C++ exception frame for 3 object(s) with destructors (reports/eh_frames_pc.json).
+
+class Class_004AC020
+{
+public:
+    Class_004AC020();
+    char m_pad00[0x1];
+};
+
+class Class_004AC3E0
+{
+public:
+    Class_004AC3E0() { sub_004AC020(); }
+    void sub_004AC020();
+    ~Class_004AC3E0();
+    char m_pad00[0x1];
+};
+
+class Class_004E4320
+{
+public:
+    Class_004E4320();
+    char m_pad00[0x1];
+};
+
+class Class_004E4D30
+{
+public:
+    Class_004E4D30() { sub_004E4140(); }
+    void sub_004E4140();
+    ~Class_004E4D30();
+    char m_pad00[0x1];
+};
+
+class __declspec(novtable) Class_00629F10
+{
+public:
+    Class_00629F10(int a1, int a2) { sub_0062A150(a1, a2); }
+    void sub_0062A150(int, int);
+    ~Class_00629F10();
+    virtual void vfunc_00();
+};
+
+class Class_0062F5A0 : public Class_00629F10
+{
+public:
+    Class_0062F5A0(int a1, int a2);
+    char m_pad04[0x128];
+    Class_004E4320 m_Field12C; // +0x12C
+    char m_pad12D[0x3];
+    int m_Field130; // +0x130
+    int m_Field134; // +0x134
+    char m_pad138[0x10];
+    Class_004E4D30 m_Field148; // +0x148
+    char m_pad149[0x27];
+    Class_004AC3E0 m_Field170; // +0x170
+    char m_pad171[0x23];
+    Class_004AC020 m_Field194; // +0x194
+};
+
+Class_0062F5A0::Class_0062F5A0(int a1, int a2)
+    : Class_00629F10(a1, a2)
+{
+    int local_C;
+
+    *(int*)((char*)this + 0x12C) = (int)(&m_Field148);
+    m_Field134 = (int)(&m_Field194);
+    m_Field130 = (int)(&m_Field170);
+}
+
 // ============================================================================
 // [VERIFIED] WheeledVehicleArtTemplate::vfunc_00 (0x0062F650, 6 B)
 // By: RRutherrfordd (Founder) | Flags: /O2 /Ot /Oy /G6 /Gd /GR /EHsc /Zp4
@@ -447639,8 +452631,121 @@ void ActiveAirplaneObject::vfunc_03()
     m_Field6FC = false;
 }
 
-// [TODO] 0x006322B0 ActiveAirplaneObject::vfunc_18 (109 B)
-// [TODO] 0x00632320 ActiveAirplaneObject::vfunc_09 (113 B)
+// ============================================================================
+// [VERIFIED] ActiveAirplaneObject::vfunc_18 (0x006322B0, 109 B)
+// By: RRutherrfordd (Founder) | Flags: /O2 /Ot /Oy /G6 /Gd /GR /EHsc /Zp4
+// ============================================================================
+// bin: pc
+// va: 0x006322B0
+// tool: the portal's starter code (no AI), picked by Claude Fable 5.2
+
+// ActiveAirplaneObject::vfunc_18 (PC 0x006322B0, 109 bytes)
+// Starter code written from the disassembly. Names and types are guesses; rename and
+// retype them as you work it out. Calls and globals already use their real addresses.
+// Note: it has a C++ exception frame for 1 object(s) with destructors (reports/eh_frames_pc.json).
+
+class Class_004C1E40
+{
+public:
+    Class_004C1E40(int, int);
+    char m_pad00[0x60];
+};
+
+class ActiveAirplaneObject
+{
+public:
+    virtual void vfunc_00();
+    virtual void vfunc_01();
+    virtual void vfunc_02();
+    virtual void vfunc_03();
+    virtual void vfunc_04();
+    virtual void vfunc_05();
+    virtual void vfunc_06();
+    virtual void vfunc_07();
+    virtual void vfunc_08();
+    virtual void vfunc_09();
+    virtual void vfunc_10();
+    virtual void vfunc_11();
+    virtual void vfunc_12();
+    virtual void vfunc_13();
+    virtual void vfunc_14();
+    virtual void vfunc_15();
+    virtual void vfunc_16();
+    virtual void vfunc_17();
+    virtual void vfunc_18();
+    char m_pad04[0xC];
+    int m_Field10; // +0x10
+    char m_pad14[0x34];
+    int m_Field48; // +0x48
+    char m_pad4C[0x614];
+    int m_Field660; // +0x660
+};
+
+void ActiveAirplaneObject::vfunc_18()
+{
+    m_Field10 = (int)(new Class_004C1E40((int)(&m_Field48), (int)(&m_Field660)));
+}
+
+// ============================================================================
+// [VERIFIED] ActiveAirplaneObject::vfunc_09 (0x00632320, 113 B)
+// By: RRutherrfordd (Founder) | Flags: /O2 /Ot /Oy /G6 /Gd /GR /EHsc /Zp4
+// ============================================================================
+// bin: pc
+// va: 0x00632320
+// tool: the portal's starter code (no AI), picked by Claude Fable 5.2
+
+// ActiveAirplaneObject::vfunc_09 (PC 0x00632320, 113 bytes)
+// Starter code written from the disassembly. Names and types are guesses; rename and
+// retype them as you work it out. Calls and globals already use their real addresses.
+// Note: it has a C++ exception frame for 1 object(s) with destructors (reports/eh_frames_pc.json).
+
+struct Field6E0
+{
+    void sub_004CB1E0(int, int);
+};
+
+// ScopedHeap, written under the name that carries its destructor's address
+class Class_0043C730
+{
+public:
+    Class_0043C730(int a1) { sub_0043C710(a1); }
+    void sub_0043C710(int);
+    ~Class_0043C730();
+    char m_pad00[0x4];
+};
+
+class ActiveAirplaneObject
+{
+public:
+    virtual void vfunc_00();
+    virtual void vfunc_01();
+    virtual void vfunc_02();
+    virtual void vfunc_03();
+    virtual void vfunc_04();
+    virtual void vfunc_05();
+    virtual void vfunc_06();
+    virtual void vfunc_07();
+    virtual void vfunc_08();
+    virtual void vfunc_09();
+    void sub_00639CE0();
+    char m_pad04[0x3C];
+    int m_Field40; // +0x40
+    char m_pad44[0x4];
+    int m_Field48; // +0x48
+    char m_pad4C[0x614];
+    int m_Field660; // +0x660
+    char m_pad664[0x7C];
+    Field6E0 m_Field6E0; // +0x6E0
+};
+
+void ActiveAirplaneObject::vfunc_09()
+{
+    Class_0043C730 local_10(13);
+    sub_00639CE0();
+    m_Field6E0.sub_004CB1E0((int)(&m_Field660), (int)(&m_Field48));
+    m_Field40 = (int)(&m_Field6E0);
+}
+
 // ============================================================================
 // [VERIFIED] sub_006323A0 = AirplaneObject::AirplaneObject (0x006323A0, 42 B)
 // By: RRutherrfordd (Founder) | Flags: /O2 /Ot /Oy /G6 /Gd /GR /EHsc /Zp4
@@ -448175,7 +453280,61 @@ void ActiveWheeledVehicleObject::vfunc_02(int a1)
     sub_00636AE0(sub_004D1690());
 }
 
-// [TODO] 0x006328A0 ActiveWheeledVehicleObject::vfunc_18 (109 B)
+// ============================================================================
+// [VERIFIED] ActiveWheeledVehicleObject::vfunc_18 (0x006328A0, 109 B)
+// By: RRutherrfordd (Founder) | Flags: /O2 /Ot /Oy /G6 /Gd /GR /EHsc /Zp4
+// ============================================================================
+// bin: pc
+// va: 0x006328A0
+// tool: the portal's starter code (no AI), picked by Claude Fable 5.2
+
+// ActiveWheeledVehicleObject::vfunc_18 (PC 0x006328A0, 109 bytes)
+// Starter code written from the disassembly. Names and types are guesses; rename and
+// retype them as you work it out. Calls and globals already use their real addresses.
+// Note: it has a C++ exception frame for 1 object(s) with destructors (reports/eh_frames_pc.json).
+
+class Class_004C3470
+{
+public:
+    Class_004C3470(int, int);
+    char m_pad00[0x1C];
+};
+
+class ActiveWheeledVehicleObject
+{
+public:
+    virtual void vfunc_00();
+    virtual void vfunc_01();
+    virtual void vfunc_02();
+    virtual void vfunc_03();
+    virtual void vfunc_04();
+    virtual void vfunc_05();
+    virtual void vfunc_06();
+    virtual void vfunc_07();
+    virtual void vfunc_08();
+    virtual void vfunc_09();
+    virtual void vfunc_10();
+    virtual void vfunc_11();
+    virtual void vfunc_12();
+    virtual void vfunc_13();
+    virtual void vfunc_14();
+    virtual void vfunc_15();
+    virtual void vfunc_16();
+    virtual void vfunc_17();
+    virtual void vfunc_18();
+    char m_pad04[0xC];
+    int m_Field10; // +0x10
+    char m_pad14[0x34];
+    int m_Field48; // +0x48
+    char m_pad4C[0x630];
+    int m_Field67C; // +0x67C
+};
+
+void ActiveWheeledVehicleObject::vfunc_18()
+{
+    m_Field10 = (int)(new Class_004C3470((int)(&m_Field48), (int)(&m_Field67C)));
+}
+
 // ============================================================================
 // [VERIFIED] ActiveWheeledVehicleObject::vfunc_19 (0x00632910, 31 B)
 // By: RRutherrfordd (Founder) | Flags: /O2 /Ot /Oy /G6 /Gd /GR /EHsc /Zp4
@@ -448948,8 +454107,127 @@ void ActiveBoatObject::vfunc_03()
     sub_00638D50();
 }
 
-// [TODO] 0x00633B10 ActiveBoatObject::vfunc_18 (109 B)
-// [TODO] 0x00633B80 ActiveBoatObject::vfunc_09 (122 B)
+// ============================================================================
+// [VERIFIED] ActiveBoatObject::vfunc_18 (0x00633B10, 109 B)
+// By: RRutherrfordd (Founder) | Flags: /O2 /Ot /Oy /G6 /Gd /GR /EHsc /Zp4
+// ============================================================================
+// bin: pc
+// va: 0x00633B10
+// tool: the portal's starter code (no AI), picked by Claude Fable 5.2
+
+// ActiveBoatObject::vfunc_18 (PC 0x00633B10, 109 bytes)
+// Starter code written from the disassembly. Names and types are guesses; rename and
+// retype them as you work it out. Calls and globals already use their real addresses.
+// Note: it has a C++ exception frame for 1 object(s) with destructors (reports/eh_frames_pc.json).
+
+class Class_004C7090
+{
+public:
+    Class_004C7090(int, int);
+    char m_pad00[0x14];
+};
+
+class ActiveBoatObject
+{
+public:
+    virtual void vfunc_00();
+    virtual void vfunc_01();
+    virtual void vfunc_02();
+    virtual void vfunc_03();
+    virtual void vfunc_04();
+    virtual void vfunc_05();
+    virtual void vfunc_06();
+    virtual void vfunc_07();
+    virtual void vfunc_08();
+    virtual void vfunc_09();
+    virtual void vfunc_10();
+    virtual void vfunc_11();
+    virtual void vfunc_12();
+    virtual void vfunc_13();
+    virtual void vfunc_14();
+    virtual void vfunc_15();
+    virtual void vfunc_16();
+    virtual void vfunc_17();
+    virtual void vfunc_18();
+    char m_pad04[0xC];
+    int m_Field10; // +0x10
+    char m_pad14[0x34];
+    int m_Field48; // +0x48
+    char m_pad4C[0x614];
+    int m_Field660; // +0x660
+};
+
+void ActiveBoatObject::vfunc_18()
+{
+    m_Field10 = (int)(new Class_004C7090((int)(&m_Field48), (int)(&m_Field660)));
+}
+
+// ============================================================================
+// [VERIFIED] ActiveBoatObject::vfunc_09 (0x00633B80, 122 B)
+// By: RRutherrfordd (Founder) | Flags: /O2 /Ot /Oy /G6 /Gd /GR /EHsc /Zp4
+// ============================================================================
+// bin: pc
+// va: 0x00633B80
+// tool: the portal's starter code (no AI), picked by Claude Fable 5.2
+
+// ActiveBoatObject::vfunc_09 (PC 0x00633B80, 122 bytes)
+// Starter code written from the disassembly. Names and types are guesses; rename and
+// retype them as you work it out. Calls and globals already use their real addresses.
+// Note: it has a C++ exception frame for 1 object(s) with destructors (reports/eh_frames_pc.json).
+
+struct Field660
+{
+    void sub_004C6C80();
+};
+
+struct Field788
+{
+    void sub_004CB170(int, int);
+};
+
+// ScopedHeap, written under the name that carries its destructor's address
+class Class_0043C730
+{
+public:
+    Class_0043C730(int a1) { sub_0043C710(a1); }
+    void sub_0043C710(int);
+    ~Class_0043C730();
+    char m_pad00[0x4];
+};
+
+class ActiveBoatObject
+{
+public:
+    virtual void vfunc_00();
+    virtual void vfunc_01();
+    virtual void vfunc_02();
+    virtual void vfunc_03();
+    virtual void vfunc_04();
+    virtual void vfunc_05();
+    virtual void vfunc_06();
+    virtual void vfunc_07();
+    virtual void vfunc_08();
+    virtual void vfunc_09();
+    void sub_00639CE0();
+    char m_pad04[0x3C];
+    int m_Field40; // +0x40
+    char m_pad44[0x4];
+    int m_Field48; // +0x48
+    char m_pad4C[0x614];
+    Field660 m_Field660; // +0x660
+    char m_pad661[0x127];
+    Field788 m_Field788; // +0x788
+};
+
+void ActiveBoatObject::vfunc_09()
+{
+    Class_0043C730 local_10(13);
+    sub_00639CE0();
+    m_Field788.sub_004CB170((int)(&m_Field660), (int)(&m_Field48));
+    m_Field40 = (int)(&m_Field788);
+    m_Field660.sub_004C6C80();
+}
+
 // ============================================================================
 // [VERIFIED] ActiveBoatObject::vfunc_19 (0x00633C00, 31 B)
 // By: RRutherrfordd (Founder) | Flags: /O2 /Ot /Oy /G6 /Gd /GR /EHsc /Zp4
@@ -449622,8 +454900,129 @@ void ActiveHelicopterObject::vfunc_01(int a1)
     m_Field660.sub_004CA660(a1);
 }
 
-// [TODO] 0x00634720 ActiveHelicopterObject::vfunc_18 (109 B)
-// [TODO] 0x00634790 ActiveHelicopterObject::vfunc_09 (122 B)
+// ============================================================================
+// [VERIFIED] ActiveHelicopterObject::vfunc_18 (0x00634720, 109 B)
+// By: RRutherrfordd (Founder) | Flags: /O2 /Ot /Oy /G6 /Gd /GR /EHsc /Zp4
+// ============================================================================
+// Same machine code as ActiveBoatObject::vfunc_18 (PC 0x00633B10), which was matched first;
+// its addresses and names were swapped for this function's.
+// bin: pc
+// va: 0x00634720
+// tool: the portal's starter code (no AI), picked by Claude Fable 5.2
+
+// ActiveHelicopterObject::vfunc_18 (PC 0x00634720, 109 bytes)
+// Starter code written from the disassembly. Names and types are guesses; rename and
+// retype them as you work it out. Calls and globals already use their real addresses.
+// Note: it has a C++ exception frame for 1 object(s) with destructors (reports/eh_frames_pc.json).
+
+class Class_004CA6E0
+{
+public:
+    Class_004CA6E0(int, int);
+    char m_pad00[0x14];
+};
+
+class ActiveHelicopterObject
+{
+public:
+    virtual void vfunc_00();
+    virtual void vfunc_01();
+    virtual void vfunc_02();
+    virtual void vfunc_03();
+    virtual void vfunc_04();
+    virtual void vfunc_05();
+    virtual void vfunc_06();
+    virtual void vfunc_07();
+    virtual void vfunc_08();
+    virtual void vfunc_09();
+    virtual void vfunc_10();
+    virtual void vfunc_11();
+    virtual void vfunc_12();
+    virtual void vfunc_13();
+    virtual void vfunc_14();
+    virtual void vfunc_15();
+    virtual void vfunc_16();
+    virtual void vfunc_17();
+    virtual void vfunc_18();
+    char m_pad04[0xC];
+    int m_Field10; // +0x10
+    char m_pad14[0x34];
+    int m_Field48; // +0x48
+    char m_pad4C[0x614];
+    int m_Field660; // +0x660
+};
+
+void ActiveHelicopterObject::vfunc_18()
+{
+    m_Field10 = (int)(new Class_004CA6E0((int)(&m_Field48), (int)(&m_Field660)));
+}
+
+// ============================================================================
+// [VERIFIED] ActiveHelicopterObject::vfunc_09 (0x00634790, 122 B)
+// By: RRutherrfordd (Founder) | Flags: /O2 /Ot /Oy /G6 /Gd /GR /EHsc /Zp4
+// ============================================================================
+// bin: pc
+// va: 0x00634790
+// tool: the portal's starter code (no AI), picked by Claude Fable 5.2
+
+// ActiveHelicopterObject::vfunc_09 (PC 0x00634790, 122 bytes)
+// Starter code written from the disassembly. Names and types are guesses; rename and
+// retype them as you work it out. Calls and globals already use their real addresses.
+// Note: it has a C++ exception frame for 1 object(s) with destructors (reports/eh_frames_pc.json).
+
+struct Field660
+{
+    void sub_004CA680();
+};
+
+struct Field6D8
+{
+    void sub_004CB1E0(int, int);
+};
+
+// ScopedHeap, written under the name that carries its destructor's address
+class Class_0043C730
+{
+public:
+    Class_0043C730(int a1) { sub_0043C710(a1); }
+    void sub_0043C710(int);
+    ~Class_0043C730();
+    char m_pad00[0x4];
+};
+
+class ActiveHelicopterObject
+{
+public:
+    virtual void vfunc_00();
+    virtual void vfunc_01();
+    virtual void vfunc_02();
+    virtual void vfunc_03();
+    virtual void vfunc_04();
+    virtual void vfunc_05();
+    virtual void vfunc_06();
+    virtual void vfunc_07();
+    virtual void vfunc_08();
+    virtual void vfunc_09();
+    void sub_00639CE0();
+    char m_pad04[0x3C];
+    int m_Field40; // +0x40
+    char m_pad44[0x4];
+    int m_Field48; // +0x48
+    char m_pad4C[0x614];
+    Field660 m_Field660; // +0x660
+    char m_pad661[0x77];
+    Field6D8 m_Field6D8; // +0x6D8
+};
+
+void ActiveHelicopterObject::vfunc_09()
+{
+    Class_0043C730 local_10(13);
+    sub_00639CE0();
+    m_Field6D8.sub_004CB1E0((int)(&m_Field660), (int)(&m_Field48));
+    m_Field40 = (int)(&m_Field6D8);
+    m_Field660.sub_004CA680();
+}
+
 // ============================================================================
 // [VERIFIED] sub_00634810 = HelicopterObject::HelicopterObject (0x00634810, 42 B)
 // By: RRutherrfordd (Founder) | Flags: /O2 /Ot /Oy /G6 /Gd /GR /EHsc /Zp4
@@ -468558,7 +473957,44 @@ bool BufferFileReader::vfunc_08()
 
 }
 
-// [TODO] 0x00645DA0 sub_00645DA0 (73 B)
+// ============================================================================
+// [VERIFIED] sub_00645DA0 = fight::ScriptReader::~ScriptReader (0x00645DA0, 73 B)
+// By: RRutherrfordd (Founder) | Flags: /O2 /Ot /Oy /G6 /Gd /GR /EHsc /Zp4
+// ============================================================================
+// bin: pc
+// va: 0x00645DA0
+// tool: the portal's starter code (no AI), picked by Claude Fable 5.2
+
+// sub_00645DA0 (PC 0x00645DA0, 73 bytes)
+// Starter code written from the disassembly. Names and types are guesses; rename and
+// retype them as you work it out. Calls and globals already use their real addresses.
+// Note: it has a C++ exception frame for 1 object(s) with destructors (reports/eh_frames_pc.json).
+
+struct Field08
+{
+    virtual void vfunc_00();
+    virtual void vfunc_01();
+};
+
+class Class_0043D6E0
+{
+public:
+    virtual ~Class_0043D6E0() {}
+};
+
+class Class_00645DA0 : public Class_0043D6E0
+{
+public:
+    ~Class_00645DA0();
+    char m_pad04[0x4];
+    Field08* m_Field08; // +0x08
+};
+
+Class_00645DA0::~Class_00645DA0()
+{
+    m_Field08->vfunc_01();
+}
+
 // [TODO] 0x00645DF0 sub_00645DF0 (1853 B)
 // ============================================================================
 // [VERIFIED] sub_00646530 = choreo::ScriptReader::NextToken (0x00646530, 39 B)
@@ -469464,7 +474900,55 @@ MaybeCondition* MaybeCondition::vfunc_03(int a1)
 
 }
 
-// [TODO] 0x006485C0 sub_006485C0 (150 B)
+// ============================================================================
+// [VERIFIED] sub_006485C0 (0x006485C0, 150 B)
+// By: RRutherrfordd (Founder) | Flags: /O2 /Ot /Oy /G6 /Gd /GR /EHsc /Zp4
+// ============================================================================
+// bin: pc
+// va: 0x006485C0
+// tool: the portal's starter code (no AI), picked by Claude Fable 5.2
+
+// sub_006485C0 (PC 0x006485C0, 150 bytes)
+// Starter code written from the disassembly. Names and types are guesses; rename and
+// retype them as you work it out. Calls and globals already use their real addresses.
+// Note: it has a C++ exception frame for 1 object(s) with destructors (reports/eh_frames_pc.json).
+
+extern "C" char DAT_00766EB0[];
+extern "C" char DAT_00766EC8[];
+extern "C" char DAT_0083087C[];
+extern "C" int DAT_00830880;
+extern "C" char sub_006484B0[];
+void __cdecl sub_006436B0(int, int, int);
+
+class Class_006437E0
+{
+public:
+    Class_006437E0(int);
+    virtual void vfunc_00();
+    char m_pad04[0x4];
+};
+
+class Derived_006437E0_006484B0 : public Class_006437E0
+{
+public:
+    Derived_006437E0_006484B0(int a1) : Class_006437E0(a1) { m_Field08 = (int)sub_006484B0; }
+    int m_Field08; // +0x08
+};
+
+int __cdecl sub_006485C0(void)
+{
+    int local_14, r_esi, t5;
+
+    if (!DAT_00830880) {
+        r_esi = (int)(new Derived_006437E0_006484B0((int)DAT_00766EC8));
+        local_14 = r_esi;
+        sub_006436B0((int)DAT_0083087C, (int)(&local_14), 1);
+    }
+    t5 = DAT_00830880 + 1;
+    DAT_00830880 = DAT_00830880 + 1;
+    return t5;
+}
+
 // ============================================================================
 // [VERIFIED] sub_00648660 = fight::ConditionFactoryTemplate<fight::MaybeCondition>::ConditionFactoryTemplate (0x00648660, 86 B)
 // By: RRutherrfordd (Founder) | Flags: /O2 /Ot /Oy /G6 /Gd /GR /EHsc /Zp4
@@ -469524,7 +475008,79 @@ template <> fight::ConditionFactoryTemplate<fight::MaybeCondition >::ConditionFa
     sub_006485C0();
 }
 
-// [TODO] 0x006486C0 fight::ConditionFactoryTemplate<fight::MaybeCondition>::vfunc_07 (121 B)
+// ============================================================================
+// [VERIFIED] fight::ConditionFactoryTemplate<fight::MaybeCondition>::vfunc_07 (0x006486C0, 121 B)
+// By: RRutherrfordd (Founder) | Flags: /O2 /Ot /Oy /G6 /Gd /GR /EHsc /Zp4
+// ============================================================================
+// bin: pc
+// va: 0x006486C0
+// tool: the portal's starter code (no AI), picked by Claude Fable 5.2
+
+// fight::ConditionFactoryTemplate<fight::MaybeCondition>::vfunc_07 (PC 0x006486C0, 121 bytes)
+// Starter code written from the disassembly. Names and types are guesses; rename and
+// retype them as you work it out. Calls and globals already use their real addresses.
+// Note: it has a C++ exception frame for 1 object(s) with destructors (reports/eh_frames_pc.json).
+
+struct Object
+{
+    void sub_00668370(int);
+};
+
+extern "C" char DAT_00766E6C[];
+int __cdecl sub_006E97D0(int);
+
+class Class_006E9810
+{
+public:
+    static void* operator new(unsigned int n) { return (void*)sub_006E97D0(n); }
+    static void operator delete(void* p);
+};
+
+class Class_006435B0 : public Class_006E9810
+{
+public:
+    Class_006435B0();
+    virtual void vfunc_00();
+    char m_pad04[0xC];
+};
+
+class Derived_006435B0_42C80000 : public Class_006435B0
+{
+public:
+    Derived_006435B0_42C80000() : Class_006435B0() { m_Field10 = 0x42C80000; }
+    int m_Field10; // +0x10
+};
+
+namespace fight { class MaybeCondition; }
+
+namespace fight { 
+template <class T0> class ConditionFactoryTemplate
+{
+public:
+    virtual void vfunc_00();
+    virtual void vfunc_01();
+    virtual void vfunc_02();
+    virtual void vfunc_03();
+    virtual void vfunc_04();
+    virtual void vfunc_05();
+    virtual void vfunc_06();
+    virtual int vfunc_07();
+};
+}
+
+template <> int fight::ConditionFactoryTemplate<fight::MaybeCondition>::vfunc_07()
+{
+    int r_edi, r_esi;
+
+    r_edi = (int)this;
+    r_esi = (int)(new Derived_006435B0_42C80000());
+    if (r_edi) {
+        r_edi += 8;
+        ((Object*)(r_esi + 8))->sub_00668370(r_edi);
+    }
+    return r_esi;
+}
+
 // ============================================================================
 // [VERIFIED] fight::ConditionFactoryTemplate<fight::MaybeCondition>::vfunc_03 (0x00648740, 30 B)
 // By: RRutherrfordd (Founder) | Flags: /O2 /Ot /Oy /G6 /Gd /GR /EHsc /Zp4

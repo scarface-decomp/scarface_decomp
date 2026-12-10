@@ -1,8 +1,8 @@
 // ============================================================================
-// SCARFACE: THE WORLD IS YOURS — Retail PC Scarface.exe v1.00.2, engine/CharacterObject.cpp (25 verified)
+// SCARFACE: THE WORLD IS YOURS — Retail PC Scarface.exe v1.00.2, engine/CharacterObject.cpp (26 verified)
 // GENERATED from reports/verified_registry.json by portal/tools/registry_outputs.py. Do not edit.
-// PROGRESS: 25 of 35 functions matched (71.43%). NOT COMPLETE YET.
-// The 10 still to do are listed in their place in Original_Binary_Order_PC_1002.cpp as "// [TODO] address name (size)"
+// PROGRESS: 26 of 35 functions matched (74.29%). NOT COMPLETE YET.
+// The 9 still to do are listed in their place in Original_Binary_Order_PC_1002.cpp as "// [TODO] address name (size)"
 // lines, so you can see what is missing and where; matched ones are the C++ itself.
 // Every [VERIFIED] block compiled byte-for-byte with Microsoft (R) 32-bit C/C++ Optimizing Compiler Version 13.10.3052 for 80x86.
 // Blocks marked 'excerpt' are cut from the named source file and are built from that file;
@@ -1735,5 +1735,116 @@ void CharacterObject::vfunc_64(int a1, int a2)
         sub_00574BA0();
     }
     sub_00576EE0();
+}
+
+// ============================================================================
+// [VERIFIED] CharacterObject::vfunc_08 (0x0057BFC0, 291 B)
+// By: RRutherrfordd (Founder) | Flags: /O2 /Ot /Oy /G7 /Gd /GR /EHsc /Zp4
+// ============================================================================
+// bin: pc
+// va: 0x0057BFC0
+// tool: the portal's starter code (no AI), picked by Claude Fable 5.2
+
+// CharacterObject::vfunc_08 (PC 0x0057BFC0, 291 bytes)
+// Starter code written from the disassembly. Names and types are guesses; rename and
+// retype them as you work it out. Calls and globals already use their real addresses.
+// Note: it has a C++ exception frame for 1 object(s) with destructors (reports/eh_frames_pc.json).
+
+struct Object
+{
+    int sub_0052C360();
+    void sub_0052C390(int);
+};
+
+// ScopedHeap, written under the name that carries its destructor's address
+class Class_0043C730
+{
+public:
+    Class_0043C730(int a1) { sub_0043C710(a1); }
+    void sub_0043C710(int);
+    ~Class_0043C730();
+    char m_pad00[0x4];
+};
+
+extern "C" int DAT_0080AC04;
+extern "C" int DAT_00825A78;
+int __cdecl sub_00576DB0(void);
+
+class CharacterObject
+{
+public:
+    virtual void vfunc_00();
+    virtual void vfunc_01();
+    virtual void vfunc_02();
+    virtual void vfunc_03();
+    virtual void vfunc_04();
+    virtual void vfunc_05();
+    virtual void vfunc_06();
+    virtual void vfunc_07();
+    virtual void vfunc_08(int a1);
+    void sub_00571F50(int);
+    void sub_00576400(int);
+    void sub_00577040(int, int);
+    void sub_0057AB60(int);
+    void sub_0057BBF0();
+    char m_pad04[0xC];
+    int m_Field10; // +0x10
+    char m_pad14[0xF8];
+    float m_Field10C; // +0x10C
+    char m_pad110[0x1];
+    unsigned char m_Field111; // +0x111
+    char m_pad112[0x82];
+    int m_Field194; // +0x194
+    char m_pad198[0x21C];
+    unsigned char m_Field3B4; // +0x3B4
+    unsigned char m_Field3B5; // +0x3B5
+    unsigned char m_Field3B6; // +0x3B6
+    char m_pad3B7[0x1];
+    int m_Field3B8; // +0x3B8
+    int m_Field3BC; // +0x3BC
+};
+
+void CharacterObject::vfunc_08(int a1)
+{
+    int r_edi, t2, t5, t7, t11;
+
+    if (m_Field111) {
+        m_Field10C = *(float*)(a1 + 12) + m_Field10C;
+    }
+    if (!m_Field3B4) {
+        if (!m_Field3B5) goto L_4F;
+    }
+    sub_0057BBF0();
+L_4F:
+    t2 = *(int*)(DAT_0080AC04 + 44);
+    if (m_Field3B6) {
+        if (t2 < m_Field3BC) goto L_79;
+        sub_00577040(m_Field3B8, 0);
+    }
+L_79:
+    r_edi = sub_00576DB0();
+    t5 = *(int*)(r_edi + 52);
+    if ((unsigned int)*(int*)(r_edi + 52) > (unsigned int)0) {
+        if (t5 != m_Field10) goto L_C1;
+        t7 = *(int*)(DAT_0080AC04 + 44);
+        if (t7 >= ((Object*)(r_edi + 48))->sub_0052C360()) {
+            sub_00571F50(r_edi + 4);
+            ((Object*)(r_edi + 48))->sub_0052C390(0);
+            *(int*)(r_edi + 52) = 0;
+        }
+    }
+L_C1:
+    Class_0043C730 local_10(10);
+    r_edi = 0;
+    t11 = DAT_00825A78;
+    if (DAT_00825A78) {
+        if ((int)this != t11) goto L_ED;
+        sub_0057AB60(a1);
+        goto L_F9;
+    }
+L_ED:
+    sub_00576400(a1);
+L_F9:
+    m_Field194 = r_edi;
 }
 

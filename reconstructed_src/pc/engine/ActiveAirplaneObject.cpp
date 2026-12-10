@@ -1,8 +1,8 @@
 // ============================================================================
-// SCARFACE: THE WORLD IS YOURS — Retail PC Scarface.exe v1.00.2, engine/ActiveAirplaneObject.cpp (9 verified)
+// SCARFACE: THE WORLD IS YOURS — Retail PC Scarface.exe v1.00.2, engine/ActiveAirplaneObject.cpp (11 verified)
 // GENERATED from reports/verified_registry.json by portal/tools/registry_outputs.py. Do not edit.
-// PROGRESS: 9 of 15 functions matched (60.00%). NOT COMPLETE YET.
-// The 6 still to do are listed in their place in Original_Binary_Order_PC_1002.cpp as "// [TODO] address name (size)"
+// PROGRESS: 11 of 15 functions matched (73.33%). NOT COMPLETE YET.
+// The 4 still to do are listed in their place in Original_Binary_Order_PC_1002.cpp as "// [TODO] address name (size)"
 // lines, so you can see what is missing and where; matched ones are the C++ itself.
 // Every [VERIFIED] block compiled byte-for-byte with Microsoft (R) 32-bit C/C++ Optimizing Compiler Version 13.10.3052 for 80x86.
 // Blocks marked 'excerpt' are cut from the named source file and are built from that file;
@@ -72,6 +72,121 @@ void ActiveAirplaneObject::vfunc_03()
 {
     sub_00638D50();
     m_Field6FC = false;
+}
+
+// ============================================================================
+// [VERIFIED] ActiveAirplaneObject::vfunc_18 (0x006322B0, 109 B)
+// By: RRutherrfordd (Founder) | Flags: /O2 /Ot /Oy /G6 /Gd /GR /EHsc /Zp4
+// ============================================================================
+// bin: pc
+// va: 0x006322B0
+// tool: the portal's starter code (no AI), picked by Claude Fable 5.2
+
+// ActiveAirplaneObject::vfunc_18 (PC 0x006322B0, 109 bytes)
+// Starter code written from the disassembly. Names and types are guesses; rename and
+// retype them as you work it out. Calls and globals already use their real addresses.
+// Note: it has a C++ exception frame for 1 object(s) with destructors (reports/eh_frames_pc.json).
+
+class Class_004C1E40
+{
+public:
+    Class_004C1E40(int, int);
+    char m_pad00[0x60];
+};
+
+class ActiveAirplaneObject
+{
+public:
+    virtual void vfunc_00();
+    virtual void vfunc_01();
+    virtual void vfunc_02();
+    virtual void vfunc_03();
+    virtual void vfunc_04();
+    virtual void vfunc_05();
+    virtual void vfunc_06();
+    virtual void vfunc_07();
+    virtual void vfunc_08();
+    virtual void vfunc_09();
+    virtual void vfunc_10();
+    virtual void vfunc_11();
+    virtual void vfunc_12();
+    virtual void vfunc_13();
+    virtual void vfunc_14();
+    virtual void vfunc_15();
+    virtual void vfunc_16();
+    virtual void vfunc_17();
+    virtual void vfunc_18();
+    char m_pad04[0xC];
+    int m_Field10; // +0x10
+    char m_pad14[0x34];
+    int m_Field48; // +0x48
+    char m_pad4C[0x614];
+    int m_Field660; // +0x660
+};
+
+void ActiveAirplaneObject::vfunc_18()
+{
+    m_Field10 = (int)(new Class_004C1E40((int)(&m_Field48), (int)(&m_Field660)));
+}
+
+// ============================================================================
+// [VERIFIED] ActiveAirplaneObject::vfunc_09 (0x00632320, 113 B)
+// By: RRutherrfordd (Founder) | Flags: /O2 /Ot /Oy /G6 /Gd /GR /EHsc /Zp4
+// ============================================================================
+// bin: pc
+// va: 0x00632320
+// tool: the portal's starter code (no AI), picked by Claude Fable 5.2
+
+// ActiveAirplaneObject::vfunc_09 (PC 0x00632320, 113 bytes)
+// Starter code written from the disassembly. Names and types are guesses; rename and
+// retype them as you work it out. Calls and globals already use their real addresses.
+// Note: it has a C++ exception frame for 1 object(s) with destructors (reports/eh_frames_pc.json).
+
+struct Field6E0
+{
+    void sub_004CB1E0(int, int);
+};
+
+// ScopedHeap, written under the name that carries its destructor's address
+class Class_0043C730
+{
+public:
+    Class_0043C730(int a1) { sub_0043C710(a1); }
+    void sub_0043C710(int);
+    ~Class_0043C730();
+    char m_pad00[0x4];
+};
+
+class ActiveAirplaneObject
+{
+public:
+    virtual void vfunc_00();
+    virtual void vfunc_01();
+    virtual void vfunc_02();
+    virtual void vfunc_03();
+    virtual void vfunc_04();
+    virtual void vfunc_05();
+    virtual void vfunc_06();
+    virtual void vfunc_07();
+    virtual void vfunc_08();
+    virtual void vfunc_09();
+    void sub_00639CE0();
+    char m_pad04[0x3C];
+    int m_Field40; // +0x40
+    char m_pad44[0x4];
+    int m_Field48; // +0x48
+    char m_pad4C[0x614];
+    int m_Field660; // +0x660
+    char m_pad664[0x7C];
+    Field6E0 m_Field6E0; // +0x6E0
+};
+
+void ActiveAirplaneObject::vfunc_09()
+{
+    Class_0043C730 local_10(13);
+    sub_00639CE0();
+    m_Field6E0.sub_004CB1E0((int)(&m_Field660), (int)(&m_Field48));
+    m_Field40 = (int)(&m_Field6E0);
 }
 
 // ============================================================================

@@ -1,9 +1,7 @@
 // ============================================================================
-// SCARFACE: THE WORLD IS YOURS — Retail PC Scarface.exe v1.00.2, engine/CivilianBase.cpp (3 verified)
+// SCARFACE: THE WORLD IS YOURS — Retail PC Scarface.exe v1.00.2, engine/CivilianBase.cpp (4 verified)
 // GENERATED from reports/verified_registry.json by portal/tools/registry_outputs.py. Do not edit.
-// PROGRESS: 3 of 4 functions matched (75.00%). NOT COMPLETE YET.
-// The 1 still to do are listed in their place in Original_Binary_Order_PC_1002.cpp as "// [TODO] address name (size)"
-// lines, so you can see what is missing and where; matched ones are the C++ itself.
+// PROGRESS: COMPLETE. All 4 functions are matched.
 // Every [VERIFIED] block compiled byte-for-byte with Microsoft (R) 32-bit C/C++ Optimizing Compiler Version 13.10.3052 for 80x86.
 // Blocks marked 'excerpt' are cut from the named source file and are built from that file;
 // every other block compiles on its own. The file as a whole is not one translation unit.
@@ -120,6 +118,134 @@ public:
 void CivilianBase::vfunc_67()
 {
     sub_00579B50();
+}
+
+// ============================================================================
+// [VERIFIED] CivilianBase::vfunc_13 (0x0057D600, 397 B)
+// By: RRutherrfordd (Founder) | Flags: /O2 /Ot /Oy /G7 /Gd /GR /EHsc /Zp4
+// ============================================================================
+// bin: pc
+// va: 0x0057D600
+// tool: the portal's starter code (no AI), picked by Claude Fable 5.2
+
+// CivilianBase::vfunc_13 (PC 0x0057D600, 397 bytes)
+// Starter code written from the disassembly. Names and types are guesses; rename and
+// retype them as you work it out. Calls and globals already use their real addresses.
+// Note: it has a C++ exception frame for 4 object(s) with destructors (reports/eh_frames_pc.json).
+
+struct Object
+{
+    virtual void vfunc_00();
+    virtual void vfunc_01();
+    virtual void vfunc_02();
+    virtual void vfunc_03();
+    virtual void vfunc_04();
+    virtual void vfunc_05();
+    virtual void vfunc_06();
+    virtual void vfunc_07();
+    virtual void vfunc_08();
+    virtual void vfunc_09();
+    virtual void vfunc_10();
+    virtual void vfunc_11();
+    virtual void vfunc_12();
+    virtual void vfunc_13();
+    virtual void vfunc_14();
+    virtual void vfunc_15();
+    virtual void vfunc_16();
+    virtual void vfunc_17();
+    virtual void vfunc_18();
+    virtual void vfunc_19();
+    virtual void vfunc_20();
+    virtual void vfunc_21();
+    virtual void vfunc_22();
+    virtual void vfunc_23();
+    virtual void vfunc_24();
+    virtual void vfunc_25();
+    virtual void vfunc_26();
+    virtual void vfunc_27();
+    virtual void vfunc_28();
+    virtual void vfunc_29(int);
+    int sub_004BF5D0(int);
+    void sub_004FEE50(int, int);
+};
+
+// ScopedHeap, written under the name that carries its destructor's address
+class Class_0043C730
+{
+public:
+    Class_0043C730(int a1) { sub_0043C710(a1); }
+    void sub_0043C710(int);
+    ~Class_0043C730();
+    char m_pad00[0x4];
+};
+
+extern "C" float DAT_00730C8C;
+extern "C" char DAT_0073CF48[];
+extern "C" char DAT_00748F34[];
+extern "C" char DAT_00748F4C[];
+extern "C" Object DAT_0082FE98;
+extern "C" int DAT_0082FE9C;
+int __cdecl sub_004920B0(int, int);
+float __cdecl sub_004C10F0(void);
+void __cdecl sub_00577F20(void);
+void __cdecl sub_0057D4D0(int, int);
+int __cdecl sub_006DC230(int, int);
+
+class CivilianBase
+{
+public:
+    virtual void vfunc_00();
+    virtual void vfunc_01();
+    virtual void vfunc_02();
+    virtual void vfunc_03();
+    virtual void vfunc_04();
+    virtual void vfunc_05();
+    virtual void vfunc_06();
+    virtual void vfunc_07();
+    virtual void vfunc_08();
+    virtual void vfunc_09();
+    virtual void vfunc_10();
+    virtual void vfunc_11();
+    virtual void vfunc_12();
+    virtual void vfunc_13();
+    void sub_00572730(int);
+    void sub_00573300(int);
+    int sub_00574010();
+    void sub_005758F0(int, int);
+    void sub_00577040(int, int);
+    void sub_005776B0(int);
+    char m_pad04[0xAC];
+    int m_FieldB0; // +0xB0
+};
+
+void CivilianBase::vfunc_13()
+{
+    int r_edi;
+
+    m_FieldB0 = 0;
+    sub_00577F20();
+    r_edi = sub_00574010();
+    Class_0043C730 local_10(10);
+    static int s_00825D6C = sub_004920B0((int)DAT_00748F4C, 0);
+    sub_0057D4D0((int)this, s_00825D6C);
+    static int s_00825D68 = sub_006DC230((int)DAT_0073CF48, 0);
+    sub_005758F0(1, s_00825D68);
+    static int s_00825D64 = sub_004920B0((int)DAT_00748F34, 0);
+    ((Object*)r_edi)->sub_004FEE50(s_00825D64, 0);
+    if (sub_004C10F0() < DAT_00730C8C) {
+        sub_00577040(1, 0);
+    }
+    sub_00573300(0);
+    ((Object*)DAT_0082FE98.sub_004BF5D0(DAT_0082FE9C))->vfunc_29((int)this);
+    sub_00572730(30);
+    sub_005776B0(30);
+    *(int*)(r_edi + 44) = 0x3E99999A;
+    *(int*)(r_edi + 76) = 0x3F19999A;
+    *(int*)(r_edi + 80) = 0x3F000000;
+    *(int*)(r_edi + 84) = 0;
+    *(int*)(r_edi + 88) = 0;
+    *(int*)(r_edi + 96) = 0;
+    *(bool*)(r_edi + 1344) = true;
 }
 
 // ============================================================================

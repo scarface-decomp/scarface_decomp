@@ -1,9 +1,7 @@
 // ============================================================================
-// SCARFACE: THE WORLD IS YOURS — Retail PC Scarface.exe v1.00.2, core/GameSegmentAllocatorCreator.cpp (1 verified)
+// SCARFACE: THE WORLD IS YOURS — Retail PC Scarface.exe v1.00.2, core/GameSegmentAllocatorCreator.cpp (2 verified)
 // GENERATED from reports/verified_registry.json by portal/tools/registry_outputs.py. Do not edit.
-// PROGRESS: 1 of 2 functions matched (50.00%). NOT COMPLETE YET.
-// The 1 still to do are listed in their place in Original_Binary_Order_PC_1002.cpp as "// [TODO] address name (size)"
-// lines, so you can see what is missing and where; matched ones are the C++ itself.
+// PROGRESS: COMPLETE. All 2 functions are matched.
 // Every [VERIFIED] block compiled byte-for-byte with Microsoft (R) 32-bit C/C++ Optimizing Compiler Version 13.10.3052 for 80x86.
 // Blocks marked 'excerpt' are cut from the named source file and are built from that file;
 // every other block compiles on its own. The file as a whole is not one translation unit.
@@ -36,6 +34,64 @@ public:
 int GameSegmentAllocatorCreator::vfunc_00()
 {
     return m_Field08 * m_Field04;
+}
+
+}
+
+// ============================================================================
+// [VERIFIED] MemoryManager::GameSegmentAllocatorCreator::vfunc_01 (0x0043C950, 144 B)
+// By: RRutherrfordd (Founder) | Flags: /O2 /Ot /Oy /G6 /Gd /GR /EHsc /Zp4
+// ============================================================================
+// bin: pc
+// va: 0x0043C950
+// tool: the portal's starter code (no AI), picked by Claude Fable 5.2
+
+// MemoryManager::GameSegmentAllocatorCreator::vfunc_01 (PC 0x0043C950, 144 bytes)
+// Starter code written from the disassembly. Names and types are guesses; rename and
+// retype them as you work it out. Calls and globals already use their real addresses.
+// Note: it has a C++ exception frame for 1 object(s) with destructors (reports/eh_frames_pc.json).
+
+struct Object
+{
+    int sub_0043C520();
+    void sub_0043C620(int, int, int, int);
+};
+
+// ScopedHeap, written under the name that carries its destructor's address
+class Class_0043C730
+{
+public:
+    Class_0043C730(int a1) { sub_0043C710(a1); }
+    void sub_0043C710(int);
+    ~Class_0043C730();
+    char m_pad00[0x4];
+};
+
+extern "C" int DAT_007F5A70;
+int __cdecl sub_006DC390(int, int);
+
+namespace MemoryManager {
+
+class GameSegmentAllocatorCreator
+{
+public:
+    virtual void vfunc_00();
+    virtual int vfunc_01(int a1, int a2, int a3);
+    int m_Field04; // +0x04
+    int m_Field08; // +0x08
+};
+
+int GameSegmentAllocatorCreator::vfunc_01(int a1, int a2, int a3)
+{
+    int r_esi, t1;
+
+    r_esi = a2;
+    Class_0043C730 local_a2(a2);
+    DAT_007F5A70 = a2;
+    int mem1 = sub_006DC390(a2, 44);
+    r_esi = mem1 ? (((Object*)mem1)->sub_0043C520()) : 0;
+    ((Object*)r_esi)->sub_0043C620(a1, m_Field04, m_Field08, a3);
+    return r_esi;
 }
 
 }
