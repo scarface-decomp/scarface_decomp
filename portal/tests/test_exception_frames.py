@@ -259,3 +259,35 @@ def test_function_local_statics_are_tied_by_agreement():
     assert MV.tie_static(seen, cache, Image(), 0x0081C6E0)[0] == "bad"   # one static, two addresses
     assert MV.tie_static(seen, guard, Image(), 0x0081C6E4)[0] == "bad"   # two statics, one address
     assert MV.tie_static({}, guard, Image(), 0x00401000)[0] == "bad"     # in code
+
+
+INIT_SRC = """
+class Owner;
+struct Row
+{
+    Row(void (Owner::*function)()) : m_Function(function) {}
+    void (Owner::*m_Function)();
+    int m_Field10;
+    int m_Field14;
+};
+class Owner { public: void sub_00604000(); };
+extern "C" { Row %s[2] = { Row(&Owner::sub_00604000), Row(0) }; }
+"""
+
+
+def test_the_start_up_code_of_a_global_is_picked_and_its_global_tied_by_name():
+    """A table whose rows have a constructor is filled by start-up code the compiler writes and calls _$E1.
+    That function is the target of a file that defines one such global (nothing in it can carry the sub_
+    name), and the global itself, defined in the file and named for its address, is tied by that name."""
+    ext = {"?sub_00604000@Owner@@QAEXXZ": 0x00604000}
+    _image, _va, _code, names = link(INIT_SRC % "DAT_00000000", "sub_00500000", ext)
+    at = names["_DAT_00000000"]                              # where this layout puts the table
+    src = INIT_SRC % ("DAT_%08X" % at)
+    image, va, code, names = link(src, "sub_00500000", ext)
+    assert names["_DAT_%08X" % at] == at and len(code) > 20
+    r = MV.verify_submission(src, code, FLAGS, "sub_%08X" % va, fn_va=va, image=image, known_names={})
+    assert r["ok"] and r["is_exact"] and r["reloc_unverified"] == 0 and not r["reloc_mismatch"], r
+    # the same code with the table named for another address is not a match
+    wrong = INIT_SRC % ("DAT_%08X" % (at + 0x40))
+    r = MV.verify_submission(wrong, code, FLAGS, "sub_%08X" % va, fn_va=va, image=image, known_names={})
+    assert r["ok"] and not r["is_exact"] and "is named for" in " ".join(r["reloc_mismatch"]), r
