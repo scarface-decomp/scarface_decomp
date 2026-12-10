@@ -143,10 +143,60 @@ it with a line of script and four more arguments, 0, 0, 0, -1) runs any line of 
 calls it from the game's own thread gets every command and every field above without knowing a single
 offset. That is the base for a console or a trainer-style menu.
 
+### 7. Controllers: how the game does it, and what is still missing (ways 1 and 3)
+
+*Matched code, disassembly and scripts.* Eleven functions of the controller manager were matched for this
+(`0x0042D620`, `0x0042F2F0`, `0x0042ECE0`, `0x0042EBB0`, `0x0042EC60`, `0x0042CE00` and five smaller ones).
+
+**How it works.**
+
+* At start-up the input system asks DirectInput once for every attached device
+  (`core::ControllerSystemDirectInput`'s constructor `0x006DE3C0`; the callback `0x006DE310` skips only
+  mice and keyboards when told to). Each becomes "Joystick0", "Joystick1" ... Nothing asks again later, so
+  a pad plugged in after the game starts is not seen.
+* The scripts bind every action to a **PlayStation-style name** on "Joystick" (`actionmaps_Win32`: `X`
+  sprint, `R1` fire, `L1` lock, `L2` inventory, and in a car `X` forward, `Square` reverse, `Circle`
+  handbrake). Changing the layout is a script change.
+* A built-in list turns those names into what a pad calls its own inputs (`0x0042EBB0`, matched; the list
+  is data at `0x007BCC70` and `0x007BC938`): nine product names from 2006, among them "XBOX 360 For Windows
+  (Controller)", "Logitech Dual Action" and several PlayStation adapters, each with 17 entries such as
+  "Button 2", "X Axis", "Hat Switch". The entries are DirectInput's English object names. A pad that is not
+  in the list gets a row made up when it connects (`0x0042E950`).
+* **Triggers on an Xbox pad are two on/off buttons on one axis.** DirectInput reports both triggers as one
+  "Z Axis". The per-frame update (`0x0042CED0`, disassembly) special-cases the 360 pad: below zero is `R1`
+  (fire), above zero is `L2`, each either 0 or 1. Pressed together they cancel out.
+* **Rumble** is two pulses, each with a strength for two motors (a weapon's `VibeTemplate`, a vehicle's
+  `VehicleControllerTemplate`). The six numbers sit at `0x00806BF0`, the clock at `0x00806C14`, and
+  `0x0042D620` (matched) hands motor "0" and motor "1" of the first joystick their strength every frame,
+  or zero while `$g_DisableVibration` is set. The motors are DirectInput force-feedback effects
+  (`core::ControllerOutputPointDirectInput`: one constant-force effect per force-feedback axis). An Xbox
+  pad offers none through DirectInput, so `0x0042F2F0` (matched) finds no motor and nothing rumbles.
+* The scripts set the stick dead zone to 0.3 at start-up (`SetAnalogDeadZone`).
+
+**What GangstaPatch already does** (its README): button prompts, custom mapping, a dead-zone setting, Xbox
+mapping for any XInput pad with the triggers as buttons, and fixes for non-English Windows and for other
+devices being taken for the pad. Use it for those.
+
+**What is still open, easiest first.**
+
+1. **Rumble on Xbox pads.** Read the six numbers and the clock the way `0x0042D620` does and send the two
+   strengths to the pad through XInput. It only reads the game's memory. Which of motor "0" and "1" is the
+   heavy one has to be tried.
+2. **A dead zone and a layout of your own without a plug-in:** both are script changes.
+3. **Both triggers at once, and analog triggers.** Needs the pad read through XInput and its values put
+   where `0x0042CED0` puts them. That function (1,868 bytes) is not matched yet.
+4. **Driving on the triggers.** A script change (`R2` forward, `L2` reverse, and new homes for what they
+   did) on top of 3; the game's own console layouts also drive on a face button.
+5. **Plugging a pad in while the game runs.** Needs the device search run again and the controller
+   manager told; the constructor and destructor of the DirectInput controller are not matched yet.
+
+Not checked: whether GangstaPatch reads the pad through XInput itself, and whether it adds rumble; its
+README mentions neither.
+
 ## What these leads do not settle
 
 * None of it has been run. Each lead needs one try in the game before anything is built on it.
-* The controller, the widescreen HUD, a global field of view and the frame limit are in GangstaPatch
-  already; a project version only makes sense where it does more (lead 3 does).
+* Controller mapping and prompts, the widescreen HUD, a global field of view and the frame limit are in
+  GangstaPatch already; a project version only makes sense where it does more (leads 3 and 7 do).
 * Field names and values are the game's own data. Keep decompiled scripts out of the repository
   ([SCRIPTS.md](../docs/SCRIPTS.md)).
