@@ -1,8 +1,8 @@
 // ============================================================================
-// SCARFACE: THE WORLD IS YOURS — Retail PC Scarface.exe v1.00.2, engine/VehiclePrimitive.cpp (3 verified)
+// SCARFACE: THE WORLD IS YOURS — Retail PC Scarface.exe v1.00.2, engine/VehiclePrimitive.cpp (4 verified)
 // GENERATED from reports/verified_registry.json by portal/tools/registry_outputs.py. Do not edit.
-// PROGRESS: 3 of 5 functions matched (60.00%). NOT COMPLETE YET.
-// The 2 still to do are listed in their place in Original_Binary_Order_PC_1002.cpp as "// [TODO] address name (size)"
+// PROGRESS: 4 of 5 functions matched (80.00%). NOT COMPLETE YET.
+// The 1 still to do are listed in their place in Original_Binary_Order_PC_1002.cpp as "// [TODO] address name (size)"
 // lines, so you can see what is missing and where; matched ones are the C++ itself.
 // Every [VERIFIED] block compiled byte-for-byte with Microsoft (R) 32-bit C/C++ Optimizing Compiler Version 13.10.3052 for 80x86.
 // Blocks marked 'excerpt' are cut from the named source file and are built from that file;
@@ -41,6 +41,52 @@ public:
 int VehiclePrimitive::vfunc_09()
 {
     return m_Field5C;
+}
+
+}
+
+// ============================================================================
+// [VERIFIED] renderer::VehiclePrimitive::vfunc_14 (0x00478EE0, 24 B)
+// By: RRutherrfordd (Founder) | Flags: /O2 /Ot /Oy /G6 /Gd /GR /EHsc /Zp4
+// ============================================================================
+// bin: pc
+// va: 0x00478EE0
+// what: Sets the fade ('FADE') of the vehicle's shader: the one at +0x0C of the object at +0x5C.
+// tool: Claude Fable 5.2
+
+// renderer::VehiclePrimitive::vfunc_14 (PC 0x00478EE0, 24 bytes)
+namespace renderer {
+
+struct Class_00478EE0_Shader
+{
+    virtual void vfunc_00();
+    virtual void vfunc_01();
+    virtual void vfunc_02();
+    virtual void vfunc_03();
+    virtual void vfunc_04();
+    virtual void vfunc_05();
+    virtual void vfunc_06();
+    virtual void vfunc_07(unsigned int key, int value);
+};
+
+struct Class_00478EE0_Material
+{
+    char m_pad00[0xC];
+    Class_00478EE0_Shader* m_Shader;   // +0x0C
+    void SetFade(int fade) { m_Shader->vfunc_07(0x45444146, fade); }
+};
+
+class VehiclePrimitive
+{
+public:
+    void vfunc_14(int fade);
+    char m_pad00[0x5C];
+    Class_00478EE0_Material* m_Field5C;   // +0x5C
+};
+
+void VehiclePrimitive::vfunc_14(int fade)
+{
+    m_Field5C->SetFade(fade);
 }
 
 }
