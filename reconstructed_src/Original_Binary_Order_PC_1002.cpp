@@ -1,8 +1,8 @@
 // ============================================================================
 // SCARFACE: THE WORLD IS YOURS — Retail PC Scarface.exe v1.00.2, every function in address order
 // GENERATED from reports/verified_registry.json by portal/tools/registry_outputs.py. Do not edit.
-// PROGRESS: 17,334 of 23,797 functions matched (72.84%). NOT COMPLETE YET.
-// The 6,463 still to do are listed in their place below as "// [TODO] address name (size)"
+// PROGRESS: 17,338 of 23,797 functions matched (72.86%). NOT COMPLETE YET.
+// The 6,459 still to do are listed in their place below as "// [TODO] address name (size)"
 // lines, so you can see what is missing and where; matched ones are the C++ itself.
 // Every [VERIFIED] block compiled byte-for-byte with Microsoft (R) 32-bit C/C++ Optimizing Compiler Version 13.10.3052 for 80x86.
 // Blocks marked 'excerpt' are cut from the named source file and are built from that file;
@@ -587326,7 +587326,65 @@ public:
 MemoryPool::MemoryPool() {}                  // building one is what makes the compiler write its tables and the thunk
 }
 
-// [TODO] 0x006DC810 sub_006DC810 (128 B)
+// ============================================================================
+// [VERIFIED] sub_006DC810 (0x006DC810, 128 B)
+// By: RRutherrfordd (Founder) | Flags: /O2 /Ot /Oy /G7 /Gd /GR /Zp4
+// ============================================================================
+// verify: python portal/verify.py reports/to_submit/pc_006DC810.cpp --va 0x006DC810 --bin pc --match 'sub_006DC810' --flags '/O2 /Ot /Oy /G7 /Gd /GR /Zp4'
+// bin: pc
+// va: 0x006DC810
+// what: Sets a memory pool up: rounds the element size up to the alignment asked for, takes the memory
+// what: given (rounded up to 4) or allocates count x size bytes from the allocator given, and threads
+// what: every element onto the free list.
+// tool: Claude Fable 5.2
+
+extern "C" unsigned int __cdecl sub_006DEBB0(unsigned int value, unsigned int alignment);          // radMemoryRoundUp
+extern "C" void* __cdecl sub_006DC3E0(int allocator, unsigned int size, unsigned int alignment);    // aligned allocation
+
+namespace core {
+
+class MemoryPool
+{
+public:
+    void sub_006DC810(void* memory, unsigned int elementSize, unsigned int count, unsigned int a4, int allocator, int a6, unsigned int alignment);
+    char m_Pad00[0x10];
+    void* m_Free;               // +0x10
+    int m_Allocator;            // +0x14
+    void* m_Memory;             // +0x18
+    unsigned int m_ElementSize; // +0x1C
+    unsigned int m_Count;       // +0x20
+    unsigned int m_Field24;
+    int m_Field28;
+    int m_Field2C;
+    int m_Field30;
+};
+
+void MemoryPool::sub_006DC810(void* memory, unsigned int elementSize, unsigned int count, unsigned int a4, int allocator, int a6, unsigned int alignment)
+{
+    m_ElementSize = sub_006DEBB0(elementSize, alignment);
+    m_Count = count;
+    m_Field24 = a4;
+    m_Field28 = 0;
+    m_Field2C = 0;
+    m_Allocator = allocator;
+    m_Field30 = 0;
+    unsigned int bytes = m_ElementSize * m_Count;
+    if (memory == 0) {
+        m_Memory = sub_006DC3E0(allocator, bytes, 4);
+    } else {
+        m_Memory = (void*)sub_006DEBB0((unsigned int)memory, 4);
+    }
+    m_Free = 0;
+    char* element = (char*)m_Memory;
+    for (unsigned int i = 0; i < m_Count; i++) {
+        *(void**)element = m_Free;
+        m_Free = element;
+        element += m_ElementSize;
+    }
+}
+
+}
+
 // ============================================================================
 // [VERIFIED] core::MemoryPool::vfunc_05 (0x006DC890, 57 B)
 // By: dnb4ever | Flags: /O2 /Ot /Oy /G7 /Gd /GR /EHsc /Zp4
@@ -587522,7 +587580,92 @@ MemoryPool::MemoryPool(bool flag)
 
 }
 
-// [TODO] 0x006DC990 core::MemoryPool::vfunc_16 (194 B)
+// ============================================================================
+// [VERIFIED] core::MemoryPool::vfunc_16 (0x006DC990, 194 B)
+// By: RRutherrfordd (Founder) | Flags: /O2 /Ot /Oy /G7 /Gd /GR /Zp4
+// ============================================================================
+// verify: python portal/verify.py reports/to_submit/pc_006DC990.cpp --va 0x006DC990 --bin pc --match 'sub_006DC990' --flags '/O2 /Ot /Oy /G7 /Gd /GR /Zp4'
+// bin: pc
+// va: 0x006DC990
+// what: Takes one element from a memory pool. With a free element: unlinks it, counts it and keeps the
+// what: highest count seen. With none: if the pool may grow (+0x24) and has no child pool yet, makes one
+// what: of the same element size ("child of <address>[MemoryPool]") and from then on asks the child.
+// what: Answers 0 when the pool is empty and cannot grow.
+// tool: Claude Fable 5.2
+
+#define _DLL
+#include <stdio.h>
+
+extern "C" void* __cdecl sub_006DC390(int allocator, unsigned int size);    // radMemoryAlloc
+extern "C" int DAT_007F5A70;            // the allocator in use
+
+inline void* operator new(unsigned int size, int allocator)
+{
+    DAT_007F5A70 = allocator;
+    return sub_006DC390(allocator, size);
+}
+
+// core::MemoryPool, named here for its constructor (0x006DC940) so that the call to it can be checked.
+class Class_006DC940
+{
+public:
+    Class_006DC940(bool flag);
+    virtual void AddRef();
+    virtual void vfunc_01();
+    virtual void vfunc_02();
+    virtual void vfunc_03();
+    virtual void vfunc_04();
+    virtual void vfunc_05();
+    virtual void vfunc_06();
+    virtual void vfunc_07();
+    virtual void vfunc_08();
+    virtual void vfunc_09();
+    virtual void vfunc_10();
+    virtual void vfunc_11();
+    virtual void vfunc_12();
+    virtual void vfunc_13();
+    virtual void vfunc_14();
+    virtual void vfunc_15();
+    virtual void* vfunc_16();       // takes one element
+    void sub_006DC810(void* memory, unsigned int elementSize, unsigned int count, unsigned int grow, int allocator, const char* name, unsigned int alignment);
+    void* sub_006DC990();
+    char m_Pad04[0xC];
+    void* m_Free;               // +0x10
+    int m_Allocator;            // +0x14
+    void* m_Memory;             // +0x18
+    unsigned int m_ElementSize; // +0x1C
+    unsigned int m_Count;       // +0x20
+    unsigned int m_Grow;        // +0x24
+    unsigned int m_InUse;       // +0x28
+    unsigned int m_MostInUse;   // +0x2C
+    Class_006DC940* m_Child;        // +0x30
+    bool m_Flag;                // +0x34
+};
+
+void* Class_006DC940::sub_006DC990()
+{
+    char name[0x80];
+    void* element = m_Free;
+    if (element == 0) {
+        if (m_Child == 0 && m_Grow > 0) {
+            m_Child = new (m_Allocator) Class_006DC940(m_Flag);
+            if (m_Child) {
+                sprintf(name, "child of %p[MemoryPool]", this);
+                m_Child->sub_006DC810(0, m_ElementSize, m_Grow, m_Grow, m_Allocator, name, 1);
+                m_Child->AddRef();
+            }
+        }
+        if (m_Child) {
+            return m_Child->vfunc_16();
+        }
+        return 0;
+    }
+    m_Free = *(void**)element;
+    m_InUse++;
+    m_MostInUse = m_InUse > m_MostInUse ? m_InUse : m_MostInUse;
+    return element;
+}
+
 // ============================================================================
 // [VERIFIED] sub_006DCA60 = CreateMemoryPool (0x006DCA60, 95 B)
 // By: NoahBPeterson | Flags: /O2 /Ot /Oy /G6 /Gd /GR /EHsc /Zp4
@@ -591189,7 +591332,62 @@ extern "C" char* __cdecl sub_006DEA00(char* to, const char* from, int size)
     return to;
 }
 
-// [TODO] 0x006DEA60 sub_006DEA60 (161 B)
+// ============================================================================
+// [VERIFIED] sub_006DEA60 (0x006DEA60, 161 B)
+// By: RRutherrfordd (Founder) | Flags: /O2 /Ot /Oy /G7 /Gd /GR /EHsc /Zp4
+// ============================================================================
+// bin: pc
+// va: 0x006DEA60
+// what: Picks the language letter kept at 0x007F5A6C from the number at +4 of the object 0x0067B9F0
+// what: answers: 0xAACD and 0xACCD give 'E'; 0xADCD asks 0x006DC0A0 and takes its answer if it is 'E',
+// what: 'F', 'S' or 'I', otherwise 'E'; 0xAECD gives 'G'; anything else 'E'. Then clears the eight
+// what: numbers at 0x0085AE88 and sets the flag after them.
+// tool: Claude Fable 5.2
+
+struct Class_006DEA60_Build
+{
+    int m_Field00;
+    int m_Code;         // +0x04: which release this is
+};
+
+struct Class_006DEA60_State
+{
+    int m_Numbers[8];   // +0x00
+    bool m_Ready;       // +0x20
+};
+
+extern "C" {
+Class_006DEA60_Build* __cdecl sub_0067B9F0();
+int __cdecl sub_006DC0A0();
+extern int DAT_007F5A6C;
+extern Class_006DEA60_State DAT_0085AE88;
+}
+
+extern "C" void __cdecl sub_006DEA60()
+{
+    if (sub_0067B9F0()->m_Code == 0xAACD || sub_0067B9F0()->m_Code == 0xACCD) {
+        DAT_007F5A6C = 'E';
+    } else if (sub_0067B9F0()->m_Code == 0xADCD) {
+        DAT_007F5A6C = sub_006DC0A0();
+        if (DAT_007F5A6C != 'E' && DAT_007F5A6C != 'F' && DAT_007F5A6C != 'S' && DAT_007F5A6C != 'I') {
+            DAT_007F5A6C = 'E';
+        }
+    } else if (sub_0067B9F0()->m_Code == 0xAECD) {
+        DAT_007F5A6C = 'G';
+    } else {
+        DAT_007F5A6C = 'E';
+    }
+    DAT_0085AE88.m_Numbers[0] = 0;
+    DAT_0085AE88.m_Numbers[1] = 0;
+    DAT_0085AE88.m_Numbers[2] = 0;
+    DAT_0085AE88.m_Numbers[3] = 0;
+    DAT_0085AE88.m_Numbers[4] = 0;
+    DAT_0085AE88.m_Numbers[5] = 0;
+    DAT_0085AE88.m_Numbers[6] = 0;
+    DAT_0085AE88.m_Numbers[7] = 0;
+    DAT_0085AE88.m_Ready = true;
+}
+
 // ============================================================================
 // [VERIFIED] sub_006DEB10 (0x006DEB10, 18 B)
 // By: RRutherrfordd (Founder) | Flags: /O2 /Ot /Oy /G6 /Gd /GR /EHsc /Zp4
@@ -593353,7 +593551,54 @@ extern "C" int __cdecl sub_006DF970(const char* name)
 }
 
 // [TODO] 0x006DF9E0 sub_006DF9E0 (191 B)
-// [TODO] 0x006DFAA0 sub_006DFAA0 (152 B)
+// ============================================================================
+// [VERIFIED] sub_006DFAA0 (0x006DFAA0, 152 B)
+// By: RRutherrfordd (Founder) | Flags: /O2 /Ot /Oy /G7 /Gd /GR /Zp4
+// ============================================================================
+// verify: python portal/verify.py reports/to_submit/pc_006DFAA0.cpp --va 0x006DFAA0 --bin pc --match 'sub_006DFAA0' --flags '/O2 /Ot /Oy /G7 /Gd /GR /Zp4'
+// bin: pc
+// va: 0x006DFAA0
+// what: Opens a drive by name under the drive table's lock (0x0085CD04): the name is cut to 16
+// what: characters and put in capitals, or the default drive's name (0x0085CD1C) is used when none is
+// what: given; 0x006DF9E0 then finds or makes the drive. Answers whether there is one.
+// tool: Claude Fable 5.2
+
+#define _DLL
+#include <string.h>
+#include <ctype.h>
+
+struct Class_006DFAA0_Lock
+{
+    char m_Pad00[0x18];
+};
+
+extern "C" {
+extern Class_006DFAA0_Lock DAT_0085CD04;
+extern char DAT_0085CD1C[];
+void __cdecl sub_006DF080(Class_006DFAA0_Lock* lock);      // takes the lock
+void __cdecl sub_006DF070(Class_006DFAA0_Lock* lock);      // lets it go
+bool __cdecl sub_006DF9E0(void** drive, const char* name, int allocator);
+}
+
+extern "C" bool __cdecl sub_006DFAA0(const char* name, int allocator)
+{
+    void* drive;
+    char text[0x14];
+    sub_006DF080(&DAT_0085CD04);
+    if (name == 0) {
+        strncpy(text, DAT_0085CD1C, 0x10);
+    } else {
+        strncpy(text, name, 0x10);
+        text[0x10] = 0;
+        for (char* p = text; *p != 0; p++) {
+            *p = (char)toupper(*p);
+        }
+    }
+    sub_006DF9E0(&drive, text, allocator);
+    sub_006DF070(&DAT_0085CD04);
+    return drive != 0;
+}
+
 // [TODO] 0x006DFB40 sub_006DFB40 (370 B)
 // ============================================================================
 // [VERIFIED] sub_006DFCC0 (0x006DFCC0, 62 B)

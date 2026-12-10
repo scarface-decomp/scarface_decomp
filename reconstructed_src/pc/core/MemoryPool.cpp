@@ -1,9 +1,7 @@
 // ============================================================================
-// SCARFACE: THE WORLD IS YOURS — Retail PC Scarface.exe v1.00.2, core/MemoryPool.cpp (11 verified)
+// SCARFACE: THE WORLD IS YOURS — Retail PC Scarface.exe v1.00.2, core/MemoryPool.cpp (12 verified)
 // GENERATED from reports/verified_registry.json by portal/tools/registry_outputs.py. Do not edit.
-// PROGRESS: 11 of 12 functions matched (91.67%). NOT COMPLETE YET.
-// The 1 still to do are listed in their place in Original_Binary_Order_PC_1002.cpp as "// [TODO] address name (size)"
-// lines, so you can see what is missing and where; matched ones are the C++ itself.
+// PROGRESS: COMPLETE. All 12 functions are matched.
 // Every [VERIFIED] block compiled byte-for-byte with Microsoft (R) 32-bit C/C++ Optimizing Compiler Version 13.10.3052 for 80x86.
 // Blocks marked 'excerpt' are cut from the named source file and are built from that file;
 // every other block compiles on its own. The file as a whole is not one translation unit.
@@ -456,5 +454,91 @@ MemoryPool* MemoryPool::vfunc_03(int a1)
     return this;
 }
 
+}
+
+// ============================================================================
+// [VERIFIED] core::MemoryPool::vfunc_16 (0x006DC990, 194 B)
+// By: RRutherrfordd (Founder) | Flags: /O2 /Ot /Oy /G7 /Gd /GR /Zp4
+// ============================================================================
+// verify: python portal/verify.py reports/to_submit/pc_006DC990.cpp --va 0x006DC990 --bin pc --match 'sub_006DC990' --flags '/O2 /Ot /Oy /G7 /Gd /GR /Zp4'
+// bin: pc
+// va: 0x006DC990
+// what: Takes one element from a memory pool. With a free element: unlinks it, counts it and keeps the
+// what: highest count seen. With none: if the pool may grow (+0x24) and has no child pool yet, makes one
+// what: of the same element size ("child of <address>[MemoryPool]") and from then on asks the child.
+// what: Answers 0 when the pool is empty and cannot grow.
+// tool: Claude Fable 5.2
+
+#define _DLL
+#include <stdio.h>
+
+extern "C" void* __cdecl sub_006DC390(int allocator, unsigned int size);    // radMemoryAlloc
+extern "C" int DAT_007F5A70;            // the allocator in use
+
+inline void* operator new(unsigned int size, int allocator)
+{
+    DAT_007F5A70 = allocator;
+    return sub_006DC390(allocator, size);
+}
+
+// core::MemoryPool, named here for its constructor (0x006DC940) so that the call to it can be checked.
+class Class_006DC940
+{
+public:
+    Class_006DC940(bool flag);
+    virtual void AddRef();
+    virtual void vfunc_01();
+    virtual void vfunc_02();
+    virtual void vfunc_03();
+    virtual void vfunc_04();
+    virtual void vfunc_05();
+    virtual void vfunc_06();
+    virtual void vfunc_07();
+    virtual void vfunc_08();
+    virtual void vfunc_09();
+    virtual void vfunc_10();
+    virtual void vfunc_11();
+    virtual void vfunc_12();
+    virtual void vfunc_13();
+    virtual void vfunc_14();
+    virtual void vfunc_15();
+    virtual void* vfunc_16();       // takes one element
+    void sub_006DC810(void* memory, unsigned int elementSize, unsigned int count, unsigned int grow, int allocator, const char* name, unsigned int alignment);
+    void* sub_006DC990();
+    char m_Pad04[0xC];
+    void* m_Free;               // +0x10
+    int m_Allocator;            // +0x14
+    void* m_Memory;             // +0x18
+    unsigned int m_ElementSize; // +0x1C
+    unsigned int m_Count;       // +0x20
+    unsigned int m_Grow;        // +0x24
+    unsigned int m_InUse;       // +0x28
+    unsigned int m_MostInUse;   // +0x2C
+    Class_006DC940* m_Child;        // +0x30
+    bool m_Flag;                // +0x34
+};
+
+void* Class_006DC940::sub_006DC990()
+{
+    char name[0x80];
+    void* element = m_Free;
+    if (element == 0) {
+        if (m_Child == 0 && m_Grow > 0) {
+            m_Child = new (m_Allocator) Class_006DC940(m_Flag);
+            if (m_Child) {
+                sprintf(name, "child of %p[MemoryPool]", this);
+                m_Child->sub_006DC810(0, m_ElementSize, m_Grow, m_Grow, m_Allocator, name, 1);
+                m_Child->AddRef();
+            }
+        }
+        if (m_Child) {
+            return m_Child->vfunc_16();
+        }
+        return 0;
+    }
+    m_Free = *(void**)element;
+    m_InUse++;
+    m_MostInUse = m_InUse > m_MostInUse ? m_InUse : m_MostInUse;
+    return element;
 }
 

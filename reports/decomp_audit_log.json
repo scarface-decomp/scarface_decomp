@@ -1,5 +1,21 @@
 [
   {
+    "time": "2026-12-10 17:12:30",
+    "user": "RRutherrfordd (Founder)",
+    "action": "VERIFIED",
+    "symbol": "1 function(s) submitted by RRutherrfordd (Founder)",
+    "va": "",
+    "bytes": "checked again on import"
+  },
+  {
+    "time": "2026-12-10 17:10:58",
+    "user": "RRutherrfordd (Founder)",
+    "action": "VERIFIED",
+    "symbol": "3 function(s) submitted by RRutherrfordd (Founder)",
+    "va": "",
+    "bytes": "checked again on import"
+  },
+  {
     "time": "2026-12-10 17:00:54",
     "user": "RRutherrfordd (Founder)",
     "action": "VERIFIED",
@@ -1977,22 +1993,6 @@
     "action": "VERIFIED",
     "symbol": "1 look-alike(s) of sub_0047F3C0",
     "va": "PC 0x0047F3C0",
-    "bytes": "same code, own addresses"
-  },
-  {
-    "time": "2026-12-07 01:37:15",
-    "user": "RRutherrfordd (Founder)",
-    "action": "VERIFIED",
-    "symbol": "sub_0047F3C0",
-    "va": "PC 0x0047F3C0",
-    "bytes": "65/65 B"
-  },
-  {
-    "time": "2026-12-07 01:34:29",
-    "user": "RRutherrfordd (Founder)",
-    "action": "VERIFIED",
-    "symbol": "1 look-alike(s) of sub_0046C540",
-    "va": "PC 0x0046C540",
     "bytes": "same code, own addresses"
   }
 ]
