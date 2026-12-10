@@ -1,8 +1,8 @@
 // ============================================================================
-// SCARFACE: THE WORLD IS YOURS — Retail PC Scarface.exe v1.00.2, engine/ActiveWheeledVehicleObject.cpp (9 verified)
+// SCARFACE: THE WORLD IS YOURS — Retail PC Scarface.exe v1.00.2, engine/ActiveWheeledVehicleObject.cpp (10 verified)
 // GENERATED from reports/verified_registry.json by portal/tools/registry_outputs.py. Do not edit.
-// PROGRESS: 9 of 17 functions matched (52.94%). NOT COMPLETE YET.
-// The 8 still to do are listed in their place in Original_Binary_Order_PC_1002.cpp as "// [TODO] address name (size)"
+// PROGRESS: 10 of 17 functions matched (58.82%). NOT COMPLETE YET.
+// The 7 still to do are listed in their place in Original_Binary_Order_PC_1002.cpp as "// [TODO] address name (size)"
 // lines, so you can see what is missing and where; matched ones are the C++ itself.
 // Every [VERIFIED] block compiled byte-for-byte with Microsoft (R) 32-bit C/C++ Optimizing Compiler Version 13.10.3052 for 80x86.
 // Blocks marked 'excerpt' are cut from the named source file and are built from that file;
@@ -53,6 +53,61 @@ void ActiveWheeledVehicleObject::vfunc_02(int a1)
         m_Field10->sub_004C4080(a1);
     }
     sub_00636AE0(sub_004D1690());
+}
+
+// ============================================================================
+// [VERIFIED] ActiveWheeledVehicleObject::vfunc_18 (0x006328A0, 109 B)
+// By: RRutherrfordd (Founder) | Flags: /O2 /Ot /Oy /G6 /Gd /GR /EHsc /Zp4
+// ============================================================================
+// bin: pc
+// va: 0x006328A0
+// tool: the portal's starter code (no AI), picked by Claude Fable 5.2
+
+// ActiveWheeledVehicleObject::vfunc_18 (PC 0x006328A0, 109 bytes)
+// Starter code written from the disassembly. Names and types are guesses; rename and
+// retype them as you work it out. Calls and globals already use their real addresses.
+// Note: it has a C++ exception frame for 1 object(s) with destructors (reports/eh_frames_pc.json).
+
+class Class_004C3470
+{
+public:
+    Class_004C3470(int, int);
+    char m_pad00[0x1C];
+};
+
+class ActiveWheeledVehicleObject
+{
+public:
+    virtual void vfunc_00();
+    virtual void vfunc_01();
+    virtual void vfunc_02();
+    virtual void vfunc_03();
+    virtual void vfunc_04();
+    virtual void vfunc_05();
+    virtual void vfunc_06();
+    virtual void vfunc_07();
+    virtual void vfunc_08();
+    virtual void vfunc_09();
+    virtual void vfunc_10();
+    virtual void vfunc_11();
+    virtual void vfunc_12();
+    virtual void vfunc_13();
+    virtual void vfunc_14();
+    virtual void vfunc_15();
+    virtual void vfunc_16();
+    virtual void vfunc_17();
+    virtual void vfunc_18();
+    char m_pad04[0xC];
+    int m_Field10; // +0x10
+    char m_pad14[0x34];
+    int m_Field48; // +0x48
+    char m_pad4C[0x630];
+    int m_Field67C; // +0x67C
+};
+
+void ActiveWheeledVehicleObject::vfunc_18()
+{
+    m_Field10 = (int)(new Class_004C3470((int)(&m_Field48), (int)(&m_Field67C)));
 }
 
 // ============================================================================

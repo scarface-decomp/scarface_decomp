@@ -1,8 +1,8 @@
 // ============================================================================
-// SCARFACE: THE WORLD IS YOURS — Retail PC Scarface.exe v1.00.2, fe/HUDFrontMeter.cpp (5 verified)
+// SCARFACE: THE WORLD IS YOURS — Retail PC Scarface.exe v1.00.2, fe/HUDFrontMeter.cpp (6 verified)
 // GENERATED from reports/verified_registry.json by portal/tools/registry_outputs.py. Do not edit.
-// PROGRESS: 5 of 8 functions matched (62.50%). NOT COMPLETE YET.
-// The 3 still to do are listed in their place in Original_Binary_Order_PC_1002.cpp as "// [TODO] address name (size)"
+// PROGRESS: 6 of 8 functions matched (75.00%). NOT COMPLETE YET.
+// The 2 still to do are listed in their place in Original_Binary_Order_PC_1002.cpp as "// [TODO] address name (size)"
 // lines, so you can see what is missing and where; matched ones are the C++ itself.
 // Every [VERIFIED] block compiled byte-for-byte with Microsoft (R) 32-bit C/C++ Optimizing Compiler Version 13.10.3052 for 80x86.
 // Blocks marked 'excerpt' are cut from the named source file and are built from that file;
@@ -30,6 +30,70 @@ public:
 void* HUDFrontMeter::vfunc_00()
 {
     return DAT_0082929C;
+}
+
+// ============================================================================
+// [VERIFIED] HUDFrontMeter::vfunc_59 (0x005C6EF0, 157 B)
+// By: RRutherrfordd (Founder) | Flags: /O2 /Ot /Oy /G6 /Gd /GR /EHsc /Zp4
+// ============================================================================
+// bin: pc
+// va: 0x005C6EF0
+// tool: the portal's starter code (no AI), picked by Claude Fable 5.2
+
+// sub_005C6EF0 (PC 0x005C6EF0, 157 bytes)
+// Starter code written from the disassembly. Names and types are guesses; rename and
+// retype them as you work it out. Calls and globals already use their real addresses.
+// Note: it has a C++ exception frame for 1 object(s) with destructors (reports/eh_frames_pc.json).
+
+struct Object
+{
+    virtual void vfunc_00();
+    virtual void vfunc_01();
+    virtual void vfunc_02();
+    virtual void vfunc_03();
+    virtual void vfunc_04();
+    virtual void vfunc_05();
+    virtual void vfunc_06();
+    virtual void vfunc_07();
+    virtual void vfunc_08();
+    virtual void vfunc_09();
+    virtual void vfunc_10(int);
+    virtual void vfunc_11(int, int, int);
+    virtual void vfunc_12(int, int);
+    void sub_00703300(int);
+};
+
+class Class_005A24A0
+{
+public:
+    Class_005A24A0();
+    char m_pad00[0x2C];
+};
+
+class Class_005C6EF0
+{
+public:
+    void sub_005C6EF0();
+    char m_pad00[0x68];
+    int m_Field68; // +0x68
+    int m_Field6C; // +0x6C
+    char m_pad70[0x18];
+    int m_Field88; // +0x88
+    int m_Field8C; // +0x8C
+    int m_Field90; // +0x90
+    int m_Field94; // +0x94
+};
+
+void Class_005C6EF0::sub_005C6EF0()
+{
+    int r_esi;
+
+    r_esi = (int)(new Class_005A24A0());
+    ((Object*)r_esi)->vfunc_12(m_Field6C, 0);
+    ((Object*)r_esi)->sub_00703300(0);
+    ((Object*)r_esi)->vfunc_10(m_Field88);
+    ((Object*)r_esi)->vfunc_11(m_Field8C, m_Field90, m_Field94);
+    m_Field68 = r_esi;
 }
 
 // ============================================================================

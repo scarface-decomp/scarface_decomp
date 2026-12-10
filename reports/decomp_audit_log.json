@@ -1,5 +1,45 @@
 [
   {
+    "time": "2026-12-09 18:44:53",
+    "user": "RRutherrfordd (Founder)",
+    "action": "VERIFIED",
+    "symbol": "9 function(s) submitted by RRutherrfordd (Founder)",
+    "va": "",
+    "bytes": "checked again on import"
+  },
+  {
+    "time": "2026-12-09 18:44:03",
+    "user": "RRutherrfordd (Founder)",
+    "action": "VERIFIED",
+    "symbol": "80 function(s) submitted by RRutherrfordd (Founder)",
+    "va": "",
+    "bytes": "checked again on import"
+  },
+  {
+    "time": "2026-12-09 18:43:23",
+    "user": "RRutherrfordd (Founder)",
+    "action": "VERIFIED",
+    "symbol": "1 look-alike(s) of ActiveBoatObject::vfunc_18",
+    "va": "PC 0x00633B10",
+    "bytes": "same code, own addresses"
+  },
+  {
+    "time": "2026-12-09 18:43:12",
+    "user": "RRutherrfordd (Founder)",
+    "action": "VERIFIED",
+    "symbol": "5 look-alike(s) of DanceState::vfunc_04",
+    "va": "PC 0x0056DE40",
+    "bytes": "same code, own addresses"
+  },
+  {
+    "time": "2026-12-09 18:42:56",
+    "user": "RRutherrfordd (Founder)",
+    "action": "VERIFIED",
+    "symbol": "1 look-alike(s) of sub_0041EB80",
+    "va": "PC 0x0041EB80",
+    "bytes": "same code, own addresses"
+  },
+  {
     "time": "2026-12-09 17:45:45",
     "user": "RRutherrfordd (Founder)",
     "action": "VERIFIED",
@@ -1947,45 +1987,5 @@
     "symbol": "sub_00598CB0",
     "va": "PC 0x00598CB0",
     "bytes": "79/79 B"
-  },
-  {
-    "time": "2026-12-07 00:51:51",
-    "user": "RRutherrfordd (Founder)",
-    "action": "VERIFIED",
-    "symbol": "2 look-alike(s) of sub_004A7AB0",
-    "va": "PC 0x004A7AB0",
-    "bytes": "same code, own addresses"
-  },
-  {
-    "time": "2026-12-07 00:51:25",
-    "user": "RRutherrfordd (Founder)",
-    "action": "VERIFIED",
-    "symbol": "sub_004A7AB0",
-    "va": "PC 0x004A7AB0",
-    "bytes": "49/49 B"
-  },
-  {
-    "time": "2026-12-07 00:50:24",
-    "user": "RRutherrfordd (Founder)",
-    "action": "PARTIAL",
-    "symbol": "sub_00493830",
-    "va": "PC 0x00493830",
-    "bytes": "67/70 B"
-  },
-  {
-    "time": "2026-12-07 00:43:36",
-    "user": "RRutherrfordd (Founder)",
-    "action": "NAMED",
-    "symbol": "CreateRecord",
-    "va": "PC 0x00490740",
-    "bytes": "sub_00490740"
-  },
-  {
-    "time": "2026-12-07 00:43:20",
-    "user": "RRutherrfordd (Founder)",
-    "action": "VERIFIED",
-    "symbol": "2 look-alike(s) of sub_00490740",
-    "va": "PC 0x00490740",
-    "bytes": "same code, own addresses"
   }
 ]

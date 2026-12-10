@@ -1,13 +1,76 @@
 // ============================================================================
-// SCARFACE: THE WORLD IS YOURS — Retail PC Scarface.exe v1.00.2, engine/ScriptContextProperties.cpp (3 verified)
+// SCARFACE: THE WORLD IS YOURS — Retail PC Scarface.exe v1.00.2, engine/ScriptContextProperties.cpp (4 verified)
 // GENERATED from reports/verified_registry.json by portal/tools/registry_outputs.py. Do not edit.
-// PROGRESS: 3 of 5 functions matched (60.00%). NOT COMPLETE YET.
-// The 2 still to do are listed in their place in Original_Binary_Order_PC_1002.cpp as "// [TODO] address name (size)"
+// PROGRESS: 4 of 5 functions matched (80.00%). NOT COMPLETE YET.
+// The 1 still to do are listed in their place in Original_Binary_Order_PC_1002.cpp as "// [TODO] address name (size)"
 // lines, so you can see what is missing and where; matched ones are the C++ itself.
 // Every [VERIFIED] block compiled byte-for-byte with Microsoft (R) 32-bit C/C++ Optimizing Compiler Version 13.10.3052 for 80x86.
 // Blocks marked 'excerpt' are cut from the named source file and are built from that file;
 // every other block compiles on its own. The file as a whole is not one translation unit.
 // ============================================================================
+
+// ============================================================================
+// [VERIFIED] ScriptContextProperties::vfunc_04 (0x00499320, 204 B)
+// By: RRutherrfordd (Founder) | Flags: /O2 /Ot /Oy /G7 /Gd /GR /EHsc /Zp4
+// ============================================================================
+// bin: pc
+// va: 0x00499320
+// tool: the portal's starter code (no AI), picked by Claude Fable 5.2
+
+// ScriptContextProperties::vfunc_04 (PC 0x00499320, 204 bytes)
+// Starter code written from the disassembly. Names and types are guesses; rename and
+// retype them as you work it out. Calls and globals already use their real addresses.
+// Note: it has a C++ exception frame for 2 object(s) with destructors (reports/eh_frames_pc.json).
+
+extern "C" char DAT_0073AB14[];
+extern "C" char DAT_0073AB30[];
+void __stdcall sub_004444D0(int);
+int __cdecl sub_005D87E0(int);
+int __cdecl sub_006DC230(int, int);
+
+class ScriptContextProperties
+{
+public:
+    virtual void vfunc_00();
+    virtual void vfunc_01();
+    virtual void vfunc_02();
+    virtual void vfunc_03();
+    virtual int vfunc_04(int a1);
+    char m_pad04[0x8];
+    int m_Field0C; // +0x0C
+    char m_pad10[0x10];
+    int m_Field20; // +0x20
+    char m_pad24[0x8];
+    float m_Field2C; // +0x2C
+    float m_Field30; // +0x30
+    char m_pad34[0xC];
+    int m_Field40; // +0x40
+    unsigned char m_Field44; // +0x44
+    char m_pad45[0x4];
+    bool m_Field49; // +0x49
+};
+
+int ScriptContextProperties::vfunc_04(int a1)
+{
+    int r_eax;
+
+    r_eax = a1;
+    sub_004444D0(a1);
+    m_Field30 = m_Field2C * m_Field2C;
+    r_eax = sub_005D87E0(m_Field20);
+    m_Field44 = (unsigned char)r_eax;
+    static int s_0081C6E4 = sub_006DC230((int)DAT_0073AB30, 0);
+    r_eax = 2;
+    static int s_0081C6E0 = sub_006DC230((int)DAT_0073AB14, 0);
+    r_eax = m_Field0C;
+    if (r_eax == s_0081C6E4) {
+        m_Field40 = 1;
+    }
+    if (r_eax == s_0081C6E0) {
+        m_Field49 = true;
+    }
+    return r_eax;
+}
 
 // ============================================================================
 // [VERIFIED] ScriptContextProperties::vfunc_30 (0x004994B0, 67 B)
