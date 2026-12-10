@@ -1,8 +1,8 @@
 // ============================================================================
-// SCARFACE: THE WORLD IS YOURS — Retail PC Scarface.exe v1.00.2, audio/SeqEventLogicRepeat.cpp (3 verified)
+// SCARFACE: THE WORLD IS YOURS — Retail PC Scarface.exe v1.00.2, audio/SeqEventLogicRepeat.cpp (4 verified)
 // GENERATED from reports/verified_registry.json by portal/tools/registry_outputs.py. Do not edit.
-// PROGRESS: 3 of 5 functions matched (60.00%). NOT COMPLETE YET.
-// The 2 still to do are listed in their place in Original_Binary_Order_PC_1002.cpp as "// [TODO] address name (size)"
+// PROGRESS: 4 of 5 functions matched (80.00%). NOT COMPLETE YET.
+// The 1 still to do are listed in their place in Original_Binary_Order_PC_1002.cpp as "// [TODO] address name (size)"
 // lines, so you can see what is missing and where; matched ones are the C++ itself.
 // Every [VERIFIED] block compiled byte-for-byte with Microsoft (R) 32-bit C/C++ Optimizing Compiler Version 13.10.3052 for 80x86.
 // Blocks marked 'excerpt' are cut from the named source file and are built from that file;
@@ -122,6 +122,56 @@ public:
 int SeqEventLogicRepeat::vfunc_03()
 {
     return DAT_0085D54C;
+}
+
+}
+
+// ============================================================================
+// [VERIFIED] audio::SeqEventLogicRepeat::vfunc_02 (0x006FAC50, 58 B)
+// By: RRutherrfordd (Founder) | Flags: /O2 /Ot /Oy /G6 /Gd /GR /EHsc /Zp4
+// ============================================================================
+// bin: pc
+// va: 0x006FAC50
+// what: Makes this event's command: takes memory from the command pool at 0x007F7D00, builds a
+// what: repeat command for this event there, and adds it (or nothing, when the pool is empty) to the list.
+// tool: Claude Fable 5.2
+
+// audio::SeqEventLogicRepeat::vfunc_02 (PC 0x006FAC50, 58 bytes)
+extern "C" char DAT_007F7D00[];   // the pool these commands come from
+
+void* __cdecl sub_006EE870(void* pool);
+
+inline void* operator new(unsigned int size, void* pool)
+{
+    return sub_006EE870(pool);
+}
+
+namespace audio {
+
+class SeqEventLogicRepeat;
+
+class Class_006FAAE0
+{
+public:
+    Class_006FAAE0(SeqEventLogicRepeat* event);
+    int m_Field00;
+};
+
+class Class_00700740
+{
+public:
+    void sub_00700740(Class_006FAAE0* command);
+};
+
+class SeqEventLogicRepeat
+{
+public:
+    void vfunc_02(Class_00700740* a1);
+};
+
+void SeqEventLogicRepeat::vfunc_02(Class_00700740* a1)
+{
+    a1->sub_00700740(new (DAT_007F7D00) Class_006FAAE0(this));
 }
 
 }

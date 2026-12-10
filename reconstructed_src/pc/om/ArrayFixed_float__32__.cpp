@@ -1,13 +1,61 @@
 // ============================================================================
-// SCARFACE: THE WORLD IS YOURS — Retail PC Scarface.exe v1.00.2, om/ArrayFixed_float__32__.cpp (1 verified)
+// SCARFACE: THE WORLD IS YOURS — Retail PC Scarface.exe v1.00.2, om/ArrayFixed_float__32__.cpp (2 verified)
 // GENERATED from reports/verified_registry.json by portal/tools/registry_outputs.py. Do not edit.
-// PROGRESS: 1 of 3 functions matched (33.33%). NOT COMPLETE YET.
-// The 2 still to do are listed in their place in Original_Binary_Order_PC_1002.cpp as "// [TODO] address name (size)"
+// PROGRESS: 2 of 3 functions matched (66.67%). NOT COMPLETE YET.
+// The 1 still to do are listed in their place in Original_Binary_Order_PC_1002.cpp as "// [TODO] address name (size)"
 // lines, so you can see what is missing and where; matched ones are the C++ itself.
 // Every [VERIFIED] block compiled byte-for-byte with Microsoft (R) 32-bit C/C++ Optimizing Compiler Version 13.10.3052 for 80x86.
 // Blocks marked 'excerpt' are cut from the named source file and are built from that file;
 // every other block compiles on its own. The file as a whole is not one translation unit.
 // ============================================================================
+
+// ============================================================================
+// [VERIFIED] om::MetaAttrib<container::ArrayFixed<float, 32>>::vfunc_00 (0x004A7C80, 68 B)
+// By: RRutherrfordd (Founder) | Flags: /O2 /Ot /Oy /G6 /Gd /GR /EHsc /Zp4
+// ============================================================================
+// bin: pc
+// va: 0x004A7C80
+// what: The deleting destructor: runs the destructor (0x004A7960) and, when asked to (bit 0), frees the
+// what: 0x1c-byte object the way the type's own operator delete does.
+// tool: Claude Fable 5.2
+
+// sub_004A7C80 (PC 0x004A7C80, 68 bytes)
+// The type information of what the object is, and type_info::name through the import table.
+class Class_007C6260
+{
+};
+
+extern "C" Class_007C6260 DAT_007C6260;
+extern "C" void (Class_007C6260::*DAT_0072F1B4)();
+
+// What the allocator is told about the block.
+struct Request
+{
+    int m_Size;    // +0x00
+    int m_Align;   // +0x04
+};
+
+extern "C" void __cdecl sub_006EE890(Request* request, void* object);
+
+class Class_004A7C80
+{
+public:
+    Class_004A7C80* sub_004A7C80(unsigned int a1);
+    void sub_004A7960();
+};
+
+Class_004A7C80* Class_004A7C80::sub_004A7C80(unsigned int a1)
+{
+    sub_004A7960();
+    if (a1 & 1) {
+        (DAT_007C6260.*DAT_0072F1B4)();
+        Request request;
+        request.m_Size = 0x1c;
+        request.m_Align = 4;
+        sub_006EE890(&request, this);
+    }
+    return this;
+}
 
 // ============================================================================
 // [VERIFIED] om::MetaAttrib<container::ArrayFixed<float, 32>>::vfunc_02 (0x004A8370, 57 B)

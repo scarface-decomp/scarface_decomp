@@ -1,9 +1,7 @@
 // ============================================================================
-// SCARFACE: THE WORLD IS YOURS — Retail PC Scarface.exe v1.00.2, audio/SeqEventWaitBeat.cpp (4 verified)
+// SCARFACE: THE WORLD IS YOURS — Retail PC Scarface.exe v1.00.2, audio/SeqEventWaitBeat.cpp (5 verified)
 // GENERATED from reports/verified_registry.json by portal/tools/registry_outputs.py. Do not edit.
-// PROGRESS: 4 of 5 functions matched (80.00%). NOT COMPLETE YET.
-// The 1 still to do are listed in their place in Original_Binary_Order_PC_1002.cpp as "// [TODO] address name (size)"
-// lines, so you can see what is missing and where; matched ones are the C++ itself.
+// PROGRESS: COMPLETE. All 5 functions are matched.
 // Every [VERIFIED] block compiled byte-for-byte with Microsoft (R) 32-bit C/C++ Optimizing Compiler Version 13.10.3052 for 80x86.
 // Blocks marked 'excerpt' are cut from the named source file and are built from that file;
 // every other block compiles on its own. The file as a whole is not one translation unit.
@@ -170,6 +168,73 @@ int SeqEventWaitBeat::vfunc_01(int a1)
     }
 L_3C:
     return 0;
+}
+
+}
+
+// ============================================================================
+// [VERIFIED] audio::SeqEventWaitBeat::vfunc_02 (0x006F7E10, 73 B)
+// By: RRutherrfordd (Founder) | Flags: /O2 /Ot /Oy /G6 /Gd /GR /EHsc /Zp4
+// ============================================================================
+// bin: pc
+// va: 0x006F7E10
+// what: Makes this event's command: takes memory from its command pool at 0x007F7478, sets the command up
+// what: for this event there, and adds it (or nothing, when the pool is empty) to the list.
+// tool: Claude Fable 5.2
+
+// audio::SeqEventWaitBeat::vfunc_02 (PC 0x006F7E10, 73 bytes)
+extern "C" char DAT_007F7478[];   // the pool these commands come from
+extern "C" char DAT_00773234[];   // the command's virtual table
+
+void* __cdecl sub_006EE870(void* pool);
+
+inline void* operator new(unsigned int size, void* pool)
+{
+    return sub_006EE870(pool);
+}
+
+namespace audio {
+
+class SeqEventWaitBeat;
+
+struct Command
+{
+    Command(SeqEventWaitBeat* event)
+    {
+        m_Event = event;
+        m_Field0C = 0;
+        m_Field10 = false;
+        m_Table = DAT_00773234;
+        m_Field14 = 0;
+        m_Field18 = 0;
+    }
+    void* m_Table;      // +0x00
+    SeqEventWaitBeat* m_Event;   // +0x04
+    int m_Field08;      // +0x08
+    int m_Field0C;      // +0x0C
+    bool m_Field10;     // +0x10
+    int m_Field14;      // +0x14
+    int m_Field18;      // +0x18
+    int m_Field1C;      // +0x1C
+    bool m_Field20;     // +0x20
+};
+
+class Class_007007A0
+{
+public:
+    void sub_007007A0(Command* command);
+};
+
+class SeqEventWaitBeat
+{
+public:
+    void vfunc_02(Class_007007A0* a1);
+
+};
+
+void SeqEventWaitBeat::vfunc_02(Class_007007A0* a1)
+{
+    a1->sub_007007A0(new (DAT_007F7478) Command(this));
 }
 
 }

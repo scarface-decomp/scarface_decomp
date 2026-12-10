@@ -1,8 +1,8 @@
 // ============================================================================
-// SCARFACE: THE WORLD IS YOURS — Retail PC Scarface.exe v1.00.2, engine/GlobalFunctions.cpp (11517 verified)
+// SCARFACE: THE WORLD IS YOURS — Retail PC Scarface.exe v1.00.2, engine/GlobalFunctions.cpp (11524 verified)
 // GENERATED from reports/verified_registry.json by portal/tools/registry_outputs.py. Do not edit.
-// PROGRESS: 11,517 of 16,930 functions matched (68.03%). NOT COMPLETE YET.
-// The 5,413 still to do are listed in their place in Original_Binary_Order_PC_1002.cpp as "// [TODO] address name (size)"
+// PROGRESS: 11,524 of 16,930 functions matched (68.07%). NOT COMPLETE YET.
+// The 5,406 still to do are listed in their place in Original_Binary_Order_PC_1002.cpp as "// [TODO] address name (size)"
 // lines, so you can see what is missing and where; matched ones are the C++ itself.
 // Every [VERIFIED] block compiled byte-for-byte with Microsoft (R) 32-bit C/C++ Optimizing Compiler Version 13.10.3052 for 80x86.
 // Blocks marked 'excerpt' are cut from the named source file and are built from that file;
@@ -91653,6 +91653,43 @@ L_50:
 }
 
 // ============================================================================
+// [VERIFIED] sub_0049BD80 (0x0049BD80, 49 B)
+// By: RRutherrfordd (Founder) | Flags: /O2 /Ot /Oy /G6 /Gd /GR /EHsc /Zp4
+// ============================================================================
+// bin: pc
+// va: 0x0049BD80
+// what: Frees one object of this type: asks the type's name (and drops it), then gives the 0x18-byte block
+// what: back to the allocator.
+// tool: Claude Fable 5.2
+
+// sub_0049BD80 (PC 0x0049BD80, 49 bytes): the type's own operator delete
+// The type information of what the attribute holds, and type_info::name through the import table.
+class Class_007C5A34
+{
+};
+
+extern "C" Class_007C5A34 DAT_007C5A34;
+extern "C" void (Class_007C5A34::*DAT_0072F1B4)();
+
+// What the allocator is told about the block.
+struct Request
+{
+    int m_Size;    // +0x00
+    int m_Align;   // +0x04
+};
+
+extern "C" void __cdecl sub_006EE890(Request* request, void* object);
+
+void __cdecl sub_0049BD80(void* a1)
+{
+    (DAT_007C5A34.*DAT_0072F1B4)();
+    Request request;
+    request.m_Size = 0x18;
+    request.m_Align = 4;
+    sub_006EE890(&request, a1);
+}
+
+// ============================================================================
 // [VERIFIED] sub_0049BEA0 (0x0049BEA0, 88 B)
 // By: RRutherrfordd (Founder) | Flags: /O2 /Ot /Oy /G6 /Gd /GR /EHsc /Zp4
 // ============================================================================
@@ -95727,6 +95764,43 @@ extern "C" void __stdcall sub_004A6FD0(int arg0) {
 }
 
 // ============================================================================
+// [VERIFIED] sub_004A7920 (0x004A7920, 49 B)
+// By: RRutherrfordd (Founder) | Flags: /O2 /Ot /Oy /G6 /Gd /GR /EHsc /Zp4
+// ============================================================================
+// bin: pc
+// va: 0x004A7920
+// what: Frees one object of this type: asks the type's name (and drops it), then gives the 0x40-byte block
+// what: back to the allocator.
+// tool: Claude Fable 5.2
+
+// sub_004A7920 (PC 0x004A7920, 49 bytes): the type's own operator delete
+// The type information of what the object is, and type_info::name through the import table.
+class Class_007C608C
+{
+};
+
+extern "C" Class_007C608C DAT_007C608C;
+extern "C" void (Class_007C608C::*DAT_0072F1B4)();
+
+// What the allocator is told about the block.
+struct Request
+{
+    int m_Size;    // +0x00
+    int m_Align;   // +0x04
+};
+
+extern "C" void __cdecl sub_006EE890(Request* request, void* object);
+
+void __cdecl sub_004A7920(void* a1)
+{
+    (DAT_007C608C.*DAT_0072F1B4)();
+    Request request;
+    request.m_Size = 0x40;
+    request.m_Align = 4;
+    sub_006EE890(&request, a1);
+}
+
+// ============================================================================
 // [VERIFIED] sub_004A7960 = om::MetaAttribScalar<bool>::~MetaAttribScalar (0x004A7960, 7 B)
 // By: RRutherrfordd (Founder) | Flags: /O2 /Ot /Oy /G6 /Gd /GR /EHsc /Zp4
 // ============================================================================
@@ -95820,6 +95894,43 @@ void __cdecl sub_004A79B0(int arg)
     params.m_Field00 = 40;
     params.m_Field04 = 4;
     sub_006EE890(&params, arg);
+}
+
+// ============================================================================
+// [VERIFIED] sub_004A79F0 (0x004A79F0, 49 B)
+// By: RRutherrfordd (Founder) | Flags: /O2 /Ot /Oy /G6 /Gd /GR /EHsc /Zp4
+// ============================================================================
+// bin: pc
+// va: 0x004A79F0
+// what: Frees one object of this type: asks the type's name (and drops it), then gives the 0x20-byte block
+// what: back to the allocator.
+// tool: Claude Fable 5.2
+
+// sub_004A79F0 (PC 0x004A79F0, 49 bytes): the type's own operator delete
+// The type information of what the object is, and type_info::name through the import table.
+class Class_007C6110
+{
+};
+
+extern "C" Class_007C6110 DAT_007C6110;
+extern "C" void (Class_007C6110::*DAT_0072F1B4)();
+
+// What the allocator is told about the block.
+struct Request
+{
+    int m_Size;    // +0x00
+    int m_Align;   // +0x04
+};
+
+extern "C" void __cdecl sub_006EE890(Request* request, void* object);
+
+void __cdecl sub_004A79F0(void* a1)
+{
+    (DAT_007C6110.*DAT_0072F1B4)();
+    Request request;
+    request.m_Size = 0x20;
+    request.m_Align = 4;
+    sub_006EE890(&request, a1);
 }
 
 // ============================================================================
@@ -96083,6 +96194,189 @@ public:
 
 Class_004A7F00::~Class_004A7F00()
 {
+}
+
+// ============================================================================
+// [VERIFIED] sub_004A8020 = om::NewMetaAttrib_ArrayFixedFloat32 (0x004A8020, 127 B)
+// By: RRutherrfordd (Founder) | Flags: /O2 /Ot /Oy /G6 /Gd /GR /EHsc /Zp4
+// ============================================================================
+// bin: pc
+// va: 0x004A8020
+// what: om::NewMetaAttrib_ArrayFixedFloat32: asks the type's name (and drops it), takes 0x1C bytes from the allocator
+// what: and builds the attribute there from its three arguments; 0 when there is no memory.
+// tool: Claude Fable 5.2
+
+// om::NewMetaAttrib_ArrayFixedFloat32 (PC 0x004A8020, 127 bytes)
+// The type information of what the attribute holds, and type_info::name through the import table.
+class Class_007C6260
+{
+};
+
+extern "C" Class_007C6260 DAT_007C6260;
+extern "C" void (Class_007C6260::*DAT_0072F1B4)();
+extern "C" char DAT_0073B230[];   // the attribute's virtual table
+
+// What the allocator is asked for.
+struct Request
+{
+    int m_Size;    // +0x00
+    int m_Align;   // +0x04
+};
+
+void* __cdecl sub_006EE870(Request* request);
+
+// The attribute's own allocation.
+class Class_004A7B80
+{
+public:
+    static void* operator new(unsigned int size)
+    {
+        Request request;
+        request.m_Size = size;
+        request.m_Align = 4;
+        return sub_006EE870(&request);
+    }
+    static void operator delete(void* object);
+};
+
+struct Made : public Class_004A7B80
+{
+    Made(int a1, int a2, int a3)
+    {
+        sub_006F32B0(a1, a2, a3);
+        m_Table = DAT_0073B230;
+    }
+    void sub_006F32B0(int a1, int a2, int a3);   // the base set-up (om::MetaAttribBase)
+    void* m_Table;       // +0x00
+    char m_pad04[0x18];
+};
+
+Made* __cdecl sub_004A8020(int a1, int a2, int a3)
+{
+    (DAT_007C6260.*DAT_0072F1B4)();
+    return new Made(a1, a2, a3);
+}
+
+// ============================================================================
+// [VERIFIED] sub_004A80A0 = om::NewMetaAttrib_ArrayDynamicString (0x004A80A0, 127 B)
+// By: RRutherrfordd (Founder) | Flags: /O2 /Ot /Oy /G6 /Gd /GR /EHsc /Zp4
+// ============================================================================
+// bin: pc
+// va: 0x004A80A0
+// what: om::NewMetaAttrib_ArrayDynamicString: asks the type's name (and drops it), takes 0x1C bytes from the allocator
+// what: and builds the attribute there from its three arguments; 0 when there is no memory.
+// tool: Claude Fable 5.2
+
+// om::NewMetaAttrib_ArrayDynamicString (PC 0x004A80A0, 127 bytes)
+// The type information of what the attribute holds, and type_info::name through the import table.
+class Class_007C6200
+{
+};
+
+extern "C" Class_007C6200 DAT_007C6200;
+extern "C" void (Class_007C6200::*DAT_0072F1B4)();
+extern "C" char DAT_0073B244[];   // the attribute's virtual table
+
+// What the allocator is asked for.
+struct Request
+{
+    int m_Size;    // +0x00
+    int m_Align;   // +0x04
+};
+
+void* __cdecl sub_006EE870(Request* request);
+
+// The attribute's own allocation.
+class Class_004A7AB0
+{
+public:
+    static void* operator new(unsigned int size)
+    {
+        Request request;
+        request.m_Size = size;
+        request.m_Align = 4;
+        return sub_006EE870(&request);
+    }
+    static void operator delete(void* object);
+};
+
+struct Made : public Class_004A7AB0
+{
+    Made(int a1, int a2, int a3)
+    {
+        sub_006F32B0(a1, a2, a3);
+        m_Table = DAT_0073B244;
+    }
+    void sub_006F32B0(int a1, int a2, int a3);   // the base set-up (om::MetaAttribBase)
+    void* m_Table;       // +0x00
+    char m_pad04[0x18];
+};
+
+Made* __cdecl sub_004A80A0(int a1, int a2, int a3)
+{
+    (DAT_007C6200.*DAT_0072F1B4)();
+    return new Made(a1, a2, a3);
+}
+
+// ============================================================================
+// [VERIFIED] sub_004A8120 = om::NewMetaAttrib_ArrayDynamicArrayDynamicString (0x004A8120, 127 B)
+// By: RRutherrfordd (Founder) | Flags: /O2 /Ot /Oy /G6 /Gd /GR /EHsc /Zp4
+// ============================================================================
+// bin: pc
+// va: 0x004A8120
+// what: om::NewMetaAttrib_ArrayDynamicArrayDynamicString: asks the type's name (and drops it), takes 0x1C bytes from the allocator
+// what: and builds the attribute there from its three arguments; 0 when there is no memory.
+// tool: Claude Fable 5.2
+
+// om::NewMetaAttrib_ArrayDynamicArrayDynamicString (PC 0x004A8120, 127 bytes)
+// The type information of what the attribute holds, and type_info::name through the import table.
+class Class_007C62A0
+{
+};
+
+extern "C" Class_007C62A0 DAT_007C62A0;
+extern "C" void (Class_007C62A0::*DAT_0072F1B4)();
+extern "C" char DAT_0073B258[];   // the attribute's virtual table
+
+// What the allocator is asked for.
+struct Request
+{
+    int m_Size;    // +0x00
+    int m_Align;   // +0x04
+};
+
+void* __cdecl sub_006EE870(Request* request);
+
+// The attribute's own allocation.
+class Class_004A7BC0
+{
+public:
+    static void* operator new(unsigned int size)
+    {
+        Request request;
+        request.m_Size = size;
+        request.m_Align = 4;
+        return sub_006EE870(&request);
+    }
+    static void operator delete(void* object);
+};
+
+struct Made : public Class_004A7BC0
+{
+    Made(int a1, int a2, int a3)
+    {
+        sub_006F32B0(a1, a2, a3);
+        m_Table = DAT_0073B258;
+    }
+    void sub_006F32B0(int a1, int a2, int a3);   // the base set-up (om::MetaAttribBase)
+    void* m_Table;       // +0x00
+    char m_pad04[0x18];
+};
+
+Made* __cdecl sub_004A8120(int a1, int a2, int a3)
+{
+    (DAT_007C62A0.*DAT_0072F1B4)();
+    return new Made(a1, a2, a3);
 }
 
 // ============================================================================
@@ -364222,6 +364516,60 @@ Class_006F04F0* Class_006F04F0::sub_006F04F0(int a1, int a2, int a3, int a4)
     }
     DAT_0085D138 = 0;
     return this;
+}
+
+// ============================================================================
+// [VERIFIED] sub_006F05B0 = om::MetaAttrib<om::String>::MetaAttrib (0x006F05B0, 92 B)
+// By: RRutherrfordd (Founder) | Flags: /O2 /Ot /Oy /G6 /Gd /GR /EHsc /Zp4
+// ============================================================================
+// bin: pc
+// va: 0x006F05B0
+// what: om::MetaAttrib<om::String>::MetaAttrib: asks the type's name (and drops it), takes 0x1C bytes from the
+// what: allocator and builds the attribute there from its three arguments; 0 when there is no memory.
+// tool: Claude Fable 5.2
+
+// om::MetaAttrib<om::String>::MetaAttrib (PC 0x006F05B0, 92 bytes)
+// The type information of what the attribute holds, and type_info::name through the import table.
+class Class_007C634C
+{
+};
+
+extern "C" Class_007C634C DAT_007C634C;
+extern "C" void (Class_007C634C::*DAT_0072F1B4)();
+extern "C" char DAT_0073B21C[];   // the attribute's virtual table
+
+// What the allocator is asked for.
+struct Request
+{
+    int m_Size;    // +0x00
+    int m_Align;   // +0x04
+};
+
+void* __cdecl sub_006EE870(Request* request);
+
+struct Made
+{
+    static void* operator new(unsigned int size)
+    {
+        Request request;
+        request.m_Size = size;
+        request.m_Align = 4;
+        return sub_006EE870(&request);
+    }
+    Made(int a1, int a2, int a3)
+    {
+        sub_006F32B0(a1, a2, a3);
+        m_Table = DAT_0073B21C;
+    }
+    void sub_006F32B0(int a1, int a2, int a3) throw();   // the base set-up (om::MetaAttribBase); it cannot throw here: the function has no exception frame
+    void* m_Table;       // +0x00
+    char m_pad04[0x18];
+};
+
+Made* __cdecl sub_006F05B0(int a1, int a2, int a3)
+{
+    (DAT_007C634C.*DAT_0072F1B4)();
+    return new Made(a1, a2, a3);
 }
 
 // ============================================================================

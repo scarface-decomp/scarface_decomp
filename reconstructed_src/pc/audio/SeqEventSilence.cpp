@@ -1,9 +1,7 @@
 // ============================================================================
-// SCARFACE: THE WORLD IS YOURS — Retail PC Scarface.exe v1.00.2, audio/SeqEventSilence.cpp (2 verified)
+// SCARFACE: THE WORLD IS YOURS — Retail PC Scarface.exe v1.00.2, audio/SeqEventSilence.cpp (3 verified)
 // GENERATED from reports/verified_registry.json by portal/tools/registry_outputs.py. Do not edit.
-// PROGRESS: 2 of 3 functions matched (66.67%). NOT COMPLETE YET.
-// The 1 still to do are listed in their place in Original_Binary_Order_PC_1002.cpp as "// [TODO] address name (size)"
-// lines, so you can see what is missing and where; matched ones are the C++ itself.
+// PROGRESS: COMPLETE. All 3 functions are matched.
 // Every [VERIFIED] block compiled byte-for-byte with Microsoft (R) 32-bit C/C++ Optimizing Compiler Version 13.10.3052 for 80x86.
 // Blocks marked 'excerpt' are cut from the named source file and are built from that file;
 // every other block compiles on its own. The file as a whole is not one translation unit.
@@ -69,6 +67,79 @@ SeqEventSilence* SeqEventSilence::vfunc_04(int a1)
         sub_006EE890((int)DAT_007F7C4C, (int)this);
     }
     return this;
+}
+
+}
+
+// ============================================================================
+// [VERIFIED] audio::SeqEventSilence::vfunc_02 (0x006FA870, 112 B)
+// By: RRutherrfordd (Founder) | Flags: /O2 /Ot /Oy /G6 /Gd /GR /EHsc /Zp4
+// ============================================================================
+// bin: pc
+// va: 0x006FA870
+// what: Makes this event's command: takes memory from its command pool at 0x007F7C54, sets the command up
+// what: for this event there, and adds it (or nothing, when the pool is empty) to the list.
+// tool: Claude Fable 5.2
+
+// audio::SeqEventSilence::vfunc_02 (PC 0x006FA870, 112 bytes)
+extern "C" char DAT_007F7C54[];   // the pool these commands come from
+extern "C" char DAT_007737D0[];   // the command's virtual table
+
+void* __cdecl sub_006EE870(void* pool);
+
+inline void* operator new(unsigned int size, void* pool)
+{
+    return sub_006EE870(pool);
+}
+
+extern "C" int __cdecl sub_00401330(int a1, int a2);
+
+namespace audio {
+
+class SeqEventSilence;
+
+struct Command
+{
+    Command(SeqEventSilence* event);
+    void* m_Table;      // +0x00
+    SeqEventSilence* m_Event;   // +0x04
+    int m_Field08;      // +0x08
+    int m_Field0C;      // +0x0C
+    bool m_Field10;     // +0x10
+    int m_Field14;      // +0x14
+    float m_Field18;    // +0x18
+};
+
+class Class_007007A0
+{
+public:
+    void sub_007007A0(Command* command);
+};
+
+class SeqEventSilence
+{
+public:
+    void vfunc_02(Class_007007A0* a1);
+    char m_pad00[0x8];
+    int m_Field08;   // +0x08
+    int m_Field0C;   // +0x0C
+};
+
+inline Command::Command(SeqEventSilence* event)
+{
+    m_Event = event;
+    m_Field0C = 0;
+    m_Field10 = false;
+    m_Table = DAT_007737D0;
+    int b = event->m_Field0C;
+    int a = event->m_Field08;
+    m_Field18 = (float)sub_00401330(a, b);
+    m_Field14 = 0;
+}
+
+void SeqEventSilence::vfunc_02(Class_007007A0* a1)
+{
+    a1->sub_007007A0(new (DAT_007F7C54) Command(this));
 }
 
 }

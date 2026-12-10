@@ -1,5 +1,13 @@
 [
   {
+    "time": "2026-12-10 06:12:34",
+    "user": "RRutherrfordd (Founder)",
+    "action": "VERIFIED",
+    "symbol": "18 function(s) submitted by RRutherrfordd (Founder)",
+    "va": "",
+    "bytes": "checked again on import"
+  },
+  {
     "time": "2026-12-10 05:52:52",
     "user": "RRutherrfordd (Founder)",
     "action": "VERIFIED",
@@ -1983,13 +1991,5 @@
     "symbol": "2 look-alike(s) of AirplaneObject::vfunc_30",
     "va": "PC 0x00637ED0",
     "bytes": "same code, own addresses"
-  },
-  {
-    "time": "2026-12-07 01:07:59",
-    "user": "RRutherrfordd (Founder)",
-    "action": "VERIFIED",
-    "symbol": "AirplaneObject::vfunc_30",
-    "va": "PC 0x00637ED0",
-    "bytes": "54/54 B"
   }
 ]

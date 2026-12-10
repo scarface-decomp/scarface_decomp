@@ -1,8 +1,8 @@
 // ============================================================================
 // SCARFACE: THE WORLD IS YOURS — Retail PC Scarface.exe v1.00.2, every function in address order
 // GENERATED from reports/verified_registry.json by portal/tools/registry_outputs.py. Do not edit.
-// PROGRESS: 17,145 of 23,797 functions matched (72.05%). NOT COMPLETE YET.
-// The 6,652 still to do are listed in their place below as "// [TODO] address name (size)"
+// PROGRESS: 17,163 of 23,797 functions matched (72.12%). NOT COMPLETE YET.
+// The 6,634 still to do are listed in their place below as "// [TODO] address name (size)"
 // lines, so you can see what is missing and where; matched ones are the C++ itself.
 // Every [VERIFIED] block compiled byte-for-byte with Microsoft (R) 32-bit C/C++ Optimizing Compiler Version 13.10.3052 for 80x86.
 // Blocks marked 'excerpt' are cut from the named source file and are built from that file;
@@ -127377,7 +127377,43 @@ template <> void content::LoadInventory::DynamicCaster<FeHudSound>::vfunc_00(int
     sub_007027CC(a1, 0, (int)DAT_007B8D8C, (int)DAT_007C1838, 0);
 }
 
-// [TODO] 0x0049BD80 sub_0049BD80 (49 B)
+// ============================================================================
+// [VERIFIED] sub_0049BD80 (0x0049BD80, 49 B)
+// By: RRutherrfordd (Founder) | Flags: /O2 /Ot /Oy /G6 /Gd /GR /EHsc /Zp4
+// ============================================================================
+// bin: pc
+// va: 0x0049BD80
+// what: Frees one object of this type: asks the type's name (and drops it), then gives the 0x18-byte block
+// what: back to the allocator.
+// tool: Claude Fable 5.2
+
+// sub_0049BD80 (PC 0x0049BD80, 49 bytes): the type's own operator delete
+// The type information of what the attribute holds, and type_info::name through the import table.
+class Class_007C5A34
+{
+};
+
+extern "C" Class_007C5A34 DAT_007C5A34;
+extern "C" void (Class_007C5A34::*DAT_0072F1B4)();
+
+// What the allocator is told about the block.
+struct Request
+{
+    int m_Size;    // +0x00
+    int m_Align;   // +0x04
+};
+
+extern "C" void __cdecl sub_006EE890(Request* request, void* object);
+
+void __cdecl sub_0049BD80(void* a1)
+{
+    (DAT_007C5A34.*DAT_0072F1B4)();
+    Request request;
+    request.m_Size = 0x18;
+    request.m_Align = 4;
+    sub_006EE890(&request, a1);
+}
+
 // [TODO] 0x0049BDC0 sub_0049BDC0 (86 B)
 // [TODO] 0x0049BE20 sub_0049BE20 (126 B)
 // ============================================================================
@@ -132180,7 +132216,43 @@ MetaAttribBase* MetaAttribBase::vfunc_00(int a1)
 
 }
 
-// [TODO] 0x004A7920 sub_004A7920 (49 B)
+// ============================================================================
+// [VERIFIED] sub_004A7920 (0x004A7920, 49 B)
+// By: RRutherrfordd (Founder) | Flags: /O2 /Ot /Oy /G6 /Gd /GR /EHsc /Zp4
+// ============================================================================
+// bin: pc
+// va: 0x004A7920
+// what: Frees one object of this type: asks the type's name (and drops it), then gives the 0x40-byte block
+// what: back to the allocator.
+// tool: Claude Fable 5.2
+
+// sub_004A7920 (PC 0x004A7920, 49 bytes): the type's own operator delete
+// The type information of what the object is, and type_info::name through the import table.
+class Class_007C608C
+{
+};
+
+extern "C" Class_007C608C DAT_007C608C;
+extern "C" void (Class_007C608C::*DAT_0072F1B4)();
+
+// What the allocator is told about the block.
+struct Request
+{
+    int m_Size;    // +0x00
+    int m_Align;   // +0x04
+};
+
+extern "C" void __cdecl sub_006EE890(Request* request, void* object);
+
+void __cdecl sub_004A7920(void* a1)
+{
+    (DAT_007C608C.*DAT_0072F1B4)();
+    Request request;
+    request.m_Size = 0x40;
+    request.m_Align = 4;
+    sub_006EE890(&request, a1);
+}
+
 // ============================================================================
 // [VERIFIED] sub_004A7960 = om::MetaAttribScalar<bool>::~MetaAttribScalar (0x004A7960, 7 B)
 // By: RRutherrfordd (Founder) | Flags: /O2 /Ot /Oy /G6 /Gd /GR /EHsc /Zp4
@@ -132277,7 +132349,43 @@ void __cdecl sub_004A79B0(int arg)
     sub_006EE890(&params, arg);
 }
 
-// [TODO] 0x004A79F0 sub_004A79F0 (49 B)
+// ============================================================================
+// [VERIFIED] sub_004A79F0 (0x004A79F0, 49 B)
+// By: RRutherrfordd (Founder) | Flags: /O2 /Ot /Oy /G6 /Gd /GR /EHsc /Zp4
+// ============================================================================
+// bin: pc
+// va: 0x004A79F0
+// what: Frees one object of this type: asks the type's name (and drops it), then gives the 0x20-byte block
+// what: back to the allocator.
+// tool: Claude Fable 5.2
+
+// sub_004A79F0 (PC 0x004A79F0, 49 bytes): the type's own operator delete
+// The type information of what the object is, and type_info::name through the import table.
+class Class_007C6110
+{
+};
+
+extern "C" Class_007C6110 DAT_007C6110;
+extern "C" void (Class_007C6110::*DAT_0072F1B4)();
+
+// What the allocator is told about the block.
+struct Request
+{
+    int m_Size;    // +0x00
+    int m_Align;   // +0x04
+};
+
+extern "C" void __cdecl sub_006EE890(Request* request, void* object);
+
+void __cdecl sub_004A79F0(void* a1)
+{
+    (DAT_007C6110.*DAT_0072F1B4)();
+    Request request;
+    request.m_Size = 0x20;
+    request.m_Align = 4;
+    sub_006EE890(&request, a1);
+}
+
 // ============================================================================
 // [VERIFIED] sub_004A7A30 (0x004A7A30, 49 B)
 // By: RRutherrfordd (Founder) | Flags: /O2 /Ot /Oy /G6 /Gd /GR /EHsc /Zp4
@@ -132523,8 +132631,102 @@ void Class_004A7C60::sub_004A7C60(int a1, int a2)
     sub_006F33D0(a1, base + a2);
 }
 
-// [TODO] 0x004A7C80 om::MetaAttrib<container::ArrayFixed<float, 32>>::vfunc_00 (68 B)
-// [TODO] 0x004A7CD0 om::MetaAttrib<container::ArrayDynamic<container::ArrayDynamic<om::String, container::AllocatorNew>, container::AllocatorNew>>::vfunc_00 (68 B)
+// ============================================================================
+// [VERIFIED] om::MetaAttrib<container::ArrayFixed<float, 32>>::vfunc_00 (0x004A7C80, 68 B)
+// By: RRutherrfordd (Founder) | Flags: /O2 /Ot /Oy /G6 /Gd /GR /EHsc /Zp4
+// ============================================================================
+// bin: pc
+// va: 0x004A7C80
+// what: The deleting destructor: runs the destructor (0x004A7960) and, when asked to (bit 0), frees the
+// what: 0x1c-byte object the way the type's own operator delete does.
+// tool: Claude Fable 5.2
+
+// sub_004A7C80 (PC 0x004A7C80, 68 bytes)
+// The type information of what the object is, and type_info::name through the import table.
+class Class_007C6260
+{
+};
+
+extern "C" Class_007C6260 DAT_007C6260;
+extern "C" void (Class_007C6260::*DAT_0072F1B4)();
+
+// What the allocator is told about the block.
+struct Request
+{
+    int m_Size;    // +0x00
+    int m_Align;   // +0x04
+};
+
+extern "C" void __cdecl sub_006EE890(Request* request, void* object);
+
+class Class_004A7C80
+{
+public:
+    Class_004A7C80* sub_004A7C80(unsigned int a1);
+    void sub_004A7960();
+};
+
+Class_004A7C80* Class_004A7C80::sub_004A7C80(unsigned int a1)
+{
+    sub_004A7960();
+    if (a1 & 1) {
+        (DAT_007C6260.*DAT_0072F1B4)();
+        Request request;
+        request.m_Size = 0x1c;
+        request.m_Align = 4;
+        sub_006EE890(&request, this);
+    }
+    return this;
+}
+
+// ============================================================================
+// [VERIFIED] om::MetaAttrib<container::ArrayDynamic<container::ArrayDynamic<om::String, container::AllocatorNew>, container::AllocatorNew>>::vfunc_00 (0x004A7CD0, 68 B)
+// By: RRutherrfordd (Founder) | Flags: /O2 /Ot /Oy /G6 /Gd /GR /EHsc /Zp4
+// ============================================================================
+// bin: pc
+// va: 0x004A7CD0
+// what: The deleting destructor: runs the destructor (0x004A7960) and, when asked to (bit 0), frees the
+// what: 0x1c-byte object the way the type's own operator delete does.
+// tool: Claude Fable 5.2
+
+// sub_004A7CD0 (PC 0x004A7CD0, 68 bytes)
+// The type information of what the object is, and type_info::name through the import table.
+class Class_007C62A0
+{
+};
+
+extern "C" Class_007C62A0 DAT_007C62A0;
+extern "C" void (Class_007C62A0::*DAT_0072F1B4)();
+
+// What the allocator is told about the block.
+struct Request
+{
+    int m_Size;    // +0x00
+    int m_Align;   // +0x04
+};
+
+extern "C" void __cdecl sub_006EE890(Request* request, void* object);
+
+class Class_004A7CD0
+{
+public:
+    Class_004A7CD0* sub_004A7CD0(unsigned int a1);
+    void sub_004A7960();
+};
+
+Class_004A7CD0* Class_004A7CD0::sub_004A7CD0(unsigned int a1)
+{
+    sub_004A7960();
+    if (a1 & 1) {
+        (DAT_007C62A0.*DAT_0072F1B4)();
+        Request request;
+        request.m_Size = 0x1c;
+        request.m_Align = 4;
+        sub_006EE890(&request, this);
+    }
+    return this;
+}
+
 // ============================================================================
 // [VERIFIED] om::MetaAttribScalar<bool>::vfunc_01 (0x004A7D20, 26 B)
 // By: dnb4ever | Flags: /O2 /Ot /Oy /G6 /Gd /GR /EHsc /Zp4
@@ -132975,9 +133177,189 @@ template <> om::MetaAttribScalar<int>* om::MetaAttribScalar<int>::vfunc_00(int f
     return this;
 }
 
-// [TODO] 0x004A8020 sub_004A8020 (127 B)
-// [TODO] 0x004A80A0 sub_004A80A0 (127 B)
-// [TODO] 0x004A8120 sub_004A8120 (127 B)
+// ============================================================================
+// [VERIFIED] sub_004A8020 = om::NewMetaAttrib_ArrayFixedFloat32 (0x004A8020, 127 B)
+// By: RRutherrfordd (Founder) | Flags: /O2 /Ot /Oy /G6 /Gd /GR /EHsc /Zp4
+// ============================================================================
+// bin: pc
+// va: 0x004A8020
+// what: om::NewMetaAttrib_ArrayFixedFloat32: asks the type's name (and drops it), takes 0x1C bytes from the allocator
+// what: and builds the attribute there from its three arguments; 0 when there is no memory.
+// tool: Claude Fable 5.2
+
+// om::NewMetaAttrib_ArrayFixedFloat32 (PC 0x004A8020, 127 bytes)
+// The type information of what the attribute holds, and type_info::name through the import table.
+class Class_007C6260
+{
+};
+
+extern "C" Class_007C6260 DAT_007C6260;
+extern "C" void (Class_007C6260::*DAT_0072F1B4)();
+extern "C" char DAT_0073B230[];   // the attribute's virtual table
+
+// What the allocator is asked for.
+struct Request
+{
+    int m_Size;    // +0x00
+    int m_Align;   // +0x04
+};
+
+void* __cdecl sub_006EE870(Request* request);
+
+// The attribute's own allocation.
+class Class_004A7B80
+{
+public:
+    static void* operator new(unsigned int size)
+    {
+        Request request;
+        request.m_Size = size;
+        request.m_Align = 4;
+        return sub_006EE870(&request);
+    }
+    static void operator delete(void* object);
+};
+
+struct Made : public Class_004A7B80
+{
+    Made(int a1, int a2, int a3)
+    {
+        sub_006F32B0(a1, a2, a3);
+        m_Table = DAT_0073B230;
+    }
+    void sub_006F32B0(int a1, int a2, int a3);   // the base set-up (om::MetaAttribBase)
+    void* m_Table;       // +0x00
+    char m_pad04[0x18];
+};
+
+Made* __cdecl sub_004A8020(int a1, int a2, int a3)
+{
+    (DAT_007C6260.*DAT_0072F1B4)();
+    return new Made(a1, a2, a3);
+}
+
+// ============================================================================
+// [VERIFIED] sub_004A80A0 = om::NewMetaAttrib_ArrayDynamicString (0x004A80A0, 127 B)
+// By: RRutherrfordd (Founder) | Flags: /O2 /Ot /Oy /G6 /Gd /GR /EHsc /Zp4
+// ============================================================================
+// bin: pc
+// va: 0x004A80A0
+// what: om::NewMetaAttrib_ArrayDynamicString: asks the type's name (and drops it), takes 0x1C bytes from the allocator
+// what: and builds the attribute there from its three arguments; 0 when there is no memory.
+// tool: Claude Fable 5.2
+
+// om::NewMetaAttrib_ArrayDynamicString (PC 0x004A80A0, 127 bytes)
+// The type information of what the attribute holds, and type_info::name through the import table.
+class Class_007C6200
+{
+};
+
+extern "C" Class_007C6200 DAT_007C6200;
+extern "C" void (Class_007C6200::*DAT_0072F1B4)();
+extern "C" char DAT_0073B244[];   // the attribute's virtual table
+
+// What the allocator is asked for.
+struct Request
+{
+    int m_Size;    // +0x00
+    int m_Align;   // +0x04
+};
+
+void* __cdecl sub_006EE870(Request* request);
+
+// The attribute's own allocation.
+class Class_004A7AB0
+{
+public:
+    static void* operator new(unsigned int size)
+    {
+        Request request;
+        request.m_Size = size;
+        request.m_Align = 4;
+        return sub_006EE870(&request);
+    }
+    static void operator delete(void* object);
+};
+
+struct Made : public Class_004A7AB0
+{
+    Made(int a1, int a2, int a3)
+    {
+        sub_006F32B0(a1, a2, a3);
+        m_Table = DAT_0073B244;
+    }
+    void sub_006F32B0(int a1, int a2, int a3);   // the base set-up (om::MetaAttribBase)
+    void* m_Table;       // +0x00
+    char m_pad04[0x18];
+};
+
+Made* __cdecl sub_004A80A0(int a1, int a2, int a3)
+{
+    (DAT_007C6200.*DAT_0072F1B4)();
+    return new Made(a1, a2, a3);
+}
+
+// ============================================================================
+// [VERIFIED] sub_004A8120 = om::NewMetaAttrib_ArrayDynamicArrayDynamicString (0x004A8120, 127 B)
+// By: RRutherrfordd (Founder) | Flags: /O2 /Ot /Oy /G6 /Gd /GR /EHsc /Zp4
+// ============================================================================
+// bin: pc
+// va: 0x004A8120
+// what: om::NewMetaAttrib_ArrayDynamicArrayDynamicString: asks the type's name (and drops it), takes 0x1C bytes from the allocator
+// what: and builds the attribute there from its three arguments; 0 when there is no memory.
+// tool: Claude Fable 5.2
+
+// om::NewMetaAttrib_ArrayDynamicArrayDynamicString (PC 0x004A8120, 127 bytes)
+// The type information of what the attribute holds, and type_info::name through the import table.
+class Class_007C62A0
+{
+};
+
+extern "C" Class_007C62A0 DAT_007C62A0;
+extern "C" void (Class_007C62A0::*DAT_0072F1B4)();
+extern "C" char DAT_0073B258[];   // the attribute's virtual table
+
+// What the allocator is asked for.
+struct Request
+{
+    int m_Size;    // +0x00
+    int m_Align;   // +0x04
+};
+
+void* __cdecl sub_006EE870(Request* request);
+
+// The attribute's own allocation.
+class Class_004A7BC0
+{
+public:
+    static void* operator new(unsigned int size)
+    {
+        Request request;
+        request.m_Size = size;
+        request.m_Align = 4;
+        return sub_006EE870(&request);
+    }
+    static void operator delete(void* object);
+};
+
+struct Made : public Class_004A7BC0
+{
+    Made(int a1, int a2, int a3)
+    {
+        sub_006F32B0(a1, a2, a3);
+        m_Table = DAT_0073B258;
+    }
+    void sub_006F32B0(int a1, int a2, int a3);   // the base set-up (om::MetaAttribBase)
+    void* m_Table;       // +0x00
+    char m_pad04[0x18];
+};
+
+Made* __cdecl sub_004A8120(int a1, int a2, int a3)
+{
+    (DAT_007C62A0.*DAT_0072F1B4)();
+    return new Made(a1, a2, a3);
+}
+
 // ============================================================================
 // [VERIFIED] om::MetaAttribScalar<bool>::vfunc_03 (0x004A81A0, 16 B)
 // By: RRutherrfordd (Founder) | Flags: /O2 /Ot /Oy /G6 /Gd /GR /EHsc /Zp4
@@ -133015,7 +133397,54 @@ template <> void om::MetaAttribScalar<bool>::vfunc_03(int a1)
     *(bool*)(a1 + m_Field14) = m_Field1E;
 }
 
-// [TODO] 0x004A81B0 om::MetaAttribScalar<bool>::vfunc_00 (68 B)
+// ============================================================================
+// [VERIFIED] om::MetaAttribScalar<bool>::vfunc_00 (0x004A81B0, 68 B)
+// By: RRutherrfordd (Founder) | Flags: /O2 /Ot /Oy /G6 /Gd /GR /EHsc /Zp4
+// ============================================================================
+// bin: pc
+// va: 0x004A81B0
+// what: The deleting destructor: runs the destructor (0x004A7960) and, when asked to (bit 0), frees the
+// what: 0x20-byte object the way the type's own operator delete does.
+// tool: Claude Fable 5.2
+
+// sub_004A81B0 (PC 0x004A81B0, 68 bytes)
+// The type information of what the object is, and type_info::name through the import table.
+class Class_007C6110
+{
+};
+
+extern "C" Class_007C6110 DAT_007C6110;
+extern "C" void (Class_007C6110::*DAT_0072F1B4)();
+
+// What the allocator is told about the block.
+struct Request
+{
+    int m_Size;    // +0x00
+    int m_Align;   // +0x04
+};
+
+extern "C" void __cdecl sub_006EE890(Request* request, void* object);
+
+class Class_004A81B0
+{
+public:
+    Class_004A81B0* sub_004A81B0(unsigned int a1);
+    void sub_004A7960();
+};
+
+Class_004A81B0* Class_004A81B0::sub_004A81B0(unsigned int a1)
+{
+    sub_004A7960();
+    if (a1 & 1) {
+        (DAT_007C6110.*DAT_0072F1B4)();
+        Request request;
+        request.m_Size = 0x20;
+        request.m_Align = 4;
+        sub_006EE890(&request, this);
+    }
+    return this;
+}
+
 // ============================================================================
 // [VERIFIED] om::MetaAttrib<container::ArrayDynamic<om::String, container::AllocatorNew>>::vfunc_02 (0x004A8200, 26 B)
 // By: dnb4ever | Flags: /O2 /Ot /Oy /G6 /Gd /GR /EHsc /Zp4
@@ -617773,7 +618202,60 @@ template <> int om::EntityType<audio::LayerTemplate>::vfunc_01(int a1)
     return r_eax;
 }
 
-// [TODO] 0x006F05B0 sub_006F05B0 (92 B)
+// ============================================================================
+// [VERIFIED] sub_006F05B0 = om::MetaAttrib<om::String>::MetaAttrib (0x006F05B0, 92 B)
+// By: RRutherrfordd (Founder) | Flags: /O2 /Ot /Oy /G6 /Gd /GR /EHsc /Zp4
+// ============================================================================
+// bin: pc
+// va: 0x006F05B0
+// what: om::MetaAttrib<om::String>::MetaAttrib: asks the type's name (and drops it), takes 0x1C bytes from the
+// what: allocator and builds the attribute there from its three arguments; 0 when there is no memory.
+// tool: Claude Fable 5.2
+
+// om::MetaAttrib<om::String>::MetaAttrib (PC 0x006F05B0, 92 bytes)
+// The type information of what the attribute holds, and type_info::name through the import table.
+class Class_007C634C
+{
+};
+
+extern "C" Class_007C634C DAT_007C634C;
+extern "C" void (Class_007C634C::*DAT_0072F1B4)();
+extern "C" char DAT_0073B21C[];   // the attribute's virtual table
+
+// What the allocator is asked for.
+struct Request
+{
+    int m_Size;    // +0x00
+    int m_Align;   // +0x04
+};
+
+void* __cdecl sub_006EE870(Request* request);
+
+struct Made
+{
+    static void* operator new(unsigned int size)
+    {
+        Request request;
+        request.m_Size = size;
+        request.m_Align = 4;
+        return sub_006EE870(&request);
+    }
+    Made(int a1, int a2, int a3)
+    {
+        sub_006F32B0(a1, a2, a3);
+        m_Table = DAT_0073B21C;
+    }
+    void sub_006F32B0(int a1, int a2, int a3) throw();   // the base set-up (om::MetaAttribBase); it cannot throw here: the function has no exception frame
+    void* m_Table;       // +0x00
+    char m_pad04[0x18];
+};
+
+Made* __cdecl sub_006F05B0(int a1, int a2, int a3)
+{
+    (DAT_007C634C.*DAT_0072F1B4)();
+    return new Made(a1, a2, a3);
+}
+
 // [TODO] 0x006F0610 audio::LayerTemplate::vfunc_03 (99 B)
 // [TODO] 0x006F0680 sub_006F0680 (766 B)
 // ============================================================================
@@ -623904,7 +624386,70 @@ SeqEventConditionElse* SeqEventConditionElse::vfunc_04(int a1)
 
 }
 
-// [TODO] 0x006F76C0 audio::SeqEventCondition::vfunc_02 (72 B)
+// ============================================================================
+// [VERIFIED] audio::SeqEventCondition::vfunc_02 (0x006F76C0, 72 B)
+// By: RRutherrfordd (Founder) | Flags: /O2 /Ot /Oy /G6 /Gd /GR /EHsc /Zp4
+// ============================================================================
+// bin: pc
+// va: 0x006F76C0
+// what: Makes this event's command: takes memory from its command pool at 0x007F733C, sets the command up
+// what: for this event there, and adds it (or nothing, when the pool is empty) to the list.
+// tool: Claude Fable 5.2
+
+// audio::SeqEventCondition::vfunc_02 (PC 0x006F76C0, 72 bytes)
+extern "C" char DAT_007F733C[];   // the pool these commands come from
+extern "C" char DAT_00773120[];   // the command's virtual table
+
+void* __cdecl sub_006EE870(void* pool);
+
+inline void* operator new(unsigned int size, void* pool)
+{
+    return sub_006EE870(pool);
+}
+
+namespace audio {
+
+class SeqEventCondition;
+
+struct Command
+{
+    Command(SeqEventCondition* event);
+    void* m_Table;      // +0x00
+    int m_Field04;      // +0x04
+    SeqEventCondition* m_Event;   // +0x08
+    int m_Field0C;      // +0x0C
+    int m_Field10;      // +0x10
+};
+
+class Class_00700740
+{
+public:
+    void sub_00700740(Command* command);
+};
+
+class SeqEventCondition
+{
+public:
+    void vfunc_02(Class_00700740* a1);
+    char m_pad00[0x1C];
+    int m_Field1C;   // +0x1C
+};
+
+inline Command::Command(SeqEventCondition* event)
+{
+    m_Field0C = event->m_Field1C;
+    m_Table = DAT_00773120;
+    m_Event = event;
+    m_Field10 = -1;
+}
+
+void SeqEventCondition::vfunc_02(Class_00700740* a1)
+{
+    a1->sub_00700740(new (DAT_007F733C) Command(this));
+}
+
+}
+
 // [TODO] 0x006F7710 audio::SeqCommandCondition::vfunc_00 (213 B)
 // ============================================================================
 // [VERIFIED] audio::SeqEventType<audio::SeqEventConditionElse>::vfunc_01 (0x006F77F0, 58 B)
@@ -624617,7 +625162,73 @@ L_3C:
 
 }
 
-// [TODO] 0x006F7E10 audio::SeqEventWaitBeat::vfunc_02 (73 B)
+// ============================================================================
+// [VERIFIED] audio::SeqEventWaitBeat::vfunc_02 (0x006F7E10, 73 B)
+// By: RRutherrfordd (Founder) | Flags: /O2 /Ot /Oy /G6 /Gd /GR /EHsc /Zp4
+// ============================================================================
+// bin: pc
+// va: 0x006F7E10
+// what: Makes this event's command: takes memory from its command pool at 0x007F7478, sets the command up
+// what: for this event there, and adds it (or nothing, when the pool is empty) to the list.
+// tool: Claude Fable 5.2
+
+// audio::SeqEventWaitBeat::vfunc_02 (PC 0x006F7E10, 73 bytes)
+extern "C" char DAT_007F7478[];   // the pool these commands come from
+extern "C" char DAT_00773234[];   // the command's virtual table
+
+void* __cdecl sub_006EE870(void* pool);
+
+inline void* operator new(unsigned int size, void* pool)
+{
+    return sub_006EE870(pool);
+}
+
+namespace audio {
+
+class SeqEventWaitBeat;
+
+struct Command
+{
+    Command(SeqEventWaitBeat* event)
+    {
+        m_Event = event;
+        m_Field0C = 0;
+        m_Field10 = false;
+        m_Table = DAT_00773234;
+        m_Field14 = 0;
+        m_Field18 = 0;
+    }
+    void* m_Table;      // +0x00
+    SeqEventWaitBeat* m_Event;   // +0x04
+    int m_Field08;      // +0x08
+    int m_Field0C;      // +0x0C
+    bool m_Field10;     // +0x10
+    int m_Field14;      // +0x14
+    int m_Field18;      // +0x18
+    int m_Field1C;      // +0x1C
+    bool m_Field20;     // +0x20
+};
+
+class Class_007007A0
+{
+public:
+    void sub_007007A0(Command* command);
+};
+
+class SeqEventWaitBeat
+{
+public:
+    void vfunc_02(Class_007007A0* a1);
+
+};
+
+void SeqEventWaitBeat::vfunc_02(Class_007007A0* a1)
+{
+    a1->sub_007007A0(new (DAT_007F7478) Command(this));
+}
+
+}
+
 // ============================================================================
 // [VERIFIED] audio::SeqEventType<audio::SeqEventWaitBeat>::vfunc_01 (0x006F7E60, 27 B)
 // By: RRutherrfordd (Founder) | Flags: /O2 /Ot /Oy /G6 /Gd /GR /EHsc /Zp4
@@ -628519,7 +629130,79 @@ void __cdecl sub_006F9F50(void)
     first.sub_006EBBD0();
 }
 
-// [TODO] 0x006F9FD0 audio::SeqEventStream::vfunc_02 (96 B)
+// ============================================================================
+// [VERIFIED] audio::SeqEventStream::vfunc_02 (0x006F9FD0, 96 B)
+// By: RRutherrfordd (Founder) | Flags: /O2 /Ot /Oy /G6 /Gd /GR /EHsc /Zp4
+// ============================================================================
+// bin: pc
+// va: 0x006F9FD0
+// what: Makes this event's command: takes memory from its command pool at 0x007F7BB8, sets the command up
+// what: for this event there, and adds it (or nothing, when the pool is empty) to the list.
+// tool: Claude Fable 5.2
+
+// audio::SeqEventStream::vfunc_02 (PC 0x006F9FD0, 96 bytes)
+extern "C" char DAT_007F7BB8[];   // the pool these commands come from
+extern "C" char DAT_00773768[];   // the command's virtual table
+
+void* __cdecl sub_006EE870(void* pool);
+
+inline void* operator new(unsigned int size, void* pool)
+{
+    return sub_006EE870(pool);
+}
+
+namespace audio {
+
+class SeqEventStream;
+
+struct Command
+{
+    Command(SeqEventStream* event);
+    void* m_Table;      // +0x00
+    SeqEventStream* m_Event;   // +0x04
+    int m_Field08;      // +0x08
+    int m_Field0C;      // +0x0C
+    bool m_Field10;     // +0x10
+    int m_Field14;      // +0x14
+    int m_Field18;      // +0x18
+    int m_Field1C;      // +0x1C
+    int m_Field20;      // +0x20
+    struct Part { void sub_006F1340(); int m_Field00; } m_Field24;   // +0x24
+};
+
+class Class_007007A0
+{
+public:
+    void sub_007007A0(Command* command);
+};
+
+class SeqEventStream
+{
+public:
+    void vfunc_02(Class_007007A0* a1);
+
+};
+
+inline Command::Command(SeqEventStream* event)
+{
+    m_Event = event;
+    m_Field0C = 0;
+    m_Field10 = true;
+    m_Table = DAT_00773768;
+    m_Field14 = -1;
+    m_Field18 = -1;
+    m_Field1C = 0;
+    m_Field20 = 0;
+    m_Field24.sub_006F1340();
+}
+
+void SeqEventStream::vfunc_02(Class_007007A0* a1)
+{
+    a1->sub_007007A0(new (DAT_007F7BB8) Command(this));
+}
+
+}
+
 // [TODO] 0x006FA030 sub_006FA030 (824 B)
 // ============================================================================
 // [VERIFIED] audio::SeqActionStream::vfunc_01 (0x006FA370, 133 B)
@@ -628908,7 +629591,79 @@ void __cdecl sub_006FA7F0(void)
     first.sub_006EBBD0();
 }
 
-// [TODO] 0x006FA870 audio::SeqEventSilence::vfunc_02 (112 B)
+// ============================================================================
+// [VERIFIED] audio::SeqEventSilence::vfunc_02 (0x006FA870, 112 B)
+// By: RRutherrfordd (Founder) | Flags: /O2 /Ot /Oy /G6 /Gd /GR /EHsc /Zp4
+// ============================================================================
+// bin: pc
+// va: 0x006FA870
+// what: Makes this event's command: takes memory from its command pool at 0x007F7C54, sets the command up
+// what: for this event there, and adds it (or nothing, when the pool is empty) to the list.
+// tool: Claude Fable 5.2
+
+// audio::SeqEventSilence::vfunc_02 (PC 0x006FA870, 112 bytes)
+extern "C" char DAT_007F7C54[];   // the pool these commands come from
+extern "C" char DAT_007737D0[];   // the command's virtual table
+
+void* __cdecl sub_006EE870(void* pool);
+
+inline void* operator new(unsigned int size, void* pool)
+{
+    return sub_006EE870(pool);
+}
+
+extern "C" int __cdecl sub_00401330(int a1, int a2);
+
+namespace audio {
+
+class SeqEventSilence;
+
+struct Command
+{
+    Command(SeqEventSilence* event);
+    void* m_Table;      // +0x00
+    SeqEventSilence* m_Event;   // +0x04
+    int m_Field08;      // +0x08
+    int m_Field0C;      // +0x0C
+    bool m_Field10;     // +0x10
+    int m_Field14;      // +0x14
+    float m_Field18;    // +0x18
+};
+
+class Class_007007A0
+{
+public:
+    void sub_007007A0(Command* command);
+};
+
+class SeqEventSilence
+{
+public:
+    void vfunc_02(Class_007007A0* a1);
+    char m_pad00[0x8];
+    int m_Field08;   // +0x08
+    int m_Field0C;   // +0x0C
+};
+
+inline Command::Command(SeqEventSilence* event)
+{
+    m_Event = event;
+    m_Field0C = 0;
+    m_Field10 = false;
+    m_Table = DAT_007737D0;
+    int b = event->m_Field0C;
+    int a = event->m_Field08;
+    m_Field18 = (float)sub_00401330(a, b);
+    m_Field14 = 0;
+}
+
+void SeqEventSilence::vfunc_02(Class_007007A0* a1)
+{
+    a1->sub_007007A0(new (DAT_007F7C54) Command(this));
+}
+
+}
+
 // ============================================================================
 // [VERIFIED] audio::SeqEventLogicRepeat::vfunc_01 (0x006FA8E0, 109 B)
 // By: RRutherrfordd (Founder) | Flags: /O2 /Ot /Oy /G6 /Gd /GR /EHsc /Zp4
@@ -629191,7 +629946,56 @@ void sub_006FAB90_Obj::sub_006FAB90(int a1)
 }
 
 // [TODO] 0x006FAC10 audio::SeqEventType<audio::SeqEventLogicRepeat>::vfunc_01 (63 B)
-// [TODO] 0x006FAC50 audio::SeqEventLogicRepeat::vfunc_02 (58 B)
+// ============================================================================
+// [VERIFIED] audio::SeqEventLogicRepeat::vfunc_02 (0x006FAC50, 58 B)
+// By: RRutherrfordd (Founder) | Flags: /O2 /Ot /Oy /G6 /Gd /GR /EHsc /Zp4
+// ============================================================================
+// bin: pc
+// va: 0x006FAC50
+// what: Makes this event's command: takes memory from the command pool at 0x007F7D00, builds a
+// what: repeat command for this event there, and adds it (or nothing, when the pool is empty) to the list.
+// tool: Claude Fable 5.2
+
+// audio::SeqEventLogicRepeat::vfunc_02 (PC 0x006FAC50, 58 bytes)
+extern "C" char DAT_007F7D00[];   // the pool these commands come from
+
+void* __cdecl sub_006EE870(void* pool);
+
+inline void* operator new(unsigned int size, void* pool)
+{
+    return sub_006EE870(pool);
+}
+
+namespace audio {
+
+class SeqEventLogicRepeat;
+
+class Class_006FAAE0
+{
+public:
+    Class_006FAAE0(SeqEventLogicRepeat* event);
+    int m_Field00;
+};
+
+class Class_00700740
+{
+public:
+    void sub_00700740(Class_006FAAE0* command);
+};
+
+class SeqEventLogicRepeat
+{
+public:
+    void vfunc_02(Class_00700740* a1);
+};
+
+void SeqEventLogicRepeat::vfunc_02(Class_00700740* a1)
+{
+    a1->sub_00700740(new (DAT_007F7D00) Class_006FAAE0(this));
+}
+
+}
+
 // ============================================================================
 // [VERIFIED] audio::SeqEventLogicOr::vfunc_01 (0x006FAC90, 64 B)
 // By: RRutherrfordd (Founder) | Flags: /O2 /Ot /Oy /G6 /Gd /GR /EHsc /Zp4
@@ -629407,7 +630211,63 @@ SeqEventLogicOr* SeqEventLogicOr::vfunc_04(int a1)
 
 }
 
-// [TODO] 0x006FAE00 audio::SeqEventLogicOr::vfunc_02 (59 B)
+// ============================================================================
+// [VERIFIED] audio::SeqEventLogicOr::vfunc_02 (0x006FAE00, 59 B)
+// By: RRutherrfordd (Founder) | Flags: /O2 /Ot /Oy /G6 /Gd /GR /EHsc /Zp4
+// ============================================================================
+// bin: pc
+// va: 0x006FAE00
+// what: Makes this event's command: takes memory from its command pool at 0x007F7D9C, sets the command up
+// what: for this event there, and adds it (or nothing, when the pool is empty) to the list.
+// tool: Claude Fable 5.2
+
+// audio::SeqEventLogicOr::vfunc_02 (PC 0x006FAE00, 59 bytes)
+extern "C" char DAT_007F7D9C[];   // the pool these commands come from
+extern "C" char DAT_00773874[];   // the command's virtual table
+
+void* __cdecl sub_006EE870(void* pool);
+
+inline void* operator new(unsigned int size, void* pool)
+{
+    return sub_006EE870(pool);
+}
+
+namespace audio {
+
+class SeqEventLogicOr;
+
+struct Command
+{
+    Command(SeqEventLogicOr* event)
+    {
+        m_Table = DAT_00773874;
+        m_Event = event;
+    }
+    void* m_Table;      // +0x00
+    int m_Field04;      // +0x04
+    SeqEventLogicOr* m_Event;   // +0x08
+};
+
+class Class_00700740
+{
+public:
+    void sub_00700740(Command* command);
+};
+
+class SeqEventLogicOr
+{
+public:
+    void vfunc_02(Class_00700740* a1);
+
+};
+
+void SeqEventLogicOr::vfunc_02(Class_00700740* a1)
+{
+    a1->sub_00700740(new (DAT_007F7D9C) Command(this));
+}
+
+}
+
 // [TODO] 0x006FAE40 audio::SeqCommandLogicOr::vfunc_00 (290 B)
 // ============================================================================
 // [VERIFIED] audio::SeqEventType<audio::SeqEventLogicOr>::vfunc_01 (0x006FAF70, 62 B)
@@ -629719,7 +630579,74 @@ SeqEventCrossFade* SeqEventCrossFade::vfunc_04(int a1)
 }
 
 // [TODO] 0x006FB290 audio::SeqEventCrossFade::vfunc_01 (194 B)
-// [TODO] 0x006FB360 audio::SeqEventCrossFade::vfunc_02 (76 B)
+// ============================================================================
+// [VERIFIED] audio::SeqEventCrossFade::vfunc_02 (0x006FB360, 76 B)
+// By: RRutherrfordd (Founder) | Flags: /O2 /Ot /Oy /G6 /Gd /GR /EHsc /Zp4
+// ============================================================================
+// bin: pc
+// va: 0x006FB360
+// what: Makes this event's command: takes memory from its command pool at 0x007F7E40, sets the command up
+// what: for this event there, and adds it (or nothing, when the pool is empty) to the list.
+// tool: Claude Fable 5.2
+
+// audio::SeqEventCrossFade::vfunc_02 (PC 0x006FB360, 76 bytes)
+extern "C" char DAT_007F7E40[];   // the pool these commands come from
+extern "C" char DAT_007738C8[];   // the command's virtual table
+
+void* __cdecl sub_006EE870(void* pool);
+
+inline void* operator new(unsigned int size, void* pool)
+{
+    return sub_006EE870(pool);
+}
+
+namespace audio {
+
+class SeqEventCrossFade;
+
+struct Command
+{
+    Command(SeqEventCrossFade* event)
+    {
+        m_Event = event;
+        m_Field0C = 0;
+        m_Field10 = false;
+        m_Table = DAT_007738C8;
+        m_Field14 = 0;
+        m_Field18 = 0;
+        m_Field1C = 0;
+    }
+    void* m_Table;      // +0x00
+    SeqEventCrossFade* m_Event;   // +0x04
+    int m_Field08;      // +0x08
+    int m_Field0C;      // +0x0C
+    bool m_Field10;     // +0x10
+    int m_Field14;      // +0x14
+    int m_Field18;      // +0x18
+    int m_Field1C;      // +0x1C
+    bool m_Field20;     // +0x20
+};
+
+class Class_007007A0
+{
+public:
+    void sub_007007A0(Command* command);
+};
+
+class SeqEventCrossFade
+{
+public:
+    void vfunc_02(Class_007007A0* a1);
+
+};
+
+void SeqEventCrossFade::vfunc_02(Class_007007A0* a1)
+{
+    a1->sub_007007A0(new (DAT_007F7E40) Command(this));
+}
+
+}
+
 // [TODO] 0x006FB3B0 audio::SeqActionCrossFade::vfunc_05 (181 B)
 // ============================================================================
 // [VERIFIED] sub_006FB470 (0x006FB470, 52 B)
@@ -630120,7 +631047,75 @@ void __cdecl sub_006FBC20(void)
 }
 
 // [TODO] 0x006FBCA0 audio::SeqEventClip::vfunc_00 (104 B)
-// [TODO] 0x006FBD10 audio::SeqEventClip::vfunc_02 (79 B)
+// ============================================================================
+// [VERIFIED] audio::SeqEventClip::vfunc_02 (0x006FBD10, 79 B)
+// By: RRutherrfordd (Founder) | Flags: /O2 /Ot /Oy /G6 /Gd /GR /EHsc /Zp4
+// ============================================================================
+// bin: pc
+// va: 0x006FBD10
+// what: Makes this event's command: takes memory from its command pool at 0x007F7EB4, sets the command up
+// what: for this event there, and adds it (or nothing, when the pool is empty) to the list.
+// tool: Claude Fable 5.2
+
+// audio::SeqEventClip::vfunc_02 (PC 0x006FBD10, 79 bytes)
+extern "C" char DAT_007F7EB4[];   // the pool these commands come from
+extern "C" char DAT_00773958[];   // the command's virtual table
+
+void* __cdecl sub_006EE870(void* pool);
+
+inline void* operator new(unsigned int size, void* pool)
+{
+    return sub_006EE870(pool);
+}
+
+namespace audio {
+
+class SeqEventClip;
+
+struct Command
+{
+    Command(SeqEventClip* event)
+    {
+        m_Event = event;
+        m_Field0C = 0;
+        m_Field10 = false;
+        m_Table = DAT_00773958;
+        m_Field14 = 0;
+        m_Field18 = 0;
+        m_Field1C = 0;
+        m_Field20 = false;
+    }
+    void* m_Table;      // +0x00
+    SeqEventClip* m_Event;   // +0x04
+    int m_Field08;      // +0x08
+    int m_Field0C;      // +0x0C
+    bool m_Field10;     // +0x10
+    int m_Field14;      // +0x14
+    int m_Field18;      // +0x18
+    int m_Field1C;      // +0x1C
+    bool m_Field20;     // +0x20
+};
+
+class Class_007007A0
+{
+public:
+    void sub_007007A0(Command* command);
+};
+
+class SeqEventClip
+{
+public:
+    void vfunc_02(Class_007007A0* a1);
+
+};
+
+void SeqEventClip::vfunc_02(Class_007007A0* a1)
+{
+    a1->sub_007007A0(new (DAT_007F7EB4) Command(this));
+}
+
+}
+
 // [TODO] 0x006FBD60 audio::SeqActionClip::vfunc_05 (472 B)
 // ============================================================================
 // [VERIFIED] audio::SeqActionClip::vfunc_01 (0x006FBF40, 105 B)
