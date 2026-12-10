@@ -1,5 +1,37 @@
 [
   {
+    "time": "2026-12-10 07:36:33",
+    "user": "RRutherrfordd (Founder)",
+    "action": "VERIFIED",
+    "symbol": "14 function(s) submitted by RRutherrfordd (Founder)",
+    "va": "",
+    "bytes": "checked again on import"
+  },
+  {
+    "time": "2026-12-10 07:36:00",
+    "user": "RRutherrfordd (Founder)",
+    "action": "VERIFIED",
+    "symbol": "1 look-alike(s) of sub_00529DD0",
+    "va": "PC 0x00529DD0",
+    "bytes": "same code, own addresses"
+  },
+  {
+    "time": "2026-12-10 07:35:58",
+    "user": "RRutherrfordd (Founder)",
+    "action": "VERIFIED",
+    "symbol": "1 look-alike(s) of sub_004828A0",
+    "va": "PC 0x004828A0",
+    "bytes": "same code, own addresses"
+  },
+  {
+    "time": "2026-12-10 07:35:58",
+    "user": "RRutherrfordd (Founder)",
+    "action": "VERIFIED",
+    "symbol": "1 look-alike(s) of sub_00482750",
+    "va": "PC 0x00482750",
+    "bytes": "same code, own addresses"
+  },
+  {
     "time": "2026-12-10 07:26:48",
     "user": "RRutherrfordd (Founder)",
     "action": "VERIFIED",
@@ -1960,36 +1992,5 @@
     "action": "REVISED",
     "symbol": "pure3d::ShadowMeshVertices::vfunc_03",
     "va": "PC 0x006805D0"
-  },
-  {
-    "time": "2026-12-07 01:16:52",
-    "user": "RRutherrfordd (Founder)",
-    "action": "NAMED",
-    "symbol": "pure3d::ShadowMeshVertices::ScalarDeletingDestructor",
-    "va": "PC 0x006805D0",
-    "bytes": "pure3d::ShadowMeshVertices::vfunc_03"
-  },
-  {
-    "time": "2026-12-07 01:16:33",
-    "user": "RRutherrfordd (Founder)",
-    "action": "VERIFIED",
-    "symbol": "1 look-alike(s) of pure3d::ShadowMeshVertices::vfunc_03",
-    "va": "PC 0x006805D0",
-    "bytes": "same code, own addresses"
-  },
-  {
-    "time": "2026-12-07 01:15:59",
-    "user": "RRutherrfordd (Founder)",
-    "action": "VERIFIED",
-    "symbol": "pure3d::ShadowMeshVertices::vfunc_03",
-    "va": "PC 0x006805D0",
-    "bytes": "58/58 B"
-  },
-  {
-    "time": "2026-12-07 01:14:03",
-    "user": "RRutherrfordd (Founder)",
-    "action": "REVISED",
-    "symbol": "AirplaneObject::vfunc_30",
-    "va": "PC 0x00637ED0"
   }
 ]
