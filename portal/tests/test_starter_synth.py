@@ -152,8 +152,11 @@ def test_the_other_reading_differs_in_whether_a_value_is_returned(tmp_path):
     code = bytes.fromhex("8B 41 08 50") + call(4, OTHER) + bytes.fromhex("83 C4 04 C3")
     img = image_with(tmp_path, code)
     all_ = DS.synthesize_all("Pass::vfunc_01", f"0x{FN:08X}", code, DS.disassemble(code), relocs=D.find_relocations(code, FN, img))
-    assert len(all_) == 2 and all_[0] == starter(img, code, "Pass::vfunc_01")
+    assert len(all_) == 4 and all_[0] == starter(img, code, "Pass::vfunc_01")
     assert "void vfunc_01()" in all_[0] and "int vfunc_01()" in all_[1] and "return sub_00011100(m_Field08);" in all_[1]
+    # then each of the two with the member read through an inline getter of the class
+    assert "sub_00011100(Get08());" in all_[2] and "return sub_00011100(Get08());" in all_[3]
+    assert "int Get08() { return m_Field08; }" in all_[2]
 
 
 def test_a_signed_test_makes_the_member_signed(tmp_path):
@@ -554,6 +557,18 @@ def test_a_call_to_operator_delete_is_also_read_as_a_delete_expression(monkeypat
     out = SS.delete_reading(cpp, "pc")
     assert "    delete (char*)(m_Field6C);\n" in out and "    sub_0043CE70((int)this);\n" in out and "sub_00462340(" in out
     assert SS.delete_reading(cpp, "xb") is None and SS.delete_reading("void f()\n{\n}\n", "pc") is None
+
+
+def test_a_member_passed_on_is_also_read_through_an_inline_getter():
+    """`f(m_Field00, a1)` has a second reading, `f(Get00(), a1)` with the getter written in the class: the
+    same value, another order of registers (0x00529E40). A member the class does not declare is left."""
+    import starter_synth as SS
+    cpp = ("class C\n{\npublic:\n    void* f(int a1);\n    int m_Field00; // +0x00\n};\n\n"
+           "void* C::f(int a1)\n{\n    m_Field00 = 1;\n    return new K(m_Field00, a1, m_Field08);\n}\n")
+    out = SS.getter_reading(cpp)
+    assert "    int m_Field00; // +0x00\n    int Get00() { return m_Field00; }\n" in out, out
+    assert "    m_Field00 = 1;\n    return new K(Get00(), a1, m_Field08);\n" in out, out
+    assert SS.getter_reading("void f(int a1)\n{\n    g(a1);\n}\n") is None
 
 
 def test_a_constructor_with_a_frame_has_a_base_class(tmp_path, monkeypatch):
