@@ -1,8 +1,8 @@
 // ============================================================================
 // SCARFACE: THE WORLD IS YOURS — Retail PC Scarface.exe v1.00.2, every function in address order
 // GENERATED from reports/verified_registry.json by portal/tools/registry_outputs.py. Do not edit.
-// PROGRESS: 17,284 of 23,797 functions matched (72.63%). NOT COMPLETE YET.
-// The 6,513 still to do are listed in their place below as "// [TODO] address name (size)"
+// PROGRESS: 17,295 of 23,797 functions matched (72.68%). NOT COMPLETE YET.
+// The 6,502 still to do are listed in their place below as "// [TODO] address name (size)"
 // lines, so you can see what is missing and where; matched ones are the C++ itself.
 // Every [VERIFIED] block compiled byte-for-byte with Microsoft (R) 32-bit C/C++ Optimizing Compiler Version 13.10.3052 for 80x86.
 // Blocks marked 'excerpt' are cut from the named source file and are built from that file;
@@ -40973,10 +40973,216 @@ void __cdecl sub_0042CD20()
     DAT_00806C08 = 1;
 }
 
-// [TODO] 0x0042CE00 sub_0042CE00 (202 B)
+// ============================================================================
+// [VERIFIED] sub_0042CE00 (0x0042CE00, 202 B)
+// By: RRutherrfordd (Founder) | Flags: /O2 /Ot /Oy /G7 /Gd /GR /EHsc /Zp4
+// ============================================================================
+// bin: pc
+// va: 0x0042CE00
+// what: Shuts the controller manager's two lists down: deletes every registered output (the rumble motors,
+// what: list 0x0080A2B0) and every entry of the list at 0x0080A2A0, then the lists themselves.
+// tool: Claude Fable 5.2
+
+// ControllerManager's shut-down (PC 0x0042CE00, 202 bytes)
+
+// A registered output (a rumble motor by name); 0x0042F2A0 ends one.
+class Class_0042F2A0
+{
+public:
+    ~Class_0042F2A0();
+    int m_Field00;
+};
+
+// An entry of the second list; 0x0042EB50 ends one.
+class Class_0042EB50
+{
+public:
+    ~Class_0042EB50();
+    int m_Field00;
+};
+
+// The list both are kept in; 0x0042CCD0 ends it.
+class Class_0042CCD0
+{
+public:
+    ~Class_0042CCD0();
+    void*& At(short i) const { return m_Items[i]; }
+    void** m_Items;          // +0x00
+    int m_Field04;
+    short m_Count;           // +0x08
+};
+
+extern "C" Class_0042CCD0* DAT_0080A2B0;
+extern "C" Class_0042CCD0* DAT_0080A2A0;
+extern "C" bool DAT_00806C08;
+
+void __cdecl sub_0042CE00()
+{
+    DAT_00806C08 = false;
+    if (DAT_0080A2B0) {
+        for (int i = 0; i < DAT_0080A2B0->m_Count; i++) {
+            Class_0042F2A0* output = (Class_0042F2A0*)DAT_0080A2B0->At(i);
+            delete output;
+        }
+        delete DAT_0080A2B0;
+        DAT_0080A2B0 = 0;
+    }
+    if (DAT_0080A2A0) {
+        for (int i = 0; i < DAT_0080A2A0->m_Count; i++) {
+            Class_0042EB50* entry = (Class_0042EB50*)DAT_0080A2A0->At(i);
+            delete entry;
+        }
+        delete DAT_0080A2A0;
+        DAT_0080A2A0 = 0;
+    }
+}
+
 // [TODO] 0x0042CED0 sub_0042CED0 (1868 B)
-// [TODO] 0x0042D620 sub_0042D620 (373 B)
-// [TODO] 0x0042D7A0 sub_0042D7A0 (52 B)
+// ============================================================================
+// [VERIFIED] sub_0042D620 (0x0042D620, 373 B)
+// By: RRutherrfordd (Founder) | Flags: /O2 /Ot /Oy /G7 /Gd /GR /EHsc /Zp4
+// ============================================================================
+// bin: pc
+// va: 0x0042D620
+// what: Drives the pad's rumble motors once a frame: motor "0" and motor "1" each get the first pulse's
+// what: strength until its time is up and the second pulse's after that, or nothing while vibration is
+// what: switched off; then the clock moves on, and when both pulses are over the rumble stops unless it loops.
+// tool: Claude Fable 5.2
+
+// ControllerManager's rumble update (PC 0x0042D620, 373 bytes)
+#include <string.h>
+
+// A rumble motor of a controller: its function at +0x1C takes the strength, 0 to 1.
+struct Class_0042D620_Motor
+{
+    virtual void vfunc_00();
+    virtual void vfunc_01();
+    virtual void vfunc_02();
+    virtual void vfunc_03();
+    virtual void vfunc_04();
+    virtual void vfunc_05();
+    virtual void vfunc_06();
+    virtual void SetGain(float gain);    // +0x1C
+};
+
+// One output the game registered: the controller's name for it and the motor it found.
+struct Class_0042D620_Output
+{
+    int m_Field00;
+    const char* m_Name;                  // +0x04: "0", "1" or "2"
+    void* m_Controller;                  // +0x08
+    Class_0042D620_Motor* m_Motor;       // +0x0C
+};
+
+struct Class_0042D620_List
+{
+    Class_0042D620_Output** m_Items;     // +0x00
+    int m_Field04;
+    short m_Count;                       // +0x08
+    short Count() const { return m_Count; }
+    Class_0042D620_Output*& At(short i) const { return m_Items[i]; }
+};
+
+// The rumble being played: two pulses, each with a strength for either motor (a VibeTemplate's numbers).
+extern "C" int DAT_00806BF0;      // how long the first pulse lasts, in milliseconds
+extern "C" int DAT_00806BF4;      // how long the second lasts
+extern "C" float DAT_00806BF8;    // motor "1", first pulse
+extern "C" float DAT_00806BFC;    // motor "1", second pulse
+extern "C" float DAT_00806C00;    // motor "0", first pulse
+extern "C" float DAT_00806C04;    // motor "0", second pulse
+extern "C" int DAT_00806C14;      // the rumble's clock
+extern "C" bool DAT_00806C18;     // it loops
+extern "C" bool DAT_00806C19;     // one is playing
+extern "C" bool DAT_00806C1A;     // $g_DisableVibration
+extern "C" bool DAT_00806C1B;     // off for now (the loading screen sets it)
+extern "C" Class_0042D620_List* DAT_0080A2B0;
+
+struct Class_0042D620_Time
+{
+    int m_Field00;
+    int m_Elapsed;                       // +0x04: milliseconds since the last update
+};
+
+void __cdecl sub_0042D620(Class_0042D620_Time* time)
+{
+    int count = DAT_0080A2B0->m_Count;
+    for (int i = 0; i < count; i++) {
+        Class_0042D620_Output* output = DAT_0080A2B0->At(i);
+        if (output && output->m_Controller && output->m_Motor) {
+            if (strcmp(output->m_Name, "0") == 0) {
+                float gain = DAT_00806C04;
+                if (DAT_00806C14 < DAT_00806BF0) {
+                    gain = DAT_00806C00;
+                }
+                if (DAT_00806C1A) {
+                    gain = 0.0f;
+                }
+                if (DAT_00806C1B) {
+                    gain = 0.0f;
+                }
+                output->m_Motor->SetGain(gain);
+            }
+            if (strcmp(output->m_Name, "1") == 0) {
+                float gain = DAT_00806BFC;
+                if (DAT_00806C14 < DAT_00806BF0) {
+                    gain = DAT_00806BF8;
+                }
+                if (DAT_00806C1A) {
+                    gain = 0.0f;
+                }
+                if (DAT_00806C1B) {
+                    gain = 0.0f;
+                }
+                output->m_Motor->SetGain(gain);
+            }
+        }
+    }
+    DAT_00806C14 += time->m_Elapsed;
+    if (DAT_00806C14 > DAT_00806BF0 + DAT_00806BF4) {
+        DAT_00806C14 = 0;
+        if (!DAT_00806C18) {
+            DAT_00806C14 = 0;
+            DAT_00806C19 = false;
+            DAT_00806BF8 = 0.0f;
+            DAT_00806C00 = 0.0f;
+            DAT_00806BFC = 0.0f;
+            DAT_00806C04 = 0.0f;
+        }
+    }
+}
+
+// ============================================================================
+// [VERIFIED] sub_0042D7A0 (0x0042D7A0, 52 B)
+// By: RRutherrfordd (Founder) | Flags: /O2 /Ot /Oy /G7 /Gd /GR /EHsc /Zp4
+// ============================================================================
+// bin: pc
+// va: 0x0042D7A0
+// what: Where a value sits in the list at 0x0080A2A0 (its position, as one byte), or 0xFF when it is not there.
+// tool: Claude Fable 5.2
+
+// (PC 0x0042D7A0, 52 bytes)
+struct Class_0042D7A0_List
+{
+    int* m_Items;            // +0x00
+    int m_Field04;
+    short m_Count;           // +0x08
+    short Count() const { return m_Count; }
+    int& At(short i) const { return m_Items[i]; }
+};
+
+extern "C" Class_0042D7A0_List* DAT_0080A2A0;
+
+unsigned char __cdecl sub_0042D7A0(int item)
+{
+    short count = DAT_0080A2A0->Count();
+    for (int i = 0; i < count; i++) {
+        if (DAT_0080A2A0->At(i) == item) {
+            return (unsigned char)i;
+        }
+    }
+    return 0xFF;
+}
+
 // ============================================================================
 // [VERIFIED] sub_0042D7E0 (0x0042D7E0, 46 B)
 // By: dnb4ever | Flags: /O2 /Ot /Oy /G7 /Gd /GR /EHsc /Zp4
@@ -41367,7 +41573,35 @@ bool __cdecl sub_0042DB30(void)
     return DAT_00806D72;
 }
 
-// [TODO] 0x0042DB40 sub_0042DB40 (72 B)
+// ============================================================================
+// [VERIFIED] sub_0042DB40 (0x0042DB40, 72 B)
+// By: RRutherrfordd (Founder) | Flags: /O2 /Ot /Oy /G7 /Gd /GR /EHsc /Zp4
+// ============================================================================
+// bin: pc
+// va: 0x0042DB40
+// what: Whether the pad's accept or start button is held past half way (1.0 or 0.0); with a true argument
+// what: it also marks both as waiting for release.
+// tool: Claude Fable 5.2
+
+// ControllerManager's menu-button test (PC 0x0042DB40, 72 bytes)
+extern "C" float DAT_00806D78;   // the accept button's value, kept by 0x0042DD50
+extern "C" float DAT_00806D7C;   // the start button's value
+extern "C" bool DAT_00806D8C;
+extern "C" bool DAT_00806D8D;
+
+float __cdecl sub_0042DB40(bool consume)
+{
+    float result = 0.0f;
+    if (DAT_00806D78 > 0.5f || DAT_00806D7C > 0.5f) {
+        result = 1.0f;
+        if (consume) {
+            DAT_00806D8C = true;
+            DAT_00806D8D = true;
+        }
+    }
+    return result;
+}
+
 // ============================================================================
 // [VERIFIED] sub_0042DB90 (0x0042DB90, 7 B)
 // By: RRutherrfordd (Founder) | Flags: /O2 /Ot /Oy /G6 /Gd /GR /EHsc /Zp4
@@ -41834,8 +42068,64 @@ unsigned char Class_0042E560::sub_0042E560(int a1)
     return 0;
 }
 
-// [TODO] 0x0042E580 sub_0042E580 (72 B)
-// [TODO] 0x0042E5D0 sub_0042E5D0 (72 B)
+// ============================================================================
+// [VERIFIED] sub_0042E580 (0x0042E580, 72 B)
+// By: RRutherrfordd (Founder) | Flags: /O2 /Ot /Oy /G7 /Gd /GR /EHsc /Zp4
+// ============================================================================
+// bin: pc
+// va: 0x0042E580
+// what: Whether this binding is of kind 3 (the byte at +0x41) and is bound under exactly the given name.
+// tool: Claude Fable 5.2
+
+// an action map entry's name test (PC 0x0042E580, 72 bytes)
+#include <string.h>
+
+class Class_0042E580
+{
+public:
+    bool sub_0042E580(const char* name);
+    const char* m_Name;      // +0x00
+    char m_pad04[0x3D];
+    unsigned char m_Kind;    // +0x41
+};
+
+bool Class_0042E580::sub_0042E580(const char* name)
+{
+    if (m_Kind == 3 && strcmp(name, m_Name) == 0) {
+        return true;
+    }
+    return false;
+}
+
+// ============================================================================
+// [VERIFIED] sub_0042E5D0 (0x0042E5D0, 72 B)
+// By: RRutherrfordd (Founder) | Flags: /O2 /Ot /Oy /G7 /Gd /GR /EHsc /Zp4
+// ============================================================================
+// bin: pc
+// va: 0x0042E5D0
+// what: Whether this binding is of kind 4 (the byte at +0x41) and is bound under exactly the given name.
+// tool: Claude Fable 5.2
+
+// an action map entry's name test (PC 0x0042E5D0, 72 bytes)
+#include <string.h>
+
+class Class_0042E5D0
+{
+public:
+    bool sub_0042E5D0(const char* name);
+    const char* m_Name;      // +0x00
+    char m_pad04[0x3D];
+    unsigned char m_Kind;    // +0x41
+};
+
+bool Class_0042E5D0::sub_0042E5D0(const char* name)
+{
+    if (m_Kind == 4 && strcmp(name, m_Name) == 0) {
+        return true;
+    }
+    return false;
+}
+
 // [TODO] 0x0042E620 sub_0042E620 (523 B)
 // [TODO] 0x0042E830 sub_0042E830 (104 B)
 // [TODO] 0x0042E8A0 sub_0042E8A0 (168 B)
@@ -41955,9 +42245,202 @@ void Class_0042EB50::sub_0042EB50()
 }
 
 // [TODO] 0x0042EBA0 sub_0042EBA0 (9 B)
-// [TODO] 0x0042EBB0 sub_0042EBB0 (170 B)
-// [TODO] 0x0042EC60 sub_0042EC60 (120 B)
-// [TODO] 0x0042ECE0 sub_0042ECE0 (269 B)
+// ============================================================================
+// [VERIFIED] sub_0042EBB0 (0x0042EBB0, 170 B)
+// By: RRutherrfordd (Founder) | Flags: /O2 /Ot /Oy /G7 /Gd /GR /EHsc /Zp4
+// ============================================================================
+// bin: pc
+// va: 0x0042EBB0
+// what: The game's built-in controller list: for a controller's product name and one of the 20 pad inputs
+// what: ("X", "L1", "LeftStickX" ...) returns what that controller calls it ("Button 2", "X Axis"), or nothing.
+// tool: Claude Fable 5.2
+
+// ControllerManager's look-up in the built-in controller list (PC 0x0042EBB0, 170 bytes)
+#define _DLL
+#include <string.h>
+
+// One pad input the game knows by name, and which column of a controller's row holds it.
+struct Class_0042EBB0_Input
+{
+    const char* m_Name;       // "LeftStickX", "X", "L1" ...
+    int m_Column;
+    int m_Mask;               // for the four d-pad directions: which hat positions count
+};
+
+// One controller the game knows: its product name and its row of 20 names.
+struct Class_0042EBB0_Pad
+{
+    const char* m_Product;
+    const char** m_Names;
+};
+
+extern "C" Class_0042EBB0_Input DAT_007BC938[20];
+extern "C" Class_0042EBB0_Pad DAT_007BCC70[];
+
+const char* __cdecl sub_0042EBB0(const char* product, const char* input)
+{
+    if (!product) {
+        return 0;
+    }
+    for (Class_0042EBB0_Pad* pad = DAT_007BCC70; pad->m_Product[0]; pad++) {
+        if (strcmp(pad->m_Product, product) == 0) {
+            for (unsigned int i = 0; i < 20; i++) {
+                if (_strcmpi(DAT_007BC938[i].m_Name, input) == 0) {
+                    return pad->m_Names[DAT_007BC938[i].m_Column];
+                }
+            }
+        }
+    }
+    return 0;
+}
+
+// ============================================================================
+// [VERIFIED] sub_0042EC60 (0x0042EC60, 120 B)
+// By: RRutherrfordd (Founder) | Flags: /O2 /Ot /Oy /G7 /Gd /GR /EHsc /Zp4
+// ============================================================================
+// bin: pc
+// va: 0x0042EC60
+// what: The other way round from 0x0042EBB0: for an input of the pad in use (its own name at +4, such as
+// what: "Button 2") returns the pad input the game knows it as ("X", "L1" ...), or nothing.
+// tool: Claude Fable 5.2
+
+// ControllerManager: a controller's own input name back to the game's (PC 0x0042EC60, 120 bytes)
+#define _DLL
+#include <string.h>
+
+// One pad input the game knows by name, and which column of a controller's row holds it.
+struct Class_0042EC60_Input
+{
+    const char* m_Name;
+    int m_Column;
+    int m_Mask;
+};
+
+// One controller the game knows: its product name and its row of 20 names.
+struct Class_0042EC60_Pad
+{
+    const char* m_Product;
+    const char** m_Names;
+};
+
+extern "C" Class_0042EC60_Input DAT_007BC938[20];
+extern "C" void* DAT_0080A2A4;                   // the pad in use
+extern "C" Class_0042EC60_Pad* DAT_0080A2A8;     // its row in the built-in list
+
+class Class_0042EC60
+{
+public:
+    const char* sub_0042EC60();
+    int m_Field00;
+    const char* m_Name;      // +0x04
+};
+
+const char* Class_0042EC60::sub_0042EC60()
+{
+    if (!DAT_0080A2A4 || !DAT_0080A2A8) {
+        return 0;
+    }
+    for (unsigned int i = 0; i < 20; i++) {
+        if (_strcmpi(DAT_0080A2A8->m_Names[DAT_007BC938[i].m_Column], m_Name) == 0) {
+            return DAT_007BC938[i].m_Name;
+        }
+    }
+    return 0;
+}
+
+// ============================================================================
+// [VERIFIED] sub_0042ECE0 (0x0042ECE0, 269 B)
+// By: RRutherrfordd (Founder) | Flags: /O2 /Ot /Oy /G7 /Gd /GR /EHsc /Zp4
+// ============================================================================
+// bin: pc
+// va: 0x0042ECE0
+// what: Finds the input the game already tracks for a device and an input name. For "Joystick" it first
+// what: turns the game's name for a pad input ("X", "L1", "DPadUp") into what the pad in use calls it
+// what: (with the d-pad direction's mask), then looks for that device, that name and that mask in the list.
+// tool: Claude Fable 5.2
+
+// ControllerManager: the tracked input for a device and a name (PC 0x0042ECE0, 269 bytes)
+#define _DLL
+#include <string.h>
+
+// One pad input the game knows by name, and which column of a controller's row holds it.
+struct Class_0042ECE0_Input
+{
+    const char* m_Name;
+    int m_Column;
+    int m_Mask;               // for the four d-pad directions: which hat positions count
+};
+
+// One controller the game knows: its product name and its row of 20 names.
+struct Class_0042ECE0_Pad
+{
+    const char* m_Product;
+    const char** m_Names;
+};
+
+// A controller as the input system hands it out.
+struct Class_0042ECE0_Controller
+{
+    virtual void vfunc_00();
+    virtual void vfunc_01();
+    virtual void vfunc_02();
+    virtual void vfunc_03();
+    virtual void vfunc_04();
+    virtual void vfunc_05();
+    virtual void vfunc_06();
+    virtual const char* GetName();       // +0x1C
+};
+
+// One input the manager tracks.
+struct Class_0042ECE0_Tracked
+{
+    const char* m_Device;     // +0x00
+    const char* m_Name;       // +0x04
+    char m_pad08[0x24];
+    int m_Mask;               // +0x2C
+};
+
+struct Class_0042ECE0_List
+{
+    Class_0042ECE0_Tracked*& At(short i) const { return m_Items[i]; }
+    Class_0042ECE0_Tracked** m_Items;    // +0x00
+    int m_Field04;
+    short m_Count;                       // +0x08
+};
+
+extern "C" Class_0042ECE0_Input DAT_007BC938[20];
+extern "C" Class_0042ECE0_List* DAT_0080A2A0;
+extern "C" Class_0042ECE0_Controller* DAT_0080A2A4;    // the pad in use
+extern "C" Class_0042ECE0_Pad* DAT_0080A2A8;           // its row in the built-in list
+
+Class_0042ECE0_Tracked* __cdecl sub_0042ECE0(const char* device, const char* input, int mask)
+{
+    if (!device || !device[0] || !input || !input[0]) {
+        return 0;
+    }
+    if (strcmp(device, "Joystick") == 0 && DAT_0080A2A4) {
+        device = DAT_0080A2A4->GetName();
+        if (!device) {
+            return 0;
+        }
+        for (unsigned int i = 0; i < 20; i++) {
+            if (_strcmpi(DAT_007BC938[i].m_Name, input) == 0) {
+                input = DAT_0080A2A8->m_Names[DAT_007BC938[i].m_Column];
+                mask = DAT_007BC938[i].m_Mask;
+                break;
+            }
+        }
+    }
+    for (int i = 0; i < DAT_0080A2A0->m_Count; i++) {
+        Class_0042ECE0_Tracked* tracked = DAT_0080A2A0->At(i);
+        if (tracked && _strcmpi(device, tracked->m_Device) == 0 && _strcmpi(input, tracked->m_Name) == 0
+            && tracked->m_Mask == mask) {
+            return tracked;
+        }
+    }
+    return 0;
+}
+
 // [TODO] 0x0042EDF0 sub_0042EDF0 (1192 B)
 // ============================================================================
 // [VERIFIED] sub_0042F2A0 (0x0042F2A0, 65 B)
@@ -42014,7 +42497,147 @@ void Class_0042F2A0::sub_0042F2A0()
     }
 }
 
-// [TODO] 0x0042F2F0 sub_0042F2F0 (409 B)
+// ============================================================================
+// [VERIFIED] sub_0042F2F0 (0x0042F2F0, 409 B)
+// By: RRutherrfordd (Founder) | Flags: /O2 /Ot /Oy /G7 /Gd /GR /EHsc /Zp4
+// ============================================================================
+// bin: pc
+// va: 0x0042F2F0
+// what: Registers one output of a controller with the controller manager (the game asks for outputs "0",
+// what: "1" and "2" of "Joystick"): finds or makes its record, and for a new one looks the controller up by
+// what: name and takes its output with that number. "Joystick" stands for the first connected Joystick0..15.
+// tool: Claude Fable 5.2
+
+// ControllerManager's output registration (PC 0x0042F2F0, 409 bytes)
+#define _DLL
+#include <stdio.h>
+#include <stdlib.h>
+#include <string.h>
+
+extern "C" void* __cdecl AllocateInHeap(unsigned int size, int heap);
+extern "C" const char* __cdecl sub_004C0630(int a1, const char* text, int a3, int a4);   // keeps a copy of a name
+
+inline void* operator new(unsigned int size, int heap)
+{
+    return AllocateInHeap(size, heap);
+}
+
+// A rumble motor or other output of a controller.
+struct Class_0042F2F0_Motor
+{
+    virtual void AddRef();
+};
+
+// A controller as the input system hands it out.
+struct Class_0042F2F0_Controller
+{
+    virtual void AddRef();
+    virtual void vfunc_01();
+    virtual void vfunc_02();
+    virtual void vfunc_03();
+    virtual void vfunc_04();
+    virtual void vfunc_05();
+    virtual void vfunc_06();
+    virtual const char* GetName();                         // +0x1C
+    virtual void vfunc_08();
+    virtual void vfunc_09();
+    virtual void vfunc_10();
+    virtual void vfunc_11();
+    virtual void vfunc_12();
+    virtual void vfunc_13();
+    virtual void vfunc_14();
+    virtual void vfunc_15();
+    virtual void vfunc_16();
+    virtual Class_0042F2F0_Motor* GetOutput(int number);   // +0x44
+};
+
+// The input system (0x006DCDB0 returns it).
+struct Class_0042F2F0_System
+{
+    virtual void vfunc_00();
+    virtual void vfunc_01();
+    virtual void vfunc_02();
+    virtual void vfunc_03();
+    virtual void vfunc_04();
+    virtual void vfunc_05();
+    virtual Class_0042F2F0_Controller* FindController(const char* name);   // +0x18
+};
+
+extern "C" Class_0042F2F0_System* __cdecl sub_006DCDB0();
+
+// One registered output.
+struct Class_0042F2F0_Output
+{
+    Class_0042F2F0_Output() : m_Device(0), m_Name(0), m_Controller(0), m_Motor(0) {}
+    const char* m_Device;                    // +0x00
+    const char* m_Name;                      // +0x04
+    Class_0042F2F0_Controller* m_Controller; // +0x08
+    Class_0042F2F0_Motor* m_Motor;           // +0x0C
+};
+
+class Class_0042F2F0_List
+{
+public:
+    void sub_004C04D0(Class_0042F2F0_Output* output);    // adds one
+    Class_0042F2F0_Output*& At(short i) const { return m_Items[i]; }
+    Class_0042F2F0_Output** m_Items;         // +0x00
+    int m_Field04;
+    short m_Count;                           // +0x08
+};
+
+extern "C" Class_0042F2F0_List* DAT_0080A2B0;
+extern "C" Class_0042F2F0_Controller* DAT_0080A2B4;     // the first connected joystick, once found
+
+Class_0042F2F0_Output* __cdecl sub_0042F2F0(const char* device, const char* name)
+{
+    if (!device || !device[0] || !name || !name[0]) {
+        return 0;
+    }
+    if (strcmp(device, "Joystick") == 0) {
+        if (!DAT_0080A2B4) {
+            for (int i = 0; i < 16; i++) {
+                if (DAT_0080A2B4) {
+                    break;
+                }
+                char text[0x20];
+                sprintf(text, "Joystick%d", i);
+                Class_0042F2F0_Controller* found = sub_006DCDB0()->FindController(text);
+                if (found) {
+                    DAT_0080A2B4 = found;
+                }
+            }
+        }
+        if (DAT_0080A2B4) {
+            device = DAT_0080A2B4->GetName();
+        }
+    }
+    for (int i = 0; i < DAT_0080A2B0->m_Count; i++) {
+        Class_0042F2F0_Output* known = DAT_0080A2B0->At(i);
+        if (_strcmpi(device, known->m_Device) == 0 && _strcmpi(name, known->m_Name) == 0) {
+            return known;
+        }
+    }
+    Class_0042F2F0_Output* output = new (2) Class_0042F2F0_Output;
+    output->m_Device = sub_004C0630(2, device, 0, 0);
+    output->m_Name = sub_004C0630(2, name, 0, 0);
+    if (!output->m_Controller) {
+        output->m_Controller = sub_006DCDB0()->FindController(output->m_Device);
+        if (output->m_Controller) {
+            output->m_Controller->AddRef();
+            int number = atoi(output->m_Name);
+            if (number < 0) {
+                number = -number;
+            }
+            output->m_Motor = output->m_Controller->GetOutput(number);
+            if (output->m_Motor) {
+                output->m_Motor->AddRef();
+            }
+        }
+    }
+    DAT_0080A2B0->sub_004C04D0(output);
+    return output;
+}
+
 // ============================================================================
 // [VERIFIED] sub_0042F490 = Script::ActionMap_BindKey (0x0042F490, 75 B)
 // By: dnb4ever | Flags: /O2 /Ot /Oy /G6 /Gd /GR /EHsc /Zp4
@@ -42507,7 +43130,54 @@ int __cdecl sub_0042F810(int a1, int a2, int a3)
     return sub_0042CBE0(*(int*)(a3 + 4));
 }
 
-// [TODO] 0x0042F830 sub_0042F830 (78 B)
+// ============================================================================
+// [VERIFIED] sub_0042F830 = Script::GetInputPointByLogicalName (0x0042F830, 78 B)
+// By: RRutherrfordd (Founder) | Flags: /O2 /Ot /Oy /G7 /Gd /GR /EHsc /Zp4
+// ============================================================================
+// bin: pc
+// va: 0x0042F830
+// what: Script command GetInputPointByLogicalName: asks each action map in turn (0x0042C7A0) for the input
+// what: bound under a name, for the port given as an optional third argument, and returns its number (255 for none).
+// tool: Claude Fable 5.2
+
+// Script::GetInputPointByLogicalName (PC 0x0042F830, 78 bytes)
+extern "C" __declspec(dllimport) int __cdecl atoi(const char* text);
+
+extern "C" void __cdecl sub_0042DB20();
+
+class Class_0042F830_Map
+{
+public:
+    unsigned char sub_0042C7A0(const char* name, int port);
+    char m_pad00[0x24];
+    Class_0042F830_Map* m_Next;   // +0x24
+};
+
+extern "C" Class_0042F830_Map* DAT_00806BE8;
+
+namespace Script {
+
+int __cdecl GetInputPointByLogicalName(void* object, int argc, const char** argv)
+{
+    sub_0042DB20();
+    Class_0042F830_Map* map = DAT_00806BE8;
+    int port = 0;
+    if (argc >= 3) {
+        port = atoi(argv[2]);
+    }
+    unsigned char result = 0xFF;
+    while (map) {
+        result = map->sub_0042C7A0(argv[1], port);
+        if (result < 0xFF) {
+            break;
+        }
+        map = map->m_Next;
+    }
+    return result;
+}
+
+}
+
 // ============================================================================
 // [VERIFIED] sub_0042F880 = Script::SetMouseSensitivityLevel (0x0042F880, 39 B)
 // By: dnb4ever | Flags: /O2 /Ot /Oy /G6 /Gd /GR /EHsc /Zp4

@@ -1,14 +1,14 @@
 {
   "schema": "scarface_progress_v1",
-  "updated_at": "2026-12-10 12:46:02",
+  "updated_at": "2026-12-10 15:31:38",
   "compiler": "Microsoft (R) 32-bit C/C++ Optimizing Compiler Version 13.10.3052 for 80x86",
   "verified": {
-    "pc": 17284,
+    "pc": 17295,
     "xb": 13805,
     "proto": 12776,
     "ps2": 3793,
-    "total": 31089,
-    "bytes": 1669881,
+    "total": 31100,
+    "bytes": 1671770,
     "ps2_bytes": 36032,
     "stubs": 2230
   },
@@ -33,10 +33,10 @@
       "total": 3032
     },
     "named": {
-      "pc": 5782,
+      "pc": 5783,
       "xb": 2928,
       "proto": 2395,
-      "total": 8710
+      "total": 8711
     }
   },
   "described": {
@@ -57,29 +57,29 @@
     "1-9 B": 3645,
     "10-19 B": 4273,
     "20-39 B": 10498,
-    "40-79 B": 7424,
-    "80+ B": 5249
+    "40-79 B": 7429,
+    "80+ B": 5255
   },
   "contributors": {
-    "RRutherrfordd (Founder)": 38932,
+    "RRutherrfordd (Founder)": 38943,
     "NoahBPeterson": 6198,
     "dnb4ever": 2406,
     "lemiur": 122
   },
   "unattributed": 0,
   "queue": {
-    "pc": 6513,
+    "pc": 6502,
     "xb": 0,
     "proto": 0,
     "ps2": 0,
-    "total": 6513,
+    "total": 6502,
     "tiers": {
       "TIER_1_QUICK": 20,
       "TIER_2_SMALL": 135,
-      "TIER_3_MEDIUM": 650,
-      "TIER_4_LARGE": 5708
+      "TIER_3_MEDIUM": 645,
+      "TIER_4_LARGE": 5702
     },
-    "bytes": 2112850,
+    "bytes": 2110961,
     "stubs": 0
   },
   "good_first": [
@@ -130,9 +130,9 @@
     }
   ],
   "pc_game": {
-    "verified": 17284,
+    "verified": 17295,
     "functions": 23797,
-    "verified_bytes": 974763,
+    "verified_bytes": 976652,
     "bytes": 3087613,
     "described": 4894,
     "readable": 208
