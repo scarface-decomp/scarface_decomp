@@ -1308,7 +1308,9 @@ def compare_function(target: bytes, fn: ObjFunction, coff: CoffObject, fn_va: Op
                     # An imported function (__declspec(dllimport)): the slot the original reads must be the
                     # slot of the import with this very name.
                     there = pe_import_name(image, sym_va_in_orig)
-                    if there == import_named(sym.name):
+                    if there == import_named(sym.name) or (there and sym.name == "__imp_" + there):
+                        # the second: a library that exports the decorated name itself (Bink's
+                        # `_BinkSetVolume@12`), so the import table spells the symbol's own text
                         verdict = "ok"
                     elif qualified_name(import_named(sym.name)) == there:
                         # the right function declared without extern "C": the same bytes, but a name the
