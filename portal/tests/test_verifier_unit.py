@@ -478,3 +478,12 @@ def test_select_function_takes_the_constructor_or_destructor_of_a_class_named_fo
     assert MV.select_function([ctor, dtor], "sub_0041EE80")[0] is None     # both: the file must say which
     named = _fn("?sub_0041EE80@@YAXXZ")
     assert MV.select_function([ctor, named], "sub_0041EE80")[0] is named   # the address name still wins
+
+
+def test_select_function_takes_the_one_function_with_the_slots_name():
+    """vfunc_07 of a template class written as a plain class, beside the inline helpers a `new` brings."""
+    helper, ctor = _fn("??2Class_006E9810@@SAPAXI@Z"), _fn("??0Derived_00645400@@QAE@XZ")
+    slot = _fn("?vfunc_07@TrackFactoryTemplate_NIS__@fight@@UAEHXZ")
+    assert MV.select_function([helper, ctor, slot], "vfunc_07@?$TrackFactoryTemplate@")[0] is slot
+    other = _fn("?vfunc_07@Other@@UAEHXZ")
+    assert MV.select_function([helper, slot, other], "vfunc_07@?$TrackFactoryTemplate@")[0] is None

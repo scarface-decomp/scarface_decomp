@@ -210,3 +210,14 @@ def test_the_global_allocation_operators_are_tied_through_their_names():
     names = {"OperatorDelete": 0x0043CE70}
     assert MV._tied(None, Sym, None, 0x0043CE70, {}, names)[0] == "ok"
     assert MV._tied(None, Sym, None, 0x0043CE00, {}, names)[0] == "bad"
+
+
+def test_a_class_named_for_its_operator_delete():
+    """`??3Class_006E9810@@SAXPAX@Z` is the function at 0x006E9810; only the one-pointer form, only such a name."""
+    assert MV.operator_delete_named_for("??3Class_006E9810@@SAXPAX@Z") == 0x006E9810
+    assert MV.operator_delete_named_for("??3Class_006E9810@@SAXPAXH@Z") is None
+    assert MV.operator_delete_named_for("??3Other@@SAXPAX@Z") is None
+
+    class Sym:
+        name, section, value = "??3Class_006E9810@@SAXPAX@Z", 0, 0
+    assert MV._tied(None, Sym, None, 0x006E9810, {}, {})[0] == "ok"

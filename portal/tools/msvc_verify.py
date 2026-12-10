@@ -520,6 +520,13 @@ def select_function(funcs: List[ObjFunction], match_substr: str = "",
         dtors = [f for f in main if f.name.startswith(("??_G" + m.group(1), "??_E" + m.group(1)))]
         if len(dtors) == 1:
             return dtors[0], ""
+    m = re.match(r"(vfunc_[0-9]+)@", match_substr or "")
+    if m and not any(match_substr in f.name for f in main):
+        # The slot's name is right and the class's is written another way (a template instantiation written
+        # as a plain class): the one function of that name in the object file, beside inline helpers.
+        slots = [f for f in main if f.name.startswith("?" + m.group(1) + "@") and not is_adjustor_thunk(f.name)]
+        if len(slots) == 1:
+            return slots[0], ""
     thunks = [f for f in main if is_adjustor_thunk(f.name)]
     if len(thunks) == 1 and not any(match_substr and match_substr in f.name for f in main):
         # The target is a thunk the compiler writes for a class with two bases (sub ecx, N; jmp method).
@@ -729,6 +736,18 @@ def constructor_named_for(name: str) -> Optional[int]:
     name: where a file needs both its constructor and its destructor checked, the other one takes a
     `decorated` name in reports/names.json."""
     m = _CTOR_OF_ADDRESS_CLASS.match(name)
+    return int(m.group(1), 16) if m else None
+
+
+_DELETE_OF_ADDRESS_CLASS = re.compile(r"^\?\?3Class_([0-9A-Fa-f]{8})@(?:[A-Za-z_]\w*@)*@SAXPAX@Z$")
+
+
+def operator_delete_named_for(name: str) -> Optional[int]:
+    """The same for a class's own `operator delete(void*)`: `??3Class_006E9810@@SAXPAX@Z` is 0x006E9810. The
+    clean-up of a failed constructor in `new T` calls the class's operator delete as a real function, and an
+    operator cannot carry a `sub_` name. A class written only to hold the allocation operators (the base of
+    the classes that use them) is named for where its operator delete is."""
+    m = _DELETE_OF_ADDRESS_CLASS.match(name)
     return int(m.group(1), 16) if m else None
 
 
@@ -942,7 +961,8 @@ def _tied(coff: "CoffObject", sym, image, va: int, known_symbols: Dict[str, int]
                                                          f"frame uses 0x{va:08X}")
     if same_code_there(coff, sym, image, va) or registry_vouches(sym.name, image, va, _defined_body(coff, sym)):
         return "ok", ""
-    if rtti_vouches_destructor(sym.name, image, va) or destructor_named_for(sym.name) == va:
+    if rtti_vouches_destructor(sym.name, image, va) or destructor_named_for(sym.name) == va \
+            or operator_delete_named_for(sym.name) == va:
         return "ok", ""
     if same_checked_code_there(coff, sym, image, va, known_symbols, known_names, depth):
         return "ok", ""
@@ -1241,6 +1261,8 @@ def compare_function(target: bytes, fn: ObjFunction, coff: CoffObject, fn_va: Op
                 elif sym.section == 0 and destructor_named_for(sym.name) == sym_va_in_orig:
                     verdict = "ok"
                 elif sym.section == 0 and constructor_named_for(sym.name) == sym_va_in_orig:
+                    verdict = "ok"
+                elif sym.section == 0 and operator_delete_named_for(sym.name) == sym_va_in_orig:
                     verdict = "ok"
                 elif sym.section == 0 and sym.name.startswith("_") and "@" not in sym.name \
                         and import_thunk_name(image, sym_va_in_orig):

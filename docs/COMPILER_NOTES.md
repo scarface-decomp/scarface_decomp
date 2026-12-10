@@ -311,6 +311,8 @@ commonest shapes; `check` then compares the frame's own data (handler, states, c
 | `push 5; call F; add esp,4; state = 0` ... `state = -1; call G` with no `ecx`, and the frame's destructor is only `jmp G` (0x004EFA70) | A scope guard with inline constructor and destructor: `class Class_<dtor> { Class_<dtor>(int a1) { F(a1); } ~Class_<dtor>() { G(); } };` and `Class_<dtor> local_10(5);`. |
 | the object is in an argument's place and alive from the start; its destructor is called at the end (0x00529A50) | A class **passed by value**: `void f(int a1, Class_<D> a2)`. The callee destroys it. |
 | `push n; call 0x0043CE00; mov [slot],eax; test eax,eax; state = k; je null; mov ecx,eax; call C; ..; null: xor eax,eax` and the frame frees `[slot]` with 0x0043CE70 (0x00529D70) | `new Class_<C>(args)`: one expression, the class named for its **constructor's** address with `char m_pad00[n]`. The global `operator new` and `operator delete` need no declaration; the checker ties them to the functions `names.json` calls OperatorNew and OperatorDelete. Another allocator is the class's own inline `operator new`. |
+| the same `new` with another allocator and the frame freeing through another function (0x006E97D0 and 0x006E9810, the engine libraries' pair; 0x00595B30) | The class's own operators, in a base class **named for where its operator delete is**: `class Class_006E9810 { static void* operator new(unsigned int n) { return (void*)sub_006E97D0(n); } static void operator delete(void* p); };` and `class Class_<C> : public Class_006E9810`. The clean-up code calls operator delete as a real function, so it is declared, not inline; operator new is inline and calls on. |
+| in that `new`: the constructor's call, then a vtable stored into the new object (0x004359C0) | `new Derived_<C>()` with `class Derived_<C> : public Class_<C> { Derived_<C>() {} };`: the derived class's constructor is written in its class, so the compiler put it there. |
 | in a constructor: `call B` with `ecx` still `this`, `state = 0`, the vtable store, members, `mov eax,esi` (0x0041EE80) | `class Class_<va> : public Class_<base's destructor>` and `Class_<va>::Class_<va>() { body }`. The base is `class __declspec(novtable) Class_<D> { Class_<D>() { sub_<B>(); } void sub_<B>(); ~Class_<D>(); virtual void vfunc_00(); };`: `novtable` keeps the inline constructor from storing a vtable of its own (the game's base constructor does that inside the call). The vtable store and `return this` are the compiler's. |
 | plain member stores between the base constructor's call and `state = 0` (0x0052D730) | They belong to the **base's** inline constructor: `Class_<D>(int b1) { sub_<B>(); m_Field08 = b1; }` with the member declared in the base. Written in the derived class the compiler places them after the vtable store. |
 | `lea ecx,[esi+n]; call C` on a member the frame knows, in a constructor | A member with a destructor: `Class_<member's destructor> m_Field20;`, with arguments an entry of the initializer list; every plain store before it is an entry too (`: m_Field1C(0), m_Field20(a2)`). |
@@ -318,7 +320,13 @@ commonest shapes; `check` then compares the frame's own data (handler, states, c
 | the same without the vtable store at the start (0x00536C40) | The class declares **no destructor**: the compiler writes it. The base gets `virtual ~Class_<BaseD>();`, the file defines an empty constructor only to make the compiler write the destructor out, and a `// verify:` line picks it (`--match '??1Class_<va>@@'`). |
 | such a destructor ending in a vtable store instead of the base's call (0x0052D4D0) | The base's destructor is inline: `virtual ~Class_<BaseD>() {}`. |
 
-`check` picks the constructor or destructor of `Class_<va>` for the address when nothing is called `sub_<va>`.
+Which of the two a function is: names.json's name for it when it has one (`X::X`, `X::~X`); else a function
+that calls a destructor the frame names is a destructor; else a constructor hands `this` back in eax and a
+destructor does not (0x004A33A0).
+
+`check` picks the constructor or destructor of `Class_<va>` for the address when nothing is called `sub_<va>`,
+and the one function called `vfunc_NN` when the queue names the function by its slot and the class is written
+another way.
 What the starter does not write yet: function-local statics (`static T x(..);` behind a guard bit), objects
 whose constructor is inline (plain stores, then the state), arrays of objects, `try` blocks.
 
