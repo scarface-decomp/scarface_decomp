@@ -2,7 +2,7 @@
 // va: 0x0025A7E0
 // what: Counts everything the container's groups hold.
 // unit: DrawableContainer (with the PrimGroup-holding drawables; examiner 12-30 §5 group G)
-// tool: Claude Opus 5.5 (from the bytes)
+// tool: Claude Fable 5.2
 
 namespace pure3d {
 
@@ -53,10 +53,12 @@ public:
 
 unsigned int DrawableContainer::vfunc_27()
 {
-    unsigned int count = 0;
-    for (unsigned int i = 0; i < GroupCount(); i++)
-        count += m_Groups[i].Count();
-    return count;
+    int total = 0;
+    unsigned int count = m_GroupsEnd - m_Groups;
+    for (unsigned int i = 0; i < count; i++) {
+        total += m_Groups[i].m_End - m_Groups[i].m_Begin;
+    }
+    return total;
 }
 
 }

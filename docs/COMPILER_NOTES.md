@@ -195,8 +195,9 @@ They cannot match until something else is fixed. Skip them and say why in one wo
 1. The two-vtable stores above: about a dozen functions, all with known class names.
 2. Twelve `om::MetaAttrib<T>` readers and writers that load a member over `this`
    (`mov ecx,[ecx+14h]; mov eax,[esp+8]; add ecx,eax`).
-3. Four functions that keep a pointer chain in ECX
-   (`mov ecx,[ecx+A]; mov edx,arg; mov ecx,[ecx+B]; mov eax,[ecx]; call [eax+N]`).
+3. Solved (December 2026): functions that keep a pointer chain in ECX
+   (`mov ecx,[ecx+A]; mov edx,arg; mov ecx,[ecx+B]; mov eax,[ecx]; call [eax+N]`) have the call inside an
+   inline member function of the object the first pointer leads to; see the last table of this file.
 4. Two thiscall functions that call where a jump is allowed (`push eax; call [edx+N]; ret 4`).
 
 Each has a file and a note in [the parked list](../reports/parked/PARKED.md). If you find the spelling,
@@ -384,3 +385,9 @@ tries `/G7` by itself; the notes below are about what the source has to look lik
 | The vtable store **first**, before `xor eax,eax` and the member stores (0x006F6020, 0x006A3490) | The first member set is a **member with its own inline constructor** (`Pair m_Field28;` with `Pair(int a, int b)`, or a three-value array class). |
 | The vtable store **last**, after every member store and after an immediate store such as `-1` (0x006A4CD0) | The stores belong to a **class in between** whose constructor is inline: `class Skinned : public Base { Skinned(a, b) : m_x(0), ... {} };` `class SkinnedOptimized : public Skinned { SkinnedOptimized(a, b); };`. Its own vtable store is dropped as dead. |
 | `delete entry` that calls the member's destructor by address and then a free function, not the entry's own destructor (0x006ED6A0) | Written out: `entry->m_Event.sub_006F5C50(); sub_006F5CC0(entry);`. A class with an implicit destructor gets a call to that destructor instead. |
+| **A pointer chain kept in ECX** (`mov ecx,[ecx+0x5C]; mov edx,[esp+4]; mov ecx,[ecx+0x0C]; mov eax,[ecx]; ... call [eax+0x1C]`), open puzzle 3 above (0x00478EE0, 0x005313F0, 0x005616B0) | The call sits in an **inline member function of the object the first pointer leads to**: `struct Material { Shader* m_Shader; void SetFade(int f) { m_Shader->vfunc_07('FADE', f); } };` and the function says `m_Field5C->SetFade(fade);`. An inline getter that only returns the next pointer does not do it; the inline has to make the call. |
+| `xor eax,eax` (or `or eax,-1`) **before** the null tests, and one exit (0x00401AE0, 0x004D1850) | A **result variable** set first: `int result = 0; if (p && n >= 0) result = p->f(n); return result;`. `return 0;` after the `if` tests first and clears later. |
+| `mov [esp+4], edx` storing an argument back into its own slot before a tail jump (0x00401AE0) | The argument is a **one-word struct passed by value** and passed on by value: `struct Index { int m_Value; }; f(Index i) { ... return p->g(i); }`. |
+| `call X; lea ecx,[eax+0x1B0]; jmp Y` where the plain form gives `mov ecx,eax; add ecx,0x1B0` (0x005115E0) | The object goes through a **local** first: `Owner* owner = Find(); return owner->m_Part.Ask();`. |
+| `push 0` above a branch whose arms are `f(dynamic_cast<T*>(Find(n, 0)))` and `f(0)` (0x00561500) | The two arms really do start with the same push (Find's second argument, and the null argument); nothing special in the source. Read the look-up's argument count off the `add esp` after `___RTDynamicCast`: 0x1C is seven words, two of them the look-up's. |
+| A count of things in a list of lists that loads the outer end first and re-reads the begin for the loop (Xbox 0x0025A7E0, PC 0x00683600) | The outer count is a **local**: `unsigned int count = m_End - m_Begin; for (unsigned int i = 0; i < count; i++) total += m_Begin[i].m_End - m_Begin[i].m_Begin;` with an `int` total and no inline `Count()`. |

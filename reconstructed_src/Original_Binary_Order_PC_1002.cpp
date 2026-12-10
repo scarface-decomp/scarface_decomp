@@ -1,8 +1,8 @@
 // ============================================================================
 // SCARFACE: THE WORLD IS YOURS — Retail PC Scarface.exe v1.00.2, every function in address order
 // GENERATED from reports/verified_registry.json by portal/tools/registry_outputs.py. Do not edit.
-// PROGRESS: 17,273 of 23,797 functions matched (72.58%). NOT COMPLETE YET.
-// The 6,524 still to do are listed in their place below as "// [TODO] address name (size)"
+// PROGRESS: 17,284 of 23,797 functions matched (72.63%). NOT COMPLETE YET.
+// The 6,513 still to do are listed in their place below as "// [TODO] address name (size)"
 // lines, so you can see what is missing and where; matched ones are the C++ itself.
 // Every [VERIFIED] block compiled byte-for-byte with Microsoft (R) 32-bit C/C++ Optimizing Compiler Version 13.10.3052 for 80x86.
 // Blocks marked 'excerpt' are cut from the named source file and are built from that file;
@@ -1128,7 +1128,46 @@ int Class_00401AD0::sub_00401AD0()
     return m_Field180;
 }
 
-// [TODO] 0x00401AE0 sub_00401AE0 (32 B)
+// ============================================================================
+// [VERIFIED] sub_00401AE0 (0x00401AE0, 32 B)
+// By: RRutherrfordd (Founder) | Flags: /O2 /Ot /Oy /G6 /Gd /GR /EHsc /Zp4
+// ============================================================================
+// bin: pc
+// va: 0x00401AE0
+// what: Passes a number that is not negative on to 0x00408D30 of the object at +0x180; zero when the
+// what: number is negative or there is no object.
+// tool: Claude Fable 5.2
+
+// (PC 0x00401AE0, 32 bytes)
+struct Class_00401AE0_Index
+{
+    int m_Value;
+};
+
+class Class_00401AE0_Target
+{
+public:
+    int sub_00408D30(Class_00401AE0_Index index);
+};
+
+class Class_00401AE0
+{
+public:
+    int sub_00401AE0(Class_00401AE0_Index index);
+    char m_pad00[0x180];
+    Class_00401AE0_Target* m_Field180;   // +0x180
+};
+
+int Class_00401AE0::sub_00401AE0(Class_00401AE0_Index index)
+{
+    Class_00401AE0_Target* target = m_Field180;
+    int result = 0;
+    if (target && index.m_Value >= 0) {
+        result = target->sub_00408D30(index);
+    }
+    return result;
+}
+
 // ============================================================================
 // [VERIFIED] sub_00401B00 (0x00401B00, 20 B)
 // By: RRutherrfordd (Founder) | Flags: /O2 /Ot /Oy /G6 /Gd /GR /EHsc /Zp4
@@ -28415,7 +28454,29 @@ int JointCollisionTrack::vfunc_20(int a1)
     return 0;
 }
 
-// [TODO] 0x0041CDD0 JointCollisionTrack::vfunc_24 (24 B)
+// ============================================================================
+// [VERIFIED] JointCollisionTrack::vfunc_24 (0x0041CDD0, 24 B)
+// By: RRutherrfordd (Founder) | Flags: /O2 /Ot /Oy /G6 /Gd /GR /EHsc /Zp4
+// ============================================================================
+// bin: pc
+// va: 0x0041CDD0
+// what: Hands the track a time in thirtieths (the argument times 1/30) through 0x0040F330 and returns true.
+// tool: Claude Fable 5.2
+
+// JointCollisionTrack::vfunc_24 (PC 0x0041CDD0, 24 bytes)
+class JointCollisionTrack
+{
+public:
+    bool vfunc_24(float time);
+    void sub_0040F330(float time);
+};
+
+bool JointCollisionTrack::vfunc_24(float time)
+{
+    sub_0040F330(time * (1.0f / 30.0f));
+    return true;
+}
+
 // [TODO] 0x0041CDF0 JointCollisionTrack::vfunc_26 (76 B)
 // ============================================================================
 // [VERIFIED] JointCollisionTrack::vfunc_03 (0x0041CE40, 30 B)
@@ -99648,7 +99709,52 @@ int Class_00478BB0::sub_00478BB0()
 // [TODO] 0x00478BD0 sub_00478BD0 (116 B)
 // [TODO] 0x00478C50 sub_00478C50 (163 B)
 // [TODO] 0x00478D00 renderer::VehiclePrimitive::vfunc_08 (465 B)
-// [TODO] 0x00478EE0 renderer::VehiclePrimitive::vfunc_14 (24 B)
+// ============================================================================
+// [VERIFIED] renderer::VehiclePrimitive::vfunc_14 (0x00478EE0, 24 B)
+// By: RRutherrfordd (Founder) | Flags: /O2 /Ot /Oy /G6 /Gd /GR /EHsc /Zp4
+// ============================================================================
+// bin: pc
+// va: 0x00478EE0
+// what: Sets the fade ('FADE') of the vehicle's shader: the one at +0x0C of the object at +0x5C.
+// tool: Claude Fable 5.2
+
+// renderer::VehiclePrimitive::vfunc_14 (PC 0x00478EE0, 24 bytes)
+namespace renderer {
+
+struct Class_00478EE0_Shader
+{
+    virtual void vfunc_00();
+    virtual void vfunc_01();
+    virtual void vfunc_02();
+    virtual void vfunc_03();
+    virtual void vfunc_04();
+    virtual void vfunc_05();
+    virtual void vfunc_06();
+    virtual void vfunc_07(unsigned int key, int value);
+};
+
+struct Class_00478EE0_Material
+{
+    char m_pad00[0xC];
+    Class_00478EE0_Shader* m_Shader;   // +0x0C
+    void SetFade(int fade) { m_Shader->vfunc_07(0x45444146, fade); }
+};
+
+class VehiclePrimitive
+{
+public:
+    void vfunc_14(int fade);
+    char m_pad00[0x5C];
+    Class_00478EE0_Material* m_Field5C;   // +0x5C
+};
+
+void VehiclePrimitive::vfunc_14(int fade)
+{
+    m_Field5C->SetFade(fade);
+}
+
+}
+
 // ============================================================================
 // [VERIFIED] renderer::VehiclePrimitive::vfunc_10 (0x00478F00, 38 B)
 // By: RRutherrfordd (Founder) | Flags: /O2 /Ot /Oy /G6 /Gd /GR /EHsc /Zp4
@@ -161577,7 +161683,47 @@ L_1E:
 }
 
 // [TODO] 0x004D1710 sub_004D1710 (309 B)
-// [TODO] 0x004D1850 sub_004D1850 (30 B)
+// ============================================================================
+// [VERIFIED] sub_004D1850 (0x004D1850, 30 B)
+// By: RRutherrfordd (Founder) | Flags: /O2 /Ot /Oy /G6 /Gd /GR /EHsc /Zp4
+// ============================================================================
+// bin: pc
+// va: 0x004D1850
+// what: Passes the call on to 0x004CCEC0 of the object three pointers down from +0x0C, or returns -1 when
+// what: any of the three is missing.
+// tool: Claude Fable 5.2
+
+// (PC 0x004D1850, 30 bytes)
+class Class_004D1850_Target
+{
+public:
+    int sub_004CCEC0(int a1, int a2);
+};
+
+class Class_004D1850
+{
+public:
+    int sub_004D1850(int a1, int a2);
+    char m_pad00[0xC];
+    Class_004D1850_Target*** m_Field0C;   // +0x0C
+};
+
+int Class_004D1850::sub_004D1850(int a1, int a2)
+{
+    Class_004D1850_Target*** first = m_Field0C;
+    int result = -1;
+    if (first) {
+        Class_004D1850_Target** second = *first;
+        if (second) {
+            Class_004D1850_Target* target = *second;
+            if (target) {
+                result = target->sub_004CCEC0(a1, a2);
+            }
+        }
+    }
+    return result;
+}
+
 // [TODO] 0x004D1870 sub_004D1870 (200 B)
 // ============================================================================
 // [VERIFIED] sub_004D1940 (0x004D1940, 26 B)
@@ -194363,7 +194509,41 @@ Class_00511590::Class_00511590()
 {
 }
 
-// [TODO] 0x005115E0 AITask_PedTraffic::vfunc_39 (16 B)
+// ============================================================================
+// [VERIFIED] AITask_PedTraffic::vfunc_39 (0x005115E0, 16 B)
+// By: RRutherrfordd (Founder) | Flags: /O2 /Ot /Oy /G6 /Gd /GR /EHsc /Zp4
+// ============================================================================
+// bin: pc
+// va: 0x005115E0
+// what: Asks the part at +0x1B0 of the object 0x0050D6B0 finds for this task (0x00570BC0) and returns its answer.
+// tool: Claude Fable 5.2
+
+// AITask_PedTraffic::vfunc_39 (PC 0x005115E0, 16 bytes)
+class Class_005115E0_Part
+{
+public:
+    int sub_00570BC0();
+};
+
+struct Class_005115E0_Owner
+{
+    char m_pad00[0x1B0];
+    Class_005115E0_Part m_Field1B0;   // +0x1B0
+};
+
+class AITask_PedTraffic
+{
+public:
+    int vfunc_39();
+    Class_005115E0_Owner* sub_0050D6B0();
+};
+
+int AITask_PedTraffic::vfunc_39()
+{
+    Class_005115E0_Owner* owner = sub_0050D6B0();
+    return owner->m_Field1B0.sub_00570BC0();
+}
+
 // ============================================================================
 // [VERIFIED] sub_005115F0 (0x005115F0, 17 B)
 // By: NoahBPeterson | Flags: /O2 /Ot /Oy /G6 /Gd /GR /EHsc /Zp4
@@ -226134,7 +226314,38 @@ L_34:
 // [TODO] 0x00531140 sub_00531140 (462 B)
 // [TODO] 0x00531310 sub_00531310 (103 B)
 // [TODO] 0x00531380 sub_00531380 (101 B)
-// [TODO] 0x005313F0 VehicleWithinVehicleRadiusFilter::vfunc_00 (24 B)
+// ============================================================================
+// [VERIFIED] VehicleWithinVehicleRadiusFilter::vfunc_00 (0x005313F0, 24 B)
+// By: RRutherrfordd (Founder) | Flags: /O2 /Ot /Oy /G6 /Gd /GR /EHsc /Zp4
+// ============================================================================
+// bin: pc
+// va: 0x005313F0
+// what: Whether a vehicle passes this filter: asks it (0x00530CB0) whether it is within 18 units of the
+// what: point at +0x64 of the filter's own vehicle.
+// tool: Claude Fable 5.2
+
+// VehicleWithinVehicleRadiusFilter::vfunc_00 (PC 0x005313F0, 24 bytes)
+struct Class_005313F0_Vehicle
+{
+    bool sub_00530CB0(const float* point, float radius);
+    bool IsNear(Class_005313F0_Vehicle* other, float radius) { return other->sub_00530CB0(m_Position, radius); }
+    char m_pad00[0x64];
+    float m_Position[3];     // +0x64
+};
+
+class VehicleWithinVehicleRadiusFilter
+{
+public:
+    bool vfunc_00(Class_005313F0_Vehicle* vehicle);
+    int m_Field00;
+    Class_005313F0_Vehicle* m_Vehicle;   // +0x04
+};
+
+bool VehicleWithinVehicleRadiusFilter::vfunc_00(Class_005313F0_Vehicle* vehicle)
+{
+    return m_Vehicle->IsNear(vehicle, 18.0f);
+}
+
 // ============================================================================
 // [VERIFIED] AITask_RunToAssistCorpse::vfunc_02 (0x00531410, 42 B)
 // By: RRutherrfordd (Founder) | Flags: /O2 /Ot /Oy /G6 /Gd /GR /EHsc /Zp4
@@ -260860,7 +261071,56 @@ CameraObject* CameraObject::vfunc_01(int a1)
     return this;
 }
 
-// [TODO] 0x00561500 BlendCamera::vfunc_37 (58 B)
+// ============================================================================
+// [VERIFIED] BlendCamera::vfunc_37 (0x00561500, 58 B)
+// By: RRutherrfordd (Founder) | Flags: /O2 /Ot /Oy /G6 /Gd /GR /EHsc /Zp4
+// ============================================================================
+// bin: pc
+// va: 0x00561500
+// what: Gives the camera's part at +0x88 an action map: the script object with the given number, if it is
+// what: one, or none for a number that is not above zero.
+// tool: Claude Fable 5.2
+
+// BlendCamera::vfunc_37 (PC 0x00561500, 58 bytes)
+class ScriptObject
+{
+public:
+    virtual void vfunc_00();
+};
+
+class ActionMap : public ScriptObject
+{
+public:
+    virtual void vfunc_00();
+};
+
+extern "C" ScriptObject* __cdecl sub_00443A30(int number, int a2);
+
+class Class_00561500_Part
+{
+public:
+    void sub_004BF5B0(ActionMap* map);
+};
+
+class BlendCamera
+{
+public:
+    void vfunc_37(int number);
+    char m_pad00[0x88];
+    Class_00561500_Part m_Field88;   // +0x88
+};
+
+void BlendCamera::vfunc_37(int number)
+{
+    if (number > 0) {
+        ScriptObject* object = sub_00443A30(number, 0);
+        ActionMap* map = dynamic_cast<ActionMap*>(object);
+        m_Field88.sub_004BF5B0(map);
+    } else {
+        m_Field88.sub_004BF5B0(0);
+    }
+}
+
 // [TODO] 0x00561540 BlendCamera::vfunc_04 (75 B)
 // [TODO] 0x00561590 sub_00561590 (163 B)
 // ============================================================================
@@ -261126,8 +261386,89 @@ void BlendCamera::vfunc_31(int a1)
     m_Field84->vfunc_25((int)this + 52);
 }
 
-// [TODO] 0x005616B0 sub_005616B0 (36 B)
-// [TODO] 0x005616E0 sub_005616E0 (39 B)
+// ============================================================================
+// [VERIFIED] sub_005616B0 (0x005616B0, 36 B)
+// By: RRutherrfordd (Founder) | Flags: /O2 /Ot /Oy /G6 /Gd /GR /EHsc /Zp4
+// ============================================================================
+// bin: pc
+// va: 0x005616B0
+// what: Sets the camera's field of view from an angle in radians: keeps it in degrees at +0x74 and hands
+// what: the drawing camera at +0x84 the angle as it came, together with its own +0x14.
+// tool: Claude Fable 5.2
+
+// CameraObject::sub_005616B0 (PC 0x005616B0, 36 bytes)
+struct Class_005616B0_Camera
+{
+    virtual void vfunc_00();
+    virtual void vfunc_01();
+    virtual void vfunc_02();
+    virtual void vfunc_03();
+    virtual void vfunc_04();
+    virtual void vfunc_05();
+    virtual void vfunc_06();
+    virtual void vfunc_07(float fov, float aspect);
+    void SetFOV(float fov) { vfunc_07(fov, m_Field14); }
+    char m_pad04[0x10];
+    float m_Field14;         // +0x14
+};
+
+class CameraObject
+{
+public:
+    void sub_005616B0(float fov);
+    char m_pad00[0x74];
+    float m_FOV;                      // +0x74
+    char m_pad78[0xC];
+    Class_005616B0_Camera* m_Camera;  // +0x84
+};
+
+void CameraObject::sub_005616B0(float fov)
+{
+    m_FOV = fov * 57.295776f;
+    m_Camera->SetFOV(fov);
+}
+
+// ============================================================================
+// [VERIFIED] sub_005616E0 = CameraObject::SetFOV (0x005616E0, 39 B)
+// By: RRutherrfordd (Founder) | Flags: /O2 /Ot /Oy /G6 /Gd /GR /EHsc /Zp4
+// ============================================================================
+// bin: pc
+// va: 0x005616E0
+// what: Sets the camera's field of view: keeps the angle in degrees at +0x74 and hands the drawing camera
+// what: at +0x84 the angle in radians together with its own +0x14.
+// tool: Claude Fable 5.2
+
+// CameraObject::SetFOV (PC 0x005616E0, 39 bytes)
+struct Class_005616E0_Camera
+{
+    virtual void vfunc_00();
+    virtual void vfunc_01();
+    virtual void vfunc_02();
+    virtual void vfunc_03();
+    virtual void vfunc_04();
+    virtual void vfunc_05();
+    virtual void vfunc_06();
+    virtual void vfunc_07(float fov, float aspect);
+    char m_pad04[0x10];
+    float m_Field14;         // +0x14
+};
+
+class CameraObject
+{
+public:
+    void SetFOV(float fov);
+    char m_pad00[0x74];
+    float m_FOV;                      // +0x74
+    char m_pad78[0xC];
+    Class_005616E0_Camera* m_Camera;  // +0x84
+};
+
+void CameraObject::SetFOV(float fov)
+{
+    m_FOV = fov;
+    m_Camera->vfunc_07(fov * 0.017453292f, m_Camera->m_Field14);
+}
+
 // ============================================================================
 // [VERIFIED] sub_00561710 (0x00561710, 10 B)
 // By: RRutherrfordd (Founder) | Flags: /O2 /Ot /Oy /G6 /Gd /GR /EHsc /Zp4
@@ -538698,7 +539039,60 @@ int Class_00678DD0::sub_00678DD0(int a1, int a2, int a3, int a4)
     return a3;
 }
 
-// [TODO] 0x00678DF0 sub_00678DF0 (61 B)
+// ============================================================================
+// [VERIFIED] sub_00678DF0 = pure3d::frontend::App::App (0x00678DF0, 61 B)
+// By: RRutherrfordd (Founder) | Flags: /O2 /Ot /Oy /G6 /Gd /GR /EHsc /Zp4
+// ============================================================================
+// verify: python portal/verify.py reports/to_submit/pc_00678DF0.cpp --va 0x00678DF0 --bin pc --match '??0App'
+// bin: pc
+// va: 0x00678DF0
+// what: Sets up the front end's application object: +4 and +0xC zero, +8 and +0x10 at 1.0, +0x28 zero,
+// what: registers it with 0x006DC110, then clears the five values from +0x14.
+// tool: Claude Fable 5.2
+
+// pure3d::frontend::App::App (PC 0x00678DF0, 61 bytes)
+extern "C" void __cdecl sub_006DC110(void* object);
+
+namespace pure3d {
+namespace frontend {
+
+// A zero and a 1.0 set together.
+struct Class_00678DF0_Pair
+{
+    Class_00678DF0_Pair() : m_Field00(0), m_Field04(1.0f) {}
+    int m_Field00;
+    float m_Field04;
+};
+
+class App
+{
+public:
+    App();
+    virtual void vfunc_00();
+    Class_00678DF0_Pair m_Field04;   // +0x04
+    Class_00678DF0_Pair m_Field0C;   // +0x0C
+    int m_Field14;           // +0x14
+    int m_Field18;           // +0x18
+    int m_Field1C;           // +0x1C
+    int m_Field20;           // +0x20
+    int m_Field24;           // +0x24
+    int m_Field28;           // +0x28
+};
+
+App::App()
+    : m_Field28(0)
+{
+    sub_006DC110(this);
+    m_Field14 = 0;
+    m_Field18 = 0;
+    m_Field1C = 0;
+    m_Field20 = 0;
+    m_Field24 = 0;
+}
+
+}
+}
+
 // ============================================================================
 // [VERIFIED] sub_00678E30 (0x00678E30, 44 B)
 // By: RRutherrfordd (Founder) | Flags: /O2 /Ot /Oy /G6 /Gd /GR /EHsc /Zp4
@@ -561491,7 +561885,45 @@ void StateProp::SetPose(int a1)
 } }
 
 // [TODO] 0x0069CF90 pure3d::prop::StateProp::vfunc_10 (219 B)
-// [TODO] 0x0069D070 sub_0069D070 (37 B)
+// ============================================================================
+// [VERIFIED] sub_0069D070 (0x0069D070, 37 B)
+// By: RRutherrfordd (Founder) | Flags: /O2 /Ot /Oy /G6 /Gd /GR /EHsc /Zp4
+// ============================================================================
+// bin: pc
+// va: 0x0069D070
+// what: Keeps a value at +0x40 and hands the object at +0x98 that value times 33.33 (its function at +0x20, with a zero).
+// tool: Claude Fable 5.2
+
+// (PC 0x0069D070, 37 bytes)
+struct Class_0069D070_Target
+{
+    virtual void vfunc_00();
+    virtual void vfunc_01();
+    virtual void vfunc_02();
+    virtual void vfunc_03();
+    virtual void vfunc_04();
+    virtual void vfunc_05();
+    virtual void vfunc_06();
+    virtual void vfunc_07();
+    virtual void vfunc_08(float value, int a2);
+};
+
+class Class_0069D070
+{
+public:
+    void sub_0069D070(float value);
+    char m_pad00[0x40];
+    float m_Field40;                  // +0x40
+    char m_pad44[0x54];
+    Class_0069D070_Target* m_Field98; // +0x98
+};
+
+void Class_0069D070::sub_0069D070(float value)
+{
+    m_Field40 = value;
+    m_Field98->vfunc_08(value * 33.333332f, 0);
+}
+
 // ============================================================================
 // [VERIFIED] sub_0069D0A0 (0x0069D0A0, 43 B)
 // By: dnb4ever | Flags: /O2 /Ot /Oy /G7 /Gd /GR /EHsc /Zp4

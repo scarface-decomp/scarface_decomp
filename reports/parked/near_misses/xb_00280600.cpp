@@ -1,8 +1,12 @@
+// verify: python portal/verify.py reports/to_submit/xb_00280600.cpp --va 0x00280600 --bin xb --match '??0DrawableHierarchy@pure3d@@QAE@XZ'
 // bin: xb
 // va: 0x00280600
 // what: Sets up an empty drawable hierarchy: no parent, a zero box and sphere, all four flags clear.
 // unit: DrawableHierarchy (examiner 12-30 §5 group H)
-// tool: Claude Opus 5.5 (from the bytes)
+// tool: Claude Fable 5.2
+
+// The box and the sphere are cleared by their own inline Clear(), called from the body after the flags:
+// that puts the vtable store where the game has it, right after +0x0C.
 
 extern "C" void* __cdecl OperatorNew_Lib(unsigned int size);   // 0x23F760
 extern "C" void __cdecl OperatorDelete_Lib(void* p);           // 0x23F7A0
@@ -58,12 +62,14 @@ public:
 
 struct Box
 {
+    void Clear() { m_Min[0] = 0; m_Min[1] = 0; m_Min[2] = 0; m_Max[0] = 0; m_Max[1] = 0; m_Max[2] = 0; }
     float m_Min[3];
     float m_Max[3];
 };
 
 struct Sphere
 {
+    void Clear() { m_Centre[0] = 0; m_Centre[1] = 0; m_Centre[2] = 0; m_Radius = 0; }
     float m_Centre[3];
     float m_Radius;
 };
@@ -92,10 +98,8 @@ DrawableHierarchy::DrawableHierarchy()
     m_Flag1 = 0;
     m_Flag2 = 0;
     m_Flag3 = 0;
-    m_Box.m_Min[0] = 0; m_Box.m_Min[1] = 0; m_Box.m_Min[2] = 0;
-    m_Box.m_Max[0] = 0; m_Box.m_Max[1] = 0; m_Box.m_Max[2] = 0;
-    m_Sphere.m_Centre[0] = 0; m_Sphere.m_Centre[1] = 0; m_Sphere.m_Centre[2] = 0;
-    m_Sphere.m_Radius = 0;
+    m_Box.Clear();
+    m_Sphere.Clear();
 }
 
 }

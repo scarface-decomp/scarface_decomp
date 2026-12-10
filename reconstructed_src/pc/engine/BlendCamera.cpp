@@ -1,8 +1,8 @@
 // ============================================================================
-// SCARFACE: THE WORLD IS YOURS — Retail PC Scarface.exe v1.00.2, engine/BlendCamera.cpp (9 verified)
+// SCARFACE: THE WORLD IS YOURS — Retail PC Scarface.exe v1.00.2, engine/BlendCamera.cpp (10 verified)
 // GENERATED from reports/verified_registry.json by portal/tools/registry_outputs.py. Do not edit.
-// PROGRESS: 9 of 12 functions matched (75.00%). NOT COMPLETE YET.
-// The 3 still to do are listed in their place in Original_Binary_Order_PC_1002.cpp as "// [TODO] address name (size)"
+// PROGRESS: 10 of 12 functions matched (83.33%). NOT COMPLETE YET.
+// The 2 still to do are listed in their place in Original_Binary_Order_PC_1002.cpp as "// [TODO] address name (size)"
 // lines, so you can see what is missing and where; matched ones are the C++ itself.
 // Every [VERIFIED] block compiled byte-for-byte with Microsoft (R) 32-bit C/C++ Optimizing Compiler Version 13.10.3052 for 80x86.
 // Blocks marked 'excerpt' are cut from the named source file and are built from that file;
@@ -558,6 +558,56 @@ int BlendCamera::vfunc_44(int a1)
     *(float*)(a1 + 4) = 0.0f;
     *(float*)(a1 + 8) = 0.0f;
     return a1;
+}
+
+// ============================================================================
+// [VERIFIED] BlendCamera::vfunc_37 (0x00561500, 58 B)
+// By: RRutherrfordd (Founder) | Flags: /O2 /Ot /Oy /G6 /Gd /GR /EHsc /Zp4
+// ============================================================================
+// bin: pc
+// va: 0x00561500
+// what: Gives the camera's part at +0x88 an action map: the script object with the given number, if it is
+// what: one, or none for a number that is not above zero.
+// tool: Claude Fable 5.2
+
+// BlendCamera::vfunc_37 (PC 0x00561500, 58 bytes)
+class ScriptObject
+{
+public:
+    virtual void vfunc_00();
+};
+
+class ActionMap : public ScriptObject
+{
+public:
+    virtual void vfunc_00();
+};
+
+extern "C" ScriptObject* __cdecl sub_00443A30(int number, int a2);
+
+class Class_00561500_Part
+{
+public:
+    void sub_004BF5B0(ActionMap* map);
+};
+
+class BlendCamera
+{
+public:
+    void vfunc_37(int number);
+    char m_pad00[0x88];
+    Class_00561500_Part m_Field88;   // +0x88
+};
+
+void BlendCamera::vfunc_37(int number)
+{
+    if (number > 0) {
+        ScriptObject* object = sub_00443A30(number, 0);
+        ActionMap* map = dynamic_cast<ActionMap*>(object);
+        m_Field88.sub_004BF5B0(map);
+    } else {
+        m_Field88.sub_004BF5B0(0);
+    }
 }
 
 // ============================================================================
