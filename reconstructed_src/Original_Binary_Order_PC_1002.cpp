@@ -1,8 +1,8 @@
 // ============================================================================
 // SCARFACE: THE WORLD IS YOURS — Retail PC Scarface.exe v1.00.2, every function in address order
 // GENERATED from reports/verified_registry.json by portal/tools/registry_outputs.py. Do not edit.
-// PROGRESS: 17,323 of 23,797 functions matched (72.79%). NOT COMPLETE YET.
-// The 6,474 still to do are listed in their place below as "// [TODO] address name (size)"
+// PROGRESS: 17,334 of 23,797 functions matched (72.84%). NOT COMPLETE YET.
+// The 6,463 still to do are listed in their place below as "// [TODO] address name (size)"
 // lines, so you can see what is missing and where; matched ones are the C++ itself.
 // Every [VERIFIED] block compiled byte-for-byte with Microsoft (R) 32-bit C/C++ Optimizing Compiler Version 13.10.3052 for 80x86.
 // Blocks marked 'excerpt' are cut from the named source file and are built from that file;
@@ -587456,7 +587456,72 @@ MemoryPool* MemoryPool::vfunc_03(int a1)
 
 }
 
-// [TODO] 0x006DC940 sub_006DC940 (73 B)
+// ============================================================================
+// [VERIFIED] sub_006DC940 = core::MemoryPool::MemoryPool (0x006DC940, 73 B)
+// By: RRutherrfordd (Founder) | Flags: /O2 /Ot /Oy /G6 /Gd /GR /EHsc /Zp4
+// ============================================================================
+// verify: python portal/verify.py reports/to_submit/pc_006DC940.cpp --va 0x006DC940 --bin pc --match '??0MemoryPool@core@@'
+// bin: pc
+// va: 0x006DC940
+// what: Constructor of core::MemoryPool: sets up its IMemoryPool and RefCount bases (the base Object
+// what: notes the allocator in use, 0x007F5A70; the count starts at 0), clears the fields at +0x18
+// what: and +0x30 and keeps the flag given at +0x34.
+// tool: Claude Fable 5.2
+
+extern "C" int DAT_007F5A70;                        // the allocator in use
+extern "C" const char* __cdecl sub_006DEC00();      // answers "core"
+
+namespace core {
+
+class IMemoryPool
+{
+public:
+    virtual void vfunc_00() = 0;
+};
+
+class Object
+{
+public:
+    Object() { m_Allocator = DAT_007F5A70; }
+    virtual void vfunc_00();
+    int m_Allocator;        // +0x04
+};
+
+class RefCount : public Object
+{
+public:
+    RefCount() { m_Count = 0; }
+    virtual void vfunc_00();
+    int m_Count;            // +0x08
+};
+
+class MemoryPool : public IMemoryPool, public RefCount
+{
+public:
+    MemoryPool(bool flag);
+    virtual void vfunc_00();
+    int m_Field10;
+    int m_Field14;
+    int m_Field18;          // +0x18
+    int m_Field1C;
+    int m_Field20;
+    int m_Field24;
+    int m_Field28;
+    int m_Field2C;
+    int m_Field30;          // +0x30
+    bool m_Flag;            // +0x34
+};
+
+MemoryPool::MemoryPool(bool flag)
+{
+    m_Field18 = 0;
+    m_Field30 = 0;
+    m_Flag = flag;
+    sub_006DEC00();
+}
+
+}
+
 // [TODO] 0x006DC990 core::MemoryPool::vfunc_16 (194 B)
 // ============================================================================
 // [VERIFIED] sub_006DCA60 = CreateMemoryPool (0x006DCA60, 95 B)
@@ -588008,7 +588073,119 @@ void ControllerDirectInput::iSetBufferTime(int a1, int a2)
 
 }
 
-// [TODO] 0x006DCE40 sub_006DCE40 (258 B)
+// ============================================================================
+// [VERIFIED] sub_006DCE40 = core::ControllerOutputPointDirectInput::ControllerOutputPointDirectInput (0x006DCE40, 258 B)
+// By: RRutherrfordd (Founder) | Flags: /O2 /Ot /Oy /G6 /Gd /GR /EHsc /Zp4
+// ============================================================================
+// verify: python portal/verify.py reports/to_submit/pc_006DCE40.cpp --va 0x006DCE40 --bin pc --match '??0ControllerOutputPointDirectInput@core@@'
+// bin: pc
+// va: 0x006DCE40
+// what: Constructor of a DirectInput output point (one force-feedback axis of a device: a rumble motor).
+// what: Keeps a copy of DirectInput's description of the axis and fills in the effect it will play: a
+// what: constant force on that one axis, strength 0 for now, gain 10000, no time limit, no trigger
+// what: button. The effect itself (+0x14C) is not made here.
+// tool: Claude Fable 5.2
+
+#include <string.h>
+
+extern "C" int DAT_007F5A70;                        // the allocator in use
+extern "C" const char* __cdecl sub_006DEC00();      // answers "core"
+
+// DirectInput's description of one object of a device (DIDEVICEOBJECTINSTANCEA, 316 bytes).
+struct Class_006DCE40_Description
+{
+    int m_Words[0x4F];
+};
+
+// DirectInput's description of an effect (DIEFFECT, 56 bytes).
+struct Class_006DCE40_Effect
+{
+    unsigned int m_Size;                // +0x00
+    unsigned int m_Flags;               // +0x04
+    unsigned int m_Duration;            // +0x08
+    unsigned int m_SamplePeriod;        // +0x0C
+    unsigned int m_Gain;                // +0x10
+    unsigned int m_TriggerButton;       // +0x14
+    unsigned int m_TriggerRepeat;       // +0x18
+    unsigned int m_AxisCount;           // +0x1C
+    unsigned int* m_Axes;               // +0x20
+    int* m_Directions;                  // +0x24
+    void* m_Envelope;                   // +0x28
+    unsigned int m_ParameterBytes;      // +0x2C
+    void* m_Parameters;                 // +0x30
+    unsigned int m_StartDelay;          // +0x34
+};
+
+namespace core {
+
+class IControllerOutputPoint
+{
+public:
+    virtual void vfunc_00() = 0;
+};
+
+class Object
+{
+public:
+    Object() { m_Allocator = DAT_007F5A70; }
+    virtual void vfunc_00();
+    int m_Allocator;        // +0x04
+};
+
+class RefCount : public Object
+{
+public:
+    RefCount() { m_Count = 0; }
+    virtual void vfunc_00();
+    int m_Count;            // +0x08
+};
+
+class ControllerOutputPointDirectInput : public IControllerOutputPoint, public RefCount
+{
+public:
+    ControllerOutputPointDirectInput(const Class_006DCE40_Description* description, unsigned int axis);
+    virtual void vfunc_00();
+    Class_006DCE40_Description m_Description;   // +0x10
+    void* m_Playing;                            // +0x14C: the effect made from the description below
+    int m_Strength;                             // +0x150: the constant force's strength
+    Class_006DCE40_Effect m_Effect;             // +0x154
+    unsigned int m_Axis;                        // +0x18C
+    int m_Direction;                            // +0x190
+    int m_Field194;
+    int m_Field198;
+    int m_Field19C;
+};
+
+ControllerOutputPointDirectInput::ControllerOutputPointDirectInput(const Class_006DCE40_Description* description, unsigned int axis)
+    : m_Description(*description)
+{
+    m_Playing = 0;
+    m_Field194 = 0;
+    m_Field198 = 0;
+    m_Field19C = 0;
+    sub_006DEC00();
+    m_Axis = axis;
+    m_Direction = 0;
+    m_Strength = 0;
+    memset(&m_Effect, 0, sizeof(m_Effect));
+    m_Effect.m_Size = sizeof(m_Effect);
+    m_Effect.m_Flags = 0x12;
+    m_Effect.m_Duration = 0xFFFFFFFF;
+    m_Effect.m_SamplePeriod = 0;
+    m_Effect.m_Gain = 10000;
+    m_Effect.m_TriggerButton = 0xFFFFFFFF;
+    m_Effect.m_TriggerRepeat = 0;
+    m_Effect.m_AxisCount = 1;
+    m_Effect.m_Axes = &m_Axis;
+    m_Effect.m_Directions = &m_Direction;
+    m_Effect.m_Envelope = 0;
+    m_Effect.m_ParameterBytes = 4;
+    m_Effect.m_Parameters = &m_Strength;
+    m_Effect.m_StartDelay = 0;
+}
+
+}
+
 // ============================================================================
 // [VERIFIED] core::ControllerOutputPointDirectInput::vfunc_05 (0x006DCF50, 20 B)
 // By: dnb4ever | Flags: /O2 /Ot /Oy /G6 /Gd /GR /EHsc /Zp4
@@ -588313,7 +588490,88 @@ void Class_006DD0E0::sub_006DD0E0() {
     m_Field00 = (int)&DAT_0073523C;
 }
 
-// [TODO] 0x006DD140 sub_006DD140 (125 B)
+// ============================================================================
+// [VERIFIED] sub_006DD140 = core::ControllerInputPointDirectInput::ControllerInputPointDirectInput (0x006DD140, 125 B)
+// By: RRutherrfordd (Founder) | Flags: /O2 /Ot /Oy /G6 /Gd /GR /EHsc /Zp4
+// ============================================================================
+// verify: python portal/verify.py reports/to_submit/pc_006DD140.cpp --va 0x006DD140 --bin pc --match '??0ControllerInputPointDirectInput@core@@'
+// bin: pc
+// va: 0x006DD140
+// what: Constructor of a DirectInput input point (one button or axis of a device): sets up its bases,
+// what: keeps the third argument at +0x10, clears its state, sets the number at +0x28 to 1.0 and keeps
+// what: a copy of DirectInput's 316-byte description of the device object at +0x2C.
+// tool: Claude Fable 5.2
+
+extern "C" int DAT_007F5A70;                        // the allocator in use
+extern "C" const char* __cdecl sub_006DEC00();      // answers "core"
+
+// DirectInput's description of one object of a device (DIDEVICEOBJECTINSTANCEA, 316 bytes).
+struct Class_006DD140_Description
+{
+    int m_Words[0x4F];
+};
+
+namespace core {
+
+class IControllerInputPointDirectInput
+{
+public:
+    virtual void vfunc_00() = 0;
+};
+
+class Object
+{
+public:
+    Object() { m_Allocator = DAT_007F5A70; }
+    virtual void vfunc_00();
+    int m_Allocator;        // +0x04
+};
+
+class RefCount : public Object
+{
+public:
+    RefCount() { m_Count = 0; }
+    virtual void vfunc_00();
+    int m_Count;            // +0x08
+};
+
+class ControllerInputPointDirectInput : public IControllerInputPointDirectInput, public RefCount
+{
+public:
+    ControllerInputPointDirectInput(int a1, const Class_006DD140_Description* description, int a3);
+    virtual void vfunc_00();
+    int m_Field10;                          // +0x10
+    int m_Field14;
+    int m_Field18;
+    int m_Field1C;
+    int m_Field20;
+    int m_Field24;
+    float m_Field28;                        // +0x28
+    Class_006DD140_Description m_Description;   // +0x2C
+    int m_Field168;
+    int m_Field16C;                         // +0x16C
+    int m_Field170;
+    int m_Field174;
+};
+
+ControllerInputPointDirectInput::ControllerInputPointDirectInput(int a1, const Class_006DD140_Description* description, int a3)
+{
+    m_Field10 = a3;
+    m_Field14 = 0;
+    m_Field18 = 0;
+    m_Field1C = 0;
+    m_Field20 = 0;
+    m_Field24 = 0;
+    m_Field28 = 1.0f;
+    m_Field16C = 0;
+    m_Field170 = 0;
+    m_Field174 = 0;
+    sub_006DEC00();
+    m_Description = *description;
+}
+
+}
+
 // ============================================================================
 // [VERIFIED] core::ControllerInputPointDirectInput::vfunc_11 (0x006DD1C0, 17 B)
 // By: RRutherrfordd (Founder) | Flags: /O2 /Ot /Oy /G6 /Gd /GR /EHsc /Zp4
@@ -590245,7 +590503,92 @@ ControllerDirectInput* ControllerDirectInput::vfunc_03(int a1)
 }
 
 // [TODO] 0x006DE200 sub_006DE200 (272 B)
-// [TODO] 0x006DE310 sub_006DE310 (163 B)
+// ============================================================================
+// [VERIFIED] sub_006DE310 (0x006DE310, 163 B)
+// By: RRutherrfordd (Founder) | Flags: /O2 /Ot /Oy /G7 /Gd /GR /Zp4
+// ============================================================================
+// verify: python portal/verify.py reports/to_submit/pc_006DE310.cpp --va 0x006DE310 --bin pc --match 'sub_006DE310' --flags '/O2 /Ot /Oy /G7 /Gd /GR /Zp4'
+// bin: pc
+// va: 0x006DE310
+// what: What DirectInput calls for each attached device when the controller system looks for devices:
+// what: skips mice (device type 0x12) and keyboards (0x13) when the flags at 0x0085AE84 say so (bit 0,
+// what: bit 1); for any other device makes a controller object, puts it at the head of the system's
+// what: list and counts it. Answers 1 to go on to the next device, 0 if an argument is missing.
+// tool: Claude Fable 5.2
+
+extern "C" void* __cdecl sub_006DC390(int allocator, unsigned int size);    // radMemoryAlloc
+extern "C" int DAT_007F5A70;            // the allocator in use
+extern "C" int DAT_0085AE7C;            // the controller system's allocator
+extern "C" unsigned char DAT_0085AE84;  // which kinds of device to leave out
+
+inline void* operator new(unsigned int size, int allocator)
+{
+    DAT_007F5A70 = allocator;
+    return sub_006DC390(allocator, size);
+}
+
+// A COM object (DirectInput).
+struct Class_006DE310_Com
+{
+    virtual int __stdcall QueryInterface(void* id, void** out);
+    virtual unsigned long __stdcall AddRef();
+    virtual unsigned long __stdcall Release();
+};
+
+// A counted reference to a COM object, handed over by value.
+struct Class_006DE310_Ref
+{
+    Class_006DE310_Ref(Class_006DE310_Com* object) : m_Object(object)
+    {
+        if (m_Object) {
+            m_Object->AddRef();
+        }
+    }
+    Class_006DE310_Com* m_Object;
+};
+
+// DirectInput's description of a device (DIDEVICEINSTANCEA); only the type is used here.
+struct Class_006DE310_Device
+{
+    char m_Pad00[0x24];
+    unsigned char m_Type;       // +0x24
+};
+
+// core::ControllerDirectInput, named here for its constructor.
+class Class_006DD7B0
+{
+public:
+    Class_006DD7B0(const Class_006DE310_Device* device, Class_006DE310_Ref directInput);
+    virtual void AddRef();
+    char m_Pad04[0x27C];
+    Class_006DD7B0* m_Next;     // +0x280
+};
+
+// core::ControllerSystemDirectInput, as far as this function uses it.
+struct Class_006DE310_System
+{
+    char m_Pad00[0x24];
+    Class_006DE310_Com* m_DirectInput;      // +0x24
+    Class_006DD7B0* m_Controllers;          // +0x28
+    int m_ControllerCount;                  // +0x2C
+};
+
+extern "C" int __stdcall sub_006DE310(const Class_006DE310_Device* device, Class_006DE310_System* system)
+{
+    if (!device || !system) {
+        return 0;
+    }
+    if (((DAT_0085AE84 & 1) && device->m_Type == 0x12) || ((DAT_0085AE84 & 2) && device->m_Type == 0x13)) {
+        return 1;
+    }
+    Class_006DD7B0* controller = new (DAT_0085AE7C) Class_006DD7B0(device, system->m_DirectInput);
+    controller->m_Next = system->m_Controllers;
+    system->m_Controllers = controller;
+    controller->AddRef();
+    system->m_ControllerCount++;
+    return 1;
+}
+
 // [TODO] 0x006DE3C0 sub_006DE3C0 (393 B)
 // ============================================================================
 // [VERIFIED] core::ControllerSystemDirectInput::vfunc_13 (0x006DE550, 55 B)
@@ -590551,7 +590894,118 @@ ControllerSystemDirectInput* ControllerSystemDirectInput::vfunc_03(int a1)
 
 }
 
-// [TODO] 0x006DE6C0 sub_006DE6C0 (140 B)
+// ============================================================================
+// [VERIFIED] sub_006DE6C0 = core::ControllerSystemDirectInput::~ControllerSystemDirectInput (0x006DE6C0, 140 B)
+// By: RRutherrfordd (Founder) | Flags: /O2 /Ot /Oy /G7 /Gd /GR /Zp4
+// ============================================================================
+// verify: python portal/verify.py reports/to_submit/pc_006DE6C0.cpp --va 0x006DE6C0 --bin pc --match '??1ControllerSystemDirectInput@core@@' --flags '/O2 /Ot /Oy /G7 /Gd /GR /Zp4'
+// bin: pc
+// va: 0x006DE6C0
+// what: Destructor of the DirectInput controller system: lets go of every controller in its list, then
+// what: of DirectInput itself, closes COM for the thread and clears the two globals that point at the
+// what: system (0x0085AE7C, 0x0085AE78).
+// tool: Claude Fable 5.2
+
+extern "C" __declspec(dllimport) void __stdcall CoUninitialize();
+extern "C" int DAT_007F5A70;        // the allocator in use
+extern "C" int DAT_0085AE7C;
+extern "C" int DAT_0085AE78;
+
+// A COM object (DirectInput).
+struct Class_006DE6C0_Com
+{
+    virtual int __stdcall QueryInterface(void* id, void** out);
+    virtual unsigned long __stdcall AddRef();
+    virtual unsigned long __stdcall Release();
+};
+
+// Holds one COM object and lets go of it when told to or when destroyed.
+struct Class_006DE6C0_Holder
+{
+    void Release()
+    {
+        if (m_Object) {
+            Class_006DE6C0_Com* object = m_Object;
+            m_Object = 0;
+            object->Release();
+        }
+    }
+    Class_006DE6C0_Com* m_Object;
+};
+
+// One controller in the system's list.
+struct Class_006DE6C0_Controller
+{
+    virtual void AddRef();
+    virtual void Release();
+    char m_Pad04[0x27C];
+    Class_006DE6C0_Controller* m_Next;      // +0x280
+};
+
+namespace core {
+
+class IRefCount
+{
+public:
+    virtual ~IRefCount() {}
+};
+
+class BaseObject
+{
+public:
+    virtual ~BaseObject() {}
+};
+
+class Object : public BaseObject
+{
+public:
+    virtual ~Object() { DAT_007F5A70 = m_Allocator; }
+    int m_Allocator;        // +0x04
+};
+
+class RefCount : public Object
+{
+public:
+    int m_Count;            // +0x08
+};
+
+class ControllerSystemDirectInput : public IRefCount, public RefCount
+{
+public:
+    virtual ~ControllerSystemDirectInput();
+    char m_Pad10[0x14];
+    Class_006DE6C0_Holder m_DirectInput;        // +0x24
+    Class_006DE6C0_Controller* m_Controllers;   // +0x28
+    int m_ControllerCount;                      // +0x2C
+};
+
+ControllerSystemDirectInput::~ControllerSystemDirectInput()
+{
+    Class_006DE6C0_Controller* controller = m_Controllers;
+    if (controller) {
+        Class_006DE6C0_Controller* next = controller->m_Next;
+        while (next) {
+            controller->Release();
+            controller = next;
+            next = next->m_Next;
+        }
+        controller->Release();
+    }
+    m_Controllers = 0;
+    m_ControllerCount = 0;
+    m_DirectInput.Release();
+    CoUninitialize();
+    Class_006DE6C0_Com* object = m_DirectInput.m_Object;
+    DAT_0085AE7C = 0;
+    DAT_0085AE78 = 0;
+    if (object) {
+        m_DirectInput.m_Object = 0;
+        object->Release();
+    }
+}
+
+}
+
 // ============================================================================
 // [VERIFIED] sub_006DE750 (0x006DE750, 67 B)
 // By: dnb4ever | Flags: /O2 /Ot /Oy /G6 /Gd /GR /EHsc /Zp4
@@ -590583,7 +591037,51 @@ extern "C" void sub_006DE750(int a1, void* a2, void* a3)
     }
 }
 
-// [TODO] 0x006DE7A0 sub_006DE7A0 (123 B)
+// ============================================================================
+// [VERIFIED] sub_006DE7A0 = radStringMatchesWildCardPattern (0x006DE7A0, 123 B)
+// By: RRutherrfordd (Founder) | Flags: /O2 /Ot /Oy /G7 /Gd /GR /EHsc /Zp4
+// ============================================================================
+// bin: pc
+// va: 0x006DE7A0
+// what: Says whether a text matches a pattern in which '?' stands for any one character and '*' for any
+// what: run of characters (also none).
+// tool: Claude Fable 5.2
+
+extern "C" bool __cdecl sub_006DE7A0(const char* text, const char* pattern)
+{
+    int t = *text;
+    int p = *pattern;
+    while (p != 0) {
+        if (t == 0 && p != '*') {
+            return false;
+        }
+        if (p == '*') {
+            break;
+        }
+        if (p != '?' && t != p) {
+            return false;
+        }
+        pattern++;
+        text++;
+        p = *pattern;
+        t = *text;
+    }
+    if (p == 0) {
+        return t == 0 ? true : false;
+    }
+    pattern++;
+    if (*pattern == 0) {
+        return true;
+    }
+    while (!sub_006DE7A0(text, pattern)) {
+        if (*text == 0) {
+            return false;
+        }
+        text++;
+    }
+    return true;
+}
+
 // [TODO] 0x006DE820 sub_006DE820 (209 B)
 // ============================================================================
 // [VERIFIED] sub_006DE900 (0x006DE900, 43 B)
@@ -590881,8 +591379,108 @@ void __cdecl sub_006DEC90(void)
     DAT_0085AEC8 = 0x55555555;
 }
 
-// [TODO] 0x006DECB0 sub_006DECB0 (118 B)
-// [TODO] 0x006DED30 sub_006DED30 (193 B)
+// ============================================================================
+// [VERIFIED] sub_006DECB0 (0x006DECB0, 118 B)
+// By: RRutherrfordd (Founder) | Flags: /O2 /Ot /Oy /G7 /Gd /GR /EHsc /Zp4
+// ============================================================================
+// bin: pc
+// va: 0x006DECB0
+// what: Formats a message (printf style, at most 1,023 characters) and hands it to the debug-output
+// what: function kept at 0x007F5A78, holding the output lock at 0x0085AEB0 if that lock has been set up.
+// tool: Claude Fable 5.2
+
+#include <stdarg.h>
+
+// The lock around debug output; the number at +0x18 is 0x55555555 once it has been set up.
+struct Class_006DECB0_Lock
+{
+    char m_Pad00[0x18];
+    unsigned int m_Ready;       // +0x18
+};
+
+extern "C" {
+int __cdecl sub_006DE900(char* to, int size, const char* format, va_list arguments);
+void __cdecl sub_006DF080(Class_006DECB0_Lock* lock);      // takes the lock
+void __cdecl sub_006DF070(Class_006DECB0_Lock* lock);      // lets it go
+extern Class_006DECB0_Lock DAT_0085AEB0;
+extern void (__cdecl* DAT_007F5A78)(const char* text);
+}
+
+extern "C" void __cdecl sub_006DECB0(const char* format, ...)
+{
+    char text[0x400];
+    va_list arguments;
+    va_start(arguments, format);
+    sub_006DE900(text, 0x400, format, arguments);
+    text[0x3FF] = 0;
+    if (DAT_0085AEB0.m_Ready == 0x55555555) {
+        sub_006DF080(&DAT_0085AEB0);
+    }
+    DAT_007F5A78(text);
+    if (DAT_0085AEB0.m_Ready == 0x55555555) {
+        sub_006DF070(&DAT_0085AEB0);
+    }
+}
+
+// ============================================================================
+// [VERIFIED] sub_006DED30 (0x006DED30, 193 B)
+// By: RRutherrfordd (Founder) | Flags: /O2 /Ot /Oy /G7 /Gd /GR /EHsc /Zp4
+// ============================================================================
+// bin: pc
+// va: 0x006DED30
+// what: Reports a failed assertion: formats "ASSERT FAILED : [condition] Line : [n] File: [name]" and
+// what: gives it to the handler at 0x0085AECC if one is set, otherwise to the debug-output function
+// what: (under the output lock). If message boxes are switched on (0x007F5A74) it then shows the text
+// what: in one: Abort ends the program with code -10, and the answer says whether Retry was pressed.
+// tool: Claude Fable 5.2
+
+#define _DLL
+#include <stdlib.h>
+
+// The lock around debug output; the number at +0x18 is 0x55555555 once it has been set up.
+struct Class_006DED30_Lock
+{
+    char m_Pad00[0x18];
+    unsigned int m_Ready;       // +0x18
+};
+
+extern "C" {
+int __cdecl sub_006DE930(char* to, int size, const char* format, ...);
+void __cdecl sub_006DF080(Class_006DED30_Lock* lock);      // takes the lock
+void __cdecl sub_006DF070(Class_006DED30_Lock* lock);      // lets it go
+unsigned long __fastcall sub_006DEC30(const char* message); // rErrorMessageBox
+extern Class_006DED30_Lock DAT_0085AEB0;
+extern void (__cdecl* DAT_007F5A78)(const char* text);
+extern void (__cdecl* DAT_0085AECC)(const char* text);
+extern bool DAT_007F5A74;
+}
+
+extern "C" bool __cdecl sub_006DED30(const char* condition, const char* file, unsigned int line)
+{
+    char text[0x400];
+    sub_006DE930(text, 0x400, "ASSERT FAILED : [%s]\n         Line : [%d] File: [%s]\n", condition, line, file);
+    text[0x3FF] = 0;
+    if (DAT_0085AECC) {
+        DAT_0085AECC(text);
+    } else {
+        if (DAT_0085AEB0.m_Ready == 0x55555555) {
+            sub_006DF080(&DAT_0085AEB0);
+        }
+        DAT_007F5A78(text);
+        if (DAT_0085AEB0.m_Ready == 0x55555555) {
+            sub_006DF070(&DAT_0085AEB0);
+        }
+    }
+    if (!DAT_007F5A74) {
+        return false;
+    }
+    unsigned long button = sub_006DEC30(text);
+    if (button == 3) {
+        _exit(-10);
+    }
+    bool retry = button == 4; return retry;
+}
+
 // ============================================================================
 // [VERIFIED] sub_006DEE00 (0x006DEE00, 131 B)
 // By: dnb4ever | Flags: /O2 /Ot /Oy /G7 /Gd /GR /EHsc /Zp4
@@ -591334,8 +591932,177 @@ void __cdecl sub_006DF140(Thread* thread)
     ((void (__stdcall*)(char*))DAT_0072F098)(DAT_0085CDC4);
 }
 
-// [TODO] 0x006DF190 sub_006DF190 (137 B)
-// [TODO] 0x006DF220 sub_006DF220 (129 B)
+// ============================================================================
+// [VERIFIED] sub_006DF190 (0x006DF190, 137 B)
+// By: RRutherrfordd (Founder) | Flags: /O2 /Ot /Oy /G7 /Gd /GR /Zp4
+// ============================================================================
+// verify: python portal/verify.py reports/to_submit/pc_006DF190.cpp --va 0x006DF190 --bin pc --match 'sub_006DF190' --flags '/O2 /Ot /Oy /G7 /Gd /GR /Zp4'
+// bin: pc
+// va: 0x006DF190
+// what: Sets up the thread object for the thread that is running: notes its id and handle, turns the
+// what: thread into a fiber (its first), puts that fiber on the thread's list, registers the thread
+// what: (0x006DF0F0), ties the process to one processor (0x006DEF50) and gives the thread priority 2.
+// tool: Claude Fable 5.2
+
+extern "C" {
+__declspec(dllimport) unsigned long __stdcall GetCurrentThreadId();
+__declspec(dllimport) void* __stdcall GetCurrentThread();
+__declspec(dllimport) void* __stdcall ConvertThreadToFiber(void* parameter);
+__declspec(dllimport) int __stdcall SetThreadPriority(void* thread, int priority);
+__declspec(dllimport) void* __stdcall CreateThread(void* security, unsigned int stack, unsigned long (__stdcall* start)(void*), void* parameter, unsigned long flags, unsigned long* id);
+__declspec(dllimport) unsigned long __stdcall ResumeThread(void* thread);
+extern int DAT_007F5A7C[];      // Windows priorities, by the thread object's own priority number
+unsigned long __stdcall sub_006DEFB0(void* thread);
+}
+
+struct Class_006DF190_Thread;
+
+// One fiber of a thread.
+struct Class_006DF190_Fiber
+{
+    void (__cdecl* m_Entry)(void* argument);    // +0x00
+    void* m_Argument;                           // +0x04
+    Class_006DF190_Thread* m_Thread;                         // +0x08
+    Class_006DF190_Fiber* m_Next;                            // +0x0C
+    Class_006DF190_Fiber* m_Previous;                        // +0x10
+    void* m_Handle;                             // +0x14
+};
+
+// A thread object.
+struct Class_006DF190_Thread
+{
+    void Add(Class_006DF190_Fiber* fiber)
+    {
+        if (m_First == 0) {
+            m_First = fiber;
+            fiber->m_Previous = 0;
+        } else {
+            m_Last->m_Next = fiber;
+            fiber->m_Previous = m_Last;
+        }
+        m_Last = fiber;
+        fiber->m_Next = 0;
+    }
+    Class_006DF190_Thread* m_NextThread;     // +0x00
+    int m_Field04;
+    Class_006DF190_Fiber m_Fiber;            // +0x08: the fiber the thread starts as
+    Class_006DF190_Fiber* m_Running;         // +0x20
+    Class_006DF190_Fiber* m_First;           // +0x24
+    Class_006DF190_Fiber* m_Last;            // +0x28
+    bool m_Field2C;             // +0x2C
+    int m_Field30;
+    int m_Priority;             // +0x34
+    unsigned long m_Id;         // +0x38
+    void* m_Handle;             // +0x3C
+};
+
+extern "C" void __cdecl sub_006DF0F0(Class_006DF190_Thread* thread);
+extern "C" void __cdecl sub_006DEF50(void* thread);
+
+extern "C" void __cdecl sub_006DF190(Class_006DF190_Thread* thread)
+{
+    thread->m_First = 0;
+    thread->m_Last = 0;
+    thread->m_Field2C = true;
+    thread->m_Id = GetCurrentThreadId();
+    thread->m_Handle = GetCurrentThread();
+    thread->m_Fiber.m_Entry = 0;
+    thread->m_Fiber.m_Argument = 0;
+    thread->m_Fiber.m_Handle = ConvertThreadToFiber(0);
+    thread->m_Fiber.m_Thread = thread;
+    thread->m_Running = &thread->m_Fiber;
+    thread->Add(&thread->m_Fiber);
+    sub_006DF0F0(thread);
+    sub_006DEF50(thread->m_Handle);
+    thread->m_Priority = 2;
+    SetThreadPriority(thread->m_Handle, DAT_007F5A7C[thread->m_Priority]);
+}
+
+// ============================================================================
+// [VERIFIED] sub_006DF220 (0x006DF220, 129 B)
+// By: RRutherrfordd (Founder) | Flags: /O2 /Ot /Oy /G7 /Gd /GR /Zp4
+// ============================================================================
+// verify: python portal/verify.py reports/to_submit/pc_006DF220.cpp --va 0x006DF220 --bin pc --match 'sub_006DF220' --flags '/O2 /Ot /Oy /G7 /Gd /GR /Zp4'
+// bin: pc
+// va: 0x006DF220
+// what: Sets up a thread object for a new thread and starts it: fills in its first fiber (entry
+// what: function and argument), registers the thread (0x006DF0F0), creates the Windows thread suspended
+// what: with the given stack size (it starts in 0x006DEFB0), gives it the Windows priority for the given
+// what: priority number and lets it run.
+// tool: Claude Fable 5.2
+
+extern "C" {
+__declspec(dllimport) unsigned long __stdcall GetCurrentThreadId();
+__declspec(dllimport) void* __stdcall GetCurrentThread();
+__declspec(dllimport) void* __stdcall ConvertThreadToFiber(void* parameter);
+__declspec(dllimport) int __stdcall SetThreadPriority(void* thread, int priority);
+__declspec(dllimport) void* __stdcall CreateThread(void* security, unsigned int stack, unsigned long (__stdcall* start)(void*), void* parameter, unsigned long flags, unsigned long* id);
+__declspec(dllimport) unsigned long __stdcall ResumeThread(void* thread);
+extern int DAT_007F5A7C[];      // Windows priorities, by the thread object's own priority number
+unsigned long __stdcall sub_006DEFB0(void* thread);
+}
+
+struct Class_006DF220_Thread;
+
+// One fiber of a thread.
+struct Class_006DF220_Fiber
+{
+    void (__cdecl* m_Entry)(void* argument);    // +0x00
+    void* m_Argument;                           // +0x04
+    Class_006DF220_Thread* m_Thread;                         // +0x08
+    Class_006DF220_Fiber* m_Next;                            // +0x0C
+    Class_006DF220_Fiber* m_Previous;                        // +0x10
+    void* m_Handle;                             // +0x14
+};
+
+// A thread object.
+struct Class_006DF220_Thread
+{
+    void Add(Class_006DF220_Fiber* fiber)
+    {
+        if (m_First == 0) {
+            m_First = fiber;
+            fiber->m_Previous = 0;
+        } else {
+            m_Last->m_Next = fiber;
+            fiber->m_Previous = m_Last;
+        }
+        m_Last = fiber;
+        fiber->m_Next = 0;
+    }
+    Class_006DF220_Thread* m_NextThread;     // +0x00
+    int m_Field04;
+    Class_006DF220_Fiber m_Fiber;            // +0x08: the fiber the thread starts as
+    Class_006DF220_Fiber* m_Running;         // +0x20
+    Class_006DF220_Fiber* m_First;           // +0x24
+    Class_006DF220_Fiber* m_Last;            // +0x28
+    bool m_Field2C;             // +0x2C
+    int m_Field30;
+    int m_Priority;             // +0x34
+    unsigned long m_Id;         // +0x38
+    void* m_Handle;             // +0x3C
+};
+
+extern "C" void __cdecl sub_006DF0F0(Class_006DF220_Thread* thread);
+
+extern "C" void __cdecl sub_006DF220(Class_006DF220_Thread* thread, void (__cdecl* entry)(void*), void* argument, int priority, unsigned int stack)
+{
+    thread->m_First = 0;
+    thread->m_Last = 0;
+    thread->m_Field2C = true;
+    thread->m_Running = &thread->m_Fiber;
+    thread->m_Fiber.m_Entry = entry;
+    thread->m_Fiber.m_Argument = argument;
+    thread->m_Fiber.m_Thread = thread;
+    thread->m_Fiber.m_Handle = 0;
+    thread->Add(&thread->m_Fiber);
+    sub_006DF0F0(thread);
+    thread->m_Handle = CreateThread(0, stack, sub_006DEFB0, thread, 4, &thread->m_Id);
+    thread->m_Priority = priority;
+    SetThreadPriority(thread->m_Handle, DAT_007F5A7C[priority]);
+    ResumeThread(thread->m_Handle);
+}
+
 // ============================================================================
 // [VERIFIED] sub_006DF2B0 (0x006DF2B0, 34 B)
 // By: lemiur | Flags: /O2 /Ot /Oy /G6 /Gd /GR /EHsc /Zp4
@@ -592554,7 +593321,37 @@ int __cdecl sub_006DF960(void)
     return DAT_0085CD34;
 }
 
-// [TODO] 0x006DF970 sub_006DF970 (105 B)
+// ============================================================================
+// [VERIFIED] sub_006DF970 (0x006DF970, 105 B)
+// By: RRutherrfordd (Founder) | Flags: /O2 /Ot /Oy /G7 /Gd /GR /Zp4
+// ============================================================================
+// verify: python portal/verify.py reports/to_submit/pc_006DF970.cpp --va 0x006DF970 --bin pc --match 'sub_006DF970' --flags '/O2 /Ot /Oy /G7 /Gd /GR /Zp4'
+// bin: pc
+// va: 0x006DF970
+// what: Finds a name in the table at 0x0085AF10 (284-byte entries that start with their name; their
+// what: number is kept at 0x0085CD38) and answers its place, or -1 when it is not there.
+// tool: Claude Fable 5.2
+
+#include <string.h>
+
+struct Class_006DF970_Entry
+{
+    char m_Name[0x11C];
+};
+
+extern "C" Class_006DF970_Entry DAT_0085AF10[];
+extern "C" unsigned int DAT_0085CD38;
+
+extern "C" int __cdecl sub_006DF970(const char* name)
+{
+    for (unsigned int i = 0; i < DAT_0085CD38; i++) {
+        if (strcmp(name, DAT_0085AF10[i].m_Name) == 0) {
+            return i;
+        }
+    }
+    return -1;
+}
+
 // [TODO] 0x006DF9E0 sub_006DF9E0 (191 B)
 // [TODO] 0x006DFAA0 sub_006DFAA0 (152 B)
 // [TODO] 0x006DFB40 sub_006DFB40 (370 B)
