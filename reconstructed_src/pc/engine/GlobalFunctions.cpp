@@ -1,8 +1,8 @@
 // ============================================================================
-// SCARFACE: THE WORLD IS YOURS — Retail PC Scarface.exe v1.00.2, engine/GlobalFunctions.cpp (11582 verified)
+// SCARFACE: THE WORLD IS YOURS — Retail PC Scarface.exe v1.00.2, engine/GlobalFunctions.cpp (11583 verified)
 // GENERATED from reports/verified_registry.json by portal/tools/registry_outputs.py. Do not edit.
-// PROGRESS: 11,582 of 16,930 functions matched (68.41%). NOT COMPLETE YET.
-// The 5,348 still to do are listed in their place in Original_Binary_Order_PC_1002.cpp as "// [TODO] address name (size)"
+// PROGRESS: 11,583 of 16,930 functions matched (68.42%). NOT COMPLETE YET.
+// The 5,347 still to do are listed in their place in Original_Binary_Order_PC_1002.cpp as "// [TODO] address name (size)"
 // lines, so you can see what is missing and where; matched ones are the C++ itself.
 // Every [VERIFIED] block compiled byte-for-byte with Microsoft (R) 32-bit C/C++ Optimizing Compiler Version 13.10.3052 for 80x86.
 // Blocks marked 'excerpt' are cut from the named source file and are built from that file;
@@ -350841,6 +350841,72 @@ void Class_006DD0E0::sub_006DD0E0() {
     DAT_007F5A70 = m_Field08;
     m_Field04 = (int)&DAT_00736074;
     m_Field00 = (int)&DAT_0073523C;
+}
+
+// ============================================================================
+// [VERIFIED] sub_006DD2D0 = core::ControllerInputPointDirectInput::CalculateNewValue (0x006DD2D0, 192 B)
+// By: RRutherrfordd (Founder) | Flags: /O2 /Ot /Oy /G7 /Gd /GR /EHsc /Zp4
+// ============================================================================
+// bin: pc
+// va: 0x006DD2D0
+// what: Turns a raw DirectInput reading into the game's value by the point's kind: a relative axis (1) is
+// what: the number itself; an absolute axis (2) is 0..1 of 65535, upside down for the Y axis; a button
+// what: (4, 8, 12) is 1 when bit 7 is set; a hat (16) is its angle as 0..1 of a turn, or 1 when centred.
+// tool: Claude Fable 5.2
+
+// core::ControllerInputPointDirectInput::CalculateNewValue (PC 0x006DD2D0, 192 bytes)
+#include <string.h>
+
+// DirectInput's GUID_YAxis {A36D02E1-C9F3-11CF-BFC7-444553540000}.
+struct Guid
+{
+    unsigned char m_Bytes[16];
+};
+
+extern "C" Guid DAT_0077474C;
+
+namespace core {
+
+class ControllerInputPointDirectInput
+{
+public:
+    float CalculateNewValue(float old, int raw);
+    char m_pad00[0x30];
+    Guid m_Guid;            // +0x30: which DirectInput object this point reads
+    char m_pad40[0x4];
+    unsigned char m_Kind;   // +0x44
+};
+
+float ControllerInputPointDirectInput::CalculateNewValue(float old, int raw)
+{
+    switch (m_Kind) {
+    case 1:
+        return (float)raw;
+    case 2: {
+        float value = (float)(unsigned int)raw * (1.0f / 65535.0f);
+        if (memcmp(&m_Guid, &DAT_0077474C, sizeof(Guid)) == 0) {
+            return 1.0f - value;
+        }
+        return value;
+    }
+    case 4:
+    case 8:
+    case 12:
+        if (raw & 0x80) {
+            return 1.0f;
+        }
+        break;
+    case 16: {
+        unsigned int angle = raw;
+        if (angle == 0xFFFFFFFF) {
+            return 1.0f;
+        }
+        return (float)angle * (1.0f / 36000.0f);
+    }
+    }
+    return 0.0f;
+}
+
 }
 
 // ============================================================================

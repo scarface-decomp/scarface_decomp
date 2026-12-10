@@ -1,9 +1,7 @@
 // ============================================================================
-// SCARFACE: THE WORLD IS YOURS — Retail PC Scarface.exe v1.00.2, core/ControllerOutputPointDirectInput.cpp (7 verified)
+// SCARFACE: THE WORLD IS YOURS — Retail PC Scarface.exe v1.00.2, core/ControllerOutputPointDirectInput.cpp (8 verified)
 // GENERATED from reports/verified_registry.json by portal/tools/registry_outputs.py. Do not edit.
-// PROGRESS: 7 of 8 functions matched (87.50%). NOT COMPLETE YET.
-// The 1 still to do are listed in their place in Original_Binary_Order_PC_1002.cpp as "// [TODO] address name (size)"
-// lines, so you can see what is missing and where; matched ones are the C++ itself.
+// PROGRESS: COMPLETE. All 8 functions are matched.
 // Every [VERIFIED] block compiled byte-for-byte with Microsoft (R) 32-bit C/C++ Optimizing Compiler Version 13.10.3052 for 80x86.
 // Blocks marked 'excerpt' are cut from the named source file and are built from that file;
 // every other block compiles on its own. The file as a whole is not one translation unit.
@@ -197,6 +195,61 @@ void Class_006DCFE0::sub_006DCFE0(int a1)
 {
     FN18_006DCFE0 f = (FN18_006DCFE0)((void**)*(void***)a1)[18];
     f((void*)a1, (int)DAT_007746AC, (int)this + 0x154, (int)(&m_Field14C), 0);
+}
+
+// ============================================================================
+// [VERIFIED] core::ControllerOutputPointDirectInput::vfunc_09 (0x006DD010, 158 B)
+// By: RRutherrfordd (Founder) | Flags: /O2 /Ot /Oy /G7 /Gd /GR /EHsc /Zp4
+// ============================================================================
+// bin: pc
+// va: 0x006DD010
+// what: Sends the rumble motor's strength to the device when it has changed: nearly zero stops the
+// what: DirectInput effect; anything else sets the effect's magnitude (the value times 10000) and
+// what: starts it. The value sent is remembered.
+// tool: Claude Fable 5.2
+
+// core::ControllerOutputPointDirectInput::vfunc_09 (PC 0x006DD010, 158 bytes)
+// The part of IDirectInputEffect this uses.
+struct IDirectInputEffect
+{
+    virtual long __stdcall vfunc_00();
+    virtual long __stdcall vfunc_01();
+    virtual long __stdcall vfunc_02();
+    virtual long __stdcall vfunc_03();
+    virtual long __stdcall vfunc_04();
+    virtual long __stdcall vfunc_05();
+    virtual long __stdcall SetParameters(void* effect, unsigned int flags);   // +0x18
+    virtual long __stdcall vfunc_07();
+    virtual long __stdcall Stop();                                           // +0x20
+};
+
+namespace core {
+
+class ControllerOutputPointDirectInput
+{
+public:
+    void vfunc_09();
+    char m_pad00[0x14C];
+    IDirectInputEffect* m_Effect;   // +0x14C
+    int m_Magnitude;                // +0x150: what the effect's parameters point at
+    char m_Parameters[0x40];        // +0x154: the effect's parameters (DIEFFECT)
+    float m_Value;                  // +0x194
+    float m_Sent;                   // +0x198
+};
+
+void ControllerOutputPointDirectInput::vfunc_09()
+{
+    if (m_Value != m_Sent) {
+        if (m_Value < 0.00001f) {
+            m_Effect->Stop();
+        } else {
+            m_Magnitude = (int)(m_Value * 10000.0f);
+            m_Effect->SetParameters(m_Parameters, 0x20000100);
+        }
+        m_Sent = m_Value;
+    }
+}
+
 }
 
 // ============================================================================

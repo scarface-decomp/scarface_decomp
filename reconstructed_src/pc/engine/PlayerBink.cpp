@@ -1,13 +1,54 @@
 // ============================================================================
-// SCARFACE: THE WORLD IS YOURS — Retail PC Scarface.exe v1.00.2, engine/PlayerBink.cpp (10 verified)
+// SCARFACE: THE WORLD IS YOURS — Retail PC Scarface.exe v1.00.2, engine/PlayerBink.cpp (12 verified)
 // GENERATED from reports/verified_registry.json by portal/tools/registry_outputs.py. Do not edit.
-// PROGRESS: 10 of 13 functions matched (76.92%). NOT COMPLETE YET.
-// The 3 still to do are listed in their place in Original_Binary_Order_PC_1002.cpp as "// [TODO] address name (size)"
+// PROGRESS: 12 of 13 functions matched (92.31%). NOT COMPLETE YET.
+// The 1 still to do are listed in their place in Original_Binary_Order_PC_1002.cpp as "// [TODO] address name (size)"
 // lines, so you can see what is missing and where; matched ones are the C++ itself.
 // Every [VERIFIED] block compiled byte-for-byte with Microsoft (R) 32-bit C/C++ Optimizing Compiler Version 13.10.3052 for 80x86.
 // Blocks marked 'excerpt' are cut from the named source file and are built from that file;
 // every other block compiles on its own. The file as a whole is not one translation unit.
 // ============================================================================
+
+// ============================================================================
+// [VERIFIED] movie::PlayerBink::vfunc_11 (0x00701060, 113 B)
+// By: RRutherrfordd (Founder) | Flags: /O2 /Ot /Oy /G7 /Gd /GR /EHsc /Zp4
+// ============================================================================
+// bin: pc
+// va: 0x00701060
+// what: Sets the movie's volume: keeps it, and when a movie is open gives each of its sound tracks the
+// what: volume squared, on a scale of 65536.
+// tool: Claude Fable 5.2
+
+// movie::PlayerBink::vfunc_11 (PC 0x00701060, 113 bytes)
+extern "C" __declspec(dllimport) void __stdcall BinkSetVolume(void* bink, unsigned int track, int volume);
+
+namespace movie {
+
+class PlayerBink
+{
+public:
+    void vfunc_11(float volume);
+    char m_pad00[0x1C];
+    void* m_Bink;               // +0x1C
+    float m_Volume;             // +0x20
+    int m_Field24;              // +0x24
+    unsigned int m_TrackCount;  // +0x28
+    unsigned int m_Tracks[8];   // +0x2C
+};
+
+void PlayerBink::vfunc_11(float volume)
+{
+    m_Volume = volume;
+    if (m_Bink) {
+        float squared = volume * volume;
+        int level = (int)(squared * 65536.0f);
+        for (unsigned int i = 0; i < m_TrackCount; i++) {
+            BinkSetVolume(m_Bink, m_Tracks[i], level);
+        }
+    }
+}
+
+}
 
 // ============================================================================
 // [VERIFIED] movie::PlayerBink::vfunc_14 (0x007010E0, 36 B)
@@ -247,6 +288,110 @@ void PlayerBink::vfunc_05()
 {
     m_Field24 = false;
     m_Field14->vfunc_09();
+}
+
+}
+
+// ============================================================================
+// [VERIFIED] movie::PlayerBink::vfunc_06 (0x00701290, 196 B)
+// By: RRutherrfordd (Founder) | Flags: /O2 /Ot /Oy /G7 /Gd /GR /EHsc /Zp4
+// ============================================================================
+// bin: pc
+// va: 0x00701290
+// what: Opens a movie: picks the sound tracks to play (through DirectSound, or none), sets Bink's file
+// what: reader, opens the file paused, sets the volume and tells the renderer the picture's size. The
+// what: player ends up ready (state 3), or idle (state 0) when the file did not open.
+// tool: Claude Fable 5.2
+
+// movie::PlayerBink::vfunc_06 (PC 0x00701290, 196 bytes)
+// The part of Bink's own record this reads.
+struct Bink
+{
+    unsigned int m_Width;    // +0x00
+    unsigned int m_Height;   // +0x04
+    char m_pad08[0xC8];
+    int m_NumTracks;         // +0xD0
+};
+
+extern "C" {
+__declspec(dllimport) Bink* __stdcall BinkOpen(const char* name, unsigned int flags);
+__declspec(dllimport) void __stdcall BinkSetIO(void* reader);
+__declspec(dllimport) void __stdcall BinkSetSoundTrack(unsigned int count, unsigned int* tracks);
+__declspec(dllimport) int __stdcall BinkSetSoundSystem(void* open, unsigned int param);
+__declspec(dllimport) void* __stdcall BinkOpenDirectSound(unsigned int param);
+__declspec(dllimport) int __stdcall BinkPause(Bink* bink, int pause);
+void __cdecl sub_00702530();             // the game's file reader for Bink
+unsigned int __cdecl sub_006EF8F0();     // the game's DirectSound object
+extern int DAT_0085D5A4;
+}
+
+namespace movie {
+
+class Class_00701290
+{
+public:
+    virtual void vfunc_00();
+    virtual void vfunc_01();
+    virtual void vfunc_02();
+    virtual void vfunc_03();
+    virtual void vfunc_04();
+    virtual void vfunc_05();
+    virtual void vfunc_06();
+    virtual void vfunc_07(unsigned int width, unsigned int height, int a3, int a4);   // +0x1C
+};
+
+class PlayerBink
+{
+public:
+    virtual void vfunc_00();
+    virtual void vfunc_01();
+    virtual void vfunc_02();
+    virtual void vfunc_03();
+    virtual void vfunc_04();
+    virtual void vfunc_05();
+    virtual void vfunc_06(const char* name, int a2, int a3, int a4);
+    virtual void vfunc_07();
+    virtual void vfunc_08();
+    virtual void vfunc_09();
+    virtual void vfunc_10();
+    virtual void vfunc_11(float volume);   // +0x2C
+    void sub_00701160(int a1);
+    int m_Field04;                // +0x04
+    int m_Field08;                // +0x08
+    char m_pad0C[0x8];
+    Class_00701290* m_Renderer;   // +0x14
+    int m_State;                  // +0x18
+    Bink* m_Bink;                 // +0x1C
+    float m_Volume;               // +0x20
+    bool m_Field24;               // +0x24
+    unsigned int m_TrackCount;    // +0x28
+    unsigned int m_Tracks[8];     // +0x2C
+};
+
+void PlayerBink::vfunc_06(const char* name, int a2, int a3, int a4)
+{
+    sub_00701160(a2);
+    m_Field24 = false;
+    if (m_TrackCount > 0) {
+        BinkSetSoundSystem(BinkOpenDirectSound, sub_006EF8F0());
+        BinkSetSoundTrack(m_TrackCount, m_Tracks);
+    } else {
+        BinkSetSoundTrack(0, 0);
+    }
+    DAT_0085D5A4 = m_Field08;
+    BinkSetIO(sub_00702530);
+    m_Bink = BinkOpen(name, 0x0A004000);
+    if (m_Bink) {
+        BinkPause(m_Bink, 1);
+        if (m_Bink->m_NumTracks <= 0) {
+            m_TrackCount = 0;
+        }
+        vfunc_11(m_Volume);
+        m_Renderer->vfunc_07(m_Bink->m_Width, m_Bink->m_Height, a3, a4);
+        m_State = 3;
+    } else {
+        m_State = 0;
+    }
 }
 
 }
