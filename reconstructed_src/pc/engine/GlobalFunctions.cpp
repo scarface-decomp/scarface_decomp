@@ -1,8 +1,8 @@
 // ============================================================================
-// SCARFACE: THE WORLD IS YOURS — Retail PC Scarface.exe v1.00.2, engine/GlobalFunctions.cpp (11567 verified)
+// SCARFACE: THE WORLD IS YOURS — Retail PC Scarface.exe v1.00.2, engine/GlobalFunctions.cpp (11582 verified)
 // GENERATED from reports/verified_registry.json by portal/tools/registry_outputs.py. Do not edit.
-// PROGRESS: 11,567 of 16,930 functions matched (68.32%). NOT COMPLETE YET.
-// The 5,363 still to do are listed in their place in Original_Binary_Order_PC_1002.cpp as "// [TODO] address name (size)"
+// PROGRESS: 11,582 of 16,930 functions matched (68.41%). NOT COMPLETE YET.
+// The 5,348 still to do are listed in their place in Original_Binary_Order_PC_1002.cpp as "// [TODO] address name (size)"
 // lines, so you can see what is missing and where; matched ones are the C++ itself.
 // Every [VERIFIED] block compiled byte-for-byte with Microsoft (R) 32-bit C/C++ Optimizing Compiler Version 13.10.3052 for 80x86.
 // Blocks marked 'excerpt' are cut from the named source file and are built from that file;
@@ -75741,6 +75741,260 @@ template <> om::EntityType<SoundDialogueText >::EntityType(int a1, int a2, int a
 }
 
 // ============================================================================
+// [VERIFIED] sub_00482650 (0x00482650, 113 B)
+// By: RRutherrfordd (Founder) | Flags: /O2 /Ot /Oy /G6 /Gd /GR /EHsc /Zp4
+// ============================================================================
+// bin: pc
+// va: 0x00482650
+// what: Makes this entity type's record: a new 0x30-byte object built from the two arguments (with
+// what: 0x88 and 8 for the type's objects) and kept in the global at 0x00811D80; 0 when there is no memory.
+// tool: Claude Fable 5.2
+
+// sub_00482650 (PC 0x00482650, 113 bytes)
+class Class_00481610
+{
+public:
+    Class_00481610(int a1, int a2, int a3, int a4);
+    char m_pad00[0x30];
+};
+
+extern "C" Class_00481610* DAT_00811D80;
+
+void __cdecl sub_00482650(int a1, int a2)
+{
+    DAT_00811D80 = new Class_00481610(a1, a2, 0x88, 8);
+}
+
+// ============================================================================
+// [VERIFIED] sub_004826D0 (0x004826D0, 113 B)
+// By: RRutherrfordd (Founder) | Flags: /O2 /Ot /Oy /G6 /Gd /GR /EHsc /Zp4
+// ============================================================================
+// bin: pc
+// va: 0x004826D0
+// what: Makes this entity type's record: a new 0x30-byte object built from the two arguments (with
+// what: 0x1a8 and 8 for the type's objects) and kept in the global at 0x00811D84; 0 when there is no memory.
+// tool: Claude Fable 5.2
+
+// sub_004826D0 (PC 0x004826D0, 113 bytes)
+class Class_004817E0
+{
+public:
+    Class_004817E0(int a1, int a2, int a3, int a4);
+    char m_pad00[0x30];
+};
+
+extern "C" Class_004817E0* DAT_00811D84;
+
+void __cdecl sub_004826D0(int a1, int a2)
+{
+    DAT_00811D84 = new Class_004817E0(a1, a2, 0x1a8, 8);
+}
+
+// ============================================================================
+// [VERIFIED] sub_00482750 (0x00482750, 110 B)
+// By: RRutherrfordd (Founder) | Flags: /O2 /Ot /Oy /G6 /Gd /GR /EHsc /Zp4
+// ============================================================================
+// bin: pc
+// va: 0x00482750
+// what: Makes this entity type's record: a new 0x30-byte object built from the two arguments (with
+// what: 0x58 and 8 for the type's objects) and kept in the global at 0x00811D88; 0 when there is no memory.
+// tool: Claude Fable 5.2
+
+// sub_00482750 (PC 0x00482750, 110 bytes)
+class Class_00481A40
+{
+public:
+    Class_00481A40(int a1, int a2, int a3, int a4);
+    char m_pad00[0x30];
+};
+
+extern "C" Class_00481A40* DAT_00811D88;
+
+void __cdecl sub_00482750(int a1, int a2)
+{
+    DAT_00811D88 = new Class_00481A40(a1, a2, 0x58, 8);
+}
+
+// ============================================================================
+// [VERIFIED] sub_004827C0 (0x004827C0, 110 B)
+// By: RRutherrfordd (Founder) | Flags: /O2 /Ot /Oy /G6 /Gd /GR /EHsc /Zp4
+// ============================================================================
+// bin: pc
+// va: 0x004827C0
+// what: Makes this entity type's record: a new 0x30-byte object built from the two arguments (with
+// what: 0x48 and 8 for the type's objects) and kept in the global at 0x00811D8C; 0 when there is no memory.
+// tool: Claude Fable 5.2
+
+// sub_004827C0 (PC 0x004827C0, 110 bytes)
+class Class_00481BE0
+{
+public:
+    Class_00481BE0(int a1, int a2, int a3, int a4);
+    char m_pad00[0x30];
+};
+
+extern "C" Class_00481BE0* DAT_00811D8C;
+
+void __cdecl sub_004827C0(int a1, int a2)
+{
+    DAT_00811D8C = new Class_00481BE0(a1, a2, 0x48, 8);
+}
+
+// ============================================================================
+// [VERIFIED] sub_00482830 (0x00482830, 110 B)
+// By: RRutherrfordd (Founder) | Flags: /O2 /Ot /Oy /G6 /Gd /GR /EHsc /Zp4
+// ============================================================================
+// bin: pc
+// va: 0x00482830
+// what: Makes this entity type's record: a new 0x30-byte object built from the two arguments (with
+// what: 0x48 and 8 for the type's objects) and kept in the global at 0x00811D90; 0 when there is no memory.
+// tool: Claude Fable 5.2
+
+// sub_00482830 (PC 0x00482830, 110 bytes)
+class Class_00481DD0
+{
+public:
+    Class_00481DD0(int a1, int a2, int a3, int a4);
+    char m_pad00[0x30];
+};
+
+extern "C" Class_00481DD0* DAT_00811D90;
+
+void __cdecl sub_00482830(int a1, int a2)
+{
+    DAT_00811D90 = new Class_00481DD0(a1, a2, 0x48, 8);
+}
+
+// ============================================================================
+// [VERIFIED] sub_004828A0 (0x004828A0, 110 B)
+// By: RRutherrfordd (Founder) | Flags: /O2 /Ot /Oy /G6 /Gd /GR /EHsc /Zp4
+// ============================================================================
+// bin: pc
+// va: 0x004828A0
+// what: Makes this entity type's record: a new 0x30-byte object built from the two arguments (with
+// what: 0x40 and 8 for the type's objects) and kept in the global at 0x00811D94; 0 when there is no memory.
+// tool: Claude Fable 5.2
+
+// sub_004828A0 (PC 0x004828A0, 110 bytes)
+class Class_00481E60
+{
+public:
+    Class_00481E60(int a1, int a2, int a3, int a4);
+    char m_pad00[0x30];
+};
+
+extern "C" Class_00481E60* DAT_00811D94;
+
+void __cdecl sub_004828A0(int a1, int a2)
+{
+    DAT_00811D94 = new Class_00481E60(a1, a2, 0x40, 8);
+}
+
+// ============================================================================
+// [VERIFIED] sub_00482910 (0x00482910, 110 B)
+// By: RRutherrfordd (Founder) | Flags: /O2 /Ot /Oy /G6 /Gd /GR /EHsc /Zp4
+// ============================================================================
+// bin: pc
+// va: 0x00482910
+// what: Makes this entity type's record: a new 0x30-byte object built from the two arguments (with
+// what: 0x50 and 8 for the type's objects) and kept in the global at 0x00811D98; 0 when there is no memory.
+// tool: Claude Fable 5.2
+
+// sub_00482910 (PC 0x00482910, 110 bytes)
+class Class_00482070
+{
+public:
+    Class_00482070(int a1, int a2, int a3, int a4);
+    char m_pad00[0x30];
+};
+
+extern "C" Class_00482070* DAT_00811D98;
+
+void __cdecl sub_00482910(int a1, int a2)
+{
+    DAT_00811D98 = new Class_00482070(a1, a2, 0x50, 8);
+}
+
+// ============================================================================
+// [VERIFIED] sub_00482980 (0x00482980, 110 B)
+// By: RRutherrfordd (Founder) | Flags: /O2 /Ot /Oy /G6 /Gd /GR /EHsc /Zp4
+// ============================================================================
+// Same machine code as sub_00482750 (PC 0x00482750), which was matched first;
+// its addresses and names were swapped for this function's.
+// bin: pc
+// va: 0x00482980
+// what: Makes this entity type's record: a new 0x30-byte object built from the two arguments (with
+// what: 0x58 and 8 for the type's objects) and kept in the global at 0x00811D9C; 0 when there is no memory.
+// tool: Claude Fable 5.2
+
+// sub_00482980 (PC 0x00482980, 110 bytes)
+class Class_004822D0
+{
+public:
+    Class_004822D0(int a1, int a2, int a3, int a4);
+    char m_pad00[0x30];
+};
+
+extern "C" Class_004822D0* DAT_00811D9C;
+
+void __cdecl sub_00482980(int a1, int a2)
+{
+    DAT_00811D9C = new Class_004822D0(a1, a2, 0x58, 8);
+}
+
+// ============================================================================
+// [VERIFIED] sub_004829F0 (0x004829F0, 110 B)
+// By: RRutherrfordd (Founder) | Flags: /O2 /Ot /Oy /G6 /Gd /GR /EHsc /Zp4
+// ============================================================================
+// bin: pc
+// va: 0x004829F0
+// what: Makes this entity type's record: a new 0x30-byte object built from the two arguments (with
+// what: 0x38 and 8 for the type's objects) and kept in the global at 0x00811DA0; 0 when there is no memory.
+// tool: Claude Fable 5.2
+
+// sub_004829F0 (PC 0x004829F0, 110 bytes)
+class Class_00482530
+{
+public:
+    Class_00482530(int a1, int a2, int a3, int a4);
+    char m_pad00[0x30];
+};
+
+extern "C" Class_00482530* DAT_00811DA0;
+
+void __cdecl sub_004829F0(int a1, int a2)
+{
+    DAT_00811DA0 = new Class_00482530(a1, a2, 0x38, 8);
+}
+
+// ============================================================================
+// [VERIFIED] sub_00482A60 (0x00482A60, 110 B)
+// By: RRutherrfordd (Founder) | Flags: /O2 /Ot /Oy /G6 /Gd /GR /EHsc /Zp4
+// ============================================================================
+// Same machine code as sub_004828A0 (PC 0x004828A0), which was matched first;
+// its addresses and names were swapped for this function's.
+// bin: pc
+// va: 0x00482A60
+// what: Makes this entity type's record: a new 0x30-byte object built from the two arguments (with
+// what: 0x40 and 8 for the type's objects) and kept in the global at 0x00811DA4; 0 when there is no memory.
+// tool: Claude Fable 5.2
+
+// sub_00482A60 (PC 0x00482A60, 110 bytes)
+class Class_004825C0
+{
+public:
+    Class_004825C0(int a1, int a2, int a3, int a4);
+    char m_pad00[0x30];
+};
+
+extern "C" Class_004825C0* DAT_00811DA4;
+
+void __cdecl sub_00482A60(int a1, int a2)
+{
+    DAT_00811DA4 = new Class_004825C0(a1, a2, 0x40, 8);
+}
+
+// ============================================================================
 // [VERIFIED] sub_00482AD0 = RegisterEntriesAndHandlers (0x00482AD0, 1173 B)
 // By: RRutherrfordd (Founder) | Cleaned up by: RRutherrfordd (Founder) | Flags: /O2 /Ot /Oy /G6 /Gd /GR /EHsc /Zp4 | 28 external relocation(s) unchecked
 // ============================================================================
@@ -106109,6 +106363,39 @@ extern "C" int __fastcall sub_004BD710(char* self, int edx_unused, int a4)
         }
     }
     return (int)(t1004);
+}
+
+// ============================================================================
+// [VERIFIED] sub_004BD9F0 (0x004BD9F0, 96 B)
+// By: RRutherrfordd (Founder) | Flags: /O2 /Ot /Oy /G6 /Gd /GR /EHsc /Zp4
+// ============================================================================
+// bin: pc
+// va: 0x004BD9F0
+// what: Makes one object: 0x78 bytes from the type's own allocator, built from the two arguments; 0 when
+// what: there is no memory.
+// tool: Claude Fable 5.2
+
+// sub_004BD9F0 (PC 0x004BD9F0, 96 bytes)
+void* __cdecl sub_004BE750(unsigned int size);
+
+// The type's own allocation.
+class Class_004BE760
+{
+public:
+    static void* operator new(unsigned int size) { return sub_004BE750(size); }
+    static void operator delete(void* object);
+};
+
+class Class_004BEA90 : public Class_004BE760
+{
+public:
+    Class_004BEA90(int a1, int a2);
+    char m_pad00[0x78];
+};
+
+Class_004BEA90* __cdecl sub_004BD9F0(int a1, int a2)
+{
+    return new Class_004BEA90(a1, a2);
 }
 
 // ============================================================================
@@ -159720,6 +160007,35 @@ void __cdecl sub_00529560(void)
 }
 
 // ============================================================================
+// [VERIFIED] sub_00529590 (0x00529590, 100 B)
+// By: RRutherrfordd (Founder) | Flags: /O2 /Ot /Oy /G6 /Gd /GR /EHsc /Zp4
+// ============================================================================
+// bin: pc
+// va: 0x00529590
+// what: Makes one object: 0x14 bytes from the type's own allocator, built from the two arguments; 0 when
+// what: there is no memory.
+// tool: Claude Fable 5.2
+
+// sub_00529590 (PC 0x00529590, 100 bytes)
+class Class_0052BA90
+{
+public:
+    Class_0052BA90(int a1, int a2);
+    char m_pad00[0x14];
+};
+
+class Owner_00529590
+{
+public:
+    Class_0052BA90* sub_00529590(int a1, int a2);
+};
+
+Class_0052BA90* Owner_00529590::sub_00529590(int a1, int a2)
+{
+    return new Class_0052BA90(a1, a2);
+}
+
+// ============================================================================
 // [VERIFIED] sub_005297D0 (0x005297D0, 108 B)
 // By: RRutherrfordd (Founder) | Flags: /O2 /Ot /Oy /G6 /Gd /GR /EHsc /Zp4
 // ============================================================================
@@ -159918,6 +160234,35 @@ void* __cdecl sub_00529D70(void)
 }
 
 // ============================================================================
+// [VERIFIED] sub_00529DD0 (0x00529DD0, 100 B)
+// By: RRutherrfordd (Founder) | Flags: /O2 /Ot /Oy /G6 /Gd /GR /EHsc /Zp4
+// ============================================================================
+// bin: pc
+// va: 0x00529DD0
+// what: Makes one object: 0x10 bytes from the type's own allocator, built from the two arguments; 0 when
+// what: there is no memory.
+// tool: Claude Fable 5.2
+
+// sub_00529DD0 (PC 0x00529DD0, 100 bytes)
+class Class_0052C560
+{
+public:
+    Class_0052C560(int a1, int a2);
+    char m_pad00[0x10];
+};
+
+class Owner_00529DD0
+{
+public:
+    Class_0052C560* sub_00529DD0(int a1, int a2);
+};
+
+Class_0052C560* Owner_00529DD0::sub_00529DD0(int a1, int a2)
+{
+    return new Class_0052C560(a1, a2);
+}
+
+// ============================================================================
 // [VERIFIED] sub_00529E40 (0x00529E40, 104 B)
 // By: RRutherrfordd (Founder) | Flags: /O2 /Ot /Oy /G6 /Gd /GR /EHsc /Zp4
 // ============================================================================
@@ -160059,6 +160404,66 @@ void Class_00529FB0::sub_00529FB0(int a1, int a2)
 {
     int r = sub_00529BE0(a1);
     sub_005296A0(a2, r, 0);
+}
+
+// ============================================================================
+// [VERIFIED] sub_00529FD0 (0x00529FD0, 100 B)
+// By: RRutherrfordd (Founder) | Flags: /O2 /Ot /Oy /G6 /Gd /GR /EHsc /Zp4
+// ============================================================================
+// bin: pc
+// va: 0x00529FD0
+// what: Makes one object: 0xc bytes from the type's own allocator, built from the two arguments; 0 when
+// what: there is no memory.
+// tool: Claude Fable 5.2
+
+// sub_00529FD0 (PC 0x00529FD0, 100 bytes)
+class Class_0052CA60
+{
+public:
+    Class_0052CA60(int a1, int a2);
+    char m_pad00[0xc];
+};
+
+class Owner_00529FD0
+{
+public:
+    Class_0052CA60* sub_00529FD0(int a1, int a2);
+};
+
+Class_0052CA60* Owner_00529FD0::sub_00529FD0(int a1, int a2)
+{
+    return new Class_0052CA60(a1, a2);
+}
+
+// ============================================================================
+// [VERIFIED] sub_0052A0B0 (0x0052A0B0, 100 B)
+// By: RRutherrfordd (Founder) | Flags: /O2 /Ot /Oy /G6 /Gd /GR /EHsc /Zp4
+// ============================================================================
+// Same machine code as sub_00529DD0 (PC 0x00529DD0), which was matched first;
+// its addresses and names were swapped for this function's.
+// bin: pc
+// va: 0x0052A0B0
+// what: Makes one object: 0x10 bytes from the type's own allocator, built from the two arguments; 0 when
+// what: there is no memory.
+// tool: Claude Fable 5.2
+
+// sub_0052A0B0 (PC 0x0052A0B0, 100 bytes)
+class Class_0052CB60
+{
+public:
+    Class_0052CB60(int a1, int a2);
+    char m_pad00[0x10];
+};
+
+class Owner_0052A0B0
+{
+public:
+    Class_0052CB60* sub_0052A0B0(int a1, int a2);
+};
+
+Class_0052CB60* Owner_0052A0B0::sub_0052A0B0(int a1, int a2)
+{
+    return new Class_0052CB60(a1, a2);
 }
 
 // ============================================================================
