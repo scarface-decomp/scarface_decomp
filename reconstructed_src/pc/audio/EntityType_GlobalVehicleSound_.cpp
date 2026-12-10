@@ -1,9 +1,7 @@
 // ============================================================================
-// SCARFACE: THE WORLD IS YOURS — Retail PC Scarface.exe v1.00.2, audio/EntityType_GlobalVehicleSound_.cpp (3 verified)
+// SCARFACE: THE WORLD IS YOURS — Retail PC Scarface.exe v1.00.2, audio/EntityType_GlobalVehicleSound_.cpp (4 verified)
 // GENERATED from reports/verified_registry.json by portal/tools/registry_outputs.py. Do not edit.
-// PROGRESS: 3 of 4 functions matched (75.00%). NOT COMPLETE YET.
-// The 1 still to do are listed in their place in Original_Binary_Order_PC_1002.cpp as "// [TODO] address name (size)"
-// lines, so you can see what is missing and where; matched ones are the C++ itself.
+// PROGRESS: COMPLETE. All 4 functions are matched.
 // Every [VERIFIED] block compiled byte-for-byte with Microsoft (R) 32-bit C/C++ Optimizing Compiler Version 13.10.3052 for 80x86.
 // Blocks marked 'excerpt' are cut from the named source file and are built from that file;
 // every other block compiles on its own. The file as a whole is not one translation unit.
@@ -98,5 +96,68 @@ template <> om::EntityType<GlobalVehicleSound>* om::EntityType<GlobalVehicleSoun
         sub_0043CE70((int)this);
     }
     return this;
+}
+
+// ============================================================================
+// [VERIFIED] om::EntityType<GlobalVehicleSound>::vfunc_01 (0x004816D0, 124 B)
+// By: RRutherrfordd (Founder) | Flags: /O2 /Ot /Oy /G6 /Gd /GR /EHsc /Zp4
+// ============================================================================
+// bin: pc
+// va: 0x004816D0
+// what: Makes one object of this entity type: takes memory from the type's pool, builds the object there
+// what: with the given argument, and returns it (0 when the pool has none).
+// how: the verified source of its Xbox twin (0x000653F0); on the PC the type has its own operator new and delete and real constructors, so the `new` gives the function an exception frame
+// tool: Claude Fable 5.2
+
+// om::EntityType<GlobalVehicleSound>::vfunc_01 (PC 0x004816D0, 124 bytes)
+// The pool this type's objects come from: its allocator part sits at +0x04.
+struct Pool
+{
+    int m_Field00;
+    int m_Allocator;             // +0x04
+};
+
+extern "C" Pool* DAT_00811D80;
+
+void* __cdecl sub_006EE870(int* allocator);
+
+// The type's own allocation: from its pool, and back to it.
+class Class_00481760
+{
+public:
+    static void* operator new(unsigned int size) { return sub_006EE870(DAT_00811D80 ? &DAT_00811D80->m_Allocator : 0); }
+    static void operator delete(void* object);
+};
+
+// om::Entity, the base every entity is built on (0x28 bytes).
+class Class_006ED3E0_and_006ED0C0 : public Class_00481760
+{
+public:
+    Class_006ED3E0_and_006ED0C0(int a1);
+    ~Class_006ED3E0_and_006ED0C0();
+    virtual void vfunc_00();
+    char m_pad04[0x24];
+};
+
+class GlobalVehicleSound : public Class_006ED3E0_and_006ED0C0
+{
+public:
+    GlobalVehicleSound(int a1) : Class_006ED3E0_and_006ED0C0(a1) {}
+    virtual void vfunc_00();
+};
+
+namespace om {
+
+template <class T> class EntityType
+{
+public:
+    virtual T* vfunc_01(int a1);
+};
+
+template <> GlobalVehicleSound* EntityType<GlobalVehicleSound>::vfunc_01(int a1)
+{
+    return new GlobalVehicleSound(a1);
+}
+
 }
 

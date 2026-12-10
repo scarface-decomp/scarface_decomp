@@ -79217,6 +79217,341 @@
       "name": "_setdefaultprecision",
       "by": "the compiler's own run-time library (libcmt.lib of Visual C++ .NET 2003, the project's compiler)",
       "why": "The same 18 bytes as __setdefaultprecision in that library's fp8 object, comparing everything but the one address inside it; the start-up code calls it to set the floating-point unit to its default precision."
+    },
+    "pc:0x0040F3A0": {
+      "name": "content::LoadObject::Release",
+      "by": "the Xbox twin's name, through the Xbox-PC function pairing (reports/pairing_xb_pc.json), Claude for RRutherrfordd, 2026-12-10",
+      "why": "Paired with xb:0x00011930 by the virtual tables (the same slot of the same class's table in both builds), named there: Virtual 1 (core::IRefCount's Release) in 398 vtables, every one a class derived from content::LoadObject: if the count (+0x04) is under 2, sets it to 0x8000000 and calls the deleting destructor (virtual 3, with 1); otherwise takes one off."
+    },
+    "pc:0x004378B0": {
+      "name": "FEObject::GetClassRep",
+      "by": "the Xbox twin's name, through the Xbox-PC function pairing (reports/pairing_xb_pc.json), Claude for RRutherrfordd, 2026-12-10",
+      "why": "Paired with xb:0x00022A10 by the virtual tables (the same slot of the same class's table in both builds), named there: Returns 0x0041AB38, the record of ConcreteClassRep<FEObject>: its set-up function (xb:0x000253C0) writes that record's +0x24."
+    },
+    "pc:0x00441AA0": {
+      "name": "GameGroup::GetClassRep",
+      "by": "the Xbox twin's name, through the Xbox-PC function pairing (reports/pairing_xb_pc.json), Claude for RRutherrfordd, 2026-12-10",
+      "why": "Paired with xb:0x00028FD0 by the virtual tables (the same slot of the same class's table in both builds), named there: Returns 0x0041B5EC, the record of ConcreteClassRep<GameGroup>: its set-up function (xb:0x0002D2E0) writes that record's +0x24."
+    },
+    "pc:0x00442400": {
+      "name": "GameSet::GetClassRep",
+      "by": "the Xbox twin's name, through the Xbox-PC function pairing (reports/pairing_xb_pc.json), Claude for RRutherrfordd, 2026-12-10",
+      "why": "Paired with xb:0x00029840 by the virtual tables (the same slot of the same class's table in both builds), named there: Returns 0x0041B7A8, the record of ConcreteClassRep<GameSet>: its set-up function (xb:0x0002D6E0) writes that record's +0x24."
+    },
+    "pc:0x00443DD0": {
+      "name": "ScriptObject::GetClassRep",
+      "by": "the Xbox twin's name, through the Xbox-PC function pairing (reports/pairing_xb_pc.json), Claude for RRutherrfordd, 2026-12-10",
+      "why": "Paired with xb:0x0002AFD0 by the virtual tables (the same slot of the same class's table in both builds), named there: Returns 0x0041BDC0, the record of ConcreteClassRep<ScriptObject>: the record's own run-time type information says .?AV?$ConcreteClassRep@VScriptObject@@@@."
+    },
+    "pc:0x0040F390": {
+      "name": "RefCounted::AddRef",
+      "by": "the Xbox twin's name, through the Xbox-PC function pairing (reports/pairing_xb_pc.json), Claude for RRutherrfordd, 2026-12-10",
+      "why": "Paired with xb:0x000CE340 by the virtual tables (the same slot of the same class's table in both builds), named there: `inc dword [ecx+4]; ret`: virtual 0 (core::IRefCount's AddRef) of 540 classes' vtables, both the content::LoadObject and the pure3d::NonCopyable families. RefCounted is a stand-in for 'whichever class holds the count at +4', not a class in the game's type information."
+    },
+    "pc:0x00673C00": {
+      "name": "RefCounted::GetRefCount",
+      "by": "the Xbox twin's name, through the Xbox-PC function pairing (reports/pairing_xb_pc.json), Claude for RRutherrfordd, 2026-12-10",
+      "why": "Paired with xb:0x000CE360 by the virtual tables (the same slot of the same class's table in both builds), named there: `mov eax,[ecx+4]; ret`: virtual 2 (core::IRefCount's count getter) of 511 classes' vtables. RefCounted is a stand-in, as for RefCounted::AddRef (0x000CE340)."
+    },
+    "pc:0x00514C50": {
+      "name": "AITask_Engage::GetClassRep",
+      "by": "the Xbox twin's name, through the Xbox-PC function pairing (reports/pairing_xb_pc.json), Claude for RRutherrfordd, 2026-12-10",
+      "why": "Paired with xb:0x0010BEE0 by the virtual tables (the same slot of the same class's table in both builds), named there: Returns 0x00428ECC, the record of ConcreteClassRep<AITask_Engage>: its set-up function (xb:0x0011C7F0) writes that record's +0x24."
+    },
+    "pc:0x00532DC0": {
+      "name": "AITask_ForcedIntimidation::GetClassRep",
+      "by": "the Xbox twin's name, through the Xbox-PC function pairing (reports/pairing_xb_pc.json), Claude for RRutherrfordd, 2026-12-10",
+      "why": "Paired with xb:0x00126030 by the virtual tables (the same slot of the same class's table in both builds), named there: Returns 0x00429420, the record of ConcreteClassRep<AITask_ForcedIntimidation>: the record's own run-time type information says .?AV?$ConcreteClassRep@VAITask_ForcedIntimidation@@@@."
+    },
+    "pc:0x0056B260": {
+      "name": "ConcreteClassRep<GenericVehicleCamera>::Create",
+      "by": "the Xbox twin's name, through the Xbox-PC function pairing (reports/pairing_xb_pc.json), Claude for RRutherrfordd, 2026-12-10",
+      "why": "Paired with xb:0x0015D060 by the virtual tables (the same slot of the same class's table in both builds), named there: Allocates 424 bytes (sub_000275B0) and, if that worked, constructs the object in them and returns it."
+    },
+    "pc:0x0057C5E0": {
+      "name": "CivilianInterior::GetClassRep",
+      "by": "the Xbox twin's name, through the Xbox-PC function pairing (reports/pairing_xb_pc.json), Claude for RRutherrfordd, 2026-12-10",
+      "why": "Paired with xb:0x0016E090 by the virtual tables (the same slot of the same class's table in both builds), named there: Returns 0x00430D9C, the record of ConcreteClassRep<CivilianInterior>: the record's own run-time type information says .?AV?$ConcreteClassRep@VCivilianInterior@@@@."
+    },
+    "pc:0x005C6BF0": {
+      "name": "HUDHeatMeter::GetClassRep",
+      "by": "the Xbox twin's name, through the Xbox-PC function pairing (reports/pairing_xb_pc.json), Claude for RRutherrfordd, 2026-12-10",
+      "why": "Paired with xb:0x00199510 by the virtual tables (the same slot of the same class's table in both builds), named there: Returns 0x00436B5C, the record of ConcreteClassRep<HUDHeatMeter>: the record's own run-time type information says .?AV?$ConcreteClassRep@VHUDHeatMeter@@@@."
+    },
+    "pc:0x005D9D80": {
+      "name": "SystemDialogBox::GetClassRep",
+      "by": "the Xbox twin's name, through the Xbox-PC function pairing (reports/pairing_xb_pc.json), Claude for RRutherrfordd, 2026-12-10",
+      "why": "Paired with xb:0x001C3DD0 by the virtual tables (the same slot of the same class's table in both builds), named there: Returns 0x0043847C, the record of ConcreteClassRep<SystemDialogBox>: the record's own run-time type information says .?AV?$ConcreteClassRep@VSystemDialogBox@@@@."
+    },
+    "pc:0x005F7DF0": {
+      "name": "DealerSpawnObject::GetClassRep",
+      "by": "the Xbox twin's name, through the Xbox-PC function pairing (reports/pairing_xb_pc.json), Claude for RRutherrfordd, 2026-12-10",
+      "why": "Paired with xb:0x001DEA80 by the virtual tables (the same slot of the same class's table in both builds), named there: Returns 0x0043DB7C, the record of ConcreteClassRep<DealerSpawnObject>: its set-up function (xb:0x001E81E0) writes that record's +0x24."
+    },
+    "pc:0x0060E230": {
+      "name": "MountedWeaponStateProp::GetClassRep",
+      "by": "the Xbox twin's name, through the Xbox-PC function pairing (reports/pairing_xb_pc.json), Claude for RRutherrfordd, 2026-12-10",
+      "why": "Paired with xb:0x001F3580 by the virtual tables (the same slot of the same class's table in both builds), named there: Returns 0x0043EAB4, the record of ConcreteClassRep<MountedWeaponStateProp>: the record's own run-time type information says .?AV?$ConcreteClassRep@VMountedWeaponStateProp@@@@."
+    },
+    "pc:0x00675510": {
+      "name": "pure3d::VectorCamera::Update",
+      "by": "the Xbox twin's name, through the Xbox-PC function pairing (reports/pairing_xb_pc.json), Claude for RRutherrfordd, 2026-12-10",
+      "why": "Paired with xb:0x0024AAD0 by the virtual tables (the same slot of the same class's table in both builds), named there: Hit & Run's 10 July 2003 PS2 prototype has a linker map (SRR2.MAP). Its class tVectorCamera is this game's pure3d::VectorCamera: after their base class (tEntity there with 3 slots, pure3d::Entity here with 7), each has 24 slots of its own. Slot 26 of tVectorCamera is Update in that map, which lines up with slot 30 here."
+    },
+    "pc:0x006833C0": {
+      "name": "pure3d::DrawableContainer::vfunc_08",
+      "by": "the Xbox twin's name, through the Xbox-PC function pairing (reports/pairing_xb_pc.json), Claude for RRutherrfordd, 2026-12-10",
+      "why": "Paired with xb:0x0025A580 by the virtual tables (the same slot of the same class's table in both builds), named there: Slot 8 of pure3d::DrawableContainer's vtable (0x3D5A54); pure3d::ParticleSystem's own slot 8 calls it directly as the base-class version."
+    },
+    "pc:0x00683430": {
+      "name": "pure3d::DrawableContainer::vfunc_09",
+      "by": "the Xbox twin's name, through the Xbox-PC function pairing (reports/pairing_xb_pc.json), Claude for RRutherrfordd, 2026-12-10",
+      "why": "Paired with xb:0x0025A600 by the virtual tables (the same slot of the same class's table in both builds), named there: Slot 9 of pure3d::DrawableContainer's vtable (0x3D5A54); pure3d::ParticleSystem's own slot 9 calls it directly as the base-class version."
+    },
+    "pc:0x00683630": {
+      "name": "pure3d::DrawableContainer::vfunc_28",
+      "by": "the Xbox twin's name, through the Xbox-PC function pairing (reports/pairing_xb_pc.json), Claude for RRutherrfordd, 2026-12-10",
+      "why": "Paired with xb:0x0025A810 by the virtual tables (the same slot of the same class's table in both builds), named there: Slot 28 of pure3d::DrawableContainer's vtable (0x3D5A54); pure3d::ParticleSystem's own slot 28 calls it directly as the base-class version."
+    },
+    "pc:0x00683690": {
+      "name": "pure3d::DrawableContainer::vfunc_29",
+      "by": "the Xbox twin's name, through the Xbox-PC function pairing (reports/pairing_xb_pc.json), Claude for RRutherrfordd, 2026-12-10",
+      "why": "Paired with xb:0x0025A880 by the virtual tables (the same slot of the same class's table in both builds), named there: Slot 29 of pure3d::DrawableContainer's vtable (0x3D5A54); pure3d::ParticleSystem's own slot 29 calls it directly as the base-class version."
+    },
+    "pc:0x00688BD0": {
+      "name": "pure3d::Light::Activate",
+      "by": "the Xbox twin's name, through the Xbox-PC function pairing (reports/pairing_xb_pc.json), Claude for RRutherrfordd, 2026-12-10",
+      "why": "Paired with xb:0x0025FD50 by the virtual tables (the same slot of the same class's table in both builds), named there: Hit & Run's 10 July 2003 PS2 prototype has a linker map (SRR2.MAP). Its class tDirectionalLight is this game's pure3d::DirectionalLight: after their base class (tEntity there with 3 slots, pure3d::Entity here with 7), each has 5 slots of its own. Slot 3 of tDirectionalLight is Activate in that map, which lines up with slot 7 here."
+    },
+    "pc:0x006893A0": {
+      "name": "pure3d::DirectionalLight::Update",
+      "by": "the Xbox twin's name, through the Xbox-PC function pairing (reports/pairing_xb_pc.json), Claude for RRutherrfordd, 2026-12-10",
+      "why": "Paired with xb:0x00260560 by the virtual tables (the same slot of the same class's table in both builds), named there: Hit & Run's 10 July 2003 PS2 prototype has a linker map (SRR2.MAP). Its class tDirectionalLight is this game's pure3d::DirectionalLight: after their base class (tEntity there with 3 slots, pure3d::Entity here with 7), each has 5 slots of its own. Slot 7 of tDirectionalLight is Update in that map, which lines up with slot 11 here."
+    },
+    "pc:0x00689490": {
+      "name": "pure3d::AmbientLight::Activate",
+      "by": "the Xbox twin's name, through the Xbox-PC function pairing (reports/pairing_xb_pc.json), Claude for RRutherrfordd, 2026-12-10",
+      "why": "Paired with xb:0x00260650 by the virtual tables (the same slot of the same class's table in both builds), named there: Hit & Run's 10 July 2003 PS2 prototype has a linker map (SRR2.MAP). Its class tAmbientLight is this game's pure3d::AmbientLight: after their base class (tEntity there with 3 slots, pure3d::Entity here with 7), each has 5 slots of its own. Slot 3 of tAmbientLight is Activate in that map, which lines up with slot 7 here."
+    },
+    "pc:0x006894A0": {
+      "name": "pure3d::AmbientLight::Update",
+      "by": "the Xbox twin's name, through the Xbox-PC function pairing (reports/pairing_xb_pc.json), Claude for RRutherrfordd, 2026-12-10",
+      "why": "Paired with xb:0x00260660 by the virtual tables (the same slot of the same class's table in both builds), named there: Hit & Run's 10 July 2003 PS2 prototype has a linker map (SRR2.MAP). Its class tAmbientLight is this game's pure3d::AmbientLight: after their base class (tEntity there with 3 slots, pure3d::Entity here with 7), each has 5 slots of its own. Slot 7 of tAmbientLight is Update in that map, which lines up with slot 11 here."
+    },
+    "pc:0x006895F0": {
+      "name": "pure3d::PointLight::Update",
+      "by": "the Xbox twin's name, through the Xbox-PC function pairing (reports/pairing_xb_pc.json), Claude for RRutherrfordd, 2026-12-10",
+      "why": "Paired with xb:0x002607D0 by the virtual tables (the same slot of the same class's table in both builds), named there: Hit & Run's 10 July 2003 PS2 prototype has a linker map (SRR2.MAP). Its class tPointLight is this game's pure3d::PointLight: after their base class (tEntity there with 3 slots, pure3d::Entity here with 7), each has 5 slots of its own. Slot 7 of tPointLight is Update in that map, which lines up with slot 11 here."
+    },
+    "pc:0x0068A640": {
+      "name": "pure3d::ImageBuilder::ProcessScanline32",
+      "by": "the Xbox twin's name, through the Xbox-PC function pairing (reports/pairing_xb_pc.json), Claude for RRutherrfordd, 2026-12-10",
+      "why": "Paired with xb:0x00261A20 by the virtual tables (the same slot of the same class's table in both builds), named there: Hit & Run's 10 July 2003 PS2 prototype has a linker map (SRR2.MAP); its ProcessScanline32__12ImageBuilderPUi pairs with the function at 0x00135A00 of Hit & Run's retail Xbox build by the same slot of the class's table of virtual functions in both builds; its parameter list adds up to the bytes the Xbox function's ret removes, and that function pairs with this one by the same slot of the same class's table of virtual functions; the same ret N."
+    },
+    "pc:0x0068A680": {
+      "name": "pure3d::ImageBuilder::ProcessScanline8",
+      "by": "the Xbox twin's name, through the Xbox-PC function pairing (reports/pairing_xb_pc.json), Claude for RRutherrfordd, 2026-12-10",
+      "why": "Paired with xb:0x00261A60 by the virtual tables (the same slot of the same class's table in both builds), named there: Hit & Run's 10 July 2003 PS2 prototype has a linker map (SRR2.MAP); its ProcessScanline8__12ImageBuilderPUc pairs with the function at 0x00135A40 of Hit & Run's retail Xbox build by the same slot of the class's table of virtual functions in both builds; its parameter list adds up to the bytes the Xbox function's ret removes, and that function pairs with this one by the same slot of the same class's table of virtual functions; the same ret N."
+    },
+    "pc:0x0068BA30": {
+      "name": "pure3d::PointCamera::Update",
+      "by": "the Xbox twin's name, through the Xbox-PC function pairing (reports/pairing_xb_pc.json), Claude for RRutherrfordd, 2026-12-10",
+      "why": "Paired with xb:0x00262DA0 by the virtual tables (the same slot of the same class's table in both builds), named there: Hit & Run's 10 July 2003 PS2 prototype has a linker map (SRR2.MAP). Its class tPointCamera is this game's pure3d::PointCamera: after their base class (tEntity there with 3 slots, pure3d::Entity here with 7), each has 24 slots of its own. Slot 26 of tPointCamera is Update in that map, which lines up with slot 30 here."
+    },
+    "pc:0x0068BD20": {
+      "name": "pure3d::Image8::GetPixelIndex",
+      "by": "the Xbox twin's name, through the Xbox-PC function pairing (reports/pairing_xb_pc.json), Claude for RRutherrfordd, 2026-12-10",
+      "why": "Paired with xb:0x00263070 by the virtual tables (the same slot of the same class's table in both builds), named there: Hit & Run's 10 July 2003 PS2 prototype has a linker map (SRR2.MAP). Its class tImage8 is this game's pure3d::Image8: after their base class (tImage there with 11 slots, pure3d::Image here with 15), each has 8 slots of its own. Slot 18 of tImage8 is GetPixelIndex in that map, which lines up with slot 22 here."
+    },
+    "pc:0x0068BEE0": {
+      "name": "pure3d::Image8::SetPaletteEntry",
+      "by": "the Xbox twin's name, through the Xbox-PC function pairing (reports/pairing_xb_pc.json), Claude for RRutherrfordd, 2026-12-10",
+      "why": "Paired with xb:0x00263220 by the virtual tables (the same slot of the same class's table in both builds), named there: Hit & Run's 10 July 2003 PS2 prototype has a linker map (SRR2.MAP). Its class tImage8 is this game's pure3d::Image8: after their base class (tImage there with 11 slots, pure3d::Image here with 15), each has 8 slots of its own. Slot 13 of tImage8 is SetPaletteEntry in that map, which lines up with slot 17 here."
+    },
+    "pc:0x0068BEF0": {
+      "name": "pure3d::Image8::GetPaletteEntry",
+      "by": "the Xbox twin's name, through the Xbox-PC function pairing (reports/pairing_xb_pc.json), Claude for RRutherrfordd, 2026-12-10",
+      "why": "Paired with xb:0x00263240 by the virtual tables (the same slot of the same class's table in both builds), named there: Hit & Run's 10 July 2003 PS2 prototype has a linker map (SRR2.MAP). Its class tImage8 is this game's pure3d::Image8: after their base class (tImage there with 11 slots, pure3d::Image here with 15), each has 8 slots of its own. Slot 15 of tImage8 is GetPaletteEntry in that map, which lines up with slot 19 here."
+    },
+    "pc:0x00669DD0": {
+      "name": "pure3d::AnimationFrameController::vfunc_22",
+      "by": "the Xbox twin's name, through the Xbox-PC function pairing (reports/pairing_xb_pc.json), Claude for RRutherrfordd, 2026-12-10",
+      "why": "Paired with xb:0x00273210 by the virtual tables (the same slot of the same class's table in both builds), named there: Slot 22 of pure3d::AnimationFrameController's vtable, inherited unchanged at slot 22 by SimpleFrameController (0x3D73C4) and BlendFrameController; ParticleController's slot 22 (0x291D10) jumps to it as the base-class version."
+    },
+    "pc:0x00699490": {
+      "name": "pure3d::ImageFont::GetTextHeight",
+      "by": "the Xbox twin's name, through the Xbox-PC function pairing (reports/pairing_xb_pc.json), Claude for RRutherrfordd, 2026-12-10",
+      "why": "Paired with xb:0x0027CDC0 by the virtual tables (the same slot of the same class's table in both builds), named there: Hit & Run's 10 July 2003 PS2 prototype has a linker map (SRR2.MAP); its GetTextHeight__C10tImageFontPCUs pairs with the function at 0x00145460 of Hit & Run's retail Xbox build by the same slot of the class's table of virtual functions in both builds; its parameter list adds up to the bytes the Xbox function's ret removes, and that function pairs with this one by the same slot of the same class's table of virtual functions; the same ret N."
+    },
+    "pc:0x006994D0": {
+      "name": "pure3d::ImageFont::GetTextWidth",
+      "by": "the Xbox twin's name, through the Xbox-PC function pairing (reports/pairing_xb_pc.json), Claude for RRutherrfordd, 2026-12-10",
+      "why": "Paired with xb:0x0027CE00 by the virtual tables (the same slot of the same class's table in both builds), named there: Hit & Run's 10 July 2003 PS2 prototype has a linker map (SRR2.MAP); its GetTextWidth__C10tImageFontPCUs pairs with the function at 0x001454A0 of Hit & Run's retail Xbox build by the same slot of the class's table of virtual functions in both builds; its parameter list adds up to the bytes the Xbox function's ret removes, and that function pairs with this one by the same slot of the same class's table of virtual functions; the same ret N."
+    },
+    "pc:0x00699540": {
+      "name": "pure3d::ImageFont::DisplayText",
+      "by": "the Xbox twin's name, through the Xbox-PC function pairing (reports/pairing_xb_pc.json), Claude for RRutherrfordd, 2026-12-10",
+      "why": "Paired with xb:0x0027CE70 by the virtual tables (the same slot of the same class's table in both builds), named there: Hit & Run's 10 July 2003 PS2 prototype has a linker map (SRR2.MAP); its DisplayText__C10tImageFontP6tImageiiPCUsi pairs with the function at 0x00145510 of Hit & Run's retail Xbox build by the same slot of the class's table of virtual functions in both builds; its parameter list adds up to the bytes the Xbox function's ret removes, and that function pairs with this one by the same slot of the same class's table of virtual functions; the same ret N."
+    },
+    "pc:0x00699690": {
+      "name": "pure3d::ImageFont::GetLineWidth",
+      "by": "the Xbox twin's name, through the Xbox-PC function pairing (reports/pairing_xb_pc.json), Claude for RRutherrfordd, 2026-12-10",
+      "why": "Paired with xb:0x0027CFC0 by the virtual tables (the same slot of the same class's table in both builds), named there: Hit & Run's 10 July 2003 PS2 prototype has a linker map (SRR2.MAP); its GetLineWidth__C10tImageFontPCUs pairs with the function at 0x001456D0 of Hit & Run's retail Xbox build by the same slot of the class's table of virtual functions in both builds; its parameter list adds up to the bytes the Xbox function's ret removes, and that function pairs with this one by the same slot of the same class's table of virtual functions; the same ret N."
+    },
+    "pc:0x006996F0": {
+      "name": "pure3d::ImageFont::DisplayLine",
+      "by": "the Xbox twin's name, through the Xbox-PC function pairing (reports/pairing_xb_pc.json), Claude for RRutherrfordd, 2026-12-10",
+      "why": "Paired with xb:0x0027D030 by the virtual tables (the same slot of the same class's table in both builds), named there: Hit & Run's 10 July 2003 PS2 prototype has a linker map (SRR2.MAP); its DisplayLine__C10tImageFontP6tImageiiPCUsi pairs with the function at 0x00145730 of Hit & Run's retail Xbox build by the same slot of the class's table of virtual functions in both builds; its parameter list adds up to the bytes the Xbox function's ret removes, and that function pairs with this one by the same slot of the same class's table of virtual functions; the same ret N."
+    },
+    "pc:0x0069E250": {
+      "name": "pure3d::VectorCamera::GetFOV",
+      "by": "the Xbox twin's name, through the Xbox-PC function pairing (reports/pairing_xb_pc.json), Claude for RRutherrfordd, 2026-12-10",
+      "why": "Paired with xb:0x0028BAB0 by the virtual tables (the same slot of the same class's table in both builds), named there: Hit & Run's 10 July 2003 PS2 prototype has a linker map (SRR2.MAP). Its class tVectorCamera is this game's pure3d::VectorCamera: after their base class (tEntity there with 3 slots, pure3d::Entity here with 7), each has 24 slots of its own. Slot 4 of tVectorCamera is GetFOV in that map, which lines up with slot 8 here."
+    },
+    "pc:0x0069E370": {
+      "name": "pure3d::VectorCamera::GetWorldSpaceClipPlane",
+      "by": "the Xbox twin's name, through the Xbox-PC function pairing (reports/pairing_xb_pc.json), Claude for RRutherrfordd, 2026-12-10",
+      "why": "Paired with xb:0x0028BBD0 by the virtual tables (the same slot of the same class's table in both builds), named there: Hit & Run's 10 July 2003 PS2 prototype has a linker map (SRR2.MAP). Its class tVectorCamera is this game's pure3d::VectorCamera: after their base class (tEntity there with 3 slots, pure3d::Entity here with 7), each has 24 slots of its own. Slot 10 of tVectorCamera is GetWorldSpaceClipPlane in that map, which lines up with slot 14 here."
+    },
+    "pc:0x0069E3A0": {
+      "name": "pure3d::VectorCamera::GetWorldToCameraMatrix",
+      "by": "the Xbox twin's name, through the Xbox-PC function pairing (reports/pairing_xb_pc.json), Claude for RRutherrfordd, 2026-12-10",
+      "why": "Paired with xb:0x0028BC00 by the virtual tables (the same slot of the same class's table in both builds), named there: Hit & Run's 10 July 2003 PS2 prototype has a linker map (SRR2.MAP). Its class tVectorCamera is this game's pure3d::VectorCamera: after their base class (tEntity there with 3 slots, pure3d::Entity here with 7), each has 24 slots of its own. Slot 11 of tVectorCamera is GetWorldToCameraMatrix in that map, which lines up with slot 15 here."
+    },
+    "pc:0x0069E3C0": {
+      "name": "pure3d::VectorCamera::GetCameraToWorldMatrix",
+      "by": "the Xbox twin's name, through the Xbox-PC function pairing (reports/pairing_xb_pc.json), Claude for RRutherrfordd, 2026-12-10",
+      "why": "Paired with xb:0x0028BC20 by the virtual tables (the same slot of the same class's table in both builds), named there: Hit & Run's 10 July 2003 PS2 prototype has a linker map (SRR2.MAP). Its class tVectorCamera is this game's pure3d::VectorCamera: after their base class (tEntity there with 3 slots, pure3d::Entity here with 7), each has 24 slots of its own. Slot 12 of tVectorCamera is GetCameraToWorldMatrix in that map, which lines up with slot 16 here."
+    },
+    "pc:0x0069E3E0": {
+      "name": "pure3d::VectorCamera::CameraToWorld",
+      "by": "the Xbox twin's name, through the Xbox-PC function pairing (reports/pairing_xb_pc.json), Claude for RRutherrfordd, 2026-12-10",
+      "why": "Paired with xb:0x0028BC40 by the virtual tables (the same slot of the same class's table in both builds), named there: Hit & Run's 10 July 2003 PS2 prototype has a linker map (SRR2.MAP). Its class tVectorCamera is this game's pure3d::VectorCamera: after their base class (tEntity there with 3 slots, pure3d::Entity here with 7), each has 24 slots of its own. Slot 13 of tVectorCamera is CameraToWorld in that map, which lines up with slot 17 here."
+    },
+    "pc:0x0069E400": {
+      "name": "pure3d::VectorCamera::CameraToView",
+      "by": "the Xbox twin's name, through the Xbox-PC function pairing (reports/pairing_xb_pc.json), Claude for RRutherrfordd, 2026-12-10",
+      "why": "Paired with xb:0x0028BC60 by the virtual tables (the same slot of the same class's table in both builds), named there: Hit & Run's 10 July 2003 PS2 prototype has a linker map (SRR2.MAP). Its class tVectorCamera is this game's pure3d::VectorCamera: after their base class (tEntity there with 3 slots, pure3d::Entity here with 7), each has 24 slots of its own. Slot 15 of tVectorCamera is CameraToView in that map, which lines up with slot 19 here."
+    },
+    "pc:0x0069E4A0": {
+      "name": "pure3d::VectorCamera::WorldToCamera",
+      "by": "the Xbox twin's name, through the Xbox-PC function pairing (reports/pairing_xb_pc.json), Claude for RRutherrfordd, 2026-12-10",
+      "why": "Paired with xb:0x0028BCF0 by the virtual tables (the same slot of the same class's table in both builds), named there: Hit & Run's 10 July 2003 PS2 prototype has a linker map (SRR2.MAP). Its class tVectorCamera is this game's pure3d::VectorCamera: after their base class (tEntity there with 3 slots, pure3d::Entity here with 7), each has 24 slots of its own. Slot 14 of tVectorCamera is WorldToCamera in that map, which lines up with slot 18 here."
+    },
+    "pc:0x0069E540": {
+      "name": "pure3d::VectorCamera::WorldToView",
+      "by": "the Xbox twin's name, through the Xbox-PC function pairing (reports/pairing_xb_pc.json), Claude for RRutherrfordd, 2026-12-10",
+      "why": "Paired with xb:0x0028BD90 by the virtual tables (the same slot of the same class's table in both builds), named there: Hit & Run's 10 July 2003 PS2 prototype has a linker map (SRR2.MAP). Its class tVectorCamera is this game's pure3d::VectorCamera: after their base class (tEntity there with 3 slots, pure3d::Entity here with 7), each has 24 slots of its own. Slot 16 of tVectorCamera is WorldToView in that map, which lines up with slot 20 here."
+    },
+    "pc:0x0069E580": {
+      "name": "pure3d::VectorCamera::SphereVisibleCamera",
+      "by": "the Xbox twin's name, through the Xbox-PC function pairing (reports/pairing_xb_pc.json), Claude for RRutherrfordd, 2026-12-10",
+      "why": "Paired with xb:0x0028BDD0 by the virtual tables (the same slot of the same class's table in both builds), named there: Hit & Run's 10 July 2003 PS2 prototype has a linker map (SRR2.MAP). Its class tVectorCamera is this game's pure3d::VectorCamera: after their base class (tEntity there with 3 slots, pure3d::Entity here with 7), each has 24 slots of its own. Slot 18 of tVectorCamera is SphereVisibleCamera in that map, which lines up with slot 22 here."
+    },
+    "pc:0x0069E5C0": {
+      "name": "pure3d::VectorCamera::PointVisibleCamera",
+      "by": "the Xbox twin's name, through the Xbox-PC function pairing (reports/pairing_xb_pc.json), Claude for RRutherrfordd, 2026-12-10",
+      "why": "Paired with xb:0x0028BE10 by the virtual tables (the same slot of the same class's table in both builds), named there: Hit & Run's 10 July 2003 PS2 prototype has a linker map (SRR2.MAP). Its class tVectorCamera is this game's pure3d::VectorCamera: after their base class (tEntity there with 3 slots, pure3d::Entity here with 7), each has 24 slots of its own. Slot 17 of tVectorCamera is PointVisibleCamera in that map, which lines up with slot 21 here."
+    },
+    "pc:0x0069E600": {
+      "name": "pure3d::VectorCamera::PointVisible",
+      "by": "the Xbox twin's name, through the Xbox-PC function pairing (reports/pairing_xb_pc.json), Claude for RRutherrfordd, 2026-12-10",
+      "why": "Paired with xb:0x0028BE50 by the virtual tables (the same slot of the same class's table in both builds), named there: Hit & Run's 10 July 2003 PS2 prototype has a linker map (SRR2.MAP). Its class tVectorCamera is this game's pure3d::VectorCamera: after their base class (tEntity there with 3 slots, pure3d::Entity here with 7), each has 24 slots of its own. Slot 19 of tVectorCamera is PointVisible in that map, which lines up with slot 23 here."
+    },
+    "pc:0x0069E690": {
+      "name": "pure3d::VectorCamera::SphereVisible",
+      "by": "the Xbox twin's name, through the Xbox-PC function pairing (reports/pairing_xb_pc.json), Claude for RRutherrfordd, 2026-12-10",
+      "why": "Paired with xb:0x0028BEE0 by the virtual tables (the same slot of the same class's table in both builds), named there: Hit & Run's 10 July 2003 PS2 prototype has a linker map (SRR2.MAP). Its class tVectorCamera is this game's pure3d::VectorCamera: after their base class (tEntity there with 3 slots, pure3d::Entity here with 7), each has 24 slots of its own. Slot 20 of tVectorCamera is SphereVisible in that map, which lines up with slot 24 here."
+    },
+    "pc:0x0069E6D0": {
+      "name": "pure3d::VectorCamera::GetWorldLookAtDirection",
+      "by": "the Xbox twin's name, through the Xbox-PC function pairing (reports/pairing_xb_pc.json), Claude for RRutherrfordd, 2026-12-10",
+      "why": "Paired with xb:0x0028BF20 by the virtual tables (the same slot of the same class's table in both builds), named there: Hit & Run's 10 July 2003 PS2 prototype has a linker map (SRR2.MAP). Its class tVectorCamera is this game's pure3d::VectorCamera: after their base class (tEntity there with 3 slots, pure3d::Entity here with 7), each has 24 slots of its own. Slot 22 of tVectorCamera is GetWorldLookAtDirection in that map, which lines up with slot 26 here."
+    },
+    "pc:0x0069E730": {
+      "name": "pure3d::Camera::Update",
+      "by": "the Xbox twin's name, through the Xbox-PC function pairing (reports/pairing_xb_pc.json), Claude for RRutherrfordd, 2026-12-10",
+      "why": "Paired with xb:0x0028BF80 by the virtual tables (the same slot of the same class's table in both builds), named there: Hit & Run's 10 July 2003 PS2 prototype has a linker map (SRR2.MAP). Its class tCamera is this game's pure3d::Camera: after their base class (tEntity there with 3 slots, pure3d::Entity here with 7), each has 24 slots of its own. Slot 26 of tCamera is Update in that map, which lines up with slot 30 here."
+    },
+    "pc:0x0069E760": {
+      "name": "pure3d::VectorCamera::SetState",
+      "by": "the Xbox twin's name, through the Xbox-PC function pairing (reports/pairing_xb_pc.json), Claude for RRutherrfordd, 2026-12-10",
+      "why": "Paired with xb:0x0028BFC0 by the virtual tables (the same slot of the same class's table in both builds), named there: Hit & Run's 10 July 2003 PS2 prototype has a linker map (SRR2.MAP). Its class tVectorCamera is this game's pure3d::VectorCamera: after their base class (tEntity there with 3 slots, pure3d::Entity here with 7), each has 24 slots of its own. Slot 25 of tVectorCamera is SetState in that map, which lines up with slot 29 here."
+    },
+    "pc:0x0069E7D0": {
+      "name": "pure3d::VectorCamera::SetCameraMatrix",
+      "by": "the Xbox twin's name, through the Xbox-PC function pairing (reports/pairing_xb_pc.json), Claude for RRutherrfordd, 2026-12-10",
+      "why": "Paired with xb:0x0028C030 by the virtual tables (the same slot of the same class's table in both builds), named there: Hit & Run's 10 July 2003 PS2 prototype has a linker map (SRR2.MAP). Its class tVectorCamera is this game's pure3d::VectorCamera: after their base class (tEntity there with 3 slots, pure3d::Entity here with 7), each has 24 slots of its own. Slot 24 of tVectorCamera is SetCameraMatrix in that map, which lines up with slot 28 here."
+    },
+    "pc:0x0069E820": {
+      "name": "pure3d::VectorCamera::GetWorldPosition",
+      "by": "the Xbox twin's name, through the Xbox-PC function pairing (reports/pairing_xb_pc.json), Claude for RRutherrfordd, 2026-12-10",
+      "why": "Paired with xb:0x0028C080 by the virtual tables (the same slot of the same class's table in both builds), named there: Hit & Run's 10 July 2003 PS2 prototype has a linker map (SRR2.MAP). Its class tVectorCamera is this game's pure3d::VectorCamera: after their base class (tEntity there with 3 slots, pure3d::Entity here with 7), each has 24 slots of its own. Slot 23 of tVectorCamera is GetWorldPosition in that map, which lines up with slot 27 here."
+    },
+    "pc:0x0069E970": {
+      "name": "pure3d::VectorCamera::SetFOV",
+      "by": "the Xbox twin's name, through the Xbox-PC function pairing (reports/pairing_xb_pc.json), Claude for RRutherrfordd, 2026-12-10",
+      "why": "Paired with xb:0x0028C1D0 by the virtual tables (the same slot of the same class's table in both builds), named there: Hit & Run's 10 July 2003 PS2 prototype has a linker map (SRR2.MAP). Its class tVectorCamera is this game's pure3d::VectorCamera: after their base class (tEntity there with 3 slots, pure3d::Entity here with 7), each has 24 slots of its own. Slot 3 of tVectorCamera is SetFOV in that map, which lines up with slot 7 here."
+    },
+    "pc:0x0069EA90": {
+      "name": "pure3d::VectorCamera::PointClipCode",
+      "by": "the Xbox twin's name, through the Xbox-PC function pairing (reports/pairing_xb_pc.json), Claude for RRutherrfordd, 2026-12-10",
+      "why": "Paired with xb:0x0028C2D0 by the virtual tables (the same slot of the same class's table in both builds), named there: Hit & Run's 10 July 2003 PS2 prototype has a linker map (SRR2.MAP). Its class tVectorCamera is this game's pure3d::VectorCamera: after their base class (tEntity there with 3 slots, pure3d::Entity here with 7), each has 24 slots of its own. Slot 21 of tVectorCamera is PointClipCode in that map, which lines up with slot 25 here."
+    },
+    "pc:0x006A1310": {
+      "name": "pure3d::ParticleController::vfunc_25",
+      "by": "the Xbox twin's name, through the Xbox-PC function pairing (reports/pairing_xb_pc.json), Claude for RRutherrfordd, 2026-12-10",
+      "why": "Paired with xb:0x00291E10 by the virtual tables (the same slot of the same class's table in both builds), named there: Slot 25 of pure3d::ParticleController's vtable (0x3D89F4); the constructor (0x291E80) calls it directly at its end."
+    },
+    "pc:0x006A42B0": {
+      "name": "pure3d::AdaptPDDI::Fatal",
+      "by": "the Xbox twin's name, through the Xbox-PC function pairing (reports/pairing_xb_pc.json), Claude for RRutherrfordd, 2026-12-10",
+      "why": "Paired with xb:0x00292250 by the virtual tables (the same slot of the same class's table in both builds), named there: Hit & Run's 10 July 2003 PS2 prototype has a linker map (SRR2.MAP); its Fatal__9AdaptPDDIPCcT1i pairs with the function at 0x001520A0 of Hit & Run's retail Xbox build by the same slot of the class's table of virtual functions in both builds; its parameter list adds up to the bytes the Xbox function's ret removes, and that function pairs with this one by the same slot of the same class's table of virtual functions; the same ret N."
+    },
+    "pc:0x006A95D0": {
+      "name": "pure3d::ImageConverter::ImageToTexture",
+      "by": "the Xbox twin's name, through the Xbox-PC function pairing (reports/pairing_xb_pc.json), Claude for RRutherrfordd, 2026-12-10",
+      "why": "Paired with xb:0x00298430 by the virtual tables (the same slot of the same class's table in both builds), named there: Hit & Run's 10 July 2003 PS2 prototype has a linker map (SRR2.MAP). Its class tImageConverter is this game's pure3d::ImageConverter: both tables of virtual functions have 9 slots. Slot 1 of tImageConverter is ImageToTexture in that map, which lines up with slot 1 here."
+    },
+    "pc:0x006A9770": {
+      "name": "pure3d::ImageConverter::ImageInToVolumeTexture",
+      "by": "the Xbox twin's name, through the Xbox-PC function pairing (reports/pairing_xb_pc.json), Claude for RRutherrfordd, 2026-12-10",
+      "why": "Paired with xb:0x002985D0 by the virtual tables (the same slot of the same class's table in both builds), named there: Hit & Run's 10 July 2003 PS2 prototype has a linker map (SRR2.MAP). Its class tImageConverter is this game's pure3d::ImageConverter: both tables of virtual functions have 9 slots. Slot 3 of tImageConverter is ImageInToVolumeTexture in that map, which lines up with slot 3 here."
+    },
+    "pc:0x006A97D0": {
+      "name": "pure3d::ImageConverter::ImageToVolumeTexture",
+      "by": "the Xbox twin's name, through the Xbox-PC function pairing (reports/pairing_xb_pc.json), Claude for RRutherrfordd, 2026-12-10",
+      "why": "Paired with xb:0x00298630 by the virtual tables (the same slot of the same class's table in both builds), named there: Hit & Run's 10 July 2003 PS2 prototype has a linker map (SRR2.MAP). Its class tImageConverter is this game's pure3d::ImageConverter: both tables of virtual functions have 9 slots. Slot 2 of tImageConverter is ImageToVolumeTexture in that map, which lines up with slot 2 here."
+    },
+    "pc:0x006A9E30": {
+      "name": "pure3d::ImageConverter::LockToImage",
+      "by": "the Xbox twin's name, through the Xbox-PC function pairing (reports/pairing_xb_pc.json), Claude for RRutherrfordd, 2026-12-10",
+      "why": "Paired with xb:0x00298CB0 by the virtual tables (the same slot of the same class's table in both builds), named there: Hit & Run's 10 July 2003 PS2 prototype has a linker map (SRR2.MAP). Its class tImageConverter is this game's pure3d::ImageConverter: both tables of virtual functions have 9 slots. Slot 4 of tImageConverter is LockToImage in that map, which lines up with slot 4 here."
+    },
+    "pc:0x006A9E80": {
+      "name": "pure3d::ImageConverter::UpdateImage",
+      "by": "the Xbox twin's name, through the Xbox-PC function pairing (reports/pairing_xb_pc.json), Claude for RRutherrfordd, 2026-12-10",
+      "why": "Paired with xb:0x00298D00 by the virtual tables (the same slot of the same class's table in both builds), named there: Hit & Run's 10 July 2003 PS2 prototype has a linker map (SRR2.MAP). Its class tImageConverter is this game's pure3d::ImageConverter: both tables of virtual functions have 9 slots. Slot 8 of tImageConverter is UpdateImage in that map, which lines up with slot 8 here."
+    },
+    "pc:0x006ECCB0": {
+      "name": "om::Entity::AddRef",
+      "by": "the Xbox twin's name, through the Xbox-PC function pairing (reports/pairing_xb_pc.json), Claude for RRutherrfordd, 2026-12-10",
+      "why": "Paired with xb:0x002CF0D0 by the virtual tables (the same slot of the same class's table in both builds), named there: `inc word [ecx+0x20]; ret`: virtual 0 of om::Entity's vtable and the 15 classes derived from it."
+    },
+    "pc:0x006ECCC0": {
+      "name": "om::Entity::Release",
+      "by": "the Xbox twin's name, through the Xbox-PC function pairing (reports/pairing_xb_pc.json), Claude for RRutherrfordd, 2026-12-10",
+      "why": "Paired with xb:0x002CF0E0 by the virtual tables (the same slot of the same class's table in both builds), named there: Virtual 1 of om::Entity's vtable and its 15 derived classes: when the 16-bit count at +0x20 is 1 calls the deleting destructor (virtual 3, with 1), otherwise takes one off."
+    },
+    "pc:0x006ECCE0": {
+      "name": "om::Entity::GetRefCount",
+      "by": "the Xbox twin's name, through the Xbox-PC function pairing (reports/pairing_xb_pc.json), Claude for RRutherrfordd, 2026-12-10",
+      "why": "Paired with xb:0x002CF100 by the virtual tables (the same slot of the same class's table in both builds), named there: `movsx eax, word [ecx+0x20]; ret`: virtual 2 of om::Entity's vtable and its 15 derived classes."
+    },
+    "pc:0x0068BEA0": {
+      "name": "pure3d::Image8::GetPalette",
+      "by": "the Xbox twin's name, through the Xbox-PC function pairing (reports/pairing_xb_pc.json), Claude for RRutherrfordd, 2026-12-10",
+      "why": "Paired with xb:0x002D64A0 by the virtual tables (the same slot of the same class's table in both builds), named there: Hit & Run's 10 July 2003 PS2 prototype has a linker map (SRR2.MAP). Its class tImage8 is this game's pure3d::Image8: after their base class (tImage there with 11 slots, pure3d::Image here with 15), each has 8 slots of its own. Slot 16 of tImage8 is GetPalette in that map, which lines up with slot 20 here."
     }
   },
   "members": {

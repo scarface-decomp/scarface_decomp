@@ -1,8 +1,8 @@
 // ============================================================================
 // SCARFACE: THE WORLD IS YOURS — Retail PC Scarface.exe v1.00.2, every function in address order
 // GENERATED from reports/verified_registry.json by portal/tools/registry_outputs.py. Do not edit.
-// PROGRESS: 17,132 of 23,797 functions matched (71.99%). NOT COMPLETE YET.
-// The 6,665 still to do are listed in their place below as "// [TODO] address name (size)"
+// PROGRESS: 17,145 of 23,797 functions matched (72.05%). NOT COMPLETE YET.
+// The 6,652 still to do are listed in their place below as "// [TODO] address name (size)"
 // lines, so you can see what is missing and where; matched ones are the C++ itself.
 // Every [VERIFIED] block compiled byte-for-byte with Microsoft (R) 32-bit C/C++ Optimizing Compiler Version 13.10.3052 for 80x86.
 // Blocks marked 'excerpt' are cut from the named source file and are built from that file;
@@ -105892,7 +105892,69 @@ void Class_004816C0::sub_004816C0()
     sub_006ED0A0();
 }
 
-// [TODO] 0x004816D0 om::EntityType<GlobalVehicleSound>::vfunc_01 (124 B)
+// ============================================================================
+// [VERIFIED] om::EntityType<GlobalVehicleSound>::vfunc_01 (0x004816D0, 124 B)
+// By: RRutherrfordd (Founder) | Flags: /O2 /Ot /Oy /G6 /Gd /GR /EHsc /Zp4
+// ============================================================================
+// bin: pc
+// va: 0x004816D0
+// what: Makes one object of this entity type: takes memory from the type's pool, builds the object there
+// what: with the given argument, and returns it (0 when the pool has none).
+// how: the verified source of its Xbox twin (0x000653F0); on the PC the type has its own operator new and delete and real constructors, so the `new` gives the function an exception frame
+// tool: Claude Fable 5.2
+
+// om::EntityType<GlobalVehicleSound>::vfunc_01 (PC 0x004816D0, 124 bytes)
+// The pool this type's objects come from: its allocator part sits at +0x04.
+struct Pool
+{
+    int m_Field00;
+    int m_Allocator;             // +0x04
+};
+
+extern "C" Pool* DAT_00811D80;
+
+void* __cdecl sub_006EE870(int* allocator);
+
+// The type's own allocation: from its pool, and back to it.
+class Class_00481760
+{
+public:
+    static void* operator new(unsigned int size) { return sub_006EE870(DAT_00811D80 ? &DAT_00811D80->m_Allocator : 0); }
+    static void operator delete(void* object);
+};
+
+// om::Entity, the base every entity is built on (0x28 bytes).
+class Class_006ED3E0_and_006ED0C0 : public Class_00481760
+{
+public:
+    Class_006ED3E0_and_006ED0C0(int a1);
+    ~Class_006ED3E0_and_006ED0C0();
+    virtual void vfunc_00();
+    char m_pad04[0x24];
+};
+
+class GlobalVehicleSound : public Class_006ED3E0_and_006ED0C0
+{
+public:
+    GlobalVehicleSound(int a1) : Class_006ED3E0_and_006ED0C0(a1) {}
+    virtual void vfunc_00();
+};
+
+namespace om {
+
+template <class T> class EntityType
+{
+public:
+    virtual T* vfunc_01(int a1);
+};
+
+template <> GlobalVehicleSound* EntityType<GlobalVehicleSound>::vfunc_01(int a1)
+{
+    return new GlobalVehicleSound(a1);
+}
+
+}
+
 // ============================================================================
 // [VERIFIED] GlobalVehicleSound::vfunc_12 (0x00481750, 6 B)
 // By: RRutherrfordd (Founder) | Flags: /O2 /Ot /Oy /G6 /Gd /GR /EHsc /Zp4
@@ -106455,7 +106517,79 @@ template <> int om::EntityType<BoatSound>::vfunc_02()
     return DAT_00811DB8;
 }
 
-// [TODO] 0x00481AD0 om::EntityType<BoatSound>::vfunc_01 (137 B)
+// ============================================================================
+// [VERIFIED] om::EntityType<BoatSound>::vfunc_01 (0x00481AD0, 137 B)
+// By: RRutherrfordd (Founder) | Flags: /O2 /Ot /Oy /G6 /Gd /GR /EHsc /Zp4
+// ============================================================================
+// bin: pc
+// va: 0x00481AD0
+// what: Makes one object of this entity type: takes memory from the type's pool, builds the object there
+// what: with the given argument, and returns it (0 when the pool has none).
+// how: the verified source of its Xbox twin (0x00065690); on the PC the type has its own operator new and delete and real constructors, so the `new` gives the function an exception frame
+// tool: Claude Fable 5.2
+
+// om::EntityType<BoatSound>::vfunc_01 (PC 0x00481AD0, 137 bytes)
+// The pool this type's objects come from: its allocator part sits at +0x04.
+struct Pool
+{
+    int m_Field00;
+    int m_Allocator;             // +0x04
+};
+
+extern "C" Pool* DAT_00811D88;
+
+void* __cdecl sub_006EE870(int* allocator);
+
+// The type's own allocation: from its pool, and back to it.
+class Class_00481B70
+{
+public:
+    static void* operator new(unsigned int size) { return sub_006EE870(DAT_00811D88 ? &DAT_00811D88->m_Allocator : 0); }
+    static void operator delete(void* object);
+};
+
+// om::Entity, the base every entity is built on (0x28 bytes).
+class Class_006ED3E0_and_006ED0C0 : public Class_00481B70
+{
+public:
+    Class_006ED3E0_and_006ED0C0(int a1);
+    ~Class_006ED3E0_and_006ED0C0();
+    virtual void vfunc_00();
+    char m_pad04[0x24];
+};
+
+// A member that is set up and taken down by its own functions (0xC bytes).
+class Class_006EB6A0_and_006EBBD0
+{
+public:
+    Class_006EB6A0_and_006EBBD0();
+    ~Class_006EB6A0_and_006EBBD0();
+    char m_pad00[0xC];
+};
+
+class BoatSound : public Class_006ED3E0_and_006ED0C0
+{
+public:
+    __forceinline BoatSound(int a1) : Class_006ED3E0_and_006ED0C0(a1) {}
+    virtual void vfunc_00();
+    Class_006EB6A0_and_006EBBD0 m_Field28;   // +0x28
+};
+
+namespace om {
+
+template <class T> class EntityType
+{
+public:
+    virtual T* vfunc_01(int a1);
+};
+
+template <> BoatSound* EntityType<BoatSound>::vfunc_01(int a1)
+{
+    return new BoatSound(a1);
+}
+
+}
+
 // ============================================================================
 // [VERIFIED] BoatSound::vfunc_12 (0x00481B60, 6 B)
 // By: RRutherrfordd (Founder) | Flags: /O2 /Ot /Oy /G6 /Gd /GR /EHsc /Zp4
@@ -106665,7 +106799,79 @@ template <> int om::EntityType<PlaneSound>::vfunc_02()
     return DAT_00811DBC;
 }
 
-// [TODO] 0x00481C70 om::EntityType<PlaneSound>::vfunc_01 (137 B)
+// ============================================================================
+// [VERIFIED] om::EntityType<PlaneSound>::vfunc_01 (0x00481C70, 137 B)
+// By: RRutherrfordd (Founder) | Flags: /O2 /Ot /Oy /G6 /Gd /GR /EHsc /Zp4
+// ============================================================================
+// bin: pc
+// va: 0x00481C70
+// what: Makes one object of this entity type: takes memory from the type's pool, builds the object there
+// what: with the given argument, and returns it (0 when the pool has none).
+// how: the verified source of its Xbox twin (0x000657D0); on the PC the type has its own operator new and delete and real constructors, so the `new` gives the function an exception frame
+// tool: Claude Fable 5.2
+
+// om::EntityType<PlaneSound>::vfunc_01 (PC 0x00481C70, 137 bytes)
+// The pool this type's objects come from: its allocator part sits at +0x04.
+struct Pool
+{
+    int m_Field00;
+    int m_Allocator;             // +0x04
+};
+
+extern "C" Pool* DAT_00811D8C;
+
+void* __cdecl sub_006EE870(int* allocator);
+
+// The type's own allocation: from its pool, and back to it.
+class Class_00481D10
+{
+public:
+    static void* operator new(unsigned int size) { return sub_006EE870(DAT_00811D8C ? &DAT_00811D8C->m_Allocator : 0); }
+    static void operator delete(void* object);
+};
+
+// om::Entity, the base every entity is built on (0x28 bytes).
+class Class_006ED3E0_and_006ED0C0 : public Class_00481D10
+{
+public:
+    Class_006ED3E0_and_006ED0C0(int a1);
+    ~Class_006ED3E0_and_006ED0C0();
+    virtual void vfunc_00();
+    char m_pad04[0x24];
+};
+
+// A member that is set up and taken down by its own functions (0xC bytes).
+class Class_006EB6A0_and_006EBBD0
+{
+public:
+    Class_006EB6A0_and_006EBBD0();
+    ~Class_006EB6A0_and_006EBBD0();
+    char m_pad00[0xC];
+};
+
+class PlaneSound : public Class_006ED3E0_and_006ED0C0
+{
+public:
+    __forceinline PlaneSound(int a1) : Class_006ED3E0_and_006ED0C0(a1) {}
+    virtual void vfunc_00();
+    Class_006EB6A0_and_006EBBD0 m_Field28;   // +0x28
+};
+
+namespace om {
+
+template <class T> class EntityType
+{
+public:
+    virtual T* vfunc_01(int a1);
+};
+
+template <> PlaneSound* EntityType<PlaneSound>::vfunc_01(int a1)
+{
+    return new PlaneSound(a1);
+}
+
+}
+
 // ============================================================================
 // [VERIFIED] PlaneSound::vfunc_12 (0x00481D00, 6 B)
 // By: RRutherrfordd (Founder) | Flags: /O2 /Ot /Oy /G6 /Gd /GR /EHsc /Zp4
@@ -107016,7 +107222,80 @@ template <> int om::EntityType<FeHudSound>::vfunc_02()
     return DAT_00811DC4;
 }
 
-// [TODO] 0x00481EF0 om::EntityType<FeHudSound>::vfunc_01 (150 B)
+// ============================================================================
+// [VERIFIED] om::EntityType<FeHudSound>::vfunc_01 (0x00481EF0, 150 B)
+// By: RRutherrfordd (Founder) | Flags: /O2 /Ot /Oy /G6 /Gd /GR /EHsc /Zp4
+// ============================================================================
+// bin: pc
+// va: 0x00481EF0
+// what: Makes one object of this entity type: takes memory from the type's pool, builds the object there
+// what: with the given argument, and returns it (0 when the pool has none).
+// how: the verified source of its Xbox twin (0x000659A0); on the PC the type has its own operator new and delete and real constructors, so the `new` gives the function an exception frame
+// tool: Claude Fable 5.2
+
+// om::EntityType<FeHudSound>::vfunc_01 (PC 0x00481EF0, 150 bytes)
+// The pool this type's objects come from: its allocator part sits at +0x04.
+struct Pool
+{
+    int m_Field00;
+    int m_Allocator;             // +0x04
+};
+
+extern "C" Pool* DAT_00811D94;
+
+void* __cdecl sub_006EE870(int* allocator);
+
+// The type's own allocation: from its pool, and back to it.
+class Class_00481FA0
+{
+public:
+    static void* operator new(unsigned int size) { return sub_006EE870(DAT_00811D94 ? &DAT_00811D94->m_Allocator : 0); }
+    static void operator delete(void* object);
+};
+
+// om::Entity, the base every entity is built on (0x28 bytes).
+class Class_006ED3E0_and_006ED0C0 : public Class_00481FA0
+{
+public:
+    Class_006ED3E0_and_006ED0C0(int a1);
+    ~Class_006ED3E0_and_006ED0C0();
+    virtual void vfunc_00();
+    char m_pad04[0x24];
+};
+
+// A member that is set up and taken down by its own functions (0xC bytes).
+class Class_006EB6A0_and_006EBBD0
+{
+public:
+    Class_006EB6A0_and_006EBBD0();
+    ~Class_006EB6A0_and_006EBBD0();
+    char m_pad00[0xC];
+};
+
+class FeHudSound : public Class_006ED3E0_and_006ED0C0
+{
+public:
+    __forceinline FeHudSound(int a1) : Class_006ED3E0_and_006ED0C0(a1) {}
+    virtual void vfunc_00();
+    Class_006EB6A0_and_006EBBD0 m_Field28;   // +0x28
+    Class_006EB6A0_and_006EBBD0 m_Field34;   // +0x34
+};
+
+namespace om {
+
+template <class T> class EntityType
+{
+public:
+    virtual T* vfunc_01(int a1);
+};
+
+template <> FeHudSound* EntityType<FeHudSound>::vfunc_01(int a1)
+{
+    return new FeHudSound(a1);
+}
+
+}
+
 // ============================================================================
 // [VERIFIED] FeHudSound::vfunc_12 (0x00481F90, 6 B)
 // By: RRutherrfordd (Founder) | Flags: /O2 /Ot /Oy /G6 /Gd /GR /EHsc /Zp4
@@ -107253,7 +107532,61 @@ template <> int om::EntityType<StatePropSound>::vfunc_02()
     return DAT_00811DC8;
 }
 
-// [TODO] 0x00482100 om::EntityType<StatePropSound>::vfunc_01 (110 B)
+// ============================================================================
+// [VERIFIED] om::EntityType<StatePropSound>::vfunc_01 (0x00482100, 110 B)
+// By: RRutherrfordd (Founder) | Flags: /O2 /Ot /Oy /G6 /Gd /GR /EHsc /Zp4
+// ============================================================================
+// bin: pc
+// va: 0x00482100
+// what: Makes one object of this entity type: takes memory from the type's pool, builds the object there
+// what: with the given argument, and returns it (0 when the pool has none).
+// tool: Claude Fable 5.2
+
+// om::EntityType<StatePropSound>::vfunc_01 (PC 0x00482100, 110 bytes)
+// The pool this type's objects come from: its allocator part sits at +0x04.
+struct Pool
+{
+    int m_Field00;
+    int m_Allocator;             // +0x04
+};
+
+extern "C" Pool* DAT_00811D98;
+
+void* __cdecl sub_006EE870(int* allocator);
+
+// The type's own allocation: from its pool, and back to it.
+class Class_004821F0
+{
+public:
+    static void* operator new(unsigned int size) { return sub_006EE870(DAT_00811D98 ? &DAT_00811D98->m_Allocator : 0); }
+    static void operator delete(void* object);
+};
+
+// StatePropSound: its constructor is a function of its own (0x00482170).
+class Class_00482170 : public Class_004821F0
+{
+public:
+    Class_00482170(int a1);
+    int m_Field00;
+};
+
+class StatePropSound;
+
+namespace om {
+
+template <class T> class EntityType
+{
+public:
+    virtual Class_00482170* vfunc_01(int a1);
+};
+
+template <> Class_00482170* EntityType<StatePropSound>::vfunc_01(int a1)
+{
+    return new Class_00482170(a1);
+}
+
+}
+
 // ============================================================================
 // [VERIFIED] sub_00482170 = StatePropSound::StatePropSound (0x00482170, 107 B)
 // By: RRutherrfordd (Founder) | Flags: /O2 /Ot /Oy /G6 /Gd /GR /EHsc /Zp4
@@ -107544,7 +107877,61 @@ template <> int om::EntityType<FirearmSound>::vfunc_02()
     return DAT_00811DCC;
 }
 
-// [TODO] 0x00482360 om::EntityType<FirearmSound>::vfunc_01 (110 B)
+// ============================================================================
+// [VERIFIED] om::EntityType<FirearmSound>::vfunc_01 (0x00482360, 110 B)
+// By: RRutherrfordd (Founder) | Flags: /O2 /Ot /Oy /G6 /Gd /GR /EHsc /Zp4
+// ============================================================================
+// bin: pc
+// va: 0x00482360
+// what: Makes one object of this entity type: takes memory from the type's pool, builds the object there
+// what: with the given argument, and returns it (0 when the pool has none).
+// tool: Claude Fable 5.2
+
+// om::EntityType<FirearmSound>::vfunc_01 (PC 0x00482360, 110 bytes)
+// The pool this type's objects come from: its allocator part sits at +0x04.
+struct Pool
+{
+    int m_Field00;
+    int m_Allocator;             // +0x04
+};
+
+extern "C" Pool* DAT_00811D9C;
+
+void* __cdecl sub_006EE870(int* allocator);
+
+// The type's own allocation: from its pool, and back to it.
+class Class_00482450
+{
+public:
+    static void* operator new(unsigned int size) { return sub_006EE870(DAT_00811D9C ? &DAT_00811D9C->m_Allocator : 0); }
+    static void operator delete(void* object);
+};
+
+// FirearmSound: its constructor is a function of its own (0x004823D0).
+class Class_004823D0 : public Class_00482450
+{
+public:
+    Class_004823D0(int a1);
+    int m_Field00;
+};
+
+class FirearmSound;
+
+namespace om {
+
+template <class T> class EntityType
+{
+public:
+    virtual Class_004823D0* vfunc_01(int a1);
+};
+
+template <> Class_004823D0* EntityType<FirearmSound>::vfunc_01(int a1)
+{
+    return new Class_004823D0(a1);
+}
+
+}
+
 // ============================================================================
 // [VERIFIED] sub_004823D0 = FirearmSound::FirearmSound (0x004823D0, 107 B)
 // By: RRutherrfordd (Founder) | Flags: /O2 /Ot /Oy /G6 /Gd /GR /EHsc /Zp4
@@ -108123,7 +108510,78 @@ void __cdecl sub_00482AD0()
     DAT_0085CE58->sub_006EA060(new BoundHandlerA(DAT_00811D7C), DAT_00811D7C->GetKey());
 }
 
-// [TODO] 0x00482F70 om::EntityType<SoundDialogueText>::vfunc_01 (139 B)
+// ============================================================================
+// [VERIFIED] om::EntityType<SoundDialogueText>::vfunc_01 (0x00482F70, 139 B)
+// By: RRutherrfordd (Founder) | Flags: /O2 /Ot /Oy /G6 /Gd /GR /EHsc /Zp4
+// ============================================================================
+// bin: pc
+// va: 0x00482F70
+// what: Makes one object of this entity type: takes memory from the type's pool, builds the object there
+// what: with the given argument, and returns it (0 when the pool has none).
+// how: the verified source of its Xbox twin (0x00066810); on the PC the type has its own operator new and delete and real constructors, so the `new` gives the function an exception frame
+// tool: Claude Fable 5.2
+
+// om::EntityType<SoundDialogueText>::vfunc_01 (PC 0x00482F70, 139 bytes)
+// The pool this type's objects come from: its allocator part sits at +0x04.
+struct Pool
+{
+    int m_Field00;
+    int m_Allocator;             // +0x04
+};
+
+extern "C" Pool* DAT_00811DA4;
+
+void* __cdecl sub_006EE870(int* allocator);
+
+// The type's own allocation: from its pool, and back to it.
+class Class_00483010
+{
+public:
+    static void* operator new(unsigned int size) { return sub_006EE870(DAT_00811DA4 ? &DAT_00811DA4->m_Allocator : 0); }
+    static void operator delete(void* object);
+};
+
+// om::Entity, the base every entity is built on (0x28 bytes).
+class Class_006ED3E0_and_006ED0C0 : public Class_00483010
+{
+public:
+    Class_006ED3E0_and_006ED0C0(int a1);
+    ~Class_006ED3E0_and_006ED0C0();
+    virtual void vfunc_00();
+    char m_pad04[0x24];
+};
+
+// The member at +0x28, set up by its own function.
+class Class_0043FE70
+{
+public:
+    Class_0043FE70(int a1);
+    char m_pad00[0x4];
+};
+
+class SoundDialogueText : public Class_006ED3E0_and_006ED0C0
+{
+public:
+    __forceinline SoundDialogueText(int a1) : Class_006ED3E0_and_006ED0C0(a1), m_Field28(0) {}
+    virtual void vfunc_00();
+    Class_0043FE70 m_Field28;   // +0x28
+};
+
+namespace om {
+
+template <class T> class EntityType
+{
+public:
+    virtual T* vfunc_01(int a1);
+};
+
+template <> SoundDialogueText* EntityType<SoundDialogueText>::vfunc_01(int a1)
+{
+    return new SoundDialogueText(a1);
+}
+
+}
+
 // ============================================================================
 // [VERIFIED] SoundDialogueText::vfunc_12 (0x00483000, 6 B)
 // By: RRutherrfordd (Founder) | Flags: /O2 /Ot /Oy /G6 /Gd /GR /EHsc /Zp4
@@ -108262,7 +108720,78 @@ SoundDialogueText::SoundDialogueText()
 {
 }
 
-// [TODO] 0x004830D0 om::EntityType<SoundBank>::vfunc_01 (139 B)
+// ============================================================================
+// [VERIFIED] om::EntityType<SoundBank>::vfunc_01 (0x004830D0, 139 B)
+// By: RRutherrfordd (Founder) | Flags: /O2 /Ot /Oy /G6 /Gd /GR /EHsc /Zp4
+// ============================================================================
+// bin: pc
+// va: 0x004830D0
+// what: Makes one object of this entity type: takes memory from the type's pool, builds the object there
+// what: with the given argument, and returns it (0 when the pool has none).
+// how: the verified source of its Xbox twin (0x00066910); on the PC the type has its own operator new and delete and real constructors, so the `new` gives the function an exception frame
+// tool: Claude Fable 5.2
+
+// om::EntityType<SoundBank>::vfunc_01 (PC 0x004830D0, 139 bytes)
+// The pool this type's objects come from: its allocator part sits at +0x04.
+struct Pool
+{
+    int m_Field00;
+    int m_Allocator;             // +0x04
+};
+
+extern "C" Pool* DAT_00811DA0;
+
+void* __cdecl sub_006EE870(int* allocator);
+
+// The type's own allocation: from its pool, and back to it.
+class Class_00483170
+{
+public:
+    static void* operator new(unsigned int size) { return sub_006EE870(DAT_00811DA0 ? &DAT_00811DA0->m_Allocator : 0); }
+    static void operator delete(void* object);
+};
+
+// om::Entity, the base every entity is built on (0x28 bytes).
+class Class_006ED3E0_and_006ED0C0 : public Class_00483170
+{
+public:
+    Class_006ED3E0_and_006ED0C0(int a1);
+    ~Class_006ED3E0_and_006ED0C0();
+    virtual void vfunc_00();
+    char m_pad04[0x24];
+};
+
+// The member at +0x28, set up by its own function.
+class Class_00668630
+{
+public:
+    Class_00668630(int a1);
+    char m_pad00[0x4];
+};
+
+class SoundBank : public Class_006ED3E0_and_006ED0C0
+{
+public:
+    __forceinline SoundBank(int a1) : Class_006ED3E0_and_006ED0C0(a1), m_Field28(0) {}
+    virtual void vfunc_00();
+    Class_00668630 m_Field28;   // +0x28
+};
+
+namespace om {
+
+template <class T> class EntityType
+{
+public:
+    virtual T* vfunc_01(int a1);
+};
+
+template <> SoundBank* EntityType<SoundBank>::vfunc_01(int a1)
+{
+    return new SoundBank(a1);
+}
+
+}
+
 // ============================================================================
 // [VERIFIED] SoundBank::vfunc_12 (0x00483160, 6 B)
 // By: RRutherrfordd (Founder) | Flags: /O2 /Ot /Oy /G6 /Gd /GR /EHsc /Zp4
@@ -108398,7 +108927,61 @@ void Class_00483240::sub_00483240()
     m_Field04 = m_Field00;
 }
 
-// [TODO] 0x00483270 om::EntityType<CollisionSound>::vfunc_01 (110 B)
+// ============================================================================
+// [VERIFIED] om::EntityType<CollisionSound>::vfunc_01 (0x00483270, 110 B)
+// By: RRutherrfordd (Founder) | Flags: /O2 /Ot /Oy /G6 /Gd /GR /EHsc /Zp4
+// ============================================================================
+// bin: pc
+// va: 0x00483270
+// what: Makes one object of this entity type: takes memory from the type's pool, builds the object there
+// what: with the given argument, and returns it (0 when the pool has none).
+// tool: Claude Fable 5.2
+
+// om::EntityType<CollisionSound>::vfunc_01 (PC 0x00483270, 110 bytes)
+// The pool this type's objects come from: its allocator part sits at +0x04.
+struct Pool
+{
+    int m_Field00;
+    int m_Allocator;             // +0x04
+};
+
+extern "C" Pool* DAT_00811D90;
+
+void* __cdecl sub_006EE870(int* allocator);
+
+// The type's own allocation: from its pool, and back to it.
+class Class_004832E0
+{
+public:
+    static void* operator new(unsigned int size) { return sub_006EE870(DAT_00811D90 ? &DAT_00811D90->m_Allocator : 0); }
+    static void operator delete(void* object);
+};
+
+// CollisionSound: its constructor is a function of its own (0x00483310).
+class Class_00483310 : public Class_004832E0
+{
+public:
+    Class_00483310(int a1);
+    int m_Field00;
+};
+
+class CollisionSound;
+
+namespace om {
+
+template <class T> class EntityType
+{
+public:
+    virtual Class_00483310* vfunc_01(int a1);
+};
+
+template <> Class_00483310* EntityType<CollisionSound>::vfunc_01(int a1)
+{
+    return new Class_00483310(a1);
+}
+
+}
+
 // ============================================================================
 // [VERIFIED] sub_004832E0 (0x004832E0, 44 B)
 // By: RRutherrfordd (Founder) | Flags: /O2 /Ot /Oy /G6 /Gd /GR /EHsc /Zp4
@@ -247178,7 +247761,64 @@ template <> void ConcreteClassRep<AICommandSequencer>::vfunc_02()
 }
 
 // [TODO] 0x00546EB0 sub_00546EB0 (36 B)
-// [TODO] 0x00546EE0 AICommandWaits::Wait_AimingAtMe::vfunc_00 (183 B)
+// ============================================================================
+// [VERIFIED] AICommandWaits::Wait_AimingAtMe::vfunc_00 (0x00546EE0, 183 B)
+// By: RRutherrfordd (Founder) | Flags: /O2 /Ot /Oy /G6 /Gd /GR /EHsc /Zp4
+// ============================================================================
+// bin: pc
+// va: 0x00546EE0
+// what: Sets the wait up: on heap 10 it makes the stimulus filter (0x5C bytes) and a listener of kind
+// what: 8 for it, keeps both, and starts the listener with the second argument.
+// how: the verified source of its Xbox twin (0x00138190); on the PC the heap switch and the two `new`s give the function an exception frame
+// tool: Claude Fable 5.2
+
+// AICommandWaits::Wait_AimingAtMe::vfunc_00 (PC 0x00546EE0, 183 bytes)
+class Class_0043C730
+{
+public:
+    Class_0043C730(int a1) { sub_0043C710(a1); }
+    void sub_0043C710(int);
+    ~Class_0043C730();
+    int m_Field00;
+};
+
+class Class_00529250
+{
+public:
+    Class_00529250();
+    char m_pad00[0x5C];
+};
+
+class Class_00529130
+{
+public:
+    Class_00529130(int kind, Class_00529250* filter);
+    virtual void vfunc_00();
+    virtual void vfunc_01(int a1);
+    char m_pad04[0xC];
+};
+
+namespace AICommandWaits {
+
+class Wait_AimingAtMe
+{
+public:
+    void vfunc_00(int a1, int a2);
+    char m_pad00[0xC];
+    Class_00529250* m_Field0C;   // +0x0C
+    Class_00529130* m_Field10; // +0x10
+};
+
+void Wait_AimingAtMe::vfunc_00(int a1, int a2)
+{
+    Class_0043C730 heap(10);
+    m_Field0C = new Class_00529250();
+    m_Field10 = new Class_00529130(8, m_Field0C);
+    m_Field10->vfunc_01(a2);
+}
+
+}
+
 // ============================================================================
 // [VERIFIED] AICommandWaits::Wait_AimingAtMe::vfunc_01 (0x00546FA0, 61 B)
 // By: dnb4ever | Flags: /O2 /Ot /Oy /G6 /Gd /GR /EHsc /Zp4
@@ -247369,7 +248009,64 @@ Class_00547040* Class_00547040::sub_00547040(int a1, int a2)
     return this;
 }
 
-// [TODO] 0x00547070 AICommandWaits::Wait_AttackedBy::vfunc_00 (183 B)
+// ============================================================================
+// [VERIFIED] AICommandWaits::Wait_AttackedBy::vfunc_00 (0x00547070, 183 B)
+// By: RRutherrfordd (Founder) | Flags: /O2 /Ot /Oy /G6 /Gd /GR /EHsc /Zp4
+// ============================================================================
+// bin: pc
+// va: 0x00547070
+// what: Sets the wait up: on heap 10 it makes the stimulus filter (0x5C bytes) and a listener of kind
+// what: 0x2A for it, keeps both, and starts the listener with the second argument.
+// how: the verified source of its Xbox twin (0x00138320); on the PC the heap switch and the two `new`s give the function an exception frame
+// tool: Claude Fable 5.2
+
+// AICommandWaits::Wait_AttackedBy::vfunc_00 (PC 0x00547070, 183 bytes)
+class Class_0043C730
+{
+public:
+    Class_0043C730(int a1) { sub_0043C710(a1); }
+    void sub_0043C710(int);
+    ~Class_0043C730();
+    int m_Field00;
+};
+
+class Class_00529250
+{
+public:
+    Class_00529250();
+    char m_pad00[0x5C];
+};
+
+class Class_00529130
+{
+public:
+    Class_00529130(int kind, Class_00529250* filter);
+    virtual void vfunc_00();
+    virtual void vfunc_01(int a1);
+    char m_pad04[0xC];
+};
+
+namespace AICommandWaits {
+
+class Wait_AttackedBy
+{
+public:
+    void vfunc_00(int a1, int a2);
+    char m_pad00[0xC];
+    Class_00529250* m_Field0C;   // +0x0C
+    Class_00529130* m_Field10; // +0x10
+};
+
+void Wait_AttackedBy::vfunc_00(int a1, int a2)
+{
+    Class_0043C730 heap(10);
+    m_Field0C = new Class_00529250();
+    m_Field10 = new Class_00529130(0x2A, m_Field0C);
+    m_Field10->vfunc_01(a2);
+}
+
+}
+
 // ============================================================================
 // [VERIFIED] AICommandWaits::Wait_AttackedBy::vfunc_01 (0x00547130, 63 B)
 // By: dnb4ever | Flags: /O2 /Ot /Oy /G6 /Gd /GR /EHsc /Zp4
@@ -247656,7 +248353,64 @@ void Class_00547270::sub_00547270()
     m_Field0C = 0;
 }
 
-// [TODO] 0x005472F0 AICommandWaits::Wait_HearGunShot::vfunc_00 (183 B)
+// ============================================================================
+// [VERIFIED] AICommandWaits::Wait_HearGunShot::vfunc_00 (0x005472F0, 183 B)
+// By: RRutherrfordd (Founder) | Flags: /O2 /Ot /Oy /G6 /Gd /GR /EHsc /Zp4
+// ============================================================================
+// bin: pc
+// va: 0x005472F0
+// what: Sets the wait up: on heap 10 it makes the stimulus filter (0x10 bytes) and a listener of kind
+// what: 2 for it, keeps both, and starts the listener with the second argument.
+// how: the verified source of its Xbox twin (0x00138540); on the PC the heap switch and the two `new`s give the function an exception frame
+// tool: Claude Fable 5.2
+
+// AICommandWaits::Wait_HearGunShot::vfunc_00 (PC 0x005472F0, 183 bytes)
+class Class_0043C730
+{
+public:
+    Class_0043C730(int a1) { sub_0043C710(a1); }
+    void sub_0043C710(int);
+    ~Class_0043C730();
+    int m_Field00;
+};
+
+class Class_00529360
+{
+public:
+    Class_00529360();
+    char m_pad00[0x10];
+};
+
+class Class_00529130
+{
+public:
+    Class_00529130(int kind, Class_00529360* filter);
+    virtual void vfunc_00();
+    virtual void vfunc_01(int a1);
+    char m_pad04[0xC];
+};
+
+namespace AICommandWaits {
+
+class Wait_HearGunShot
+{
+public:
+    void vfunc_00(int a1, int a2);
+    char m_pad00[0xC];
+    Class_00529360* m_Field0C;   // +0x0C
+    Class_00529130* m_Field10; // +0x10
+};
+
+void Wait_HearGunShot::vfunc_00(int a1, int a2)
+{
+    Class_0043C730 heap(10);
+    m_Field0C = new Class_00529360();
+    m_Field10 = new Class_00529130(2, m_Field0C);
+    m_Field10->vfunc_01(a2);
+}
+
+}
+
 // ============================================================================
 // [VERIFIED] AICommandWaits::Wait_HearGunShot::vfunc_01 (0x005473B0, 23 B)
 // By: RRutherrfordd (Founder) | Flags: /O2 /Ot /Oy /G7 /Gd /GR /EHsc /Zp4
@@ -248056,7 +248810,64 @@ void Class_00547570::sub_00547570()
     m_Field0C = 0;
 }
 
-// [TODO] 0x005475F0 AICommandWaits::Wait_SeeCharacterWeapon::vfunc_00 (183 B)
+// ============================================================================
+// [VERIFIED] AICommandWaits::Wait_SeeCharacterWeapon::vfunc_00 (0x005475F0, 183 B)
+// By: RRutherrfordd (Founder) | Flags: /O2 /Ot /Oy /G6 /Gd /GR /EHsc /Zp4
+// ============================================================================
+// bin: pc
+// va: 0x005475F0
+// what: Sets the wait up: on heap 10 it makes the stimulus filter (0x5C bytes) and a listener of kind
+// what: 6 for it, keeps both, and starts the listener with the second argument.
+// how: the verified source of its Xbox twin (0x001387C0); on the PC the heap switch and the two `new`s give the function an exception frame
+// tool: Claude Fable 5.2
+
+// AICommandWaits::Wait_SeeCharacterWeapon::vfunc_00 (PC 0x005475F0, 183 bytes)
+class Class_0043C730
+{
+public:
+    Class_0043C730(int a1) { sub_0043C710(a1); }
+    void sub_0043C710(int);
+    ~Class_0043C730();
+    int m_Field00;
+};
+
+class Class_00529250
+{
+public:
+    Class_00529250();
+    char m_pad00[0x5C];
+};
+
+class Class_00529130
+{
+public:
+    Class_00529130(int kind, Class_00529250* filter);
+    virtual void vfunc_00();
+    virtual void vfunc_01(int a1);
+    char m_pad04[0xC];
+};
+
+namespace AICommandWaits {
+
+class Wait_SeeCharacterWeapon
+{
+public:
+    void vfunc_00(int a1, int a2);
+    char m_pad00[0xC];
+    Class_00529250* m_Field0C;   // +0x0C
+    Class_00529130* m_Field10; // +0x10
+};
+
+void Wait_SeeCharacterWeapon::vfunc_00(int a1, int a2)
+{
+    Class_0043C730 heap(10);
+    m_Field0C = new Class_00529250();
+    m_Field10 = new Class_00529130(6, m_Field0C);
+    m_Field10->vfunc_01(a2);
+}
+
+}
+
 // ============================================================================
 // [VERIFIED] AICommandWaits::Wait_SeeCharacterWeapon::vfunc_01 (0x005476B0, 73 B)
 // By: RRutherrfordd (Founder) | Flags: /O2 /Ot /Oy /G6 /Gd /GR /EHsc /Zp4
