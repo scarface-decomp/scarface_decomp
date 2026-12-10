@@ -1,13 +1,69 @@
 // ============================================================================
-// SCARFACE: THE WORLD IS YOURS — Retail PC Scarface.exe v1.00.2, engine/Wait_AimingAtMe.cpp (2 verified)
+// SCARFACE: THE WORLD IS YOURS — Retail PC Scarface.exe v1.00.2, engine/Wait_AimingAtMe.cpp (3 verified)
 // GENERATED from reports/verified_registry.json by portal/tools/registry_outputs.py. Do not edit.
-// PROGRESS: 2 of 3 functions matched (66.67%). NOT COMPLETE YET.
-// The 1 still to do are listed in their place in Original_Binary_Order_PC_1002.cpp as "// [TODO] address name (size)"
-// lines, so you can see what is missing and where; matched ones are the C++ itself.
+// PROGRESS: COMPLETE. All 3 functions are matched.
 // Every [VERIFIED] block compiled byte-for-byte with Microsoft (R) 32-bit C/C++ Optimizing Compiler Version 13.10.3052 for 80x86.
 // Blocks marked 'excerpt' are cut from the named source file and are built from that file;
 // every other block compiles on its own. The file as a whole is not one translation unit.
 // ============================================================================
+
+// ============================================================================
+// [VERIFIED] AICommandWaits::Wait_AimingAtMe::vfunc_00 (0x00546EE0, 183 B)
+// By: RRutherrfordd (Founder) | Flags: /O2 /Ot /Oy /G6 /Gd /GR /EHsc /Zp4
+// ============================================================================
+// bin: pc
+// va: 0x00546EE0
+// what: Sets the wait up: on heap 10 it makes the stimulus filter (0x5C bytes) and a listener of kind
+// what: 8 for it, keeps both, and starts the listener with the second argument.
+// how: the verified source of its Xbox twin (0x00138190); on the PC the heap switch and the two `new`s give the function an exception frame
+// tool: Claude Fable 5.2
+
+// AICommandWaits::Wait_AimingAtMe::vfunc_00 (PC 0x00546EE0, 183 bytes)
+class Class_0043C730
+{
+public:
+    Class_0043C730(int a1) { sub_0043C710(a1); }
+    void sub_0043C710(int);
+    ~Class_0043C730();
+    int m_Field00;
+};
+
+class Class_00529250
+{
+public:
+    Class_00529250();
+    char m_pad00[0x5C];
+};
+
+class Class_00529130
+{
+public:
+    Class_00529130(int kind, Class_00529250* filter);
+    virtual void vfunc_00();
+    virtual void vfunc_01(int a1);
+    char m_pad04[0xC];
+};
+
+namespace AICommandWaits {
+
+class Wait_AimingAtMe
+{
+public:
+    void vfunc_00(int a1, int a2);
+    char m_pad00[0xC];
+    Class_00529250* m_Field0C;   // +0x0C
+    Class_00529130* m_Field10; // +0x10
+};
+
+void Wait_AimingAtMe::vfunc_00(int a1, int a2)
+{
+    Class_0043C730 heap(10);
+    m_Field0C = new Class_00529250();
+    m_Field10 = new Class_00529130(8, m_Field0C);
+    m_Field10->vfunc_01(a2);
+}
+
+}
 
 // ============================================================================
 // [VERIFIED] AICommandWaits::Wait_AimingAtMe::vfunc_01 (0x00546FA0, 61 B)
