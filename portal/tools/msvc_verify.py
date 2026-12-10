@@ -963,7 +963,8 @@ def static_local_of(fn_name: str, sym, coff: "CoffObject") -> bool:
         return False
     if coff.sections[sym.section - 1].chars & IMAGE_SCN_CNT_CODE:
         return False
-    return bool(re.match(r"\?[A-Za-z_$][\w$]*@\?[0-9A-P]+\?" + re.escape(fn_name) + "@", sym.name))
+    # the scope's number: one digit, or letters A-P closed by @ (`?x@?1??f..`, `?x@?M@??f..`)
+    return bool(re.match(r"\?[A-Za-z_$][\w$]*@\?(?:[0-9]|[A-P]+@)\?" + re.escape(fn_name) + "@", sym.name))
 
 
 def tie_static(statics: Dict[str, int], sym, image, va: int) -> Tuple[str, str]:
