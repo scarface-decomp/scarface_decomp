@@ -1,5 +1,45 @@
 [
   {
+    "time": "2026-12-09 19:33:23",
+    "user": "RRutherrfordd (Founder)",
+    "action": "VERIFIED",
+    "symbol": "37 function(s) submitted by RRutherrfordd (Founder)",
+    "va": "",
+    "bytes": "checked again on import"
+  },
+  {
+    "time": "2026-12-09 19:32:40",
+    "user": "RRutherrfordd (Founder)",
+    "action": "VERIFIED",
+    "symbol": "2 look-alike(s) of sub_0059A030",
+    "va": "PC 0x0059A030",
+    "bytes": "same code, own addresses"
+  },
+  {
+    "time": "2026-12-09 19:32:38",
+    "user": "RRutherrfordd (Founder)",
+    "action": "VERIFIED",
+    "symbol": "2 look-alike(s) of sub_00599F10",
+    "va": "PC 0x00599F10",
+    "bytes": "same code, own addresses"
+  },
+  {
+    "time": "2026-12-09 19:32:35",
+    "user": "RRutherrfordd (Founder)",
+    "action": "VERIFIED",
+    "symbol": "3 look-alike(s) of sub_00599E30",
+    "va": "PC 0x00599E30",
+    "bytes": "same code, own addresses"
+  },
+  {
+    "time": "2026-12-09 19:32:31",
+    "user": "RRutherrfordd (Founder)",
+    "action": "VERIFIED",
+    "symbol": "2 look-alike(s) of sub_0041F1B0",
+    "va": "PC 0x0041F1B0",
+    "bytes": "same code, own addresses"
+  },
+  {
     "time": "2026-12-09 18:44:53",
     "user": "RRutherrfordd (Founder)",
     "action": "VERIFIED",
@@ -1949,43 +1989,5 @@
     "symbol": "sub_005E26C0",
     "va": "PC 0x005E26C0",
     "bytes": "47/47 B"
-  },
-  {
-    "time": "2026-12-07 00:59:06",
-    "user": "RRutherrfordd (Founder)",
-    "action": "REVISED",
-    "symbol": "sub_005D2A90",
-    "va": "PC 0x005D2A90"
-  },
-  {
-    "time": "2026-12-07 00:58:07",
-    "user": "RRutherrfordd (Founder)",
-    "action": "VERIFIED",
-    "symbol": "2 look-alike(s) of sub_005D2A90",
-    "va": "PC 0x005D2A90",
-    "bytes": "same code, own addresses"
-  },
-  {
-    "time": "2026-12-07 00:57:42",
-    "user": "RRutherrfordd (Founder)",
-    "action": "VERIFIED",
-    "symbol": "sub_005D2A90",
-    "va": "PC 0x005D2A90",
-    "bytes": "41/41 B"
-  },
-  {
-    "time": "2026-12-07 00:55:52",
-    "user": "RRutherrfordd (Founder)",
-    "action": "REVISED",
-    "symbol": "sub_00598CB0",
-    "va": "PC 0x00598CB0"
-  },
-  {
-    "time": "2026-12-07 00:54:26",
-    "user": "RRutherrfordd (Founder)",
-    "action": "VERIFIED",
-    "symbol": "sub_00598CB0",
-    "va": "PC 0x00598CB0",
-    "bytes": "79/79 B"
   }
 ]

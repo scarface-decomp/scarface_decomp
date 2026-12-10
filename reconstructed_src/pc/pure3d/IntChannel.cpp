@@ -1,9 +1,7 @@
 // ============================================================================
-// SCARFACE: THE WORLD IS YOURS — Retail PC Scarface.exe v1.00.2, pure3d/IntChannel.cpp (2 verified)
+// SCARFACE: THE WORLD IS YOURS — Retail PC Scarface.exe v1.00.2, pure3d/IntChannel.cpp (3 verified)
 // GENERATED from reports/verified_registry.json by portal/tools/registry_outputs.py. Do not edit.
-// PROGRESS: 2 of 3 functions matched (66.67%). NOT COMPLETE YET.
-// The 1 still to do are listed in their place in Original_Binary_Order_PC_1002.cpp as "// [TODO] address name (size)"
-// lines, so you can see what is missing and where; matched ones are the C++ itself.
+// PROGRESS: COMPLETE. All 3 functions are matched.
 // Every [VERIFIED] block compiled byte-for-byte with Microsoft (R) 32-bit C/C++ Optimizing Compiler Version 13.10.3052 for 80x86.
 // Blocks marked 'excerpt' are cut from the named source file and are built from that file;
 // every other block compiles on its own. The file as a whole is not one translation unit.
@@ -34,6 +32,67 @@ public:
 void* IntChannel::vfunc_02()
 {
     return DAT_00544E49;
+}
+
+}
+
+// ============================================================================
+// [VERIFIED] pure3d::IntChannel::vfunc_01 (0x006705F0, 70 B)
+// By: RRutherrfordd (Founder) | Flags: /O2 /Ot /Oy /G7 /Gd /GR /EHsc /Zp4
+// ============================================================================
+// bin: pc
+// va: 0x006705F0
+// tool: the portal's starter code (no AI), picked by Claude Fable 5.2
+
+// pure3d::IntChannel::vfunc_01 (PC 0x006705F0, 70 bytes)
+// Starter code written from the disassembly. Names and types are guesses; rename and
+// retype them as you work it out. Calls and globals already use their real addresses.
+
+struct Object
+{
+    virtual void vfunc_00();
+    virtual void vfunc_01();
+};
+
+extern "C" void __cdecl sub_0043CE70(int);
+
+namespace pure3d {
+
+class IntChannel
+{
+public:
+    virtual void vfunc_00();
+    virtual void vfunc_01();
+    char m_pad04[0x8];
+    int m_Field0C; // +0x0C
+    char m_pad10[0x4];
+    int m_Field14; // +0x14
+    int m_Field18; // +0x18
+};
+
+template <class T> inline void Release_01(T*& p)
+{
+    if (p) {
+        p->vfunc_01();
+        p = 0;
+    }
+}
+
+void IntChannel::vfunc_01()
+{
+    int t3;
+
+    if (!m_Field0C) {
+        sub_0043CE70(m_Field18);
+    }
+    m_Field18 = 0;
+    if (!m_Field0C) {
+        sub_0043CE70(m_Field14);
+        m_Field14 = 0;
+        return;
+    }
+    Release_01(*(Object**)&(m_Field0C));
+    m_Field14 = 0;
 }
 
 }
