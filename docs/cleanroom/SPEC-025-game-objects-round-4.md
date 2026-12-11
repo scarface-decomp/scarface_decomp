@@ -1323,13 +1323,13 @@ compiler keeps only the addition.
 Notes from the writing session (Claude (AI assistant), for RRutherrfordd, 2026-12-10). It took only this page,
 SPEC-021/024, the repository and the game's code, and never opened the material.
 
-**Matched (MATCH, every address checked), 43 of 52:** A.1 0x00550610, A.2 0x005508D0, A.3 0x0054BEE0, A.4
-0x00550DE0, A.5 0x005503E0, A.6 0x0054D950, A.7 0x0054DA30, A.8 0x0054E4C0, A.11 0x00551370, A.12 0x0054C370;
+**Matched (MATCH, every address checked), 45 of 52:** A.1 0x00550610, A.2 0x005508D0, A.3 0x0054BEE0, A.4
+0x00550DE0, A.5 0x005503E0, A.6 0x0054D950, A.7 0x0054DA30, A.8 0x0054E4C0, A.11 0x00551370, A.12 0x0054C370, A.13 0x0054DAC0;
 B.1 0x004FE3E0, B.2 0x004FEE50, B.3 0x004FB480; C.1 0x0050A090, C.2 0x0050A2B0, C.4 0x0051C480, C.5 0x0051C550,
 C.6 0x0051C770; D.1 0x0055BB80, D.2 0x005482E0, D.3 0x00548400, D.4 0x005488C0, D.6 0x0054ADF0; E.1-E.6
 (0x005666D0, 0x00566A40, 0x00566C90, 0x00566D40, 0x00566E30, 0x00566FF0); F.1-F.4 (0x0055A210, 0x00559560,
-0x00559600, 0x0055A3D0); G.1-G.7 and G.9 (0x005CE6D0, 0x005CE7D0, 0x005CE8B0, 0x005CE040, 0x005CD7B0,
-0x005CE900, 0x005BA050, 0x005CD9F0); H.1 0x005A8800, H.2 0x005B6050.
+0x00559600, 0x0055A3D0); G.1-G.9 (0x005CE6D0, 0x005CE7D0, 0x005CE8B0, 0x005CE040, 0x005CD7B0,
+0x005CE900, 0x005BA050, 0x005BA5E0, 0x005CD9F0); H.1 0x005A8800, H.2 0x005B6050.
 
 **What the bytes needed beyond the page:**
 
@@ -1359,12 +1359,13 @@ C.6 0x0051C770; D.1 0x0055BB80, D.2 0x005482E0, D.3 0x00548400, D.4 0x005488C0, 
    at 0x00442080 (to 0x00442C20), which the unwind code calls. The library's randomizer is a **pointer** at
    0x00831660. The road definition is cleared in the order direction, right-side point, normal, lane width,
    lane count.
+10. G.8: the menu client's selected-index getter keeps one addend in a local (`int index = m_Field28; return
+    index + m_Field38;`); the one-expression sum adds from memory and needs one register fewer.
 
 **Not matched yet:** A.9 0x0054CD70 (212/218: the `and 0x7FFFFFFF` is scheduled after the `fcomp` in the
 game); A.10 0x0054EAD0 (406/417: the game's frame is 12 bytes smaller, the closest point sharing its slot with
-the cross-product vector); A.13 0x0054DAC0 (not attempted); C.3 0x0050A110 (298/406: the weapon range is read
+the cross-product vector); C.3 0x0050A110 (298/406: the weapon range is read
 through an address computed first); D.5 0x0054A140 (83/105: the heading copy's store order); D.7 0x0054A1B0
-(389/393: the order of the three products of the squared magnitude); D.8 0x005484F0 (336/358: the game's
+(389/393: the order of the three products of the squared magnitude); D.8 0x005484F0 (336/358 with the largest stun folded into the divisor: the game's
 frame is 8 bytes smaller and its squared magnitude adds z, x, y); D.9 0x00633E80 (202/215: the game keeps one
-more difference on the FPU stack in the cross product); G.8 0x005BA5E0 (7/137: the game keeps the selected
-index in `edi`).
+more difference on the FPU stack in the cross product).

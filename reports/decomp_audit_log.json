@@ -1,5 +1,13 @@
 [
   {
+    "time": "2026-12-10 22:51:13",
+    "user": "RRutherrfordd (Founder)",
+    "action": "VERIFIED",
+    "symbol": "2 function(s) submitted by RRutherrfordd (Founder)",
+    "va": "",
+    "bytes": "checked again on import"
+  },
+  {
     "time": "2026-12-10 22:40:58",
     "user": "RRutherrfordd (Founder)",
     "action": "VERIFIED",
@@ -1988,13 +1996,5 @@
     "symbol": "1 look-alike(s) of WheeledLocomotion::vfunc_06",
     "va": "PC 0x004C3730",
     "bytes": "same code, own addresses"
-  },
-  {
-    "time": "2026-12-07 01:50:07",
-    "user": "RRutherrfordd (Founder)",
-    "action": "VERIFIED",
-    "symbol": "WheeledLocomotion::vfunc_06",
-    "va": "PC 0x004C3730",
-    "bytes": "51/51 B"
   }
 ]
