@@ -1,8 +1,8 @@
 // ============================================================================
-// SCARFACE: THE WORLD IS YOURS — Retail PC Scarface.exe v1.00.2, fe/IntimidationHUD.cpp (8 verified)
+// SCARFACE: THE WORLD IS YOURS — Retail PC Scarface.exe v1.00.2, fe/IntimidationHUD.cpp (9 verified)
 // GENERATED from reports/verified_registry.json by portal/tools/registry_outputs.py. Do not edit.
-// PROGRESS: 8 of 11 functions matched (72.73%). NOT COMPLETE YET.
-// The 3 still to do are listed in their place in Original_Binary_Order_PC_1002.cpp as "// [TODO] address name (size)"
+// PROGRESS: 9 of 11 functions matched (81.82%). NOT COMPLETE YET.
+// The 2 still to do are listed in their place in Original_Binary_Order_PC_1002.cpp as "// [TODO] address name (size)"
 // lines, so you can see what is missing and where; matched ones are the C++ itself.
 // Every [VERIFIED] block compiled byte-for-byte with Microsoft (R) 32-bit C/C++ Optimizing Compiler Version 13.10.3052 for 80x86.
 // Blocks marked 'excerpt' are cut from the named source file and are built from that file;
@@ -229,6 +229,140 @@ IntimidationHUD* IntimidationHUD::vfunc_01(int a1)
         sub_0043CE70((int)this);
     }
     return this;
+}
+
+// ============================================================================
+// [VERIFIED] IntimidationHUD::vfunc_42 (0x005A8800, 227 B)
+// By: RRutherrfordd (Founder) | Flags: /O2 /Ot /Oy /G7 /Gd /GR /EHsc /Zp4
+// ============================================================================
+// bin: pc
+// va: 0x005A8800
+// verify: --match '?sub_005A41E0@IntimidationHUD@@'
+// what: IntimidationHUD: whether it is safe to show: the base agrees, neither the intimidated character nor the
+// what: player is dead, in a vehicle or swimming (nor the player knocked down), and there is a target unless it is a bomb.
+// tool: Claude Opus 5.5
+// Written from SPEC-025 (docs/cleanroom) and the game's own code.
+
+extern "C" void* __cdecl sub_00443A00(unsigned int handle);     // LookUpHandle
+
+class CharacterObject
+{
+public:
+    bool sub_00572C30();        // is dead
+    bool sub_00572880();        // is in a vehicle
+    bool sub_00572E30();        // is swimming
+    bool IsKnockedDown() const { return m_KnockedDown; }
+    char m_Pad000[0x165];
+    bool m_KnockedDown;         // +0x165
+};
+
+// A script-object pointer: a handle looked up at every use.
+template <class T> class Class_ScriptPointer
+{
+public:
+    operator T*() const { return (T*)sub_00443A00(m_Handle); }
+    T* operator->() const { return (T*)sub_00443A00(m_Handle); }
+    unsigned int m_Handle;
+};
+
+struct Class_IntimidationType
+{
+    int m_Type;
+};
+
+class HUDElement2
+{
+public:
+    virtual void vfunc_00();
+    virtual void vfunc_01();
+    virtual void vfunc_02();
+    virtual void vfunc_03();
+    virtual void vfunc_04();
+    virtual void vfunc_05();
+    virtual void vfunc_06();
+    virtual void vfunc_07();
+    virtual void vfunc_08();
+    virtual void vfunc_09();
+    virtual void vfunc_10();
+    virtual void vfunc_11();
+    virtual void vfunc_12();
+    virtual void vfunc_13();
+    virtual void vfunc_14();
+    virtual void vfunc_15();
+    virtual void vfunc_16();
+    virtual void vfunc_17();
+    virtual void vfunc_18();
+    virtual void vfunc_19();
+    virtual void vfunc_20();
+    virtual void vfunc_21();
+    virtual void vfunc_22();
+    virtual void vfunc_23();
+    virtual void vfunc_24();
+    virtual void vfunc_25();
+    virtual void vfunc_26();
+    virtual void vfunc_27();
+    virtual void vfunc_28();
+    virtual void vfunc_29();
+    virtual void vfunc_30();
+    virtual void vfunc_31();
+    virtual void vfunc_32();
+    virtual void vfunc_33();
+    virtual void vfunc_34();
+    virtual void vfunc_35();
+    virtual void vfunc_36();
+    virtual void vfunc_37();
+    virtual void vfunc_38();
+    virtual void vfunc_39();
+    virtual void vfunc_40();
+    virtual void vfunc_41();
+    virtual bool sub_005A41E0();
+};
+
+class IntimidationHUD : public HUDElement2
+{
+public:
+    virtual bool sub_005A41E0();
+    int sub_005B6050(bool adjusted = false);
+    char m_Pad004[0xD8];
+    short m_MeterTarget;            // +0xDC
+    char m_PadDE[2];
+    const short m_PoorStartX;       // +0xE0
+    const short m_PoorWidth;        // +0xE2
+    const short m_AverageWidth;     // +0xE4
+    const short m_GoodWidth;        // +0xE6
+    char m_PadE8[4];
+    int m_Results[4];               // +0xEC
+    char m_PadFC[0x318];
+    Class_IntimidationType* m_Type; // +0x414
+    char m_Pad418[0xC];
+    CharacterObject* m_Player;      // +0x424
+    char m_Pad428[0x90];
+    Class_ScriptPointer<CharacterObject> m_Character;   // +0x4B8
+};
+
+bool IntimidationHUD::sub_005A41E0()
+{
+    if (HUDElement2::sub_005A41E0()) {
+        if (m_Character != 0) {
+            if (m_Character->sub_00572C30()) return false;
+            if (m_Character->sub_00572880()) return false;
+            if (m_Character->sub_00572E30()) return false;
+        }
+        if (0 != m_Player) {
+            if (m_Player->sub_00572C30()) return false;
+            if (m_Player->sub_00572880()) return false;
+            if (m_Player->IsKnockedDown()) return false;
+            if (m_Player->sub_00572E30()) return false;
+        }
+        if (0 == m_Type) {
+            return false;
+        }
+        if (m_Type->m_Type != 7 && m_Type->m_Type != 6 && m_Character == 0) {
+            return false;
+        }
+        return true;
+    }
+    return false;
 }
 
 // ============================================================================

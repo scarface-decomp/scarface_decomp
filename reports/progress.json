@@ -1,30 +1,30 @@
 {
   "schema": "scarface_progress_v1",
-  "updated_at": "2026-12-10 22:17:52",
+  "updated_at": "2026-12-10 22:40:27",
   "compiler": "Microsoft (R) 32-bit C/C++ Optimizing Compiler Version 13.10.3052 for 80x86",
   "verified": {
-    "pc": 17464,
+    "pc": 17507,
     "xb": 13805,
     "proto": 12776,
     "ps2": 3793,
-    "total": 31269,
-    "bytes": 1701154,
+    "total": 31312,
+    "bytes": 1710447,
     "ps2_bytes": 36032,
     "stubs": 2230
   },
   "readable": {
-    "pc": 214,
+    "pc": 216,
     "xb": 153,
     "proto": 30,
     "ps2": 866,
-    "total": 367
+    "total": 369
   },
   "source": {
     "member_functions": {
-      "pc": 5721,
+      "pc": 5733,
       "xb": 4996,
       "proto": 4801,
-      "total": 10717
+      "total": 10729
     },
     "shared_class": {
       "pc": 159,
@@ -33,10 +33,10 @@
       "total": 3032
     },
     "named": {
-      "pc": 5810,
+      "pc": 5823,
       "xb": 2928,
       "proto": 2395,
-      "total": 8738
+      "total": 8751
     }
   },
   "described": {
@@ -57,29 +57,29 @@
     "1-9 B": 3645,
     "10-19 B": 4273,
     "20-39 B": 10508,
-    "40-79 B": 7468,
-    "80+ B": 5375
+    "40-79 B": 7473,
+    "80+ B": 5413
   },
   "contributors": {
-    "RRutherrfordd (Founder)": 39112,
+    "RRutherrfordd (Founder)": 39155,
     "NoahBPeterson": 6198,
     "dnb4ever": 2406,
     "lemiur": 122
   },
   "unattributed": 0,
   "queue": {
-    "pc": 6333,
+    "pc": 6290,
     "xb": 0,
     "proto": 0,
     "ps2": 0,
-    "total": 6333,
+    "total": 6290,
     "tiers": {
       "TIER_1_QUICK": 20,
       "TIER_2_SMALL": 125,
-      "TIER_3_MEDIUM": 606,
-      "TIER_4_LARGE": 5582
+      "TIER_3_MEDIUM": 601,
+      "TIER_4_LARGE": 5544
     },
-    "bytes": 2081577,
+    "bytes": 2072284,
     "stubs": 0
   },
   "good_first": [
@@ -121,12 +121,12 @@
     }
   ],
   "pc_game": {
-    "verified": 17464,
+    "verified": 17507,
     "functions": 23797,
-    "verified_bytes": 1006036,
+    "verified_bytes": 1015329,
     "bytes": 3087613,
     "described": 4894,
-    "readable": 214
+    "readable": 216
   },
   "archived": {
     "proto": 12776,
