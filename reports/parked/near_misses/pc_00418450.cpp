@@ -1,13 +1,13 @@
 // bin: pc
 // va: 0x00418450
 // PARKED at 1383/1384 bytes (/G7), Claude Opus 5.5, writer run 12 (2026-12-11). DismemberAction::vfunc_07:
-// picks the bone names for the body part being cut off, puts the effect at the bone, plays the matching sounds.
+// picks the bone names for the body part being cut off, puts an effect at the bone, passes a code for the body part on.
 // Every address is checked; the one byte left is the operand order of one `lea` at +0x14B: the game writes
 // `lea ecx, [edx + ecx + 0x30]` (bone array as the base), ours `lea ecx, [ecx + edx + 0x30]`. The same
 // expression at +0x444 comes out the game's way. Tried: m_Bones[bone], (m_Bones + bone), bone[m_Bones], a
 // pointer or reference to the bone or its position, unsigned bone, an Add() helper, component-wise adds,
 // a Row(3) accessor, raw byte offsets (bone << 6, bone * 64), &m_Rows[12].
-// what: Picks the bone names for the body part being cut off, puts the blood effect at that bone, and plays the matching sounds.
+// what: Picks the bone names for the body part being cut off, puts an effect at that bone, and passes a code for the body part to 0x004305A0.
 // tool: Claude Opus 5.5
 
 struct Vector3
