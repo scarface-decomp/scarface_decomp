@@ -685,6 +685,12 @@
    "va": "0x006932A0",
    "value": "0x00584645",
    "why": "A three-letter tag, not an address: `cmp eax, 0x584645` compares a value read from the file with the character constant 'XFE'; the same switch compares four-letter tags such as 'DAHS' and 'XTRV' (the multi-controller loader)."
+  },
+  {
+   "file": "Scarface.exe",
+   "va": "0x0067EBD0",
+   "value": "0x0054494C",
+   "why": "A three-letter tag, not an address: `cmp eax, 0x54494c` and `push 0x54494c` compare a shader parameter read from the file with the character constant 'TIL' and pass it on; the same chain compares four-letter tags such as 'MULA', 'DMLB' and 'TSTA' (the shader loader)."
   }
  ]
 }
