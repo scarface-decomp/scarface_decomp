@@ -1,8 +1,8 @@
 // ============================================================================
-// SCARFACE: THE WORLD IS YOURS — Retail PC Scarface.exe v1.00.2, fe/HUDNPCHealthMeter.cpp (6 verified)
+// SCARFACE: THE WORLD IS YOURS — Retail PC Scarface.exe v1.00.2, fe/HUDNPCHealthMeter.cpp (7 verified)
 // GENERATED from reports/verified_registry.json by portal/tools/registry_outputs.py. Do not edit.
-// PROGRESS: 6 of 9 functions matched (66.67%). NOT COMPLETE YET.
-// The 3 still to do are listed in their place in Original_Binary_Order_PC_1002.cpp as "// [TODO] address name (size)"
+// PROGRESS: 7 of 9 functions matched (77.78%). NOT COMPLETE YET.
+// The 2 still to do are listed in their place in Original_Binary_Order_PC_1002.cpp as "// [TODO] address name (size)"
 // lines, so you can see what is missing and where; matched ones are the C++ itself.
 // Every [VERIFIED] block compiled byte-for-byte with Microsoft (R) 32-bit C/C++ Optimizing Compiler Version 13.10.3052 for 80x86.
 // Blocks marked 'excerpt' are cut from the named source file and are built from that file;
@@ -372,5 +372,71 @@ HUDNPCHealthMeter* HUDNPCHealthMeter::vfunc_01(int a1)
         sub_0043CE70((int)this);
     }
     return this;
+}
+
+// ============================================================================
+// [VERIFIED] HUDNPCHealthMeter::vfunc_30 (0x005C8680, 163 B)
+// By: dnb4ever | Flags: /O2 /Ot /Oy /G7 /Gd /GR /EHsc /Zp4
+// What it does: Resets two sub-objects, fills them from the record's counts, copies two flag bits, then runs setup.
+// ============================================================================
+// bin: pc
+// va: 0x005C8680
+// what: Resets two sub-objects, fills them from the record's counts, copies two flag bits, then runs setup.
+// how: read
+// tool: x86-msvc71-q27-auto-r001 (fine-tuned local model)
+// Same machine code as sub_001A68E0 (0x001A68E0), which was matched first;
+// its addresses and names were swapped for this function's.
+// origin-what: 
+// origin-tool: the portal's starter code (no AI)
+
+// sub_005C8680 (0x005C8680, 163 bytes)
+// Starter code written from the disassembly. Names and types are guesses; rename and
+// retype them as you work it out. Calls and globals already use their real addresses.
+
+struct FieldC4
+{
+    void sub_004BF5B0(int);
+};
+
+extern "C" int __cdecl sub_00443A00(int);
+
+class Class_005C8680
+{
+public:
+    void sub_005C8680(int a1);
+    void sub_005A3A80(int);
+    void sub_005C7600(int, int, int, bool);
+    char m_pad00[0xC0];
+    unsigned char m_FieldC0; // +0xC0
+    unsigned char m_FieldC1; // +0xC1
+    char m_padC2[0x2];
+    FieldC4 m_FieldC4; // +0xC4
+    char m_padC5[0x3];
+    FieldC4 m_FieldC8; // +0xC8
+};
+
+void Class_005C8680::sub_005C8680(int a1)
+{
+    int r_ebp, r_ebx, t1, t5, t7;
+    unsigned char t2;
+
+    t1 = *(int*)(a1 + 4);
+    t2 = *(bool*)(*(int*)(a1 + 4) + 24) & 1;
+    sub_005C7600(0, *(int*)(t1 + 8), *(int*)(t1 + 12), t2);
+    r_ebx = (int)(&m_FieldC4);
+    m_FieldC4.sub_004BF5B0(0);
+    r_ebp = (int)(&m_FieldC8);
+    m_FieldC8.sub_004BF5B0(0);
+    t5 = *(int*)(t1 + 16);
+    if ((unsigned int)*(int*)(t1 + 16) > (unsigned int)0) {
+        m_FieldC4.sub_004BF5B0(sub_00443A00(t5));
+    }
+    t7 = *(int*)(t1 + 20);
+    if ((unsigned int)*(int*)(t1 + 20) > (unsigned int)0) {
+        m_FieldC8.sub_004BF5B0(sub_00443A00(t7));
+    }
+    m_FieldC0 = (unsigned char)(((unsigned char)(*(unsigned char*)(t1 + 24) >> 1)) & 1);
+    m_FieldC1 = (unsigned char)(((unsigned char)(*(unsigned char*)(t1 + 24) >> 2)) & 1);
+    sub_005A3A80(a1);
 }
 

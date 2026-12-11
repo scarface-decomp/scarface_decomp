@@ -1,8 +1,8 @@
 // ============================================================================
-// SCARFACE: THE WORLD IS YOURS — Retail PC Scarface.exe v1.00.2, fe/HUDMissionReadout.cpp (5 verified)
+// SCARFACE: THE WORLD IS YOURS — Retail PC Scarface.exe v1.00.2, fe/HUDMissionReadout.cpp (6 verified)
 // GENERATED from reports/verified_registry.json by portal/tools/registry_outputs.py. Do not edit.
-// PROGRESS: 5 of 9 functions matched (55.56%). NOT COMPLETE YET.
-// The 4 still to do are listed in their place in Original_Binary_Order_PC_1002.cpp as "// [TODO] address name (size)"
+// PROGRESS: 6 of 9 functions matched (66.67%). NOT COMPLETE YET.
+// The 3 still to do are listed in their place in Original_Binary_Order_PC_1002.cpp as "// [TODO] address name (size)"
 // lines, so you can see what is missing and where; matched ones are the C++ itself.
 // Every [VERIFIED] block compiled byte-for-byte with Microsoft (R) 32-bit C/C++ Optimizing Compiler Version 13.10.3052 for 80x86.
 // Blocks marked 'excerpt' are cut from the named source file and are built from that file;
@@ -312,5 +312,71 @@ int HUDMissionReadout::vfunc_00(int a1, int a2)
     }
 L_61:
     return r_eax;
+}
+
+// ============================================================================
+// [VERIFIED] HUDMissionReadout::vfunc_35 (0x005CFEA0, 179 B)
+// By: dnb4ever | Flags: /O2 /Ot /Oy /G7 /Gd /GR /EHsc /Zp4
+// What it does: Returns true if an early check passes; else sends one of two messages chosen by state, then returns false.
+// ============================================================================
+// bin: pc
+// va: 0x005CFEA0
+// what: Returns true if an early check passes; else sends one of two messages chosen by state, then returns false.
+// how: read
+// tool: x86-msvc71-q27-auto-r001 (fine-tuned local model)
+// verify: python portal/verify.py reports/to_submit/pc_005CFEA0.cpp --va 0x005CFEA0 --bin pc --match 'sub_005CFEA0' --flags '/O2 /Ot /Oy /G7 /Gd /GR /EHsc /Zp4'
+// unit: same source as xb 0x001A0850 (sub_001A0850): its verified C++ with the addresses renamed (portal/scripts/port_twins.py)
+// origin-tool: the portal's starter code (no AI) (the xb match), carried over by port_twins.py
+
+// sub_005CFEA0 (0x001A0850, 183 bytes)
+// Starter code written from the disassembly. Names and types are guesses; rename and
+// retype them as you work it out. Calls and globals already use their real addresses.
+
+struct Object
+{
+    int sub_00430580(int, int);
+    void sub_00430920(int, int, int);
+    void sub_004309D0(int, int);
+};
+
+extern "C" int __cdecl sub_00430570(void);
+extern "C" bool __stdcall sub_005A3AF0(int, int, int);
+
+class Class_005CFEA0
+{
+public:
+    bool sub_005CFEA0(int a1, int a2, int a3);
+    void sub_005CF960(int);
+    char m_pad00[0x64];
+    int m_Field64; // +0x64
+    char m_pad68[0x18];
+    int m_Field80; // +0x80
+};
+
+bool Class_005CFEA0::sub_005CFEA0(int a1, int a2, int a3)
+{
+    int r_edi;
+
+    if (sub_005A3AF0(a1, 0, 0)) {
+        return true;
+    }
+    r_edi = sub_00430570();
+    if ((unsigned char)a1) {
+        if (m_Field80 == 1) {
+            ((Object*)r_edi)->sub_00430920(24, (int)(&m_Field64), 0);
+            sub_005CF960(((Object*)r_edi)->sub_00430580(24, 0));
+            return false;
+        }
+        ((Object*)r_edi)->sub_00430920(27, (int)(&m_Field64), 0);
+        sub_005CF960(((Object*)r_edi)->sub_00430580(27, 0));
+        return false;
+    }
+    if (m_Field80 == 1) {
+        ((Object*)r_edi)->sub_004309D0(24, (int)(&m_Field64));
+    } else {
+        ((Object*)r_edi)->sub_004309D0(27, (int)(&m_Field64));
+    }
+    sub_005CF960(-1);
+    return false;
 }
 

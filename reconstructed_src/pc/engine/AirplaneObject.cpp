@@ -1,8 +1,8 @@
 // ============================================================================
-// SCARFACE: THE WORLD IS YOURS — Retail PC Scarface.exe v1.00.2, engine/AirplaneObject.cpp (30 verified)
+// SCARFACE: THE WORLD IS YOURS — Retail PC Scarface.exe v1.00.2, engine/AirplaneObject.cpp (31 verified)
 // GENERATED from reports/verified_registry.json by portal/tools/registry_outputs.py. Do not edit.
-// PROGRESS: 30 of 41 functions matched (73.17%). NOT COMPLETE YET.
-// The 11 still to do are listed in their place in Original_Binary_Order_PC_1002.cpp as "// [TODO] address name (size)"
+// PROGRESS: 31 of 41 functions matched (75.61%). NOT COMPLETE YET.
+// The 10 still to do are listed in their place in Original_Binary_Order_PC_1002.cpp as "// [TODO] address name (size)"
 // lines, so you can see what is missing and where; matched ones are the C++ itself.
 // Every [VERIFIED] block compiled byte-for-byte with Microsoft (R) 32-bit C/C++ Optimizing Compiler Version 13.10.3052 for 80x86.
 // Blocks marked 'excerpt' are cut from the named source file and are built from that file;
@@ -1111,6 +1111,64 @@ int AirplaneObject::vfunc_64()
     }
 L_2F:
     return r_eax;
+}
+
+// ============================================================================
+// [VERIFIED] AirplaneObject::vfunc_65 (0x006378B0, 159 B)
+// By: dnb4ever | Flags: /O2 /Ot /Oy /G7 /Gd /GR /EHsc /Zp4
+// What it does: Calls a manager method, then for six container entries removes matches and either shuts them down or frees them.
+// ============================================================================
+// bin: pc
+// va: 0x006378B0
+// what: Calls a manager method, then for six container entries removes matches and either shuts them down or frees them.
+// how: read
+// tool: glm
+extern "C" {
+extern int DAT_0082EA8C;
+extern int DAT_0082EA88;
+extern int DAT_00825A78;
+extern const char DAT_007B8C70[16];
+extern const char DAT_007B8C8C[16];
+void* __cdecl sub_00443A30(void*, int);
+void* __cdecl sub_007027CC(void*, int, const char*, const char*, int);
+void __cdecl sub_005700F0(void*);
+}
+struct Mgr { void* sub_004BF5D0(int); };
+struct E { void sub_00444DE0(); };
+struct Cont { int sub_004D0C50(int); void sub_004D0C40(void*); };
+struct V {
+  virtual void v0()=0;virtual void v1()=0;virtual void v2()=0;virtual void v3()=0;
+  virtual void v4()=0;virtual void v5()=0;virtual void v6()=0;virtual void v7()=0;
+  virtual void v8()=0;virtual void v9()=0;virtual void v10()=0;virtual void v11()=0;
+  virtual void v12()=0;virtual void v13()=0;virtual void v14()=0;virtual void v15()=0;
+  virtual void v16()=0;virtual void v17()=0;virtual void v18()=0;virtual void v19()=0;
+  virtual void v20()=0;virtual void v21()=0;virtual void v22()=0;virtual void v23()=0;
+  virtual void v24()=0;virtual void v25()=0;virtual void v26()=0;virtual void v27()=0;
+  virtual void v28()=0;virtual void v29()=0;virtual void v30(void*)=0;
+};
+struct This {
+  char pad[0xac];
+  int f_ac;
+  char pad2[0x14];
+  void* f_c4;
+  void sub_006378B0();
+};
+void This::sub_006378B0() {
+  V* m = (V*)((Mgr*)&DAT_0082EA88)->sub_004BF5D0(DAT_0082EA8C);
+  m->v30(this);
+  if (!f_ac || !f_c4) return;
+  Cont* cont = (Cont*)((char*)f_c4 + 0x48);
+  if (!cont) return;
+  for (int i = 0; i < 6; i++) {
+    int e = cont->sub_004D0C50(i);
+    if (!e) continue;
+    void* r = sub_00443A30((void*)e, 0);
+    void* s = sub_007027CC(r, 0, DAT_007B8C70, DAT_007B8C8C, 0);
+    if (!s) continue;
+    cont->sub_004D0C40(s);
+    if (s != (void*)DAT_00825A78) ((E*)s)->sub_00444DE0();
+    else sub_005700F0(s);
+  }
 }
 
 // ============================================================================

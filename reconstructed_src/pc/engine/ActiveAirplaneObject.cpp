@@ -1,8 +1,8 @@
 // ============================================================================
-// SCARFACE: THE WORLD IS YOURS — Retail PC Scarface.exe v1.00.2, engine/ActiveAirplaneObject.cpp (13 verified)
+// SCARFACE: THE WORLD IS YOURS — Retail PC Scarface.exe v1.00.2, engine/ActiveAirplaneObject.cpp (14 verified)
 // GENERATED from reports/verified_registry.json by portal/tools/registry_outputs.py. Do not edit.
-// PROGRESS: 13 of 15 functions matched (86.67%). NOT COMPLETE YET.
-// The 2 still to do are listed in their place in Original_Binary_Order_PC_1002.cpp as "// [TODO] address name (size)"
+// PROGRESS: 14 of 15 functions matched (93.33%). NOT COMPLETE YET.
+// The 1 still to do are listed in their place in Original_Binary_Order_PC_1002.cpp as "// [TODO] address name (size)"
 // lines, so you can see what is missing and where; matched ones are the C++ itself.
 // Every [VERIFIED] block compiled byte-for-byte with Microsoft (R) 32-bit C/C++ Optimizing Compiler Version 13.10.3052 for 80x86.
 // Blocks marked 'excerpt' are cut from the named source file and are built from that file;
@@ -848,5 +848,43 @@ void Class_0063A900::sub_0063A900()
             v17();
         }
     }
+}
+
+// ============================================================================
+// [VERIFIED] ActiveAirplaneObject::vfunc_17 (0x0063AE10, 175 B)
+// By: dnb4ever | Flags: /O2 /Ot /Oy /G7 /Gd /GR /EHsc /Zp4
+// What it does: Lazily sets one field from a global, then passes stored values and a position vector to an update routine if set.
+// ============================================================================
+// bin: pc
+// va: 0x0063AE10
+// what: Lazily sets one field from a global, then passes stored values and a position vector to an update routine if set.
+// how: read
+// tool: glm
+extern "C" {
+extern const char DAT_007646A0[8];
+int __cdecl sub_0049B8C0(const char*);
+void __cdecl sub_0049AED0(int, int, int, int, int, char, int, int, int, int, int, float, int, int);
+}
+struct V3 { int x, y, z; };
+struct Src { V3* sub_00636EF0(); };
+struct This {
+  char pad0[0x14];
+  int f14;
+  void* f18;
+  char pad1[0x6b4 - 0x1c];
+  int v[5];
+  void sub_0063AE10();
+};
+void This::sub_0063AE10() {
+  V3 local;
+  char* e = (char*)this + 0x48;
+  if (f18 && e) {
+    if (f14 < 0) f14 = sub_0049B8C0(DAT_007646A0);
+    local = *((Src*)this)->sub_00636EF0();
+    sub_0049AED0((int)f18, (int)(e + 0x64), (int)&local, (int)(e + 0x54),
+                 *(int*)(e + 0x1ac), (char)(*(unsigned char*)(e + 0x180) & 1),
+                 v[0], v[1], v[2], v[3], v[4],
+                 -*(float*)(e + 0x228), -1, 1);
+  }
 }
 

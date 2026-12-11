@@ -1,8 +1,8 @@
 // ============================================================================
-// SCARFACE: THE WORLD IS YOURS — Retail PC Scarface.exe v1.00.2, engine/GlobalFunctions.cpp (11815 verified)
+// SCARFACE: THE WORLD IS YOURS — Retail PC Scarface.exe v1.00.2, engine/GlobalFunctions.cpp (11850 verified)
 // GENERATED from reports/verified_registry.json by portal/tools/registry_outputs.py. Do not edit.
-// PROGRESS: 11,815 of 16,952 functions matched (69.70%). NOT COMPLETE YET.
-// The 5,137 still to do are listed in their place in Original_Binary_Order_PC_1002.cpp as "// [TODO] address name (size)"
+// PROGRESS: 11,850 of 16,952 functions matched (69.90%). NOT COMPLETE YET.
+// The 5,102 still to do are listed in their place in Original_Binary_Order_PC_1002.cpp as "// [TODO] address name (size)"
 // lines, so you can see what is missing and where; matched ones are the C++ itself.
 // Every [VERIFIED] block compiled byte-for-byte with Microsoft (R) 32-bit C/C++ Optimizing Compiler Version 13.10.3052 for 80x86.
 // Blocks marked 'excerpt' are cut from the named source file and are built from that file;
@@ -60001,6 +60001,77 @@ void Class_0045A770::sub_0045A770(int a1)
 }
 
 // ============================================================================
+// [VERIFIED] sub_0045A7F0 (0x0045A7F0, 160 B)
+// By: dnb4ever | Flags: /O2 /Ot /Oy /G6 /Gd /GR /EHsc /Zp4
+// What it does: Walks a linked list of nodes, updating each node's sink and device state and making helper calls for each.
+// ============================================================================
+// bin: pc
+// va: 0x0045A7F0
+// what: Walks a linked list of nodes, updating each node's sink and device state and making helper calls for each.
+// how: read
+// tool: claude-sonnet-5-5 (high effort)
+struct Dev {
+    virtual void v00(); virtual void v01(); virtual void v02(); virtual void v03();
+    virtual void v04(); virtual void v05(); virtual void v06(); virtual void v07();
+    virtual void v08(); virtual void v09(); virtual void v10(); virtual void v11();
+    virtual void v12(); virtual void v13();
+    virtual void v14(float);
+    virtual void v15(); virtual void v16();
+    virtual void v17(int);
+    virtual void v18(int);
+    virtual void v19(int, void*);
+};
+struct Getter {
+    virtual void v00(); virtual void v01(); virtual void v02(); virtual void v03();
+    virtual void v04(); virtual void v05(); virtual void v06(); virtual void v07();
+    virtual void v08(); virtual void v09(); virtual void v10(); virtual void v11();
+    virtual void v12(); virtual void v13(); virtual void v14(); virtual void v15();
+    virtual void v16(); virtual void v17(); virtual void v18(); virtual void v19();
+    virtual float v20();
+};
+struct Sink { Dev* d; };
+struct Cls2 { void sub_00683340(); };
+struct Pair { int pad[2]; int f8; };
+struct Node {
+    Node* next;
+    int pad1[1];
+    char f8[0x48];
+    Sink* f50;
+    Getter* f54;
+    int pad2;
+    Pair* f5c;
+};
+struct Owner { char pad[0x3e4]; Node* head; };
+struct P1 { char pad[0x42]; char b42; };
+struct P0 { char pad[0x1c]; P1* f1c; };
+struct Cls3 { void sub_0045FB30(int, int, char); };
+struct Cls {
+    char pad[0x30];
+    Owner* f30;
+    void sub_0045A7F0(int a);
+};
+
+extern "C" P0* DAT_008111D0;
+extern "C" Cls3* DAT_008111CC;
+extern "C" Dev** DAT_00831688;
+
+void Cls::sub_0045A7F0(int a) {
+    Node* n = f30->head;
+    char c = DAT_008111D0->f1c->b42;
+    for (; n; n = n->next) {
+        Sink* s = n->f50;
+        float t = n->f54->v20();
+        s->d->v14(t);
+        (*DAT_00831688)->v17(0);
+        (*DAT_00831688)->v19(0, n->f8);
+        DAT_008111CC->sub_0045FB30(n->f5c->f8, 0, c);
+        ((Cls2*)s)->sub_00683340();
+        (*DAT_00831688)->v18(0);
+        s->d->v14(0);
+    }
+}
+
+// ============================================================================
 // [VERIFIED] sub_0045AC10 (0x0045AC10, 128 B)
 // By: RRutherrfordd (Founder) | Flags: /O2 /Ot /Oy /G7 /Gd /GR /EHsc /Zp4
 // ============================================================================
@@ -72214,6 +72285,50 @@ Class_00478160* Class_00478160::sub_00478160()
     m_Field10 = 0;
     m_Field00 = (int)DAT_00738690;
     return this;
+}
+
+// ============================================================================
+// [VERIFIED] sub_00478A70 (0x00478A70, 129 B)
+// By: dnb4ever | Flags: /O2 /Ot /Oy /G7 /Gd /GR /EHsc /Zp4
+// What it does: Sets the flag bit of list records, only those with a matching id when the second argument is non-negative.
+// ============================================================================
+// bin: pc
+// va: 0x00478A70
+// what: Sets the flag bit of list records, only those with a matching id when the second argument is non-negative.
+// how: read
+// tool: glm
+// sub_00478A70 v2: bitfield store, positive branch first, implicit loop guard
+class Cls_00478A70
+{
+public:
+    struct Rec
+    {
+        char x[0xc];
+        unsigned char id;        // +0xc
+        unsigned char bit : 1;   // +0xd bit0
+        char pad2[2];
+    };
+
+    char pad0[0x38];
+    Rec* list; // +0x38
+    int count; // +0x3c
+
+    void sub_00478A70(bool a1, int a2);
+};
+
+void Cls_00478A70::sub_00478A70(bool a1, int a2)
+{
+    int i;
+
+    if (a2 >= 0) {
+        for (i = 0; i < count; i++) {
+            if (a2 == list[i].id)
+                list[i].bit = a1;
+        }
+    } else {
+        for (i = 0; i < count; i++)
+            list[i].bit = a1;
+    }
 }
 
 // ============================================================================
@@ -90418,6 +90533,39 @@ int Class_004957D0::sub_004957D0(int arg)
 }
 
 // ============================================================================
+// [VERIFIED] sub_00495A00 = ConsoleObject::addField (0x00495A00, 110 B)
+// By: dnb4ever | Flags: /O2 /Ot /Oy /G7 /Gd /GR /EHsc /Zp4
+// What it does: Builds a record from a name and values, taking the second pair when both A and B are zero, then submits it.
+// ============================================================================
+// bin: pc
+// va: 0x00495A00
+// what: Builds a record from a name and values, taking the second pair when both A and B are zero, then submits it.
+// how: read
+// tool: claude-sonnet-5-5 (high effort)
+struct _StringTable { static int __cdecl insert(int, int); };
+struct Rec { int name; int a; int b; short c; char d; char e; };
+extern "C" short DAT_007C2588;
+struct Obj { void sub_004957F0(Rec*, short); };
+extern "C" Obj DAT_007C2580;
+void sub_00495A00(int name, char bb, int x1, int x2, short w, int d1, int d2, int A, int B)
+{
+    Rec r;
+    r.name = _StringTable::insert(name, 0);
+    r.d = bb;
+    if (A == 0 && B == 0) {
+        r.c = w;
+        r.e = 1;
+        r.a = d1;
+        r.b = d2;
+    } else {
+        r.e = 0;
+        r.a = A;
+        r.b = B;
+    }
+    DAT_007C2580.sub_004957F0(&r, DAT_007C2588);
+}
+
+// ============================================================================
 // [VERIFIED] sub_00495A70 = TypeString_getData (0x00495A70, 7 B)
 // By: RRutherrfordd (Founder) | Flags: /O2 /Ot /Oy /G6 /Gd /GR /EHsc /Zp4
 // ============================================================================
@@ -103845,6 +103993,69 @@ void Class_004B0670::sub_004B0670(int* a1) {
 }
 
 // ============================================================================
+// [VERIFIED] sub_004B0AB0 (0x004B0AB0, 180 B)
+// By: dnb4ever | Flags: /O2 /Ot /Oy /G7 /Gd /GR /EHsc /Zp4
+// What it does: Releases up to two table entries, clears a flag bit on a linked object, and optionally removes one 16-byte item.
+// ============================================================================
+// bin: pc
+// va: 0x004B0AB0
+// what: Releases up to two table entries, clears a flag bit on a linked object, and optionally removes one 16-byte item.
+// how: read
+// tool: glm
+struct Thing {
+  char pad[0x173];
+  char flag2;
+};
+struct Item {
+  int f0, f4, f8, fC;
+};
+extern "C" {
+void __cdecl sub_00462340(void*);
+}
+class C {
+public:
+  char pad0[0x714];
+  void* table714;
+  char pad1[0x8b0 - 0x718];
+  char used8B0[0x68];
+  short count918;
+  char pad2[0x2d50 - 0x91a];
+  int size2D50;
+  char pad3[4];
+  Item items[0x10];
+  void f(void* arg1, unsigned char a2);
+};
+void C::f(void* arg1, unsigned char a2) {
+  short* e = (short*)arg1 + 2;
+  int i;
+  for (i = 2; i != 0; i--) {
+    int id = *e;
+    if (id != -1) {
+      sub_00462340((char*)&table714 + id * 4);
+      count918 += -1;
+      used8B0[count918] = (char)id;
+      *e = -1;
+      size2D50 += -1;
+    }
+    e += 3;
+  }
+  Thing* t = *(Thing**)arg1;
+  if (t) t->flag2 &= (char)~4;
+  if (a2) {
+    Item* src = (Item*)((char*)arg1 + 0x10);
+    Item* end = *(Item**)((char*)this + 4);
+    if (src != end) {
+      Item* dst = src - 1;
+      do {
+        *dst = *src;
+        src++; dst++;
+      } while (src != end);
+    }
+    *(int*)((char*)this + 4) -= 0x10;
+  }
+}
+
+// ============================================================================
 // [VERIFIED] sub_004B1110 (0x004B1110, 52 B)
 // By: RRutherrfordd (Founder) | Flags: /O2 /Ot /Oy /G6 /Gd /GR /EHsc /Zp4
 // What it does: Runs the release call on each 16-byte entry of the array, empties it and clears the count at +0x2D50.
@@ -116900,6 +117111,37 @@ extern "C" void __cdecl sub_004C9390(S5* a, S5* b) {
 }
 
 // ============================================================================
+// [VERIFIED] sub_004C94A0 (0x004C94A0, 309 B)
+// By: dnb4ever | Flags: /O2 /Ot /Oy /G7 /Gd /GR /EHsc /Zp4
+// What it does: Rotates a range of 20-byte records sorted by a float key, using the standard library rotate helper.
+// ============================================================================
+// bin: pc
+// va: 0x004C94A0
+// what: Rotates a range of 20-byte records sorted by a float key, using the standard library rotate helper.
+// how: read
+// tool: x86-msvc71-q27-auto-r001 (fine-tuned local model)
+// verify: python portal/verify.py reports/to_submit/pc_004C94A0.cpp --va 0x004C94A0 --bin pc --match 'sub_004C94A0' --flags '/O2 /Ot /Oy /G7 /Gd /GR /EHsc /Zp4'
+// origin-what: Rotates a range of 20-byte records so the middle one becomes the first (standard library helper).
+// origin-how: twin
+// unit: same source as xb 0x000A0960 (sub_000A0960): its verified C++ with the addresses renamed (portal/scripts/port_twins.py)
+// origin-tool: Claude Opus 5.5 (the xb match), carried over by port_twins.py
+
+#include <algorithm>
+
+// A 20-byte record sorted by its leading float key; the other fields are not known yet.
+struct Class_004C94A0
+{
+    float m_Key;
+    int m_Field04;
+    int m_Field08;
+    int m_Field0C;
+    int m_Field10;
+};
+
+// std::_Rotate with a random-access distance, instantiated for Class_004C94A0.
+template void std::_Rotate<Class_004C94A0 *, int, Class_004C94A0>(Class_004C94A0 *, Class_004C94A0 *, Class_004C94A0 *, int *, Class_004C94A0 *);
+
+// ============================================================================
 // [VERIFIED] sub_004C95E0 (0x004C95E0, 95 B)
 // By: dnb4ever | Flags: /O2 /Ot /Oy /G6 /Gd /GR /EHsc /Zp4
 // What it does: Refreshes two speed ranges, recomputing their metric values from kilometer-per-hour bounds.
@@ -120045,6 +120287,104 @@ void Class_004CDAF0::sub_004CDAF0()
 }
 
 // ============================================================================
+// [VERIFIED] sub_004CE260 (0x004CE260, 226 B)
+// By: dnb4ever | Flags: /O2 /Ot /Oy /G7 /Gd /GR /EHsc /Zp4
+// What it does: Sets three slots of this object to sentinels, then fills them with indices resolved from the argument's fields.
+// ============================================================================
+// bin: pc
+// va: 0x004CE260
+// what: Sets three slots of this object to sentinels, then fills them with indices resolved from the argument's fields.
+// how: read
+// tool: x86-msvc71-q27-auto-r001 (fine-tuned local model)
+// verify: python portal/verify.py reports/to_submit/pc_004CE260.cpp --va 0x004CE260 --bin pc --match 'sub_004CE260' --flags '/O2 /Ot /Oy /G7 /Gd /GR /EHsc /Zp4'
+// unit: same source as xb 0x000A68A0 (sub_000A68A0): its verified C++ with the addresses renamed (portal/scripts/port_twins.py)
+// origin-tool: the portal's starter code (no AI) (the xb match), carried over by port_twins.py
+
+// Same machine code as sub_0009B0E0 (Proto 0x0009B0E0), which was matched first;
+// its addresses and names were swapped for this function's.
+// sub_004CE260 (Proto 0x000A68A0, 227 bytes)
+// Starter code written from the disassembly. Names and types are guesses; rename and
+// retype them as you work it out. Calls and globals already use their real addresses.
+
+struct Object
+{
+    int sub_004CCE60(int, int);
+    int sub_006684A0(int);
+};
+
+class Class_004CE260
+{
+public:
+    void sub_004CE260(int a1, int a2);
+};
+
+void Class_004CE260::sub_004CE260(int a1, int a2)
+{
+    int r_ebp, r_ebx, r_edi, r_esi, t1, t3, t5, t7, t9, t10, t11, t12, t13, t14;
+
+    r_edi = (int)this;
+    r_esi = a2;
+    *(int*)r_edi = (int)this | -1;
+    *(int*)(r_edi + 4) = (int)this | -1;
+    *(int*)(r_edi + 8) = (int)this | -1;
+    t1 = *(int*)(a1 + 32);
+    r_ebx = *(int*)(a1 + 264);
+    r_ebp = *(int*)(a1 + 312);
+    if (!*(int*)(a1 + 32)) goto L_64;
+    if (*(bool*)(r_esi + 172)) {
+        if (*(int*)(r_esi + 4)) {
+            t3 = ((Object*)*(int*)(r_esi + 4))->sub_006684A0(t1);
+            if (t3 >= 0) {
+                if ((unsigned int)t3 < (unsigned int)*(int*)(*(int*)(r_esi + 4) + 12)) goto L_62;
+            }
+            t3 |= -1;
+            goto L_62;
+        }
+        t3 = ((Object*)r_esi)->sub_004CCE60(t1, 0);
+        goto L_62;
+    }
+    t3 = (int)this | -1;
+L_62:
+    *(int*)r_edi = t3;
+L_64:
+    if (r_ebx) {
+        if (*(bool*)(r_esi + 172)) {
+            if (*(int*)(r_esi + 4)) {
+                t5 = ((Object*)*(int*)(r_esi + 4))->sub_006684A0(r_ebx);
+                if (t5 < 0) goto L_8A;
+                t7 = *(int*)(r_esi + 4);
+                if ((unsigned int)t5 < (unsigned int)*(int*)(t7 + 12)) goto L_8D;
+            } else {
+                t5 = ((Object*)r_esi)->sub_004CCE60(r_ebx, 0);
+                goto L_8D;
+            }
+        }
+L_8A:
+        t5 |= -1;
+L_8D:
+        *(int*)(r_edi + 4) = t5;
+    }
+    if (r_ebp) {
+        if (*(bool*)(r_esi + 172)) {
+            if (*(int*)(r_esi + 4)) {
+                t9 = ((Object*)*(int*)(r_esi + 4))->sub_006684A0(r_ebp);
+                if (t9 < 0) goto L_B6;
+                t10 = *(int*)(r_esi + 4);
+                if ((unsigned int)t9 < (unsigned int)*(int*)(t10 + 12)) goto L_B9;
+            } else {
+                t11 = ((Object*)r_esi)->sub_004CCE60(r_ebp, 0);
+                *(int*)(r_edi + 8) = t11;
+                return;
+            }
+        }
+L_B6:
+        t9 |= -1;
+L_B9:
+        *(int*)(r_edi + 8) = t9;
+    }
+}
+
+// ============================================================================
 // [VERIFIED] sub_004CE3C0 (0x004CE3C0, 89 B)
 // By: dnb4ever | Flags: /O2 /Ot /Oy /G6 /Gd /GR /EHsc /Zp4
 // What it does: Interpolates between two values by where the input falls in a range, clamping that position to 0 through 1.
@@ -122123,6 +122463,62 @@ public:
 void Class_004D0C50::sub_004D0C50(int a1)
 {
     ((Object*)((Object*)(int)this + 684)->sub_00408CD0(a1))->sub_0051EBA0();
+}
+
+// ============================================================================
+// [VERIFIED] sub_004D0D00 (0x004D0D00, 129 B)
+// By: dnb4ever | Flags: /O2 /Ot /Oy /G7 /Gd /GR /EHsc /Zp4
+// What it does: Copies a 64-byte block to the output, and for a non-negative index forwards a cached copy to a nested object.
+// ============================================================================
+// bin: pc
+// va: 0x004D0D00
+// what: Copies a 64-byte block to the output, and for a non-negative index forwards a cached copy to a nested object.
+// how: read
+// tool: x86-msvc71-q27-auto-r001 (fine-tuned local model)
+// verify: python portal/verify.py reports/to_submit/pc_004D0D00.cpp --va 0x004D0D00 --bin pc --match 'sub_004D0D00' --flags '/O2 /Ot /Oy /G7 /Gd /GR /EHsc /Zp4'
+// unit: same source as xb 0x000AB1B0 (sub_000AB1B0): its verified C++ with the addresses renamed (portal/scripts/port_twins.py)
+// origin-tool: the portal's starter code (no AI) (the xb match), carried over by port_twins.py
+
+struct Object {
+    void sub_004CCF10(int, const void *);
+    void sub_006614D0(void *, const void *);
+};
+
+struct Unk_004D0D00_2 {
+    Object *field_00; /* off 0x0 */
+};
+
+struct Unk_004D0D00 {
+    Unk_004D0D00_2 *field_00; /* off 0x0 */
+};
+
+extern "C" char DAT_007F1BF0[];
+extern "C" char DAT_00822520[];
+extern "C" unsigned int DAT_00822560;
+extern "C" void *memcpy(void *, const void *, unsigned int);
+
+class Class_004D0D00 {
+  public:
+    void sub_004D0D00(int arg0, const void *arg1, void *arg2);
+    char m_pad00[0xC];       /* off 0x0 */
+    Unk_004D0D00 *m_Field0C; /* off 0xC */
+    char m_pad10[0x24];      /* off 0x10 */
+    int m_Field34;           /* off 0x34 */
+};
+
+void Class_004D0D00::sub_004D0D00(int arg0, const void *arg1, void *arg2) {
+    memcpy(arg2, arg1, 64);
+    if (arg0 >= 0) {
+        if (!(DAT_00822560 & 1)) {
+            DAT_00822560 |= 1;
+            memcpy(DAT_00822520, DAT_007F1BF0, 64);
+        }
+        if (m_Field0C && m_Field0C->field_00 && m_Field0C->field_00->field_00) {
+            m_Field0C->field_00->field_00->sub_004CCF10(arg0, DAT_00822520);
+            ((Object *)arg2)->sub_006614D0(arg2, DAT_00822520);
+        }
+    }
+    ((Object *)arg2)->sub_006614D0(arg2, &m_Field34);
 }
 
 // ============================================================================
@@ -125447,6 +125843,40 @@ void Class_004DC9D0::sub_004DC9D0() {
                 m_Field04[i] = false;
             }
         }
+    }
+}
+
+// ============================================================================
+// [VERIFIED] sub_004DCA20 (0x004DCA20, 46 B)
+// By: dnb4ever | Flags: /O2 /Ot /Oy /G7 /Gd /GR /EHsc /Zp4
+// What it does: Resets a field to zero, then calls a virtual method and clears one byte of the array for each entry.
+// ============================================================================
+// bin: pc
+// va: 0x004DCA20
+// what: Resets a field to zero, then calls a virtual method and clears one byte of the array for each entry.
+// how: read
+// tool: glm
+// sub_004DCA20: thiscall void member; loop calling virtual slot 1 then clearing byte arr[i]
+class Cls_004DCA20
+{
+public:
+    virtual void vfunc_00() = 0;        // vtable +0
+    virtual void vfunc_01(int a, int b) = 0; // vtable +4, called (i, 0)
+    char* arr;   // +0x04
+    int count;   // +0x08
+    int field;   // +0x0c
+
+    void sub_004DCA20();
+};
+
+void Cls_004DCA20::sub_004DCA20()
+{
+    int i;
+
+    field = 0;
+    for (i = 0; i < count; i++) {
+        vfunc_01(i, 0);
+        arr[i] = 0;
     }
 }
 
@@ -144545,6 +144975,71 @@ int Class_004FB7E0::sub_004FB7E0(int a1)
 }
 
 // ============================================================================
+// [VERIFIED] sub_004FDA10 (0x004FDA10, 164 B)
+// By: dnb4ever | Flags: /O2 /Ot /Oy /G7 /Gd /GR /EHsc /Zp4
+// What it does: Releases the held object if its key matches, then stores the new object's pointer and value or clears it.
+// ============================================================================
+// bin: pc
+// va: 0x004FDA10
+// what: Releases the held object if its key matches, then stores the new object's pointer and value or clears it.
+// how: read
+// tool: x86-msvc71-q27-auto-r001 (fine-tuned local model)
+// verify: python portal/verify.py reports/to_submit/pc_004FDA10.cpp --va 0x004FDA10 --bin pc --match 'sub_004FDA10' --flags '/O2 /Ot /Oy /G7 /Gd /GR /EHsc /Zp4'
+// unit: same source as xb 0x000F25E0 (sub_000F25E0): its verified C++ with the addresses renamed (portal/scripts/port_twins.py)
+// origin-tool: the portal's starter code (no AI) (the xb match), carried over by port_twins.py
+
+// sub_004FDA10 (0x000F25E0, 164 bytes)
+// Starter code written from the disassembly. Names and types are guesses; rename and
+// retype them as you work it out. Calls and globals already use their real addresses.
+
+struct Object
+{
+    int sub_0060E7F0();
+    void sub_0060E800(int);
+};
+
+extern "C" char DAT_007B8C70[];
+extern "C" char DAT_007C8C80[];
+extern "C" int DAT_0080AC04;
+extern "C" int __cdecl sub_00443A00(int);
+extern "C" int __cdecl sub_00443A30(int, int);
+extern "C" int __cdecl sub_007027CC(int, int, int, int, int);
+
+class Class_004FDA10
+{
+public:
+    void sub_004FDA10(int a1);
+    char m_pad00[0x84];
+    int m_Field84; // +0x84
+    char m_pad88[0x210];
+    int m_Field298; // +0x298
+    int m_Field29C; // +0x29C
+};
+
+void Class_004FDA10::sub_004FDA10(int a1)
+{
+    int t1, t2, t4, t6;
+
+    t1 = m_Field298;
+    if (m_Field298) {
+        t2 = sub_00443A30(t1, 0);
+        t4 = sub_007027CC(t2, 0, (int)DAT_007B8C70, (int)DAT_007C8C80, 0);
+        if (!t4) goto L_5A;
+        t6 = sub_00443A00(m_Field84);
+        if (((Object*)t4)->sub_0060E7F0() != t6) goto L_5A;
+        ((Object*)t4)->sub_0060E800(0);
+    }
+L_5A:
+    if (a1) {
+        m_Field298 = *(int*)(a1 + 16);
+        ((Object*)a1)->sub_0060E800(sub_00443A00(m_Field84));
+        m_Field29C = *(int*)(DAT_0080AC04 + 44);
+        return;
+    }
+    m_Field298 = 0;
+}
+
+// ============================================================================
 // [VERIFIED] sub_004FDAC0 (0x004FDAC0, 136 B)
 // By: dnb4ever | Flags: /O2 /Ot /Oy /G6 /Gd /GR /EHsc /Zp4
 // What it does: Replaces the linked target with a new one, detaching the old link, or clears the link when given zero.
@@ -163072,6 +163567,43 @@ L_6F:
 }
 
 // ============================================================================
+// [VERIFIED] sub_00527E50 (0x00527E50, 83 B)
+// By: dnb4ever | Flags: /O2 /Ot /Oy /G6 /Gd /GR /EHsc /Zp4
+// ============================================================================
+// Same machine code as sub_00527ED0 (PC 0x00527ED0), which was matched first;
+// its addresses and names were swapped for this function's.
+// bin: pc
+// va: 0x00527E50
+// what: Dispatches on a flag bit of the first object, either to a lookup-based update or a value-based update.
+// how: read
+// tool: glm
+// sub_00527E50 v2: based on the 336 ported draft, fixed: byte flag test, a2 both branches, 2-arg sub_006DC230
+struct Object_0051C
+{
+    void sub_0051C100(int);
+    void sub_0051C6B0(int);
+};
+
+extern "C" char DAT_007B8C70[];
+extern "C" char DAT_007BA6C8[];
+extern "C" int __cdecl sub_00444540(int, int);
+extern "C" int __cdecl sub_006DC230(int, int);
+extern "C" int __cdecl sub_007027CC(int, int, int, int, int);
+
+void __cdecl sub_00527E50(int a1, int a2)
+{
+    if (*(char*)(a1 + 0x1e) & 2) {
+        int t = sub_00444540(a2, 0);
+        int o = sub_007027CC(t, 0, (int)DAT_007B8C70, (int)DAT_007BA6C8, 0);
+        if (!o)
+            return;
+        ((Object_0051C*)a1)->sub_0051C6B0(o);
+        return;
+    }
+    ((Object_0051C*)a1)->sub_0051C100(sub_006DC230(a2, 0));
+}
+
+// ============================================================================
 // [VERIFIED] sub_00527EB0 (0x00527EB0, 31 B)
 // By: dnb4ever | Flags: /O2 /Ot /Oy /G6 /Gd /GR /EHsc /Zp4
 // What it does: Returns the text string for a lookup key, or an empty default when the lookup fails.
@@ -163091,6 +163623,42 @@ extern "C" int __cdecl sub_00527EB0(int a1)
         return (int)DAT_0072fc64;
     }
     return sub_004C0CE0(*(int*)(r + 0x10));
+}
+
+// ============================================================================
+// [VERIFIED] sub_00527ED0 (0x00527ED0, 83 B)
+// By: dnb4ever | Flags: /O2 /Ot /Oy /G6 /Gd /GR /EHsc /Zp4
+// What it does: Dispatches on a flag bit of the first object, either to a lookup-based update or a value-based update.
+// ============================================================================
+// bin: pc
+// va: 0x00527ED0
+// what: Dispatches on a flag bit of the first object, either to a lookup-based update or a value-based update.
+// how: read
+// tool: glm
+// sub_00527ED0 v2: based on the 336 ported draft, fixed: byte flag test, a2 both branches, 2-arg sub_006DC230
+struct Object_0051C
+{
+    void sub_0051C120(int);
+    void sub_0051C710(int);
+};
+
+extern "C" char DAT_007B8C70[];
+extern "C" char DAT_007C94BC[];
+extern "C" int __cdecl sub_00444540(int, int);
+extern "C" int __cdecl sub_006DC230(int, int);
+extern "C" int __cdecl sub_007027CC(int, int, int, int, int);
+
+void __cdecl sub_00527ED0(int a1, int a2)
+{
+    if (*(char*)(a1 + 0x1e) & 2) {
+        int t = sub_00444540(a2, 0);
+        int o = sub_007027CC(t, 0, (int)DAT_007B8C70, (int)DAT_007C94BC, 0);
+        if (!o)
+            return;
+        ((Object_0051C*)a1)->sub_0051C710(o);
+        return;
+    }
+    ((Object_0051C*)a1)->sub_0051C120(sub_006DC230(a2, 0));
 }
 
 // ============================================================================
@@ -165378,6 +165946,47 @@ Class_0052BC80* Class_0052BC80::sub_0052BC80(int a1, int a2, int a3)
     m_Field00 = (int)DAT_00742634;
     m_Field10 = (unsigned char)(((unsigned char)(((unsigned char)(a3 == 0)) & 1)) | ((unsigned char)(m_Field10 & 252)));
     return this;
+}
+
+// ============================================================================
+// [VERIFIED] sub_0052BD80 (0x0052BD80, 55 B)
+// By: dnb4ever | Flags: /O2 /Ot /Oy /G6 /Gd /GR /EHsc /Zp4
+// What it does: Stores this object's member into the output slot, releasing any previous value first.
+// ============================================================================
+// bin: pc
+// va: 0x0052BD80
+// what: Stores this object's member into the output slot, releasing any previous value first.
+// how: read
+// tool: model not recorded
+class Obj_0052BD80 {
+public:
+    virtual void vfunc_00();
+    virtual void vfunc_01();
+};
+
+class Class_0052BD80
+{
+public:
+    int* sub_0052BD80(int* a1);
+    char m_pad00[0x14];
+    Obj_0052BD80* m_Field14; // +0x14
+};
+
+int* Class_0052BD80::sub_0052BD80(int* a1)
+{
+    register Obj_0052BD80* esi;
+    volatile int local_4;
+    local_4 = 0;
+    *a1 = 0;
+    esi = m_Field14;
+    if (esi) {
+        esi->vfunc_00();
+        if (*a1) {
+            ((Obj_0052BD80*)*a1)->vfunc_01();
+        }
+    }
+    *a1 = (int)esi;
+    return a1;
 }
 
 // ============================================================================
@@ -170231,6 +170840,81 @@ Class_0053BF60* Class_0053BF60::sub_0053BF60(int a1)
     m_Field00 = (int)DAT_007450BC;
     m_Field08 = a1;
     return this;
+}
+
+// ============================================================================
+// [VERIFIED] sub_0053C020 (0x0053C020, 177 B)
+// By: dnb4ever | Flags: /O2 /Ot /Oy /G7 /Gd /GR /EHsc /Zp4
+// What it does: Updates state from a lookup of the stored index, and when the flag is set, refreshes a related entry.
+// ============================================================================
+// bin: pc
+// va: 0x0053C020
+// what: Updates state from a lookup of the stored index, and when the flag is set, refreshes a related entry.
+// how: read
+// tool: x86-msvc71-q27-auto-r001 (fine-tuned local model)
+// verify: python portal/verify.py reports/to_submit/pc_0053C020.cpp --va 0x0053C020 --bin pc --match 'sub_0053C020' --flags '/O2 /Ot /Oy /G7 /Gd /GR /EHsc /Zp4'
+// unit: same source as xb 0x0012E8E0 (sub_0012E8E0): its verified C++ with the addresses renamed (portal/scripts/port_twins.py)
+// origin-tool: the portal's starter code (no AI) (the xb match), carried over by port_twins.py
+
+// Same machine code as sub_00112370 (Proto 0x00112370), which was matched first;
+// its addresses and names were swapped for this function's.
+// sub_0053C020 (Proto 0x0012E8E0, 177 bytes)
+// Starter code written from the disassembly. Names and types are guesses; rename and
+// retype them as you work it out. Calls and globals already use their real addresses.
+
+struct Object
+{
+    int sub_004FB760(int);
+    int sub_004FB7D0();
+    void sub_004FF480(int);
+    void sub_004FF6C0(int, int, int);
+    int sub_00574010();
+};
+
+extern "C" char DAT_007B8C70[];
+extern "C" char DAT_007B8C8C[];
+extern "C" char DAT_007B8CBC[];
+extern "C" int __cdecl sub_00443A00(int);
+extern "C" bool __cdecl sub_005143A0(int);
+extern "C" int __cdecl sub_007027CC(int, int, int, int, int);
+
+class Class_0053C020
+{
+public:
+    void sub_0053C020(int a1, bool a2);
+    char m_pad00[0x8];
+    int m_Field08; // +0x08
+};
+
+void Class_0053C020::sub_0053C020(int a1, bool a2)
+{
+    int r_esi, t2, t4, t7, t9;
+
+    r_esi = ((Object*)a1)->sub_00574010();
+    t2 = m_Field08;
+    if (m_Field08 != -1) {
+        t4 = sub_00443A00(t2);
+        if (sub_007027CC(t4, 0, (int)DAT_007B8C70, (int)DAT_007B8CBC, 0)) {
+            ((Object*)r_esi)->sub_004FB760(t4);
+            ((Object*)r_esi)->sub_004FF6C0(0, 0, 1);
+        } else {
+            t7 = sub_007027CC(t4, 0, (int)DAT_007B8C70, (int)DAT_007B8C8C, 0);
+            if (!t7) goto L_89;
+            ((Object*)r_esi)->sub_004FB760(0);
+            if (sub_005143A0(t7)) goto L_89;
+            ((Object*)r_esi)->sub_004FF6C0(t7, 0, 1);
+        }
+    }
+L_89:
+    if (a2) {
+        t9 = ((Object*)r_esi)->sub_004FB7D0();
+        if (t9) {
+            if (*(int*)(t9 + 172) <= 0) goto L_AC;
+            ((Object*)r_esi)->sub_004FF480(t9);
+        }
+    }
+L_AC:
+    ;
 }
 
 // ============================================================================
@@ -176148,6 +176832,51 @@ void Class_00541550::sub_00541550()
 }
 
 // ============================================================================
+// [VERIFIED] sub_00541680 (0x00541680, 142 B)
+// By: dnb4ever | Flags: /O2 /Ot /Oy /G7 /Gd /GR /EHsc /Zp4
+// What it does: Returns true only when both flags are set and every check in the object's list passes for this id.
+// ============================================================================
+// bin: pc
+// va: 0x00541680
+// what: Returns true only when both flags are set and every check in the object's list passes for this id.
+// how: read
+// tool: claude-sonnet-5-5 (high effort)
+struct Cls;
+struct Obj {
+    virtual void v0();
+    virtual void v1();
+    virtual bool v2(Cls*, int);
+};
+extern "C" int __cdecl sub_00443A00(int);
+struct Cls {
+    bool sub_00541680();
+    Obj** sub_0053F9C0();
+    Obj** sub_0053FAB0(int* a, int* b);
+    char pad[0x20];
+    int f20;
+    char pad2[0x5c6 - 0x24];
+    bool f5c6;
+    bool f5c7;
+};
+
+bool Cls::sub_00541680()
+{
+    if (!f5c6 || !f5c7)
+        return false;
+    int id = sub_00443A00(f20);
+    bool r = (*sub_0053F9C0())->v2(this, id);
+    if (r) {
+        int count, start;
+        Obj** arr = sub_0053FAB0(&start, &count);
+        for (int i = start; i < count; i++) {
+            r = arr[i]->v2(this, id);
+            if (!r) break;
+        }
+    }
+    return r;
+}
+
+// ============================================================================
 // [VERIFIED] sub_00541B70 = AICommandSequencer::Abort (0x00541B70, 125 B)
 // By: RRutherrfordd (Founder) | Flags: /O2 /Ot /Oy /G7 /Gd /GR /EHsc /Zp4
 // ============================================================================
@@ -181570,6 +182299,65 @@ void Class_0054BD50::sub_0054BD50(Source_0054BD50* source)
 }
 
 // ============================================================================
+// [VERIFIED] sub_0054BD70 (0x0054BD70, 108 B)
+// By: dnb4ever | Flags: /O2 /Ot /Oy /G7 /Gd /GR /EHsc /Zp4
+// What it does: Stores two arguments, then forwards them to a linked object when its key matches this object's key.
+// ============================================================================
+// bin: pc
+// va: 0x0054BD70
+// what: Stores two arguments, then forwards them to a linked object when its key matches this object's key.
+// how: read
+// tool: x86-msvc71-q27-auto-r001 (fine-tuned local model)
+// verify: python portal/verify.py reports/to_submit/pc_0054BD70.cpp --va 0x0054BD70 --bin pc --match 'sub_0054BD70' --flags '/O2 /Ot /Oy /G7 /Gd /GR /EHsc /Zp4'
+// unit: same source as xb 0x0013D840 (sub_0013D840): its verified C++ with the addresses renamed (portal/scripts/port_twins.py)
+// origin-tool: the portal's starter code (no AI) (the xb match), carried over by port_twins.py
+
+struct Unk_0054BD70 {
+    char pad_00[0xD8]; /* off 0x0 */
+    int unkD8;         /* off 0xD8 */
+};
+
+struct Unk_0054BD70_2 {
+    void sub_00548930(int, int, int);
+    char pad_00[0x20]; /* off 0x0 */
+    int unk20;         /* off 0x20 */
+};
+
+struct Unk_0054BD70_3 {
+    void sub_004BF5B0(int);
+    int unk00; /* off 0x0 */
+};
+
+extern "C" int __cdecl sub_00443A00(int);
+
+class Class_0054BD70 {
+  public:
+    void sub_0054BD70(int arg0, int arg1);
+    char m_pad00[0x10];       /* off 0x00 */
+    int m_Field10;            // +0x10
+    char m_pad14[0x18];       /* off 0x14 */
+    int m_Field2C;            // +0x2C
+    char m_pad30[0x8];        /* off 0x30 */
+    Unk_0054BD70_3 m_Field38; // +0x38
+    int m_Field3C;            // +0x3C
+    int m_Field40;            // +0x40
+};
+
+void Class_0054BD70::sub_0054BD70(int arg0, int arg1) {
+    m_Field38.sub_004BF5B0(arg0);
+    m_Field3C = arg1;
+    m_Field40 = 0;
+    Unk_0054BD70_2 *ptr = (Unk_0054BD70_2 *)sub_00443A00(m_Field2C);
+    if (ptr) {
+        Unk_0054BD70 *other = (Unk_0054BD70 *)sub_00443A00(ptr->unk20);
+        if (other->unkD8 == m_Field10) {
+            int value = sub_00443A00(m_Field38.unk00);
+            ptr->sub_00548930(value, m_Field3C, m_Field40);
+        }
+    }
+}
+
+// ============================================================================
 // [VERIFIED] sub_0054BEB0 (0x0054BEB0, 28 B)
 // By: RRutherrfordd (Founder) | Flags: /O2 /Ot /Oy /G6 /Gd /GR /EHsc /Zp4
 // What it does: Says whether a timer value in an object is still above zero.
@@ -182475,6 +183263,62 @@ void sub_0054C580_Obj::sub_0054C580() {
     if (p == 0) return;
     if (*p == 0) return;
     f28 = sub_004C0880((int)p);
+}
+
+// ============================================================================
+// [VERIFIED] sub_0054C610 (0x0054C610, 208 B)
+// By: dnb4ever | Flags: /O2 /Ot /Oy /G6 /Gd /GR /EHsc /Zp4
+// What it does: Sets a float field to a table-selected constant plus an offset, chosen by a nibble of the current entry's data.
+// ============================================================================
+// bin: pc
+// va: 0x0054C610
+// what: Sets a float field to a table-selected constant plus an offset, chosen by a nibble of the current entry's data.
+// how: read
+// tool: claude-sonnet-5-5 (high effort)
+extern "C" float DAT_0072F994;
+extern "C" float DAT_00746120;
+extern "C" float DAT_00737760;
+extern "C" float DAT_007644E4;
+extern "C" float DAT_00737588;
+struct Obj {
+    char pad[0x24];
+    unsigned char* p24;
+    unsigned short w28;
+};
+struct Ent { int a, b, c; Obj* o; unsigned short idx; char pad[2]; };
+extern "C" bool __cdecl sub_0044ED80(Obj*);
+struct Cls {
+    void sub_0054C610();
+    char pad0[0x28];
+    float f28;
+    char pad1[0x38 - 0x2c];
+    Ent* ents;
+    char pad2[0xc0 - 0x3c];
+    short cur;
+    char pad3[0x108 - 0xc2];
+    float f108;
+};
+
+void Cls::sub_0054C610()
+{
+    if (sub_0044ED80(ents[cur].o)) {
+        unsigned short i = ents[cur].idx;
+        Obj* o = ents[cur].o;
+        unsigned char c;
+        if (o->p24 && i < o->w28)
+            c = o->p24[i] >> 4;
+        else
+            c = 0;
+        float f = DAT_0072F994;
+        switch (c) {
+        case 2: f = DAT_00746120; break;
+        case 3: f = DAT_00737760; break;
+        case 4: f = DAT_007644E4; break;
+        case 0:
+        case 5: f = DAT_00737588; break;
+        }
+        f28 = f + f108;
+    }
 }
 
 // ============================================================================
@@ -197536,6 +198380,71 @@ bool sub_005695A0_Obj::sub_005695A0(int a1, int a2, int* a3, int a4, bool a5) th
 }
 
 // ============================================================================
+// [VERIFIED] sub_00569630 (0x00569630, 126 B)
+// By: dnb4ever | Flags: /O2 /Ot /Oy /G7 /Gd /GR /EHsc /Zp4
+// What it does: Picks a sub-object by flag, copies three values if the index is in range, and returns true if its check passes.
+// ============================================================================
+// bin: pc
+// va: 0x00569630
+// what: Picks a sub-object by flag, copies three values if the index is in range, and returns true if its check passes.
+// how: read
+// tool: x86-msvc71-q27-auto-r001 (fine-tuned local model)
+// verify: python portal/verify.py reports/to_submit/pc_00569630.cpp --va 0x00569630 --bin pc --match 'sub_00569630' --flags '/O2 /Ot /Oy /G7 /Gd /GR /EHsc /Zp4'
+// unit: same source as xb 0x0015D870 (sub_0015D870): its verified C++ with the addresses renamed (portal/scripts/port_twins.py)
+// origin-tool: the portal's starter code (no AI) (the xb match), carried over by port_twins.py
+
+struct Unk_00569630_2 {
+    int unk00; /* off 0x00 */
+    int unk04; /* off 0x04 */
+    int unk08; /* off 0x08 */
+};
+
+struct Unk_00569630 {
+    bool sub_00569120(int, int);
+    bool unk00;        /* off 0x00 */
+    char pad_01[0xB];  /* off 0x01 */
+    int unk0C;         /* off 0x0C */
+    int unk10;         /* off 0x10 */
+    int unk14;         /* off 0x14 */
+    int unk18;         /* off 0x18 */
+    char pad_1C[0x38]; /* off 0x1C */
+    bool unk54;        /* off 0x54 */
+};
+
+class Class_00569630 {
+  public:
+    bool sub_00569630(int arg0, int arg1, int arg2, int arg3, bool arg4);
+    char m_pad00[0xB4];      /* off 0x00 */
+    unsigned int m_FieldB4;  /* off 0xB4 */
+    bool m_FieldB8;          /* off 0xB8 */
+    char m_padB9[0x13];      /* off 0xB9 */
+    Unk_00569630 m_FieldCC;  /* off 0xCC */
+    char m_pad124[0x40];     /* off 0x124 */
+    Unk_00569630 m_Field164; /* off 0x164 */
+};
+
+bool Class_00569630::sub_00569630(int arg0, int arg1, int arg2, int arg3, bool arg4) {
+    Unk_00569630 *obj = &m_Field164;
+    if (!m_FieldB8) {
+        obj = &m_FieldCC;
+    }
+    if (!obj->sub_00569120(arg0, arg1)) {
+        return false;
+    }
+    if (arg3 >= 0 && arg3 < 4) {
+        Unk_00569630_2 *ptr = (Unk_00569630_2 *)arg2;
+        obj->unk0C = arg3;
+        obj->unk10 = ptr->unk00;
+        obj->unk14 = ptr->unk04;
+        obj->unk18 = ptr->unk08;
+    }
+    obj->unk00 = arg4;
+    obj->unk54 = true;
+    m_FieldB4 |= (unsigned int)(!m_FieldB8 ? 16 : 32);
+    return true;
+}
+
+// ============================================================================
 // [VERIFIED] sub_0056A340 (0x0056A340, 19 B)
 // By: RRutherrfordd (Founder) | Flags: /O2 /Ot /Oy /G6 /Gd /GR /EHsc /Zp4
 // What it does: Calls sub_0015C2E0 with its argument and the global at 0x42E6E8.
@@ -201449,6 +202358,75 @@ void Class_0056F990::sub_0056F990()
     m_Field14 = -1;
     m_Field18 = 0;
     ((Object*)(int)this + 28)->sub_004BF5B0(0);
+}
+
+// ============================================================================
+// [VERIFIED] sub_0056FB60 (0x0056FB60, 94 B)
+// By: dnb4ever | Flags: /O2 /Ot /Oy /G6 /Gd /GR /EHsc /Zp4
+// What it does: Probably runs a cleanup sequence on this object and returns true when its first check passes.
+// ============================================================================
+// bin: pc
+// va: 0x0056FB60
+// what: Probably runs a cleanup sequence on this object and returns true when its first check passes.
+// how: read
+// tool: glm
+// sub_0056FB60: thiscall bool(); this+0x4c object, bl result accumulator
+extern "C" void* __cdecl sub_0055F0D0();
+extern "C" void __cdecl sub_0042C100(void* a1);
+extern "C" void* __stdcall sub_00430570(int a1, int a2, int a3);
+extern "C" void* DAT_00825A78;
+
+class Cls_005755D0
+{
+public:
+    int sub_005755D0();
+};
+
+class Cls_00572AB0
+{
+public:
+    void sub_00572AB0();
+};
+
+class Cls_00561180
+{
+public:
+    void sub_00561180(void* a1, int a2);
+};
+
+class Cls_00431160
+{
+public:
+    void sub_00431160();
+};
+
+class Class_0056FB60
+{
+public:
+    char pad[0x4c];
+    void* obj; // +0x4c
+
+    bool sub_0056FB60();
+};
+
+bool Class_0056FB60::sub_0056FB60()
+{
+    bool result = false;
+
+    if (((Cls_005755D0*)obj)->sub_005755D0() != 0) {
+        ((Cls_00572AB0*)obj)->sub_00572AB0();
+        if (DAT_00825A78 != 0) {
+            void* p = obj;
+            if (p == DAT_00825A78) {
+                Cls_00561180* o = (Cls_00561180*)sub_0055F0D0();
+                o->sub_00561180(p, 0);
+                sub_0042C100(p);
+                ((Cls_00431160*)sub_00430570(0x77, 0, 0))->sub_00431160();
+            }
+        }
+        result = true;
+    }
+    return result;
 }
 
 // ============================================================================
@@ -214370,6 +215348,62 @@ L_6B:
 }
 
 // ============================================================================
+// [VERIFIED] sub_00582DF0 (0x00582DF0, 153 B)
+// By: dnb4ever | Flags: /O2 /Ot /Oy /G7 /Gd /GR /EHsc /Zp4
+// What it does: Returns true when the resolved object is in state one, its flags are clear, and a stored float exceeds a threshold.
+// ============================================================================
+// bin: pc
+// va: 0x00582DF0
+// what: Returns true when the resolved object is in state one, its flags are clear, and a stored float exceeds a threshold.
+// how: read
+// tool: x86-msvc71-q27-auto-r001 (fine-tuned local model)
+extern "C" float DAT_00764544;
+extern "C" int __cdecl sub_00443A00(int);
+
+struct Object {
+    int sub_00636650();
+    int sub_00636740();
+};
+
+class Class_00582DF0 {
+public:
+    bool sub_00582DF0();
+    char m_pad00[0x90];
+    int m_Field90;
+};
+
+bool Class_00582DF0::sub_00582DF0() {
+    int r_esi, r_ebx, r_edi, t3;
+    float local_4;
+
+    r_esi = sub_00443A00(m_Field90);
+    if (r_esi) {
+        if (*(int*)(r_esi + 200) != 1) goto L_93;
+        r_ebx = ((Object*)r_esi)->sub_00636740();
+        r_edi = ((Object*)r_esi)->sub_00636650();
+        r_edi += 1660;
+        if (!r_edi) goto L_93;
+        if (!r_ebx) goto L_93;
+        local_4 = -1.0f;
+        t3 = ((Object*)r_esi)->sub_00636650();
+        if (t3) {
+            t3 += 72;
+            if (!t3) goto L_63;
+            local_4 = *(float*)(t3 + 452);
+        }
+L_63:
+        if (*(unsigned char*)(r_edi + 96) & 32) goto L_93;
+        if (*(unsigned char*)(r_ebx + 256) & 2) goto L_93;
+        if (*(unsigned char*)(r_ebx + 1324)) goto L_93;
+        if (local_4 > DAT_00764544) {
+            return true;
+        }
+    }
+L_93:
+    return false;
+}
+
+// ============================================================================
 // [VERIFIED] sub_00582E90 (0x00582E90, 69 B)
 // By: RRutherrfordd (Founder) | Flags: /O2 /Ot /Oy /G6 /Gd /GR /EHsc /Zp4
 // ============================================================================
@@ -221434,6 +222468,58 @@ L_5F:
 }
 
 // ============================================================================
+// [VERIFIED] sub_0058ADB0 (0x0058ADB0, 177 B)
+// By: dnb4ever | Flags: /O2 /Ot /Oy /G7 /Gd /GR /EHsc /Zp4
+// What it does: Stores a changed mode, then activates matching state objects, or else calls a fallback routine.
+// ============================================================================
+// bin: pc
+// va: 0x0058ADB0
+// what: Stores a changed mode, then activates matching state objects, or else calls a fallback routine.
+// how: read
+// tool: claude-sonnet-5-5 (high effort)
+struct Obj {
+    void sub_00564DA0();
+    void sub_00431160();
+    void sub_00431110();
+    void sub_00401EB0(int, int);
+};
+struct Glob { char pad[0x1ac]; Obj* o; };
+extern "C" char DAT_00749A4C[];
+extern "C" Glob* DAT_00825A78;
+Obj* __stdcall sub_00430570(int, int, int);
+Obj* __stdcall sub_00430570(int, float, int);
+extern "C" char* __cdecl sub_00443A00(int);
+extern "C" void __cdecl sub_004A4500(char*);
+
+struct Cls {
+    void sub_0058ADB0(int a);
+    void sub_0058AD50();
+    char pad[0x30];
+    int f30, f34;
+    float f38, f3c, f40;
+};
+
+void Cls::sub_0058ADB0(int a)
+{
+    if (a != f34) {
+        sub_00443A00(f30)[0x2a1] = 1;
+        sub_004A4500(DAT_00749A4C);
+        if (a == 1) {
+            ((Obj*)sub_00443A00(f30))->sub_00564DA0();
+            f34 = a;
+            sub_00430570(0x7a, a, 0)->sub_00431160();
+            sub_00430570(0x2b, f40 - f38, 0)->sub_00431110();
+            sub_00430570(0x2c, f40, 0)->sub_00431110();
+            Obj* o = DAT_00825A78->o;
+            if (o)
+                o->sub_00401EB0(0xd, 0);
+        } else {
+            sub_0058AD50();
+        }
+    }
+}
+
+// ============================================================================
 // [VERIFIED] sub_0058AEF0 (0x0058AEF0, 17 B)
 // By: RRutherrfordd (Founder) | Flags: /O2 /Ot /Oy /G6 /Gd /GR /EHsc /Zp4
 // ============================================================================
@@ -224934,6 +226020,31 @@ NISDriveWorldStreamerAction::~NISDriveWorldStreamerAction()
         m_Field08->vfunc_01();
         m_Field08 = 0;
     }
+}
+
+// ============================================================================
+// [VERIFIED] sub_00591230 = NISCharacterAnimationAction::NISCharacterAnimationAction (0x00591230, 113 B)
+// By: dnb4ever | Flags: /O2 /Ot /Oy /G6 /Gd /GR /EHsc /Zp4
+// What it does: Zeroes this object's fields and, given a non-null target, stores it and notifies the target.
+// ============================================================================
+// bin: pc
+// va: 0x00591230
+// what: Zeroes this object's fields and, given a non-null target, stores it and notifies the target.
+// how: read
+// tool: claude-sonnet-5-5 (high effort)
+// verify: python portal/verify.py x --match ??0Derived@@QAE@PAUTgt@@H@Z
+struct Tgt { virtual void f(); };
+struct FightAction { virtual void a(); int p; FightAction(); ~FightAction(); };
+struct Listener { virtual void b(); };
+struct Derived : FightAction, Listener {
+    Tgt *t; int x, y, z; int pad; char c0, c1;
+    Derived(Tgt *p, int q);
+    virtual void a();
+    virtual void b();
+};
+Derived::Derived(Tgt *p, int q) {
+    t = 0; x = 0; y = 0; z = 0; c0 = 0; c1 = 0;
+    if (p) { t = p; p->f(); }
 }
 
 // ============================================================================
@@ -237053,6 +238164,61 @@ void Class_005A1700::sub_005A1700(int a1)
 }
 
 // ============================================================================
+// [VERIFIED] sub_005A1860 (0x005A1860, 217 B)
+// By: dnb4ever | Flags: /O2 /Ot /Oy /G7 /Gd /GR /EHsc /Zp4
+// What it does: Builds one of two colored parameter sets by flag, submits it, then calls a method on the created object.
+// ============================================================================
+// bin: pc
+// va: 0x005A1860
+// what: Builds one of two colored parameter sets by flag, submits it, then calls a method on the created object.
+// how: read
+// tool: claude-sonnet-5-5 (high effort)
+struct Col { int r, g, b, a; };
+struct Param { float x, y, z; Col c; void sub_00462000(); };
+struct Object { void sub_00431160(); };
+extern "C" Object* __stdcall sub_00430570(int, int, int);
+extern "C" void __cdecl sub_005CC7E0(float, float, float, Param, int);
+
+struct Cls {
+    void sub_005A1860(bool a);
+    char pad[0xaa];
+    bool fAA;
+};
+
+void Cls::sub_005A1860(bool a)
+{
+    Object* o;
+    if (a) {
+        Param p;
+        if (fAA) {
+            p.sub_00462000();
+            p.y = -100.0f;
+            p.z = -100.0f;
+            p.x = 100.0f;
+            p.c.r = 0;
+            p.c.g = 0;
+            p.c.b = 0;
+            p.c.a = 0;
+            sub_005CC7E0(0, -1.0f, 0, p, 0);
+        } else {
+            p.sub_00462000();
+            p.y = -10.0f;
+            p.z = -20.0f;
+            p.x = -55.0f;
+            p.c.r = 100;
+            p.c.g = 200;
+            p.c.b = 100;
+            p.c.a = 100;
+            sub_005CC7E0(4.0f, -1.0f, 1.0f, p, 0);
+        }
+        o = sub_00430570(0xcf, 1, 0);
+    } else {
+        o = sub_00430570(0xcf, 0, 0);
+    }
+    o->sub_00431160();
+}
+
+// ============================================================================
 // [VERIFIED] sub_005A1940 (0x005A1940, 154 B)
 // By: dnb4ever | Flags: /O2 /Ot /Oy /G6 /Gd /GR /EHsc /Zp4
 // What it does: Probably sends a set of update calls to child objects, with different targets for each of two modes.
@@ -241652,6 +242818,53 @@ bool __cdecl sub_005AF0F0(int a1)
 }
 
 // ============================================================================
+// [VERIFIED] sub_005AF120 (0x005AF120, 151 B)
+// By: dnb4ever | Flags: /O2 /Ot /Oy /G7 /Gd /GR /EHsc /Zp4
+// What it does: Finds the first list entry matching the argument, clears some of its flag bits and a field, and returns true.
+// ============================================================================
+// bin: pc
+// va: 0x005AF120
+// what: Finds the first list entry matching the argument, clears some of its flag bits and a field, and returns true.
+// how: read
+// tool: x86-msvc71-q27-auto-r001 (fine-tuned local model)
+extern "C" char DAT_007D445C[];
+extern "C" char DAT_007B8C70[];
+extern "C" int __cdecl sub_005AEA20(void);
+extern "C" int __cdecl sub_00443A00(int);
+extern "C" int __cdecl sub_007027CC(int, int, int, int, int);
+extern "C" void __cdecl sub_005AECA0(int);
+
+struct Obj_005AF120 {
+    void sub_004BF5B0(int);
+};
+
+extern "C" bool __cdecl sub_005AF120(int a1) {
+    int r_ebx = sub_005AEA20();
+    int r_ebp = sub_00443A00(a1);
+    if (r_ebp != 0) {
+        if (r_ebx != 0) {
+            int count = *(short*)(r_ebx + 0x38);
+            int r_edi = 0;
+            if (count > 0) {
+                do {
+                    int val = *(int*)(*(int*)(r_ebx + 0x30) + (short)r_edi * 4);
+                    int r_esi = sub_007027CC(val, 0, (int)DAT_007B8C70, (int)DAT_007D445C, 0);
+                    if (sub_00443A00(*(int*)(r_esi + 0x30)) == r_ebp) {
+                        ((Obj_005AF120*)(r_esi + 0x30))->sub_004BF5B0(0);
+                        *(unsigned char*)(r_esi + 0x45) &= 0xf5;
+                        *(int*)(r_esi + 0x34) = 0;
+                        sub_005AECA0(r_esi);
+                        return true;
+                    }
+                    r_edi += 1;
+                } while (r_edi < count);
+            }
+        }
+    }
+    return false;
+}
+
+// ============================================================================
 // [VERIFIED] sub_005AF6D0 = MiniHUDElement::MiniHUDElement (0x005AF6D0, 40 B)
 // By: RRutherrfordd (Founder) | Flags: /O2 /Ot /Oy /G6 /Gd /GR /EHsc /Zp4
 // ============================================================================
@@ -241780,6 +242993,61 @@ void Class_005AF8E0::sub_005AF8E0()
             v36(0, 1);
         }
     }
+}
+
+// ============================================================================
+// [VERIFIED] sub_005AF920 (0x005AF920, 218 B)
+// By: dnb4ever | Flags: /O2 /Ot /Oy /G7 /Gd /GR /EHsc /Zp4
+// What it does: Builds one of two colored parameter sets chosen by a flag bit, submits it, and calls a method on the result.
+// ============================================================================
+// bin: pc
+// va: 0x005AF920
+// what: Builds one of two colored parameter sets chosen by a flag bit, submits it, and calls a method on the result.
+// how: read
+// tool: claude-sonnet-5-5 (high effort)
+struct Col { int r, g, b, a; };
+struct Param { float x, y, z; Col c; void sub_00462000(); };
+struct Object { void sub_00431160(); };
+extern "C" Object* __stdcall sub_00430570(int, int, int);
+extern "C" void __cdecl sub_005CC7E0(float, float, float, Param, int);
+
+struct Cls {
+    void sub_005AF920(bool a);
+    char pad[0xa0];
+    unsigned fA0;
+};
+
+void Cls::sub_005AF920(bool a)
+{
+    Object* o;
+    if (a) {
+        Param p;
+        if (fA0 & 8) {
+            p.sub_00462000();
+            p.y = -100.0f;
+            p.z = -100.0f;
+            p.x = 100.0f;
+            p.c.r = 0;
+            p.c.g = 0;
+            p.c.b = 0;
+            p.c.a = 0;
+            sub_005CC7E0(0, -1.0f, 1.0f, p, 0);
+        } else {
+            p.sub_00462000();
+            p.y = -10.0f;
+            p.z = -20.0f;
+            p.x = -55.0f;
+            p.c.r = 100;
+            p.c.g = 100;
+            p.c.b = 100;
+            p.c.a = 100;
+            sub_005CC7E0(4.0f, -1.0f, 1.0f, p, 0);
+        }
+        o = sub_00430570(0xcf, 1, 0);
+    } else {
+        o = sub_00430570(0xcf, 0, 0);
+    }
+    o->sub_00431160();
 }
 
 // ============================================================================
@@ -242082,6 +243350,44 @@ void Class_005B07D0::sub_005B07D0()
     m_Field90 = (Field90*)r_eax;
     r_eax = ((Object*)r_eax)->sub_005DADC0(0x437F0000, 0x40A00000, 0, 16);
     m_Field90->sub_005DB370();
+}
+
+// ============================================================================
+// [VERIFIED] sub_005B0A90 (0x005B0A90, 90 B)
+// By: dnb4ever | Flags: /O2 /Ot /Oy /G7 /Gd /GR /EHsc /Zp4
+// What it does: Skips work if the manager check passes; otherwise notifies a sub-object, then calls a flagged virtual slot.
+// ============================================================================
+// bin: pc
+// va: 0x005B0A90
+// what: Skips work if the manager check passes; otherwise notifies a sub-object, then calls a flagged virtual slot.
+// how: read
+// tool: claude-sonnet-5-5 (high effort)
+struct Sub { virtual void v0(); virtual void v1(); virtual void v2(); virtual void v3(); virtual void v4(); virtual void v5(); virtual void v6(int, const char*); };
+struct S { char b; };
+struct Glob { bool sub_005A9840(int); void sub_005AAB50(S); };
+extern "C" Glob* DAT_00827514;
+extern "C" const char DAT_0074FDAC[];
+struct Obj {
+#define V4(n) virtual void n##a(); virtual void n##b(); virtual void n##c(); virtual void n##d();
+    V4(a) V4(b) V4(c) V4(d) V4(e) V4(f) V4(g) V4(h) V4(i)
+    virtual void slot36();
+    virtual void slot37(bool, int);
+    char pad[0x60 - 4];
+    unsigned char f60;
+    char pad2[0x13];
+    Sub* f74;
+    void sub_005B0A90();
+};
+void Obj::sub_005B0A90()
+{
+    if (DAT_00827514->sub_005A9840(1))
+        return;
+    if (f74)
+        f74->v6(0, DAT_0074FDAC);
+    S s;
+    s.b = (f60 >> 4) & 1;
+    slot37(s.b == 0, 0);
+    DAT_00827514->sub_005AAB50(s);
 }
 
 // ============================================================================
@@ -242642,6 +243948,39 @@ Class_005B1DC0* Class_005B1DC0::sub_005B1DC0(int a1, float a2)
     m_Field00 = (int)DAT_00750248;
     m_Field0C = a2;
     return this;
+}
+
+// ============================================================================
+// [VERIFIED] sub_005B1E70 (0x005B1E70, 90 B)
+// By: dnb4ever | Flags: /O2 /Ot /Oy /G7 /Gd /GR /EHsc /Zp4
+// ============================================================================
+// Same machine code as sub_005B6B10 (PC 0x005B6B10), which was matched first;
+// its addresses and names were swapped for this function's.
+// bin: pc
+// va: 0x005B1E70
+// what: Skips work if the manager check passes; otherwise notifies a sub-object and runs a flagged virtual call.
+// how: read
+// tool: claude-sonnet-5-5 (high effort)
+struct Obj { virtual void a0(); virtual void a1(); virtual void a2(); virtual void a3(); virtual void a4(); virtual void a5(); virtual void a6(int,int); };
+struct Mgr { bool sub_005A9840(int); void sub_005AAB50(bool); };
+extern Mgr* DAT_00827514;
+extern int DAT_0074FDAC;
+struct Thing {
+  virtual void b0(); virtual void b1(); virtual void b2(); virtual void b3(); virtual void b4(); virtual void b5(); virtual void b6(); virtual void b7(); virtual void b8(); virtual void b9();
+  virtual void c0(); virtual void c1(); virtual void c2(); virtual void c3(); virtual void c4(); virtual void c5(); virtual void c6(); virtual void c7(); virtual void c8(); virtual void c9();
+  virtual void d0(); virtual void d1(); virtual void d2(); virtual void d3(); virtual void d4(); virtual void d5(); virtual void d6(); virtual void d7(); virtual void d8(); virtual void d9();
+  virtual void e0(); virtual void e1(); virtual void e2(); virtual void e3(); virtual void e4(); virtual void e5(); virtual void e6();
+  virtual void v37(bool, int);
+  char pad[0x5c]; unsigned char m60; char pad2[0xb]; Obj* m6c;
+  void sub_005B1E70();
+};
+void Thing::sub_005B1E70() {
+  if (!DAT_00827514->sub_005A9840(1)) {
+    if (m6c) m6c->a6(0, (int)&DAT_0074FDAC);
+    bool c = (m60 >> 4) & 1;
+    v37(!c, 0);
+    DAT_00827514->sub_005AAB50(c);
+  }
 }
 
 // ============================================================================
@@ -244841,6 +246180,38 @@ void Class_005B6A90::sub_005B6A90()
         ((Base_005A9130*)DAT_00827514)->sub_005A9130((int)DAT_0074FFE0);
     }
     ((Vt36_005B6A90*)this)->v36(0, 1);
+}
+
+// ============================================================================
+// [VERIFIED] sub_005B6B10 (0x005B6B10, 90 B)
+// By: dnb4ever | Flags: /O2 /Ot /Oy /G7 /Gd /GR /EHsc /Zp4
+// What it does: Skips work if the manager check passes; otherwise notifies a sub-object and runs a flagged virtual call.
+// ============================================================================
+// bin: pc
+// va: 0x005B6B10
+// what: Skips work if the manager check passes; otherwise notifies a sub-object and runs a flagged virtual call.
+// how: read
+// tool: claude-sonnet-5-5 (high effort)
+struct Obj { virtual void a0(); virtual void a1(); virtual void a2(); virtual void a3(); virtual void a4(); virtual void a5(); virtual void a6(int,int); };
+struct Mgr { bool sub_005A9840(int); void sub_005AAB50(bool); };
+extern Mgr* DAT_00827514;
+extern int DAT_00750F88;
+struct Thing {
+  virtual void b0(); virtual void b1(); virtual void b2(); virtual void b3(); virtual void b4(); virtual void b5(); virtual void b6(); virtual void b7(); virtual void b8(); virtual void b9();
+  virtual void c0(); virtual void c1(); virtual void c2(); virtual void c3(); virtual void c4(); virtual void c5(); virtual void c6(); virtual void c7(); virtual void c8(); virtual void c9();
+  virtual void d0(); virtual void d1(); virtual void d2(); virtual void d3(); virtual void d4(); virtual void d5(); virtual void d6(); virtual void d7(); virtual void d8(); virtual void d9();
+  virtual void e0(); virtual void e1(); virtual void e2(); virtual void e3(); virtual void e4(); virtual void e5(); virtual void e6();
+  virtual void v37(bool, int);
+  char pad[0x5c]; unsigned char m60; char pad2[0xb]; Obj* m6c;
+  void sub_005B6B10();
+};
+void Thing::sub_005B6B10() {
+  if (!DAT_00827514->sub_005A9840(1)) {
+    if (m6c) m6c->a6(0, (int)&DAT_00750F88);
+    bool c = (m60 >> 4) & 1;
+    v37(!c, 0);
+    DAT_00827514->sub_005AAB50(c);
+  }
 }
 
 // ============================================================================
@@ -258149,6 +259520,93 @@ void Class_005D2B10::sub_005D2B10()
 }
 
 // ============================================================================
+// [VERIFIED] sub_005D2B20 = Script::HUDTapePlayer_GetMixIndex (0x005D2B20, 233 B)
+// By: dnb4ever | Flags: /O2 /Ot /Oy /G6 /Gd /GR /EHsc /Zp4
+// What it does: Maps a text argument's leading letters to a fixed mix index from 1 to 13, or returns -1 if none match.
+// ============================================================================
+// bin: pc
+// va: 0x005D2B20
+// what: Maps a text argument's leading letters to a fixed mix index from 1 to 13, or returns -1 if none match.
+// how: read
+// tool: x86-msvc71-q27-auto-r001 (fine-tuned local model)
+// verify: python portal/verify.py reports/to_submit/pc_005D2B20.cpp --va 0x005D2B20 --bin pc --match 'HUDTapePlayer_GetMixIndex'
+// origin-what: Script command HUDTapePlayer_GetMixIndex: 1 for "8", 2 for "c[uU]", 3 for "h", 4 for "la", 5 for "re", 6 for "rt", 7 for "ro", 8 for "rs", 13 for "li", -1 otherwise.
+// origin-how: twin
+// unit: same source as xb 0x001BED50 (xb_001BED50): its verified C++ with the addresses renamed (portal/scripts/port_twins.py)
+// origin-tool: Claude Fable 5.2 (from the bytes) (the xb match), carried over by port_twins.py
+
+struct ScriptObject
+{
+    virtual void vfunc_00();
+};
+
+struct ScriptArray
+{
+    int Size() { return m_Size; }
+    ScriptObject* Get(int index) { return m_Data[index]; }
+    int m_Field00;
+    int m_Size;
+    ScriptObject** m_Data;
+};
+
+// The object a text argument names, looked up by the script engine and handed over (no type information).
+struct Class_0002C6A0
+{
+    virtual void vfunc_00();
+};
+
+extern "C" Class_0002C6A0* __cdecl sub_0002C6A0(const char* name);
+
+namespace Script {
+
+int __cdecl HUDTapePlayer_GetMixIndex(void* object, int argc, const char** argv)
+{
+    const char* text = argv[1];
+    if (*text == '8') {
+        return 1;
+    }
+    if (*text == 'c' || *text == 'C') {
+        if (text[2] == 'u' || text[2] == 'U') {
+            return 2;
+        }
+    }
+    if (*text == 'h' || *text == 'H') {
+        return 3;
+    }
+    if (*text == 'l' || *text == 'L') {
+        if (text[1] == 'a' || text[1] == 'A') {
+            return 4;
+        }
+    }
+    if (*text == 'l' || *text == 'L') {
+        if (text[1] == 'i' || text[1] == 'I') {
+            return 13;
+        }
+    }
+    if (*text == 'r' || *text == 'R') {
+        if (text[1] == 'o' || text[1] == 'O') {
+            return 7;
+        }
+    }
+    if (*text == 'r' || *text == 'R') {
+        if (text[5] == 'e' || text[5] == 'E') {
+            return 5;
+        }
+    }
+    if (*text == 'r' || *text == 'R') {
+        if (text[5] == 't' || text[5] == 'T') {
+            return 6;
+        }
+    }
+    if (*text == 's' || *text == 'S') {
+        return 8;
+    }
+    return -1;
+}
+
+}
+
+// ============================================================================
 // [VERIFIED] sub_005D2C10 = ConcreteClassRep<HUDTapePlayer>::ConcreteClassRep (0x005D2C10, 115 B)
 // By: RRutherrfordd (Founder) | Flags: /O2 /Ot /Oy /G6 /Gd /GR /EHsc /Zp4
 // What it does: Builds the script class record for HUDTapePlayer: stores its name, sets type byte +0x28 to 9 and adds it to the list of script classes (0x00495680).
@@ -261436,6 +262894,59 @@ int Class_005D7340::sub_005D7340()
         ((Object*)t14)->vfunc_17(0);
     }
     return m_Field2C;
+}
+
+// ============================================================================
+// [VERIFIED] sub_005D73F0 (0x005D73F0, 114 B)
+// By: dnb4ever | Flags: /O2 /Ot /Oy /G7 /Gd /GR /EHsc /Zp4
+// What it does: Checks a per-type limit, then stores the argument in the first free of 20 slots, returning its index or -1.
+// ============================================================================
+// bin: pc
+// va: 0x005D73F0
+// what: Checks a per-type limit, then stores the argument in the first free of 20 slots, returning its index or -1.
+// how: read
+// tool: x86-msvc71-q27-auto-r001 (fine-tuned local model)
+// verify: python portal/verify.py reports/to_submit/pc_005D73F0.cpp --va 0x005D73F0 --bin pc --match 'sub_005D73F0' --flags '/O2 /Ot /Oy /G7 /Gd /GR /EHsc /Zp4'
+// unit: same source as xb 0x001A03D0 (sub_001A03D0): its verified C++ with the addresses renamed (portal/scripts/port_twins.py)
+// origin-tool: the portal's starter code (no AI) (the xb match), carried over by port_twins.py
+
+class Class_005D73F0 {
+  public:
+    int sub_005D73F0(int arg0);
+    int sub_005D69B0(int);
+    char m_pad00[0x7C]; /* off 0x0 */
+    int m_Field7C[20];  /* off 0x7C */
+};
+
+int Class_005D73F0::sub_005D73F0(int arg0) {
+    int i;
+
+    if (arg0 == 2) {
+        if (sub_005D69B0(arg0) > 2) {
+            return -1;
+        }
+    } else if (arg0 == 3) {
+        if (sub_005D69B0(arg0) > 2) {
+            return -1;
+        }
+    } else if (arg0 == 0) {
+        if (sub_005D69B0(arg0) > 3) {
+            return -1;
+        }
+    } else if (arg0 == 4) {
+        if (sub_005D69B0(arg0) > arg0) {
+            return -1;
+        }
+    }
+
+    for (i = 0; i < 20; i++) {
+        if (m_Field7C[i] == -1) {
+            m_Field7C[i] = arg0;
+            return i;
+        }
+    }
+
+    return -1;
 }
 
 // ============================================================================
@@ -280294,6 +281805,42 @@ extern "C" int __cdecl sub_005FABD0(int obj, int obj2)
         }
     }
     return result;
+}
+
+// ============================================================================
+// [VERIFIED] sub_005FB570 (0x005FB570, 66 B)
+// By: dnb4ever | Flags: /O2 /Ot /Oy /G6 /Gd /GR /EHsc /Zp4
+// What it does: Stores a lookup result at the write position and advances it, if the lookup succeeds and space remains.
+// ============================================================================
+// bin: pc
+// va: 0x005FB570
+// what: Stores a lookup result at the write position and advances it, if the lookup succeeds and space remains.
+// how: read
+// tool: model not recorded
+extern "C" int DAT_0082C020;
+
+struct Mgr {
+    int sub_006027F0(int a, int b);
+};
+
+struct Class_005FB570 {
+    char pad[0x9C];
+    unsigned int m_9C;
+    volatile unsigned int m_A0;
+    void sub_005FB570(int a1);
+};
+
+void Class_005FB570::sub_005FB570(int a1) {
+    int r = ((Mgr*)DAT_0082C020)->sub_006027F0(a1, 0);
+    if (r) {
+        unsigned int p = m_9C;
+        if (p != m_A0 && p < m_A0) {
+            m_9C = p + 4;
+            if (p) {
+                *(int*)p = r;
+            }
+        }
+    }
 }
 
 // ============================================================================
@@ -352671,6 +354218,65 @@ void Light::SetDecayRotationY(float angle)
 }
 
 // ============================================================================
+// [VERIFIED] sub_00688D70 (0x00688D70, 155 B)
+// By: dnb4ever | Flags: /O2 /Ot /Oy /G6 /Gd /GR /EHsc /Zp4
+// What it does: Copies selected fields from another record, clears some, sets a default, and returns this object.
+// ============================================================================
+// bin: pc
+// va: 0x00688D70
+// what: Copies selected fields from another record, clears some, sets a default, and returns this object.
+// how: read
+// tool: model not recorded
+extern "C" char DAT_0076a15c[];
+
+struct Vec3i {
+  int x, y, z;
+};
+
+struct Rec {
+  void* vt;
+  char pad4[8];
+  unsigned char b0c;
+  unsigned char b0d;
+  unsigned char b0e;
+  unsigned char b0f;
+  volatile int f10;
+  char pad14[4];
+  Vec3i v18;
+  int f24;
+  int f28;
+  Vec3i v2c;
+  Vec3i v38;
+  int f44;
+  volatile int f48;
+  volatile int f4c;
+  unsigned long f50;
+  void sub_00668410(const void* s);
+  Rec* sub_00688D70(const void* s);
+};
+
+Rec* Rec::sub_00688D70(const void* s) {
+  const Rec* o = (const Rec*)s;
+  do { sub_00668410(s); } while (0);
+  vt = DAT_0076a15c;
+  b0c = 0;
+  b0d = o->b0d;
+  b0e = o->b0e;
+  b0f = 0;
+  f10 = o->f10;
+  v18 = o->v18;
+  f24 = -1;
+  f28 = o->f28;
+  v2c = o->v2c;
+  v38 = o->v38;
+  f44 = o->f44;
+  f48 = o->f48;
+  f4c = 0;
+  f50 = o->f50;
+  return this;
+}
+
+// ============================================================================
 // [VERIFIED] sub_00689170 (0x00689170, 44 B)
 // By: RRutherrfordd (Founder) | Flags: /O2 /Ot /Oy /G6 /Gd /GR /EHsc /Zp4
 // ============================================================================
@@ -361860,6 +363466,56 @@ void Class_006A34C0::sub_006A34C0()
 }
 
 // ============================================================================
+// [VERIFIED] sub_006A35F0 = pure3d::frontend::RoundedRectangle::~RoundedRectangle (0x006A35F0, 116 B)
+// By: dnb4ever | Flags: /O2 /Ot /Oy /G7 /Gd /GR /EHsc /Zp4
+// What it does: Resets the vtable, decrements a counter, releases a held object when the count allows, then runs base cleanup.
+// ============================================================================
+// bin: pc
+// va: 0x006A35F0
+// what: Resets the vtable, decrements a counter, releases a held object when the count allows, then runs base cleanup.
+// how: read
+// tool: glm
+// verify: python portal/verify.py x --match @sub_006A35F0@4
+extern "C" char DAT_0076BD0C;
+extern "C" int DAT_00859C9C;
+
+class Iface {
+public:
+    virtual void vm0() = 0;
+    virtual void vm1() = 0;
+    virtual int vm2() = 0;
+};
+
+extern "C" Iface* DAT_00859CA4;
+extern "C" Iface* DAT_00859CA0;
+
+class Foo {
+public:
+    void* vt;
+};
+
+extern "C" void __fastcall sub_006735D0(Foo* self);
+
+extern "C" void __fastcall sub_006A35F0(Foo* self) {
+    self->vt = &DAT_0076BD0C;
+    DAT_00859C9C -= 1;
+    if (DAT_00859CA4 != 0) {
+        int r = DAT_00859CA4->vm2();
+        bool small = (r <= 1);
+        DAT_00859CA4->vm1();
+        if (small) DAT_00859CA4 = 0;
+    }
+    if (DAT_00859C9C <= 0) {
+        if (DAT_00859CA0 != 0) {
+            DAT_00859CA0->vm1();
+            DAT_00859CA0 = 0;
+            DAT_00859C9C = 0;
+        }
+    }
+    sub_006735D0(self);
+}
+
+// ============================================================================
 // [VERIFIED] sub_006A4060 = pure3d::frontend::Group::Group (0x006A4060, 25 B)
 // By: NoahBPeterson | Flags: /O2 /Ot /Oy /G6 /Gd /GR /EHsc /Zp4
 // ============================================================================
@@ -367657,6 +369313,69 @@ int __stdcall sub_006C4BD0(int a1, int a2, float a3)
 }
 
 // ============================================================================
+// [VERIFIED] sub_006C4BF0 (0x006C4BF0, 120 B)
+// By: dnb4ever | Flags: /O2 /Ot /Oy /G7 /Gd /GR /EHsc /Zp4
+// What it does: Returns 0 if a pre-check matches, else the first 32-byte entry matching the argument, or 0 if none.
+// ============================================================================
+// bin: pc
+// va: 0x006C4BF0
+// what: Returns 0 if a pre-check matches, else the first 32-byte entry matching the argument, or 0 if none.
+// how: read
+// tool: x86-msvc71-q27-auto-r001 (fine-tuned local model)
+// Same machine code as sub_002B7A30 (Proto 0x002B7A30), which was matched first;
+// its addresses and names were swapped for this function's.
+// origin-what: 
+// origin-tool: the portal's starter code (no AI)
+
+// sub_006C4BF0 (Proto 0x006C4BF0, 120 bytes)
+// Starter code written from the disassembly. Names and types are guesses; rename and
+// retype them as you work it out. Calls and globals already use their real addresses.
+
+struct Object
+{
+    void sub_005E1BB0();
+    bool sub_00668380(int);
+    void sub_00668440(int);
+};
+
+extern "C" char DAT_0072FC64[];
+
+class Class_006C4BF0
+{
+public:
+    int sub_006C4BF0(int a1);
+    int m_Field00; // +0x00
+    char m_pad04[0x24];
+    unsigned int m_Field28; // +0x28
+};
+
+int Class_006C4BF0::sub_006C4BF0(int a1)
+{
+    int local_4, r_ebp, r_ebx, r_edi;
+    bool t2;
+
+    ((Object*)(int)(&local_4))->sub_00668440((int)DAT_0072FC64);
+    r_ebp = a1;
+    t2 = ((Object*)r_ebp)->sub_00668380((int)(&local_4));
+    ((Object*)(int)(&local_4))->sub_005E1BB0();
+    if (t2) {
+        return 0;
+    }
+    r_edi = 0;
+    if (m_Field28 > 0) {
+        r_ebx = 0;
+        do {
+            if (((Object*)m_Field00 + r_ebx)->sub_00668380(r_ebp)) goto L_69;
+            r_edi += 1;
+            r_ebx += 32;
+        } while ((unsigned int)r_edi < m_Field28);
+    }
+    return 0;
+L_69:
+    return (r_edi << 5) + m_Field00;
+}
+
+// ============================================================================
 // [VERIFIED] sub_006C4C70 (0x006C4C70, 4 B)
 // By: NoahBPeterson | Flags: /O2 /Ot /Oy /G6 /Gd /GR /EHsc /Zp4
 // ============================================================================
@@ -370554,6 +372273,47 @@ Class_006CF390* Class_006CF390::sub_006CF390()
     m_Field14 = 0x3E99999A;
     m_Field18 = 1024;
     return this;
+}
+
+// ============================================================================
+// [VERIFIED] sub_006CF3C0 (0x006CF3C0, 143 B)
+// By: dnb4ever | Flags: /O2 /Ot /Oy /G6 /Gd /GR /EHsc /Zp4
+// What it does: Allocates three small objects, initializes each, and registers them with the manager under three fixed ids.
+// ============================================================================
+// bin: pc
+// va: 0x006CF3C0
+// what: Allocates three small objects, initializes each, and registers them with the manager under three fixed ids.
+// how: read
+// tool: x86-msvc71-q27-auto-r001 (fine-tuned local model)
+extern "C" void* __cdecl sub_006E97D0(int size);
+
+struct Object_006CF3C0
+{
+    void* sub_006D9510();
+    void* sub_006D9940();
+    void* sub_006C8820();
+};
+
+struct Manager_006CF3C0
+{
+    void sub_006EA060(void* object, int id);
+};
+
+extern "C" Manager_006CF3C0* DAT_0085CE58;
+
+void __cdecl sub_006CF3C0(void)
+{
+    void* memory = sub_006E97D0(20);
+    void* object = memory ? ((Object_006CF3C0*)memory)->sub_006D9510() : 0;
+    DAT_0085CE58->sub_006EA060(object, 0x7010000);
+
+    void* memory2 = sub_006E97D0(20);
+    void* object2 = memory2 ? ((Object_006CF3C0*)memory2)->sub_006D9940() : 0;
+    DAT_0085CE58->sub_006EA060(object2, 0x7010025);
+
+    void* memory3 = sub_006E97D0(20);
+    void* object3 = memory3 ? ((Object_006CF3C0*)memory3)->sub_006C8820() : 0;
+    DAT_0085CE58->sub_006EA060(object3, 0x7011000);
 }
 
 // ============================================================================
@@ -394144,6 +395904,69 @@ void Obj::sub_007007A0(Node* x) {
     ((Sub*)(self + 0x18))->sub_006F15D0(a);
     *(int*)(self + 0x20) += 1;
     x->f2(this, 1);
+}
+
+// ============================================================================
+// [VERIFIED] sub_00700AD0 (0x00700AD0, 114 B)
+// By: dnb4ever | Flags: /O2 /Ot /Oy /G7 /Gd /GR /EHsc /Zp4
+// What it does: Sets fields to defaults, stores an incremented global counter in one, runs two setup calls, and returns this.
+// ============================================================================
+// bin: pc
+// va: 0x00700AD0
+// what: Sets fields to defaults, stores an incremented global counter in one, runs two setup calls, and returns this.
+// how: read
+// tool: model not recorded
+extern "C" int DAT_0085D57C;
+
+class Class_00700AD0 {
+  public:
+    Class_00700AD0 *sub_00700AD0(int a1, int a2, int a3);
+    void sub_007006E0();
+    void sub_00700A90();
+    volatile int m_Field00;
+    volatile int m_Field04;
+    volatile int m_Field08;
+    volatile int m_Field0C;
+    volatile int m_Field10;
+    volatile int m_Field14;
+    volatile int m_Field18;
+    volatile int m_Field1C;
+    int m_Field20;
+    volatile int m_Field24;
+    volatile int m_Field28;
+    volatile int m_Field2C;
+    bool m_Field30;
+    char m_pad31[0x3];
+    volatile int m_Field34;
+    volatile int m_Field38;
+    volatile int m_Field3C;
+};
+
+/* FAKE: do-while(0) wrapper changes block layout */
+Class_00700AD0 *Class_00700AD0::sub_00700AD0(int a1, int a2, int a3) {
+    m_Field04 = a1;
+    m_Field08 = a2;
+    m_Field00 = 0x3F800000;
+    m_Field10 = 0;
+    m_Field14 = a3;
+    m_Field18 = 0;
+    m_Field1C = 0;
+    m_Field24 = 0;
+    m_Field28 = 0;
+    m_Field2C = 0;
+    m_Field34 = 0;
+    m_Field38 = -0x39E3C000;
+    m_Field3C = 0x19000;
+    DAT_0085D57C = DAT_0085D57C + 1;
+    m_Field34 = DAT_0085D57C;
+    m_Field0C = 0;
+    m_Field30 = false;
+    m_Field20 = 0;
+    do {
+        sub_00700A90();
+    } while (0);
+    sub_007006E0();
+    return this;
 }
 
 // ============================================================================
