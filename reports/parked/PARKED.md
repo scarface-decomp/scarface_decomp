@@ -142,3 +142,4 @@ files that contain it). They do not count toward the verified totals.
 | [PC 0x00651330](near_misses/pc_00651330.cpp) pure3d::d3dExtFramebufferEffects::vfunc_14: draws the frame-buffer effect | 1136/1150 (/G7) | register choice for two arguments of one call. Tries listed in the file |
 | [PC 0x0040DBF0](near_misses/pc_0040DBF0.cpp) constructor: three members with destructors, a lookup of its object, then `new` of a 0x18-byte helper | 687/1066 (/G7) | stack slots of the lookup key and result; one vtable load hoisted. Tries listed in the file |
 | [PC 0x00418450](near_misses/pc_00418450.cpp) DismemberAction::vfunc_07: places the dismemberment effect at the bone | 1383/1384 (/G7) | operand order of one `lea`. Tries listed in the file |
+| [PC 0x005A7C00](near_misses/pc_005A7C00.cpp) HUD element constructor: defaults, eleven list entries, six text fields | 1775/1797 (/G7) | position of one argument push. Tries listed in the file |
