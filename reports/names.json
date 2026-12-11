@@ -776,6 +776,12 @@
       "by": "hnr-src-2003: the 2003 Hit & Run reference pack (reader: Claude for RRutherrfordd), checked against the PC 1.00.2 code",
       "why": "The 2003 engine's own source of `void RadicalMathLibrary::Matrix::RotateVector(RadicalMathLibrary::Vector const &, RadicalMathLibrary::Vector *) const`, compiled unchanged with the project's compiler, gives exactly this function's 83 bytes (addresses aside), and no other PC function has those bytes. The 2003 namespace RadicalMathLibrary is written math, as Scarface's own names have it. The argument types are that declaration's, not checked one by one here."
     },
+    "pc:0x006616D0": {
+      "name": "math::Matrix::FillRotation",
+      "decorated": "?FillRotation@Matrix@math@@QAEXABVVector@2@M@Z",
+      "by": "hnr-src-2003: the 2003 Hit & Run reference pack (reader: Claude for RRutherrfordd), checked against the PC 1.00.2 code",
+      "why": "The pack's parameter table gives the 2003 matrix type a second FillRotation overload, `void RadicalMathLibrary::Matrix::FillRotation(const Vector& vector, float theta)`. This PC member of math::Matrix takes exactly a const vector reference and a float and fills the 3x3 part with the rotation about that axis by that angle (matched; SPEC-023 section 1). Its body is not the 2003 one (Scarface uses the full angle and an axis-angle formula, not a half-angle quaternion), so the name rests on the signature and the role, not on identical bytes."
+    },
     "pc:0x00662400": {
       "name": "math::Quaternion::Normalize",
       "by": "hnr-src-2003: the 2003 Hit & Run reference pack (reader: Claude for RRutherrfordd), checked against the PC 1.00.2 code",

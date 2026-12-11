@@ -1,8 +1,8 @@
 // ============================================================================
 // SCARFACE: THE WORLD IS YOURS — Retail PC Scarface.exe v1.00.2, every function in address order
 // GENERATED from reports/verified_registry.json by portal/tools/registry_outputs.py. Do not edit.
-// PROGRESS: 17,423 of 23,797 functions matched (73.22%). NOT COMPLETE YET.
-// The 6,374 still to do are listed in their place below as "// [TODO] address name (size)"
+// PROGRESS: 17,427 of 23,797 functions matched (73.23%). NOT COMPLETE YET.
+// The 6,370 still to do are listed in their place below as "// [TODO] address name (size)"
 // lines, so you can see what is missing and where; matched ones are the C++ itself.
 // Every [VERIFIED] block compiled byte-for-byte with Microsoft (R) 32-bit C/C++ Optimizing Compiler Version 13.10.3052 for 80x86.
 // Blocks marked 'excerpt' are cut from the named source file and are built from that file;
@@ -535224,7 +535224,82 @@ void Matrix::SetProduct(const Matrix& a, const Matrix& b)
     *this = t;
 }
 
-// [TODO] 0x006616D0 sub_006616D0 (296 B)
+// ============================================================================
+// [VERIFIED] sub_006616D0 = math::Matrix::FillRotation (0x006616D0, 296 B)
+// By: RRutherrfordd (Founder) | Flags: /O2 /Ot /Oy /G7 /Gd /GR /EHsc /Zp4
+// ============================================================================
+// bin: pc
+// va: 0x006616D0
+// what: Fills the matrix's 3x3 part with a rotation about an axis (unit vector) by an angle (radians);
+// what: an angle of almost nothing gives the identity.
+// tool: Claude Opus 5.5
+// Written from SPEC-023 (docs/cleanroom) and the game's own code.
+
+// Sine and cosine of one angle at once. The compiler never emits fsincos from C++; the game's math
+// library used it directly, and so does this helper (AGENTS.md rule 3, the fsincos exception).
+inline void SinCos(float angle, float* sine, float* cosine)
+{
+    __asm {
+        fld angle
+        fsincos
+        mov edx, cosine
+        fstp dword ptr [edx]
+        mov edx, sine
+        fstp dword ptr [edx]
+    }
+}
+
+inline float Abs(float value)
+{
+    *(int*)&value &= 0x7FFFFFFF;
+    return value;
+}
+
+namespace math {
+struct Vector
+{
+    float x;
+    float y;
+    float z;
+};
+
+class Matrix
+{
+public:
+    void sub_006616D0(const Vector& axis, float angle);
+    float m[4][4];
+};
+}
+
+void math::Matrix::sub_006616D0(const Vector& axis, float angle)
+{
+    if (Abs(angle) <= 0.00001f) {
+        m[0][0] = 1.0f;
+        m[0][1] = 0.0f;
+        m[0][2] = 0.0f;
+        m[1][0] = 0.0f;
+        m[1][1] = 1.0f;
+        m[1][2] = 0.0f;
+        m[2][0] = 0.0f;
+        m[2][1] = 0.0f;
+        m[2][2] = 1.0f;
+        return;
+    }
+    float x = axis.x, y = axis.y, z = axis.z;
+    float sine, cosine;
+    SinCos(-angle, &sine, &cosine);
+    float t = 1.0f - cosine;
+    m[0][0] = t * x * x + cosine;
+    m[1][1] = t * y * y + cosine;
+    m[2][2] = t * z * z + cosine;
+    m[0][1] = t * x * y + sine * z;
+    m[1][0] = t * x * y - sine * z;
+    m[0][2] = t * x * z - sine * y;
+    m[2][0] = t * x * z + sine * y;
+    m[1][2] = t * y * z + sine * x;
+    m[2][1] = t * y * z - sine * x;
+}
+
 // ============================================================================
 // [VERIFIED] sub_00661800 (0x00661800, 85 B)
 // By: RRutherrfordd (Founder) | Flags: /O2 /Ot /Oy /G6 /Gd /GR /EHsc /Zp4
@@ -595960,7 +596035,67 @@ void __cdecl sub_006DC570(int id)
     }
 }
 
-// [TODO] 0x006DC5E0 sub_006DC5E0 (108 B)
+// ============================================================================
+// [VERIFIED] sub_006DC5E0 (0x006DC5E0, 108 B)
+// By: RRutherrfordd (Founder) | Flags: /O2 /Ot /Oy /G7 /Gd /GR /EHsc /Zp4
+// ============================================================================
+// bin: pc
+// va: 0x006DC5E0
+// what: Registers an allocator object under a number in the table of allocators (0x0085A240, 16 bytes
+// what: each): frees the number first if something other than the default is there, takes a reference
+// what: to the object, and links the entry under its parent's entry. Parent number 0x80, or a parent
+// what: that is not registered itself, means the tree's root.
+// tool: Claude Opus 5.5
+// Written from SPEC-023 (docs/cleanroom) and the game's own code.
+
+// An allocator object.
+struct Class_006DC5E0_Allocator
+{
+    virtual void AddRef();
+};
+
+inline void AddReference(Class_006DC5E0_Allocator* object, void* owner)
+{
+    (void)owner;
+    object->AddRef();
+}
+
+// One entry of the table.
+struct Class_006DC5E0_Entry
+{
+    Class_006DC5E0_Allocator* m_Object;     // +0x00
+    Class_006DC5E0_Entry* m_FirstChild;     // +0x04
+    Class_006DC5E0_Entry* m_NextSibling;    // +0x08
+    Class_006DC5E0_Entry* m_Parent;         // +0x0C
+};
+
+extern "C" Class_006DC5E0_Entry DAT_0085A240[129];     // the tree's nodes
+extern "C" Class_006DC5E0_Entry DAT_0085AA50;          // the tree's root
+extern "C" void __cdecl sub_006DC570(int number);       // radMemoryUnregisterAllocator
+
+extern "C" void __cdecl sub_006DC5E0(int number, int parentNumber, Class_006DC5E0_Allocator* object)
+{
+    if (DAT_0085A240[number].m_Object != DAT_0085AA50.m_Object) {
+        sub_006DC570(number);
+    }
+    Class_006DC5E0_Entry* entry = &DAT_0085A240[number];
+    Class_006DC5E0_Entry* parent;
+    if (parentNumber == 128) {
+        parent = &DAT_0085AA50;
+    } else {
+        parent = &DAT_0085A240[parentNumber];
+        if (parent->m_Parent == 0) {
+            parent = &DAT_0085AA50;
+        }
+    }
+    AddReference(object, 0);
+    entry->m_Object = object;
+    entry->m_FirstChild = 0;
+    entry->m_Parent = parent;
+    entry->m_NextSibling = parent->m_FirstChild;
+    parent->m_FirstChild = entry;
+}
+
 // ============================================================================
 // [VERIFIED] core::MemoryPool::vfunc_04 (0x006DC650, 8 B)
 // By: NoahBPeterson | Flags: /O2 /Ot /Oy /G6 /Gd /GR /EHsc /Zp4
@@ -603937,7 +604072,84 @@ MemoryDlAllocator::MemoryDlAllocator() {}                  // building one is wh
 
 // [TODO] 0x006E0AD0 sub_006E0AD0 (215 B)
 // [TODO] 0x006E0BB0 core::MemoryDlAllocator::vfunc_05 (200 B)
-// [TODO] 0x006E0C80 core::MemoryDlAllocator::vfunc_04 (133 B)
+// ============================================================================
+// [VERIFIED] core::MemoryDlAllocator::vfunc_04 (0x006E0C80, 133 B)
+// By: RRutherrfordd (Founder) | Flags: /O2 /Ot /Oy /G7 /Gd /GR /EHsc /Zp4
+// ============================================================================
+// bin: pc
+// va: 0x006E0C80
+// what: Hands out a block of memory from this heap, counting it and the bytes in use (and the most ever
+// what: in use); when tracking is on, 0x006E0D10 is told about the new block.
+// tool: Claude Opus 5.5
+// Written from SPEC-023 (docs/cleanroom) and the game's own code.
+
+// The heap state the allocate and free functions work on (set by "make current").
+static void* DAT_0085CD3C;              // the state block
+static unsigned int DAT_0085CD40;       // start of the heap's memory
+static unsigned int DAT_0085CD44;       // its size
+static unsigned int DAT_0085CD48;       // its end
+static unsigned int* DAT_0085CD4C;      // where its break word is
+static unsigned int DAT_0085CD50;
+static unsigned int DAT_0085CD54;
+
+extern "C" void* __cdecl sub_006E1430(unsigned int alignment, unsigned int size);   // aligned allocate
+extern "C" void* __cdecl sub_006E0D40(unsigned int size);                           // allocate
+extern "C" void* __cdecl sub_006E0D10(void* block);
+
+namespace core {
+class MemoryDlAllocator
+{
+public:
+    virtual void vfunc_00();
+    virtual void vfunc_01();
+    virtual void vfunc_02();
+    virtual void vfunc_03();
+    virtual void* vfunc_04(unsigned int size);
+    virtual void vfunc_05();
+    virtual void vfunc_06();
+    virtual void* vfunc_07(unsigned int size, unsigned int alignment);
+    void MakeCurrent()
+    {
+        DAT_0085CD3C = m_State;
+        DAT_0085CD40 = m_Start;
+        DAT_0085CD48 = m_End;
+        DAT_0085CD4C = &m_Break;
+        DAT_0085CD44 = m_Size;
+        DAT_0085CD50 = m_Field34;
+        DAT_0085CD54 = m_Field20;
+    }
+    static unsigned int ChunkSize(void* block) { return ((unsigned int*)block)[-1] & ~3u; }
+    char m_Pad04[0xC];
+    unsigned int m_Start;       // +0x10
+    unsigned int m_End;         // +0x14
+    unsigned int m_Size;        // +0x18
+    unsigned int m_Break;       // +0x1C
+    unsigned int m_Field20;     // +0x20
+    void* m_State;              // +0x24
+    unsigned int m_Count;       // +0x28: live allocations
+    unsigned int m_InUse;       // +0x2C: bytes in use
+    unsigned int m_MostInUse;   // +0x30
+    unsigned int m_Field34;     // +0x34
+    char m_Pad38[0xD];
+    bool m_NoTrack;             // +0x45
+};
+}
+
+void* core::MemoryDlAllocator::vfunc_04(unsigned int size)
+{
+    MakeCurrent();
+    void* block = sub_006E0D40(size);
+    if (block != 0) {
+        m_InUse += ChunkSize(block);
+        m_MostInUse = (m_InUse > m_MostInUse) ? m_InUse : m_MostInUse;
+        m_Count++;
+        if (!m_NoTrack) {
+            sub_006E0D10(block);
+        }
+    }
+    return block;
+}
+
 // ============================================================================
 // [VERIFIED] sub_006E0D10 (0x006E0D10, 42 B)
 // By: RRutherrfordd (Founder) | Flags: /O2 /Ot /Oy /G7 /Gd /GR /EHsc /Zp4
@@ -603974,7 +604186,81 @@ L_29:
 
 // [TODO] 0x006E0D40 sub_006E0D40 (1149 B)
 // [TODO] 0x006E11C0 sub_006E11C0 (493 B)
-// [TODO] 0x006E13B0 core::MemoryDlAllocator::vfunc_07 (117 B)
+// ============================================================================
+// [VERIFIED] core::MemoryDlAllocator::vfunc_07 (0x006E13B0, 117 B)
+// By: RRutherrfordd (Founder) | Flags: /O2 /Ot /Oy /G7 /Gd /GR /EHsc /Zp4
+// ============================================================================
+// bin: pc
+// va: 0x006E13B0
+// what: Hands out a block of memory aligned as asked from this heap, counting it and the bytes in use
+// what: (and the most ever in use).
+// tool: Claude Opus 5.5
+// Written from SPEC-023 (docs/cleanroom) and the game's own code.
+
+// The heap state the allocate and free functions work on (set by "make current").
+static void* DAT_0085CD3C;              // the state block
+static unsigned int DAT_0085CD40;       // start of the heap's memory
+static unsigned int DAT_0085CD44;       // its size
+static unsigned int DAT_0085CD48;       // its end
+static unsigned int* DAT_0085CD4C;      // where its break word is
+static unsigned int DAT_0085CD50;
+static unsigned int DAT_0085CD54;
+
+extern "C" void* __cdecl sub_006E1430(unsigned int alignment, unsigned int size);   // aligned allocate
+extern "C" void* __cdecl sub_006E0D40(unsigned int size);                           // allocate
+extern "C" void* __cdecl sub_006E0D10(void* block);
+
+namespace core {
+class MemoryDlAllocator
+{
+public:
+    virtual void vfunc_00();
+    virtual void vfunc_01();
+    virtual void vfunc_02();
+    virtual void vfunc_03();
+    virtual void* vfunc_04(unsigned int size);
+    virtual void vfunc_05();
+    virtual void vfunc_06();
+    virtual void* vfunc_07(unsigned int size, unsigned int alignment);
+    void MakeCurrent()
+    {
+        DAT_0085CD3C = m_State;
+        DAT_0085CD40 = m_Start;
+        DAT_0085CD48 = m_End;
+        DAT_0085CD4C = &m_Break;
+        DAT_0085CD44 = m_Size;
+        DAT_0085CD50 = m_Field34;
+        DAT_0085CD54 = m_Field20;
+    }
+    static unsigned int ChunkSize(void* block) { return ((unsigned int*)block)[-1] & ~3u; }
+    char m_Pad04[0xC];
+    unsigned int m_Start;       // +0x10
+    unsigned int m_End;         // +0x14
+    unsigned int m_Size;        // +0x18
+    unsigned int m_Break;       // +0x1C
+    unsigned int m_Field20;     // +0x20
+    void* m_State;              // +0x24
+    unsigned int m_Count;       // +0x28: live allocations
+    unsigned int m_InUse;       // +0x2C: bytes in use
+    unsigned int m_MostInUse;   // +0x30
+    unsigned int m_Field34;     // +0x34
+    char m_Pad38[0xD];
+    bool m_NoTrack;             // +0x45
+};
+}
+
+void* core::MemoryDlAllocator::vfunc_07(unsigned int size, unsigned int alignment)
+{
+    MakeCurrent();
+    void* block = sub_006E1430(alignment, size);
+    if (block != 0) {
+        m_InUse += ChunkSize(block);
+        m_MostInUse = (m_InUse > m_MostInUse) ? m_InUse : m_MostInUse;
+        m_Count++;
+    }
+    return block;
+}
+
 // [TODO] 0x006E1430 sub_006E1430 (331 B)
 // [TODO] 0x006E1580 sub_006E1580 (244 B)
 // ============================================================================

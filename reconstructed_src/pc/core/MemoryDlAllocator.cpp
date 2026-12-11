@@ -1,8 +1,8 @@
 // ============================================================================
-// SCARFACE: THE WORLD IS YOURS — Retail PC Scarface.exe v1.00.2, core/MemoryDlAllocator.cpp (7 verified)
+// SCARFACE: THE WORLD IS YOURS — Retail PC Scarface.exe v1.00.2, core/MemoryDlAllocator.cpp (9 verified)
 // GENERATED from reports/verified_registry.json by portal/tools/registry_outputs.py. Do not edit.
-// PROGRESS: 7 of 11 functions matched (63.64%). NOT COMPLETE YET.
-// The 4 still to do are listed in their place in Original_Binary_Order_PC_1002.cpp as "// [TODO] address name (size)"
+// PROGRESS: 9 of 11 functions matched (81.82%). NOT COMPLETE YET.
+// The 2 still to do are listed in their place in Original_Binary_Order_PC_1002.cpp as "// [TODO] address name (size)"
 // lines, so you can see what is missing and where; matched ones are the C++ itself.
 // Every [VERIFIED] block compiled byte-for-byte with Microsoft (R) 32-bit C/C++ Optimizing Compiler Version 13.10.3052 for 80x86.
 // Blocks marked 'excerpt' are cut from the named source file and are built from that file;
@@ -165,6 +165,159 @@ public:
 };
 
 MemoryDlAllocator::MemoryDlAllocator() {}                  // building one is what makes the compiler write its tables and the thunk
+}
+
+// ============================================================================
+// [VERIFIED] core::MemoryDlAllocator::vfunc_04 (0x006E0C80, 133 B)
+// By: RRutherrfordd (Founder) | Flags: /O2 /Ot /Oy /G7 /Gd /GR /EHsc /Zp4
+// ============================================================================
+// bin: pc
+// va: 0x006E0C80
+// what: Hands out a block of memory from this heap, counting it and the bytes in use (and the most ever
+// what: in use); when tracking is on, 0x006E0D10 is told about the new block.
+// tool: Claude Opus 5.5
+// Written from SPEC-023 (docs/cleanroom) and the game's own code.
+
+// The heap state the allocate and free functions work on (set by "make current").
+static void* DAT_0085CD3C;              // the state block
+static unsigned int DAT_0085CD40;       // start of the heap's memory
+static unsigned int DAT_0085CD44;       // its size
+static unsigned int DAT_0085CD48;       // its end
+static unsigned int* DAT_0085CD4C;      // where its break word is
+static unsigned int DAT_0085CD50;
+static unsigned int DAT_0085CD54;
+
+extern "C" void* __cdecl sub_006E1430(unsigned int alignment, unsigned int size);   // aligned allocate
+extern "C" void* __cdecl sub_006E0D40(unsigned int size);                           // allocate
+extern "C" void* __cdecl sub_006E0D10(void* block);
+
+namespace core {
+class MemoryDlAllocator
+{
+public:
+    virtual void vfunc_00();
+    virtual void vfunc_01();
+    virtual void vfunc_02();
+    virtual void vfunc_03();
+    virtual void* vfunc_04(unsigned int size);
+    virtual void vfunc_05();
+    virtual void vfunc_06();
+    virtual void* vfunc_07(unsigned int size, unsigned int alignment);
+    void MakeCurrent()
+    {
+        DAT_0085CD3C = m_State;
+        DAT_0085CD40 = m_Start;
+        DAT_0085CD48 = m_End;
+        DAT_0085CD4C = &m_Break;
+        DAT_0085CD44 = m_Size;
+        DAT_0085CD50 = m_Field34;
+        DAT_0085CD54 = m_Field20;
+    }
+    static unsigned int ChunkSize(void* block) { return ((unsigned int*)block)[-1] & ~3u; }
+    char m_Pad04[0xC];
+    unsigned int m_Start;       // +0x10
+    unsigned int m_End;         // +0x14
+    unsigned int m_Size;        // +0x18
+    unsigned int m_Break;       // +0x1C
+    unsigned int m_Field20;     // +0x20
+    void* m_State;              // +0x24
+    unsigned int m_Count;       // +0x28: live allocations
+    unsigned int m_InUse;       // +0x2C: bytes in use
+    unsigned int m_MostInUse;   // +0x30
+    unsigned int m_Field34;     // +0x34
+    char m_Pad38[0xD];
+    bool m_NoTrack;             // +0x45
+};
+}
+
+void* core::MemoryDlAllocator::vfunc_04(unsigned int size)
+{
+    MakeCurrent();
+    void* block = sub_006E0D40(size);
+    if (block != 0) {
+        m_InUse += ChunkSize(block);
+        m_MostInUse = (m_InUse > m_MostInUse) ? m_InUse : m_MostInUse;
+        m_Count++;
+        if (!m_NoTrack) {
+            sub_006E0D10(block);
+        }
+    }
+    return block;
+}
+
+// ============================================================================
+// [VERIFIED] core::MemoryDlAllocator::vfunc_07 (0x006E13B0, 117 B)
+// By: RRutherrfordd (Founder) | Flags: /O2 /Ot /Oy /G7 /Gd /GR /EHsc /Zp4
+// ============================================================================
+// bin: pc
+// va: 0x006E13B0
+// what: Hands out a block of memory aligned as asked from this heap, counting it and the bytes in use
+// what: (and the most ever in use).
+// tool: Claude Opus 5.5
+// Written from SPEC-023 (docs/cleanroom) and the game's own code.
+
+// The heap state the allocate and free functions work on (set by "make current").
+static void* DAT_0085CD3C;              // the state block
+static unsigned int DAT_0085CD40;       // start of the heap's memory
+static unsigned int DAT_0085CD44;       // its size
+static unsigned int DAT_0085CD48;       // its end
+static unsigned int* DAT_0085CD4C;      // where its break word is
+static unsigned int DAT_0085CD50;
+static unsigned int DAT_0085CD54;
+
+extern "C" void* __cdecl sub_006E1430(unsigned int alignment, unsigned int size);   // aligned allocate
+extern "C" void* __cdecl sub_006E0D40(unsigned int size);                           // allocate
+extern "C" void* __cdecl sub_006E0D10(void* block);
+
+namespace core {
+class MemoryDlAllocator
+{
+public:
+    virtual void vfunc_00();
+    virtual void vfunc_01();
+    virtual void vfunc_02();
+    virtual void vfunc_03();
+    virtual void* vfunc_04(unsigned int size);
+    virtual void vfunc_05();
+    virtual void vfunc_06();
+    virtual void* vfunc_07(unsigned int size, unsigned int alignment);
+    void MakeCurrent()
+    {
+        DAT_0085CD3C = m_State;
+        DAT_0085CD40 = m_Start;
+        DAT_0085CD48 = m_End;
+        DAT_0085CD4C = &m_Break;
+        DAT_0085CD44 = m_Size;
+        DAT_0085CD50 = m_Field34;
+        DAT_0085CD54 = m_Field20;
+    }
+    static unsigned int ChunkSize(void* block) { return ((unsigned int*)block)[-1] & ~3u; }
+    char m_Pad04[0xC];
+    unsigned int m_Start;       // +0x10
+    unsigned int m_End;         // +0x14
+    unsigned int m_Size;        // +0x18
+    unsigned int m_Break;       // +0x1C
+    unsigned int m_Field20;     // +0x20
+    void* m_State;              // +0x24
+    unsigned int m_Count;       // +0x28: live allocations
+    unsigned int m_InUse;       // +0x2C: bytes in use
+    unsigned int m_MostInUse;   // +0x30
+    unsigned int m_Field34;     // +0x34
+    char m_Pad38[0xD];
+    bool m_NoTrack;             // +0x45
+};
+}
+
+void* core::MemoryDlAllocator::vfunc_07(unsigned int size, unsigned int alignment)
+{
+    MakeCurrent();
+    void* block = sub_006E1430(alignment, size);
+    if (block != 0) {
+        m_InUse += ChunkSize(block);
+        m_MostInUse = (m_InUse > m_MostInUse) ? m_InUse : m_MostInUse;
+        m_Count++;
+    }
+    return block;
 }
 
 // ============================================================================
