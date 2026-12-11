@@ -1,4 +1,4 @@
-﻿// bin: pc
+// bin: pc
 // va: 0x004A8B30
 // what: Registers the settings of ten sound types (vehicle, car, boat, plane, collision, menu, prop, firearm, sound bank, dialogue) with the object model: each one's name, where it is kept, and its range and default.
 // tool: Claude Fable 5.2, then Claude Opus 5.5 (the session's model changed part way)
@@ -11,6 +11,13 @@
 // end in the destructor, begin-then-end order, const temporaries, a 12-byte number list. Found on the way:
 // the type-name call is typeid(T).name() (the import, kept in esi), and both array types are 16 bytes
 // (an empty allocator member after begin, end and capacity), which is what spaces the temporaries 16 apart.
+//
+// 2026-12-11, a later writing session (Claude Opus 5.5): seven more tries, none above 10459. Destructor written
+// as a for loop reading m_End each pass (10386), as a free inline Destroy(first, last) (10459), with end hoisted
+// into the for statement (10459); constructor as body assignments (10459), m_End(m_Begin) (10459), a chained
+// assignment (10455), m_Capacity(m_End) (10459). What the game shows: for the string list's first temporary it
+// sets the end word from its own `xor edi, edi` and keeps that register as the loop's end in the destructor
+// (begin goes to ebp); where the allocation fails it joins at a reload of that word. Ours puts begin in edi.
 
 // RegisterSoundMetaAttribs (PC 0x004A8B30, 11091 bytes)
 
