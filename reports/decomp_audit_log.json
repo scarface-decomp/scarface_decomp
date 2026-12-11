@@ -1,5 +1,13 @@
 [
   {
+    "time": "2026-12-10 19:43:20",
+    "user": "RRutherrfordd (Founder)",
+    "action": "VERIFIED",
+    "symbol": "2 function(s) submitted by RRutherrfordd (Founder)",
+    "va": "",
+    "bytes": "checked again on import"
+  },
+  {
     "time": "2026-12-10 19:05:43",
     "user": "RRutherrfordd (Founder)",
     "action": "VERIFIED",
@@ -1987,13 +1995,5 @@
     "symbol": "sub_004A7A30",
     "va": "PC 0x004A7A30",
     "bytes": "49/49 B"
-  },
-  {
-    "time": "2026-12-07 01:40:56",
-    "user": "RRutherrfordd (Founder)",
-    "action": "VERIFIED",
-    "symbol": "1 look-alike(s) of sub_004A7970",
-    "va": "PC 0x004A7970",
-    "bytes": "same code, own addresses"
   }
 ]

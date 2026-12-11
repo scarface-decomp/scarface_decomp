@@ -1178,7 +1178,11 @@ the repository and the game's code, and never opened the material.
 the `fsincos` exception added to AGENTS.md rule 3: an inline helper holding only `fld`, `fsincos` and the two
 stores, as described in A.2.1.
 
-**Still open (best attempt, bytes matching):** 0x00564150 (328/822), 0x0060A5B0 (220/259), 0x00563860 (308/707:
-stack layout of the wall-normal and limit locals), 0x00563D30 (369/695: the magnitude's register use), 0x005710A0
+**Round 3:** 0x00563860 matched: the wall heading comes from a small inline helper that holds the polar
+record (so its slot is shared with the one in the expanded **get angles**), and the mounted gun is taken into a
+local before its limits call.
+
+**Still open (best attempt, bytes matching):** 0x00564150 (328/822), 0x0060A5B0 (220/259: when the fade value is
+converted against when the bit-field is stored), 0x00563D30 (369/695: the magnitude's register use), 0x005710A0
 (the look request's zero vector: the game keeps a 12-byte stack copy that no form tried here produces).
 0x00563FF0 not tried.
