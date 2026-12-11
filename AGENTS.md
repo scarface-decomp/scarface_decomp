@@ -31,7 +31,13 @@ A person can start you with one sentence: **"Read AGENTS.md in this repository a
 2. **No game files in the repository.** Never commit, upload or paste the game's files, or bytes of them
    beyond what `portal/agent.py packet` prints for the one function you are working on.
 3. **Real C++ only.** No inline assembly, no `__declspec(naked)`, no emitted bytes, no hard-coded
-   addresses. Calls and globals are written `sub_XXXXXXXX` / `DAT_XXXXXXXX` (that name is how the address
+   addresses. Two narrow exceptions, both checked by `portal/tools/cpp_policy.py`: the breakpoint
+   `__asm { int 3 }`, and a short `__asm { }` block around `fsincos`, the one x87 instruction this compiler never
+   emits from C++ (it makes `fptan`, `fpatan`, `f2xm1` and `fyl2x` itself from the `tan`, `atan2`, `exp` and
+   `log` intrinsics, so those stay C++), holding only that instruction, loads and stores of named
+   operands or `dword ptr [reg]`, `fxch` and `mov reg, name`. Put it in a small inline helper, as the game's
+   math library did, and say in a comment which instruction it is for. A whole function in assembly is
+   never allowed. Calls and globals are written `sub_XXXXXXXX` / `DAT_XXXXXXXX` (that name is how the address
    is checked), or by a name `reports/names.json` gives that address.
 4. **Don't edit what is generated.** Not `reports/verified_registry.json`, `reports/progress.json`,
    `reconstructed_src/`, `docs/functions.json`, `docs/map.json`, `docs/badge.svg`, `docs/feed.xml`,

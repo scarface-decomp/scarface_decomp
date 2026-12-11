@@ -1,8 +1,8 @@
 // ============================================================================
-// SCARFACE: THE WORLD IS YOURS — Retail PC Scarface.exe v1.00.2, pure3d/VectorCamera.cpp (18 verified)
+// SCARFACE: THE WORLD IS YOURS — Retail PC Scarface.exe v1.00.2, pure3d/VectorCamera.cpp (19 verified)
 // GENERATED from reports/verified_registry.json by portal/tools/registry_outputs.py. Do not edit.
-// PROGRESS: 18 of 21 functions matched (85.71%). NOT COMPLETE YET.
-// The 3 still to do are listed in their place in Original_Binary_Order_PC_1002.cpp as "// [TODO] address name (size)"
+// PROGRESS: 19 of 21 functions matched (90.48%). NOT COMPLETE YET.
+// The 2 still to do are listed in their place in Original_Binary_Order_PC_1002.cpp as "// [TODO] address name (size)"
 // lines, so you can see what is missing and where; matched ones are the C++ itself.
 // Every [VERIFIED] block compiled byte-for-byte with Microsoft (R) 32-bit C/C++ Optimizing Compiler Version 13.10.3052 for 80x86.
 // Blocks marked 'excerpt' are cut from the named source file and are built from that file;
@@ -879,6 +879,139 @@ void VectorCamera::vfunc_27(int a1, int a2)
     m_Field8C.sub_006610F0(a1, a2);
 }
 
+}
+
+// ============================================================================
+// [VERIFIED] pure3d::VectorCamera::vfunc_07 (0x0069E970, 287 B)
+// By: RRutherrfordd (Founder) | Flags: /O2 /Ot /Oy /G7 /Gd /GR /EHsc /Zp4
+// ============================================================================
+// bin: pc
+// va: 0x0069E970
+// what: Sets a camera's field of view and aspect: keeps the angle (turned from a horizontal one when
+// what: flagged), the projection scales, and the four side planes' normals from the half angle.
+// tool: Claude Opus 5.5
+
+// Sine and cosine of one angle at once. The compiler never emits fsincos from C++; the game's math
+// library used it directly, and so does this helper (AGENTS.md rule 3, the fsincos exception).
+inline void SinCos(float angle, float* sine, float* cosine)
+{
+    __asm {
+        fld angle
+        fsincos
+        mov edx, cosine
+        fstp dword ptr [edx]
+        mov edx, sine
+        fstp dword ptr [edx]
+    }
+}
+
+extern "C" double __cdecl tan(double);
+extern "C" double __cdecl atan(double);
+extern "C" double __cdecl sqrt(double);
+#pragma intrinsic(tan, atan, sqrt)
+
+// The display's description.
+struct Class_0069E970_Display
+{
+    short m_Field00;
+    char m_Pad02[6];
+    float m_Field08;
+    float m_Field0C;
+    float m_Width;      // +0x10
+    float m_Height;     // +0x14
+};
+
+class Class_0069E970_Context
+{
+public:
+    virtual void vfunc_00();
+    virtual void vfunc_01();
+    virtual void vfunc_02();
+    virtual void vfunc_03();
+    virtual void vfunc_04();
+    virtual void vfunc_05();
+    virtual void vfunc_06();
+    virtual void vfunc_07();
+    virtual void vfunc_08();
+    virtual void vfunc_09();
+    virtual void vfunc_10();
+    virtual void vfunc_11();
+    virtual void vfunc_12();
+    virtual void vfunc_13();
+    virtual void vfunc_14();
+    virtual void vfunc_15();
+    virtual void vfunc_16();
+    virtual void vfunc_17();
+    virtual void vfunc_18();
+    virtual void vfunc_19();
+    virtual void vfunc_20();
+    virtual void vfunc_21();
+    virtual void vfunc_22();
+    virtual Class_0069E970_Display* GetDisplay();
+};
+
+extern "C" Class_0069E970_Context* DAT_00831680;
+
+namespace pure3d {
+class VectorCamera
+{
+public:
+    virtual void vfunc_00();
+    virtual void vfunc_01();
+    virtual void vfunc_02();
+    virtual void vfunc_03();
+    virtual void vfunc_04();
+    virtual void vfunc_05();
+    virtual void vfunc_06();
+    virtual void SetFOV(float fov, float aspect);
+    char m_Pad04[8];
+    float m_FOV;                // +0x0C
+    float m_RequestedFOV;       // +0x10
+    float m_Aspect;             // +0x14
+    float m_Field18;            // +0x18
+    char m_Pad1C[8];
+    float m_Field24;            // +0x24
+    float m_Field28;            // +0x28
+    float m_Planes[8];          // +0x2C
+    char m_Pad4C[0x81];
+    bool m_HorizontalFOV;       // +0xCD
+    char m_PadCE[2];
+    float m_Field0D0;           // +0xD0
+    short m_Field0D4;           // +0xD4
+};
+}
+
+void pure3d::VectorCamera::SetFOV(float fov, float aspect)
+{
+    Class_0069E970_Display* display = DAT_00831680->GetDisplay();
+    m_Field0D4 = display->m_Field00;
+    if (m_HorizontalFOV) {
+        float t = (float)tan(fov * 0.5f) * 0.75f;
+        m_FOV = (float)(2.0 * atan((t * (display->m_Field08 / display->m_Field0C)) / display->m_Field08 * display->m_Width));
+    } else {
+        m_FOV = fov;
+    }
+    m_RequestedFOV = fov;
+    m_Aspect = aspect;
+    float ratio = display->m_Width / display->m_Height;
+    m_Field18 = ratio * m_Field0D0 * aspect;
+    float t = (float)tan(m_FOV * 0.5f);
+    m_Field24 = 1.0f / t;
+    m_Field28 = m_Field24 * m_Field18;
+    float sine;
+    float cosine;
+    SinCos(m_FOV * 0.5f, &sine, &cosine);
+    float u = t / m_Field18;
+    float n = 1.0f / (float)sqrt(u * u + 1.0f);
+    float un = u * n;
+    m_Planes[0] = -cosine;
+    m_Planes[1] = -sine;
+    m_Planes[2] = cosine;
+    m_Planes[3] = -sine;
+    m_Planes[4] = n;
+    m_Planes[5] = -un;
+    m_Planes[6] = -n;
+    m_Planes[7] = -un;
 }
 
 // ============================================================================
