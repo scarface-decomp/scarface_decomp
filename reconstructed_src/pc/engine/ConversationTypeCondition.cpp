@@ -1,9 +1,7 @@
 // ============================================================================
-// SCARFACE: THE WORLD IS YOURS — Retail PC Scarface.exe v1.00.2, engine/ConversationTypeCondition.cpp (2 verified)
+// SCARFACE: THE WORLD IS YOURS — Retail PC Scarface.exe v1.00.2, engine/ConversationTypeCondition.cpp (3 verified)
 // GENERATED from reports/verified_registry.json by portal/tools/registry_outputs.py. Do not edit.
-// PROGRESS: 2 of 3 functions matched (66.67%). NOT COMPLETE YET.
-// The 1 still to do are listed in their place in Original_Binary_Order_PC_1002.cpp as "// [TODO] address name (size)"
-// lines, so you can see what is missing and where; matched ones are the C++ itself.
+// PROGRESS: COMPLETE. All 3 functions are matched.
 // Every [VERIFIED] block compiled byte-for-byte with Microsoft (R) 32-bit C/C++ Optimizing Compiler Version 13.10.3052 for 80x86.
 // Blocks marked 'excerpt' are cut from the named source file and are built from that file;
 // every other block compiles on its own. The file as a whole is not one translation unit.
@@ -77,5 +75,49 @@ ConversationTypeCondition* ConversationTypeCondition::vfunc_03(int a1)
         sub_006E9810((int)this);
     }
     return this;
+}
+
+// ============================================================================
+// [VERIFIED] ConversationTypeCondition::vfunc_15 (0x004105C0, 53 B)
+// By: RRutherrfordd (Founder) | Flags: /O2 /Ot /Oy /G6 /Gd /GR /EHsc /Zp4
+// ============================================================================
+// bin: pc
+// va: 0x004105C0
+// what: Whether the character the object given points at (its handle at +0x1C, LookUpHandle) is having a
+// what: conversation of the kind this condition holds (+0x10, 0x00572180). False when there is none.
+// tool: Claude Opus 5.5
+
+extern "C" void* __cdecl sub_00443A00(unsigned int handle);     // LookUpHandle
+
+class Class_004105C0_Character
+{
+public:
+    bool sub_00572180(void* kind);
+};
+
+struct Class_004105C0_Object
+{
+    char m_Pad00[0x1C];
+    unsigned int m_Handle;  // +0x1C
+};
+
+class ConversationTypeCondition
+{
+public:
+    bool sub_004105C0(Class_004105C0_Object* object, int a2);
+    char m_Pad00[0x10];
+    char m_Kind[4];         // +0x10
+};
+
+bool ConversationTypeCondition::sub_004105C0(Class_004105C0_Object* object, int a2)
+{
+    bool result = false;
+    if (object) {
+        Class_004105C0_Character* character = (Class_004105C0_Character*)sub_00443A00(object->m_Handle);
+        if (character) {
+            result = character->sub_00572180(m_Kind);
+        }
+    }
+    return result;
 }
 

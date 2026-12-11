@@ -1,8 +1,8 @@
 // ============================================================================
-// SCARFACE: THE WORLD IS YOURS — Retail PC Scarface.exe v1.00.2, engine/CharacterObject.cpp (26 verified)
+// SCARFACE: THE WORLD IS YOURS — Retail PC Scarface.exe v1.00.2, engine/CharacterObject.cpp (30 verified)
 // GENERATED from reports/verified_registry.json by portal/tools/registry_outputs.py. Do not edit.
-// PROGRESS: 26 of 35 functions matched (74.29%). NOT COMPLETE YET.
-// The 9 still to do are listed in their place in Original_Binary_Order_PC_1002.cpp as "// [TODO] address name (size)"
+// PROGRESS: 30 of 35 functions matched (85.71%). NOT COMPLETE YET.
+// The 5 still to do are listed in their place in Original_Binary_Order_PC_1002.cpp as "// [TODO] address name (size)"
 // lines, so you can see what is missing and where; matched ones are the C++ itself.
 // Every [VERIFIED] block compiled byte-for-byte with Microsoft (R) 32-bit C/C++ Optimizing Compiler Version 13.10.3052 for 80x86.
 // Blocks marked 'excerpt' are cut from the named source file and are built from that file;
@@ -1150,6 +1150,114 @@ void CharacterObject::vfunc_11()
 }
 
 // ============================================================================
+// [VERIFIED] CharacterObject::vfunc_55 (0x00573D30, 72 B)
+// By: RRutherrfordd (Founder) | Flags: /O2 /Ot /Oy /G6 /Gd /GR /EHsc /Zp4
+// ============================================================================
+// bin: pc
+// va: 0x00573D30
+// what: Whether a character stands over the ground object given: on its first volume's mesh when the
+// what: character is asleep, otherwise when it is the engine object's current ground; also says "fully".
+// tool: Claude Opus 5.5
+// Written from SPEC-021 (docs/cleanroom) and the game's own code.
+
+struct Class_00573D30_Volume;
+
+struct Class_00573D30_Ground
+{
+    char m_Pad00[0x24];
+    Class_00573D30_Volume** m_Volumes;  // +0x24
+};
+
+struct Class_00573D30_Mesh;
+
+inline Class_00573D30_Mesh* AsMesh(Class_00573D30_Volume* volume) { return (Class_00573D30_Mesh*)volume; }
+
+class Class_00573D30_Engine
+{
+public:
+    bool sub_004053F0(Class_00573D30_Mesh* mesh);   // on this mesh
+    Class_00573D30_Ground* sub_00402760();          // the current ground
+};
+
+class CharacterObject
+{
+public:
+    virtual void vfunc_00();
+    virtual void vfunc_01();
+    virtual void vfunc_02();
+    virtual void vfunc_03();
+    virtual void vfunc_04();
+    virtual void vfunc_05();
+    virtual void vfunc_06();
+    virtual void vfunc_07();
+    virtual void vfunc_08();
+    virtual void vfunc_09();
+    virtual void vfunc_10();
+    virtual void vfunc_11();
+    virtual void vfunc_12();
+    virtual void vfunc_13();
+    virtual void vfunc_14();
+    virtual void vfunc_15();
+    virtual void vfunc_16();
+    virtual void vfunc_17();
+    virtual bool IsAsleep();
+    virtual void vfunc_19();
+    virtual void vfunc_20();
+    virtual void vfunc_21();
+    virtual void vfunc_22();
+    virtual void vfunc_23();
+    virtual void vfunc_24();
+    virtual void vfunc_25();
+    virtual void vfunc_26();
+    virtual void vfunc_27();
+    virtual void vfunc_28();
+    virtual void vfunc_29();
+    virtual void vfunc_30();
+    virtual void vfunc_31();
+    virtual void vfunc_32();
+    virtual void vfunc_33();
+    virtual void vfunc_34();
+    virtual void vfunc_35();
+    virtual void vfunc_36();
+    virtual void vfunc_37();
+    virtual void vfunc_38();
+    virtual void vfunc_39();
+    virtual void vfunc_40();
+    virtual void vfunc_41();
+    virtual void vfunc_42();
+    virtual void vfunc_43();
+    virtual void vfunc_44();
+    virtual void vfunc_45();
+    virtual void vfunc_46();
+    virtual void vfunc_47();
+    virtual void vfunc_48();
+    virtual void vfunc_49();
+    virtual void vfunc_50();
+    virtual void vfunc_51();
+    virtual void vfunc_52();
+    virtual void vfunc_53();
+    virtual void vfunc_54();
+    virtual bool vfunc_55(Class_00573D30_Ground* ground, bool* fully = 0);
+    char m_Pad04[0x1A8];
+    Class_00573D30_Engine* m_Engine;    // +0x1AC
+};
+
+bool CharacterObject::vfunc_55(Class_00573D30_Ground* ground, bool* fully)
+{
+    bool over = false;
+    if (IsAsleep()) {
+        Class_00573D30_Mesh* mesh = AsMesh(ground->m_Volumes[0]);
+        over = m_Engine->sub_004053F0(mesh);
+    } else {
+        over = ground == m_Engine->sub_00402760();
+    }
+    if (over && fully) {
+        *fully = true;
+    }
+    return over;
+}
+
+// ============================================================================
 // [VERIFIED] CharacterObject::vfunc_53 (0x00573D80, 80 B)
 // By: RRutherrfordd (Founder) | Flags: /O2 /Ot /Oy /G7 /Gd /GR /EHsc /Zp4
 // What it does: CharacterObject: when slot 54 differs from the argument, stores it in bit 2 of +0xA5 and tells the object in 0x491EF8 (0x224300) 1 or -1 by slot 54.
@@ -1239,6 +1347,199 @@ void CharacterObject::vfunc_53(bool value)
         m_FlagA5_2 = value;
         Class_004E8AF0* target = DAT_00822AF8;
         target->sub_004E8AF0(0, vfunc_54() ? 1 : -1);
+    }
+}
+
+// ============================================================================
+// [VERIFIED] CharacterObject::vfunc_09 (0x00573ED0, 241 B)
+// By: RRutherrfordd (Founder) | Flags: /O2 /Ot /Oy /G7 /Gd /GR /EHsc /Zp4
+// ============================================================================
+// bin: pc
+// va: 0x00573ED0
+// what: A character's update after physics: its engine object is updated, its weapon state processed and
+// what: the character takes the engine's position and direction; then a script debug flag is registered once.
+// tool: Claude Opus 5.5
+// Written from SPEC-021 (docs/cleanroom) and the game's own code.
+
+namespace math {
+struct Vector
+{
+    float x;
+    float y;
+    float z;
+    Vector() {}
+    Vector(float ax, float ay, float az) : x(ax), y(ay), z(az) {}
+    Vector& operator=(const Vector& other) { x = other.x; y = other.y; z = other.z; return *this; }
+};
+}
+
+// The frame's time record.
+struct Class_Character_FrameTime
+{
+    float m_Field00;
+    float m_Field04;
+    float m_Milliseconds;   // +0x08
+};
+
+class Class_Character_Engine
+{
+public:
+    void sub_004079E0(const Class_Character_FrameTime& frameTime, int a2 = 1, int a3 = 0);   // update before physics
+    void sub_00408940(const Class_Character_FrameTime& frameTime);  // update after physics
+    void* sub_004021A0();                                           // the pose
+    void sub_00402060(int locomotion);
+    void sub_004021D0(int weaponType);
+    void sub_004020B0(const math::Vector* direction, int ring, float scale);
+    void sub_00402230(const math::Vector* facing);
+    void sub_00402250();
+    void sub_00402260(bool gunUp);
+    void sub_004022A0(bool look, const math::Vector* direction, float blendTime);
+    const math::Vector& GetDirection() const { return m_Direction; }
+    const math::Vector& GetPosition() const { return m_Position; }
+    char m_Pad00[0x54];
+    math::Vector m_Direction;   // +0x54
+    char m_Pad60[0x30];
+    math::Vector m_Position;    // +0x90
+};
+
+float __cdecl sub_005709D0();   // the slow blend time
+
+class Class_Character_Context
+{
+public:
+    virtual ~Class_Character_Context();
+    void sub_0056FE80();        // execute
+};
+
+struct Class_Character_Part
+{
+    void sub_0057FE30();                                                    // gun-up state: process
+    void sub_0057F8A0(const Class_Character_FrameTime& frameTime);          // crouch state: process
+    void sub_0056EB20(const Class_Character_FrameTime& frameTime);          // swimming state: update
+    void sub_0058B1E0();                                                    // speed controller: update
+    int sub_0058B480(int ring);                                             // speed controller: filter a ring
+    void sub_0056E350(const Class_Character_FrameTime& frameTime);          // idle animations: update
+    void sub_00585FD0(const Class_Character_FrameTime& frameTime);          // vehicle riding: update
+    void sub_0058E740();                                                    // weapon state: process
+    bool sub_0058BE10();                                                    // weapon state: on a mounted gun
+    void* sub_0058BA40();                                                   // weapon state: held weapon
+};
+
+class Class_Character_Weapon2
+{
+public:
+    int sub_0060D710();     // weapon type
+};
+
+// What the character wants to do this frame (at +0x1B0).
+struct Class_Character_Intention
+{
+    bool sub_00570A90();                                // looking
+    void sub_00571380(class CharacterObject& character);   // update look direction
+    int GetRing() const { return m_Ring; }
+    float GetSpeedScale() const { return m_SpeedScale; }
+    const math::Vector& GetMotion() const { return m_Motion; }
+    const math::Vector& GetFacing() const { return m_Facing; }
+    short m_Buttons[32];            // +0x00
+    float m_RingSpeeds[4];          // +0x40
+    math::Vector m_Motion;          // +0x50
+    math::Vector m_Facing;          // +0x5C
+    math::Vector m_Look;            // +0x68
+    math::Vector m_Bullet;          // +0x74
+    math::Vector m_BulletStart;     // +0x80
+    char m_LookRequest[0x20];       // +0x8C
+    float m_LookBlendTime;          // +0xAC
+    int m_Ring;                     // +0xB0
+    float m_SpeedScale;             // +0xB4
+    signed char m_NavOverride;      // +0xB8
+    bool m_HasFled : 1;             // +0xB9
+    bool m_UseBulletStart : 1;
+    bool m_GunUp : 1;
+    bool m_Facing_ : 1;
+};
+
+class GameObject
+{
+public:
+    void sub_00442160(const math::Vector& direction);   // set direction
+    void SetPosition(const math::Vector& position) { m_Position = position; }
+    char m_Pad00[0x64];
+    math::Vector m_Position;    // +0x64
+};
+
+extern "C" class CharacterObject* DAT_00825A78;     // the main character
+
+class CharacterObject : public GameObject
+{
+public:
+    void sub_00576400(const Class_Character_FrameTime& frameTime);
+    void sub_00574AB0(const Class_Character_FrameTime& frameTime);
+    void sub_00574BA0();
+    void vfunc_09(const Class_Character_FrameTime& frameTime);
+    Class_Character_Intention* GetIntention() { return &m_Intention; }
+    bool IsMainCharacter() const { return DAT_00825A78 && this == DAT_00825A78; }
+    bool IsDead() const { return m_Alert == 0 || m_Health <= 0; }
+    char m_Pad70[0x3C];
+    int m_Alert;                            // +0xAC: 0 dead
+    char m_PadB0[0x48];
+    Class_Character_Context* m_Context;     // +0xF8
+    char m_PadFC[0x60];
+    int m_Health;                           // +0x15C
+    char m_Pad160[0x4C];
+    Class_Character_Engine* m_Engine;       // +0x1AC
+    Class_Character_Intention m_Intention;  // +0x1B0
+    char m_Pad26C[0x31];
+    bool m_CutScene;                        // +0x29D: controlled by a cut-scene
+    char m_Pad29E[2];
+    Class_Character_Part m_Crouch;          // +0x2A0
+    char m_Pad2A1[0xB];
+    Class_Character_Part m_WeaponState;     // +0x2AC
+    char m_Pad2AD[0x2F];
+    Class_Character_Part m_Swimming;        // +0x2DC
+    char m_Pad2DD[0xB];
+    Class_Character_Part m_Riding;          // +0x2E8
+    char m_Pad2E9[0x97];
+    Class_Character_Part m_GunUp;           // +0x380
+    char m_Pad381[7];
+    Class_Character_Part m_Speed;           // +0x388
+    char m_Pad389[7];
+    Class_Character_Part m_Idle;            // +0x390
+};
+
+class Class_0043C710_and_0043C730
+{
+public:
+    Class_0043C710_and_0043C730(int heap);
+    ~Class_0043C710_and_0043C730();
+    int m_Previous;
+};
+
+extern "C" const char* __cdecl sub_00491F50(const char* name);                    // the value set for a debug variable
+extern "C" void __cdecl sub_00491A10(const char* name, int type, void* variable);  // register a debug variable
+extern "C" void __cdecl sub_00491910(const char* name, const char* value);         // set a debug variable
+extern "C" const char DAT_00747E84[];   // "gAIStopFallOnSeaLevel"
+extern "C" bool DAT_007CF611;           // the flag (starts true)
+extern "C" bool DAT_00825B74;           // registered yet
+
+void CharacterObject::vfunc_09(const Class_Character_FrameTime& frameTime)
+{
+    Class_0043C710_and_0043C730 heap(10);
+    if (m_Engine) {
+        m_Engine->sub_00408940(frameTime);
+        m_WeaponState.sub_0058E740();
+        void* pose = m_Engine->sub_004021A0();
+        const math::Vector& position = m_Engine->GetPosition();
+        SetPosition(position);
+        const math::Vector& direction = m_Engine->GetDirection();
+        GameObject::sub_00442160(direction);
+    }
+    if (!DAT_00825B74) {
+        DAT_00825B74 = true;
+        const char* previous = sub_00491F50(DAT_00747E84);
+        sub_00491A10(DAT_00747E84, 4, &DAT_007CF611);
+        if (previous && *previous) {
+            sub_00491910(DAT_00747E84, previous);
+        }
     }
 }
 
@@ -1601,6 +1902,435 @@ void Class_00575AD0::sub_00575AD0(float arg0) {
         res->sub_00444DE0();
     } else {
         ((Res*)this)->sub_00444DE0();
+    }
+}
+
+// ============================================================================
+// [VERIFIED] CharacterObject::vfunc_47 (0x00575B60, 86 B)
+// By: RRutherrfordd (Founder) | Flags: /O2 /Ot /Oy /G6 /Gd /GR /EHsc /Zp4
+// ============================================================================
+// bin: pc
+// va: 0x00575B60
+// what: How long a character has not been seen: its vehicle's (or its mounted gun's vehicle's) time when it
+// what: has one, otherwise the usual GameSimObject time.
+// tool: Claude Opus 5.5
+// Written from SPEC-021 (docs/cleanroom) and the game's own code.
+
+extern "C" void* __cdecl sub_00443A00(unsigned int handle);     // LookUpHandle
+
+class GameSimObject
+{
+public:
+    virtual void vfunc_00();
+    virtual void vfunc_01();
+    virtual void vfunc_02();
+    virtual void vfunc_03();
+    virtual void vfunc_04();
+    virtual void vfunc_05();
+    virtual void vfunc_06();
+    virtual void vfunc_07();
+    virtual void vfunc_08();
+    virtual void vfunc_09();
+    virtual void vfunc_10();
+    virtual void vfunc_11();
+    virtual void vfunc_12();
+    virtual void vfunc_13();
+    virtual void vfunc_14();
+    virtual void vfunc_15();
+    virtual void vfunc_16();
+    virtual void vfunc_17();
+    virtual bool IsAsleep();
+    virtual void vfunc_19();
+    virtual void vfunc_20();
+    virtual void vfunc_21();
+    virtual void vfunc_22();
+    virtual void vfunc_23();
+    virtual void vfunc_24();
+    virtual void vfunc_25();
+    virtual void vfunc_26();
+    virtual void vfunc_27();
+    virtual void vfunc_28();
+    virtual void vfunc_29();
+    virtual void vfunc_30();
+    virtual void vfunc_31();
+    virtual void vfunc_32();
+    virtual void vfunc_33();
+    virtual void vfunc_34();
+    virtual void vfunc_35();
+    virtual void vfunc_36();
+    virtual void vfunc_37();
+    virtual void vfunc_38();
+    virtual void vfunc_39();
+    virtual void vfunc_40();
+    virtual void vfunc_41();
+    virtual void vfunc_42();
+    virtual void vfunc_43();
+    virtual void vfunc_44();
+    virtual void vfunc_45();
+    virtual void vfunc_46();
+    virtual float vfunc_47();
+    virtual void vfunc_48();
+    virtual void vfunc_49(float ms, bool forRemoval = false, bool onlyThisOne = true);
+    virtual bool IsFadingForDelete();
+    virtual void SetFadingForDelete(bool on);
+    virtual void vfunc_52();
+    virtual void vfunc_53();
+    virtual bool IsMissionCritical();
+    float sub_00442DC0();           // the base version of slot 47
+    void sub_00442E70(float ms, bool forRemoval = false, bool onlyThisOne = true);   // the base version of slot 49
+};
+
+class Class_Character_Weapon
+{
+public:
+    virtual void vfunc_00();
+    virtual void vfunc_01();
+    virtual void vfunc_02();
+    virtual void vfunc_03();
+    virtual void vfunc_04();
+    virtual void vfunc_05();
+    virtual void vfunc_06();
+    virtual void vfunc_07();
+    virtual void vfunc_08();
+    virtual void vfunc_09();
+    virtual void vfunc_10();
+    virtual void vfunc_11();
+    virtual void vfunc_12();
+    virtual void vfunc_13();
+    virtual void vfunc_14();
+    virtual void vfunc_15();
+    virtual void vfunc_16();
+    virtual void vfunc_17();
+    virtual void vfunc_18();
+    virtual void vfunc_19();
+    virtual void vfunc_20();
+    virtual void vfunc_21();
+    virtual void vfunc_22();
+    virtual void vfunc_23();
+    virtual void vfunc_24();
+    virtual void vfunc_25();
+    virtual void vfunc_26();
+    virtual void vfunc_27();
+    virtual void vfunc_28();
+    virtual void vfunc_29();
+    virtual void vfunc_30();
+    virtual void vfunc_31();
+    virtual void vfunc_32();
+    virtual void vfunc_33();
+    virtual void vfunc_34();
+    virtual void vfunc_35();
+    virtual void vfunc_36();
+    virtual void vfunc_37();
+    virtual void vfunc_38();
+    virtual void vfunc_39();
+    virtual void vfunc_40();
+    virtual void vfunc_41();
+    virtual void vfunc_42();
+    virtual void vfunc_43();
+    virtual void vfunc_44();
+    virtual void vfunc_45();
+    virtual void vfunc_46();
+    virtual void vfunc_47();
+    virtual void vfunc_48();
+    virtual void vfunc_49();
+    virtual void vfunc_50();
+    virtual void vfunc_51();
+    virtual void vfunc_52();
+    virtual void vfunc_53();
+    virtual void vfunc_54();
+    virtual void vfunc_55();
+    virtual void vfunc_56();
+    virtual void vfunc_57();
+    virtual void vfunc_58();
+    virtual void vfunc_59();
+    virtual void vfunc_60();
+    virtual void vfunc_61();
+    virtual void vfunc_62();
+    virtual void vfunc_63();
+    virtual void vfunc_64();
+    virtual void vfunc_65();
+    virtual void vfunc_66();
+    virtual void vfunc_67();
+    virtual void vfunc_68();
+    virtual void vfunc_69();
+    virtual void vfunc_70();
+    virtual void vfunc_71();
+    virtual void vfunc_72();
+    virtual void vfunc_73();
+    virtual void vfunc_74();
+    virtual void vfunc_75();
+    virtual void vfunc_76();
+    virtual void vfunc_77();
+    virtual bool IsMounted();
+};
+
+class Class_Character_MountedGun : public Class_Character_Weapon
+{
+public:
+    GameSimObject* sub_0060E630();  // its vehicle
+};
+
+class Class_Character_WeaponState
+{
+public:
+    Class_Character_Weapon* sub_0058BA40() const;     // the held weapon
+};
+
+// A script object kept by its handle.
+template <class T> struct Class_Character_Handle
+{
+    T* Get() const { return (T*)sub_00443A00(m_Handle); }
+    unsigned int m_Handle;
+};
+
+class CharacterObject : public GameSimObject
+{
+public:
+    float vfunc_47();
+    void vfunc_49(float ms, bool forRemoval = false, bool onlyThisOne = true);
+    GameSimObject* GetVehicle() const
+    {
+        GameSimObject* vehicle = m_Vehicle.Get();
+        if (vehicle) {
+            return vehicle;
+        }
+        Class_Character_Weapon* weapon = m_WeaponState.sub_0058BA40();
+        if (weapon && weapon->IsMounted()) {
+            Class_Character_MountedGun* gun = static_cast<Class_Character_MountedGun*>(weapon);
+            if (gun) {
+                return gun->sub_0060E630();
+            }
+        }
+        return 0;
+    }
+    char m_Pad04[0x2A8];
+    Class_Character_WeaponState m_WeaponState;          // +0x2AC
+    char m_Pad2AD[0xCB];
+    Class_Character_Handle<GameSimObject> m_Vehicle;    // +0x378: the vehicle ridden
+};
+
+float CharacterObject::vfunc_47()
+{
+    GameSimObject* vehicle = GetVehicle();
+    if (vehicle) {
+        return vehicle->vfunc_47();
+    }
+    return GameSimObject::sub_00442DC0();
+}
+
+// ============================================================================
+// [VERIFIED] CharacterObject::vfunc_49 (0x005762A0, 138 B)
+// By: RRutherrfordd (Founder) | Flags: /O2 /Ot /Oy /G7 /Gd /GR /EHsc /Zp4
+// ============================================================================
+// bin: pc
+// va: 0x005762A0
+// what: Fades a character out over the time given, notes whether it is for removal and, unless only this one
+// what: is asked for, fades out the vehicle it rides too when that is not already fading for removal.
+// tool: Claude Opus 5.5
+// Written from SPEC-021 (docs/cleanroom) and the game's own code.
+
+extern "C" void* __cdecl sub_00443A00(unsigned int handle);     // LookUpHandle
+
+class GameSimObject
+{
+public:
+    virtual void vfunc_00();
+    virtual void vfunc_01();
+    virtual void vfunc_02();
+    virtual void vfunc_03();
+    virtual void vfunc_04();
+    virtual void vfunc_05();
+    virtual void vfunc_06();
+    virtual void vfunc_07();
+    virtual void vfunc_08();
+    virtual void vfunc_09();
+    virtual void vfunc_10();
+    virtual void vfunc_11();
+    virtual void vfunc_12();
+    virtual void vfunc_13();
+    virtual void vfunc_14();
+    virtual void vfunc_15();
+    virtual void vfunc_16();
+    virtual void vfunc_17();
+    virtual bool IsAsleep();
+    virtual void vfunc_19();
+    virtual void vfunc_20();
+    virtual void vfunc_21();
+    virtual void vfunc_22();
+    virtual void vfunc_23();
+    virtual void vfunc_24();
+    virtual void vfunc_25();
+    virtual void vfunc_26();
+    virtual void vfunc_27();
+    virtual void vfunc_28();
+    virtual void vfunc_29();
+    virtual void vfunc_30();
+    virtual void vfunc_31();
+    virtual void vfunc_32();
+    virtual void vfunc_33();
+    virtual void vfunc_34();
+    virtual void vfunc_35();
+    virtual void vfunc_36();
+    virtual void vfunc_37();
+    virtual void vfunc_38();
+    virtual void vfunc_39();
+    virtual void vfunc_40();
+    virtual void vfunc_41();
+    virtual void vfunc_42();
+    virtual void vfunc_43();
+    virtual void vfunc_44();
+    virtual void vfunc_45();
+    virtual void vfunc_46();
+    virtual float vfunc_47();
+    virtual void vfunc_48();
+    virtual void vfunc_49(float ms, bool forRemoval = false, bool onlyThisOne = true);
+    virtual bool IsFadingForDelete();
+    virtual void SetFadingForDelete(bool on);
+    virtual void vfunc_52();
+    virtual void vfunc_53();
+    virtual bool IsMissionCritical();
+    float sub_00442DC0();           // the base version of slot 47
+    void sub_00442E70(float ms, bool forRemoval = false, bool onlyThisOne = true);   // the base version of slot 49
+};
+
+class Class_Character_Weapon
+{
+public:
+    virtual void vfunc_00();
+    virtual void vfunc_01();
+    virtual void vfunc_02();
+    virtual void vfunc_03();
+    virtual void vfunc_04();
+    virtual void vfunc_05();
+    virtual void vfunc_06();
+    virtual void vfunc_07();
+    virtual void vfunc_08();
+    virtual void vfunc_09();
+    virtual void vfunc_10();
+    virtual void vfunc_11();
+    virtual void vfunc_12();
+    virtual void vfunc_13();
+    virtual void vfunc_14();
+    virtual void vfunc_15();
+    virtual void vfunc_16();
+    virtual void vfunc_17();
+    virtual void vfunc_18();
+    virtual void vfunc_19();
+    virtual void vfunc_20();
+    virtual void vfunc_21();
+    virtual void vfunc_22();
+    virtual void vfunc_23();
+    virtual void vfunc_24();
+    virtual void vfunc_25();
+    virtual void vfunc_26();
+    virtual void vfunc_27();
+    virtual void vfunc_28();
+    virtual void vfunc_29();
+    virtual void vfunc_30();
+    virtual void vfunc_31();
+    virtual void vfunc_32();
+    virtual void vfunc_33();
+    virtual void vfunc_34();
+    virtual void vfunc_35();
+    virtual void vfunc_36();
+    virtual void vfunc_37();
+    virtual void vfunc_38();
+    virtual void vfunc_39();
+    virtual void vfunc_40();
+    virtual void vfunc_41();
+    virtual void vfunc_42();
+    virtual void vfunc_43();
+    virtual void vfunc_44();
+    virtual void vfunc_45();
+    virtual void vfunc_46();
+    virtual void vfunc_47();
+    virtual void vfunc_48();
+    virtual void vfunc_49();
+    virtual void vfunc_50();
+    virtual void vfunc_51();
+    virtual void vfunc_52();
+    virtual void vfunc_53();
+    virtual void vfunc_54();
+    virtual void vfunc_55();
+    virtual void vfunc_56();
+    virtual void vfunc_57();
+    virtual void vfunc_58();
+    virtual void vfunc_59();
+    virtual void vfunc_60();
+    virtual void vfunc_61();
+    virtual void vfunc_62();
+    virtual void vfunc_63();
+    virtual void vfunc_64();
+    virtual void vfunc_65();
+    virtual void vfunc_66();
+    virtual void vfunc_67();
+    virtual void vfunc_68();
+    virtual void vfunc_69();
+    virtual void vfunc_70();
+    virtual void vfunc_71();
+    virtual void vfunc_72();
+    virtual void vfunc_73();
+    virtual void vfunc_74();
+    virtual void vfunc_75();
+    virtual void vfunc_76();
+    virtual void vfunc_77();
+    virtual bool IsMounted();
+};
+
+class Class_Character_MountedGun : public Class_Character_Weapon
+{
+public:
+    GameSimObject* sub_0060E630();  // its vehicle
+};
+
+class Class_Character_WeaponState
+{
+public:
+    Class_Character_Weapon* sub_0058BA40() const;     // the held weapon
+};
+
+// A script object kept by its handle.
+template <class T> struct Class_Character_Handle
+{
+    T* Get() const { return (T*)sub_00443A00(m_Handle); }
+    unsigned int m_Handle;
+};
+
+class CharacterObject : public GameSimObject
+{
+public:
+    float vfunc_47();
+    void vfunc_49(float ms, bool forRemoval = false, bool onlyThisOne = true);
+    GameSimObject* GetVehicle() const
+    {
+        GameSimObject* vehicle = m_Vehicle.Get();
+        if (vehicle) {
+            return vehicle;
+        }
+        Class_Character_Weapon* weapon = m_WeaponState.sub_0058BA40();
+        if (weapon && weapon->IsMounted()) {
+            Class_Character_MountedGun* gun = static_cast<Class_Character_MountedGun*>(weapon);
+            if (gun) {
+                return gun->sub_0060E630();
+            }
+        }
+        return 0;
+    }
+    char m_Pad04[0x2A8];
+    Class_Character_WeaponState m_WeaponState;          // +0x2AC
+    char m_Pad2AD[0xCB];
+    Class_Character_Handle<GameSimObject> m_Vehicle;    // +0x378: the vehicle ridden
+};
+
+void CharacterObject::vfunc_49(float ms, bool forRemoval, bool onlyThisOne)
+{
+    GameSimObject::sub_00442E70(ms);
+    SetFadingForDelete(forRemoval);
+    if (!onlyThisOne) {
+        GameSimObject* vehicle = GetVehicle();
+        if (vehicle && !vehicle->IsFadingForDelete()) {
+            vehicle->vfunc_49(ms, forRemoval);
+        }
     }
 }
 

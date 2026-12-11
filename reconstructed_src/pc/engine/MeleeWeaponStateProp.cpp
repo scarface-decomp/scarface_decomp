@@ -1,8 +1,8 @@
 // ============================================================================
-// SCARFACE: THE WORLD IS YOURS — Retail PC Scarface.exe v1.00.2, engine/MeleeWeaponStateProp.cpp (18 verified)
+// SCARFACE: THE WORLD IS YOURS — Retail PC Scarface.exe v1.00.2, engine/MeleeWeaponStateProp.cpp (25 verified)
 // GENERATED from reports/verified_registry.json by portal/tools/registry_outputs.py. Do not edit.
-// PROGRESS: 18 of 32 functions matched (56.25%). NOT COMPLETE YET.
-// The 14 still to do are listed in their place in Original_Binary_Order_PC_1002.cpp as "// [TODO] address name (size)"
+// PROGRESS: 25 of 32 functions matched (78.12%). NOT COMPLETE YET.
+// The 7 still to do are listed in their place in Original_Binary_Order_PC_1002.cpp as "// [TODO] address name (size)"
 // lines, so you can see what is missing and where; matched ones are the C++ itself.
 // Every [VERIFIED] block compiled byte-for-byte with Microsoft (R) 32-bit C/C++ Optimizing Compiler Version 13.10.3052 for 80x86.
 // Blocks marked 'excerpt' are cut from the named source file and are built from that file;
@@ -813,6 +813,728 @@ int MeleeWeaponStateProp::vfunc_40()
 }
 
 // ============================================================================
+// [VERIFIED] MeleeWeaponStateProp::vfunc_00 (0x0060A120, 92 B)
+// By: RRutherrfordd (Founder) | Flags: /O2 /Ot /Oy /G7 /Gd /GR /EHsc /Zp4
+// ============================================================================
+// verify: python portal/verify.py reports/to_submit/pc_0060A120.cpp --va 0x0060A120 --bin pc --match 'sub_0060A120'
+// bin: pc
+// va: 0x0060A120
+// what: Whether a state prop has plug-in behaviours: its own dynamic ones, or either of the two behaviour
+// what: templates its template names.
+// tool: Claude Opus 5.5
+// Written from SPEC-021 (docs/cleanroom) and the game's own code.
+
+extern "C" void* __cdecl sub_00443A00(unsigned int handle);     // LookUpHandle
+
+// A script object kept by its handle.
+struct Class_0060A120_Handle
+{
+    void* Get() const { return sub_00443A00(m_Handle); }
+    unsigned int m_Handle;
+};
+
+struct StatePropTemplate
+{
+    char m_Pad00[0x13C];
+    Class_0060A120_Handle m_Behaviours[2];  // +0x13C: behaviour templates
+};
+
+// StatePropObject seen from its StatePropEngineListener base (at +0xA8 of the object).
+class Class_0060A120
+{
+public:
+    bool sub_0060A120() const;
+    StatePropTemplate* GetTemplate() const { return (StatePropTemplate*)sub_00443A00(m_Template); }
+    void* m_Vtable;                 // +0x00 (object +0xA8)
+    char m_Pad04[0x14];
+    unsigned int m_Template;        // +0x18 (object +0xC0)
+    char m_Pad1C[0x2C];
+    void* m_DynamicBehaviours;      // +0x48 (object +0xF0)
+};
+
+bool Class_0060A120::sub_0060A120() const
+{
+    bool result = m_DynamicBehaviours != 0;
+    if (!result && GetTemplate()) {
+        for (int i = 0; i < 2; ++i) {
+            void* behaviour = GetTemplate()->m_Behaviours[i].Get();
+            if (behaviour) {
+                result = true;
+                break;
+            }
+        }
+    }
+    return result;
+}
+
+// ============================================================================
+// [VERIFIED] MeleeWeaponStateProp::vfunc_01 (0x0060A180, 203 B)
+// By: RRutherrfordd (Founder) | Flags: /O2 /Ot /Oy /G7 /Gd /GR /EHsc /Zp4
+// ============================================================================
+// verify: python portal/verify.py reports/to_submit/pc_0060A180.cpp --va 0x0060A180 --bin pc --match 'sub_0060A180'
+// bin: pc
+// va: 0x0060A180
+// what: Adds a state prop's plug-in behaviours to its engine object's collection: those of the two behaviour
+// what: templates its template names, then its own dynamic ones; with the prop allocator's heap in use.
+// tool: Claude Opus 5.5
+// Written from SPEC-021 (docs/cleanroom) and the game's own code.
+
+extern "C" void* __cdecl sub_00443A00(unsigned int handle);     // LookUpHandle
+
+namespace math { struct Vector { float x; float y; float z; }; }
+
+// A script object kept by its handle.
+template <class T> struct Class_StateProp_Handle
+{
+    T* Get() const { return (T*)sub_00443A00(m_Handle); }
+    unsigned int m_Handle;
+};
+
+struct StatePropBehaviourTemplate
+{
+    virtual void vfunc_00();
+};
+
+struct StatePropTemplate
+{
+    char m_Pad00[0x110];
+    float m_LifeTime;                                               // +0x110: seconds
+    char m_Pad114[0x28];
+    Class_StateProp_Handle<StatePropBehaviourTemplate> m_Behaviours[2];   // +0x13C
+    unsigned int m_Explosion;                                       // +0x144: script handle
+    char m_Pad148[0x20];
+    unsigned int m_ScriptContext;                                   // +0x168: script handle
+};
+
+// The prop's engine object.
+class Class_StateProp_Engine
+{
+public:
+    int sub_004AD0E0();     // current state
+    float sub_004ACD80();   // current health
+};
+
+// One-call listeners the prop holds.
+struct Class_StateProp_Listener0
+{
+    virtual void Call();
+};
+
+// ScopedHeap (makes the heap given the current one for its lifetime), named for its constructor and destructor.
+class Class_0043C710_and_0043C730
+{
+public:
+    Class_0043C710_and_0043C730(int heap);
+    ~Class_0043C710_and_0043C730();
+    int m_Previous;
+};
+
+class StatePropObject
+{
+public:
+    static int sub_004ACCA0();      // the prop allocator's heap
+};
+
+struct Class_0060A180_Behaviour
+{
+    virtual void vfunc_00();
+    char m_Pad04[0x70];
+};
+
+struct Class_0060A180_BehaviourTemplate
+{
+    virtual void vfunc_00();
+};
+
+class Class_0060A180_Provider
+{
+public:
+    virtual ~Class_0060A180_Provider();
+    virtual void AddBehaviours(Class_StateProp_Engine* engine, void* collection);
+};
+
+class Class_0060A180_Template
+{
+public:
+    virtual void v00(); virtual void v01(); virtual void v02(); virtual void v03(); virtual void v04();
+    virtual void v05(); virtual void v06(); virtual void v07(); virtual void v08(); virtual void v09();
+    virtual void v10(); virtual void v11(); virtual void v12(); virtual void v13(); virtual void v14();
+    virtual void v15(); virtual void v16(); virtual void v17(); virtual void v18(); virtual void v19();
+    virtual void v20(); virtual void v21(); virtual void v22(); virtual void v23(); virtual void v24();
+    virtual void v25(); virtual void v26(); virtual void v27(); virtual void v28();
+    virtual void BuildBehaviours(StatePropObject* prop, void* collection);    // +0x74
+};
+
+struct Class_0060A180_PropTemplate
+{
+    char m_Pad00[0x13C];
+    Class_StateProp_Handle<Class_0060A180_Template> m_Behaviours[2];     // +0x13C
+};
+
+// StatePropObject seen from its StatePropEngineListener base (at +0xA8 of the object).
+class Class_0060A180
+{
+public:
+    void sub_0060A180(Class_StateProp_Engine* engine, void* collection);
+    StatePropObject* Whole() { return (StatePropObject*)((char*)this - 0xA8); }
+    void* m_Vtable;                                     // +0x00 (object +0xA8)
+    char m_Pad04[0x14];
+    Class_StateProp_Handle<Class_0060A180_PropTemplate> m_Template;  // +0x18 (object +0xC0)
+    char m_Pad1C[4];
+    Class_StateProp_Engine* m_Engine;                   // +0x20 (object +0xC8)
+    char m_Pad24[0x24];
+    Class_0060A180_Provider* m_DynamicBehaviours;       // +0x48 (object +0xF0)
+};
+
+void Class_0060A180::sub_0060A180(Class_StateProp_Engine* engine, void* collection)
+{
+    if (m_Engine != engine || !engine) {
+        return;
+    }
+    Class_0043C710_and_0043C730 heap(StatePropObject::sub_004ACCA0());
+    if (m_Template.Get()) {
+        for (int i = 0; i < 2; ++i) {
+            Class_0060A180_Template* behaviour = m_Template.Get()->m_Behaviours[i].Get();
+            if (behaviour) {
+                behaviour->BuildBehaviours(Whole(), collection);
+            }
+        }
+    }
+    if (m_DynamicBehaviours) {
+        m_DynamicBehaviours->AddBehaviours(engine, collection);
+    }
+}
+
+// ============================================================================
+// [VERIFIED] MeleeWeaponStateProp::vfunc_05 (0x0060A250, 284 B)
+// By: RRutherrfordd (Founder) | Flags: /O2 /Ot /Oy /G6 /Gd /GR /EHsc /Zp4
+// ============================================================================
+// verify: python portal/verify.py reports/to_submit/pc_0060A250.cpp --va 0x0060A250 --bin pc --match 'sub_0060A250'
+// bin: pc
+// va: 0x0060A250
+// what: A state prop's health reached zero: if it was a mission target it is taken off and the scripts are
+// what: told (OnTargetDestroyed), "OnZeroHealth" runs, its spawner hears it was killed, its script context
+// what: drops it, and its template's explosion goes off where it stands.
+// tool: Claude Opus 5.5
+// Written from SPEC-021 (docs/cleanroom) and the game's own code.
+
+extern "C" void* __cdecl sub_00443A00(unsigned int handle);     // LookUpHandle
+
+namespace math { struct Vector { float x; float y; float z; }; }
+
+// A script object kept by its handle.
+template <class T> struct Class_StateProp_Handle
+{
+    T* Get() const { return (T*)sub_00443A00(m_Handle); }
+    unsigned int m_Handle;
+};
+
+struct StatePropBehaviourTemplate
+{
+    virtual void vfunc_00();
+};
+
+struct StatePropTemplate
+{
+    char m_Pad00[0x110];
+    float m_LifeTime;                                               // +0x110: seconds
+    char m_Pad114[0x28];
+    Class_StateProp_Handle<StatePropBehaviourTemplate> m_Behaviours[2];   // +0x13C
+    unsigned int m_Explosion;                                       // +0x144: script handle
+    char m_Pad148[0x20];
+    unsigned int m_ScriptContext;                                   // +0x168: script handle
+};
+
+// The prop's engine object.
+class Class_StateProp_Engine
+{
+public:
+    int sub_004AD0E0();     // current state
+    float sub_004ACD80();   // current health
+};
+
+// One-call listeners the prop holds.
+struct Class_StateProp_Listener0
+{
+    virtual void Call();
+};
+
+extern "C" void __cdecl sub_00491A70(const char* format, ...);     // runs a formatted script line
+void __cdecl sub_00492520(void* object, int a2, const char* name);
+
+class Class_0060A250_Manager
+{
+public:
+    void sub_004B2E80(int a1);
+    int sub_004AEFB0();
+};
+
+Class_0060A250_Manager* __cdecl sub_0042A180();
+
+namespace math { struct Matrix { float m[4][4]; }; }
+
+class ExplosionTemplate
+{
+public:
+    void Explode(const math::Matrix* where, int a2, float scale, unsigned int id, int a5, int a6);
+};
+
+class Class_0060A250_ScriptContext
+{
+public:
+    virtual void v00(); virtual void v01(); virtual void v02(); virtual void v03(); virtual void v04();
+    virtual void v05(); virtual void v06(); virtual void v07(); virtual void v08(); virtual void v09();
+    virtual void v10(); virtual void v11(); virtual void v12(); virtual void v13(); virtual void v14();
+    virtual void v15(); virtual void v16(); virtual void v17(); virtual void v18(); virtual void v19();
+    virtual void v20(); virtual void v21(); virtual void v22(); virtual void v23(); virtual void v24();
+    virtual void v25(); virtual void v26(); virtual void v27(); virtual void v28(); virtual void v29();
+    virtual void RemoveObject(void* object);    // +0x78
+};
+
+struct Class_0060A250_Template
+{
+    char m_Pad00[0x144];
+    Class_StateProp_Handle<ExplosionTemplate> m_Explosion;          // +0x144
+    char m_Pad148[0x20];
+    Class_StateProp_Handle<Class_0060A250_ScriptContext> m_ScriptContext;  // +0x168
+};
+
+class Class_0060A250_Spawner
+{
+public:
+    virtual void v00(); virtual void v01(); virtual void v02(); virtual void v03(); virtual void v04();
+    virtual void v05(); virtual void v06(); virtual void v07(); virtual void v08(); virtual void v09();
+    virtual void v10(); virtual void v11(); virtual void v12(); virtual void v13(); virtual void v14();
+    virtual void v15(); virtual void v16(); virtual void v17(); virtual void v18(); virtual void v19();
+    virtual void v20(); virtual void v21(); virtual void v22(); virtual void v23(); virtual void v24();
+    virtual void v25(); virtual void v26(); virtual void v27(); virtual void v28(); virtual void v29();
+    virtual void v30(); virtual void v31(); virtual void v32(); virtual void v33(); virtual void v34();
+    virtual void v35(); virtual void v36(); virtual void v37(); virtual void v38(); virtual void v39();
+    virtual void Culled(void* object, int reason);  // +0xA0
+    virtual void Killed(void* object, int reason);  // +0xA4
+};
+
+class Class_0060A250_Engine
+{
+public:
+    char m_Pad00[0xD0];
+    int m_FieldD0;      // +0xD0
+};
+
+class StatePropObject
+{
+public:
+    void* m_Vtable;
+    char m_Pad04[0xC];
+    unsigned int m_Id;                  // +0x10
+    char m_Pad14[0x20];
+    math::Matrix m_Transform;           // +0x34
+    char m_Pad74[0x1C];
+    Class_0060A250_Spawner* m_Spawner;  // +0x90
+};
+
+// StatePropObject seen from its StatePropEngineListener base (at +0xA8 of the object).
+class Class_0060A250
+{
+public:
+    void sub_0060A250(Class_0060A250_Engine* engine);
+    StatePropObject* Whole() { return (StatePropObject*)((char*)this - 0xA8); }
+    void* m_Vtable;                                     // +0x00 (object +0xA8)
+    char m_Pad04[0x14];
+    Class_StateProp_Handle<Class_0060A250_Template> m_Template;    // +0x18 (object +0xC0)
+    char m_Pad1C[4];
+    Class_0060A250_Engine* m_Engine;                    // +0x20 (object +0xC8)
+    char m_Pad24[0x5E];
+    bool m_CarriedColliding : 1;    // +0x82 (object +0x12A)
+    bool m_InTargetSet : 1;
+    bool m_MarkedAsTarget : 1;
+    bool m_NeverCull : 1;
+    bool m_IsWeapon : 1;
+    bool m_HasDynamicLight : 1;
+    bool m_HasScriptContext : 1;
+    bool m_RemovedInCutScenes : 1;
+};
+
+void Class_0060A250::sub_0060A250(Class_0060A250_Engine* engine)
+{
+    if (m_Engine != engine || !engine) {
+        return;
+    }
+    if (m_MarkedAsTarget) {
+        m_MarkedAsTarget = false;
+        if (m_InTargetSet) {
+            sub_0042A180()->sub_004B2E80(1);
+        }
+        sub_00491A70("OnTargetDestroyed( %i );", sub_0042A180()->sub_004AEFB0());
+    }
+    sub_00492520(Whole(), 1, "OnZeroHealth");
+    if (Whole()->m_Spawner) {
+        Whole()->m_Spawner->Killed(Whole(), 5);
+    }
+    Class_0060A250_Template* propTemplate = m_Template.Get();
+    if (propTemplate) {
+        if (m_HasScriptContext && propTemplate->m_ScriptContext.Get()) {
+            propTemplate->m_ScriptContext.Get()->RemoveObject(Whole());
+            m_HasScriptContext = false;
+        }
+        ExplosionTemplate* explosion = m_Template.Get()->m_Explosion.Get();
+        if (explosion) {
+            explosion->Explode(&Whole()->m_Transform, m_Engine->m_FieldD0, 1.0f, Whole()->m_Id, 0, 0);
+        }
+    }
+}
+
+// ============================================================================
+// [VERIFIED] MeleeWeaponStateProp::vfunc_36 (0x0060A9B0, 79 B)
+// By: RRutherrfordd (Founder) | Flags: /O2 /Ot /Oy /G7 /Gd /GR /EHsc /Zp4
+// ============================================================================
+// verify: python portal/verify.py reports/to_submit/pc_0060A9B0.cpp --va 0x0060A9B0 --bin pc --match 'sub_0060A9B0'
+// bin: pc
+// va: 0x0060A9B0
+// what: Whether a state prop still has health: its current health (from its engine object when it has one)
+// what: is not within 0.00001 of zero.
+// tool: Claude Opus 5.5
+// Written from SPEC-021 (docs/cleanroom) and the game's own code.
+
+extern "C" const float DAT_0075DF4C;    // 0.00001
+
+inline float Abs(float value)
+{
+    *(int*)&value &= 0x7FFFFFFF;
+    return value;
+}
+
+inline bool NearZero(float a, float b) { return Abs(a - b) <= DAT_0075DF4C; }
+
+class Class_0060A9B0_Engine
+{
+public:
+    float sub_004ACD80();   // current health
+};
+
+class StatePropObject
+{
+public:
+    bool sub_0060A9B0() const;
+    float GetHealth() const { return m_Engine ? m_Engine->sub_004ACD80() : m_Health; }
+    char m_Pad00[0xC8];
+    Class_0060A9B0_Engine* m_Engine;    // +0xC8
+    float m_Health;                     // +0xCC
+};
+
+bool StatePropObject::sub_0060A9B0() const
+{
+    return !NearZero(GetHealth(), 0.0f);
+}
+
+// ============================================================================
+// [VERIFIED] MeleeWeaponStateProp::vfunc_65 (0x0060AC80, 320 B)
+// By: RRutherrfordd (Founder) | Flags: /O2 /Ot /Oy /G7 /Gd /GR /EHsc /Zp4
+// ============================================================================
+// verify: python portal/verify.py reports/to_submit/pc_0060AC80.cpp --va 0x0060AC80 --bin pc --match 'sub_0060AC80'
+// bin: pc
+// va: 0x0060AC80
+// what: A vehicle hit a state prop: hands the hit's velocity and normal to the prop's engine object, starts a
+// what: pending destruction countdown (fading out when it is due within 1.5 seconds) and, when asked to use
+// what: physics and the engine object is not physical yet, makes it so (0x0060A4F0).
+// tool: Claude Opus 5.5
+// Written from SPEC-021 (docs/cleanroom) and the game's own code.
+
+namespace math {
+struct Vector
+{
+    float x;
+    float y;
+    float z;
+    Vector() {}
+    Vector(float ax, float ay, float az) : x(ax), y(ay), z(az) {}
+    void Clear() { x = y = z = 0.0f; }
+};
+}
+
+class Class_0060AC80_Collision
+{
+public:
+    void* sub_004979A0();               // the object it collided with
+    math::Vector sub_00426C40();        // the hit normal
+};
+
+class Class_0060AC80_Engine
+{
+public:
+    void sub_004AD280(void* collidable, math::Vector* velocity);
+    void sub_004AE130(math::Vector* velocity, const math::Vector* normal, int a3, unsigned int id);
+    bool sub_004ACDF0();
+};
+
+class Class_0060AC80_Set
+{
+public:
+    virtual void v00();
+    virtual void v01();
+    virtual void v02();
+    virtual void v03();
+    virtual void v04();
+    virtual void v05();
+    virtual void v06();
+    virtual void v07();
+    virtual void v08();
+    virtual void v09();
+    virtual void v10();
+    virtual void v11();
+    virtual void v12();
+    virtual void v13();
+    virtual void v14();
+    virtual void v15();
+    virtual void v16();
+    virtual void v17();
+    virtual void v18();
+    virtual void v19();
+    virtual void v20();
+    virtual void v21();
+    virtual void v22();
+    virtual void v23();
+    virtual void v24();
+    virtual void v25();
+    virtual void v26();
+    virtual void v27();
+    virtual void v28();
+    virtual void Add(void* object);     // +0x74
+};
+
+class Class_0060AC80_Manager
+{
+public:
+    Class_0060AC80_Set* GetPostSet() const { return m_PostSet; }
+    char m_Pad00[0x2D80];
+    Class_0060AC80_Set* m_PostSet;      // +0x2D80
+};
+
+Class_0060AC80_Manager* __cdecl sub_0042A180();
+
+class GameObject
+{
+public:
+    virtual void v00();
+    virtual void v01();
+    virtual void v02();
+    virtual void v03();
+    virtual void v04();
+    virtual void v05();
+    virtual void v06();
+    virtual void v07();
+    virtual void v08();
+    virtual void v09();
+    virtual void v10();
+    virtual void v11();
+    virtual void v12();
+    virtual void v13();
+    virtual void v14();
+    virtual void v15();
+    virtual void v16();
+    virtual void v17();
+    virtual void v18();
+    virtual void v19();
+    virtual void v20();
+    virtual void v21();
+    virtual void v22();
+    virtual void v23();
+    virtual void v24();
+    virtual void v25();
+    virtual void v26();
+    virtual void v27();
+    virtual void v28();
+    virtual void v29();
+    virtual void v30();
+    virtual void v31();
+    virtual void v32();
+    virtual void v33();
+    virtual void v34();
+    virtual void v35();
+    virtual void v36();
+    virtual void v37();
+    virtual void v38();
+    virtual void v39();
+    virtual void v40();
+    virtual void v41();
+    virtual void v42();
+    virtual void v43();
+    virtual void v44();
+    virtual void v45();
+    virtual void v46();
+    virtual void v47();
+    virtual void v48();
+    virtual void FadeOut(float milliseconds, int a2 = 0, bool a3 = true);   // +0xC4
+    char m_Pad04[0xC];
+    unsigned int m_Id;      // +0x10
+};
+
+class StatePropObject : public GameObject
+{
+public:
+    void sub_0060AC80(GameObject* vehicle, Class_0060AC80_Collision& collision, bool usePhysics);
+    void sub_0060A450();
+    void sub_0060A4F0();
+    void CollisionVelocity(Class_0060AC80_Collision& collision, math::Vector& velocity)
+    {
+        void* collidable = collision.sub_004979A0();
+        velocity.Clear();
+        if (m_Engine) {
+            m_Engine->sub_004AD280(collidable, &velocity);
+        }
+    }
+    void OnCollision(math::Vector* velocity, const math::Vector& normal, bool a3, unsigned int id)
+    {
+        if (m_Engine) {
+            m_Engine->sub_004AE130(velocity, &normal, a3, id);
+            sub_0060A450();
+        }
+    }
+    void WakeUpPost()
+    {
+        if (m_SleepingPost) {
+            sub_0042A180()->GetPostSet()->Add(this);
+            m_SleepingPost = false;
+        }
+    }
+    void KeepPostAwake()
+    {
+        WakeUpPost();
+        m_PostKeptAwake = true;
+    }
+    char m_Pad14[0xB4];
+    Class_0060AC80_Engine* m_Engine;    // +0xC8
+    char m_PadCC[0x40];
+    float m_TimeLeft;                   // +0x10C: ms until destruction
+    char m_Pad110[0x18];
+    bool m_ToBeCulled : 1;              // +0x128
+    bool m_EngineCreated : 1;
+    bool m_SleepingPre : 1;
+    bool m_SleepingPost : 1;
+    bool m_ToBeDeleted : 1;
+    bool m_VisibilitySuppressed : 1;
+    bool m_PhysicsOn : 1;
+    bool m_CollisionSuppressed : 1;
+    bool m_Instanced : 1;               // +0x129
+    bool m_PostKeptAwake : 1;
+};
+
+void StatePropObject::sub_0060AC80(GameObject* vehicle, Class_0060AC80_Collision& collision, bool usePhysics)
+{
+    if (!vehicle) {
+        return;
+    }
+    math::Vector velocity(0.0f, 0.0f, 0.0f);
+    CollisionVelocity(collision, velocity);
+    OnCollision(&velocity, collision.sub_00426C40(), false, vehicle->m_Id);
+    if (m_TimeLeft < 0) {
+        m_TimeLeft = -m_TimeLeft;
+        KeepPostAwake();
+        if (m_TimeLeft > 0 && m_TimeLeft <= 1500) {
+            FadeOut(m_TimeLeft);
+        }
+    }
+    if (usePhysics && m_Engine && m_Engine->sub_004ACDF0()) {
+        sub_0060A4F0();
+    }
+}
+
+// ============================================================================
+// [VERIFIED] MeleeWeaponStateProp::vfunc_04 (0x0060B6E0, 124 B)
+// By: RRutherrfordd (Founder) | Flags: /O2 /Ot /Oy /G7 /Gd /GR /EHsc /Zp4
+// ============================================================================
+// verify: python portal/verify.py reports/to_submit/pc_0060B6E0.cpp --va 0x0060B6E0 --bin pc --match 'sub_0060B6E0'
+// bin: pc
+// va: 0x0060B6E0
+// what: A state prop's engine object changed its damage state: starts the countdown to destruction when the
+// what: prop has a state and a template and none is running, then tells its damage-state listener.
+// tool: Claude Opus 5.5
+// Written from SPEC-021 (docs/cleanroom) and the game's own code.
+
+extern "C" void* __cdecl sub_00443A00(unsigned int handle);     // LookUpHandle
+
+namespace math { struct Vector { float x; float y; float z; }; }
+
+// A script object kept by its handle.
+template <class T> struct Class_StateProp_Handle
+{
+    T* Get() const { return (T*)sub_00443A00(m_Handle); }
+    unsigned int m_Handle;
+};
+
+struct StatePropBehaviourTemplate
+{
+    virtual void vfunc_00();
+};
+
+struct StatePropTemplate
+{
+    char m_Pad00[0x110];
+    float m_LifeTime;                                               // +0x110: seconds
+    char m_Pad114[0x28];
+    Class_StateProp_Handle<StatePropBehaviourTemplate> m_Behaviours[2];   // +0x13C
+    unsigned int m_Explosion;                                       // +0x144: script handle
+    char m_Pad148[0x20];
+    unsigned int m_ScriptContext;                                   // +0x168: script handle
+};
+
+// The prop's engine object.
+class Class_StateProp_Engine
+{
+public:
+    int sub_004AD0E0();     // current state
+    float sub_004ACD80();   // current health
+};
+
+// One-call listeners the prop holds.
+struct Class_StateProp_Listener0
+{
+    virtual void Call();
+};
+
+class StatePropObject
+{
+public:
+    void sub_0060A370(float lifeTime);
+    int GetState() const { return m_Engine ? m_Engine->sub_004AD0E0() : m_StateIndex; }
+    char m_Pad00[0xC8];
+    Class_StateProp_Engine* m_Engine;   // +0xC8
+    char m_PadCC[8];
+    short m_StateIndex;                 // +0xD4
+};
+
+// StatePropObject seen from its StatePropEngineListener base (at +0xA8 of the object).
+class Class_0060B6E0
+{
+public:
+    void sub_0060B6E0(Class_StateProp_Engine* engine);
+    StatePropObject* Whole() { return (StatePropObject*)((char*)this - 0xA8); }
+    void* m_Vtable;                                     // +0x00 (object +0xA8)
+    char m_Pad04[0x14];
+    Class_StateProp_Handle<StatePropTemplate> m_Template;  // +0x18 (object +0xC0)
+    char m_Pad1C[4];
+    Class_StateProp_Engine* m_Engine;                   // +0x20 (object +0xC8)
+    char m_Pad24[0x20];
+    Class_StateProp_Listener0* m_DamageStateListener;   // +0x44 (object +0xEC)
+    char m_Pad48[0x1C];
+    float m_TimeLeft;                                   // +0x64 (object +0x10C): ms until destruction
+};
+
+void Class_0060B6E0::sub_0060B6E0(Class_StateProp_Engine* engine)
+{
+    int state = Whole()->GetState();
+    if (state >= 0 && m_Template.Get() && m_TimeLeft <= 0.0f) {
+        Whole()->sub_0060A370(m_Template.Get()->m_LifeTime);
+    }
+    if (m_Engine != engine || !engine) {
+        return;
+    }
+    if (m_DamageStateListener) {
+        m_DamageStateListener->Call();
+    }
+}
+
+// ============================================================================
 // [VERIFIED] MeleeWeaponStateProp::vfunc_29 (0x0060BE60, 48 B)
 // By: RRutherrfordd (Founder) | Flags: /O2 /Ot /Oy /G6 /Gd /GR /EHsc /Zp4
 // ============================================================================
@@ -949,6 +1671,166 @@ void MeleeWeaponStateProp::vfunc_30(int a1)
     if (m_FieldC8) {
         m_FieldC8->sub_004ADEC0((int)this + 52);
     }
+}
+
+// ============================================================================
+// [VERIFIED] MeleeWeaponStateProp::vfunc_09 (0x0060C4F0, 229 B)
+// By: RRutherrfordd (Founder) | Flags: /O2 /Ot /Oy /G7 /Gd /GR /EHsc /Zp4
+// ============================================================================
+// verify: python portal/verify.py reports/to_submit/pc_0060C4F0.cpp --va 0x0060C4F0 --bin pc --match 'sub_0060C4F0'
+// bin: pc
+// va: 0x0060C4F0
+// what: A state prop's update after the physics step: counts down its time to destruction (starting to
+// what: fade 1.5 seconds before, destroying it at zero), deletes it when asked to, updates a carried prop
+// what: and goes to sleep until needed.
+// tool: Claude Opus 5.5
+// Written from SPEC-021 (docs/cleanroom) and the game's own code.
+
+// The frame's time record.
+struct Class_0060C4F0_FrameTime
+{
+    float m_Field00;
+    float m_Field04;
+    float m_Milliseconds;   // +0x08
+};
+
+class Class_0060C4F0_Engine
+{
+public:
+    void sub_004ADD30(const Class_0060C4F0_FrameTime& frameTime);
+    void sub_004ACE30();
+};
+
+class ScriptObject
+{
+public:
+    virtual void v00();
+    virtual void v01();
+    virtual void v02();
+    virtual void v03();
+    virtual void v04();
+    virtual void v05();
+    virtual void v06();
+    virtual void v07();
+    virtual void v08();
+    virtual void v09();
+    virtual void v10();
+    virtual void v11();
+    virtual void v12();
+    virtual void v13();
+    virtual void v14();
+    virtual void v15();
+    virtual void v16();
+    virtual void v17();
+    virtual void v18();
+    virtual void v19();
+    virtual void v20();
+    virtual void v21();
+    virtual void v22();
+    virtual void v23();
+    virtual void v24();
+    virtual void v25();
+    virtual void v26();
+    virtual void v27();
+    virtual void v28();
+    virtual void v29();
+    virtual void v30();
+    virtual void v31();
+    virtual void v32();
+    virtual void v33();
+    virtual void v34();
+    virtual void v35();
+    virtual void v36();
+    virtual void v37();
+    virtual void v38();
+    virtual void v39();
+    virtual void v40();
+    virtual void v41();
+    virtual void v42();
+    virtual void v43();
+    virtual void v44();
+    virtual void v45();
+    virtual void v46();
+    virtual void v47();
+    virtual void v48();
+    virtual void FadeOut(float milliseconds, int a2 = 0, bool a3 = true);   // +0xC4
+    virtual void v50();
+    virtual void v51();
+    virtual void v52();
+    virtual void v53();
+    virtual void v54();
+    virtual void v55();
+    virtual void v56();
+    virtual void v57();
+    virtual void v58();
+    virtual void v59();
+    virtual void v60();
+    virtual void v61();
+    virtual void v62();
+    virtual void v63();
+    virtual void v64();
+    virtual void v65();
+    virtual void Destroy();     // +0x108
+    void Delete();
+};
+
+class StatePropObject : public ScriptObject
+{
+public:
+    void sub_0060C4F0(const Class_0060C4F0_FrameTime& frameTime);
+    void sub_0060BA30();
+    void sub_0060A450();
+    Class_0060C4F0_Engine* GetEngine() const { return m_Engine; }
+    char m_Pad04[0xC4];
+    Class_0060C4F0_Engine* m_Engine;    // +0xC8
+    char m_PadCC[0x40];
+    float m_TimeLeft;                   // +0x10C: ms until destruction
+    char m_Pad110[0x18];
+    bool m_ToBeCulled : 1;              // +0x128
+    bool m_EngineCreated : 1;
+    bool m_SleepingPre : 1;
+    bool m_SleepingPost : 1;
+    bool m_ToBeDeleted : 1;
+    bool m_VisibilitySuppressed : 1;
+    bool m_PhysicsOn : 1;
+    bool m_CollisionSuppressed : 1;
+    bool m_Instanced : 1;               // +0x129
+    bool m_PostKeptAwake : 1;
+    bool m_ResourceMissing : 1;
+    bool m_WokenByRadius : 1;
+    bool m_DeletedByParent : 1;
+    bool m_StateCallbacks : 1;
+    bool m_HighCullPriority : 1;
+    bool m_CarriedByPlayer : 1;
+};
+
+void StatePropObject::sub_0060C4F0(const Class_0060C4F0_FrameTime& frameTime)
+{
+    if (m_Engine) {
+        m_Engine->sub_004ADD30(frameTime);
+    }
+    if (m_TimeLeft > 0.0f) {
+        Class_0060C4F0_Engine* engine = GetEngine();
+        if (engine) {
+            engine->sub_004ACE30();
+        }
+        m_TimeLeft -= frameTime.m_Milliseconds;
+        if (m_TimeLeft + frameTime.m_Milliseconds > 1500.0f && m_TimeLeft <= 1500.0f) {
+            FadeOut(m_TimeLeft);
+        }
+        if (m_TimeLeft <= 0.0f) {
+            m_TimeLeft = 0.0f;
+            Destroy();
+        }
+    }
+    if (m_ToBeDeleted) {
+        Delete();
+        return;
+    }
+    if (m_CarriedByPlayer) {
+        sub_0060BA30();
+    }
+    sub_0060A450();
 }
 
 // ============================================================================
