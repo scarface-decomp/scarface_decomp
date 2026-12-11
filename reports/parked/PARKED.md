@@ -133,3 +133,4 @@ files that contain it). They do not count toward the verified totals.
 | [PC 0x00472680](near_misses/pc_00472680.cpp) renderer::ZonePkgLoader: loads a zone package | 659/660 (/G7) | one byte: base and index registers swapped in one array load. Needs a names.json entry for renderer::Renderable's constructor (0x00474BA0). Tries listed in the file |
 
 | [PC 0x00698CE0](near_misses/pc_00698CE0.cpp) pure3d::BillboardObjectLoader: loads a billboard quad group | 1684/1772 (/G7) | code matches; register choice is one place off from the 0x1700B chunk on, and in the 0x121204 call. Tries listed in the file |
+| [PC 0x00668EC0](near_misses/pc_00668EC0.cpp) pure3d::SkeletonLoader: loads a skeleton | 137/1431 (/G7; 169 differing lines of about 600) | structure matches; register choice (`this` and the joint count), two name buffers in swapped stack slots, and the static string-copy helper's register argument. Tries listed in the file |
