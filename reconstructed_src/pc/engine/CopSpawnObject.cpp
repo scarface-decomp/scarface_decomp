@@ -1,8 +1,8 @@
 // ============================================================================
-// SCARFACE: THE WORLD IS YOURS — Retail PC Scarface.exe v1.00.2, engine/CopSpawnObject.cpp (6 verified)
+// SCARFACE: THE WORLD IS YOURS — Retail PC Scarface.exe v1.00.2, engine/CopSpawnObject.cpp (7 verified)
 // GENERATED from reports/verified_registry.json by portal/tools/registry_outputs.py. Do not edit.
-// PROGRESS: 6 of 10 functions matched (60.00%). NOT COMPLETE YET.
-// The 4 still to do are listed in their place in Original_Binary_Order_PC_1002.cpp as "// [TODO] address name (size)"
+// PROGRESS: 7 of 10 functions matched (70.00%). NOT COMPLETE YET.
+// The 3 still to do are listed in their place in Original_Binary_Order_PC_1002.cpp as "// [TODO] address name (size)"
 // lines, so you can see what is missing and where; matched ones are the C++ itself.
 // Every [VERIFIED] block compiled byte-for-byte with Microsoft (R) 32-bit C/C++ Optimizing Compiler Version 13.10.3052 for 80x86.
 // Blocks marked 'excerpt' are cut from the named source file and are built from that file;
@@ -195,6 +195,149 @@ extern "C" float __stdcall sub_005F5FA0(Obj* obj, int mode)
         return *(float*)DAT_0072fa40;
     }
     return v;
+}
+
+// ============================================================================
+// [VERIFIED] CopSpawnObject::vfunc_42 (0x005F6020, 103 B)
+// By: RRutherrfordd (Founder) | Flags: /O2 /Ot /Oy /G7 /Gd /GR /EHsc /Zp4
+// ============================================================================
+// bin: pc
+// va: 0x005F6020
+// verify: --match 'vfunc_42@CopSpawnObject@'
+// what: Whether the cop spawner is still loading any of its templates: cops, the patrol car, SWAT, the
+// what: DEA van or the helicopter.
+// tool: Claude Opus 5.5
+// Written from SPEC-024 (docs/cleanroom) and the game's own code.
+
+// A template record the spawners load.
+class CVLoadObject
+{
+public:
+    bool IsLoaded() const { return (m_State & 0x7F) == 0; }
+    char m_Pad00[0x16];
+    unsigned char m_State;      // +0x16
+};
+
+class CopSpawnObject
+{
+public:
+    virtual void vfunc_00();
+    virtual void vfunc_01();
+    virtual void vfunc_02();
+    virtual void vfunc_03();
+    virtual void vfunc_04();
+    virtual void vfunc_05();
+    virtual void vfunc_06();
+    virtual void vfunc_07();
+    virtual void vfunc_08();
+    virtual void vfunc_09();
+    virtual void vfunc_10();
+    virtual void vfunc_11();
+    virtual void vfunc_12();
+    virtual void vfunc_13();
+    virtual void vfunc_14();
+    virtual void vfunc_15();
+    virtual void vfunc_16();
+    virtual void vfunc_17();
+    virtual void vfunc_18();
+    virtual void vfunc_19();
+    virtual void vfunc_20();
+    virtual void vfunc_21();
+    virtual void vfunc_22();
+    virtual void vfunc_23();
+    virtual void vfunc_24();
+    virtual void vfunc_25();
+    virtual void vfunc_26();
+    virtual void vfunc_27();
+    virtual void vfunc_28();
+    virtual void vfunc_29();
+    virtual void vfunc_30();
+    virtual void vfunc_31();
+    virtual void vfunc_32();
+    virtual void vfunc_33();
+    virtual void vfunc_34();
+    virtual void vfunc_35();
+    virtual void vfunc_36();
+    virtual void vfunc_37();
+    virtual void vfunc_38();
+    virtual void vfunc_39();
+    virtual void vfunc_40();
+    virtual void vfunc_41();
+    virtual bool vfunc_42();
+    bool sub_005F3EA0();        // cops still loading
+    bool sub_005F3EE0();        // SWAT still loading
+    bool PatrolCarLoading()
+    {
+        bool stillLoading = false;
+        if (m_PatrolCarAcquired) {
+            stillLoading = !m_PatrolCar->IsLoaded();
+        }
+        return stillLoading;
+    }
+    bool DEAVanLoading()
+    {
+        bool stillLoading = false;
+        if (m_DEAVanAcquired) {
+            stillLoading = !m_DEAVan->IsLoaded();
+        }
+        return stillLoading;
+    }
+    bool HelicopterLoading()
+    {
+        bool stillLoading = false;
+        if (m_HelicopterAcquired) {
+            stillLoading = !m_Helicopter->IsLoaded();
+        }
+        return stillLoading;
+    }
+    char m_Pad04[0x78];
+    CVLoadObject* m_Cops[3];        // +0x7C
+    bool m_CopsAcquired[3];         // +0x88
+    CVLoadObject* m_PatrolCar;      // +0x8C
+    bool m_PatrolCarAcquired;       // +0x90
+    char m_Pad91[0xB];
+    CVLoadObject* m_DEAVan;         // +0x9C
+    bool m_DEAVanAcquired;          // +0xA0
+    CVLoadObject* m_SWAT[2];        // +0xA4
+    bool m_SWATAcquired[2];         // +0xAC
+    char m_PadAE[0xE];
+    CVLoadObject* m_Helicopter;     // +0xBC
+    bool m_HelicopterAcquired;      // +0xC0
+};
+
+// The two loading tests with loops, which the game calls (defined before their caller, as here, so the
+// compiler knows they leave ecx alone).
+bool CopSpawnObject::sub_005F3EA0()
+{
+    bool stillLoading = false;
+    for (int i = 0; i < 3; i++) {
+        if (m_CopsAcquired[i]) {
+            stillLoading = !m_Cops[i]->IsLoaded();
+            if (stillLoading) {
+                break;
+            }
+        }
+    }
+    return stillLoading;
+}
+
+bool CopSpawnObject::sub_005F3EE0()
+{
+    bool stillLoading = false;
+    for (int i = 0; i < 2; i++) {
+        if (m_SWATAcquired[i]) {
+            stillLoading = !m_SWAT[i]->IsLoaded();
+            if (stillLoading) {
+                break;
+            }
+        }
+    }
+    return stillLoading;
+}
+
+bool CopSpawnObject::vfunc_42()
+{
+    return (sub_005F3EA0() || PatrolCarLoading() || sub_005F3EE0() || DEAVanLoading() || HelicopterLoading());
 }
 
 // ============================================================================
