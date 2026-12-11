@@ -1,8 +1,8 @@
 // ============================================================================
-// SCARFACE: THE WORLD IS YOURS — Retail PC Scarface.exe v1.00.2, engine/AddressSpawnObject.cpp (9 verified)
+// SCARFACE: THE WORLD IS YOURS — Retail PC Scarface.exe v1.00.2, engine/AddressSpawnObject.cpp (12 verified)
 // GENERATED from reports/verified_registry.json by portal/tools/registry_outputs.py. Do not edit.
-// PROGRESS: 9 of 18 functions matched (50.00%). NOT COMPLETE YET.
-// The 9 still to do are listed in their place in Original_Binary_Order_PC_1002.cpp as "// [TODO] address name (size)"
+// PROGRESS: 12 of 18 functions matched (66.67%). NOT COMPLETE YET.
+// The 6 still to do are listed in their place in Original_Binary_Order_PC_1002.cpp as "// [TODO] address name (size)"
 // lines, so you can see what is missing and where; matched ones are the C++ itself.
 // Every [VERIFIED] block compiled byte-for-byte with Microsoft (R) 32-bit C/C++ Optimizing Compiler Version 13.10.3052 for 80x86.
 // Blocks marked 'excerpt' are cut from the named source file and are built from that file;
@@ -277,6 +277,669 @@ void AddressSpawnObject::vfunc_13()
     if (m_FieldD8) {
         m_FieldD8 = sub_007027CC(sub_004447B0(t4), 0, (int)DAT_007B8C70, (int)DAT_007DB4E4, 0);
     }
+}
+
+// ============================================================================
+// [VERIFIED] AddressSpawnObject::vfunc_39 (0x005FA080, 87 B)
+// By: RRutherrfordd (Founder) | Flags: /O2 /Ot /Oy /G6 /Gd /GR /EHsc /Zp4
+// ============================================================================
+// bin: pc
+// va: 0x005FA080
+// verify: --match 'vfunc_39@GenericSpawnObject@'
+// what: How far away a spawned object may get before it is culled: the spawn distance plus 20 (10000 when
+// what: there is none); with a spawn trigger, 10000 while the main character is inside it, else 0.
+// tool: Claude Opus 5.5
+// Written from SPEC-024 (docs/cleanroom) and the game's own code.
+
+namespace math {
+struct Vector
+{
+    float x;
+    float y;
+    float z;
+};
+}
+
+class GameSimObject;
+
+class CharacterObject
+{
+public:
+    static CharacterObject* GetMainCharacter() { return DAT_00825A78; }
+    const math::Vector& GetPosition() const { return m_Position; }
+    static CharacterObject* DAT_00825A78;
+    char m_Pad00[0x64];
+    math::Vector m_Position;    // +0x64
+};
+
+// The spawn trigger.
+class Class_00604900_Trigger
+{
+public:
+    bool sub_00604900(const math::Vector& point);   // is the point inside
+};
+
+class GenericSpawnObject
+{
+public:
+    virtual void vfunc_00();
+    virtual void vfunc_01();
+    virtual void vfunc_02();
+    virtual void vfunc_03();
+    virtual void vfunc_04();
+    virtual void vfunc_05();
+    virtual void vfunc_06();
+    virtual void vfunc_07();
+    virtual void vfunc_08();
+    virtual void vfunc_09();
+    virtual void vfunc_10();
+    virtual void vfunc_11();
+    virtual void vfunc_12();
+    virtual void vfunc_13();
+    virtual void vfunc_14();
+    virtual void vfunc_15();
+    virtual void vfunc_16();
+    virtual void vfunc_17();
+    virtual void vfunc_18();
+    virtual void vfunc_19();
+    virtual void vfunc_20();
+    virtual void vfunc_21();
+    virtual void vfunc_22();
+    virtual void vfunc_23();
+    virtual void vfunc_24();
+    virtual void vfunc_25();
+    virtual void vfunc_26();
+    virtual void vfunc_27();
+    virtual void vfunc_28();
+    virtual void vfunc_29();
+    virtual void vfunc_30();
+    virtual void vfunc_31();
+    virtual void vfunc_32();
+    virtual void vfunc_33();
+    virtual void vfunc_34();
+    virtual void vfunc_35();
+    virtual void vfunc_36();
+    virtual void vfunc_37();
+    virtual void vfunc_38();
+    virtual const float vfunc_39(GameSimObject* object, int type) const;
+    char m_Pad04[0xD4];
+    Class_00604900_Trigger* m_Trigger;  // +0xD8
+    float m_LoadDistance;               // +0xDC
+    float m_SpawnDistance;              // +0xE0
+};
+
+const float GenericSpawnObject::vfunc_39(GameSimObject* object, int type) const
+{
+    float cull = (m_SpawnDistance > 0.0f) ? m_SpawnDistance + 20.0f : 10000.0f;
+    if (m_Trigger != 0) {
+        if (m_Trigger->sub_00604900(CharacterObject::GetMainCharacter()->GetPosition())) {
+            cull = 10000.0f;
+        } else {
+            cull = 0.0f;
+        }
+    }
+    return cull;
+}
+
+// ============================================================================
+// [VERIFIED] AddressSpawnObject::vfunc_40 (0x005FA0E0, 168 B)
+// By: RRutherrfordd (Founder) | Flags: /O2 /Ot /Oy /G7 /Gd /GR /EHsc /Zp4
+// ============================================================================
+// bin: pc
+// va: 0x005FA0E0
+// verify: --match 'vfunc_40@GenericSpawnObject@'
+// what: A spawned object was culled: tells the nest about characters, and (unless only vehicles count and
+// what: it was a character) counts it as gone, starts the respawn timer, and flags the spawner when finished.
+// tool: Claude Opus 5.5
+// Written from SPEC-024 (docs/cleanroom) and the game's own code.
+
+class GameSimObject;
+
+class GameObject
+{
+public:
+    virtual void vfunc_00();
+};
+
+class VehicleObject : public GameObject
+{
+public:
+    virtual void vfunc_01();
+    virtual void vfunc_02();
+    virtual void vfunc_03();
+    virtual void vfunc_04();
+    virtual void vfunc_05();
+    virtual void vfunc_06();
+    virtual void vfunc_07();
+    virtual void vfunc_08();
+    virtual void vfunc_09();
+    virtual void vfunc_10();
+    virtual void vfunc_11();
+    virtual void vfunc_12();
+    virtual void vfunc_13();
+    virtual void vfunc_14();
+    virtual void vfunc_15();
+    virtual void vfunc_16();
+    virtual void vfunc_17();
+    virtual void vfunc_18();
+    virtual void vfunc_19();
+    virtual void vfunc_20();
+    virtual void vfunc_21();
+    virtual void vfunc_22();
+    virtual void vfunc_23();
+    virtual void vfunc_24();
+    virtual void vfunc_25();
+    virtual void vfunc_26();
+    virtual void vfunc_27();
+    virtual void vfunc_28();
+    virtual void vfunc_29();
+    virtual void vfunc_30();
+    virtual void vfunc_31();
+    virtual void vfunc_32();
+    virtual void vfunc_33();
+    virtual void vfunc_34();
+    virtual void vfunc_35();
+    virtual void vfunc_36();
+    virtual void vfunc_37();
+    virtual void vfunc_38();
+    virtual void vfunc_39();
+    virtual void vfunc_40();
+    virtual void vfunc_41();
+    virtual void vfunc_42();
+    virtual void vfunc_43();
+    virtual void vfunc_44();
+    virtual void vfunc_45();
+    virtual void vfunc_46();
+    virtual void vfunc_47();
+    virtual void vfunc_48();
+    virtual void vfunc_49();
+    virtual void vfunc_50();
+    virtual void vfunc_51();
+    virtual void vfunc_52();
+    virtual void vfunc_53();
+    virtual void vfunc_54();
+    virtual void vfunc_55();
+    virtual void vfunc_56();
+    virtual void vfunc_57();
+    virtual void vfunc_58();
+    virtual void vfunc_59();
+    virtual void vfunc_60();
+    virtual void vfunc_61();
+    virtual void vfunc_62();
+    virtual void vfunc_63();
+    virtual void vfunc_64();
+    virtual void vfunc_65();
+    virtual void vfunc_66();
+    virtual void vfunc_67();
+    virtual void vfunc_68();
+    virtual void vfunc_69();
+    virtual void vfunc_70();
+    virtual void vfunc_71();
+    virtual int vfunc_72(int destructionState);
+};
+
+class CharacterObject : public GameObject
+{
+public:
+    bool IsSniping();                       // 0x005729C0
+    void sub_00573100(float distance);      // set the cull distance override
+    static CharacterObject* GetMainCharacter() { return DAT_00825A78; }
+    static CharacterObject* DAT_00825A78;
+};
+
+class GameSimObject : public GameObject
+{
+public:
+    void sub_0065AE30(void* spawner);       // set the spawner
+};
+
+// A spawn nest.
+class Class_GenericSpawnObject_Nest
+{
+public:
+    virtual void vfunc_00();
+    virtual void vfunc_01();
+    virtual void vfunc_02();
+    virtual void vfunc_03();
+    virtual void vfunc_04();
+    virtual void vfunc_05();
+    virtual void vfunc_06();
+    virtual void vfunc_07();
+    virtual void vfunc_08();
+    virtual void vfunc_09();
+    virtual void vfunc_10();
+    virtual void vfunc_11();
+    virtual void vfunc_12();
+    virtual void vfunc_13();
+    virtual void vfunc_14();
+    virtual void vfunc_15();
+    virtual void vfunc_16();
+    virtual void vfunc_17();
+    virtual void vfunc_18();
+    virtual void vfunc_19();
+    virtual void vfunc_20();
+    virtual void vfunc_21();
+    virtual void vfunc_22();
+    virtual void vfunc_23();
+    virtual void vfunc_24();
+    virtual void vfunc_25();
+    virtual void vfunc_26();
+    virtual void vfunc_27();
+    virtual void vfunc_28();
+    virtual void vfunc_29();
+    virtual void vfunc_30();
+    virtual void vfunc_31();
+    virtual void vfunc_32(void* spawner, GameObject* object, int type);
+    virtual void vfunc_33(void* spawner, GameObject* object, int type);
+};
+
+class CVLoadObject;
+
+// The engine's array.
+template <class T> class Class_Array
+{
+public:
+    unsigned int Size() const { return m_End - m_Begin; }
+    T* m_Begin;
+    T* m_End;
+    T* m_CapacityEnd;
+    int m_Field0C;
+};
+
+class SpawnObject
+{
+public:
+    virtual void vfunc_00();
+    virtual void vfunc_01();
+    virtual void vfunc_02();
+    virtual void vfunc_03();
+    virtual void vfunc_04();
+    virtual void vfunc_05();
+    virtual void vfunc_06();
+    virtual void vfunc_07();
+    virtual void vfunc_08();
+    virtual void vfunc_09();
+    virtual void vfunc_10();
+    virtual void vfunc_11();
+    virtual void vfunc_12();
+    virtual void vfunc_13();
+    virtual void vfunc_14();
+    virtual void vfunc_15();
+    virtual void vfunc_16();
+    virtual void vfunc_17();
+    virtual void vfunc_18();
+    virtual void vfunc_19();
+    virtual void vfunc_20();
+    virtual void vfunc_21();
+    virtual void vfunc_22();
+    virtual void vfunc_23();
+    virtual void vfunc_24();
+    virtual void vfunc_25();
+    virtual void vfunc_26();
+    virtual void vfunc_27();
+    virtual void vfunc_28();
+    virtual void vfunc_29();
+    virtual void vfunc_30();
+    virtual void vfunc_31();
+    virtual void vfunc_32();
+    virtual void vfunc_33();
+    virtual void vfunc_34();
+    virtual void vfunc_35();
+    virtual void vfunc_36();
+    virtual void vfunc_37();
+    virtual void vfunc_38();
+    virtual const float vfunc_39(GameSimObject* object, int type) const;
+    virtual void vfunc_40(GameObject* object, int type);
+    virtual void vfunc_41(GameObject* object, int type);
+    virtual void vfunc_42();
+    virtual void vfunc_43();
+    virtual void vfunc_44();
+    virtual void vfunc_45();
+    virtual void vfunc_46();
+    virtual void vfunc_47();
+    virtual void vfunc_48();
+    virtual void vfunc_49();
+    virtual void vfunc_50();
+    virtual void vfunc_51();
+    virtual void vfunc_52();
+    virtual void vfunc_53(GameObject* object, int type);
+    virtual void vfunc_54(GameObject* object, int type);
+    static unsigned int __cdecl sub_006043C0();     // start a timer
+    void FlagForDeletion() { m_FlaggedForDeletion = 1; }
+    char m_Pad04[0x73];
+    unsigned char m_Bits0 : 4;                      // +0x77
+    unsigned char m_FlaggedForDeletion : 1;
+};
+
+class GenericSpawnObject : public SpawnObject
+{
+public:
+    void vfunc_40(GameObject* object, int type);
+    void vfunc_41(GameObject* object, int type);
+    int sub_005F9DD0();                     // total number to spawn
+    char m_Pad78[0x34];
+    Class_Array<CVLoadObject*> m_VehicleTemplates;  // +0xAC
+    char m_PadBC[0x34];
+    int m_Spawned;                          // +0xF0
+    int m_Alive;                            // +0xF4
+    char m_PadF8[8];
+    float m_TimeBeforeRespawn;              // +0x100
+    unsigned int m_RespawnTimer;            // +0x104
+    char m_Pad108[4];
+    Class_GenericSpawnObject_Nest* m_Nest;  // +0x10C
+    char m_Pad110[0xDC];
+    bool m_DeleteWhenFinished;              // +0x1EC
+    bool m_DeleteWhenKilled;                // +0x1ED
+    bool m_DeleteWhenCulled;                // +0x1EE
+};
+
+void GenericSpawnObject::vfunc_40(GameObject* object, int type)
+{
+    vfunc_53(object, type);
+    if (type == 0) {
+        if (m_Nest != 0) {
+            m_Nest->vfunc_32(this, object, type);
+        }
+    }
+    if (m_VehicleTemplates.Size() > 0) {
+        if (type == 0) {
+            return;
+        }
+    }
+    m_Alive--;
+    if (m_TimeBeforeRespawn > 0.0f) {
+        m_RespawnTimer = SpawnObject::sub_006043C0();
+    }
+    if (type >= 1 && type <= 4) {
+        VehicleObject* vehicle = (VehicleObject*)object;
+        if (vehicle->vfunc_72(3) < 1) {
+            m_Spawned--;
+        }
+    } else {
+        m_Spawned--;
+    }
+    if (m_DeleteWhenCulled && m_Alive <= 0) {
+        FlagForDeletion();
+    }
+}
+
+// ============================================================================
+// [VERIFIED] AddressSpawnObject::vfunc_41 (0x005FA190, 200 B)
+// By: RRutherrfordd (Founder) | Flags: /O2 /Ot /Oy /G7 /Gd /GR /EHsc /Zp4
+// ============================================================================
+// bin: pc
+// va: 0x005FA190
+// verify: --match 'vfunc_41@GenericSpawnObject@'
+// what: A spawned object was killed: tells the nest about characters, counts it as gone, starts the
+// what: respawn timer, flags the spawner when done; a killed character's cull distance follows a sniping player.
+// tool: Claude Opus 5.5
+// Written from SPEC-024 (docs/cleanroom) and the game's own code.
+
+class GameSimObject;
+
+class GameObject
+{
+public:
+    virtual void vfunc_00();
+};
+
+class VehicleObject : public GameObject
+{
+public:
+    virtual void vfunc_01();
+    virtual void vfunc_02();
+    virtual void vfunc_03();
+    virtual void vfunc_04();
+    virtual void vfunc_05();
+    virtual void vfunc_06();
+    virtual void vfunc_07();
+    virtual void vfunc_08();
+    virtual void vfunc_09();
+    virtual void vfunc_10();
+    virtual void vfunc_11();
+    virtual void vfunc_12();
+    virtual void vfunc_13();
+    virtual void vfunc_14();
+    virtual void vfunc_15();
+    virtual void vfunc_16();
+    virtual void vfunc_17();
+    virtual void vfunc_18();
+    virtual void vfunc_19();
+    virtual void vfunc_20();
+    virtual void vfunc_21();
+    virtual void vfunc_22();
+    virtual void vfunc_23();
+    virtual void vfunc_24();
+    virtual void vfunc_25();
+    virtual void vfunc_26();
+    virtual void vfunc_27();
+    virtual void vfunc_28();
+    virtual void vfunc_29();
+    virtual void vfunc_30();
+    virtual void vfunc_31();
+    virtual void vfunc_32();
+    virtual void vfunc_33();
+    virtual void vfunc_34();
+    virtual void vfunc_35();
+    virtual void vfunc_36();
+    virtual void vfunc_37();
+    virtual void vfunc_38();
+    virtual void vfunc_39();
+    virtual void vfunc_40();
+    virtual void vfunc_41();
+    virtual void vfunc_42();
+    virtual void vfunc_43();
+    virtual void vfunc_44();
+    virtual void vfunc_45();
+    virtual void vfunc_46();
+    virtual void vfunc_47();
+    virtual void vfunc_48();
+    virtual void vfunc_49();
+    virtual void vfunc_50();
+    virtual void vfunc_51();
+    virtual void vfunc_52();
+    virtual void vfunc_53();
+    virtual void vfunc_54();
+    virtual void vfunc_55();
+    virtual void vfunc_56();
+    virtual void vfunc_57();
+    virtual void vfunc_58();
+    virtual void vfunc_59();
+    virtual void vfunc_60();
+    virtual void vfunc_61();
+    virtual void vfunc_62();
+    virtual void vfunc_63();
+    virtual void vfunc_64();
+    virtual void vfunc_65();
+    virtual void vfunc_66();
+    virtual void vfunc_67();
+    virtual void vfunc_68();
+    virtual void vfunc_69();
+    virtual void vfunc_70();
+    virtual void vfunc_71();
+    virtual int vfunc_72(int destructionState);
+};
+
+class CharacterObject : public GameObject
+{
+public:
+    bool IsSniping();                       // 0x005729C0
+    void sub_00573100(float distance);      // set the cull distance override
+    static CharacterObject* GetMainCharacter() { return DAT_00825A78; }
+    static CharacterObject* DAT_00825A78;
+};
+
+class GameSimObject : public GameObject
+{
+public:
+    void sub_0065AE30(void* spawner);       // set the spawner
+};
+
+// A spawn nest.
+class Class_GenericSpawnObject_Nest
+{
+public:
+    virtual void vfunc_00();
+    virtual void vfunc_01();
+    virtual void vfunc_02();
+    virtual void vfunc_03();
+    virtual void vfunc_04();
+    virtual void vfunc_05();
+    virtual void vfunc_06();
+    virtual void vfunc_07();
+    virtual void vfunc_08();
+    virtual void vfunc_09();
+    virtual void vfunc_10();
+    virtual void vfunc_11();
+    virtual void vfunc_12();
+    virtual void vfunc_13();
+    virtual void vfunc_14();
+    virtual void vfunc_15();
+    virtual void vfunc_16();
+    virtual void vfunc_17();
+    virtual void vfunc_18();
+    virtual void vfunc_19();
+    virtual void vfunc_20();
+    virtual void vfunc_21();
+    virtual void vfunc_22();
+    virtual void vfunc_23();
+    virtual void vfunc_24();
+    virtual void vfunc_25();
+    virtual void vfunc_26();
+    virtual void vfunc_27();
+    virtual void vfunc_28();
+    virtual void vfunc_29();
+    virtual void vfunc_30();
+    virtual void vfunc_31();
+    virtual void vfunc_32(void* spawner, GameObject* object, int type);
+    virtual void vfunc_33(void* spawner, GameObject* object, int type);
+};
+
+class CVLoadObject;
+
+// The engine's array.
+template <class T> class Class_Array
+{
+public:
+    unsigned int Size() const { return m_End - m_Begin; }
+    T* m_Begin;
+    T* m_End;
+    T* m_CapacityEnd;
+    int m_Field0C;
+};
+
+class SpawnObject
+{
+public:
+    virtual void vfunc_00();
+    virtual void vfunc_01();
+    virtual void vfunc_02();
+    virtual void vfunc_03();
+    virtual void vfunc_04();
+    virtual void vfunc_05();
+    virtual void vfunc_06();
+    virtual void vfunc_07();
+    virtual void vfunc_08();
+    virtual void vfunc_09();
+    virtual void vfunc_10();
+    virtual void vfunc_11();
+    virtual void vfunc_12();
+    virtual void vfunc_13();
+    virtual void vfunc_14();
+    virtual void vfunc_15();
+    virtual void vfunc_16();
+    virtual void vfunc_17();
+    virtual void vfunc_18();
+    virtual void vfunc_19();
+    virtual void vfunc_20();
+    virtual void vfunc_21();
+    virtual void vfunc_22();
+    virtual void vfunc_23();
+    virtual void vfunc_24();
+    virtual void vfunc_25();
+    virtual void vfunc_26();
+    virtual void vfunc_27();
+    virtual void vfunc_28();
+    virtual void vfunc_29();
+    virtual void vfunc_30();
+    virtual void vfunc_31();
+    virtual void vfunc_32();
+    virtual void vfunc_33();
+    virtual void vfunc_34();
+    virtual void vfunc_35();
+    virtual void vfunc_36();
+    virtual void vfunc_37();
+    virtual void vfunc_38();
+    virtual const float vfunc_39(GameSimObject* object, int type) const;
+    virtual void vfunc_40(GameObject* object, int type);
+    virtual void vfunc_41(GameObject* object, int type);
+    virtual void vfunc_42();
+    virtual void vfunc_43();
+    virtual void vfunc_44();
+    virtual void vfunc_45();
+    virtual void vfunc_46();
+    virtual void vfunc_47();
+    virtual void vfunc_48();
+    virtual void vfunc_49();
+    virtual void vfunc_50();
+    virtual void vfunc_51();
+    virtual void vfunc_52();
+    virtual void vfunc_53(GameObject* object, int type);
+    virtual void vfunc_54(GameObject* object, int type);
+    static unsigned int __cdecl sub_006043C0();     // start a timer
+    void FlagForDeletion() { m_FlaggedForDeletion = 1; }
+    char m_Pad04[0x73];
+    unsigned char m_Bits0 : 4;                      // +0x77
+    unsigned char m_FlaggedForDeletion : 1;
+};
+
+class GenericSpawnObject : public SpawnObject
+{
+public:
+    void vfunc_40(GameObject* object, int type);
+    void vfunc_41(GameObject* object, int type);
+    int sub_005F9DD0();                     // total number to spawn
+    char m_Pad78[0x34];
+    Class_Array<CVLoadObject*> m_VehicleTemplates;  // +0xAC
+    char m_PadBC[0x34];
+    int m_Spawned;                          // +0xF0
+    int m_Alive;                            // +0xF4
+    char m_PadF8[8];
+    float m_TimeBeforeRespawn;              // +0x100
+    unsigned int m_RespawnTimer;            // +0x104
+    char m_Pad108[4];
+    Class_GenericSpawnObject_Nest* m_Nest;  // +0x10C
+    char m_Pad110[0xDC];
+    bool m_DeleteWhenFinished;              // +0x1EC
+    bool m_DeleteWhenKilled;                // +0x1ED
+    bool m_DeleteWhenCulled;                // +0x1EE
+};
+
+void GenericSpawnObject::vfunc_41(GameObject* object, int type)
+{
+    vfunc_54(object, type);
+    if (type == 0) {
+        if (m_Nest != 0) {
+            m_Nest->vfunc_33(this, object, type);
+        }
+    }
+    if (m_VehicleTemplates.Size() > 0) {
+        if (type == 0) {
+            return;
+        }
+    }
+    m_Alive--;
+    if (m_TimeBeforeRespawn > 0.0f) {
+        m_RespawnTimer = SpawnObject::sub_006043C0();
+    }
+    if (m_DeleteWhenKilled && m_Alive <= 0 && m_Spawned >= sub_005F9DD0()) {
+        FlagForDeletion();
+    }
+    if (type == 0 && CharacterObject::GetMainCharacter()->IsSniping()) {
+        CharacterObject* character = (CharacterObject*)object;
+        character->sub_00573100(vfunc_39((GameSimObject*)character, 0));
+    }
+    ((GameSimObject*)object)->sub_0065AE30(0);
 }
 
 // ============================================================================

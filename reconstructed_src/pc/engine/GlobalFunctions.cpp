@@ -1,8 +1,8 @@
 // ============================================================================
-// SCARFACE: THE WORLD IS YOURS — Retail PC Scarface.exe v1.00.2, engine/GlobalFunctions.cpp (11726 verified)
+// SCARFACE: THE WORLD IS YOURS — Retail PC Scarface.exe v1.00.2, engine/GlobalFunctions.cpp (11734 verified)
 // GENERATED from reports/verified_registry.json by portal/tools/registry_outputs.py. Do not edit.
-// PROGRESS: 11,726 of 16,930 functions matched (69.26%). NOT COMPLETE YET.
-// The 5,204 still to do are listed in their place in Original_Binary_Order_PC_1002.cpp as "// [TODO] address name (size)"
+// PROGRESS: 11,734 of 16,930 functions matched (69.31%). NOT COMPLETE YET.
+// The 5,196 still to do are listed in their place in Original_Binary_Order_PC_1002.cpp as "// [TODO] address name (size)"
 // lines, so you can see what is missing and where; matched ones are the C++ itself.
 // Every [VERIFIED] block compiled byte-for-byte with Microsoft (R) 32-bit C/C++ Optimizing Compiler Version 13.10.3052 for 80x86.
 // Blocks marked 'excerpt' are cut from the named source file and are built from that file;
@@ -199956,6 +199956,53 @@ int Class_00574010::sub_00574010()
 }
 
 // ============================================================================
+// [VERIFIED] sub_00574020 (0x00574020, 50 B)
+// By: RRutherrfordd (Founder) | Flags: /O2 /Ot /Oy /G6 /Gd /GR /EHsc /Zp4
+// ============================================================================
+// bin: pc
+// va: 0x00574020
+// what: Points the character's attackers set (+0xE4) at the given script object as a GameSet, or at
+// what: nothing when none is given.
+// tool: Claude Opus 5.5
+// Written from SPEC-024 (docs/cleanroom) and the game's own code.
+
+class ScriptObject
+{
+public:
+    virtual void vfunc_00();
+};
+
+class GameSet : public ScriptObject
+{
+public:
+};
+
+// A script-object pointer.
+class Class_004BF5B0
+{
+public:
+    void sub_004BF5B0(ScriptObject* object);
+    int m_Field00;
+};
+
+class CharacterObject
+{
+public:
+    void sub_00574020(ScriptObject* set);
+    char m_Pad00[0xE4];
+    Class_004BF5B0 m_Attackers;     // +0xE4
+};
+
+void CharacterObject::sub_00574020(ScriptObject* set)
+{
+    if (!set) {
+        m_Attackers.sub_004BF5B0(0);
+        return;
+    }
+    m_Attackers.sub_004BF5B0(dynamic_cast<GameSet*>(set));
+}
+
+// ============================================================================
 // [VERIFIED] sub_00574060 (0x00574060, 16 B)
 // By: RRutherrfordd (Founder) | Flags: /O2 /Ot /Oy /G6 /Gd /GR /EHsc /Zp4
 // What it does: Passes the value at +0xE4 to sub_0002AC90 and returns its result.
@@ -201173,6 +201220,127 @@ void Class_00575230::sub_00575230()
 }
 
 // ============================================================================
+// [VERIFIED] sub_00575260 = CharacterObject::HealthChanged (0x00575260, 393 B)
+// By: RRutherrfordd (Founder) | Flags: /O2 /Ot /Oy /G7 /Gd /GR /EHsc /Zp4
+// ============================================================================
+// bin: pc
+// va: 0x00575260
+// what: Reacts to a change in the character's health: re-evaluates injured (and the locomotion type); for
+// what: the player, posts health and maximum health, fades the damage decals as it heals, and keeps the old value.
+// tool: Claude Opus 5.5
+// Written from SPEC-024 (docs/cleanroom) and the game's own code.
+
+class DataBroker
+{
+public:
+    static DataBroker* __cdecl sub_00430570();                          // the instance
+    void sub_004310C0(int key, int value, int a3 = 0);                  // post an integer
+    void sub_00431110(int key, float value, int a3 = 0);                // post a float
+};
+
+class Class_Character_Engine
+{
+public:
+    bool sub_00404AA0(bool a1 = true);                  // re-evaluate the locomotion type
+    void sub_00401EB0(int renderables, bool visible);  // show or hide renderables
+    void sub_00517CE0(float delta);                     // fade the damage decals
+};
+
+class GenericCharacterCamera
+{
+public:
+    static GenericCharacterCamera* __cdecl sub_00564F80();   // the character camera
+    unsigned int sub_005632A0() const;                       // the object to snap to
+};
+
+class CharacterObject;
+extern "C" CharacterObject* DAT_00825A78;   // the main character
+extern "C" int DAT_00825A9C;                // the main character's health last time
+extern "C" bool DAT_00825AB4;
+
+inline float IntToFloat(int value) { int copy = value; return (float)copy; }
+
+class CharacterObject
+{
+public:
+    void HealthChanged();
+    bool sub_005719D0() const;                  // is injured
+    bool IsDead() const { return m_Alert == 0 || m_Health <= 0; }
+    bool IsMainCharacter() const { return DAT_00825A78 && this == DAT_00825A78; }
+    bool ReevaluateLocomotion()
+    {
+        if (m_Engine) {
+            return m_Engine->sub_00404AA0();
+        }
+        return false;
+    }
+    bool IsPlayerCharacter() const
+    {
+        if (DAT_00825AB4) {
+            return IsMainCharacter();
+        } else {
+            GenericCharacterCamera* camera = GenericCharacterCamera::sub_00564F80();
+            if (camera) {
+                return camera->sub_005632A0() == GetId();
+            }
+        }
+        return false;
+    }
+    unsigned int GetId() const { return m_Id; }
+    bool IsPostingHealth() const { return m_HealthKey != 0xE4; }
+    void PostHealth()
+    {
+        if (IsPostingHealth()) {
+            DataBroker::sub_00430570()->sub_00431110(m_HealthKey, IntToFloat(m_Health));
+        }
+    }
+    char m_Pad00[0x10];
+    unsigned int m_Id;                      // +0x10
+    char m_Pad14[0x98];
+    int m_Alert;                            // +0xAC: 0 dead
+    char m_PadB0[0xAC];
+    int m_Health;                           // +0x15C
+    int m_MaxHealth;                        // +0x160
+    bool m_Injured;                         // +0x164
+    char m_Pad165[0x47];
+    Class_Character_Engine* m_Engine;       // +0x1AC
+    char m_Pad1B0[0x278];
+    int m_HealthKey;                        // +0x428: 0xE4 none
+};
+
+void CharacterObject::HealthChanged()
+{
+    if (!IsDead()) {
+        bool injured = sub_005719D0();
+        if (m_Injured != injured) {
+            m_Injured = injured;
+            ReevaluateLocomotion();
+        }
+    }
+    if (IsPlayerCharacter() || IsMainCharacter()) {
+        static bool invisibleAfterCarExplosion;
+        if (invisibleAfterCarExplosion && !IsDead()) {
+            m_Engine->sub_00401EB0(0xF, true);
+            invisibleAfterCarExplosion = false;
+        }
+        DataBroker::sub_00430570()->sub_004310C0(0x26, m_MaxHealth);
+        DataBroker::sub_00430570()->sub_004310C0(0x25, m_Health);
+        if (m_Health > DAT_00825A9C && m_Engine) {
+            float oldRatio = IntToFloat(DAT_00825A9C) / IntToFloat(m_MaxHealth);
+            float newRatio = IntToFloat(m_Health) / IntToFloat(m_MaxHealth);
+            float delta = newRatio - oldRatio;
+            if (m_Health == m_MaxHealth) {
+                delta = 1.f;
+            }
+            m_Engine->sub_00517CE0(delta);
+        }
+        DAT_00825A9C = m_Health;
+    } else {
+        PostHealth();
+    }
+}
+
+// ============================================================================
 // [VERIFIED] sub_005753F0 (0x005753F0, 39 B)
 // By: dnb4ever | Flags: /O2 /Ot /Oy /G7 /Gd /GR /EHsc /Zp4
 // What it does: Stores the argument in its slot if the slot still holds the default value, and returns the stored value.
@@ -201589,6 +201757,38 @@ int Class_005756A0::sub_005756A0()
         return *(int*)(t1 + 16);
     }
     return 0;
+}
+
+// ============================================================================
+// [VERIFIED] sub_00575770 = CharacterObject::SetRequestedFightNode (0x00575770, 133 B)
+// By: RRutherrfordd (Founder) | Flags: /O2 /Ot /Oy /G6 /Gd /GR /EHsc /Zp4
+// ============================================================================
+// bin: pc
+// va: 0x00575770
+// what: Asks for a fight node and state by their texts: builds the two names and passes them on to the
+// what: request that takes names (0x005756C0), with the start frame.
+// tool: Claude Opus 5.5
+// Written from SPEC-024 (docs/cleanroom) and the game's own code.
+
+// The engine's name type (a key made from a text).
+class Class_00668440_and_005E1BB0
+{
+public:
+    Class_00668440_and_005E1BB0(const char* text);
+    ~Class_00668440_and_005E1BB0();
+    unsigned int m_Key;
+};
+
+class CharacterObject
+{
+public:
+    void SetRequestedFightNode(const char* node, const char* state, float startFrame = 0.0f);
+    void sub_005756C0(const Class_00668440_and_005E1BB0& node, const Class_00668440_and_005E1BB0& state, float startFrame);
+};
+
+void CharacterObject::SetRequestedFightNode(const char* node, const char* state, float startFrame)
+{
+    sub_005756C0(Class_00668440_and_005E1BB0(node), Class_00668440_and_005E1BB0(state), startFrame);
 }
 
 // ============================================================================
@@ -202744,6 +202944,67 @@ L_CF:
 }
 
 // ============================================================================
+// [VERIFIED] sub_00576FC0 = CharacterObject::PlayAnimation (0x00576FC0, 116 B)
+// By: RRutherrfordd (Founder) | Flags: /O2 /Ot /Oy /G7 /Gd /GR /EHsc /Zp4
+// ============================================================================
+// bin: pc
+// va: 0x00576FC0
+// what: Asks the character's engine object to play an animation at a priority (a dead character only
+// what: when told to skip that test; the death priority then applies); answers the request id, or 0.
+// tool: Claude Opus 5.5
+// Written from SPEC-024 (docs/cleanroom) and the game's own code.
+
+namespace pure3d {
+class Name
+{
+public:
+    unsigned int m_Key;
+};
+}
+
+class Class_Character_Engine
+{
+public:
+    bool sub_00402640();        // the current action never ends on its own
+    int sub_004031F0(const pure3d::Name& name, int priority, bool skipDeathTest);
+};
+
+extern "C" int DAT_00825AA8;    // the priority of death animations
+
+class CharacterObject
+{
+public:
+    int PlayAnimation(const pure3d::Name& name, int priority, bool skipDeathTest);
+    void sub_00574990(bool skipDeathTest);      // clear animation
+    bool IsDead() const { return m_Alert == 0 || m_Health <= 0; }
+    Class_Character_Engine* GetEngine() const { return m_Engine; }
+    char m_Pad00[0xAC];
+    int m_Alert;                            // +0xAC: 0 dead
+    char m_PadB0[0xAC];
+    int m_Health;                           // +0x15C
+    char m_Pad160[0x4C];
+    Class_Character_Engine* m_Engine;       // +0x1AC
+};
+
+int CharacterObject::PlayAnimation(const pure3d::Name& name, int priority, bool skipDeathTest)
+{
+    if (IsDead() && !skipDeathTest) {
+        return false;
+    }
+    if (GetEngine()) {
+        if (m_Engine->sub_00402640()) {
+            sub_00574990(skipDeathTest);
+        }
+        if (IsDead()) {
+            priority = DAT_00825AA8;
+        }
+        int request = m_Engine->sub_004031F0(name, priority, skipDeathTest);
+        return (request);
+    }
+    return (0);
+}
+
+// ============================================================================
 // [VERIFIED] sub_005774C0 (0x005774C0, 146 B)
 // By: RRutherrfordd (Founder) | Flags: /O2 /Ot /Oy /G7 /Gd /GR /EHsc /Zp4
 // ============================================================================
@@ -203281,6 +203542,65 @@ extern "C" void __fastcall sub_00577E10(char* value, int unused)
         } while (index < value3);
     }
     return;
+}
+
+// ============================================================================
+// [VERIFIED] sub_0057A4B0 = CharacterObject::InitializeAttack (0x0057A4B0, 158 B)
+// By: RRutherrfordd (Founder) | Flags: /O2 /Ot /Oy /G6 /Gd /GR /EHsc /Zp4
+// ============================================================================
+// bin: pc
+// va: 0x0057A4B0
+// what: Starts an attack on a target: the character's AI behaviour engages it when it is a character (and
+// what: learns where it is), or aims at it with a height offset when it is another game object; then attacking.
+// tool: Claude Opus 5.5
+// Written from SPEC-024 (docs/cleanroom) and the game's own code.
+
+extern "C" void* __cdecl sub_00443A00(unsigned int handle);     // LookUpHandle
+
+class ScriptObject
+{
+public:
+    virtual void vfunc_00();
+    char m_Pad04[0xC];
+    unsigned int m_Id;      // +0x10
+};
+
+class GameObject : public ScriptObject
+{
+public:
+};
+
+class AIBehavior
+{
+public:
+    void sub_004FB760(ScriptObject* target);                        // set the target to engage
+    void sub_005020F0(unsigned int id, bool a2);                    // update the known position
+    void sub_004FF6C0(GameObject* target, float height, bool a3 = true);
+};
+
+class CharacterObject : public GameObject
+{
+public:
+    void InitializeAttack(ScriptObject* target, float heightOffset);
+    void sub_00577040(int status, int a2 = 0);     // set the alert status
+    AIBehavior* GetBehavior() const { return (AIBehavior*)sub_00443A00(m_Behavior); }
+    char m_Pad14[0xD4];
+    unsigned int m_Behavior;    // +0xE8: script handle
+};
+
+void CharacterObject::InitializeAttack(ScriptObject* target, float heightOffset)
+{
+    AIBehavior* behavior = GetBehavior();
+    if (target && behavior) {
+        if (dynamic_cast<CharacterObject*>(target)) {
+            behavior->sub_004FB760(target);
+            behavior->sub_005020F0(target->m_Id, false);
+        } else if (dynamic_cast<GameObject*>(target)) {
+            behavior->sub_004FF6C0(static_cast<GameObject*>(target), heightOffset);
+        } else {
+        }
+        sub_00577040(4);
+    }
 }
 
 // ============================================================================
@@ -244181,6 +244501,77 @@ void Class_005CACF0::sub_005CACF0()
 }
 
 // ============================================================================
+// [VERIFIED] sub_005CAEB0 (0x005CAEB0, 82 B)
+// By: RRutherrfordd (Founder) | Flags: /O2 /Ot /Oy /G7 /Gd /GR /EHsc /Zp4
+// ============================================================================
+// bin: pc
+// va: 0x005CAEB0
+// what: Colours the eight reputation letters: dark red, bright red up to the current level, and shows them.
+// tool: Claude Opus 5.5
+// Written from SPEC-024 (docs/cleanroom) and the game's own code.
+
+// A front-end object (sprite, text, layer).
+class Class_RepGainHUD_FEObject
+{
+public:
+    virtual void vfunc_00();
+    virtual void vfunc_01();
+    virtual void vfunc_02();
+    virtual void vfunc_03();
+    virtual void vfunc_04();
+    virtual void vfunc_05();
+    virtual void vfunc_06();
+    virtual void vfunc_07();
+    virtual void vfunc_08();
+    virtual void vfunc_09();
+    virtual void vfunc_10();
+    virtual void vfunc_11();
+    virtual void vfunc_12();
+    virtual void vfunc_13();
+    virtual void vfunc_14();
+    virtual void vfunc_15();
+    virtual void vfunc_16();
+    virtual void vfunc_17(bool visible);
+    virtual void vfunc_18();
+    virtual void vfunc_19();
+    virtual void vfunc_20();
+    virtual void vfunc_21();
+    virtual void vfunc_22();
+    virtual void vfunc_23();
+    virtual void vfunc_24();
+    virtual void vfunc_25();
+    virtual void vfunc_26();
+    virtual void vfunc_27();
+    virtual void vfunc_28();
+    virtual void vfunc_29();
+    virtual void vfunc_30();
+    virtual void vfunc_31(int red, int green, int blue);
+};
+
+class RepGainHUD
+{
+public:
+    void sub_005CAEB0();
+    char m_Pad00[0xA4];
+    Class_RepGainHUD_FEObject* m_Letters[8];    // +0xA4
+    char m_PadC4[0x64];
+    int m_Level;                                // +0x128
+};
+
+void RepGainHUD::sub_005CAEB0()
+{
+    for (int i = 0; i < 8; i++) {
+        if (m_Letters[i]) {
+            m_Letters[i]->vfunc_31(50, 0, 0);
+            if (i < m_Level) {
+                m_Letters[i]->vfunc_31(150, 0, 0);
+            }
+            m_Letters[i]->vfunc_17(true);
+        }
+    }
+}
+
+// ============================================================================
 // [VERIFIED] sub_005CB600 = RepGainHUD::Confirm (0x005CB600, 17 B)
 // By: RRutherrfordd (Founder) | Flags: /O2 /Ot /Oy /G6 /Gd /GR /EHsc /Zp4
 // ============================================================================
@@ -267589,6 +267980,48 @@ extern "C" int __fastcall sub_005F3F40(char* value, int unused, int value2, int 
 }
 
 // ============================================================================
+// [VERIFIED] sub_005F3F60 = CopSpawnObject::SetVisibilityHeatTableSpawnCount (0x005F3F60, 83 B)
+// By: RRutherrfordd (Founder) | Flags: /O2 /Ot /Oy /G6 /Gd /GR /EHsc /Zp4
+// ============================================================================
+// bin: pc
+// va: 0x005F3F60
+// what: Sets one cell of the cop spawner's visibility-by-heat table: its beat-cop and vehicle counts and the
+// what: time until they spawn; the timer is reset to never. Out-of-range cells are ignored.
+// tool: Claude Opus 5.5
+// Written from SPEC-024 (docs/cleanroom) and the game's own code.
+
+// One cell of the visibility-by-heat table (12 bytes).
+struct Class_005F3F60_Cell
+{
+    unsigned int m_Timer;           // +0x00
+    unsigned short m_TimeToSpawn;   // +0x04
+    unsigned char m_ExtraTime;      // +0x06
+    unsigned char m_BeatCops;       // +0x07
+    unsigned char m_Vehicles;       // +0x08
+};
+
+class CopSpawnObject
+{
+public:
+    static const int kVisibilityLevels = 10;
+    static const int kHeatLevels = 5;
+    void SetVisibilityHeatTableSpawnCount(int visibility, int heat, int beatCops, int vehicles, int timeToSpawn = 3);
+    char m_Pad00[0x1B0];
+    Class_005F3F60_Cell m_Table[kVisibilityLevels][kHeatLevels];   // +0x1B0
+};
+
+void CopSpawnObject::SetVisibilityHeatTableSpawnCount(int visibility, int heat, int beatCops, int vehicles, int timeToSpawn)
+{
+    if ((visibility >= 0) && (visibility < kVisibilityLevels) &&
+        (heat >= 0) && (heat < kHeatLevels)) {
+        m_Table[visibility][heat].m_Timer = 0xFFFFFFFF;
+        m_Table[visibility][heat].m_TimeToSpawn = (unsigned short)timeToSpawn;
+        m_Table[visibility][heat].m_BeatCops = (unsigned char)beatCops;
+        m_Table[visibility][heat].m_Vehicles = (unsigned char)vehicles;
+    }
+}
+
+// ============================================================================
 // [VERIFIED] sub_005F4080 (0x005F4080, 49 B)
 // By: dnb4ever | Flags: /O2 /Ot /Oy /G6 /Gd /GR /EHsc /Zp4
 // What it does: Probably returns a 0 to 2 tier from two readings, bumping it to 2 when a third check returns 3.
@@ -274836,6 +275269,37 @@ int __cdecl sub_00604420(int a1)
 {
     DAT_0082C034 += *(int*)(a1 + 4);
     return a1;
+}
+
+// ============================================================================
+// [VERIFIED] sub_00604430 (0x00604430, 76 B)
+// By: RRutherrfordd (Founder) | Flags: /O2 /Ot /Oy /G6 /Gd /GR /EHsc /Zp4
+// ============================================================================
+// bin: pc
+// va: 0x00604430
+// what: Seconds left on a spawner timer started at the given clock reading with the given time-out:
+// what: none when the time-out is negative or has passed.
+// tool: Claude Opus 5.5
+// Written from SPEC-024 (docs/cleanroom) and the game's own code.
+
+extern "C" unsigned int DAT_0082C034;      // the millisecond clock
+
+class SpawnObject
+{
+public:
+    static float __cdecl sub_00604430(unsigned int timer, float timeOut);
+};
+
+float __cdecl SpawnObject::sub_00604430(unsigned int timer, float timeOut)
+{
+    if (timeOut < 0.0f) {
+        return 0.0f;
+    }
+    float elapsed = (float)(DAT_0082C034 - timer) * 1000.f;
+    if (elapsed > timeOut) {
+        return 0.0f;
+    }
+    return timeOut - elapsed;
 }
 
 // ============================================================================

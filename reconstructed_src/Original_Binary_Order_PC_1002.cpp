@@ -1,8 +1,8 @@
 // ============================================================================
 // SCARFACE: THE WORLD IS YOURS — Retail PC Scarface.exe v1.00.2, every function in address order
 // GENERATED from reports/verified_registry.json by portal/tools/registry_outputs.py. Do not edit.
-// PROGRESS: 17,427 of 23,797 functions matched (73.23%). NOT COMPLETE YET.
-// The 6,370 still to do are listed in their place below as "// [TODO] address name (size)"
+// PROGRESS: 17,446 of 23,797 functions matched (73.31%). NOT COMPLETE YET.
+// The 6,351 still to do are listed in their place below as "// [TODO] address name (size)"
 // lines, so you can see what is missing and where; matched ones are the C++ itself.
 // Every [VERIFIED] block compiled byte-for-byte with Microsoft (R) 32-bit C/C++ Optimizing Compiler Version 13.10.3052 for 80x86.
 // Blocks marked 'excerpt' are cut from the named source file and are built from that file;
@@ -283249,7 +283249,53 @@ int Class_00574010::sub_00574010()
     return sub_00443A00(m_FieldE8);
 }
 
-// [TODO] 0x00574020 sub_00574020 (50 B)
+// ============================================================================
+// [VERIFIED] sub_00574020 (0x00574020, 50 B)
+// By: RRutherrfordd (Founder) | Flags: /O2 /Ot /Oy /G6 /Gd /GR /EHsc /Zp4
+// ============================================================================
+// bin: pc
+// va: 0x00574020
+// what: Points the character's attackers set (+0xE4) at the given script object as a GameSet, or at
+// what: nothing when none is given.
+// tool: Claude Opus 5.5
+// Written from SPEC-024 (docs/cleanroom) and the game's own code.
+
+class ScriptObject
+{
+public:
+    virtual void vfunc_00();
+};
+
+class GameSet : public ScriptObject
+{
+public:
+};
+
+// A script-object pointer.
+class Class_004BF5B0
+{
+public:
+    void sub_004BF5B0(ScriptObject* object);
+    int m_Field00;
+};
+
+class CharacterObject
+{
+public:
+    void sub_00574020(ScriptObject* set);
+    char m_Pad00[0xE4];
+    Class_004BF5B0 m_Attackers;     // +0xE4
+};
+
+void CharacterObject::sub_00574020(ScriptObject* set)
+{
+    if (!set) {
+        m_Attackers.sub_004BF5B0(0);
+        return;
+    }
+    m_Attackers.sub_004BF5B0(dynamic_cast<GameSet*>(set));
+}
+
 // ============================================================================
 // [VERIFIED] sub_00574060 (0x00574060, 16 B)
 // By: RRutherrfordd (Founder) | Flags: /O2 /Ot /Oy /G6 /Gd /GR /EHsc /Zp4
@@ -284629,7 +284675,127 @@ void Class_00575230::sub_00575230()
     }
 }
 
-// [TODO] 0x00575260 sub_00575260 (393 B)
+// ============================================================================
+// [VERIFIED] sub_00575260 = CharacterObject::HealthChanged (0x00575260, 393 B)
+// By: RRutherrfordd (Founder) | Flags: /O2 /Ot /Oy /G7 /Gd /GR /EHsc /Zp4
+// ============================================================================
+// bin: pc
+// va: 0x00575260
+// what: Reacts to a change in the character's health: re-evaluates injured (and the locomotion type); for
+// what: the player, posts health and maximum health, fades the damage decals as it heals, and keeps the old value.
+// tool: Claude Opus 5.5
+// Written from SPEC-024 (docs/cleanroom) and the game's own code.
+
+class DataBroker
+{
+public:
+    static DataBroker* __cdecl sub_00430570();                          // the instance
+    void sub_004310C0(int key, int value, int a3 = 0);                  // post an integer
+    void sub_00431110(int key, float value, int a3 = 0);                // post a float
+};
+
+class Class_Character_Engine
+{
+public:
+    bool sub_00404AA0(bool a1 = true);                  // re-evaluate the locomotion type
+    void sub_00401EB0(int renderables, bool visible);  // show or hide renderables
+    void sub_00517CE0(float delta);                     // fade the damage decals
+};
+
+class GenericCharacterCamera
+{
+public:
+    static GenericCharacterCamera* __cdecl sub_00564F80();   // the character camera
+    unsigned int sub_005632A0() const;                       // the object to snap to
+};
+
+class CharacterObject;
+extern "C" CharacterObject* DAT_00825A78;   // the main character
+extern "C" int DAT_00825A9C;                // the main character's health last time
+extern "C" bool DAT_00825AB4;
+
+inline float IntToFloat(int value) { int copy = value; return (float)copy; }
+
+class CharacterObject
+{
+public:
+    void HealthChanged();
+    bool sub_005719D0() const;                  // is injured
+    bool IsDead() const { return m_Alert == 0 || m_Health <= 0; }
+    bool IsMainCharacter() const { return DAT_00825A78 && this == DAT_00825A78; }
+    bool ReevaluateLocomotion()
+    {
+        if (m_Engine) {
+            return m_Engine->sub_00404AA0();
+        }
+        return false;
+    }
+    bool IsPlayerCharacter() const
+    {
+        if (DAT_00825AB4) {
+            return IsMainCharacter();
+        } else {
+            GenericCharacterCamera* camera = GenericCharacterCamera::sub_00564F80();
+            if (camera) {
+                return camera->sub_005632A0() == GetId();
+            }
+        }
+        return false;
+    }
+    unsigned int GetId() const { return m_Id; }
+    bool IsPostingHealth() const { return m_HealthKey != 0xE4; }
+    void PostHealth()
+    {
+        if (IsPostingHealth()) {
+            DataBroker::sub_00430570()->sub_00431110(m_HealthKey, IntToFloat(m_Health));
+        }
+    }
+    char m_Pad00[0x10];
+    unsigned int m_Id;                      // +0x10
+    char m_Pad14[0x98];
+    int m_Alert;                            // +0xAC: 0 dead
+    char m_PadB0[0xAC];
+    int m_Health;                           // +0x15C
+    int m_MaxHealth;                        // +0x160
+    bool m_Injured;                         // +0x164
+    char m_Pad165[0x47];
+    Class_Character_Engine* m_Engine;       // +0x1AC
+    char m_Pad1B0[0x278];
+    int m_HealthKey;                        // +0x428: 0xE4 none
+};
+
+void CharacterObject::HealthChanged()
+{
+    if (!IsDead()) {
+        bool injured = sub_005719D0();
+        if (m_Injured != injured) {
+            m_Injured = injured;
+            ReevaluateLocomotion();
+        }
+    }
+    if (IsPlayerCharacter() || IsMainCharacter()) {
+        static bool invisibleAfterCarExplosion;
+        if (invisibleAfterCarExplosion && !IsDead()) {
+            m_Engine->sub_00401EB0(0xF, true);
+            invisibleAfterCarExplosion = false;
+        }
+        DataBroker::sub_00430570()->sub_004310C0(0x26, m_MaxHealth);
+        DataBroker::sub_00430570()->sub_004310C0(0x25, m_Health);
+        if (m_Health > DAT_00825A9C && m_Engine) {
+            float oldRatio = IntToFloat(DAT_00825A9C) / IntToFloat(m_MaxHealth);
+            float newRatio = IntToFloat(m_Health) / IntToFloat(m_MaxHealth);
+            float delta = newRatio - oldRatio;
+            if (m_Health == m_MaxHealth) {
+                delta = 1.f;
+            }
+            m_Engine->sub_00517CE0(delta);
+        }
+        DAT_00825A9C = m_Health;
+    } else {
+        PostHealth();
+    }
+}
+
 // ============================================================================
 // [VERIFIED] sub_005753F0 (0x005753F0, 39 B)
 // By: dnb4ever | Flags: /O2 /Ot /Oy /G7 /Gd /GR /EHsc /Zp4
@@ -285051,7 +285217,38 @@ int Class_005756A0::sub_005756A0()
 }
 
 // [TODO] 0x005756C0 sub_005756C0 (169 B)
-// [TODO] 0x00575770 sub_00575770 (133 B)
+// ============================================================================
+// [VERIFIED] sub_00575770 = CharacterObject::SetRequestedFightNode (0x00575770, 133 B)
+// By: RRutherrfordd (Founder) | Flags: /O2 /Ot /Oy /G6 /Gd /GR /EHsc /Zp4
+// ============================================================================
+// bin: pc
+// va: 0x00575770
+// what: Asks for a fight node and state by their texts: builds the two names and passes them on to the
+// what: request that takes names (0x005756C0), with the start frame.
+// tool: Claude Opus 5.5
+// Written from SPEC-024 (docs/cleanroom) and the game's own code.
+
+// The engine's name type (a key made from a text).
+class Class_00668440_and_005E1BB0
+{
+public:
+    Class_00668440_and_005E1BB0(const char* text);
+    ~Class_00668440_and_005E1BB0();
+    unsigned int m_Key;
+};
+
+class CharacterObject
+{
+public:
+    void SetRequestedFightNode(const char* node, const char* state, float startFrame = 0.0f);
+    void sub_005756C0(const Class_00668440_and_005E1BB0& node, const Class_00668440_and_005E1BB0& state, float startFrame);
+};
+
+void CharacterObject::SetRequestedFightNode(const char* node, const char* state, float startFrame)
+{
+    sub_005756C0(Class_00668440_and_005E1BB0(node), Class_00668440_and_005E1BB0(state), startFrame);
+}
+
 // [TODO] 0x00575800 sub_00575800 (233 B)
 // [TODO] 0x005758F0 sub_005758F0 (181 B)
 // [TODO] 0x005759B0 sub_005759B0 (176 B)
@@ -285708,7 +285905,221 @@ void Class_00575D20::sub_00575D20()
     sub_00492520(this, 2, DAT_00747EFC, sub_004C0610(!b));
 }
 
-// [TODO] 0x00575D70 CharacterObject::vfunc_59 (95 B)
+// ============================================================================
+// [VERIFIED] CharacterObject::vfunc_59 (0x00575D70, 95 B)
+// By: RRutherrfordd (Founder) | Flags: /O2 /Ot /Oy /G7 /Gd /GR /EHsc /Zp4
+// ============================================================================
+// bin: pc
+// va: 0x00575D70
+// what: The character's spawn usage bits (+0x98), together with those of the vehicle it rides, if any.
+// tool: Claude Opus 5.5
+// Written from SPEC-024 (docs/cleanroom) and the game's own code.
+
+extern "C" void* __cdecl sub_00443A00(unsigned int handle);     // LookUpHandle
+
+class GameSimObject
+{
+public:
+    virtual void vfunc_00();
+    virtual void vfunc_01();
+    virtual void vfunc_02();
+    virtual void vfunc_03();
+    virtual void vfunc_04();
+    virtual void vfunc_05();
+    virtual void vfunc_06();
+    virtual void vfunc_07();
+    virtual void vfunc_08();
+    virtual void vfunc_09();
+    virtual void vfunc_10();
+    virtual void vfunc_11();
+    virtual void vfunc_12();
+    virtual void vfunc_13();
+    virtual void vfunc_14();
+    virtual void vfunc_15();
+    virtual void vfunc_16();
+    virtual void vfunc_17();
+    virtual void vfunc_18();
+    virtual void vfunc_19();
+    virtual void vfunc_20();
+    virtual void vfunc_21();
+    virtual void vfunc_22();
+    virtual void vfunc_23();
+    virtual void vfunc_24();
+    virtual void vfunc_25();
+    virtual void vfunc_26();
+    virtual void vfunc_27();
+    virtual void vfunc_28();
+    virtual void vfunc_29();
+    virtual void vfunc_30();
+    virtual void vfunc_31();
+    virtual void vfunc_32();
+    virtual void vfunc_33();
+    virtual void vfunc_34();
+    virtual void vfunc_35();
+    virtual void vfunc_36();
+    virtual void vfunc_37();
+    virtual void vfunc_38();
+    virtual void vfunc_39();
+    virtual void vfunc_40();
+    virtual void vfunc_41();
+    virtual void vfunc_42();
+    virtual void vfunc_43();
+    virtual void vfunc_44();
+    virtual void vfunc_45();
+    virtual void vfunc_46();
+    virtual void vfunc_47();
+    virtual void vfunc_48();
+    virtual void vfunc_49();
+    virtual void vfunc_50();
+    virtual void vfunc_51();
+    virtual void vfunc_52();
+    virtual void vfunc_53();
+    virtual void vfunc_54();
+    virtual void vfunc_55();
+    virtual void vfunc_56();
+    virtual void vfunc_57();
+    virtual void vfunc_58();
+    virtual unsigned char vfunc_59() const;
+    char m_Pad04[0x94];
+    unsigned char m_SpawnUsage;     // +0x98
+};
+
+class Class_Character_Weapon
+{
+public:
+    virtual void vfunc_00();
+    virtual void vfunc_01();
+    virtual void vfunc_02();
+    virtual void vfunc_03();
+    virtual void vfunc_04();
+    virtual void vfunc_05();
+    virtual void vfunc_06();
+    virtual void vfunc_07();
+    virtual void vfunc_08();
+    virtual void vfunc_09();
+    virtual void vfunc_10();
+    virtual void vfunc_11();
+    virtual void vfunc_12();
+    virtual void vfunc_13();
+    virtual void vfunc_14();
+    virtual void vfunc_15();
+    virtual void vfunc_16();
+    virtual void vfunc_17();
+    virtual void vfunc_18();
+    virtual void vfunc_19();
+    virtual void vfunc_20();
+    virtual void vfunc_21();
+    virtual void vfunc_22();
+    virtual void vfunc_23();
+    virtual void vfunc_24();
+    virtual void vfunc_25();
+    virtual void vfunc_26();
+    virtual void vfunc_27();
+    virtual void vfunc_28();
+    virtual void vfunc_29();
+    virtual void vfunc_30();
+    virtual void vfunc_31();
+    virtual void vfunc_32();
+    virtual void vfunc_33();
+    virtual void vfunc_34();
+    virtual void vfunc_35();
+    virtual void vfunc_36();
+    virtual void vfunc_37();
+    virtual void vfunc_38();
+    virtual void vfunc_39();
+    virtual void vfunc_40();
+    virtual void vfunc_41();
+    virtual void vfunc_42();
+    virtual void vfunc_43();
+    virtual void vfunc_44();
+    virtual void vfunc_45();
+    virtual void vfunc_46();
+    virtual void vfunc_47();
+    virtual void vfunc_48();
+    virtual void vfunc_49();
+    virtual void vfunc_50();
+    virtual void vfunc_51();
+    virtual void vfunc_52();
+    virtual void vfunc_53();
+    virtual void vfunc_54();
+    virtual void vfunc_55();
+    virtual void vfunc_56();
+    virtual void vfunc_57();
+    virtual void vfunc_58();
+    virtual void vfunc_59();
+    virtual void vfunc_60();
+    virtual void vfunc_61();
+    virtual void vfunc_62();
+    virtual void vfunc_63();
+    virtual void vfunc_64();
+    virtual void vfunc_65();
+    virtual void vfunc_66();
+    virtual void vfunc_67();
+    virtual void vfunc_68();
+    virtual void vfunc_69();
+    virtual void vfunc_70();
+    virtual void vfunc_71();
+    virtual void vfunc_72();
+    virtual void vfunc_73();
+    virtual void vfunc_74();
+    virtual void vfunc_75();
+    virtual void vfunc_76();
+    virtual void vfunc_77();
+    virtual bool IsMounted();
+};
+
+class Class_Character_MountedGun : public Class_Character_Weapon
+{
+public:
+    GameSimObject* sub_0060E630();  // its vehicle
+};
+
+class Class_Character_WeaponState
+{
+public:
+    Class_Character_Weapon* sub_0058BA40() const;     // the held weapon
+};
+
+template <class T> struct Class_Character_Handle
+{
+    T* Get() const { return (T*)sub_00443A00(m_Handle); }
+    unsigned int m_Handle;
+};
+
+class CharacterObject : public GameSimObject
+{
+public:
+    unsigned char vfunc_59() const;
+    GameSimObject* GetVehicle() const
+    {
+        GameSimObject* vehicle = m_Vehicle.Get();
+        if (vehicle) {
+            return vehicle;
+        }
+        Class_Character_Weapon* weapon = m_WeaponState.sub_0058BA40();
+        if (weapon && weapon->IsMounted()) {
+            Class_Character_MountedGun* gun = static_cast<Class_Character_MountedGun*>(weapon);
+            if (gun) {
+                return gun->sub_0060E630();
+            }
+        }
+        return 0;
+    }
+    char m_Pad9C[0x210];
+    Class_Character_WeaponState m_WeaponState;          // +0x2AC
+    char m_Pad2AD[0xCB];
+    Class_Character_Handle<GameSimObject> m_Vehicle;    // +0x378: the vehicle ridden
+};
+
+unsigned char CharacterObject::vfunc_59() const
+{
+    GameSimObject* vehicle = GetVehicle();
+    if (vehicle) {
+        return m_SpawnUsage | vehicle->vfunc_59();
+    }
+    return m_SpawnUsage;
+}
+
 // [TODO] 0x00575DD0 sub_00575DD0 (102 B)
 // ============================================================================
 // [VERIFIED] sub_00575E40 (0x00575E40, 46 B)
@@ -286859,7 +287270,67 @@ L_CF:
     ;
 }
 
-// [TODO] 0x00576FC0 sub_00576FC0 (116 B)
+// ============================================================================
+// [VERIFIED] sub_00576FC0 = CharacterObject::PlayAnimation (0x00576FC0, 116 B)
+// By: RRutherrfordd (Founder) | Flags: /O2 /Ot /Oy /G7 /Gd /GR /EHsc /Zp4
+// ============================================================================
+// bin: pc
+// va: 0x00576FC0
+// what: Asks the character's engine object to play an animation at a priority (a dead character only
+// what: when told to skip that test; the death priority then applies); answers the request id, or 0.
+// tool: Claude Opus 5.5
+// Written from SPEC-024 (docs/cleanroom) and the game's own code.
+
+namespace pure3d {
+class Name
+{
+public:
+    unsigned int m_Key;
+};
+}
+
+class Class_Character_Engine
+{
+public:
+    bool sub_00402640();        // the current action never ends on its own
+    int sub_004031F0(const pure3d::Name& name, int priority, bool skipDeathTest);
+};
+
+extern "C" int DAT_00825AA8;    // the priority of death animations
+
+class CharacterObject
+{
+public:
+    int PlayAnimation(const pure3d::Name& name, int priority, bool skipDeathTest);
+    void sub_00574990(bool skipDeathTest);      // clear animation
+    bool IsDead() const { return m_Alert == 0 || m_Health <= 0; }
+    Class_Character_Engine* GetEngine() const { return m_Engine; }
+    char m_Pad00[0xAC];
+    int m_Alert;                            // +0xAC: 0 dead
+    char m_PadB0[0xAC];
+    int m_Health;                           // +0x15C
+    char m_Pad160[0x4C];
+    Class_Character_Engine* m_Engine;       // +0x1AC
+};
+
+int CharacterObject::PlayAnimation(const pure3d::Name& name, int priority, bool skipDeathTest)
+{
+    if (IsDead() && !skipDeathTest) {
+        return false;
+    }
+    if (GetEngine()) {
+        if (m_Engine->sub_00402640()) {
+            sub_00574990(skipDeathTest);
+        }
+        if (IsDead()) {
+            priority = DAT_00825AA8;
+        }
+        int request = m_Engine->sub_004031F0(name, priority, skipDeathTest);
+        return (request);
+    }
+    return (0);
+}
+
 // [TODO] 0x00577040 sub_00577040 (644 B)
 // [TODO] 0x005772D0 sub_005772D0 (493 B)
 // ============================================================================
@@ -287451,7 +287922,65 @@ CharacterObject* CharacterObject::vfunc_01(int a1)
 // [TODO] 0x00579F40 sub_00579F40 (236 B)
 // [TODO] 0x0057A030 sub_0057A030 (251 B)
 // [TODO] 0x0057A130 sub_0057A130 (896 B)
-// [TODO] 0x0057A4B0 sub_0057A4B0 (158 B)
+// ============================================================================
+// [VERIFIED] sub_0057A4B0 = CharacterObject::InitializeAttack (0x0057A4B0, 158 B)
+// By: RRutherrfordd (Founder) | Flags: /O2 /Ot /Oy /G6 /Gd /GR /EHsc /Zp4
+// ============================================================================
+// bin: pc
+// va: 0x0057A4B0
+// what: Starts an attack on a target: the character's AI behaviour engages it when it is a character (and
+// what: learns where it is), or aims at it with a height offset when it is another game object; then attacking.
+// tool: Claude Opus 5.5
+// Written from SPEC-024 (docs/cleanroom) and the game's own code.
+
+extern "C" void* __cdecl sub_00443A00(unsigned int handle);     // LookUpHandle
+
+class ScriptObject
+{
+public:
+    virtual void vfunc_00();
+    char m_Pad04[0xC];
+    unsigned int m_Id;      // +0x10
+};
+
+class GameObject : public ScriptObject
+{
+public:
+};
+
+class AIBehavior
+{
+public:
+    void sub_004FB760(ScriptObject* target);                        // set the target to engage
+    void sub_005020F0(unsigned int id, bool a2);                    // update the known position
+    void sub_004FF6C0(GameObject* target, float height, bool a3 = true);
+};
+
+class CharacterObject : public GameObject
+{
+public:
+    void InitializeAttack(ScriptObject* target, float heightOffset);
+    void sub_00577040(int status, int a2 = 0);     // set the alert status
+    AIBehavior* GetBehavior() const { return (AIBehavior*)sub_00443A00(m_Behavior); }
+    char m_Pad14[0xD4];
+    unsigned int m_Behavior;    // +0xE8: script handle
+};
+
+void CharacterObject::InitializeAttack(ScriptObject* target, float heightOffset)
+{
+    AIBehavior* behavior = GetBehavior();
+    if (target && behavior) {
+        if (dynamic_cast<CharacterObject*>(target)) {
+            behavior->sub_004FB760(target);
+            behavior->sub_005020F0(target->m_Id, false);
+        } else if (dynamic_cast<GameObject*>(target)) {
+            behavior->sub_004FF6C0(static_cast<GameObject*>(target), heightOffset);
+        } else {
+        }
+        sub_00577040(4);
+    }
+}
+
 // ============================================================================
 // [VERIFIED] sub_0057A550 (0x0057A550, 121 B)
 // By: RRutherrfordd (Founder) | Flags: /O2 /Ot /Oy /G7 /Gd /GR /EHsc /Zp4
@@ -364326,7 +364855,98 @@ void* RepGainHUD::vfunc_00()
     return DAT_008293FC;
 }
 
-// [TODO] 0x005CAD10 RepGainHUD::vfunc_29 (220 B)
+// ============================================================================
+// [VERIFIED] RepGainHUD::vfunc_29 (0x005CAD10, 220 B)
+// By: RRutherrfordd (Founder) | Flags: /O2 /Ot /Oy /G7 /Gd /GR /EHsc /Zp4
+// ============================================================================
+// bin: pc
+// va: 0x005CAD10
+// verify: --match 'vfunc_29@RepGainHUD@'
+// what: Finds the reputation-gain screen's pieces by name again: its three layers, the extra and title
+// what: texts, three item icons and values, the eight letters and the meter top.
+// tool: Claude Opus 5.5
+// Written from SPEC-024 (docs/cleanroom) and the game's own code.
+
+class FEObject
+{
+public:
+    virtual void vfunc_00();
+};
+
+extern "C" FEObject* __cdecl FindObjectByName(const char* name);              // 0x00438F20
+extern "C" const char* __cdecl sub_004C0D70(const char* format, ...);       // format into a shared buffer
+
+class HUDElement2
+{
+public:
+    virtual void vfunc_00();
+    virtual void vfunc_01();
+    virtual void vfunc_02();
+    virtual void vfunc_03();
+    virtual void vfunc_04();
+    virtual void vfunc_05();
+    virtual void vfunc_06();
+    virtual void vfunc_07();
+    virtual void vfunc_08();
+    virtual void vfunc_09();
+    virtual void vfunc_10();
+    virtual void vfunc_11();
+    virtual void vfunc_12();
+    virtual void vfunc_13();
+    virtual void vfunc_14();
+    virtual void vfunc_15();
+    virtual void vfunc_16();
+    virtual void vfunc_17();
+    virtual void vfunc_18();
+    virtual void vfunc_19();
+    virtual void vfunc_20();
+    virtual void vfunc_21();
+    virtual void vfunc_22();
+    virtual void vfunc_23();
+    virtual void vfunc_24();
+    virtual void vfunc_25();
+    virtual void vfunc_26();
+    virtual void vfunc_27();
+    virtual void vfunc_28();
+    virtual void vfunc_29();
+    void sub_005A3870();
+};
+
+class RepGainHUD : public HUDElement2
+{
+public:
+    void vfunc_29();
+    char m_Pad04[0xA0];
+    FEObject* m_Letters[8];         // +0xA4
+    FEObject* m_MeterTop;           // +0xC4
+    FEObject* m_Layer;              // +0xC8
+    FEObject* m_BackLayer;          // +0xCC
+    FEObject* m_InfoLayer;          // +0xD0
+    FEObject* m_Extra;              // +0xD4
+    FEObject* m_Title;              // +0xD8
+    FEObject* m_ItemIcons[3];       // +0xDC
+    char m_PadE8[0x14];
+    FEObject* m_ItemValues[3];      // +0xFC
+};
+
+void RepGainHUD::vfunc_29()
+{
+    HUDElement2::sub_005A3870();
+    m_Layer = static_cast<FEObject*>(FindObjectByName("repGainLayer"));
+    m_BackLayer = static_cast<FEObject*>(FindObjectByName("repGainBackLayer"));
+    m_InfoLayer = static_cast<FEObject*>(FindObjectByName("repGainInfoLayer"));
+    m_Extra = static_cast<FEObject*>(FindObjectByName("REP_Extra"));
+    m_Title = static_cast<FEObject*>(FindObjectByName("REP_Title"));
+    for (int i = 0; i < 3; i++) {
+        m_ItemIcons[i] = static_cast<FEObject*>(FindObjectByName(sub_004C0D70("REP_ItemIcon%i", i)));
+        m_ItemValues[i] = static_cast<FEObject*>(FindObjectByName(sub_004C0D70("REP_ItemValue%i", i)));
+    }
+    for (int i = 0; i < 8; i++) {
+        m_Letters[i] = static_cast<FEObject*>(FindObjectByName(sub_004C0D70("rgRep%i", i + 1)));
+    }
+    m_MeterTop = static_cast<FEObject*>(FindObjectByName("rgMeterTop"));
+}
+
 // ============================================================================
 // [VERIFIED] RepGainHUD::vfunc_04 (0x005CADF0, 130 B)
 // By: dnb4ever | Flags: /O2 /Ot /Oy /G7 /Gd /GR /EHsc /Zp4
@@ -364454,7 +365074,77 @@ void RepGainHUD::vfunc_51()
     sub_0049B6A0(sub_0049BE20((int)DAT_0074D9D4), 500, 0, 0);
 }
 
-// [TODO] 0x005CAEB0 sub_005CAEB0 (82 B)
+// ============================================================================
+// [VERIFIED] sub_005CAEB0 (0x005CAEB0, 82 B)
+// By: RRutherrfordd (Founder) | Flags: /O2 /Ot /Oy /G7 /Gd /GR /EHsc /Zp4
+// ============================================================================
+// bin: pc
+// va: 0x005CAEB0
+// what: Colours the eight reputation letters: dark red, bright red up to the current level, and shows them.
+// tool: Claude Opus 5.5
+// Written from SPEC-024 (docs/cleanroom) and the game's own code.
+
+// A front-end object (sprite, text, layer).
+class Class_RepGainHUD_FEObject
+{
+public:
+    virtual void vfunc_00();
+    virtual void vfunc_01();
+    virtual void vfunc_02();
+    virtual void vfunc_03();
+    virtual void vfunc_04();
+    virtual void vfunc_05();
+    virtual void vfunc_06();
+    virtual void vfunc_07();
+    virtual void vfunc_08();
+    virtual void vfunc_09();
+    virtual void vfunc_10();
+    virtual void vfunc_11();
+    virtual void vfunc_12();
+    virtual void vfunc_13();
+    virtual void vfunc_14();
+    virtual void vfunc_15();
+    virtual void vfunc_16();
+    virtual void vfunc_17(bool visible);
+    virtual void vfunc_18();
+    virtual void vfunc_19();
+    virtual void vfunc_20();
+    virtual void vfunc_21();
+    virtual void vfunc_22();
+    virtual void vfunc_23();
+    virtual void vfunc_24();
+    virtual void vfunc_25();
+    virtual void vfunc_26();
+    virtual void vfunc_27();
+    virtual void vfunc_28();
+    virtual void vfunc_29();
+    virtual void vfunc_30();
+    virtual void vfunc_31(int red, int green, int blue);
+};
+
+class RepGainHUD
+{
+public:
+    void sub_005CAEB0();
+    char m_Pad00[0xA4];
+    Class_RepGainHUD_FEObject* m_Letters[8];    // +0xA4
+    char m_PadC4[0x64];
+    int m_Level;                                // +0x128
+};
+
+void RepGainHUD::sub_005CAEB0()
+{
+    for (int i = 0; i < 8; i++) {
+        if (m_Letters[i]) {
+            m_Letters[i]->vfunc_31(50, 0, 0);
+            if (i < m_Level) {
+                m_Letters[i]->vfunc_31(150, 0, 0);
+            }
+            m_Letters[i]->vfunc_17(true);
+        }
+    }
+}
+
 // [TODO] 0x005CAF10 sub_005CAF10 (305 B)
 // [TODO] 0x005CB050 sub_005CB050 (214 B)
 // [TODO] 0x005CB130 sub_005CB130 (308 B)
@@ -409019,7 +409709,48 @@ extern "C" int __fastcall sub_005F3F40(char* value, int unused, int value2, int 
     return value2;
 }
 
-// [TODO] 0x005F3F60 sub_005F3F60 (83 B)
+// ============================================================================
+// [VERIFIED] sub_005F3F60 = CopSpawnObject::SetVisibilityHeatTableSpawnCount (0x005F3F60, 83 B)
+// By: RRutherrfordd (Founder) | Flags: /O2 /Ot /Oy /G6 /Gd /GR /EHsc /Zp4
+// ============================================================================
+// bin: pc
+// va: 0x005F3F60
+// what: Sets one cell of the cop spawner's visibility-by-heat table: its beat-cop and vehicle counts and the
+// what: time until they spawn; the timer is reset to never. Out-of-range cells are ignored.
+// tool: Claude Opus 5.5
+// Written from SPEC-024 (docs/cleanroom) and the game's own code.
+
+// One cell of the visibility-by-heat table (12 bytes).
+struct Class_005F3F60_Cell
+{
+    unsigned int m_Timer;           // +0x00
+    unsigned short m_TimeToSpawn;   // +0x04
+    unsigned char m_ExtraTime;      // +0x06
+    unsigned char m_BeatCops;       // +0x07
+    unsigned char m_Vehicles;       // +0x08
+};
+
+class CopSpawnObject
+{
+public:
+    static const int kVisibilityLevels = 10;
+    static const int kHeatLevels = 5;
+    void SetVisibilityHeatTableSpawnCount(int visibility, int heat, int beatCops, int vehicles, int timeToSpawn = 3);
+    char m_Pad00[0x1B0];
+    Class_005F3F60_Cell m_Table[kVisibilityLevels][kHeatLevels];   // +0x1B0
+};
+
+void CopSpawnObject::SetVisibilityHeatTableSpawnCount(int visibility, int heat, int beatCops, int vehicles, int timeToSpawn)
+{
+    if ((visibility >= 0) && (visibility < kVisibilityLevels) &&
+        (heat >= 0) && (heat < kHeatLevels)) {
+        m_Table[visibility][heat].m_Timer = 0xFFFFFFFF;
+        m_Table[visibility][heat].m_TimeToSpawn = (unsigned short)timeToSpawn;
+        m_Table[visibility][heat].m_BeatCops = (unsigned char)beatCops;
+        m_Table[visibility][heat].m_Vehicles = (unsigned char)vehicles;
+    }
+}
+
 // [TODO] 0x005F3FC0 sub_005F3FC0 (187 B)
 // ============================================================================
 // [VERIFIED] sub_005F4080 (0x005F4080, 49 B)
@@ -409223,7 +409954,149 @@ extern "C" float __stdcall sub_005F5FA0(Obj* obj, int mode)
     return v;
 }
 
-// [TODO] 0x005F6020 CopSpawnObject::vfunc_42 (103 B)
+// ============================================================================
+// [VERIFIED] CopSpawnObject::vfunc_42 (0x005F6020, 103 B)
+// By: RRutherrfordd (Founder) | Flags: /O2 /Ot /Oy /G7 /Gd /GR /EHsc /Zp4
+// ============================================================================
+// bin: pc
+// va: 0x005F6020
+// verify: --match 'vfunc_42@CopSpawnObject@'
+// what: Whether the cop spawner is still loading any of its templates: cops, the patrol car, SWAT, the
+// what: DEA van or the helicopter.
+// tool: Claude Opus 5.5
+// Written from SPEC-024 (docs/cleanroom) and the game's own code.
+
+// A template record the spawners load.
+class CVLoadObject
+{
+public:
+    bool IsLoaded() const { return (m_State & 0x7F) == 0; }
+    char m_Pad00[0x16];
+    unsigned char m_State;      // +0x16
+};
+
+class CopSpawnObject
+{
+public:
+    virtual void vfunc_00();
+    virtual void vfunc_01();
+    virtual void vfunc_02();
+    virtual void vfunc_03();
+    virtual void vfunc_04();
+    virtual void vfunc_05();
+    virtual void vfunc_06();
+    virtual void vfunc_07();
+    virtual void vfunc_08();
+    virtual void vfunc_09();
+    virtual void vfunc_10();
+    virtual void vfunc_11();
+    virtual void vfunc_12();
+    virtual void vfunc_13();
+    virtual void vfunc_14();
+    virtual void vfunc_15();
+    virtual void vfunc_16();
+    virtual void vfunc_17();
+    virtual void vfunc_18();
+    virtual void vfunc_19();
+    virtual void vfunc_20();
+    virtual void vfunc_21();
+    virtual void vfunc_22();
+    virtual void vfunc_23();
+    virtual void vfunc_24();
+    virtual void vfunc_25();
+    virtual void vfunc_26();
+    virtual void vfunc_27();
+    virtual void vfunc_28();
+    virtual void vfunc_29();
+    virtual void vfunc_30();
+    virtual void vfunc_31();
+    virtual void vfunc_32();
+    virtual void vfunc_33();
+    virtual void vfunc_34();
+    virtual void vfunc_35();
+    virtual void vfunc_36();
+    virtual void vfunc_37();
+    virtual void vfunc_38();
+    virtual void vfunc_39();
+    virtual void vfunc_40();
+    virtual void vfunc_41();
+    virtual bool vfunc_42();
+    bool sub_005F3EA0();        // cops still loading
+    bool sub_005F3EE0();        // SWAT still loading
+    bool PatrolCarLoading()
+    {
+        bool stillLoading = false;
+        if (m_PatrolCarAcquired) {
+            stillLoading = !m_PatrolCar->IsLoaded();
+        }
+        return stillLoading;
+    }
+    bool DEAVanLoading()
+    {
+        bool stillLoading = false;
+        if (m_DEAVanAcquired) {
+            stillLoading = !m_DEAVan->IsLoaded();
+        }
+        return stillLoading;
+    }
+    bool HelicopterLoading()
+    {
+        bool stillLoading = false;
+        if (m_HelicopterAcquired) {
+            stillLoading = !m_Helicopter->IsLoaded();
+        }
+        return stillLoading;
+    }
+    char m_Pad04[0x78];
+    CVLoadObject* m_Cops[3];        // +0x7C
+    bool m_CopsAcquired[3];         // +0x88
+    CVLoadObject* m_PatrolCar;      // +0x8C
+    bool m_PatrolCarAcquired;       // +0x90
+    char m_Pad91[0xB];
+    CVLoadObject* m_DEAVan;         // +0x9C
+    bool m_DEAVanAcquired;          // +0xA0
+    CVLoadObject* m_SWAT[2];        // +0xA4
+    bool m_SWATAcquired[2];         // +0xAC
+    char m_PadAE[0xE];
+    CVLoadObject* m_Helicopter;     // +0xBC
+    bool m_HelicopterAcquired;      // +0xC0
+};
+
+// The two loading tests with loops, which the game calls (defined before their caller, as here, so the
+// compiler knows they leave ecx alone).
+bool CopSpawnObject::sub_005F3EA0()
+{
+    bool stillLoading = false;
+    for (int i = 0; i < 3; i++) {
+        if (m_CopsAcquired[i]) {
+            stillLoading = !m_Cops[i]->IsLoaded();
+            if (stillLoading) {
+                break;
+            }
+        }
+    }
+    return stillLoading;
+}
+
+bool CopSpawnObject::sub_005F3EE0()
+{
+    bool stillLoading = false;
+    for (int i = 0; i < 2; i++) {
+        if (m_SWATAcquired[i]) {
+            stillLoading = !m_SWAT[i]->IsLoaded();
+            if (stillLoading) {
+                break;
+            }
+        }
+    }
+    return stillLoading;
+}
+
+bool CopSpawnObject::vfunc_42()
+{
+    return (sub_005F3EA0() || PatrolCarLoading() || sub_005F3EE0() || DEAVanLoading() || HelicopterLoading());
+}
+
 // ============================================================================
 // [VERIFIED] sub_005F6090 = CopSpawnObject::~CopSpawnObject (0x005F6090, 79 B)
 // By: RRutherrfordd (Founder) | Flags: /O2 /Ot /Oy /G6 /Gd /GR /EHsc /Zp4
@@ -412115,9 +412988,669 @@ void AddressSpawnObject::vfunc_13()
     }
 }
 
-// [TODO] 0x005FA080 AddressSpawnObject::vfunc_39 (87 B)
-// [TODO] 0x005FA0E0 AddressSpawnObject::vfunc_40 (168 B)
-// [TODO] 0x005FA190 AddressSpawnObject::vfunc_41 (200 B)
+// ============================================================================
+// [VERIFIED] AddressSpawnObject::vfunc_39 (0x005FA080, 87 B)
+// By: RRutherrfordd (Founder) | Flags: /O2 /Ot /Oy /G6 /Gd /GR /EHsc /Zp4
+// ============================================================================
+// bin: pc
+// va: 0x005FA080
+// verify: --match 'vfunc_39@GenericSpawnObject@'
+// what: How far away a spawned object may get before it is culled: the spawn distance plus 20 (10000 when
+// what: there is none); with a spawn trigger, 10000 while the main character is inside it, else 0.
+// tool: Claude Opus 5.5
+// Written from SPEC-024 (docs/cleanroom) and the game's own code.
+
+namespace math {
+struct Vector
+{
+    float x;
+    float y;
+    float z;
+};
+}
+
+class GameSimObject;
+
+class CharacterObject
+{
+public:
+    static CharacterObject* GetMainCharacter() { return DAT_00825A78; }
+    const math::Vector& GetPosition() const { return m_Position; }
+    static CharacterObject* DAT_00825A78;
+    char m_Pad00[0x64];
+    math::Vector m_Position;    // +0x64
+};
+
+// The spawn trigger.
+class Class_00604900_Trigger
+{
+public:
+    bool sub_00604900(const math::Vector& point);   // is the point inside
+};
+
+class GenericSpawnObject
+{
+public:
+    virtual void vfunc_00();
+    virtual void vfunc_01();
+    virtual void vfunc_02();
+    virtual void vfunc_03();
+    virtual void vfunc_04();
+    virtual void vfunc_05();
+    virtual void vfunc_06();
+    virtual void vfunc_07();
+    virtual void vfunc_08();
+    virtual void vfunc_09();
+    virtual void vfunc_10();
+    virtual void vfunc_11();
+    virtual void vfunc_12();
+    virtual void vfunc_13();
+    virtual void vfunc_14();
+    virtual void vfunc_15();
+    virtual void vfunc_16();
+    virtual void vfunc_17();
+    virtual void vfunc_18();
+    virtual void vfunc_19();
+    virtual void vfunc_20();
+    virtual void vfunc_21();
+    virtual void vfunc_22();
+    virtual void vfunc_23();
+    virtual void vfunc_24();
+    virtual void vfunc_25();
+    virtual void vfunc_26();
+    virtual void vfunc_27();
+    virtual void vfunc_28();
+    virtual void vfunc_29();
+    virtual void vfunc_30();
+    virtual void vfunc_31();
+    virtual void vfunc_32();
+    virtual void vfunc_33();
+    virtual void vfunc_34();
+    virtual void vfunc_35();
+    virtual void vfunc_36();
+    virtual void vfunc_37();
+    virtual void vfunc_38();
+    virtual const float vfunc_39(GameSimObject* object, int type) const;
+    char m_Pad04[0xD4];
+    Class_00604900_Trigger* m_Trigger;  // +0xD8
+    float m_LoadDistance;               // +0xDC
+    float m_SpawnDistance;              // +0xE0
+};
+
+const float GenericSpawnObject::vfunc_39(GameSimObject* object, int type) const
+{
+    float cull = (m_SpawnDistance > 0.0f) ? m_SpawnDistance + 20.0f : 10000.0f;
+    if (m_Trigger != 0) {
+        if (m_Trigger->sub_00604900(CharacterObject::GetMainCharacter()->GetPosition())) {
+            cull = 10000.0f;
+        } else {
+            cull = 0.0f;
+        }
+    }
+    return cull;
+}
+
+// ============================================================================
+// [VERIFIED] AddressSpawnObject::vfunc_40 (0x005FA0E0, 168 B)
+// By: RRutherrfordd (Founder) | Flags: /O2 /Ot /Oy /G7 /Gd /GR /EHsc /Zp4
+// ============================================================================
+// bin: pc
+// va: 0x005FA0E0
+// verify: --match 'vfunc_40@GenericSpawnObject@'
+// what: A spawned object was culled: tells the nest about characters, and (unless only vehicles count and
+// what: it was a character) counts it as gone, starts the respawn timer, and flags the spawner when finished.
+// tool: Claude Opus 5.5
+// Written from SPEC-024 (docs/cleanroom) and the game's own code.
+
+class GameSimObject;
+
+class GameObject
+{
+public:
+    virtual void vfunc_00();
+};
+
+class VehicleObject : public GameObject
+{
+public:
+    virtual void vfunc_01();
+    virtual void vfunc_02();
+    virtual void vfunc_03();
+    virtual void vfunc_04();
+    virtual void vfunc_05();
+    virtual void vfunc_06();
+    virtual void vfunc_07();
+    virtual void vfunc_08();
+    virtual void vfunc_09();
+    virtual void vfunc_10();
+    virtual void vfunc_11();
+    virtual void vfunc_12();
+    virtual void vfunc_13();
+    virtual void vfunc_14();
+    virtual void vfunc_15();
+    virtual void vfunc_16();
+    virtual void vfunc_17();
+    virtual void vfunc_18();
+    virtual void vfunc_19();
+    virtual void vfunc_20();
+    virtual void vfunc_21();
+    virtual void vfunc_22();
+    virtual void vfunc_23();
+    virtual void vfunc_24();
+    virtual void vfunc_25();
+    virtual void vfunc_26();
+    virtual void vfunc_27();
+    virtual void vfunc_28();
+    virtual void vfunc_29();
+    virtual void vfunc_30();
+    virtual void vfunc_31();
+    virtual void vfunc_32();
+    virtual void vfunc_33();
+    virtual void vfunc_34();
+    virtual void vfunc_35();
+    virtual void vfunc_36();
+    virtual void vfunc_37();
+    virtual void vfunc_38();
+    virtual void vfunc_39();
+    virtual void vfunc_40();
+    virtual void vfunc_41();
+    virtual void vfunc_42();
+    virtual void vfunc_43();
+    virtual void vfunc_44();
+    virtual void vfunc_45();
+    virtual void vfunc_46();
+    virtual void vfunc_47();
+    virtual void vfunc_48();
+    virtual void vfunc_49();
+    virtual void vfunc_50();
+    virtual void vfunc_51();
+    virtual void vfunc_52();
+    virtual void vfunc_53();
+    virtual void vfunc_54();
+    virtual void vfunc_55();
+    virtual void vfunc_56();
+    virtual void vfunc_57();
+    virtual void vfunc_58();
+    virtual void vfunc_59();
+    virtual void vfunc_60();
+    virtual void vfunc_61();
+    virtual void vfunc_62();
+    virtual void vfunc_63();
+    virtual void vfunc_64();
+    virtual void vfunc_65();
+    virtual void vfunc_66();
+    virtual void vfunc_67();
+    virtual void vfunc_68();
+    virtual void vfunc_69();
+    virtual void vfunc_70();
+    virtual void vfunc_71();
+    virtual int vfunc_72(int destructionState);
+};
+
+class CharacterObject : public GameObject
+{
+public:
+    bool IsSniping();                       // 0x005729C0
+    void sub_00573100(float distance);      // set the cull distance override
+    static CharacterObject* GetMainCharacter() { return DAT_00825A78; }
+    static CharacterObject* DAT_00825A78;
+};
+
+class GameSimObject : public GameObject
+{
+public:
+    void sub_0065AE30(void* spawner);       // set the spawner
+};
+
+// A spawn nest.
+class Class_GenericSpawnObject_Nest
+{
+public:
+    virtual void vfunc_00();
+    virtual void vfunc_01();
+    virtual void vfunc_02();
+    virtual void vfunc_03();
+    virtual void vfunc_04();
+    virtual void vfunc_05();
+    virtual void vfunc_06();
+    virtual void vfunc_07();
+    virtual void vfunc_08();
+    virtual void vfunc_09();
+    virtual void vfunc_10();
+    virtual void vfunc_11();
+    virtual void vfunc_12();
+    virtual void vfunc_13();
+    virtual void vfunc_14();
+    virtual void vfunc_15();
+    virtual void vfunc_16();
+    virtual void vfunc_17();
+    virtual void vfunc_18();
+    virtual void vfunc_19();
+    virtual void vfunc_20();
+    virtual void vfunc_21();
+    virtual void vfunc_22();
+    virtual void vfunc_23();
+    virtual void vfunc_24();
+    virtual void vfunc_25();
+    virtual void vfunc_26();
+    virtual void vfunc_27();
+    virtual void vfunc_28();
+    virtual void vfunc_29();
+    virtual void vfunc_30();
+    virtual void vfunc_31();
+    virtual void vfunc_32(void* spawner, GameObject* object, int type);
+    virtual void vfunc_33(void* spawner, GameObject* object, int type);
+};
+
+class CVLoadObject;
+
+// The engine's array.
+template <class T> class Class_Array
+{
+public:
+    unsigned int Size() const { return m_End - m_Begin; }
+    T* m_Begin;
+    T* m_End;
+    T* m_CapacityEnd;
+    int m_Field0C;
+};
+
+class SpawnObject
+{
+public:
+    virtual void vfunc_00();
+    virtual void vfunc_01();
+    virtual void vfunc_02();
+    virtual void vfunc_03();
+    virtual void vfunc_04();
+    virtual void vfunc_05();
+    virtual void vfunc_06();
+    virtual void vfunc_07();
+    virtual void vfunc_08();
+    virtual void vfunc_09();
+    virtual void vfunc_10();
+    virtual void vfunc_11();
+    virtual void vfunc_12();
+    virtual void vfunc_13();
+    virtual void vfunc_14();
+    virtual void vfunc_15();
+    virtual void vfunc_16();
+    virtual void vfunc_17();
+    virtual void vfunc_18();
+    virtual void vfunc_19();
+    virtual void vfunc_20();
+    virtual void vfunc_21();
+    virtual void vfunc_22();
+    virtual void vfunc_23();
+    virtual void vfunc_24();
+    virtual void vfunc_25();
+    virtual void vfunc_26();
+    virtual void vfunc_27();
+    virtual void vfunc_28();
+    virtual void vfunc_29();
+    virtual void vfunc_30();
+    virtual void vfunc_31();
+    virtual void vfunc_32();
+    virtual void vfunc_33();
+    virtual void vfunc_34();
+    virtual void vfunc_35();
+    virtual void vfunc_36();
+    virtual void vfunc_37();
+    virtual void vfunc_38();
+    virtual const float vfunc_39(GameSimObject* object, int type) const;
+    virtual void vfunc_40(GameObject* object, int type);
+    virtual void vfunc_41(GameObject* object, int type);
+    virtual void vfunc_42();
+    virtual void vfunc_43();
+    virtual void vfunc_44();
+    virtual void vfunc_45();
+    virtual void vfunc_46();
+    virtual void vfunc_47();
+    virtual void vfunc_48();
+    virtual void vfunc_49();
+    virtual void vfunc_50();
+    virtual void vfunc_51();
+    virtual void vfunc_52();
+    virtual void vfunc_53(GameObject* object, int type);
+    virtual void vfunc_54(GameObject* object, int type);
+    static unsigned int __cdecl sub_006043C0();     // start a timer
+    void FlagForDeletion() { m_FlaggedForDeletion = 1; }
+    char m_Pad04[0x73];
+    unsigned char m_Bits0 : 4;                      // +0x77
+    unsigned char m_FlaggedForDeletion : 1;
+};
+
+class GenericSpawnObject : public SpawnObject
+{
+public:
+    void vfunc_40(GameObject* object, int type);
+    void vfunc_41(GameObject* object, int type);
+    int sub_005F9DD0();                     // total number to spawn
+    char m_Pad78[0x34];
+    Class_Array<CVLoadObject*> m_VehicleTemplates;  // +0xAC
+    char m_PadBC[0x34];
+    int m_Spawned;                          // +0xF0
+    int m_Alive;                            // +0xF4
+    char m_PadF8[8];
+    float m_TimeBeforeRespawn;              // +0x100
+    unsigned int m_RespawnTimer;            // +0x104
+    char m_Pad108[4];
+    Class_GenericSpawnObject_Nest* m_Nest;  // +0x10C
+    char m_Pad110[0xDC];
+    bool m_DeleteWhenFinished;              // +0x1EC
+    bool m_DeleteWhenKilled;                // +0x1ED
+    bool m_DeleteWhenCulled;                // +0x1EE
+};
+
+void GenericSpawnObject::vfunc_40(GameObject* object, int type)
+{
+    vfunc_53(object, type);
+    if (type == 0) {
+        if (m_Nest != 0) {
+            m_Nest->vfunc_32(this, object, type);
+        }
+    }
+    if (m_VehicleTemplates.Size() > 0) {
+        if (type == 0) {
+            return;
+        }
+    }
+    m_Alive--;
+    if (m_TimeBeforeRespawn > 0.0f) {
+        m_RespawnTimer = SpawnObject::sub_006043C0();
+    }
+    if (type >= 1 && type <= 4) {
+        VehicleObject* vehicle = (VehicleObject*)object;
+        if (vehicle->vfunc_72(3) < 1) {
+            m_Spawned--;
+        }
+    } else {
+        m_Spawned--;
+    }
+    if (m_DeleteWhenCulled && m_Alive <= 0) {
+        FlagForDeletion();
+    }
+}
+
+// ============================================================================
+// [VERIFIED] AddressSpawnObject::vfunc_41 (0x005FA190, 200 B)
+// By: RRutherrfordd (Founder) | Flags: /O2 /Ot /Oy /G7 /Gd /GR /EHsc /Zp4
+// ============================================================================
+// bin: pc
+// va: 0x005FA190
+// verify: --match 'vfunc_41@GenericSpawnObject@'
+// what: A spawned object was killed: tells the nest about characters, counts it as gone, starts the
+// what: respawn timer, flags the spawner when done; a killed character's cull distance follows a sniping player.
+// tool: Claude Opus 5.5
+// Written from SPEC-024 (docs/cleanroom) and the game's own code.
+
+class GameSimObject;
+
+class GameObject
+{
+public:
+    virtual void vfunc_00();
+};
+
+class VehicleObject : public GameObject
+{
+public:
+    virtual void vfunc_01();
+    virtual void vfunc_02();
+    virtual void vfunc_03();
+    virtual void vfunc_04();
+    virtual void vfunc_05();
+    virtual void vfunc_06();
+    virtual void vfunc_07();
+    virtual void vfunc_08();
+    virtual void vfunc_09();
+    virtual void vfunc_10();
+    virtual void vfunc_11();
+    virtual void vfunc_12();
+    virtual void vfunc_13();
+    virtual void vfunc_14();
+    virtual void vfunc_15();
+    virtual void vfunc_16();
+    virtual void vfunc_17();
+    virtual void vfunc_18();
+    virtual void vfunc_19();
+    virtual void vfunc_20();
+    virtual void vfunc_21();
+    virtual void vfunc_22();
+    virtual void vfunc_23();
+    virtual void vfunc_24();
+    virtual void vfunc_25();
+    virtual void vfunc_26();
+    virtual void vfunc_27();
+    virtual void vfunc_28();
+    virtual void vfunc_29();
+    virtual void vfunc_30();
+    virtual void vfunc_31();
+    virtual void vfunc_32();
+    virtual void vfunc_33();
+    virtual void vfunc_34();
+    virtual void vfunc_35();
+    virtual void vfunc_36();
+    virtual void vfunc_37();
+    virtual void vfunc_38();
+    virtual void vfunc_39();
+    virtual void vfunc_40();
+    virtual void vfunc_41();
+    virtual void vfunc_42();
+    virtual void vfunc_43();
+    virtual void vfunc_44();
+    virtual void vfunc_45();
+    virtual void vfunc_46();
+    virtual void vfunc_47();
+    virtual void vfunc_48();
+    virtual void vfunc_49();
+    virtual void vfunc_50();
+    virtual void vfunc_51();
+    virtual void vfunc_52();
+    virtual void vfunc_53();
+    virtual void vfunc_54();
+    virtual void vfunc_55();
+    virtual void vfunc_56();
+    virtual void vfunc_57();
+    virtual void vfunc_58();
+    virtual void vfunc_59();
+    virtual void vfunc_60();
+    virtual void vfunc_61();
+    virtual void vfunc_62();
+    virtual void vfunc_63();
+    virtual void vfunc_64();
+    virtual void vfunc_65();
+    virtual void vfunc_66();
+    virtual void vfunc_67();
+    virtual void vfunc_68();
+    virtual void vfunc_69();
+    virtual void vfunc_70();
+    virtual void vfunc_71();
+    virtual int vfunc_72(int destructionState);
+};
+
+class CharacterObject : public GameObject
+{
+public:
+    bool IsSniping();                       // 0x005729C0
+    void sub_00573100(float distance);      // set the cull distance override
+    static CharacterObject* GetMainCharacter() { return DAT_00825A78; }
+    static CharacterObject* DAT_00825A78;
+};
+
+class GameSimObject : public GameObject
+{
+public:
+    void sub_0065AE30(void* spawner);       // set the spawner
+};
+
+// A spawn nest.
+class Class_GenericSpawnObject_Nest
+{
+public:
+    virtual void vfunc_00();
+    virtual void vfunc_01();
+    virtual void vfunc_02();
+    virtual void vfunc_03();
+    virtual void vfunc_04();
+    virtual void vfunc_05();
+    virtual void vfunc_06();
+    virtual void vfunc_07();
+    virtual void vfunc_08();
+    virtual void vfunc_09();
+    virtual void vfunc_10();
+    virtual void vfunc_11();
+    virtual void vfunc_12();
+    virtual void vfunc_13();
+    virtual void vfunc_14();
+    virtual void vfunc_15();
+    virtual void vfunc_16();
+    virtual void vfunc_17();
+    virtual void vfunc_18();
+    virtual void vfunc_19();
+    virtual void vfunc_20();
+    virtual void vfunc_21();
+    virtual void vfunc_22();
+    virtual void vfunc_23();
+    virtual void vfunc_24();
+    virtual void vfunc_25();
+    virtual void vfunc_26();
+    virtual void vfunc_27();
+    virtual void vfunc_28();
+    virtual void vfunc_29();
+    virtual void vfunc_30();
+    virtual void vfunc_31();
+    virtual void vfunc_32(void* spawner, GameObject* object, int type);
+    virtual void vfunc_33(void* spawner, GameObject* object, int type);
+};
+
+class CVLoadObject;
+
+// The engine's array.
+template <class T> class Class_Array
+{
+public:
+    unsigned int Size() const { return m_End - m_Begin; }
+    T* m_Begin;
+    T* m_End;
+    T* m_CapacityEnd;
+    int m_Field0C;
+};
+
+class SpawnObject
+{
+public:
+    virtual void vfunc_00();
+    virtual void vfunc_01();
+    virtual void vfunc_02();
+    virtual void vfunc_03();
+    virtual void vfunc_04();
+    virtual void vfunc_05();
+    virtual void vfunc_06();
+    virtual void vfunc_07();
+    virtual void vfunc_08();
+    virtual void vfunc_09();
+    virtual void vfunc_10();
+    virtual void vfunc_11();
+    virtual void vfunc_12();
+    virtual void vfunc_13();
+    virtual void vfunc_14();
+    virtual void vfunc_15();
+    virtual void vfunc_16();
+    virtual void vfunc_17();
+    virtual void vfunc_18();
+    virtual void vfunc_19();
+    virtual void vfunc_20();
+    virtual void vfunc_21();
+    virtual void vfunc_22();
+    virtual void vfunc_23();
+    virtual void vfunc_24();
+    virtual void vfunc_25();
+    virtual void vfunc_26();
+    virtual void vfunc_27();
+    virtual void vfunc_28();
+    virtual void vfunc_29();
+    virtual void vfunc_30();
+    virtual void vfunc_31();
+    virtual void vfunc_32();
+    virtual void vfunc_33();
+    virtual void vfunc_34();
+    virtual void vfunc_35();
+    virtual void vfunc_36();
+    virtual void vfunc_37();
+    virtual void vfunc_38();
+    virtual const float vfunc_39(GameSimObject* object, int type) const;
+    virtual void vfunc_40(GameObject* object, int type);
+    virtual void vfunc_41(GameObject* object, int type);
+    virtual void vfunc_42();
+    virtual void vfunc_43();
+    virtual void vfunc_44();
+    virtual void vfunc_45();
+    virtual void vfunc_46();
+    virtual void vfunc_47();
+    virtual void vfunc_48();
+    virtual void vfunc_49();
+    virtual void vfunc_50();
+    virtual void vfunc_51();
+    virtual void vfunc_52();
+    virtual void vfunc_53(GameObject* object, int type);
+    virtual void vfunc_54(GameObject* object, int type);
+    static unsigned int __cdecl sub_006043C0();     // start a timer
+    void FlagForDeletion() { m_FlaggedForDeletion = 1; }
+    char m_Pad04[0x73];
+    unsigned char m_Bits0 : 4;                      // +0x77
+    unsigned char m_FlaggedForDeletion : 1;
+};
+
+class GenericSpawnObject : public SpawnObject
+{
+public:
+    void vfunc_40(GameObject* object, int type);
+    void vfunc_41(GameObject* object, int type);
+    int sub_005F9DD0();                     // total number to spawn
+    char m_Pad78[0x34];
+    Class_Array<CVLoadObject*> m_VehicleTemplates;  // +0xAC
+    char m_PadBC[0x34];
+    int m_Spawned;                          // +0xF0
+    int m_Alive;                            // +0xF4
+    char m_PadF8[8];
+    float m_TimeBeforeRespawn;              // +0x100
+    unsigned int m_RespawnTimer;            // +0x104
+    char m_Pad108[4];
+    Class_GenericSpawnObject_Nest* m_Nest;  // +0x10C
+    char m_Pad110[0xDC];
+    bool m_DeleteWhenFinished;              // +0x1EC
+    bool m_DeleteWhenKilled;                // +0x1ED
+    bool m_DeleteWhenCulled;                // +0x1EE
+};
+
+void GenericSpawnObject::vfunc_41(GameObject* object, int type)
+{
+    vfunc_54(object, type);
+    if (type == 0) {
+        if (m_Nest != 0) {
+            m_Nest->vfunc_33(this, object, type);
+        }
+    }
+    if (m_VehicleTemplates.Size() > 0) {
+        if (type == 0) {
+            return;
+        }
+    }
+    m_Alive--;
+    if (m_TimeBeforeRespawn > 0.0f) {
+        m_RespawnTimer = SpawnObject::sub_006043C0();
+    }
+    if (m_DeleteWhenKilled && m_Alive <= 0 && m_Spawned >= sub_005F9DD0()) {
+        FlagForDeletion();
+    }
+    if (type == 0 && CharacterObject::GetMainCharacter()->IsSniping()) {
+        CharacterObject* character = (CharacterObject*)object;
+        character->sub_00573100(vfunc_39((GameSimObject*)character, 0));
+    }
+    ((GameSimObject*)object)->sub_0065AE30(0);
+}
+
 // [TODO] 0x005FA260 AddressSpawnObject::vfunc_42 (359 B)
 // ============================================================================
 // [VERIFIED] sub_005FA3D0 (0x005FA3D0, 24 B)
@@ -421663,7 +423196,37 @@ int __cdecl sub_00604420(int a1)
     return a1;
 }
 
-// [TODO] 0x00604430 sub_00604430 (76 B)
+// ============================================================================
+// [VERIFIED] sub_00604430 (0x00604430, 76 B)
+// By: RRutherrfordd (Founder) | Flags: /O2 /Ot /Oy /G6 /Gd /GR /EHsc /Zp4
+// ============================================================================
+// bin: pc
+// va: 0x00604430
+// what: Seconds left on a spawner timer started at the given clock reading with the given time-out:
+// what: none when the time-out is negative or has passed.
+// tool: Claude Opus 5.5
+// Written from SPEC-024 (docs/cleanroom) and the game's own code.
+
+extern "C" unsigned int DAT_0082C034;      // the millisecond clock
+
+class SpawnObject
+{
+public:
+    static float __cdecl sub_00604430(unsigned int timer, float timeOut);
+};
+
+float __cdecl SpawnObject::sub_00604430(unsigned int timer, float timeOut)
+{
+    if (timeOut < 0.0f) {
+        return 0.0f;
+    }
+    float elapsed = (float)(DAT_0082C034 - timer) * 1000.f;
+    if (elapsed > timeOut) {
+        return 0.0f;
+    }
+    return timeOut - elapsed;
+}
+
 // ============================================================================
 // [VERIFIED] AddressSpawnObject::vfunc_44 (0x00604480, 29 B)
 // By: RRutherrfordd (Founder) | Flags: /O2 /Ot /Oy /G6 /Gd /GR /EHsc /Zp4
@@ -484530,8 +486093,246 @@ bool Class_00636FC0::sub_00636FC0()
 }
 
 // [TODO] 0x00637010 sub_00637010 (80 B)
-// [TODO] 0x00637060 ActiveAirplaneObject::vfunc_05 (157 B)
-// [TODO] 0x00637100 ActiveAirplaneObject::vfunc_06 (287 B)
+// ============================================================================
+// [VERIFIED] ActiveAirplaneObject::vfunc_05 (0x00637060, 157 B)
+// By: RRutherrfordd (Founder) | Flags: /O2 /Ot /Oy /G7 /Gd /GR /EHsc /Zp4
+// ============================================================================
+// bin: pc
+// va: 0x00637060
+// verify: --match 'vfunc_05@ActiveVehicleObject@'
+// what: A vehicle hit another object: its engine object handles the collision (with the surface's slide,
+// what: medium and high impact effects unless the other is a character) and the player's HUD health is updated.
+// tool: Claude Opus 5.5
+// Written from SPEC-024 (docs/cleanroom) and the game's own code.
+
+extern "C" void* __cdecl sub_00443A00(unsigned int handle);     // LookUpHandle
+
+class DataBroker
+{
+public:
+    static DataBroker* __cdecl sub_00430570();                  // the instance
+    void sub_00431110(int key, float value, int a3 = 0);        // post a float
+};
+
+// The collision manager's attribute lookups by surface.
+extern "C" void* __cdecl sub_00421DD0(int surface);     // slide effects
+extern "C" void* __cdecl sub_00421E10(int surface);     // medium impacts
+extern "C" void* __cdecl sub_00421E50(int surface);     // high impacts
+extern "C" unsigned short __cdecl sub_00421D50(const char* name);  // surface index by name
+
+class Class_ObjectCollision;
+
+class Class_WorldCollision
+{
+public:
+    bool sub_00427030();            // vehicles ignore this
+    unsigned char sub_00426FE0();   // the surface index
+};
+
+// The vehicle's engine object (at +0x48).
+class Class_VehicleEngine
+{
+public:
+    bool sub_004D4BE0(Class_ObjectCollision& collision, bool reversePairing, Class_VehicleEngine* other,
+                      bool isCharacter, void* slide, void* medium, void* high);
+    bool sub_004D52A0(Class_WorldCollision& collision, void* slide, void* medium, void* high);
+    float sub_004D0AB0();           // current health
+    bool IsPlayerControlled() const { return m_PlayerControlled; }
+    int m_Field00;
+    char m_Pad04[0x5B6];
+    bool m_PlayerControlled;        // +0x5BA
+    char m_Pad5BB[0x19];
+};
+
+struct Class_VehicleObject_Script
+{
+    char m_Pad00[0xC8];
+    int m_Type;                     // +0xC8: 3 helicopter
+};
+
+class ActiveVehicleObject
+{
+public:
+    virtual void vfunc_00();
+    virtual void vfunc_01();
+    virtual void vfunc_02();
+    virtual void vfunc_03();
+    virtual void vfunc_04();
+    virtual bool vfunc_05(Class_ObjectCollision& collision, bool reversePairing, Class_VehicleEngine* other, bool isCharacter);
+    virtual bool vfunc_06(Class_WorldCollision& collision);
+    bool IsPlayerControlled() const
+    {
+        if (m_EngineCreated) {
+            return m_Engine.IsPlayerControlled();
+        }
+        return false;
+    }
+    float CurrentHealth()
+    {
+        if (m_EngineCreated) {
+            return m_Engine.sub_004D0AB0();
+        }
+        return 1.0f;    // the initial health; folded away here, so its value is not in these bytes
+    }
+    void UpdateHUDHealth()
+    {
+        if (IsPlayerControlled()) {
+            DataBroker::sub_00430570()->sub_00431110(0x27, CurrentHealth());
+        }
+    }
+    Class_VehicleObject_Script* GetVehicle() const { return (Class_VehicleObject_Script*)sub_00443A00(m_Vehicle); }
+    unsigned int m_LastDamager;     // +0x04
+    unsigned int m_Vehicle;         // +0x08: script handle
+    char m_Pad0C[0x38];
+    bool m_EngineCreated;           // +0x44
+    Class_VehicleEngine m_Engine;   // +0x48
+    char m_Pad61C[8];
+    unsigned int m_Characters[6];   // +0x624: script handles
+};
+
+bool ActiveVehicleObject::vfunc_05(Class_ObjectCollision& collision, bool reversePairing, Class_VehicleEngine* other, bool isCharacter)
+{
+    bool result = false;
+    if (m_EngineCreated) {
+        int surface = 0;
+        result = m_Engine.sub_004D4BE0(collision, reversePairing, other, isCharacter,
+                                       (isCharacter ? 0 : sub_00421DD0(surface)),
+                                       (isCharacter ? 0 : sub_00421E10(surface)),
+                                       (isCharacter ? 0 : sub_00421E50(surface)));
+        if (IsPlayerControlled()) UpdateHUDHealth();
+    }
+    return result;
+}
+
+// ============================================================================
+// [VERIFIED] ActiveAirplaneObject::vfunc_06 (0x00637100, 287 B)
+// By: RRutherrfordd (Founder) | Flags: /O2 /Ot /Oy /G7 /Gd /GR /EHsc /Zp4
+// ============================================================================
+// bin: pc
+// va: 0x00637100
+// verify: --match 'vfunc_06@ActiveVehicleObject@'
+// what: A vehicle hit the world: unless the surface is one vehicles ignore (or a helicopter meets a
+// what: shoot-through surface), its engine object handles it with the surface's effects; the HUD health is updated.
+// tool: Claude Opus 5.5
+// Written from SPEC-024 (docs/cleanroom) and the game's own code.
+
+extern "C" void* __cdecl sub_00443A00(unsigned int handle);     // LookUpHandle
+
+class DataBroker
+{
+public:
+    static DataBroker* __cdecl sub_00430570();                  // the instance
+    void sub_00431110(int key, float value, int a3 = 0);        // post a float
+};
+
+// The collision manager's attribute lookups by surface.
+extern "C" void* __cdecl sub_00421DD0(int surface);     // slide effects
+extern "C" void* __cdecl sub_00421E10(int surface);     // medium impacts
+extern "C" void* __cdecl sub_00421E50(int surface);     // high impacts
+extern "C" unsigned short __cdecl sub_00421D50(const char* name);  // surface index by name
+
+class Class_ObjectCollision;
+
+class Class_WorldCollision
+{
+public:
+    bool sub_00427030();            // vehicles ignore this
+    unsigned char sub_00426FE0();   // the surface index
+};
+
+// The vehicle's engine object (at +0x48).
+class Class_VehicleEngine
+{
+public:
+    bool sub_004D4BE0(Class_ObjectCollision& collision, bool reversePairing, Class_VehicleEngine* other,
+                      bool isCharacter, void* slide, void* medium, void* high);
+    bool sub_004D52A0(Class_WorldCollision& collision, void* slide, void* medium, void* high);
+    float sub_004D0AB0();           // current health
+    bool IsPlayerControlled() const { return m_PlayerControlled; }
+    int m_Field00;
+    char m_Pad04[0x5B6];
+    bool m_PlayerControlled;        // +0x5BA
+    char m_Pad5BB[0x19];
+};
+
+struct Class_VehicleObject_Script
+{
+    char m_Pad00[0xC8];
+    int m_Type;                     // +0xC8: 3 helicopter
+};
+
+class GameObject
+{
+};
+
+class CharacterObject : public GameObject
+{
+};
+
+class ActiveVehicleObject
+{
+public:
+    virtual void vfunc_00();
+    virtual void vfunc_01();
+    virtual void vfunc_02();
+    virtual void vfunc_03();
+    virtual void vfunc_04();
+    virtual bool vfunc_05(Class_ObjectCollision& collision, bool reversePairing, Class_VehicleEngine* other, bool isCharacter);
+    virtual bool vfunc_06(Class_WorldCollision& collision);
+    bool IsPlayerControlled() const
+    {
+        if (m_EngineCreated) {
+            return m_Engine.IsPlayerControlled();
+        }
+        return false;
+    }
+    float CurrentHealth()
+    {
+        if (m_EngineCreated) {
+            return m_Engine.sub_004D0AB0();
+        }
+        return 1.0f;    // the initial health; folded away here, so its value is not in these bytes
+    }
+    void UpdateHUDHealth()
+    {
+        if (IsPlayerControlled()) {
+            DataBroker::sub_00430570()->sub_00431110(0x27, CurrentHealth());
+        }
+    }
+    Class_VehicleObject_Script* GetVehicle() const { return (Class_VehicleObject_Script*)sub_00443A00(m_Vehicle); }
+    unsigned int m_LastDamager;     // +0x04
+    unsigned int m_Vehicle;         // +0x08: script handle
+    char m_Pad0C[0x38];
+    bool m_EngineCreated;           // +0x44
+    Class_VehicleEngine m_Engine;   // +0x48
+    char m_Pad61C[8];
+    unsigned int m_Characters[6];   // +0x624: script handles
+};
+
+bool ActiveVehicleObject::vfunc_06(Class_WorldCollision& collision)
+{
+    bool result = false;
+    static unsigned short shootThrough = 0;
+    if (0 == shootThrough) {
+        shootThrough = sub_00421D50("ShootThrough");
+    }
+    bool ignore = (collision.sub_00427030() || (((GetVehicle()->m_Type) == 3) && (collision.sub_00426FE0() == shootThrough)));
+    if (m_EngineCreated && !ignore) {
+        int surface = collision.sub_00426FE0();
+        result = m_Engine.sub_004D52A0(collision, sub_00421DD0(surface), sub_00421E10(surface), sub_00421E50(surface));
+        for (int i = 0; i < 6; i++) {
+            if (sub_00443A00(m_Characters[i])) {
+                CharacterObject* character;
+                GameObject* object;
+                object = (GameObject*)sub_00443A00(m_Characters[i]);
+                character = static_cast<CharacterObject*>(object);
+            }
+        }
+        if (IsPlayerControlled()) UpdateHUDHealth();
+    }
+    return result;
+}
+
 // [TODO] 0x00637220 sub_00637220 (334 B)
 // ============================================================================
 // [VERIFIED] sub_00637370 (0x00637370, 23 B)
@@ -487144,8 +488945,207 @@ L_3D:
     return r_eax;
 }
 
-// [TODO] 0x0063A9A0 ActiveWheeledVehicleObject::vfunc_11 (103 B)
-// [TODO] 0x0063AA10 ActiveWheeledVehicleObject::vfunc_12 (117 B)
+// ============================================================================
+// [VERIFIED] ActiveWheeledVehicleObject::vfunc_11 (0x0063A9A0, 103 B)
+// By: RRutherrfordd (Founder) | Flags: /O2 /Ot /Oy /G7 /Gd /GR /EHsc /Zp4
+// ============================================================================
+// bin: pc
+// va: 0x0063A9A0
+// verify: --match 'vfunc_11@ActiveWheeledVehicleObject@'
+// what: Asks the car's sound player for an impact sound when it hits the world: by the surface's sound
+// what: material, at the contact point and normal, with the car's velocity.
+// tool: Claude Opus 5.5
+// Written from SPEC-024 (docs/cleanroom) and the game's own code.
+
+namespace math {
+struct Vector
+{
+    float x;
+    float y;
+    float z;
+    Vector& operator*=(float s)
+    {
+        x *= s;
+        y *= s;
+        z *= s;
+        return *this;
+    }
+};
+}
+
+// The engine's world-collision record.
+class Class_WorldCollision
+{
+public:
+    unsigned char sub_00426FE0();               // the surface index
+    const math::Vector& sub_00426DF0();         // the point
+    math::Vector sub_00426E50();                // the normal
+};
+
+// The engine's object-collision record.
+class Class_ObjectCollision
+{
+public:
+    const math::Vector& sub_00426BA0();         // the point
+    math::Vector sub_00426C40();                // the normal
+};
+
+// A surface type of the collision manager.
+struct Class_SurfaceType
+{
+    char m_Pad00[0x24];
+    const char* m_SoundMaterial;    // +0x24
+};
+
+extern "C" const Class_SurfaceType* __cdecl sub_00421DA0(int surface);     // surface type by index
+extern "C" void __cdecl sub_004A02F0(void* player, const char* material, const math::Vector& point,
+                                      const math::Vector& normal, const math::Vector& velocity, void* object);
+
+class ActiveVehicleObject
+{
+public:
+    virtual void vfunc_00();
+    virtual void vfunc_01();
+    virtual void vfunc_02();
+    virtual void vfunc_03();
+    virtual void vfunc_04();
+    virtual void vfunc_05();
+    virtual void vfunc_06();
+    virtual void vfunc_07();
+    virtual void vfunc_08();
+    virtual void vfunc_09();
+    virtual void vfunc_10();
+    virtual void vfunc_11(Class_WorldCollision& collision);
+    virtual void vfunc_12(Class_ObjectCollision& collision, void* object);
+    virtual void vfunc_13();
+    virtual void vfunc_14(Class_ObjectCollision& collision, const char* name);
+    const math::Vector& sub_00636EF0();          // the velocity
+    char m_Pad04[0x14];
+    void* m_SoundPlayer;        // +0x18
+};
+
+class ActiveWheeledVehicleObject : public ActiveVehicleObject
+{
+public:
+    void vfunc_11(Class_WorldCollision& collision);
+    void vfunc_12(Class_ObjectCollision& collision, void* object);
+    void vfunc_14(Class_ObjectCollision& collision, const char* name);
+};
+
+void ActiveWheeledVehicleObject::vfunc_11(Class_WorldCollision& collision)
+{
+    if (0 != m_SoundPlayer) {
+        int surface = collision.sub_00426FE0();
+        if (surface >= 0) {
+            const Class_SurfaceType* surfaceType = sub_00421DA0(surface);
+            if (0 != surfaceType) {
+                const math::Vector& velocity = sub_00636EF0();
+                sub_004A02F0(m_SoundPlayer, surfaceType->m_SoundMaterial, collision.sub_00426DF0(),
+                             collision.sub_00426E50(), velocity, 0);
+            }
+        }
+    }
+}
+
+// ============================================================================
+// [VERIFIED] ActiveWheeledVehicleObject::vfunc_12 (0x0063AA10, 117 B)
+// By: RRutherrfordd (Founder) | Flags: /O2 /Ot /Oy /G7 /Gd /GR /EHsc /Zp4
+// ============================================================================
+// bin: pc
+// va: 0x0063AA10
+// verify: --match 'vfunc_12@ActiveWheeledVehicleObject@'
+// what: Asks the car's sound player for an impact sound when it hits another object, by the default
+// what: surface's sound material, at the contact point and normal, with the car's velocity.
+// tool: Claude Opus 5.5
+// Written from SPEC-024 (docs/cleanroom) and the game's own code.
+
+namespace math {
+struct Vector
+{
+    float x;
+    float y;
+    float z;
+    Vector& operator*=(float s)
+    {
+        x *= s;
+        y *= s;
+        z *= s;
+        return *this;
+    }
+};
+}
+
+// The engine's world-collision record.
+class Class_WorldCollision
+{
+public:
+    unsigned char sub_00426FE0();               // the surface index
+    const math::Vector& sub_00426DF0();         // the point
+    math::Vector sub_00426E50();                // the normal
+};
+
+// The engine's object-collision record.
+class Class_ObjectCollision
+{
+public:
+    const math::Vector& sub_00426BA0();         // the point
+    math::Vector sub_00426C40();                // the normal
+};
+
+// A surface type of the collision manager.
+struct Class_SurfaceType
+{
+    char m_Pad00[0x24];
+    const char* m_SoundMaterial;    // +0x24
+};
+
+extern "C" const Class_SurfaceType* __cdecl sub_00421DA0(int surface);     // surface type by index
+extern "C" void __cdecl sub_004A02F0(void* player, const char* material, const math::Vector& point,
+                                      const math::Vector& normal, const math::Vector& velocity, void* object);
+
+class ActiveVehicleObject
+{
+public:
+    virtual void vfunc_00();
+    virtual void vfunc_01();
+    virtual void vfunc_02();
+    virtual void vfunc_03();
+    virtual void vfunc_04();
+    virtual void vfunc_05();
+    virtual void vfunc_06();
+    virtual void vfunc_07();
+    virtual void vfunc_08();
+    virtual void vfunc_09();
+    virtual void vfunc_10();
+    virtual void vfunc_11(Class_WorldCollision& collision);
+    virtual void vfunc_12(Class_ObjectCollision& collision, void* object);
+    virtual void vfunc_13();
+    virtual void vfunc_14(Class_ObjectCollision& collision, const char* name);
+    const math::Vector& sub_00636EF0();          // the velocity
+    char m_Pad04[0x14];
+    void* m_SoundPlayer;        // +0x18
+};
+
+class ActiveWheeledVehicleObject : public ActiveVehicleObject
+{
+public:
+    void vfunc_11(Class_WorldCollision& collision);
+    void vfunc_12(Class_ObjectCollision& collision, void* object);
+    void vfunc_14(Class_ObjectCollision& collision, const char* name);
+};
+
+void ActiveWheeledVehicleObject::vfunc_12(Class_ObjectCollision& collision, void* object)
+{
+    if (0 != m_SoundPlayer) {
+        const Class_SurfaceType* surfaceType = sub_00421DA0(0);
+        if (0 != surfaceType) {
+            math::Vector velocity = sub_00636EF0();
+            sub_004A02F0(m_SoundPlayer, surfaceType->m_SoundMaterial, collision.sub_00426BA0(),
+                         collision.sub_00426C40(), velocity, object);
+        }
+    }
+}
+
 // ============================================================================
 // [VERIFIED] ActiveWheeledVehicleObject::vfunc_13 (0x0063AA90, 81 B)
 // By: dnb4ever | Flags: /O2 /Ot /Oy /G7 /Gd /GR /EHsc /Zp4
@@ -487184,7 +489184,102 @@ void Class_0063AA90::sub_0063AA90(int a1, int a2, int a3)
     }
 }
 
-// [TODO] 0x0063AAF0 ActiveWheeledVehicleObject::vfunc_14 (124 B)
+// ============================================================================
+// [VERIFIED] ActiveWheeledVehicleObject::vfunc_14 (0x0063AAF0, 124 B)
+// By: RRutherrfordd (Founder) | Flags: /O2 /Ot /Oy /G7 /Gd /GR /EHsc /Zp4
+// ============================================================================
+// bin: pc
+// va: 0x0063AAF0
+// verify: --match 'vfunc_14@ActiveWheeledVehicleObject@'
+// what: Asks the car's sound player for a melee impact sound by name, at the contact point and normal,
+// what: with three times the normal as the velocity.
+// tool: Claude Opus 5.5
+// Written from SPEC-024 (docs/cleanroom) and the game's own code.
+
+namespace math {
+struct Vector
+{
+    float x;
+    float y;
+    float z;
+    Vector& operator*=(float s)
+    {
+        x *= s;
+        y *= s;
+        z *= s;
+        return *this;
+    }
+};
+}
+
+// The engine's world-collision record.
+class Class_WorldCollision
+{
+public:
+    unsigned char sub_00426FE0();               // the surface index
+    const math::Vector& sub_00426DF0();         // the point
+    math::Vector sub_00426E50();                // the normal
+};
+
+// The engine's object-collision record.
+class Class_ObjectCollision
+{
+public:
+    const math::Vector& sub_00426BA0();         // the point
+    math::Vector sub_00426C40();                // the normal
+};
+
+// A surface type of the collision manager.
+struct Class_SurfaceType
+{
+    char m_Pad00[0x24];
+    const char* m_SoundMaterial;    // +0x24
+};
+
+extern "C" const Class_SurfaceType* __cdecl sub_00421DA0(int surface);     // surface type by index
+extern "C" void __cdecl sub_004A02F0(void* player, const char* material, const math::Vector& point,
+                                      const math::Vector& normal, const math::Vector& velocity, void* object);
+
+class ActiveVehicleObject
+{
+public:
+    virtual void vfunc_00();
+    virtual void vfunc_01();
+    virtual void vfunc_02();
+    virtual void vfunc_03();
+    virtual void vfunc_04();
+    virtual void vfunc_05();
+    virtual void vfunc_06();
+    virtual void vfunc_07();
+    virtual void vfunc_08();
+    virtual void vfunc_09();
+    virtual void vfunc_10();
+    virtual void vfunc_11(Class_WorldCollision& collision);
+    virtual void vfunc_12(Class_ObjectCollision& collision, void* object);
+    virtual void vfunc_13();
+    virtual void vfunc_14(Class_ObjectCollision& collision, const char* name);
+    const math::Vector& sub_00636EF0();          // the velocity
+    char m_Pad04[0x14];
+    void* m_SoundPlayer;        // +0x18
+};
+
+class ActiveWheeledVehicleObject : public ActiveVehicleObject
+{
+public:
+    void vfunc_11(Class_WorldCollision& collision);
+    void vfunc_12(Class_ObjectCollision& collision, void* object);
+    void vfunc_14(Class_ObjectCollision& collision, const char* name);
+};
+
+void ActiveWheeledVehicleObject::vfunc_14(Class_ObjectCollision& collision, const char* name)
+{
+    if (0 != m_SoundPlayer) {
+        math::Vector velocity = collision.sub_00426C40();
+        velocity *= 3.0f;
+        sub_004A02F0(m_SoundPlayer, name, collision.sub_00426BA0(), collision.sub_00426C40(), velocity, 0);
+    }
+}
+
 // ============================================================================
 // [VERIFIED] ActiveWheeledVehicleObject::vfunc_15 (0x0063AB70, 24 B)
 // By: RRutherrfordd (Founder) | Flags: /O2 /Ot /Oy /G6 /Gd /GR /EHsc /Zp4

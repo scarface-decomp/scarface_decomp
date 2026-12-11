@@ -1,8 +1,8 @@
 // ============================================================================
-// SCARFACE: THE WORLD IS YOURS — Retail PC Scarface.exe v1.00.2, engine/ActiveAirplaneObject.cpp (11 verified)
+// SCARFACE: THE WORLD IS YOURS — Retail PC Scarface.exe v1.00.2, engine/ActiveAirplaneObject.cpp (13 verified)
 // GENERATED from reports/verified_registry.json by portal/tools/registry_outputs.py. Do not edit.
-// PROGRESS: 11 of 15 functions matched (73.33%). NOT COMPLETE YET.
-// The 4 still to do are listed in their place in Original_Binary_Order_PC_1002.cpp as "// [TODO] address name (size)"
+// PROGRESS: 13 of 15 functions matched (86.67%). NOT COMPLETE YET.
+// The 2 still to do are listed in their place in Original_Binary_Order_PC_1002.cpp as "// [TODO] address name (size)"
 // lines, so you can see what is missing and where; matched ones are the C++ itself.
 // Every [VERIFIED] block compiled byte-for-byte with Microsoft (R) 32-bit C/C++ Optimizing Compiler Version 13.10.3052 for 80x86.
 // Blocks marked 'excerpt' are cut from the named source file and are built from that file;
@@ -338,6 +338,246 @@ void Obj_00636560::sub_00636560(int a1)
     ((Sub48_00636560*)((char*)this + 0x48))->sub_004D3D10(m_63d);
     if (m_10 != 0)
         m_10->v06(m_63d);
+}
+
+// ============================================================================
+// [VERIFIED] ActiveAirplaneObject::vfunc_05 (0x00637060, 157 B)
+// By: RRutherrfordd (Founder) | Flags: /O2 /Ot /Oy /G7 /Gd /GR /EHsc /Zp4
+// ============================================================================
+// bin: pc
+// va: 0x00637060
+// verify: --match 'vfunc_05@ActiveVehicleObject@'
+// what: A vehicle hit another object: its engine object handles the collision (with the surface's slide,
+// what: medium and high impact effects unless the other is a character) and the player's HUD health is updated.
+// tool: Claude Opus 5.5
+// Written from SPEC-024 (docs/cleanroom) and the game's own code.
+
+extern "C" void* __cdecl sub_00443A00(unsigned int handle);     // LookUpHandle
+
+class DataBroker
+{
+public:
+    static DataBroker* __cdecl sub_00430570();                  // the instance
+    void sub_00431110(int key, float value, int a3 = 0);        // post a float
+};
+
+// The collision manager's attribute lookups by surface.
+extern "C" void* __cdecl sub_00421DD0(int surface);     // slide effects
+extern "C" void* __cdecl sub_00421E10(int surface);     // medium impacts
+extern "C" void* __cdecl sub_00421E50(int surface);     // high impacts
+extern "C" unsigned short __cdecl sub_00421D50(const char* name);  // surface index by name
+
+class Class_ObjectCollision;
+
+class Class_WorldCollision
+{
+public:
+    bool sub_00427030();            // vehicles ignore this
+    unsigned char sub_00426FE0();   // the surface index
+};
+
+// The vehicle's engine object (at +0x48).
+class Class_VehicleEngine
+{
+public:
+    bool sub_004D4BE0(Class_ObjectCollision& collision, bool reversePairing, Class_VehicleEngine* other,
+                      bool isCharacter, void* slide, void* medium, void* high);
+    bool sub_004D52A0(Class_WorldCollision& collision, void* slide, void* medium, void* high);
+    float sub_004D0AB0();           // current health
+    bool IsPlayerControlled() const { return m_PlayerControlled; }
+    int m_Field00;
+    char m_Pad04[0x5B6];
+    bool m_PlayerControlled;        // +0x5BA
+    char m_Pad5BB[0x19];
+};
+
+struct Class_VehicleObject_Script
+{
+    char m_Pad00[0xC8];
+    int m_Type;                     // +0xC8: 3 helicopter
+};
+
+class ActiveVehicleObject
+{
+public:
+    virtual void vfunc_00();
+    virtual void vfunc_01();
+    virtual void vfunc_02();
+    virtual void vfunc_03();
+    virtual void vfunc_04();
+    virtual bool vfunc_05(Class_ObjectCollision& collision, bool reversePairing, Class_VehicleEngine* other, bool isCharacter);
+    virtual bool vfunc_06(Class_WorldCollision& collision);
+    bool IsPlayerControlled() const
+    {
+        if (m_EngineCreated) {
+            return m_Engine.IsPlayerControlled();
+        }
+        return false;
+    }
+    float CurrentHealth()
+    {
+        if (m_EngineCreated) {
+            return m_Engine.sub_004D0AB0();
+        }
+        return 1.0f;    // the initial health; folded away here, so its value is not in these bytes
+    }
+    void UpdateHUDHealth()
+    {
+        if (IsPlayerControlled()) {
+            DataBroker::sub_00430570()->sub_00431110(0x27, CurrentHealth());
+        }
+    }
+    Class_VehicleObject_Script* GetVehicle() const { return (Class_VehicleObject_Script*)sub_00443A00(m_Vehicle); }
+    unsigned int m_LastDamager;     // +0x04
+    unsigned int m_Vehicle;         // +0x08: script handle
+    char m_Pad0C[0x38];
+    bool m_EngineCreated;           // +0x44
+    Class_VehicleEngine m_Engine;   // +0x48
+    char m_Pad61C[8];
+    unsigned int m_Characters[6];   // +0x624: script handles
+};
+
+bool ActiveVehicleObject::vfunc_05(Class_ObjectCollision& collision, bool reversePairing, Class_VehicleEngine* other, bool isCharacter)
+{
+    bool result = false;
+    if (m_EngineCreated) {
+        int surface = 0;
+        result = m_Engine.sub_004D4BE0(collision, reversePairing, other, isCharacter,
+                                       (isCharacter ? 0 : sub_00421DD0(surface)),
+                                       (isCharacter ? 0 : sub_00421E10(surface)),
+                                       (isCharacter ? 0 : sub_00421E50(surface)));
+        if (IsPlayerControlled()) UpdateHUDHealth();
+    }
+    return result;
+}
+
+// ============================================================================
+// [VERIFIED] ActiveAirplaneObject::vfunc_06 (0x00637100, 287 B)
+// By: RRutherrfordd (Founder) | Flags: /O2 /Ot /Oy /G7 /Gd /GR /EHsc /Zp4
+// ============================================================================
+// bin: pc
+// va: 0x00637100
+// verify: --match 'vfunc_06@ActiveVehicleObject@'
+// what: A vehicle hit the world: unless the surface is one vehicles ignore (or a helicopter meets a
+// what: shoot-through surface), its engine object handles it with the surface's effects; the HUD health is updated.
+// tool: Claude Opus 5.5
+// Written from SPEC-024 (docs/cleanroom) and the game's own code.
+
+extern "C" void* __cdecl sub_00443A00(unsigned int handle);     // LookUpHandle
+
+class DataBroker
+{
+public:
+    static DataBroker* __cdecl sub_00430570();                  // the instance
+    void sub_00431110(int key, float value, int a3 = 0);        // post a float
+};
+
+// The collision manager's attribute lookups by surface.
+extern "C" void* __cdecl sub_00421DD0(int surface);     // slide effects
+extern "C" void* __cdecl sub_00421E10(int surface);     // medium impacts
+extern "C" void* __cdecl sub_00421E50(int surface);     // high impacts
+extern "C" unsigned short __cdecl sub_00421D50(const char* name);  // surface index by name
+
+class Class_ObjectCollision;
+
+class Class_WorldCollision
+{
+public:
+    bool sub_00427030();            // vehicles ignore this
+    unsigned char sub_00426FE0();   // the surface index
+};
+
+// The vehicle's engine object (at +0x48).
+class Class_VehicleEngine
+{
+public:
+    bool sub_004D4BE0(Class_ObjectCollision& collision, bool reversePairing, Class_VehicleEngine* other,
+                      bool isCharacter, void* slide, void* medium, void* high);
+    bool sub_004D52A0(Class_WorldCollision& collision, void* slide, void* medium, void* high);
+    float sub_004D0AB0();           // current health
+    bool IsPlayerControlled() const { return m_PlayerControlled; }
+    int m_Field00;
+    char m_Pad04[0x5B6];
+    bool m_PlayerControlled;        // +0x5BA
+    char m_Pad5BB[0x19];
+};
+
+struct Class_VehicleObject_Script
+{
+    char m_Pad00[0xC8];
+    int m_Type;                     // +0xC8: 3 helicopter
+};
+
+class GameObject
+{
+};
+
+class CharacterObject : public GameObject
+{
+};
+
+class ActiveVehicleObject
+{
+public:
+    virtual void vfunc_00();
+    virtual void vfunc_01();
+    virtual void vfunc_02();
+    virtual void vfunc_03();
+    virtual void vfunc_04();
+    virtual bool vfunc_05(Class_ObjectCollision& collision, bool reversePairing, Class_VehicleEngine* other, bool isCharacter);
+    virtual bool vfunc_06(Class_WorldCollision& collision);
+    bool IsPlayerControlled() const
+    {
+        if (m_EngineCreated) {
+            return m_Engine.IsPlayerControlled();
+        }
+        return false;
+    }
+    float CurrentHealth()
+    {
+        if (m_EngineCreated) {
+            return m_Engine.sub_004D0AB0();
+        }
+        return 1.0f;    // the initial health; folded away here, so its value is not in these bytes
+    }
+    void UpdateHUDHealth()
+    {
+        if (IsPlayerControlled()) {
+            DataBroker::sub_00430570()->sub_00431110(0x27, CurrentHealth());
+        }
+    }
+    Class_VehicleObject_Script* GetVehicle() const { return (Class_VehicleObject_Script*)sub_00443A00(m_Vehicle); }
+    unsigned int m_LastDamager;     // +0x04
+    unsigned int m_Vehicle;         // +0x08: script handle
+    char m_Pad0C[0x38];
+    bool m_EngineCreated;           // +0x44
+    Class_VehicleEngine m_Engine;   // +0x48
+    char m_Pad61C[8];
+    unsigned int m_Characters[6];   // +0x624: script handles
+};
+
+bool ActiveVehicleObject::vfunc_06(Class_WorldCollision& collision)
+{
+    bool result = false;
+    static unsigned short shootThrough = 0;
+    if (0 == shootThrough) {
+        shootThrough = sub_00421D50("ShootThrough");
+    }
+    bool ignore = (collision.sub_00427030() || (((GetVehicle()->m_Type) == 3) && (collision.sub_00426FE0() == shootThrough)));
+    if (m_EngineCreated && !ignore) {
+        int surface = collision.sub_00426FE0();
+        result = m_Engine.sub_004D52A0(collision, sub_00421DD0(surface), sub_00421E10(surface), sub_00421E50(surface));
+        for (int i = 0; i < 6; i++) {
+            if (sub_00443A00(m_Characters[i])) {
+                CharacterObject* character;
+                GameObject* object;
+                object = (GameObject*)sub_00443A00(m_Characters[i]);
+                character = static_cast<CharacterObject*>(object);
+            }
+        }
+        if (IsPlayerControlled()) UpdateHUDHealth();
+    }
+    return result;
 }
 
 // ============================================================================

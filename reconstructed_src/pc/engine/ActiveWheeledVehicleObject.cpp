@@ -1,8 +1,8 @@
 // ============================================================================
-// SCARFACE: THE WORLD IS YOURS — Retail PC Scarface.exe v1.00.2, engine/ActiveWheeledVehicleObject.cpp (10 verified)
+// SCARFACE: THE WORLD IS YOURS — Retail PC Scarface.exe v1.00.2, engine/ActiveWheeledVehicleObject.cpp (13 verified)
 // GENERATED from reports/verified_registry.json by portal/tools/registry_outputs.py. Do not edit.
-// PROGRESS: 10 of 17 functions matched (58.82%). NOT COMPLETE YET.
-// The 7 still to do are listed in their place in Original_Binary_Order_PC_1002.cpp as "// [TODO] address name (size)"
+// PROGRESS: 13 of 17 functions matched (76.47%). NOT COMPLETE YET.
+// The 4 still to do are listed in their place in Original_Binary_Order_PC_1002.cpp as "// [TODO] address name (size)"
 // lines, so you can see what is missing and where; matched ones are the C++ itself.
 // Every [VERIFIED] block compiled byte-for-byte with Microsoft (R) 32-bit C/C++ Optimizing Compiler Version 13.10.3052 for 80x86.
 // Blocks marked 'excerpt' are cut from the named source file and are built from that file;
@@ -377,6 +377,207 @@ L_3D:
 }
 
 // ============================================================================
+// [VERIFIED] ActiveWheeledVehicleObject::vfunc_11 (0x0063A9A0, 103 B)
+// By: RRutherrfordd (Founder) | Flags: /O2 /Ot /Oy /G7 /Gd /GR /EHsc /Zp4
+// ============================================================================
+// bin: pc
+// va: 0x0063A9A0
+// verify: --match 'vfunc_11@ActiveWheeledVehicleObject@'
+// what: Asks the car's sound player for an impact sound when it hits the world: by the surface's sound
+// what: material, at the contact point and normal, with the car's velocity.
+// tool: Claude Opus 5.5
+// Written from SPEC-024 (docs/cleanroom) and the game's own code.
+
+namespace math {
+struct Vector
+{
+    float x;
+    float y;
+    float z;
+    Vector& operator*=(float s)
+    {
+        x *= s;
+        y *= s;
+        z *= s;
+        return *this;
+    }
+};
+}
+
+// The engine's world-collision record.
+class Class_WorldCollision
+{
+public:
+    unsigned char sub_00426FE0();               // the surface index
+    const math::Vector& sub_00426DF0();         // the point
+    math::Vector sub_00426E50();                // the normal
+};
+
+// The engine's object-collision record.
+class Class_ObjectCollision
+{
+public:
+    const math::Vector& sub_00426BA0();         // the point
+    math::Vector sub_00426C40();                // the normal
+};
+
+// A surface type of the collision manager.
+struct Class_SurfaceType
+{
+    char m_Pad00[0x24];
+    const char* m_SoundMaterial;    // +0x24
+};
+
+extern "C" const Class_SurfaceType* __cdecl sub_00421DA0(int surface);     // surface type by index
+extern "C" void __cdecl sub_004A02F0(void* player, const char* material, const math::Vector& point,
+                                      const math::Vector& normal, const math::Vector& velocity, void* object);
+
+class ActiveVehicleObject
+{
+public:
+    virtual void vfunc_00();
+    virtual void vfunc_01();
+    virtual void vfunc_02();
+    virtual void vfunc_03();
+    virtual void vfunc_04();
+    virtual void vfunc_05();
+    virtual void vfunc_06();
+    virtual void vfunc_07();
+    virtual void vfunc_08();
+    virtual void vfunc_09();
+    virtual void vfunc_10();
+    virtual void vfunc_11(Class_WorldCollision& collision);
+    virtual void vfunc_12(Class_ObjectCollision& collision, void* object);
+    virtual void vfunc_13();
+    virtual void vfunc_14(Class_ObjectCollision& collision, const char* name);
+    const math::Vector& sub_00636EF0();          // the velocity
+    char m_Pad04[0x14];
+    void* m_SoundPlayer;        // +0x18
+};
+
+class ActiveWheeledVehicleObject : public ActiveVehicleObject
+{
+public:
+    void vfunc_11(Class_WorldCollision& collision);
+    void vfunc_12(Class_ObjectCollision& collision, void* object);
+    void vfunc_14(Class_ObjectCollision& collision, const char* name);
+};
+
+void ActiveWheeledVehicleObject::vfunc_11(Class_WorldCollision& collision)
+{
+    if (0 != m_SoundPlayer) {
+        int surface = collision.sub_00426FE0();
+        if (surface >= 0) {
+            const Class_SurfaceType* surfaceType = sub_00421DA0(surface);
+            if (0 != surfaceType) {
+                const math::Vector& velocity = sub_00636EF0();
+                sub_004A02F0(m_SoundPlayer, surfaceType->m_SoundMaterial, collision.sub_00426DF0(),
+                             collision.sub_00426E50(), velocity, 0);
+            }
+        }
+    }
+}
+
+// ============================================================================
+// [VERIFIED] ActiveWheeledVehicleObject::vfunc_12 (0x0063AA10, 117 B)
+// By: RRutherrfordd (Founder) | Flags: /O2 /Ot /Oy /G7 /Gd /GR /EHsc /Zp4
+// ============================================================================
+// bin: pc
+// va: 0x0063AA10
+// verify: --match 'vfunc_12@ActiveWheeledVehicleObject@'
+// what: Asks the car's sound player for an impact sound when it hits another object, by the default
+// what: surface's sound material, at the contact point and normal, with the car's velocity.
+// tool: Claude Opus 5.5
+// Written from SPEC-024 (docs/cleanroom) and the game's own code.
+
+namespace math {
+struct Vector
+{
+    float x;
+    float y;
+    float z;
+    Vector& operator*=(float s)
+    {
+        x *= s;
+        y *= s;
+        z *= s;
+        return *this;
+    }
+};
+}
+
+// The engine's world-collision record.
+class Class_WorldCollision
+{
+public:
+    unsigned char sub_00426FE0();               // the surface index
+    const math::Vector& sub_00426DF0();         // the point
+    math::Vector sub_00426E50();                // the normal
+};
+
+// The engine's object-collision record.
+class Class_ObjectCollision
+{
+public:
+    const math::Vector& sub_00426BA0();         // the point
+    math::Vector sub_00426C40();                // the normal
+};
+
+// A surface type of the collision manager.
+struct Class_SurfaceType
+{
+    char m_Pad00[0x24];
+    const char* m_SoundMaterial;    // +0x24
+};
+
+extern "C" const Class_SurfaceType* __cdecl sub_00421DA0(int surface);     // surface type by index
+extern "C" void __cdecl sub_004A02F0(void* player, const char* material, const math::Vector& point,
+                                      const math::Vector& normal, const math::Vector& velocity, void* object);
+
+class ActiveVehicleObject
+{
+public:
+    virtual void vfunc_00();
+    virtual void vfunc_01();
+    virtual void vfunc_02();
+    virtual void vfunc_03();
+    virtual void vfunc_04();
+    virtual void vfunc_05();
+    virtual void vfunc_06();
+    virtual void vfunc_07();
+    virtual void vfunc_08();
+    virtual void vfunc_09();
+    virtual void vfunc_10();
+    virtual void vfunc_11(Class_WorldCollision& collision);
+    virtual void vfunc_12(Class_ObjectCollision& collision, void* object);
+    virtual void vfunc_13();
+    virtual void vfunc_14(Class_ObjectCollision& collision, const char* name);
+    const math::Vector& sub_00636EF0();          // the velocity
+    char m_Pad04[0x14];
+    void* m_SoundPlayer;        // +0x18
+};
+
+class ActiveWheeledVehicleObject : public ActiveVehicleObject
+{
+public:
+    void vfunc_11(Class_WorldCollision& collision);
+    void vfunc_12(Class_ObjectCollision& collision, void* object);
+    void vfunc_14(Class_ObjectCollision& collision, const char* name);
+};
+
+void ActiveWheeledVehicleObject::vfunc_12(Class_ObjectCollision& collision, void* object)
+{
+    if (0 != m_SoundPlayer) {
+        const Class_SurfaceType* surfaceType = sub_00421DA0(0);
+        if (0 != surfaceType) {
+            math::Vector velocity = sub_00636EF0();
+            sub_004A02F0(m_SoundPlayer, surfaceType->m_SoundMaterial, collision.sub_00426BA0(),
+                         collision.sub_00426C40(), velocity, object);
+        }
+    }
+}
+
+// ============================================================================
 // [VERIFIED] ActiveWheeledVehicleObject::vfunc_13 (0x0063AA90, 81 B)
 // By: dnb4ever | Flags: /O2 /Ot /Oy /G7 /Gd /GR /EHsc /Zp4
 // What it does: Sends this object's position with the given arguments to its attached handle when one is set.
@@ -411,6 +612,102 @@ void Class_0063AA90::sub_0063AA90(int a1, int a2, int a3)
     {
         Vec3 v = *sub_00636EF0(this);
         sub_004A02F0(m_Field18, (int)DAT_007646B4, a1, a2, &v, a3);
+    }
+}
+
+// ============================================================================
+// [VERIFIED] ActiveWheeledVehicleObject::vfunc_14 (0x0063AAF0, 124 B)
+// By: RRutherrfordd (Founder) | Flags: /O2 /Ot /Oy /G7 /Gd /GR /EHsc /Zp4
+// ============================================================================
+// bin: pc
+// va: 0x0063AAF0
+// verify: --match 'vfunc_14@ActiveWheeledVehicleObject@'
+// what: Asks the car's sound player for a melee impact sound by name, at the contact point and normal,
+// what: with three times the normal as the velocity.
+// tool: Claude Opus 5.5
+// Written from SPEC-024 (docs/cleanroom) and the game's own code.
+
+namespace math {
+struct Vector
+{
+    float x;
+    float y;
+    float z;
+    Vector& operator*=(float s)
+    {
+        x *= s;
+        y *= s;
+        z *= s;
+        return *this;
+    }
+};
+}
+
+// The engine's world-collision record.
+class Class_WorldCollision
+{
+public:
+    unsigned char sub_00426FE0();               // the surface index
+    const math::Vector& sub_00426DF0();         // the point
+    math::Vector sub_00426E50();                // the normal
+};
+
+// The engine's object-collision record.
+class Class_ObjectCollision
+{
+public:
+    const math::Vector& sub_00426BA0();         // the point
+    math::Vector sub_00426C40();                // the normal
+};
+
+// A surface type of the collision manager.
+struct Class_SurfaceType
+{
+    char m_Pad00[0x24];
+    const char* m_SoundMaterial;    // +0x24
+};
+
+extern "C" const Class_SurfaceType* __cdecl sub_00421DA0(int surface);     // surface type by index
+extern "C" void __cdecl sub_004A02F0(void* player, const char* material, const math::Vector& point,
+                                      const math::Vector& normal, const math::Vector& velocity, void* object);
+
+class ActiveVehicleObject
+{
+public:
+    virtual void vfunc_00();
+    virtual void vfunc_01();
+    virtual void vfunc_02();
+    virtual void vfunc_03();
+    virtual void vfunc_04();
+    virtual void vfunc_05();
+    virtual void vfunc_06();
+    virtual void vfunc_07();
+    virtual void vfunc_08();
+    virtual void vfunc_09();
+    virtual void vfunc_10();
+    virtual void vfunc_11(Class_WorldCollision& collision);
+    virtual void vfunc_12(Class_ObjectCollision& collision, void* object);
+    virtual void vfunc_13();
+    virtual void vfunc_14(Class_ObjectCollision& collision, const char* name);
+    const math::Vector& sub_00636EF0();          // the velocity
+    char m_Pad04[0x14];
+    void* m_SoundPlayer;        // +0x18
+};
+
+class ActiveWheeledVehicleObject : public ActiveVehicleObject
+{
+public:
+    void vfunc_11(Class_WorldCollision& collision);
+    void vfunc_12(Class_ObjectCollision& collision, void* object);
+    void vfunc_14(Class_ObjectCollision& collision, const char* name);
+};
+
+void ActiveWheeledVehicleObject::vfunc_14(Class_ObjectCollision& collision, const char* name)
+{
+    if (0 != m_SoundPlayer) {
+        math::Vector velocity = collision.sub_00426C40();
+        velocity *= 3.0f;
+        sub_004A02F0(m_SoundPlayer, name, collision.sub_00426BA0(), collision.sub_00426C40(), velocity, 0);
     }
 }
 

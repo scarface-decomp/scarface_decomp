@@ -1,8 +1,8 @@
 // ============================================================================
-// SCARFACE: THE WORLD IS YOURS — Retail PC Scarface.exe v1.00.2, fe/RepGainHUD.cpp (7 verified)
+// SCARFACE: THE WORLD IS YOURS — Retail PC Scarface.exe v1.00.2, fe/RepGainHUD.cpp (8 verified)
 // GENERATED from reports/verified_registry.json by portal/tools/registry_outputs.py. Do not edit.
-// PROGRESS: 7 of 10 functions matched (70.00%). NOT COMPLETE YET.
-// The 3 still to do are listed in their place in Original_Binary_Order_PC_1002.cpp as "// [TODO] address name (size)"
+// PROGRESS: 8 of 10 functions matched (80.00%). NOT COMPLETE YET.
+// The 2 still to do are listed in their place in Original_Binary_Order_PC_1002.cpp as "// [TODO] address name (size)"
 // lines, so you can see what is missing and where; matched ones are the C++ itself.
 // Every [VERIFIED] block compiled byte-for-byte with Microsoft (R) 32-bit C/C++ Optimizing Compiler Version 13.10.3052 for 80x86.
 // Blocks marked 'excerpt' are cut from the named source file and are built from that file;
@@ -30,6 +30,98 @@ public:
 void* RepGainHUD::vfunc_00()
 {
     return DAT_008293FC;
+}
+
+// ============================================================================
+// [VERIFIED] RepGainHUD::vfunc_29 (0x005CAD10, 220 B)
+// By: RRutherrfordd (Founder) | Flags: /O2 /Ot /Oy /G7 /Gd /GR /EHsc /Zp4
+// ============================================================================
+// bin: pc
+// va: 0x005CAD10
+// verify: --match 'vfunc_29@RepGainHUD@'
+// what: Finds the reputation-gain screen's pieces by name again: its three layers, the extra and title
+// what: texts, three item icons and values, the eight letters and the meter top.
+// tool: Claude Opus 5.5
+// Written from SPEC-024 (docs/cleanroom) and the game's own code.
+
+class FEObject
+{
+public:
+    virtual void vfunc_00();
+};
+
+extern "C" FEObject* __cdecl FindObjectByName(const char* name);              // 0x00438F20
+extern "C" const char* __cdecl sub_004C0D70(const char* format, ...);       // format into a shared buffer
+
+class HUDElement2
+{
+public:
+    virtual void vfunc_00();
+    virtual void vfunc_01();
+    virtual void vfunc_02();
+    virtual void vfunc_03();
+    virtual void vfunc_04();
+    virtual void vfunc_05();
+    virtual void vfunc_06();
+    virtual void vfunc_07();
+    virtual void vfunc_08();
+    virtual void vfunc_09();
+    virtual void vfunc_10();
+    virtual void vfunc_11();
+    virtual void vfunc_12();
+    virtual void vfunc_13();
+    virtual void vfunc_14();
+    virtual void vfunc_15();
+    virtual void vfunc_16();
+    virtual void vfunc_17();
+    virtual void vfunc_18();
+    virtual void vfunc_19();
+    virtual void vfunc_20();
+    virtual void vfunc_21();
+    virtual void vfunc_22();
+    virtual void vfunc_23();
+    virtual void vfunc_24();
+    virtual void vfunc_25();
+    virtual void vfunc_26();
+    virtual void vfunc_27();
+    virtual void vfunc_28();
+    virtual void vfunc_29();
+    void sub_005A3870();
+};
+
+class RepGainHUD : public HUDElement2
+{
+public:
+    void vfunc_29();
+    char m_Pad04[0xA0];
+    FEObject* m_Letters[8];         // +0xA4
+    FEObject* m_MeterTop;           // +0xC4
+    FEObject* m_Layer;              // +0xC8
+    FEObject* m_BackLayer;          // +0xCC
+    FEObject* m_InfoLayer;          // +0xD0
+    FEObject* m_Extra;              // +0xD4
+    FEObject* m_Title;              // +0xD8
+    FEObject* m_ItemIcons[3];       // +0xDC
+    char m_PadE8[0x14];
+    FEObject* m_ItemValues[3];      // +0xFC
+};
+
+void RepGainHUD::vfunc_29()
+{
+    HUDElement2::sub_005A3870();
+    m_Layer = static_cast<FEObject*>(FindObjectByName("repGainLayer"));
+    m_BackLayer = static_cast<FEObject*>(FindObjectByName("repGainBackLayer"));
+    m_InfoLayer = static_cast<FEObject*>(FindObjectByName("repGainInfoLayer"));
+    m_Extra = static_cast<FEObject*>(FindObjectByName("REP_Extra"));
+    m_Title = static_cast<FEObject*>(FindObjectByName("REP_Title"));
+    for (int i = 0; i < 3; i++) {
+        m_ItemIcons[i] = static_cast<FEObject*>(FindObjectByName(sub_004C0D70("REP_ItemIcon%i", i)));
+        m_ItemValues[i] = static_cast<FEObject*>(FindObjectByName(sub_004C0D70("REP_ItemValue%i", i)));
+    }
+    for (int i = 0; i < 8; i++) {
+        m_Letters[i] = static_cast<FEObject*>(FindObjectByName(sub_004C0D70("rgRep%i", i + 1)));
+    }
+    m_MeterTop = static_cast<FEObject*>(FindObjectByName("rgMeterTop"));
 }
 
 // ============================================================================
