@@ -1,8 +1,8 @@
 // ============================================================================
-// SCARFACE: THE WORLD IS YOURS — Retail PC Scarface.exe v1.00.2, fe/HUDTapePlayer.cpp (9 verified)
+// SCARFACE: THE WORLD IS YOURS — Retail PC Scarface.exe v1.00.2, fe/HUDTapePlayer.cpp (13 verified)
 // GENERATED from reports/verified_registry.json by portal/tools/registry_outputs.py. Do not edit.
-// PROGRESS: 9 of 15 functions matched (60.00%). NOT COMPLETE YET.
-// The 6 still to do are listed in their place in Original_Binary_Order_PC_1002.cpp as "// [TODO] address name (size)"
+// PROGRESS: 13 of 15 functions matched (86.67%). NOT COMPLETE YET.
+// The 2 still to do are listed in their place in Original_Binary_Order_PC_1002.cpp as "// [TODO] address name (size)"
 // lines, so you can see what is missing and where; matched ones are the C++ itself.
 // Every [VERIFIED] block compiled byte-for-byte with Microsoft (R) 32-bit C/C++ Optimizing Compiler Version 13.10.3052 for 80x86.
 // Blocks marked 'excerpt' are cut from the named source file and are built from that file;
@@ -207,6 +207,278 @@ void Class_005CD760::sub_005CD760()
 }
 
 // ============================================================================
+// [VERIFIED] HUDTapePlayer::vfunc_54 (0x005CD7B0, 244 B)
+// By: RRutherrfordd (Founder) | Flags: /O2 /Ot /Oy /G7 /Gd /GR /EHsc /Zp4
+// ============================================================================
+// bin: pc
+// va: 0x005CD7B0
+// verify: --match '?sub_005A3990@HUDTapePlayer@@'
+// what: HUDTapePlayer's update: keeps the mix playing, steps the play state (started, playing with turning
+// what: sprockets, stopping into the next song), then updates the element, its menu clients and the scroller.
+// tool: Claude Opus 5.5
+// Written from SPEC-025 (docs/cleanroom) and the game's own code.
+
+#define _DLL
+#include <stdlib.h>
+
+const char* __cdecl sub_004922D0(const char* text, int a2 = 0, int a3 = 0, int a4 = 0, int a5 = -1);     // the console's evaluate
+
+class SoundManager
+{
+public:
+    static bool __cdecl sub_0049ACB0();     // is the tape player's song active
+};
+
+class DataBroker
+{
+public:
+    static DataBroker* __cdecl sub_00430570();          // the instance
+    int sub_00430580(int key, int a2 = 0);              // get as int
+};
+
+// The engine's frame-time record.
+struct Class_FrameTime
+{
+    unsigned int m_Microseconds;    // +0x00
+    unsigned int m_Milliseconds;    // +0x04
+};
+
+struct Class_PostData
+{
+    char m_Pad00[8];
+    int m_Value;        // +0x08
+};
+
+class Class_Sprite
+{
+public:
+    void sub_00438270(float degrees);       // rotate about the centre
+};
+
+class Class_MenuClient
+{
+public:
+    virtual ~Class_MenuClient();
+    virtual void vfunc_01(const Class_FrameTime& time);
+    virtual void vfunc_02();
+    virtual void vfunc_03();
+    virtual void vfunc_04();
+    virtual void vfunc_05();
+    virtual void vfunc_06();
+    virtual void vfunc_07();
+    virtual void* vfunc_08(int index);
+    int GetSelectedDataIndex() const { return m_Field28 + m_Field38; }
+    char m_Pad04[0x24];
+    int m_Field28;      // +0x28
+    char m_Pad2C[0xC];
+    int m_Field38;      // +0x38
+};
+
+class Class_Scroller
+{
+public:
+    virtual ~Class_Scroller();
+    virtual void vfunc_01(const Class_FrameTime& time, int a2 = 0);
+};
+
+// A scroll bar: its destructor is the shared empty function.
+class Class_005E1BB0
+{
+public:
+    ~Class_005E1BB0();
+    int m_Field00;
+};
+
+struct Class_TapeItem
+{
+    char m_Pad00[8];
+    int m_Mix;          // +0x08
+    int m_BibleSong;    // +0x0C
+    int m_Song;         // +0x10
+};
+
+// The save-game record that holds the mixes.
+class Class_MixRecord
+{
+public:
+    static Class_MixRecord* __cdecl sub_005CD6D0();     // the instance
+    char m_Pad00[0xC];
+    signed char m_Mixes[13][108];   // +0x0C
+};
+
+unsigned int __cdecl sub_00401330(unsigned int minimum, unsigned int maximum);     // a random unsigned in a range
+
+// HUDElement2, named for its constructor and destructor.
+class Class_005A37F0_and_005A4720
+{
+public:
+    Class_005A37F0_and_005A4720(const char* name, int allocator);
+    virtual ~Class_005A37F0_and_005A4720();
+    virtual void vfunc_01();
+    virtual void vfunc_02();
+    virtual void vfunc_03();
+    virtual void vfunc_04();
+    virtual void vfunc_05();
+    virtual void vfunc_06();
+    virtual void vfunc_07();
+    virtual void vfunc_08();
+    virtual void vfunc_09();
+    virtual void vfunc_10();
+    virtual void vfunc_11();
+    virtual void vfunc_12();
+    virtual void vfunc_13();
+    virtual void vfunc_14();
+    virtual void vfunc_15();
+    virtual void vfunc_16();
+    virtual void vfunc_17();
+    virtual void vfunc_18();
+    virtual void vfunc_19();
+    virtual void vfunc_20();
+    virtual void vfunc_21();
+    virtual void vfunc_22();
+    virtual void vfunc_23();
+    virtual void vfunc_24();
+    virtual void vfunc_25();
+    virtual void vfunc_26();
+    virtual void vfunc_27();
+    virtual void vfunc_28();
+    virtual void vfunc_29();
+    virtual void vfunc_30();
+    virtual void vfunc_31();
+    virtual void vfunc_32();
+    virtual void vfunc_33();
+    virtual void vfunc_34();
+    virtual void vfunc_35();
+    virtual void vfunc_36(bool activated, bool a2 = true);
+    virtual void vfunc_37();
+    virtual void vfunc_38();
+    virtual void vfunc_39();
+    virtual void vfunc_40();
+    virtual void vfunc_41();
+    virtual void vfunc_42();
+    virtual void vfunc_43();
+    virtual void vfunc_44();
+    virtual bool sub_005A44F0(bool autoVisible);
+    virtual void vfunc_46();
+    virtual void vfunc_47();
+    virtual void vfunc_48();
+    virtual void vfunc_49();
+    virtual void vfunc_50();
+    virtual void vfunc_51();
+    virtual void vfunc_52();
+    virtual void vfunc_53();
+    virtual void sub_005A3990(const Class_FrameTime& time);
+    char m_Pad04[0x5C];
+    unsigned char m_Update : 1;     // +0x60
+};
+
+class Class_DataBrokerSubscriber
+{
+public:
+    virtual void vfunc_00(int key, const Class_PostData* const data);
+};
+
+class Class_GenericScroller
+{
+public:
+    virtual void vfunc_00();
+};
+
+class HUDTapePlayer : public Class_005A37F0_and_005A4720, public Class_DataBrokerSubscriber, public Class_GenericScroller
+{
+public:
+    HUDTapePlayer(const char* name, int allocator = 0);
+    virtual ~HUDTapePlayer();
+    virtual bool sub_005A44F0(bool autoVisible);
+    virtual void sub_005A3990(const Class_FrameTime& time);
+    virtual void vfunc_00(int key, const Class_PostData* const data);
+    virtual void vfunc_55();
+    virtual void vfunc_56();
+    virtual void vfunc_57();
+    virtual void vfunc_58();
+    virtual void vfunc_59();
+    virtual void vfunc_60(int mix);
+    virtual void vfunc_61(unsigned int fade = 500, bool resetMix = false, bool playSound = true);
+    virtual bool vfunc_62() { return DAT_00828958 == 3; }
+    virtual int vfunc_63() { return DAT_007D5C94; }
+    virtual int vfunc_64() { return DAT_007D5C94; }
+    void sub_005CE3D0();                    // load the hard-coded mixes
+    void sub_005CE110(int mix, int song);   // play a song
+    void sub_005BA050(const Class_FrameTime& time);
+    void sub_005BA5E0();
+    void sub_005CD9F0(bool play);
+    static void SetShuffle(bool shuffle) { DAT_00828954 = shuffle; }
+    static bool DAT_00828954;               // shuffle
+    static bool DAT_00828955;               // playing in the car
+    static int DAT_00828958;                // play state
+    static bool DAT_0082895C;               // start a new song when done stopping
+    static Class_MenuClient* DAT_00828960;  // the current menu client
+    static float DAT_00828968;              // elapsed time
+    static int DAT_007D5C90;                // the current song in the mix
+    static int DAT_007D5C94;                // the current mix
+    static bool DAT_007D5C98;               // should play
+    void* m_Background;                     // +0x6C
+    void* m_LeftPane;                       // +0x70
+    void* m_RightPane;                      // +0x74
+    void* m_TapePane;                       // +0x78
+    void* m_Artist;                         // +0x7C
+    void* m_Track;                          // +0x80
+    void* m_Details;                        // +0x84
+    void* m_AddRemove;                      // +0x88
+    void* m_PlayStop;                       // +0x8C
+    void* m_Shuffle;                        // +0x90
+    void* m_MixBackground;                  // +0x94
+    void* m_LibraryBackground;              // +0x98
+    Class_Sprite* m_LeftSprocket;           // +0x9C
+    Class_Sprite* m_RightSprocket;          // +0xA0
+    Class_MenuClient* m_MixMenu;            // +0xA4
+    Class_MenuClient* m_LibraryMenu;        // +0xA8
+    Class_Scroller* m_Scroller;             // +0xAC
+    Class_005E1BB0* m_MixScrollBar;         // +0xB0
+    Class_005E1BB0* m_LibraryScrollBar;     // +0xB4
+};
+
+void HUDTapePlayer::sub_005A3990(const Class_FrameTime& time)
+{
+    if (!SoundManager::sub_0049ACB0() && DAT_00828958 == 3) {
+        vfunc_60(DAT_007D5C94);
+    }
+    switch (DAT_00828958) {
+    case 2:
+        if (SoundManager::sub_0049ACB0()) {
+            DAT_00828958 = 3;
+        }
+        break;
+    case 3:
+        if (0 != m_LeftSprocket && 0 != m_RightSprocket) {
+            sub_005BA050(time);
+        }
+        break;
+    case 1:
+        if (!SoundManager::sub_0049ACB0()) {
+            DAT_00828958 = 0;
+            if (DAT_0082895C) {
+                vfunc_60((int)vfunc_63());
+            }
+        }
+        break;
+    }
+    if (!m_Update) {
+        return;
+    }
+    Class_005A37F0_and_005A4720::sub_005A3990(time);
+    if (m_MixMenu) {
+        m_MixMenu->vfunc_01(time);
+    }
+    if (m_LibraryMenu) {
+        m_LibraryMenu->vfunc_01(time);
+    }
+    if (m_Scroller) {
+        m_Scroller->vfunc_01(time);
+    }
+}
+
+// ============================================================================
 // [VERIFIED] HUDTapePlayer::vfunc_35 (0x005CD8B0, 161 B)
 // By: RRutherrfordd (Founder) | Flags: /O2 /Ot /Oy /G6 /Gd /GR /EHsc /Zp4
 // ============================================================================
@@ -270,6 +542,271 @@ bool Class_005CD8B0::sub_005CD8B0(int a1, int a2, int a3)
         r_eax = 0;
     }
     ((Object*)sub_00430570())->sub_004309D0(119, r_eax);
+    return false;
+}
+
+// ============================================================================
+// [VERIFIED] HUDTapePlayer::vfunc_45 (0x005CE040, 206 B)
+// By: RRutherrfordd (Founder) | Flags: /O2 /Ot /Oy /G6 /Gd /GR /EHsc /Zp4
+// ============================================================================
+// bin: pc
+// va: 0x005CE040
+// verify: --match '?sub_005A44F0@HUDTapePlayer@@'
+// what: HUDTapePlayer's deactivate: resets the elapsed time, deletes its scroller, menu clients and scroll bars,
+// what: forgets the sprockets, turns the tape player's action map off, then the base deactivates.
+// tool: Claude Opus 5.5
+// Written from SPEC-025 (docs/cleanroom) and the game's own code.
+
+#define _DLL
+#include <stdlib.h>
+
+const char* __cdecl sub_004922D0(const char* text, int a2 = 0, int a3 = 0, int a4 = 0, int a5 = -1);     // the console's evaluate
+
+class SoundManager
+{
+public:
+    static bool __cdecl sub_0049ACB0();     // is the tape player's song active
+};
+
+class DataBroker
+{
+public:
+    static DataBroker* __cdecl sub_00430570();          // the instance
+    int sub_00430580(int key, int a2 = 0);              // get as int
+};
+
+// The engine's frame-time record.
+struct Class_FrameTime
+{
+    unsigned int m_Microseconds;    // +0x00
+    unsigned int m_Milliseconds;    // +0x04
+};
+
+struct Class_PostData
+{
+    char m_Pad00[8];
+    int m_Value;        // +0x08
+};
+
+class Class_Sprite
+{
+public:
+    void sub_00438270(float degrees);       // rotate about the centre
+};
+
+class Class_MenuClient
+{
+public:
+    virtual ~Class_MenuClient();
+    virtual void vfunc_01(const Class_FrameTime& time);
+    virtual void vfunc_02();
+    virtual void vfunc_03();
+    virtual void vfunc_04();
+    virtual void vfunc_05();
+    virtual void vfunc_06();
+    virtual void vfunc_07();
+    virtual void* vfunc_08(int index);
+    int GetSelectedDataIndex() const { return m_Field28 + m_Field38; }
+    char m_Pad04[0x24];
+    int m_Field28;      // +0x28
+    char m_Pad2C[0xC];
+    int m_Field38;      // +0x38
+};
+
+class Class_Scroller
+{
+public:
+    virtual ~Class_Scroller();
+    virtual void vfunc_01(const Class_FrameTime& time, int a2 = 0);
+};
+
+// A scroll bar: its destructor is the shared empty function.
+class Class_005E1BB0
+{
+public:
+    ~Class_005E1BB0();
+    int m_Field00;
+};
+
+struct Class_TapeItem
+{
+    char m_Pad00[8];
+    int m_Mix;          // +0x08
+    int m_BibleSong;    // +0x0C
+    int m_Song;         // +0x10
+};
+
+// The save-game record that holds the mixes.
+class Class_MixRecord
+{
+public:
+    static Class_MixRecord* __cdecl sub_005CD6D0();     // the instance
+    char m_Pad00[0xC];
+    signed char m_Mixes[13][108];   // +0x0C
+};
+
+unsigned int __cdecl sub_00401330(unsigned int minimum, unsigned int maximum);     // a random unsigned in a range
+
+// HUDElement2, named for its constructor and destructor.
+class Class_005A37F0_and_005A4720
+{
+public:
+    Class_005A37F0_and_005A4720(const char* name, int allocator);
+    virtual ~Class_005A37F0_and_005A4720();
+    virtual void vfunc_01();
+    virtual void vfunc_02();
+    virtual void vfunc_03();
+    virtual void vfunc_04();
+    virtual void vfunc_05();
+    virtual void vfunc_06();
+    virtual void vfunc_07();
+    virtual void vfunc_08();
+    virtual void vfunc_09();
+    virtual void vfunc_10();
+    virtual void vfunc_11();
+    virtual void vfunc_12();
+    virtual void vfunc_13();
+    virtual void vfunc_14();
+    virtual void vfunc_15();
+    virtual void vfunc_16();
+    virtual void vfunc_17();
+    virtual void vfunc_18();
+    virtual void vfunc_19();
+    virtual void vfunc_20();
+    virtual void vfunc_21();
+    virtual void vfunc_22();
+    virtual void vfunc_23();
+    virtual void vfunc_24();
+    virtual void vfunc_25();
+    virtual void vfunc_26();
+    virtual void vfunc_27();
+    virtual void vfunc_28();
+    virtual void vfunc_29();
+    virtual void vfunc_30();
+    virtual void vfunc_31();
+    virtual void vfunc_32();
+    virtual void vfunc_33();
+    virtual void vfunc_34();
+    virtual void vfunc_35();
+    virtual void vfunc_36(bool activated, bool a2 = true);
+    virtual void vfunc_37();
+    virtual void vfunc_38();
+    virtual void vfunc_39();
+    virtual void vfunc_40();
+    virtual void vfunc_41();
+    virtual void vfunc_42();
+    virtual void vfunc_43();
+    virtual void vfunc_44();
+    virtual bool sub_005A44F0(bool autoVisible);
+    virtual void vfunc_46();
+    virtual void vfunc_47();
+    virtual void vfunc_48();
+    virtual void vfunc_49();
+    virtual void vfunc_50();
+    virtual void vfunc_51();
+    virtual void vfunc_52();
+    virtual void vfunc_53();
+    virtual void sub_005A3990(const Class_FrameTime& time);
+    char m_Pad04[0x5C];
+    unsigned char m_Update : 1;     // +0x60
+};
+
+class Class_DataBrokerSubscriber
+{
+public:
+    virtual void vfunc_00(int key, const Class_PostData* const data);
+};
+
+class Class_GenericScroller
+{
+public:
+    virtual void vfunc_00();
+};
+
+class HUDTapePlayer : public Class_005A37F0_and_005A4720, public Class_DataBrokerSubscriber, public Class_GenericScroller
+{
+public:
+    HUDTapePlayer(const char* name, int allocator = 0);
+    virtual ~HUDTapePlayer();
+    virtual bool sub_005A44F0(bool autoVisible);
+    virtual void sub_005A3990(const Class_FrameTime& time);
+    virtual void vfunc_00(int key, const Class_PostData* const data);
+    virtual void vfunc_55();
+    virtual void vfunc_56();
+    virtual void vfunc_57();
+    virtual void vfunc_58();
+    virtual void vfunc_59();
+    virtual void vfunc_60(int mix);
+    virtual void vfunc_61(unsigned int fade = 500, bool resetMix = false, bool playSound = true);
+    virtual bool vfunc_62() { return DAT_00828958 == 3; }
+    virtual int vfunc_63() { return DAT_007D5C94; }
+    virtual int vfunc_64() { return DAT_007D5C94; }
+    void sub_005CE3D0();                    // load the hard-coded mixes
+    void sub_005CE110(int mix, int song);   // play a song
+    void sub_005BA050(const Class_FrameTime& time);
+    void sub_005BA5E0();
+    void sub_005CD9F0(bool play);
+    static void SetShuffle(bool shuffle) { DAT_00828954 = shuffle; }
+    static bool DAT_00828954;               // shuffle
+    static bool DAT_00828955;               // playing in the car
+    static int DAT_00828958;                // play state
+    static bool DAT_0082895C;               // start a new song when done stopping
+    static Class_MenuClient* DAT_00828960;  // the current menu client
+    static float DAT_00828968;              // elapsed time
+    static int DAT_007D5C90;                // the current song in the mix
+    static int DAT_007D5C94;                // the current mix
+    static bool DAT_007D5C98;               // should play
+    void* m_Background;                     // +0x6C
+    void* m_LeftPane;                       // +0x70
+    void* m_RightPane;                      // +0x74
+    void* m_TapePane;                       // +0x78
+    void* m_Artist;                         // +0x7C
+    void* m_Track;                          // +0x80
+    void* m_Details;                        // +0x84
+    void* m_AddRemove;                      // +0x88
+    void* m_PlayStop;                       // +0x8C
+    void* m_Shuffle;                        // +0x90
+    void* m_MixBackground;                  // +0x94
+    void* m_LibraryBackground;              // +0x98
+    Class_Sprite* m_LeftSprocket;           // +0x9C
+    Class_Sprite* m_RightSprocket;          // +0xA0
+    Class_MenuClient* m_MixMenu;            // +0xA4
+    Class_MenuClient* m_LibraryMenu;        // +0xA8
+    Class_Scroller* m_Scroller;             // +0xAC
+    Class_005E1BB0* m_MixScrollBar;         // +0xB0
+    Class_005E1BB0* m_LibraryScrollBar;     // +0xB4
+};
+
+bool HUDTapePlayer::sub_005A44F0(bool autoVisible)
+{
+    DAT_00828968 = 0.0f;
+    if (m_Scroller) {
+        delete m_Scroller;
+        m_Scroller = 0;
+    }
+    if (m_MixMenu) {
+        delete m_MixMenu;
+        m_MixMenu = 0;
+    }
+    if (m_MixScrollBar) {
+        delete m_MixScrollBar;
+        m_MixScrollBar = 0;
+    }
+    if (m_LibraryMenu) {
+        delete m_LibraryMenu;
+        m_LibraryMenu = 0;
+    }
+    if (m_LibraryScrollBar) {
+        delete m_LibraryScrollBar;
+        m_LibraryScrollBar = 0;
+    }
+    DAT_00828960 = 0;
+    m_LeftSprocket = 0;
+    m_RightSprocket = 0;
+    sub_004922D0("TP_SetActionMap( false );");
+    if (Class_005A37F0_and_005A4720::sub_005A44F0(autoVisible)) {
+        return true;
+    }
     return false;
 }
 
@@ -524,6 +1061,516 @@ public:
 int HUDTapePlayer::vfunc_63()
 {
     return DAT_007D5C94;
+}
+
+// ============================================================================
+// [VERIFIED] HUDTapePlayer::vfunc_00 (0x005CE8B0, 68 B)
+// By: RRutherrfordd (Founder) | Flags: /O2 /Ot /Oy /G7 /Gd /GR /EHsc /Zp4
+// ============================================================================
+// bin: pc
+// va: 0x005CE8B0
+// verify: --match '?vfunc_00@HUDTapePlayer@@UAEXHQBUClass_PostData@@@Z'
+// what: HUDTapePlayer's data-broker notification: activates or deactivates on its key, and follows the player
+// what: getting into or out of a vehicle.
+// tool: Claude Opus 5.5
+// Written from SPEC-025 (docs/cleanroom) and the game's own code.
+
+#define _DLL
+#include <stdlib.h>
+
+const char* __cdecl sub_004922D0(const char* text, int a2 = 0, int a3 = 0, int a4 = 0, int a5 = -1);     // the console's evaluate
+
+class SoundManager
+{
+public:
+    static bool __cdecl sub_0049ACB0();     // is the tape player's song active
+};
+
+class DataBroker
+{
+public:
+    static DataBroker* __cdecl sub_00430570();          // the instance
+    int sub_00430580(int key, int a2 = 0);              // get as int
+};
+
+// The engine's frame-time record.
+struct Class_FrameTime
+{
+    unsigned int m_Microseconds;    // +0x00
+    unsigned int m_Milliseconds;    // +0x04
+};
+
+struct Class_PostData
+{
+    char m_Pad00[8];
+    int m_Value;        // +0x08
+};
+
+class Class_Sprite
+{
+public:
+    void sub_00438270(float degrees);       // rotate about the centre
+};
+
+class Class_MenuClient
+{
+public:
+    virtual ~Class_MenuClient();
+    virtual void vfunc_01(const Class_FrameTime& time);
+    virtual void vfunc_02();
+    virtual void vfunc_03();
+    virtual void vfunc_04();
+    virtual void vfunc_05();
+    virtual void vfunc_06();
+    virtual void vfunc_07();
+    virtual void* vfunc_08(int index);
+    int GetSelectedDataIndex() const { return m_Field28 + m_Field38; }
+    char m_Pad04[0x24];
+    int m_Field28;      // +0x28
+    char m_Pad2C[0xC];
+    int m_Field38;      // +0x38
+};
+
+class Class_Scroller
+{
+public:
+    virtual ~Class_Scroller();
+    virtual void vfunc_01(const Class_FrameTime& time, int a2 = 0);
+};
+
+// A scroll bar: its destructor is the shared empty function.
+class Class_005E1BB0
+{
+public:
+    ~Class_005E1BB0();
+    int m_Field00;
+};
+
+struct Class_TapeItem
+{
+    char m_Pad00[8];
+    int m_Mix;          // +0x08
+    int m_BibleSong;    // +0x0C
+    int m_Song;         // +0x10
+};
+
+// The save-game record that holds the mixes.
+class Class_MixRecord
+{
+public:
+    static Class_MixRecord* __cdecl sub_005CD6D0();     // the instance
+    char m_Pad00[0xC];
+    signed char m_Mixes[13][108];   // +0x0C
+};
+
+unsigned int __cdecl sub_00401330(unsigned int minimum, unsigned int maximum);     // a random unsigned in a range
+
+// HUDElement2, named for its constructor and destructor.
+class Class_005A37F0_and_005A4720
+{
+public:
+    Class_005A37F0_and_005A4720(const char* name, int allocator);
+    virtual ~Class_005A37F0_and_005A4720();
+    virtual void vfunc_01();
+    virtual void vfunc_02();
+    virtual void vfunc_03();
+    virtual void vfunc_04();
+    virtual void vfunc_05();
+    virtual void vfunc_06();
+    virtual void vfunc_07();
+    virtual void vfunc_08();
+    virtual void vfunc_09();
+    virtual void vfunc_10();
+    virtual void vfunc_11();
+    virtual void vfunc_12();
+    virtual void vfunc_13();
+    virtual void vfunc_14();
+    virtual void vfunc_15();
+    virtual void vfunc_16();
+    virtual void vfunc_17();
+    virtual void vfunc_18();
+    virtual void vfunc_19();
+    virtual void vfunc_20();
+    virtual void vfunc_21();
+    virtual void vfunc_22();
+    virtual void vfunc_23();
+    virtual void vfunc_24();
+    virtual void vfunc_25();
+    virtual void vfunc_26();
+    virtual void vfunc_27();
+    virtual void vfunc_28();
+    virtual void vfunc_29();
+    virtual void vfunc_30();
+    virtual void vfunc_31();
+    virtual void vfunc_32();
+    virtual void vfunc_33();
+    virtual void vfunc_34();
+    virtual void vfunc_35();
+    virtual void vfunc_36(bool activated, bool a2 = true);
+    virtual void vfunc_37();
+    virtual void vfunc_38();
+    virtual void vfunc_39();
+    virtual void vfunc_40();
+    virtual void vfunc_41();
+    virtual void vfunc_42();
+    virtual void vfunc_43();
+    virtual void vfunc_44();
+    virtual bool sub_005A44F0(bool autoVisible);
+    virtual void vfunc_46();
+    virtual void vfunc_47();
+    virtual void vfunc_48();
+    virtual void vfunc_49();
+    virtual void vfunc_50();
+    virtual void vfunc_51();
+    virtual void vfunc_52();
+    virtual void vfunc_53();
+    virtual void sub_005A3990(const Class_FrameTime& time);
+    char m_Pad04[0x5C];
+    unsigned char m_Update : 1;     // +0x60
+};
+
+class Class_DataBrokerSubscriber
+{
+public:
+    virtual void vfunc_00(int key, const Class_PostData* const data);
+};
+
+class Class_GenericScroller
+{
+public:
+    virtual void vfunc_00();
+};
+
+class HUDTapePlayer : public Class_005A37F0_and_005A4720, public Class_DataBrokerSubscriber, public Class_GenericScroller
+{
+public:
+    HUDTapePlayer(const char* name, int allocator = 0);
+    virtual ~HUDTapePlayer();
+    virtual bool sub_005A44F0(bool autoVisible);
+    virtual void sub_005A3990(const Class_FrameTime& time);
+    virtual void vfunc_00(int key, const Class_PostData* const data);
+    virtual void vfunc_55();
+    virtual void vfunc_56();
+    virtual void vfunc_57();
+    virtual void vfunc_58();
+    virtual void vfunc_59();
+    virtual void vfunc_60(int mix);
+    virtual void vfunc_61(unsigned int fade = 500, bool resetMix = false, bool playSound = true);
+    virtual bool vfunc_62() { return DAT_00828958 == 3; }
+    virtual int vfunc_63() { return DAT_007D5C94; }
+    virtual int vfunc_64() { return DAT_007D5C94; }
+    void sub_005CE3D0();                    // load the hard-coded mixes
+    void sub_005CE110(int mix, int song);   // play a song
+    void sub_005BA050(const Class_FrameTime& time);
+    void sub_005BA5E0();
+    void sub_005CD9F0(bool play);
+    static void SetShuffle(bool shuffle) { DAT_00828954 = shuffle; }
+    static bool DAT_00828954;               // shuffle
+    static bool DAT_00828955;               // playing in the car
+    static int DAT_00828958;                // play state
+    static bool DAT_0082895C;               // start a new song when done stopping
+    static Class_MenuClient* DAT_00828960;  // the current menu client
+    static float DAT_00828968;              // elapsed time
+    static int DAT_007D5C90;                // the current song in the mix
+    static int DAT_007D5C94;                // the current mix
+    static bool DAT_007D5C98;               // should play
+    void* m_Background;                     // +0x6C
+    void* m_LeftPane;                       // +0x70
+    void* m_RightPane;                      // +0x74
+    void* m_TapePane;                       // +0x78
+    void* m_Artist;                         // +0x7C
+    void* m_Track;                          // +0x80
+    void* m_Details;                        // +0x84
+    void* m_AddRemove;                      // +0x88
+    void* m_PlayStop;                       // +0x8C
+    void* m_Shuffle;                        // +0x90
+    void* m_MixBackground;                  // +0x94
+    void* m_LibraryBackground;              // +0x98
+    Class_Sprite* m_LeftSprocket;           // +0x9C
+    Class_Sprite* m_RightSprocket;          // +0xA0
+    Class_MenuClient* m_MixMenu;            // +0xA4
+    Class_MenuClient* m_LibraryMenu;        // +0xA8
+    Class_Scroller* m_Scroller;             // +0xAC
+    Class_005E1BB0* m_MixScrollBar;         // +0xB0
+    Class_005E1BB0* m_LibraryScrollBar;     // +0xB4
+};
+
+void HUDTapePlayer::vfunc_00(int key, const Class_PostData* const data)
+{
+    if (key == 0xD5) {
+        vfunc_36(data->m_Value > 0);
+    } else if (key == 0x77) {
+        bool play = (data->m_Value == 0 ? false : true);
+        sub_005CD9F0(play);
+    }
+}
+
+// ============================================================================
+// [VERIFIED] HUDTapePlayer::vfunc_60 (0x005CE900, 202 B)
+// By: RRutherrfordd (Founder) | Flags: /O2 /Ot /Oy /G7 /Gd /GR /EHsc /Zp4
+// ============================================================================
+// bin: pc
+// va: 0x005CE900
+// verify: --match 'vfunc_60@HUDTapePlayer@'
+// what: HUDTapePlayer plays a mix: a random song of it when shuffling, otherwise the next one (wrapping at the
+// what: end of the mix), through play a song; the library stands in for no mix.
+// tool: Claude Opus 5.5
+// Written from SPEC-025 (docs/cleanroom) and the game's own code.
+
+#define _DLL
+#include <stdlib.h>
+
+const char* __cdecl sub_004922D0(const char* text, int a2 = 0, int a3 = 0, int a4 = 0, int a5 = -1);     // the console's evaluate
+
+class SoundManager
+{
+public:
+    static bool __cdecl sub_0049ACB0();     // is the tape player's song active
+};
+
+class DataBroker
+{
+public:
+    static DataBroker* __cdecl sub_00430570();          // the instance
+    int sub_00430580(int key, int a2 = 0);              // get as int
+};
+
+// The engine's frame-time record.
+struct Class_FrameTime
+{
+    unsigned int m_Microseconds;    // +0x00
+    unsigned int m_Milliseconds;    // +0x04
+};
+
+struct Class_PostData
+{
+    char m_Pad00[8];
+    int m_Value;        // +0x08
+};
+
+class Class_Sprite
+{
+public:
+    void sub_00438270(float degrees);       // rotate about the centre
+};
+
+class Class_MenuClient
+{
+public:
+    virtual ~Class_MenuClient();
+    virtual void vfunc_01(const Class_FrameTime& time);
+    virtual void vfunc_02();
+    virtual void vfunc_03();
+    virtual void vfunc_04();
+    virtual void vfunc_05();
+    virtual void vfunc_06();
+    virtual void vfunc_07();
+    virtual void* vfunc_08(int index);
+    int GetSelectedDataIndex() const { return m_Field28 + m_Field38; }
+    char m_Pad04[0x24];
+    int m_Field28;      // +0x28
+    char m_Pad2C[0xC];
+    int m_Field38;      // +0x38
+};
+
+class Class_Scroller
+{
+public:
+    virtual ~Class_Scroller();
+    virtual void vfunc_01(const Class_FrameTime& time, int a2 = 0);
+};
+
+// A scroll bar: its destructor is the shared empty function.
+class Class_005E1BB0
+{
+public:
+    ~Class_005E1BB0();
+    int m_Field00;
+};
+
+struct Class_TapeItem
+{
+    char m_Pad00[8];
+    int m_Mix;          // +0x08
+    int m_BibleSong;    // +0x0C
+    int m_Song;         // +0x10
+};
+
+// The save-game record that holds the mixes.
+class Class_MixRecord
+{
+public:
+    static Class_MixRecord* __cdecl sub_005CD6D0();     // the instance
+    char m_Pad00[0xC];
+    signed char m_Mixes[13][108];   // +0x0C
+};
+
+unsigned int __cdecl sub_00401330(unsigned int minimum, unsigned int maximum);     // a random unsigned in a range
+
+// HUDElement2, named for its constructor and destructor.
+class Class_005A37F0_and_005A4720
+{
+public:
+    Class_005A37F0_and_005A4720(const char* name, int allocator);
+    virtual ~Class_005A37F0_and_005A4720();
+    virtual void vfunc_01();
+    virtual void vfunc_02();
+    virtual void vfunc_03();
+    virtual void vfunc_04();
+    virtual void vfunc_05();
+    virtual void vfunc_06();
+    virtual void vfunc_07();
+    virtual void vfunc_08();
+    virtual void vfunc_09();
+    virtual void vfunc_10();
+    virtual void vfunc_11();
+    virtual void vfunc_12();
+    virtual void vfunc_13();
+    virtual void vfunc_14();
+    virtual void vfunc_15();
+    virtual void vfunc_16();
+    virtual void vfunc_17();
+    virtual void vfunc_18();
+    virtual void vfunc_19();
+    virtual void vfunc_20();
+    virtual void vfunc_21();
+    virtual void vfunc_22();
+    virtual void vfunc_23();
+    virtual void vfunc_24();
+    virtual void vfunc_25();
+    virtual void vfunc_26();
+    virtual void vfunc_27();
+    virtual void vfunc_28();
+    virtual void vfunc_29();
+    virtual void vfunc_30();
+    virtual void vfunc_31();
+    virtual void vfunc_32();
+    virtual void vfunc_33();
+    virtual void vfunc_34();
+    virtual void vfunc_35();
+    virtual void vfunc_36(bool activated, bool a2 = true);
+    virtual void vfunc_37();
+    virtual void vfunc_38();
+    virtual void vfunc_39();
+    virtual void vfunc_40();
+    virtual void vfunc_41();
+    virtual void vfunc_42();
+    virtual void vfunc_43();
+    virtual void vfunc_44();
+    virtual bool sub_005A44F0(bool autoVisible);
+    virtual void vfunc_46();
+    virtual void vfunc_47();
+    virtual void vfunc_48();
+    virtual void vfunc_49();
+    virtual void vfunc_50();
+    virtual void vfunc_51();
+    virtual void vfunc_52();
+    virtual void vfunc_53();
+    virtual void sub_005A3990(const Class_FrameTime& time);
+    char m_Pad04[0x5C];
+    unsigned char m_Update : 1;     // +0x60
+};
+
+class Class_DataBrokerSubscriber
+{
+public:
+    virtual void vfunc_00(int key, const Class_PostData* const data);
+};
+
+class Class_GenericScroller
+{
+public:
+    virtual void vfunc_00();
+};
+
+class HUDTapePlayer : public Class_005A37F0_and_005A4720, public Class_DataBrokerSubscriber, public Class_GenericScroller
+{
+public:
+    HUDTapePlayer(const char* name, int allocator = 0);
+    virtual ~HUDTapePlayer();
+    virtual bool sub_005A44F0(bool autoVisible);
+    virtual void sub_005A3990(const Class_FrameTime& time);
+    virtual void vfunc_00(int key, const Class_PostData* const data);
+    virtual void vfunc_55();
+    virtual void vfunc_56();
+    virtual void vfunc_57();
+    virtual void vfunc_58();
+    virtual void vfunc_59();
+    virtual void vfunc_60(int mix);
+    virtual void vfunc_61(unsigned int fade = 500, bool resetMix = false, bool playSound = true);
+    virtual bool vfunc_62() { return DAT_00828958 == 3; }
+    virtual int vfunc_63() { return DAT_007D5C94; }
+    virtual int vfunc_64() { return DAT_007D5C94; }
+    void sub_005CE3D0();                    // load the hard-coded mixes
+    void sub_005CE110(int mix, int song);   // play a song
+    void sub_005BA050(const Class_FrameTime& time);
+    void sub_005BA5E0();
+    void sub_005CD9F0(bool play);
+    static void SetShuffle(bool shuffle) { DAT_00828954 = shuffle; }
+    static bool DAT_00828954;               // shuffle
+    static bool DAT_00828955;               // playing in the car
+    static int DAT_00828958;                // play state
+    static bool DAT_0082895C;               // start a new song when done stopping
+    static Class_MenuClient* DAT_00828960;  // the current menu client
+    static float DAT_00828968;              // elapsed time
+    static int DAT_007D5C90;                // the current song in the mix
+    static int DAT_007D5C94;                // the current mix
+    static bool DAT_007D5C98;               // should play
+    void* m_Background;                     // +0x6C
+    void* m_LeftPane;                       // +0x70
+    void* m_RightPane;                      // +0x74
+    void* m_TapePane;                       // +0x78
+    void* m_Artist;                         // +0x7C
+    void* m_Track;                          // +0x80
+    void* m_Details;                        // +0x84
+    void* m_AddRemove;                      // +0x88
+    void* m_PlayStop;                       // +0x8C
+    void* m_Shuffle;                        // +0x90
+    void* m_MixBackground;                  // +0x94
+    void* m_LibraryBackground;              // +0x98
+    Class_Sprite* m_LeftSprocket;           // +0x9C
+    Class_Sprite* m_RightSprocket;          // +0xA0
+    Class_MenuClient* m_MixMenu;            // +0xA4
+    Class_MenuClient* m_LibraryMenu;        // +0xA8
+    Class_Scroller* m_Scroller;             // +0xAC
+    Class_005E1BB0* m_MixScrollBar;         // +0xB0
+    Class_005E1BB0* m_LibraryScrollBar;     // +0xB4
+};
+
+void HUDTapePlayer::vfunc_60(int mix)
+{
+    int song;
+    if (14 == mix) {
+        mix = 13;
+    }
+    if (DAT_00828954) {
+        song = -1;
+        int row;
+        if (mix == 13) {
+            row = 0;
+        } else {
+            row = mix;
+        }
+        while (-1 != Class_MixRecord::sub_005CD6D0()->m_Mixes[row][song + 1] && song < 107) {
+            song++;
+        }
+        if (song > -1) {
+            song = sub_00401330(0, song);
+        }
+    } else {
+        song = DAT_007D5C90 + 1;
+        int row;
+        if (mix == 13) {
+            row = 0;
+        } else {
+            row = mix;
+        }
+        if (song >= 108 || -1 == Class_MixRecord::sub_005CD6D0()->m_Mixes[row][song]) {
+            song = 0;
+        }
+    }
+    sub_005CE110(mix, song);
+    DAT_007D5C90 = song;
 }
 
 // ============================================================================

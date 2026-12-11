@@ -1,5 +1,13 @@
 [
   {
+    "time": "2026-12-10 22:40:58",
+    "user": "RRutherrfordd (Founder)",
+    "action": "VERIFIED",
+    "symbol": "43 function(s) submitted by RRutherrfordd (Founder)",
+    "va": "",
+    "bytes": "checked again on import"
+  },
+  {
     "time": "2026-12-10 22:18:19",
     "user": "RRutherrfordd (Founder)",
     "action": "VERIFIED",
@@ -1988,12 +1996,5 @@
     "symbol": "WheeledLocomotion::vfunc_06",
     "va": "PC 0x004C3730",
     "bytes": "51/51 B"
-  },
-  {
-    "time": "2026-12-07 01:48:45",
-    "user": "RRutherrfordd (Founder)",
-    "action": "REVISED",
-    "symbol": "om::MetaAttribScalar<float>::vfunc_00",
-    "va": "PC 0x004A7F70"
   }
 ]
