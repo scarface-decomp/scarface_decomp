@@ -176,3 +176,32 @@ def test_anything_else_with_asm_is_still_rejected():
     assert "token:_emit" in rules("void f() { __asm { int 3 } __asm _emit 0xCC }")
     assert "token:_asm" in rules("void f() { _asm int 3 }")
     assert "token:asm" in rules("void f() { asm int 3 }")
+
+
+# ---------------- 2026-12-10: a short x87 block around an instruction the compiler cannot emit ----------------
+
+SINCOS = ("inline void SinCos(float a, float* s, float* c)\n{\n    __asm {\n        fld a\n        fsincos\n"
+          "        mov edx, c\n        fstp dword ptr [edx]\n        mov edx, s\n        fstp dword ptr [edx]\n    }\n}\n")
+
+
+def test_x87_sincos_block_is_allowed_raw_and_preprocessed():
+    assert rules(SINCOS) == []
+    pp = '#line 1 "c:\\\\work\\\\sub\\\\s.cpp"\n' + SINCOS
+    assert check_preprocessed(pp, user_paths=["c:/work/sub"]) == []
+
+
+def test_x87_block_needs_the_uncompilable_instruction_and_nothing_else():
+    assert "token:__asm" in rules("void f(float a) { __asm {\n fld a\n fstp a\n } }")          # no fsincos
+    assert "token:__asm" in rules(SINCOS.replace("fsincos", "fsincos\n        nop"))
+    assert "token:__asm" in rules(SINCOS.replace("fsincos", "fsincos\n        call g"))
+    assert "token:__asm" in rules(SINCOS.replace("fsincos", "fsincos\n        jmp L"))
+    assert "token:__asm" in rules(SINCOS.replace("fsincos", "fsincos\n        _emit 0x90"))
+    assert "token:__asm" in rules(SINCOS.replace("fsincos", "fsincos ; note"))
+    assert "token:__asm" in rules(SINCOS.replace("mov edx, c", "mov edx, [esp+4]"))
+    assert "token:__asm" in rules(SINCOS.replace("fsincos", "fsincos\n" + "        fxch\n" * 12))
+    assert "token:__asm" in rules("void f(float a) { __asm fsincos }")                        # one-line form
+
+
+def test_x87_instructions_the_compiler_can_emit_stay_rejected():
+    for op in ("fptan", "fpatan", "f2xm1", "fyl2x", "fscale", "fsin", "fcos"):
+        assert "token:__asm" in rules(SINCOS.replace("fsincos", op)), op

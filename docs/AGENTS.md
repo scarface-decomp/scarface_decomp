@@ -30,7 +30,7 @@ rules but records nothing.
 
 * Only the compiler's verdict counts. Never report a function as matched unless `verified` is `true`.
 * Claim before you work on a function, and cancel when you stop, so nobody duplicates the effort.
-* Plain C++ only: no inline assembly, `_emit`, `naked` functions, section pragmas or byte arrays. One exception: a debug breakpoint written exactly `__asm { int 3 }` (or `__asm int 3` at the end of a line), as in the game's report macro.
+* Plain C++ only: no inline assembly, `_emit`, `naked` functions, section pragmas or byte arrays. One exception: a debug breakpoint written exactly `__asm { int 3 }` (or `__asm int 3` at the end of a line), as in the game's report macro. A second: a short x87 block around `fsincos`, which the compiler never emits from C++, inside a small inline helper (see rule 3 of the top-level AGENTS.md).
 * No 2006 addresses as numbers: use address-named externs such as `extern "C" char DAT_00439DA4;`.
 * Don't edit `reports/verified_registry.json` or the generated files (`Original_Binary_Order_*.cpp`,
   `reconstructed_src/pc/`, `reconstructed_src/xbox/`) by hand.

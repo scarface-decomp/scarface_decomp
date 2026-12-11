@@ -72,6 +72,53 @@ _ALLOWED_BREAKPOINT_RE = re.compile(
     r"(?<![A-Za-z0-9_$])__asm\s*(?:\{\s*int\s+3\s*\}|int\s+3(?=\s*(?:\}|$)))"
 )
 
+# The second allowed piece of inline assembly (founder ruling, 2026-12-10): a short block around one
+# x87 instruction that MSVC 7.1 never emits from C++ (fsincos), as the game's own math
+# helpers had. The block may hold only that instruction, x87 loads/stores/exchanges of named operands or
+# of `dword ptr [reg]`, and `mov reg, name` to fetch a pointer. No jumps, calls, labels, byte emission,
+# other instructions or `;` comments; at most 12 instructions. Anything else in __asm is still rejected.
+# Only fsincos: the compiler emits fptan, fpatan, f2xm1/fscale and fyl2x itself through the tan, atan2, exp
+# and log intrinsics (and fsin/fcos separately), so those stay plain C++.
+X87_ONLY_INSTRUCTIONS = ("fsincos",)
+_REG32 = r"(?:eax|ebx|ecx|edx|esi|edi)"
+_NAME = r"[A-Za-z_]\w*"
+_MEM = r"(?:(?:dword|qword)\s+ptr\s+)?\[\s*" + _REG32 + r"\s*\]"
+_X87_LINE_RES = [
+    re.compile(r"^(?:" + "|".join(X87_ONLY_INSTRUCTIONS) + r")$", re.I),
+    re.compile(r"^(?:fld|fst|fstp)\s+(?:" + _NAME + "|" + _MEM + r")$", re.I),
+    re.compile(r"^fxch(?:\s+st\s*\(\s*[1-7]\s*\))?$", re.I),
+    re.compile(r"^mov\s+" + _REG32 + r"\s*,\s*" + _NAME + r"$", re.I),
+]
+_X87_BLOCK_RE = re.compile(r"(?<![A-Za-z0-9_$])__asm\s*\{([^{}]*)\}")
+
+
+def _x87_block_ok(body: str) -> bool:
+    if ";" in body:
+        return False
+    lines = [ln.strip() for ln in body.split("\n") if ln.strip()]
+    if not lines or len(lines) > 12:
+        return False
+    if not any(ln.lower() in X87_ONLY_INSTRUCTIONS for ln in lines):
+        return False
+    for ln in lines:
+        if any(w.lower() in ("__asm", "_asm", "asm", "_emit", "__emit") for w in re.findall(_NAME, ln)):
+            return False
+        if not any(r.match(ln) for r in _X87_LINE_RES):
+            return False
+    return True
+
+
+def _blank_allowed_x87(scan_lines: List[str]) -> List[str]:
+    """Blank out allowed x87 blocks in the scan text (keeping line breaks), so the token check skips them."""
+    text = "\n".join(scan_lines)
+
+    def repl(m: "re.Match[str]") -> str:
+        if not _x87_block_ok(m.group(1)):
+            return m.group(0)
+        return re.sub(r"[^\n]", " ", m.group(0))
+    return _X87_BLOCK_RE.sub(repl, text).split("\n")
+
+
 FORBIDDEN_DECLSPEC_WORDS = {
     "naked": "__declspec(naked) functions",
     "allocate": "__declspec(allocate) section placement",
@@ -273,7 +320,7 @@ def _check_lines(code_lines: Sequence[str], scan_lines: Sequence[str], line_numb
 def check_genuine_cpp(src: str) -> List[Violation]:
     """Check raw submitted source. Returns a list of violations (empty = OK)."""
     code_lines, scan_lines, starts = _prepare(src)
-    return _check_lines(code_lines, scan_lines, starts)
+    return _check_lines(code_lines, _blank_allowed_x87(scan_lines), starts)
 
 
 def _norm_path(p: str) -> str:
@@ -302,7 +349,7 @@ def check_preprocessed(pp_text: str, user_paths: Optional[Iterable[str]] = None)
             continue
         active.append(current_ok)
     # Includes are already resolved in preprocessed output.
-    return _check_lines(code_lines, scan_lines, starts, active=active, check_includes=False)
+    return _check_lines(code_lines, _blank_allowed_x87(scan_lines), starts, active=active, check_includes=False)
 
 
 def format_violations(violations: Sequence[Violation], limit: int = 20) -> str:
@@ -311,7 +358,8 @@ def format_violations(violations: Sequence[Violation], limit: int = 20) -> str:
         return ""
     head = ("Genuine C++ policy: this submission uses constructs that are not allowed for VERIFIED status.\n"
             "Write ordinary C++ classes, structs and functions; inline assembly, raw byte emission and "
-            "section/segment placement are rejected (the one exception is a breakpoint, `__asm { int 3 }`).\n")
+            "section/segment placement are rejected (the exceptions are a breakpoint, `__asm { int 3 }`, and a short x87 block around an "
+            "instruction the compiler cannot emit, such as `fsincos`; see AGENTS.md rule 3).\n")
     body = "\n".join("  " + str(v) for v in violations[:limit])
     more = f"\n  ... and {len(violations) - limit} more" if len(violations) > limit else ""
     return head + body + more

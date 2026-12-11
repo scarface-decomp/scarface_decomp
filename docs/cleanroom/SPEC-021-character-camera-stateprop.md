@@ -1173,9 +1173,12 @@ the repository and the game's code, and never opened the material.
    `const float&` and returning by value.
 9. A.3.7 0x005636F0: the two 2000° statics are real function statics, each in its own block.
 
-**Still open (best attempt, bytes matching):** 0x00565D60 (297/301: operand order of a dot product),
-0x00564150 (328/822), 0x0060A5B0 (220/259), 0x00563860 (308/707: stack layout of the wall-normal and limit
-locals), 0x00563D30 (369/695: the magnitude's register use), 0x005710A0 (the look request's zero vector:
-the game keeps a 12-byte stack copy that no form tried here produces). 0x00561990 needs `fsincos` through
-pointers, which only inline assembly gives, and the rules forbid that. 0x00563FF0 not tried.
+**Round 2 (same day):** 0x00565D60 matched once the dot product is taken into a local before the test
+(the game then evaluates it after checking the forced flag). 0x00561990 and its twin 0x005619E0 matched with
+the `fsincos` exception added to AGENTS.md rule 3: an inline helper holding only `fld`, `fsincos` and the two
+stores, as described in A.2.1.
 
+**Still open (best attempt, bytes matching):** 0x00564150 (328/822), 0x0060A5B0 (220/259), 0x00563860 (308/707:
+stack layout of the wall-normal and limit locals), 0x00563D30 (369/695: the magnitude's register use), 0x005710A0
+(the look request's zero vector: the game keeps a 12-byte stack copy that no form tried here produces).
+0x00563FF0 not tried.

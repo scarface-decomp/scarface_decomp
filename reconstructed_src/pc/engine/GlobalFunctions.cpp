@@ -1,8 +1,8 @@
 // ============================================================================
-// SCARFACE: THE WORLD IS YOURS — Retail PC Scarface.exe v1.00.2, engine/GlobalFunctions.cpp (11699 verified)
+// SCARFACE: THE WORLD IS YOURS — Retail PC Scarface.exe v1.00.2, engine/GlobalFunctions.cpp (11717 verified)
 // GENERATED from reports/verified_registry.json by portal/tools/registry_outputs.py. Do not edit.
-// PROGRESS: 11,699 of 16,930 functions matched (69.10%). NOT COMPLETE YET.
-// The 5,231 still to do are listed in their place in Original_Binary_Order_PC_1002.cpp as "// [TODO] address name (size)"
+// PROGRESS: 11,717 of 16,930 functions matched (69.21%). NOT COMPLETE YET.
+// The 5,213 still to do are listed in their place in Original_Binary_Order_PC_1002.cpp as "// [TODO] address name (size)"
 // lines, so you can see what is missing and where; matched ones are the C++ itself.
 // Every [VERIFIED] block compiled byte-for-byte with Microsoft (R) 32-bit C/C++ Optimizing Compiler Version 13.10.3052 for 80x86.
 // Blocks marked 'excerpt' are cut from the named source file and are built from that file;
@@ -109746,6 +109746,54 @@ void Class_004BEC30::sub_004BEC30(int a1)
 }
 
 // ============================================================================
+// [VERIFIED] sub_004BEC90 = choreo::RotateYVector (0x004BEC90, 82 B)
+// By: RRutherrfordd (Founder) | Flags: /O2 /Ot /Oy /G6 /Gd /GR /EHsc /Zp4
+// ============================================================================
+// bin: pc
+// va: 0x004BEC90
+// what: Turns a vector about the Y axis by an angle (radians), with one fsincos.
+// tool: Claude Opus 5.5
+
+// Sine and cosine of one angle at once. The compiler never emits fsincos from C++; the game's math
+// library used it directly, and so does this helper (AGENTS.md rule 3, the fsincos exception).
+inline void SinCos(float angle, float* sine, float* cosine)
+{
+    __asm {
+        fld angle
+        fsincos
+        mov edx, cosine
+        fstp dword ptr [edx]
+        mov edx, sine
+        fstp dword ptr [edx]
+    }
+}
+
+namespace math {
+struct Vector
+{
+    float x;
+    float y;
+    float z;
+};
+}
+
+namespace choreo {
+void RotateYVector(float angle, math::Vector& v);
+}
+
+void choreo::RotateYVector(float angle, math::Vector& v)
+{
+    float cosine;
+    float sine;
+    SinCos(angle, &sine, &cosine);
+    float x = v.x;
+    float z = v.z;
+    v.x = x * cosine + z * sine;
+    float t = -(x * sine);
+    v.z = t + z * cosine;
+}
+
+// ============================================================================
 // [VERIFIED] sub_004BED80 (0x004BED80, 117 B)
 // By: dnb4ever | Flags: /O2 /Ot /Oy /G7 /Gd /GR /EHsc /Zp4
 // What it does: Probably returns the wrapped difference between two angles, returning zero when both are near zero.
@@ -109939,6 +109987,49 @@ Class_004BF1E0* Class_004BF1E0::sub_004BF1E0(int a1, int a2)
     m_Field00 = a1;
     m_Field04 = a2;
     return this;
+}
+
+// ============================================================================
+// [VERIFIED] sub_004BF240 (0x004BF240, 78 B)
+// By: RRutherrfordd (Founder) | Flags: /O2 /Ot /Oy /G6 /Gd /GR /EHsc /Zp4
+// ============================================================================
+// bin: pc
+// va: 0x004BF240
+// what: Turns a vector about the Z axis by an angle (radians), with one fsincos.
+// tool: Claude Opus 5.5
+
+// Sine and cosine of one angle at once. The compiler never emits fsincos from C++; the game's math
+// library used it directly, and so does this helper (AGENTS.md rule 3, the fsincos exception).
+inline void SinCos(float angle, float* sine, float* cosine)
+{
+    __asm {
+        fld angle
+        fsincos
+        mov edx, cosine
+        fstp dword ptr [edx]
+        mov edx, sine
+        fstp dword ptr [edx]
+    }
+}
+
+namespace math {
+struct Vector
+{
+    float x;
+    float y;
+    float z;
+};
+}
+
+void __cdecl sub_004BF240(float angle, math::Vector& v)
+{
+    float sine;
+    float cosine;
+    SinCos(angle, &sine, &cosine);
+    float x = v.x;
+    float y = v.y;
+    v.x = cosine * x + sine * y;
+    v.y = cosine * y - sine * x;
 }
 
 // ============================================================================
@@ -113026,6 +113117,125 @@ float __cdecl sub_004C2250(float a1, float a2)
         return ((DAT_00763FFC * a1) * a1) * a2;
     }
     return ((DAT_0072F994 * a1) * a1) * a2;
+}
+
+// ============================================================================
+// [VERIFIED] sub_004C29D0 (0x004C29D0, 298 B)
+// By: RRutherrfordd (Founder) | Flags: /O2 /Ot /Oy /G7 /Gd /GR /EHsc /Zp4
+// ============================================================================
+// bin: pc
+// va: 0x004C29D0
+// what: Spins an airplane's propeller-style offset: when the owner has it switched on, turns the scaled
+// what: offset by the owner's matrix, advances the spin angle (at most pi a frame, wrapped at 2 pi); else zero.
+// tool: Claude Opus 5.5
+
+// Sine and cosine of one angle at once. The compiler never emits fsincos from C++; the game's math
+// library used it directly, and so does this helper (AGENTS.md rule 3, the fsincos exception).
+inline void SinCos(float angle, float* sine, float* cosine)
+{
+    __asm {
+        fld angle
+        fsincos
+        mov edx, cosine
+        fstp dword ptr [edx]
+        mov edx, sine
+        fstp dword ptr [edx]
+    }
+}
+
+namespace math {
+struct Vector
+{
+    float x;
+    float y;
+    float z;
+    Vector() {}
+    Vector(float ax, float ay, float az) : x(ax), y(ay), z(az) {}
+    Vector& operator=(const Vector& o)
+    {
+        x = o.x;
+        y = o.y;
+        z = o.z;
+        return *this;
+    }
+};
+
+class Matrix
+{
+public:
+    void RotateVector(const Vector& in, Vector* out) const;
+    float m[4][4];
+};
+}
+
+// The spin record: an offset and a speed in turns a second.
+struct Class_004C29D0_Spin : public math::Vector
+{
+    float m_TurnsPerSecond;     // +0x0C
+};
+
+struct Class_004C29D0_Owner
+{
+    char m_Pad00[0x34];
+    math::Matrix m_Matrix;      // +0x34
+    char m_Pad74[0x224];
+    math::Vector m_SpinOffset;  // +0x298
+    char m_Pad2A4[0x289];
+    bool m_Spinning;            // +0x52D
+};
+
+class Class_004C29D0_Source
+{
+public:
+    Class_004C29D0_Spin* sub_004C1B80();
+};
+
+struct Class_004C29D0_FrameTime
+{
+    char m_Pad00[0xC];
+    float m_Seconds;            // +0x0C
+};
+
+class AirplaneLocomotion
+{
+public:
+    void sub_004C29D0(const Class_004C29D0_FrameTime& frameTime);
+    void* m_Vtable;
+    Class_004C29D0_Owner* m_Owner;          // +0x04
+    Class_004C29D0_Source* m_Source;        // +0x08
+    char m_Pad0C[0x4C];
+    float m_SpinAngle;                      // +0x58
+};
+
+void AirplaneLocomotion::sub_004C29D0(const Class_004C29D0_FrameTime& frameTime)
+{
+    math::Vector offset;
+    if (!m_Owner->m_Spinning) {
+        offset.x = offset.y = offset.z = 0.0f;
+    } else {
+        Class_004C29D0_Spin* spin = m_Source->sub_004C1B80();
+        if (!spin) {
+            return;
+        }
+        math::Vector local = *spin;
+        float sine;
+        float cosine;
+        SinCos(m_SpinAngle, &sine, &cosine);
+        local.x *= cosine;
+        local.y *= sine;
+        local.z *= sine;
+        float speed = spin->m_TurnsPerSecond * 6.2831855f;
+        m_Owner->m_Matrix.RotateVector(local, &offset);
+        float step = speed * frameTime.m_Seconds;
+        if (!(step < 3.1415927f)) {
+            step = 3.1415927f;
+        }
+        m_SpinAngle += step;
+        if (m_SpinAngle > 6.2831855f) {
+            m_SpinAngle -= 6.2831855f;
+        }
+    }
+    m_Owner->m_SpinOffset = offset;
 }
 
 // ============================================================================
@@ -178891,6 +179101,49 @@ void Class_0054C050::sub_0054C050()
 }
 
 // ============================================================================
+// [VERIFIED] sub_0054C0C0 (0x0054C0C0, 80 B)
+// By: RRutherrfordd (Founder) | Flags: /O2 /Ot /Oy /G6 /Gd /GR /EHsc /Zp4
+// ============================================================================
+// bin: pc
+// va: 0x0054C0C0
+// what: Turns a vector about the Y axis by an angle (radians), the other way round, with one fsincos.
+// tool: Claude Opus 5.5
+
+// Sine and cosine of one angle at once. The compiler never emits fsincos from C++; the game's math
+// library used it directly, and so does this helper (AGENTS.md rule 3, the fsincos exception).
+inline void SinCos(float angle, float* sine, float* cosine)
+{
+    __asm {
+        fld angle
+        fsincos
+        mov edx, cosine
+        fstp dword ptr [edx]
+        mov edx, sine
+        fstp dword ptr [edx]
+    }
+}
+
+namespace math {
+struct Vector
+{
+    float x;
+    float y;
+    float z;
+};
+}
+
+void __cdecl sub_0054C0C0(math::Vector& v, float angle)
+{
+    float cosine;
+    float sine;
+    SinCos(angle, &sine, &cosine);
+    float x = v.x;
+    float z = v.z;
+    v.x = x * cosine - z * sine;
+    v.z = x * sine + z * cosine;
+}
+
+// ============================================================================
 // [VERIFIED] sub_0054C110 (0x0054C110, 34 B)
 // By: RRutherrfordd (Founder) | Flags: /O2 /Ot /Oy /G6 /Gd /GR /EHsc /Zp4
 // ============================================================================
@@ -182208,6 +182461,47 @@ extern "C" void* __fastcall sub_0055B570(unsigned char* self, int unused, int d)
 }
 
 // ============================================================================
+// [VERIFIED] sub_0055B5D0 (0x0055B5D0, 98 B)
+// By: RRutherrfordd (Founder) | Flags: /O2 /Ot /Oy /G6 /Gd /GR /EHsc /Zp4
+// ============================================================================
+// bin: pc
+// va: 0x0055B5D0
+// what: Sets the view angle's sine and cosine globals unless the angle is the stored one; for its
+// what: negative only the sine's sign flips; then the scale becomes 10 over the sine.
+// tool: Claude Opus 5.5
+
+// Sine and cosine of one angle at once. The compiler never emits fsincos from C++; the game's math
+// library used it directly, and so does this helper (AGENTS.md rule 3, the fsincos exception).
+inline void SinCos(float angle, float* sine, float* cosine)
+{
+    __asm {
+        fld angle
+        fsincos
+        mov edx, cosine
+        fstp dword ptr [edx]
+        mov edx, sine
+        fstp dword ptr [edx]
+    }
+}
+
+extern "C" float DAT_008250F8;     // the stored angle
+extern "C" float DAT_008250FC;     // its sine
+extern "C" float DAT_007CE65C;     // its cosine
+extern "C" float DAT_007CE660;     // 10 / sine
+
+void __stdcall sub_0055B5D0(float angle)
+{
+    if (DAT_008250F8 != angle) {
+        if (-angle == DAT_008250F8) {
+            DAT_008250FC = -DAT_008250FC;
+            return;
+        }
+        SinCos(angle, &DAT_008250FC, &DAT_007CE65C);
+        DAT_007CE660 = 10.0f / DAT_008250FC;
+    }
+}
+
+// ============================================================================
 // [VERIFIED] sub_0055B9F0 (0x0055B9F0, 71 B)
 // By: RRutherrfordd (Founder) | Flags: /O2 /Ot /Oy /G7 /Gd /GR /EHsc /Zp4
 // ============================================================================
@@ -184030,6 +184324,395 @@ public:
 float CameraObject_00561720::sub_00561720()
 {
     return m_Field84->m_Field10 * 57.295776f;
+}
+
+// ============================================================================
+// [VERIFIED] sub_00561900 (0x00561900, 129 B)
+// By: RRutherrfordd (Founder) | Flags: /O2 /Ot /Oy /G6 /Gd /GR /EHsc /Zp4
+// ============================================================================
+// bin: pc
+// va: 0x00561900
+// what: Turns a radius, heading and pitch (radians) into a direction vector, the reverse of 0x00561F30.
+// tool: Claude Opus 5.5
+
+// Sine and cosine of one angle at once. The compiler never emits fsincos from C++; the game's math
+// library used it directly, and so does this helper (AGENTS.md rule 3, the fsincos exception).
+inline void SinCos(float angle, float* sine, float* cosine)
+{
+    __asm {
+        fld angle
+        fsincos
+        mov edx, cosine
+        fstp dword ptr [edx]
+        mov edx, sine
+        fstp dword ptr [edx]
+    }
+}
+
+namespace math {
+struct Vector
+{
+    float x;
+    float y;
+    float z;
+};
+}
+
+void __cdecl sub_00561900(const float* polar, math::Vector* direction)
+{
+    float sh;
+    float sv;
+    float ch;
+    float cv;
+    SinCos(polar[1], &sh, &ch);
+    SinCos(polar[2], &sv, &cv);
+    direction->x = cv * polar[0] * sh;
+    direction->y = sv * polar[0];
+    direction->z = cv * polar[0] * ch;
+}
+
+// ============================================================================
+// [VERIFIED] sub_00561990 (0x00561990, 80 B)
+// By: RRutherrfordd (Founder) | Flags: /O2 /Ot /Oy /G6 /Gd /GR /EHsc /Zp4
+// ============================================================================
+// bin: pc
+// va: 0x00561990
+// what: Turns a vector about the X axis by an angle: sine and cosine from one fsincos, then y and z are
+// what: rotated (y = cos*y + sin*z, z = cos*z - sin*y).
+// tool: Claude Opus 5.5
+// Written from SPEC-021 (docs/cleanroom) and the game's own code.
+
+namespace math {
+struct Vector
+{
+    float x;
+    float y;
+    float z;
+    Vector() {}
+    Vector(float ax, float ay, float az) : x(ax), y(ay), z(az) {}
+    Vector& operator=(const Vector& o)
+    {
+        x = o.x;
+        y = o.y;
+        z = o.z;
+        return *this;
+    }
+    Vector& operator+=(const Vector& o)
+    {
+        x += o.x;
+        y += o.y;
+        z += o.z;
+        return *this;
+    }
+    Vector& operator-=(const Vector& o)
+    {
+        x -= o.x;
+        y -= o.y;
+        z -= o.z;
+        return *this;
+    }
+    Vector& operator*=(float s)
+    {
+        x *= s;
+        y *= s;
+        z *= s;
+        return *this;
+    }
+    Vector operator*(float s) const { return Vector(x * s, y * s, z * s); }
+    Vector operator+(const Vector& o) const { return Vector(x + o.x, y + o.y, z + o.z); }
+    Vector operator-(const Vector& o) const { return Vector(x - o.x, y - o.y, z - o.z); }
+};
+inline Vector operator*(float s, const Vector& v) { return Vector(s * v.x, s * v.y, s * v.z); }
+}
+
+// Turns a direction into radius, heading and pitch.
+extern "C" void __cdecl sub_00561F30(const math::Vector* direction, float* polar);
+
+// The per-frame camera request (0x1C bytes), handed to each step by reference.
+class Class_00563500
+{
+public:
+    void sub_00563500(float* horizontal, float* vertical) const;    // get angles, out of line
+    void GetAngles(float& horizontal, float& vertical) const
+    {
+        if (!m_PolarValid) {
+            float polar[3];
+            sub_00561F30(&m_Direction, polar);
+            m_Horizontal = polar[1];
+            m_Vertical = polar[2];
+            m_PolarValid = true;
+        }
+        horizontal = m_Horizontal;
+        vertical = m_Vertical;
+    }
+    void SetDirection(math::Vector direction)
+    {
+        m_Direction = direction;
+        m_CartesianValid = true;
+        m_PolarValid = false;
+    }
+    void SetAngles(float horizontal, float vertical)
+    {
+        m_Horizontal = horizontal;
+        m_Vertical = vertical;
+        m_PolarValid = true;
+        m_CartesianValid = false;
+    }
+    void SetSpeed(float speed) { m_Speed = speed; }
+    void SetPitch(bool pitch) { m_Pitch = pitch; }
+    math::Vector m_Direction;       // +0x00
+    mutable float m_Horizontal;     // +0x0C
+    mutable float m_Vertical;       // +0x10
+    float m_Speed;                  // +0x14: degrees a second; below 0 means no blending
+    bool m_CartesianValid;          // +0x18
+    mutable bool m_PolarValid;      // +0x19
+    bool m_Pitch;                   // +0x1A
+};
+
+inline float DegreesToRadians(float degrees) { return degrees * 3.14159265f / 180.0f; }
+inline float RadiansToDegrees(float radians) { return radians * 180.0f / 3.14159265f; }
+
+inline float Abs(float value)
+{
+    *(int*)&value &= 0x7FFFFFFF;
+    return value;
+}
+
+inline float SignedSquare(float value) { return value * Abs(value); }
+
+// The camera's controller input (0x24 bytes, at camera +0xAC).
+struct Class_GenericCharacterCamera_Input
+{
+    unsigned int m_ActionMap;   // +0x00: script handle
+    float m_LeftX;              // +0x04
+    float m_LeftY;              // +0x08
+    float m_RightX;             // +0x0C
+    float m_RightY;             // +0x10
+    float m_RightXSpeedUp;      // +0x14: -1 to 1
+    float m_LastRightX;         // +0x18
+    float m_LastRightY;         // +0x1C
+    bool m_Lock;                // +0x20
+    bool m_Recenter;            // +0x21
+};
+
+// A script object kept by its handle (two words); 0x004BF5D0 turns it into a pointer.
+struct Class_004BF5D0
+{
+    void* sub_004BF5D0(int id);
+    void* Get() { return sub_004BF5D0(m_Id); }
+    unsigned int m_Handle;
+    int m_Id;
+};
+
+template <class T> inline T Clamp(T value, const T& low, const T& high)
+{
+    if (!(value >= low && value <= high)) {
+        value = value > high ? high : low;
+    }
+    return value;
+}
+
+// Sine and cosine of one angle at once. The compiler never emits fsincos from C++, so the game's
+// helper (and this one) uses it directly: AGENTS.md rule 3's x87 exception.
+inline void SinCos(float angle, float* sine, float* cosine)
+{
+    __asm {
+        fld angle
+        fsincos
+        mov edx, cosine
+        fstp dword ptr [edx]
+        mov edx, sine
+        fstp dword ptr [edx]
+    }
+}
+
+class GenericCharacterCamera
+{
+public:
+    static void __cdecl sub_00561990(float angle, math::Vector& v);
+};
+
+void __cdecl GenericCharacterCamera::sub_00561990(float angle, math::Vector& v)
+{
+    float sine;
+    float cosine;
+    SinCos(angle, &sine, &cosine);
+    float y = v.y;
+    float z = v.z;
+    v.y = cosine * y + sine * z;
+    v.z = cosine * z - sine * y;
+}
+
+// ============================================================================
+// [VERIFIED] sub_005619E0 (0x005619E0, 78 B)
+// By: RRutherrfordd (Founder) | Flags: /O2 /Ot /Oy /G6 /Gd /GR /EHsc /Zp4
+// ============================================================================
+// bin: pc
+// va: 0x005619E0
+// what: Turns a vector about the Y axis by an angle: sine and cosine from one fsincos, then x and z are
+// what: rotated (x = cos*x + sin*z, z = cos*z - sin*x).
+// tool: Claude Opus 5.5
+// Written from SPEC-021 (docs/cleanroom) and the game's own code.
+
+namespace math {
+struct Vector
+{
+    float x;
+    float y;
+    float z;
+    Vector() {}
+    Vector(float ax, float ay, float az) : x(ax), y(ay), z(az) {}
+    Vector& operator=(const Vector& o)
+    {
+        x = o.x;
+        y = o.y;
+        z = o.z;
+        return *this;
+    }
+    Vector& operator+=(const Vector& o)
+    {
+        x += o.x;
+        y += o.y;
+        z += o.z;
+        return *this;
+    }
+    Vector& operator-=(const Vector& o)
+    {
+        x -= o.x;
+        y -= o.y;
+        z -= o.z;
+        return *this;
+    }
+    Vector& operator*=(float s)
+    {
+        x *= s;
+        y *= s;
+        z *= s;
+        return *this;
+    }
+    Vector operator*(float s) const { return Vector(x * s, y * s, z * s); }
+    Vector operator+(const Vector& o) const { return Vector(x + o.x, y + o.y, z + o.z); }
+    Vector operator-(const Vector& o) const { return Vector(x - o.x, y - o.y, z - o.z); }
+};
+inline Vector operator*(float s, const Vector& v) { return Vector(s * v.x, s * v.y, s * v.z); }
+}
+
+// Turns a direction into radius, heading and pitch.
+extern "C" void __cdecl sub_00561F30(const math::Vector* direction, float* polar);
+
+// The per-frame camera request (0x1C bytes), handed to each step by reference.
+class Class_00563500
+{
+public:
+    void sub_00563500(float* horizontal, float* vertical) const;    // get angles, out of line
+    void GetAngles(float& horizontal, float& vertical) const
+    {
+        if (!m_PolarValid) {
+            float polar[3];
+            sub_00561F30(&m_Direction, polar);
+            m_Horizontal = polar[1];
+            m_Vertical = polar[2];
+            m_PolarValid = true;
+        }
+        horizontal = m_Horizontal;
+        vertical = m_Vertical;
+    }
+    void SetDirection(math::Vector direction)
+    {
+        m_Direction = direction;
+        m_CartesianValid = true;
+        m_PolarValid = false;
+    }
+    void SetAngles(float horizontal, float vertical)
+    {
+        m_Horizontal = horizontal;
+        m_Vertical = vertical;
+        m_PolarValid = true;
+        m_CartesianValid = false;
+    }
+    void SetSpeed(float speed) { m_Speed = speed; }
+    void SetPitch(bool pitch) { m_Pitch = pitch; }
+    math::Vector m_Direction;       // +0x00
+    mutable float m_Horizontal;     // +0x0C
+    mutable float m_Vertical;       // +0x10
+    float m_Speed;                  // +0x14: degrees a second; below 0 means no blending
+    bool m_CartesianValid;          // +0x18
+    mutable bool m_PolarValid;      // +0x19
+    bool m_Pitch;                   // +0x1A
+};
+
+inline float DegreesToRadians(float degrees) { return degrees * 3.14159265f / 180.0f; }
+inline float RadiansToDegrees(float radians) { return radians * 180.0f / 3.14159265f; }
+
+inline float Abs(float value)
+{
+    *(int*)&value &= 0x7FFFFFFF;
+    return value;
+}
+
+inline float SignedSquare(float value) { return value * Abs(value); }
+
+// The camera's controller input (0x24 bytes, at camera +0xAC).
+struct Class_GenericCharacterCamera_Input
+{
+    unsigned int m_ActionMap;   // +0x00: script handle
+    float m_LeftX;              // +0x04
+    float m_LeftY;              // +0x08
+    float m_RightX;             // +0x0C
+    float m_RightY;             // +0x10
+    float m_RightXSpeedUp;      // +0x14: -1 to 1
+    float m_LastRightX;         // +0x18
+    float m_LastRightY;         // +0x1C
+    bool m_Lock;                // +0x20
+    bool m_Recenter;            // +0x21
+};
+
+// A script object kept by its handle (two words); 0x004BF5D0 turns it into a pointer.
+struct Class_004BF5D0
+{
+    void* sub_004BF5D0(int id);
+    void* Get() { return sub_004BF5D0(m_Id); }
+    unsigned int m_Handle;
+    int m_Id;
+};
+
+template <class T> inline T Clamp(T value, const T& low, const T& high)
+{
+    if (!(value >= low && value <= high)) {
+        value = value > high ? high : low;
+    }
+    return value;
+}
+
+// Sine and cosine of one angle at once. The compiler never emits fsincos from C++, so the game's
+// helper (and this one) uses it directly: AGENTS.md rule 3's x87 exception.
+inline void SinCos(float angle, float* sine, float* cosine)
+{
+    __asm {
+        fld angle
+        fsincos
+        mov edx, cosine
+        fstp dword ptr [edx]
+        mov edx, sine
+        fstp dword ptr [edx]
+    }
+}
+
+class GenericCharacterCamera
+{
+public:
+    static void __cdecl sub_005619E0(float angle, math::Vector& v);
+};
+
+void __cdecl GenericCharacterCamera::sub_005619E0(float angle, math::Vector& v)
+{
+    float sine;
+    float cosine;
+    SinCos(angle, &sine, &cosine);
+    float x = v.x;
+    float z = v.z;
+    v.x = cosine * x + sine * z;
+    v.z = cosine * z - sine * x;
 }
 
 // ============================================================================
@@ -187205,6 +187888,215 @@ void Class_00565060_Input::sub_00565060(float threshold, float speedUpTime, floa
             } else {
                 m_RightXSpeedUp += change;
                 m_RightXSpeedUp = Smaller(m_RightXSpeedUp, 0.0f);
+            }
+        }
+    }
+}
+
+// ============================================================================
+// [VERIFIED] sub_00565D60 (0x00565D60, 301 B)
+// By: RRutherrfordd (Founder) | Flags: /O2 /Ot /Oy /G7 /Gd /GR /EHsc /Zp4
+// ============================================================================
+// bin: pc
+// va: 0x00565D60
+// what: Asks the camera to swing back behind the character when recentering (900 degrees a second; 250 after
+// what: firing; 1720 when forced), and stops recentering when the stick moves or the camera is nearly there.
+// tool: Claude Opus 5.5
+// Written from SPEC-021 (docs/cleanroom) and the game's own code.
+
+namespace math {
+struct Vector
+{
+    float x;
+    float y;
+    float z;
+    Vector() {}
+    Vector(float ax, float ay, float az) : x(ax), y(ay), z(az) {}
+    Vector& operator=(const Vector& o)
+    {
+        x = o.x;
+        y = o.y;
+        z = o.z;
+        return *this;
+    }
+    Vector& operator+=(const Vector& o)
+    {
+        x += o.x;
+        y += o.y;
+        z += o.z;
+        return *this;
+    }
+    Vector& operator-=(const Vector& o)
+    {
+        x -= o.x;
+        y -= o.y;
+        z -= o.z;
+        return *this;
+    }
+    Vector& operator*=(float s)
+    {
+        x *= s;
+        y *= s;
+        z *= s;
+        return *this;
+    }
+    float Dot(const Vector& o) const { return x * o.x + o.y * y + o.z * z; }
+    Vector operator*(float s) const { return Vector(x * s, y * s, z * s); }
+    Vector operator+(const Vector& o) const { return Vector(x + o.x, y + o.y, z + o.z); }
+    Vector operator-(const Vector& o) const { return Vector(x - o.x, y - o.y, z - o.z); }
+};
+inline Vector operator*(float s, const Vector& v) { return Vector(s * v.x, s * v.y, s * v.z); }
+}
+
+// Turns a direction into radius, heading and pitch.
+extern "C" void __cdecl sub_00561F30(const math::Vector* direction, float* polar);
+
+// The per-frame camera request (0x1C bytes), handed to each step by reference.
+class Class_00563500
+{
+public:
+    void sub_00563500(float* horizontal, float* vertical) const;    // get angles, out of line
+    void GetAngles(float& horizontal, float& vertical) const
+    {
+        if (!m_PolarValid) {
+            float polar[3];
+            sub_00561F30(&m_Direction, polar);
+            m_Horizontal = polar[1];
+            m_Vertical = polar[2];
+            m_PolarValid = true;
+        }
+        horizontal = m_Horizontal;
+        vertical = m_Vertical;
+    }
+    void SetDirection(math::Vector direction)
+    {
+        m_Direction = direction;
+        m_CartesianValid = true;
+        m_PolarValid = false;
+    }
+    void SetAngles(float horizontal, float vertical)
+    {
+        m_Horizontal = horizontal;
+        m_Vertical = vertical;
+        m_PolarValid = true;
+        m_CartesianValid = false;
+    }
+    void SetSpeed(float speed) { m_Speed = speed; }
+    void SetPitch(bool pitch) { m_Pitch = pitch; }
+    math::Vector m_Direction;       // +0x00
+    mutable float m_Horizontal;     // +0x0C
+    mutable float m_Vertical;       // +0x10
+    float m_Speed;                  // +0x14: degrees a second; below 0 means no blending
+    bool m_CartesianValid;          // +0x18
+    mutable bool m_PolarValid;      // +0x19
+    bool m_Pitch;                   // +0x1A
+};
+
+inline float DegreesToRadians(float degrees) { return degrees * 3.14159265f / 180.0f; }
+inline float RadiansToDegrees(float radians) { return radians * 180.0f / 3.14159265f; }
+
+inline float Abs(float value)
+{
+    *(int*)&value &= 0x7FFFFFFF;
+    return value;
+}
+
+inline float SignedSquare(float value) { return value * Abs(value); }
+
+// The camera's controller input (0x24 bytes, at camera +0xAC).
+struct Class_GenericCharacterCamera_Input
+{
+    unsigned int m_ActionMap;   // +0x00: script handle
+    float m_LeftX;              // +0x04
+    float m_LeftY;              // +0x08
+    float m_RightX;             // +0x0C
+    float m_RightY;             // +0x10
+    float m_RightXSpeedUp;      // +0x14: -1 to 1
+    float m_LastRightX;         // +0x18
+    float m_LastRightY;         // +0x1C
+    bool m_Lock;                // +0x20
+    bool m_Recenter;            // +0x21
+};
+
+// A script object kept by its handle (two words); 0x004BF5D0 turns it into a pointer.
+struct Class_004BF5D0
+{
+    void* sub_004BF5D0(int id);
+    void* Get() { return sub_004BF5D0(m_Id); }
+    unsigned int m_Handle;
+    int m_Id;
+};
+
+template <class T> inline T Clamp(T value, const T& low, const T& high)
+{
+    if (!(value >= low && value <= high)) {
+        value = value > high ? high : low;
+    }
+    return value;
+}
+
+extern "C" float DAT_007CE7CC;  // 1720: forced recenter speed
+extern "C" float DAT_007CE7C8;  // 0.98: close enough
+
+
+class Class_GenericCharacterCamera_InputEx : public Class_GenericCharacterCamera_Input
+{
+public:
+    bool sub_00563440();    // all sticks idle
+};
+
+class GenericCharacterCamera
+{
+public:
+    void sub_00565D60(Class_00563500& request, float step);
+    void sub_005636A0();    // start recentering
+    void StopRecentering()
+    {
+        m_Recentering = false;
+        m_RecenteringAfterFiring = false;
+        m_ForcedRecenter = false;
+    }
+    char m_Pad00[0x54];
+    math::Vector m_Forward;     // +0x54
+    char m_Pad60[0x4C];
+    Class_GenericCharacterCamera_InputEx m_Input;  // +0xAC
+    char m_PadD0[0x20];
+    int m_Mode;                 // +0xF0: 1 lock, 5 gun
+    char m_PadF4[0x140];
+    bool m_Indoors;             // +0x234
+    bool m_Recentering;         // +0x235
+    bool m_RecenteringAfterFiring;  // +0x236
+    bool m_ForcedRecenter;      // +0x237
+    math::Vector m_RecenterDirection;   // +0x238
+};
+
+void GenericCharacterCamera::sub_00565D60(Class_00563500& request, float step)
+{
+    if (!m_ForcedRecenter && m_Mode == 1) {
+        StopRecentering();
+        return;
+    }
+    if (m_Mode != 5) {
+        if (m_Input.m_Recenter && m_Input.sub_00563440()) {
+            sub_005636A0();
+        }
+        if (m_Recentering || m_RecenteringAfterFiring) {
+            request.SetPitch(false);
+            request.SetDirection(m_RecenterDirection);
+            if (m_ForcedRecenter) {
+                request.SetSpeed(DAT_007CE7CC);
+            }
+            if (m_Recentering) {
+                request.SetSpeed(900.0f);
+            } else if (m_RecenteringAfterFiring) {
+                request.SetSpeed(250.0f);
+            }
+            float dot = m_RecenterDirection.Dot(m_Forward);
+            if (m_ForcedRecenter && dot > DAT_007CE7C8) {
+                m_ForcedRecenter = false;
+            }
+            if (!m_ForcedRecenter && !m_Input.sub_00563440()) {
+                StopRecentering();
             }
         }
     }
@@ -317044,6 +317936,48 @@ Ent_00649C10 *Class_00649C10::sub_00649C10(int *a1, int a2, int *a3, int a4) {
 }
 
 // ============================================================================
+// [VERIFIED] sub_00649C80 (0x00649C80, 50 B)
+// By: RRutherrfordd (Founder) | Flags: /O2 /Ot /Oy /G6 /Gd /GR /EHsc /Zp4
+// ============================================================================
+// bin: pc
+// va: 0x00649C80
+// what: Sets an instance's rotation angle (radians) and keeps its sine (+0x24) and cosine (+0x28).
+// tool: Claude Opus 5.5
+
+// Sine and cosine of one angle at once. The compiler never emits fsincos from C++; the game's math
+// library used it directly, and so does this helper (AGENTS.md rule 3, the fsincos exception).
+inline void SinCos(float angle, float* sine, float* cosine)
+{
+    __asm {
+        fld angle
+        fsincos
+        mov edx, cosine
+        fstp dword ptr [edx]
+        mov edx, sine
+        fstp dword ptr [edx]
+    }
+}
+
+namespace renderer {
+class InstancePrimitive
+{
+public:
+    void sub_00649C80(float angle);
+    char m_Pad00[0x18];
+    float m_Angle;      // +0x18
+    char m_Pad1C[8];
+    float m_Sine;       // +0x24
+    float m_Cosine;     // +0x28
+};
+}
+
+void renderer::InstancePrimitive::sub_00649C80(float angle)
+{
+    m_Angle = angle;
+    SinCos(m_Angle, &m_Sine, &m_Cosine);
+}
+
+// ============================================================================
 // [VERIFIED] sub_00649CC0 (0x00649CC0, 16 B)
 // By: dnb4ever | Flags: /O2 /Ot /Oy /G6 /Gd /GR /EHsc /Zp4
 // What it does: Stores a scaled copy of the argument, multiplied by a global factor, in a field.
@@ -324910,6 +325844,274 @@ void Class_00660960::sub_00660960(Target_00660960* target)
 }
 
 // ============================================================================
+// [VERIFIED] sub_00660970 (0x00660970, 90 B)
+// By: RRutherrfordd (Founder) | Flags: /O2 /Ot /Oy /G6 /Gd /GR /EHsc /Zp4
+// ============================================================================
+// bin: pc
+// va: 0x00660970
+// what: Fills the matrix's 3x3 part with a rotation about the X axis by the angle (radians).
+// tool: Claude Opus 5.5
+
+// Sine and cosine of one angle at once. The compiler never emits fsincos from C++; the game's math
+// library used it directly, and so does this helper (AGENTS.md rule 3, the fsincos exception).
+inline void SinCos(float angle, float* sine, float* cosine)
+{
+    __asm {
+        fld angle
+        fsincos
+        mov edx, cosine
+        fstp dword ptr [edx]
+        mov edx, sine
+        fstp dword ptr [edx]
+    }
+}
+
+namespace math {
+class Matrix
+{
+public:
+    void sub_00660970(float angle);
+    void sub_006609D0(float angle);
+    void sub_00660A30(float angle);
+    float m[4][4];
+};
+}
+
+void math::Matrix::sub_00660970(float angle)
+{
+    float cosine;
+    float sine;
+    SinCos(angle, &sine, &cosine);
+    m[0][0] = 1.0f;
+    m[0][1] = 0.0f;
+    m[0][2] = 0.0f;
+    m[1][0] = 0.0f;
+    m[1][1] = cosine;
+    m[1][2] = sine;
+    m[2][0] = 0.0f;
+    m[2][1] = -sine;
+    m[2][2] = cosine;
+}
+
+// ============================================================================
+// [VERIFIED] sub_006609D0 (0x006609D0, 90 B)
+// By: RRutherrfordd (Founder) | Flags: /O2 /Ot /Oy /G6 /Gd /GR /EHsc /Zp4
+// ============================================================================
+// bin: pc
+// va: 0x006609D0
+// what: Fills the matrix's 3x3 part with a rotation about the Y axis by the angle (radians).
+// tool: Claude Opus 5.5
+
+// Sine and cosine of one angle at once. The compiler never emits fsincos from C++; the game's math
+// library used it directly, and so does this helper (AGENTS.md rule 3, the fsincos exception).
+inline void SinCos(float angle, float* sine, float* cosine)
+{
+    __asm {
+        fld angle
+        fsincos
+        mov edx, cosine
+        fstp dword ptr [edx]
+        mov edx, sine
+        fstp dword ptr [edx]
+    }
+}
+
+namespace math {
+class Matrix
+{
+public:
+    void sub_00660970(float angle);
+    void sub_006609D0(float angle);
+    void sub_00660A30(float angle);
+    float m[4][4];
+};
+}
+
+void math::Matrix::sub_006609D0(float angle)
+{
+    float cosine;
+    float sine;
+    SinCos(angle, &sine, &cosine);
+    m[0][0] = cosine;
+    m[0][1] = 0.0f;
+    m[0][2] = -sine;
+    m[1][0] = 0.0f;
+    m[1][1] = 1.0f;
+    m[1][2] = 0.0f;
+    m[2][0] = sine;
+    m[2][1] = 0.0f;
+    m[2][2] = cosine;
+}
+
+// ============================================================================
+// [VERIFIED] sub_00660A30 (0x00660A30, 90 B)
+// By: RRutherrfordd (Founder) | Flags: /O2 /Ot /Oy /G6 /Gd /GR /EHsc /Zp4
+// ============================================================================
+// bin: pc
+// va: 0x00660A30
+// what: Fills the matrix's 3x3 part with a rotation about the Z axis by the angle (radians).
+// tool: Claude Opus 5.5
+
+// Sine and cosine of one angle at once. The compiler never emits fsincos from C++; the game's math
+// library used it directly, and so does this helper (AGENTS.md rule 3, the fsincos exception).
+inline void SinCos(float angle, float* sine, float* cosine)
+{
+    __asm {
+        fld angle
+        fsincos
+        mov edx, cosine
+        fstp dword ptr [edx]
+        mov edx, sine
+        fstp dword ptr [edx]
+    }
+}
+
+namespace math {
+class Matrix
+{
+public:
+    void sub_00660970(float angle);
+    void sub_006609D0(float angle);
+    void sub_00660A30(float angle);
+    float m[4][4];
+};
+}
+
+void math::Matrix::sub_00660A30(float angle)
+{
+    float cosine;
+    float sine;
+    SinCos(angle, &sine, &cosine);
+    m[0][0] = cosine;
+    m[0][1] = sine;
+    m[0][2] = 0.0f;
+    m[1][0] = -sine;
+    m[1][1] = cosine;
+    m[1][2] = 0.0f;
+    m[2][0] = 0.0f;
+    m[2][1] = 0.0f;
+    m[2][2] = 1.0f;
+}
+
+// ============================================================================
+// [VERIFIED] sub_00660A90 (0x00660A90, 251 B)
+// By: RRutherrfordd (Founder) | Flags: /O2 /Ot /Oy /G6 /Gd /GR /EHsc /Zp4
+// ============================================================================
+// bin: pc
+// va: 0x00660A90
+// what: Fills the matrix's 3x3 part with the rotation about X, then Y, then Z by the three angles
+// what: given (radians), using one fsincos per angle.
+// tool: Claude Opus 5.5
+
+// Sine and cosine of one angle at once. The compiler never emits fsincos from C++; the game's math
+// library used it directly, and so does this helper (AGENTS.md rule 3, the fsincos exception).
+inline void SinCos(float angle, float* sine, float* cosine)
+{
+    __asm {
+        fld angle
+        fsincos
+        mov edx, cosine
+        fstp dword ptr [edx]
+        mov edx, sine
+        fstp dword ptr [edx]
+    }
+}
+
+namespace math {
+class Matrix
+{
+public:
+    void sub_00660A90(float x, float y, float z);
+    float m[4][4];
+};
+}
+
+void math::Matrix::sub_00660A90(float x, float y, float z)
+{
+    float sy;
+    float cy;
+    float cz;
+    float sz;
+    float sx;
+    float cx;
+    SinCos(x, &sx, &cx);
+    SinCos(y, &sy, &cy);
+    SinCos(z, &sz, &cz);
+    float czcx = cz * cx;
+    float szsx = sz * sx;
+    float czsx = cz * sx;
+    float szcx = sz * cx;
+    m[0][0] = cz * cy;
+    m[0][1] = sz * cy;
+    m[0][2] = -sy;
+    m[1][0] = czsx * sy - szcx;
+    m[1][1] = szsx * sy + czcx;
+    m[1][2] = cy * sx;
+    m[2][0] = czcx * sy + szsx;
+    m[2][1] = szcx * sy - czsx;
+    m[2][2] = cy * cx;
+}
+
+// ============================================================================
+// [VERIFIED] sub_00660B90 (0x00660B90, 245 B)
+// By: RRutherrfordd (Founder) | Flags: /O2 /Ot /Oy /G6 /Gd /GR /EHsc /Zp4
+// ============================================================================
+// bin: pc
+// va: 0x00660B90
+// what: Fills the matrix's 3x3 part with a rotation from three angles (radians) in the other order
+// what: (heading-pitch-roll style), using one fsincos per angle.
+// tool: Claude Opus 5.5
+
+// Sine and cosine of one angle at once. The compiler never emits fsincos from C++; the game's math
+// library used it directly, and so does this helper (AGENTS.md rule 3, the fsincos exception).
+inline void SinCos(float angle, float* sine, float* cosine)
+{
+    __asm {
+        fld angle
+        fsincos
+        mov edx, cosine
+        fstp dword ptr [edx]
+        mov edx, sine
+        fstp dword ptr [edx]
+    }
+}
+
+namespace math {
+class Matrix
+{
+public:
+    void sub_00660B90(float a, float b, float c);
+    float m[4][4];
+};
+}
+
+void math::Matrix::sub_00660B90(float a, float b, float c)
+{
+    float s1;
+    float c1;
+    float s3;
+    float c3;
+    float s2;
+    float c2;
+    SinCos(a, &s1, &c1);
+    SinCos(b, &s2, &c2);
+    SinCos(c, &s3, &c3);
+    float s3s2 = s3 * s2;
+    float c3s2 = c3 * s2;
+    float s3c2 = s3 * c2;
+    float c3c2 = c3 * c2;
+    m[0][0] = s3s2 * s1 + c3c2;
+    m[0][1] = s3 * c1;
+    m[0][2] = s1 * s3c2 - c3s2;
+    m[1][0] = c3s2 * s1 - s3c2;
+    m[1][1] = c3 * c1;
+    m[1][2] = c3c2 * s1 + s3s2;
+    m[2][0] = s2 * c1;
+    m[2][1] = -s1;
+    m[2][2] = c2 * c1;
+}
+
+// ============================================================================
 // [VERIFIED] sub_00660C90 = math::Matrix::FillTranslate (0x00660C90, 24 B)
 // By: NoahBPeterson | Flags: /O2 /Ot /Oy /G6 /Gd /GR /EHsc /Zp4
 // ============================================================================
@@ -325556,6 +326758,96 @@ void Quaternion::Normalize()
     z *= scale;
     w *= scale;
 }
+}
+
+// ============================================================================
+// [VERIFIED] sub_00662450 (0x00662450, 86 B)
+// By: RRutherrfordd (Founder) | Flags: /O2 /Ot /Oy /G6 /Gd /GR /EHsc /Zp4
+// ============================================================================
+// bin: pc
+// va: 0x00662450
+// what: Builds a rotation quaternion from an angle (radians) and an axis: w = cos(angle/2), and x, y, z the
+// what: axis times sin(angle/2).
+// tool: Claude Opus 5.5
+
+// Sine and cosine of one angle at once. The compiler never emits fsincos from C++; the game's math
+// library used it directly, and so does this helper (AGENTS.md rule 3, the fsincos exception).
+inline void SinCos(float angle, float* sine, float* cosine)
+{
+    __asm {
+        fld angle
+        fsincos
+        mov edx, cosine
+        fstp dword ptr [edx]
+        mov edx, sine
+        fstp dword ptr [edx]
+    }
+}
+
+namespace math {
+struct Vector
+{
+    float x;
+    float y;
+    float z;
+};
+}
+
+// A rotation as a quaternion (x, y, z, w).
+class Class_00662450
+{
+public:
+    void sub_00662450(float angle, const math::Vector& axis);
+    float x;
+    float y;
+    float z;
+    float w;
+};
+
+void Class_00662450::sub_00662450(float angle, const math::Vector& axis)
+{
+    float sine;
+    SinCos(angle * 0.5f, &sine, &w);
+    x = sine * axis.x;
+    y = sine * axis.y;
+    z = sine * axis.z;
+}
+
+// ============================================================================
+// [VERIFIED] sub_00662D00 (0x00662D00, 117 B)
+// By: RRutherrfordd (Founder) | Flags: /O2 /Ot /Oy /G6 /Gd /GR /EHsc /Zp4
+// ============================================================================
+// bin: pc
+// va: 0x00662D00
+// what: Turns spherical coordinates (radius, then two angles in radians) into x, y and z.
+// tool: Claude Opus 5.5
+
+// Sine and cosine of one angle at once. The compiler never emits fsincos from C++; the game's math
+// library used it directly, and so does this helper (AGENTS.md rule 3, the fsincos exception).
+inline void SinCos(float angle, float* sine, float* cosine)
+{
+    __asm {
+        fld angle
+        fsincos
+        mov edx, cosine
+        fstp dword ptr [edx]
+        mov edx, sine
+        fstp dword ptr [edx]
+    }
+}
+
+void __cdecl sub_00662D00(float radius, float a, float b, float* x, float* y, float* z)
+{
+    float sb;
+    float sa;
+    float cb;
+    float ca;
+    SinCos(b, &sb, &cb);
+    SinCos(a, &sa, &ca);
+    float r = sb * radius;
+    *x = r * ca;
+    *y = r * sa;
+    *z = cb * radius;
 }
 
 // ============================================================================
@@ -328055,6 +329347,43 @@ extern "C" void __fastcall sub_0066C0C0(Self_0066C0C0* self)
     self->m_b8 = 0;
     self->m_b4 = 0;
     self->m_b0 = 0;
+}
+
+// ============================================================================
+// [VERIFIED] sub_0066C140 (0x0066C140, 53 B)
+// By: RRutherrfordd (Founder) | Flags: /O2 /Ot /Oy /G6 /Gd /GR /EHsc /Zp4
+// ============================================================================
+// bin: pc
+// va: 0x0066C140
+// what: Sets the object's stored sine (+0x74) and cosine (+0x70) from half the angle given (radians).
+// tool: Claude Opus 5.5
+
+// Sine and cosine of one angle at once. The compiler never emits fsincos from C++; the game's math
+// library used it directly, and so does this helper (AGENTS.md rule 3, the fsincos exception).
+inline void SinCos(float angle, float* sine, float* cosine)
+{
+    __asm {
+        fld angle
+        fsincos
+        mov edx, cosine
+        fstp dword ptr [edx]
+        mov edx, sine
+        fstp dword ptr [edx]
+    }
+}
+
+class Class_0066C140
+{
+public:
+    void sub_0066C140(float angle);
+    char m_Pad00[0x70];
+    float m_Cosine;     // +0x70
+    float m_Sine;       // +0x74
+};
+
+void Class_0066C140::sub_0066C140(float angle)
+{
+    SinCos(angle * 0.5f, &m_Sine, &m_Cosine);
 }
 
 // ============================================================================
