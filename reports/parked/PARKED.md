@@ -134,3 +134,6 @@ files that contain it). They do not count toward the verified totals.
 
 | [PC 0x00698CE0](near_misses/pc_00698CE0.cpp) pure3d::BillboardObjectLoader: loads a billboard quad group | 1684/1772 (/G7) | code matches; register choice is one place off from the 0x1700B chunk on, and in the 0x121204 call. Tries listed in the file |
 | [PC 0x00668EC0](near_misses/pc_00668EC0.cpp) pure3d::SkeletonLoader: loads a skeleton | 137/1431 (/G7; 169 differing lines of about 600) | structure matches; register choice (`this` and the joint count), two name buffers in swapped stack slots, and the static string-copy helper's register argument. Tries listed in the file |
+| [PC 0x0064AC70](near_misses/pc_0064AC70.cpp) pure3d::d3dDevice (lead): checks which texture formats the device supports | 1332/1340 (/G7) | one store scheduled before the vtable load instead of after it. Tries listed in the file |
+| [PC 0x0062E510](near_misses/pc_0062E510.cpp) VehicleTemplate::vfunc_04: resolves the template's named parts | 904/1011 (/G7) | one store order and an ebx/edi swap in the second half; needs typed members and dynamic_cast. Tries listed in the file |
+| [PC 0x005A7330](near_misses/pc_005A7330.cpp) IntimidationHUD::vfunc_29: lays out the intimidation meter | 1163/1165 (/G7) | two loads of one add in the other order (m_D4/m_E0). Tries listed in the file |
