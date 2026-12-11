@@ -252,7 +252,8 @@ is the game's own: each is in the PC 1.00.2 file once. No name on the page is mi
 **Matched (4 of 6, every one `VERIFIED` by `portal/verify.py`, kept in `reports/to_submit/`):** 0x005CCD30 (A),
 0x00510A20 (E), 0x00510FE0 (D), 0x005106D0 (C).
 
-**Near miss:** 0x00511170 (B.2), 643 of 651 bytes. **Not started:** 0x00510CD0 (B.1).
+**Matched later the same day (a further writing session, Claude for RRutherrfordd, same rules):** 0x00511170
+(B.2), from a version an earlier session had kept but not committed, and 0x00510CD0 (B.1). All six are matched.
 
 **What the compiles showed beyond the page:**
 
@@ -287,3 +288,12 @@ is the game's own: each is in the PC 1.00.2 file once. No name on the page is mi
   or a member of the pair or the character, and which vector is the receiver and which the argument?
 * B.2, step 6: what type does "aim at" (0x004FB550) take as its first parameter? The game passes a 0x14-byte
   record (zero, vector, zero), built from the vector at the call.
+
+**B.1 (0x00510CD0), what its compiles showed:**
+
+* The alert status is read into a local `int` before the test (`mov eax, [eax+0xAC]; cmp eax, 3`); testing the
+  member in place gives `cmp dword ptr [eax+0xAC], 3` and moves every register after it.
+* Step 4.3's distance is taken in its own block: the character is fetched into a local reference only once the
+  near miss is known to be above zero, and a flag says whether to search. Written as one condition with `||`,
+  the compiler keeps the position's address (`add eax, 0x64`) instead of folding it into each `fsub`.
+* The pair is assigned with an explicit call of 0x00427260 on a temporary built from the character.
