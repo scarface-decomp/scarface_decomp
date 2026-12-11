@@ -99,7 +99,7 @@ gun-visible reaction" (`bool`), 0x004F7BA0 that reaction's weight (`int`), 0x004
 action" (returns a status `int`: 2 finished, 0 cannot complete), 0x0050EDE0 "may synchronise to free roaming"
 (`bool`). `AIBehavior` (through 0x0050D6C0): 0x004FA490 "get-clear timer is active", 0x004FA4B0 "start the
 get-clear timer" (`int` milliseconds), 0x004FB480 "stop" (SPEC-027 B.0), 0x004FB550 "aim at" (`const vector&`,
-`bool` with the default `true`). `AttractPointManager` (its static instance getter 0x00518E30): 0x00518F00
+`bool` with the default `true`). The attract-point registry (one shared instance, returned by 0x00518E30): 0x00518F00
 "largest range for a character" (`bool (unsigned int id, float* out)`), 0x00519A80 "point assigned to a
 character" (`AttractPoint* (unsigned int id)`), 0x00518F40 "the character was snapped to it" (`bool (unsigned
 int id)`); its +0xC0 is its set of attract points. `AttractPoint`: 0x00519830 "make sure it is not suppressing"
