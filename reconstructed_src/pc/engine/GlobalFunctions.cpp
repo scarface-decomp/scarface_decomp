@@ -1,8 +1,8 @@
 // ============================================================================
-// SCARFACE: THE WORLD IS YOURS — Retail PC Scarface.exe v1.00.2, engine/GlobalFunctions.cpp (11655 verified)
+// SCARFACE: THE WORLD IS YOURS — Retail PC Scarface.exe v1.00.2, engine/GlobalFunctions.cpp (11699 verified)
 // GENERATED from reports/verified_registry.json by portal/tools/registry_outputs.py. Do not edit.
-// PROGRESS: 11,655 of 16,930 functions matched (68.84%). NOT COMPLETE YET.
-// The 5,275 still to do are listed in their place in Original_Binary_Order_PC_1002.cpp as "// [TODO] address name (size)"
+// PROGRESS: 11,699 of 16,930 functions matched (69.10%). NOT COMPLETE YET.
+// The 5,231 still to do are listed in their place in Original_Binary_Order_PC_1002.cpp as "// [TODO] address name (size)"
 // lines, so you can see what is missing and where; matched ones are the C++ itself.
 // Every [VERIFIED] block compiled byte-for-byte with Microsoft (R) 32-bit C/C++ Optimizing Compiler Version 13.10.3052 for 80x86.
 // Blocks marked 'excerpt' are cut from the named source file and are built from that file;
@@ -626,6 +626,44 @@ void* Class_004016E0::sub_004016E0()
     sub_004015D0();
 L_16:
     return &m_Field04;
+}
+
+// ============================================================================
+// [VERIFIED] sub_00401790 (0x00401790, 64 B)
+// By: RRutherrfordd (Founder) | Flags: /O2 /Ot /Oy /G6 /Gd /GR /EHsc /Zp4
+// ============================================================================
+// bin: pc
+// va: 0x00401790
+// what: Refreshes the 3-number value kept at +4 from 0x00401700 and answers a copy of it.
+// tool: Claude Opus 5.5
+
+struct Class_00401790_Vector
+{
+    float x;
+    float y;
+    float z;
+    Class_00401790_Vector& operator=(const Class_00401790_Vector& o)
+    {
+        x = o.x;
+        y = o.y;
+        z = o.z;
+        return *this;
+    }
+};
+
+class Class_00401790
+{
+public:
+    Class_00401790_Vector sub_00401700();
+    Class_00401790_Vector sub_00401790();
+    int m_Field00;
+    Class_00401790_Vector m_Value;  // +0x04
+};
+
+Class_00401790_Vector Class_00401790::sub_00401790()
+{
+    m_Value = sub_00401700();
+    return m_Value;
 }
 
 // ============================================================================
@@ -3151,6 +3189,40 @@ L_3D:
 }
 
 // ============================================================================
+// [VERIFIED] sub_00402880 (0x00402880, 60 B)
+// By: RRutherrfordd (Founder) | Flags: /O2 /Ot /Oy /G7 /Gd /GR /EHsc /Zp4
+// ============================================================================
+// bin: pc
+// va: 0x00402880
+// what: Stores the value given at +0x1B0; when bit 0 of +0x1A0 or bit 7 of +0x198 is set or a value was
+// what: already stored there, first sets bits 0 and 1 of the flags at +0x19C.
+// tool: Claude Opus 5.5
+
+class Class_00402880
+{
+public:
+    void sub_00402880(int value);
+    char m_Pad00[0x198];
+    unsigned char m_Field198;   // +0x198
+    char m_Pad199[3];
+    unsigned int m_Flags19C;    // +0x19C
+    unsigned char m_Field1A0;   // +0x1A0
+    char m_Pad1A1[0xF];
+    int m_Field1B0;             // +0x1B0
+};
+
+void Class_00402880::sub_00402880(int value)
+{
+    bool busy = (m_Field1A0 & 1) || m_Field1B0 != 0 || (m_Field198 & 0x80);
+    if (busy) {
+        m_Flags19C |= 3;
+        m_Field1B0 = value;
+    } else {
+        m_Field1B0 = value;
+    }
+}
+
+// ============================================================================
 // [VERIFIED] sub_004028C0 (0x004028C0, 39 B)
 // By: RRutherrfordd (Founder) | Flags: /O2 /Ot /Oy /G6 /Gd /GR /EHsc /Zp4
 // ============================================================================
@@ -3314,6 +3386,29 @@ void Class_00402A10::sub_00402A10()
 }
 
 // ============================================================================
+// [VERIFIED] sub_00402A40 (0x00402A40, 41 B)
+// By: RRutherrfordd (Founder) | Flags: /O2 /Ot /Oy /G7 /Gd /GR /EHsc /Zp4
+// ============================================================================
+// bin: pc
+// va: 0x00402A40
+// what: Whether two numbers are within the given distance of each other (1 or 0).
+// tool: Claude Opus 5.5
+
+inline float Abs(float value)
+{
+    *(int*)&value &= 0x7FFFFFFF;
+    return value;
+}
+
+int __cdecl sub_00402A40(float a, float b, float distance)
+{
+    if (Abs(a - b) <= distance) {
+        return 1;
+    }
+    return 0;
+}
+
+// ============================================================================
 // [VERIFIED] sub_00402A70 (0x00402A70, 37 B)
 // By: RRutherrfordd (Founder) | Flags: /O2 /Ot /Oy /G6 /Gd /GR /EHsc /Zp4
 // What it does: Returns a vector scaled by a number (number on the left).
@@ -3403,6 +3498,43 @@ public:
 int Class_00402D20::sub_00402D20()
 {
     return *(int*)(m_Field50 + 16);
+}
+
+// ============================================================================
+// [VERIFIED] sub_00402D30 (0x00402D30, 39 B)
+// By: RRutherrfordd (Founder) | Flags: /O2 /Ot /Oy /G7 /Gd /GR /EHsc /Zp4
+// ============================================================================
+// bin: pc
+// va: 0x00402D30
+// what: The byte at position i of the list kept through +0x190, or 0xFFFF when i is past its end or the
+// what: byte is 0xFF.
+// tool: Claude Opus 5.5
+
+struct Class_00402D30_Bytes
+{
+    unsigned int size() const { return m_End - m_Begin; }
+    unsigned char& operator[](unsigned int i) { return m_Begin[i]; }
+    unsigned char* m_Begin;     // +0x00
+    unsigned char* m_End;       // +0x04
+};
+
+class Class_00402D30
+{
+public:
+    int sub_00402D30(unsigned int i);
+    char m_Pad00[0x190];
+    Class_00402D30_Bytes* m_Bytes;  // +0x190
+};
+
+int Class_00402D30::sub_00402D30(unsigned int i)
+{
+    if (i < m_Bytes->size()) {
+        unsigned char value = (*m_Bytes)[i];
+        if (value < 0xFF) {
+            return value;
+        }
+    }
+    return 0xFFFF;
 }
 
 // ============================================================================
@@ -5164,6 +5296,39 @@ L_06:
 }
 
 // ============================================================================
+// [VERIFIED] sub_00409670 (0x00409670, 45 B)
+// By: RRutherrfordd (Founder) | Flags: /O2 /Ot /Oy /G7 /Gd /GR /EHsc /Zp4
+// ============================================================================
+// bin: pc
+// va: 0x00409670
+// what: Stores a 16-byte value as entry i of the table at +0x14 and sets bit 1 of the flags at +0x1D.
+// tool: Claude Opus 5.5
+
+struct Class_00409670_Entry
+{
+    float x;
+    float y;
+    float z;
+    float w;
+};
+
+class Class_00409670
+{
+public:
+    void sub_00409670(int i, const Class_00409670_Entry* value);
+    char m_Pad00[0x14];
+    Class_00409670_Entry* m_Entries;    // +0x14
+    char m_Pad18[5];
+    unsigned char m_Flags1D;            // +0x1D
+};
+
+void Class_00409670::sub_00409670(int i, const Class_00409670_Entry* value)
+{
+    m_Entries[i] = *value;
+    m_Flags1D |= 2;
+}
+
+// ============================================================================
 // [VERIFIED] sub_004096A0 (0x004096A0, 39 B)
 // By: dnb4ever | Flags: /O2 /Ot /Oy /G7 /Gd /GR /EHsc /Zp4
 // What it does: Searches a table of 42 values for the given one and returns its position, or 43 if absent.
@@ -6827,6 +6992,48 @@ int Class_0040AC70::sub_0040AC70()
 }
 
 // ============================================================================
+// [VERIFIED] sub_0040AC80 (0x0040AC80, 52 B)
+// By: RRutherrfordd (Founder) | Flags: /O2 /Ot /Oy /G6 /Gd /GR /EHsc /Zp4
+// ============================================================================
+// bin: pc
+// va: 0x0040AC80
+// what: Answers the opposite direction of the one given (every part turned round), says it has one, and
+// what: clears the number at +0x164.
+// tool: Claude Opus 5.5
+
+struct Class_0040AC80_Vector
+{
+    float x;
+    float y;
+    float z;
+    Class_0040AC80_Vector() {}
+    Class_0040AC80_Vector(float ax, float ay, float az) : x(ax), y(ay), z(az) {}
+    Class_0040AC80_Vector& operator=(const Class_0040AC80_Vector& o)
+    {
+        x = o.x;
+        y = o.y;
+        z = o.z;
+        return *this;
+    }
+    Class_0040AC80_Vector operator-() const { return Class_0040AC80_Vector(-x, -y, -z); }
+};
+
+class Class_0040AC80
+{
+public:
+    virtual void sub_0040AC80(int a1, const Class_0040AC80_Vector* direction, bool* found, Class_0040AC80_Vector* result);
+    char m_Pad04[0x160];
+    int m_Field164;     // +0x164
+};
+
+void Class_0040AC80::sub_0040AC80(int a1, const Class_0040AC80_Vector* direction, bool* found, Class_0040AC80_Vector* result)
+{
+    *found = true;
+    *result = -*direction;
+    m_Field164 = 0;
+}
+
+// ============================================================================
 // [VERIFIED] sub_0040ACC0 (0x0040ACC0, 7 B)
 // By: RRutherrfordd (Founder) | Flags: /O2 /Ot /Oy /G6 /Gd /GR /EHsc /Zp4
 // ============================================================================
@@ -6847,6 +7054,63 @@ public:
 void* Class_0040ACC0::sub_0040ACC0()
 {
     return &m_Field1B0;
+}
+
+// ============================================================================
+// [VERIFIED] sub_0040ACD0 (0x0040ACD0, 67 B)
+// By: RRutherrfordd (Founder) | Flags: /O2 /Ot /Oy /G6 /Gd /GR /EHsc /Zp4
+// ============================================================================
+// bin: pc
+// va: 0x0040ACD0
+// what: False only when the object at 0x00825A78 is the one the part at +8 holds at +0x50, 0x0056B9F0 of
+// what: what 0x0056C6E0 answers is false, and the entry of the table at 0x007BC450 for the kind at +0x168
+// what: is 4; true otherwise.
+// tool: Claude Opus 5.5
+
+struct Class_0040ACD0_Part
+{
+    char m_Pad00[0x50];
+    void* m_Field50;    // +0x50
+};
+
+class Class_0040ACD0_Thing
+{
+public:
+    bool sub_0056B9F0();
+};
+
+extern "C" void* DAT_00825A78;
+extern "C" int DAT_007BC450[];
+Class_0040ACD0_Thing* __cdecl sub_0056C6E0();
+
+class Class_0040ACD0
+{
+public:
+    bool sub_0040ACD0();
+    int IsPlayer()
+    {
+        if (DAT_00825A78 && m_Part->m_Field50 == DAT_00825A78) {
+            return 1;
+        }
+        return 0;
+    }
+    int m_Field00;
+    int m_Field04;
+    Class_0040ACD0_Part* m_Part;    // +0x08
+    char m_Pad0C[0x15C];
+    int m_Kind;                     // +0x168
+};
+
+bool Class_0040ACD0::sub_0040ACD0()
+{
+    bool result = true;
+    if (!IsPlayer()) {
+        return true;
+    }
+    if (sub_0056C6E0()->sub_0056B9F0() || DAT_007BC450[m_Kind] != 4) {
+        result = false;
+    }
+    return result;
 }
 
 // ============================================================================
@@ -8035,6 +8299,166 @@ float Self::sub_0040CF20() {
   }
   if (f160 == 3) return DAT_007b8fcc;
   return DAT_007b8fc8;
+}
+
+// ============================================================================
+// [VERIFIED] sub_0040D0D0 (0x0040D0D0, 54 B)
+// By: RRutherrfordd (Founder) | Flags: /O2 /Ot /Oy /G6 /Gd /GR /EHsc /Zp4
+// ============================================================================
+// bin: pc
+// va: 0x0040D0D0
+// what: Finds an animation by name in the inventory section given (0x0047E700 finds the section; the
+// what: section's look-up, slot +0x10, is handed a caster to pure3d::Animation). 0 when there is no section.
+// tool: Claude Opus 5.5
+
+namespace pure3d { class Animation; }
+
+namespace content { namespace LoadInventory {
+class Caster
+{
+public:
+    virtual void vfunc_00(int a1) = 0;
+};
+template <class T0> class DynamicCaster : public Caster
+{
+public:
+    DynamicCaster() {}
+    virtual void vfunc_00(int a1);
+};
+} }
+
+// An inventory section.
+class Class_0040D0D0_Section
+{
+public:
+    virtual void vfunc_00();
+    virtual void vfunc_01();
+    virtual void vfunc_02();
+    virtual void vfunc_03();
+    virtual void* Find(content::LoadInventory::Caster* caster, const char* name);
+};
+
+extern "C" Class_0040D0D0_Section* __cdecl sub_0047E700(const char* section);
+
+pure3d::Animation* __cdecl sub_0040D0D0(const char* name, const char* sectionName)
+{
+    pure3d::Animation* result = 0;
+    Class_0040D0D0_Section* section = sub_0047E700(sectionName);
+    if (section) {
+        content::LoadInventory::DynamicCaster<pure3d::Animation> caster;
+        result = (pure3d::Animation*)section->Find(&caster, name);
+    }
+    return result;
+}
+
+// ============================================================================
+// [VERIFIED] sub_0040D110 (0x0040D110, 56 B)
+// By: RRutherrfordd (Founder) | Flags: /O2 /Ot /Oy /G6 /Gd /GR /EHsc /Zp4
+// ============================================================================
+// bin: pc
+// va: 0x0040D110
+// what: Finds an animation in the inventory section given, by the name an object starts with (its first
+// what: field); same look-up as 0x0040D0D0, written in place. 0 when there is no section.
+// tool: Claude Opus 5.5
+
+namespace pure3d { class Animation; }
+
+namespace content { namespace LoadInventory {
+class Caster
+{
+public:
+    virtual void vfunc_00(int a1) = 0;
+};
+template <class T0> class DynamicCaster : public Caster
+{
+public:
+    DynamicCaster() {}
+    virtual void vfunc_00(int a1);
+};
+} }
+
+// An inventory section.
+class Class_0040D110_Section
+{
+public:
+    virtual void vfunc_00();
+    virtual void vfunc_01();
+    virtual void vfunc_02();
+    virtual void vfunc_03();
+    virtual void* Find(content::LoadInventory::Caster* caster, const char* name);
+};
+
+extern "C" Class_0040D110_Section* __cdecl sub_0047E700(const char* section);
+
+inline pure3d::Animation* FindAnimation(const char* name, const char* sectionName)
+{
+    pure3d::Animation* result = 0;
+    Class_0040D110_Section* section = sub_0047E700(sectionName);
+    if (section) {
+        content::LoadInventory::DynamicCaster<pure3d::Animation> caster;
+        result = (pure3d::Animation*)section->Find(&caster, name);
+    }
+    return result;
+}
+
+// Something that starts with a name.
+struct Class_0040D110_Name
+{
+    const char* m_Text;
+};
+
+pure3d::Animation* __cdecl sub_0040D110(const Class_0040D110_Name* name, const char* sectionName)
+{
+    return FindAnimation(name->m_Text, sectionName);
+}
+
+// ============================================================================
+// [VERIFIED] sub_0040D260 (0x0040D260, 72 B)
+// By: RRutherrfordd (Founder) | Flags: /O2 /Ot /Oy /G6 /Gd /GR /EHsc /Zp4
+// ============================================================================
+// bin: pc
+// va: 0x0040D260
+// what: When bit 5 of the flags at +0x22C is set, answers the opposite of the direction at +0x1A4 and says it
+// what: has one; then hands the second argument to 0x0040CC00 with the table at 0x007FD3C8.
+// tool: Claude Opus 5.5
+
+struct Class_0040D260_Vector
+{
+    float x;
+    float y;
+    float z;
+    Class_0040D260_Vector() {}
+    Class_0040D260_Vector(float ax, float ay, float az) : x(ax), y(ay), z(az) {}
+    Class_0040D260_Vector& operator=(const Class_0040D260_Vector& o)
+    {
+        x = o.x;
+        y = o.y;
+        z = o.z;
+        return *this;
+    }
+    Class_0040D260_Vector operator-() const { return Class_0040D260_Vector(-x, -y, -z); }
+};
+
+extern "C" char DAT_007FD3C8[];
+
+class Class_0040D260
+{
+public:
+    virtual void sub_0040D260(int a1, int a2, bool* found, Class_0040D260_Vector* result);
+    void sub_0040CC00(void* table, int a2);
+    char m_Pad04[0x1A0];
+    Class_0040D260_Vector m_Direction;  // +0x1A4
+    char m_Pad1B0[0x7C];
+    unsigned char m_Flags22C;           // +0x22C
+};
+
+void Class_0040D260::sub_0040D260(int a1, int a2, bool* found, Class_0040D260_Vector* result)
+{
+    if (m_Flags22C & 0x20) {
+        *found = true;
+        *result = -m_Direction;
+    }
+    sub_0040CC00(DAT_007FD3C8, a2);
 }
 
 // ============================================================================
@@ -23120,6 +23544,44 @@ void __cdecl sub_0041EF80(void)
 }
 
 // ============================================================================
+// [VERIFIED] sub_0041EFB0 = SoundFadeTrack::SoundFadeTrack (0x0041EFB0, 43 B)
+// By: RRutherrfordd (Founder) | Flags: /O2 /Ot /Oy /G6 /Gd /GR /EHsc /Zp4
+// ============================================================================
+// verify: python portal/verify.py reports/to_submit/pc_0041EFB0.cpp --va 0x0041EFB0 --bin pc --match '??0SoundFadeTrack@@QAE@XZ'
+// bin: pc
+// va: 0x0041EFB0
+// what: Constructor of SoundFadeTrack: builds its TimedFightTrack base, sets the time at +0x1C to 500 and the
+// what: flag at +0x20, and clears the 256-character text at +0x21.
+// tool: Claude Opus 5.5
+
+#include <string.h>
+
+class TimedFightTrack
+{
+public:
+    TimedFightTrack();
+    virtual ~TimedFightTrack();
+    char m_Pad04[0x18];
+};
+
+class SoundFadeTrack : public TimedFightTrack
+{
+public:
+    SoundFadeTrack();
+    virtual ~SoundFadeTrack();
+    float m_Field1C;        // +0x1C
+    bool m_Field20;         // +0x20
+    char m_Name[0x100];     // +0x21
+};
+
+SoundFadeTrack::SoundFadeTrack()
+{
+    m_Field1C = 500.0f;
+    m_Field20 = true;
+    memset(m_Name, 0, sizeof(m_Name));
+}
+
+// ============================================================================
 // [VERIFIED] sub_0041EFE0 = SoundFadeTrack::~SoundFadeTrack (0x0041EFE0, 11 B)
 // By: RRutherrfordd (Founder) | Flags: /O2 /Ot /Oy /G6 /Gd /GR /EHsc /Zp4
 // ============================================================================
@@ -23164,6 +23626,32 @@ public:
 void* Class_0041EFF0::sub_0041EFF0()
 {
     return ((char*)this + 0x21);
+}
+
+// ============================================================================
+// [VERIFIED] sub_0041F000 (0x0041F000, 33 B)
+// By: RRutherrfordd (Founder) | Flags: /O2 /Ot /Oy /G7 /Gd /GR /EHsc /Zp4
+// ============================================================================
+// bin: pc
+// va: 0x0041F000
+// what: Copies the name given into the text at +0x21 and answers true.
+// tool: Claude Opus 5.5
+
+#include <string.h>
+#pragma intrinsic(strcpy)
+
+class Class_0041F000
+{
+public:
+    bool sub_0041F000(const char* name);
+    char m_Pad00[0x21];
+    char m_Name[0x20];  // +0x21
+};
+
+bool Class_0041F000::sub_0041F000(const char* name)
+{
+    strcpy(m_Name, name);
+    return true;
 }
 
 // ============================================================================
@@ -24758,6 +25246,38 @@ int Class_004205A0::sub_004205A0(int a1, float a2, int a3)
     m_Field04 = (*(float*)(a3 + 4) * a2) + *(float*)(a1 + 4);
     m_Field08 = (*(float*)(a3 + 8) * a2) + *(float*)(a1 + 8);
     return a3;
+}
+
+// ============================================================================
+// [VERIFIED] sub_004205D0 (0x004205D0, 81 B)
+// By: RRutherrfordd (Founder) | Flags: /O2 /Ot /Oy /G7 /Gd /GR /EHsc /Zp4
+// ============================================================================
+// bin: pc
+// va: 0x004205D0
+// what: The place of a name in the table at 0x00800BB8 (32-byte entries that start with their name; their
+// what: number is at 0x00801794), compared by the names' hashes (0x006DC190); -1 when it is not there.
+// tool: Claude Opus 5.5
+
+struct Class_004205D0_Entry
+{
+    char m_Name[0x20];
+};
+
+extern "C" unsigned int __cdecl sub_006DC190(const char* name, int a2);
+extern "C" Class_004205D0_Entry DAT_00800BB8[];
+extern "C" int DAT_00801794;
+
+int __cdecl sub_004205D0(const char* name)
+{
+    if (name) {
+        unsigned int hash = sub_006DC190(name, 0);
+        for (int i = 0; i < DAT_00801794; i++) {
+            if (hash == sub_006DC190(DAT_00800BB8[i].m_Name, 0)) {
+                return i;
+            }
+        }
+    }
+    return -1;
 }
 
 // ============================================================================
@@ -32501,6 +33021,43 @@ Class_00431200* Class_00431200::sub_00431200()
     m_Field04 = 2;
     m_Field00 = 0;
     return this;
+}
+
+// ============================================================================
+// [VERIFIED] sub_00431220 (0x00431220, 40 B)
+// By: RRutherrfordd (Founder) | Flags: /O2 /Ot /Oy /G7 /Gd /GR /EHsc /Zp4
+// ============================================================================
+// bin: pc
+// va: 0x00431220
+// what: For the kinds 0 and 1 (the byte at +4), frees the memory at +0 and clears the pointer.
+// tool: Claude Opus 5.5
+
+extern "C" void __cdecl OperatorDelete(void* memory);
+
+class Class_00431220
+{
+public:
+    void sub_00431220();
+    void* m_Memory;     // +0x00
+    char m_Kind;        // +0x04
+};
+
+void Class_00431220::sub_00431220()
+{
+    switch (m_Kind) {
+    case 0:
+        if (m_Memory) {
+            OperatorDelete(m_Memory);
+        }
+        m_Memory = 0;
+        break;
+    case 1:
+        if (m_Memory) {
+            OperatorDelete(m_Memory);
+        }
+        m_Memory = 0;
+        break;
+    }
 }
 
 // ============================================================================
@@ -82859,6 +83416,58 @@ public:
 template class ref<IRadFile>;
 
 // ============================================================================
+// [VERIFIED] sub_00488500 (0x00488500, 54 B)
+// By: RRutherrfordd (Founder) | Flags: /O2 /Ot /Oy /G6 /Gd /GR /EHsc /Zp4
+// ============================================================================
+// Same machine code as sub_0040D0D0 (PC 0x0040D0D0), which was matched first;
+// its addresses and names were swapped for this function's.
+// bin: pc
+// va: 0x00488500
+// what: Finds an animation by name in the inventory section given (0x0047E700 finds the section; the
+// what: section's look-up, slot +0x10, is handed a caster to pure3d::Animation). 0 when there is no section.
+// tool: Claude Opus 5.5
+
+namespace pure3d { class Animation; }
+
+namespace content { namespace LoadInventory {
+class Caster
+{
+public:
+    virtual void vfunc_00(int a1) = 0;
+};
+template <class T0> class DynamicCaster : public Caster
+{
+public:
+    DynamicCaster() {}
+    virtual void vfunc_00(int a1);
+};
+} }
+
+// An inventory section.
+class Class_00488500_Section
+{
+public:
+    virtual void vfunc_00();
+    virtual void vfunc_01();
+    virtual void vfunc_02();
+    virtual void vfunc_03();
+    virtual void* Find(content::LoadInventory::Caster* caster, const char* name);
+};
+
+extern "C" Class_00488500_Section* __cdecl sub_0047E700(const char* section);
+
+pure3d::Animation* __cdecl sub_00488500(const char* name, const char* sectionName)
+{
+    pure3d::Animation* result = 0;
+    Class_00488500_Section* section = sub_0047E700(sectionName);
+    if (section) {
+        content::LoadInventory::DynamicCaster<pure3d::Animation> caster;
+        result = (pure3d::Animation*)section->Find(&caster, name);
+    }
+    return result;
+}
+
+// ============================================================================
 // [VERIFIED] sub_00488810 (0x00488810, 147 B)
 // By: dnb4ever | Flags: /O2 /Ot /Oy /G7 /Gd /GR /EHsc /Zp4
 // What it does: Builds a display string from the text or a fallback name, copies it to a shared buffer, and draws it at the given spot.
@@ -94467,6 +95076,45 @@ struct Object
 void __cdecl sub_004A02F0(int a1, int a2, int a3, int a4, int a5, int a6)
 {
     ((Object*)a1)->sub_0049F210(a2, a3, a4, a5, a6);
+}
+
+// ============================================================================
+// [VERIFIED] sub_004A0320 (0x004A0320, 47 B)
+// By: RRutherrfordd (Founder) | Flags: /O2 /Ot /Oy /G7 /Gd /GR /EHsc /Zp4
+// ============================================================================
+// bin: pc
+// va: 0x004A0320
+// what: For a vehicle object whose flag 0x80 at +0x11C is set and that has the part at +0x78, hands
+// what: that part the name given (as a hashed key, 0x004182B0) with the value 1 (0x004A5D70).
+// tool: Claude Opus 5.5
+
+// A name kept as its hash; named for its constructor.
+class Class_004182B0
+{
+public:
+    Class_004182B0(const char* name);
+    unsigned int m_Hash;
+};
+
+class Class_004A0320_Part
+{
+public:
+    void sub_004A5D70(const Class_004182B0& key, int value);
+};
+
+struct Class_004A0320_Object
+{
+    char m_Pad00[0x78];
+    Class_004A0320_Part* m_Part78;      // +0x78
+    char m_Pad7C[0xA0];
+    unsigned char m_Flags11C;           // +0x11C
+};
+
+void __cdecl sub_004A0320(Class_004A0320_Object* object, const char* name)
+{
+    if ((object->m_Flags11C & 0x80) && object->m_Part78) {
+        object->m_Part78->sub_004A5D70(Class_004182B0(name), 1);
+    }
 }
 
 // ============================================================================
@@ -112631,6 +113279,43 @@ bool Class_004C3560::sub_004C3560(int a1)
 }
 
 // ============================================================================
+// [VERIFIED] sub_004C3600 (0x004C3600, 53 B)
+// By: RRutherrfordd (Founder) | Flags: /O2 /Ot /Oy /G7 /Gd /GR /EHsc /Zp4
+// ============================================================================
+// bin: pc
+// va: 0x004C3600
+// what: For wheel number i (when there is one) answers the number at +0x18 of its 548-byte record divided by
+// what: what 0x004E1220 gives for that wheel; 0 for a number past the last wheel.
+// tool: Claude Opus 5.5
+
+struct Class_004C3600_Wheel
+{
+    float sub_004E1220();
+    char m_Pad00[0x18];
+    float m_Field18;        // +0x18
+    char m_Pad1C[0x208];
+};
+
+class ActiveWheeledVehicleObject
+{
+public:
+    float sub_004C3600(int i);
+    char m_Pad00[0xC];
+    int m_WheelCount;                   // +0x0C
+    Class_004C3600_Wheel* m_Wheels;     // +0x10
+};
+
+float ActiveWheeledVehicleObject::sub_004C3600(int i)
+{
+    float result = 0.0f;
+    if (i < m_WheelCount) {
+        float value = m_Wheels[i].m_Field18;
+        result = value / m_Wheels[i].sub_004E1220();
+    }
+    return result;
+}
+
+// ============================================================================
 // [VERIFIED] sub_004C3670 (0x004C3670, 45 B)
 // By: dnb4ever | Flags: /O2 /Ot /Oy /G7 /Gd /GR /EHsc /Zp4
 // What it does: Returns a value from the indexed record's sub-object through a virtual call, or zero when out of range.
@@ -112978,6 +113663,70 @@ Class_004C39A0::~Class_004C39A0()
         sub_0070290D(t1, 548, *(int*)(t1 + -4), (int)sub_004E22E0);
         sub_0043CE70(t1 + -4);
         m_Field10 = 0;
+    }
+}
+
+// ============================================================================
+// [VERIFIED] sub_004C3BC0 (0x004C3BC0, 113 B)
+// By: RRutherrfordd (Founder) | Flags: /O2 /Ot /Oy /G7 /Gd /GR /EHsc /Zp4
+// ============================================================================
+// bin: pc
+// va: 0x004C3BC0
+// what: Gives the vehicle (+4) a push: unless it has the part at +0x584 and its flag at +0x5B8 is clear,
+// what: takes the strength from the part 0x004C6B90 finds (+0x244 of it; 0 when the second argument is
+// what: false), scales the vehicle's vector at +0x210 by it and hands the result to 0x004D2280.
+// tool: Claude Opus 5.5
+
+struct Class_004C3BC0_Vector
+{
+    float x;
+    float y;
+    float z;
+};
+
+class Class_004C3BC0_Vehicle
+{
+public:
+    void* sub_004D08A0();
+    void sub_004D2280(const Class_004C3BC0_Vector* push);
+    char m_Pad00[0x210];
+    Class_004C3BC0_Vector m_Field210;   // +0x210
+    char m_Pad21C[0x368];
+    void* m_Field584;                   // +0x584
+    char m_Pad588[0x30];
+    bool m_Field5B8;                    // +0x5B8
+};
+
+struct Class_004C3BC0_Settings
+{
+    char m_Pad00[0x244];
+    float m_Field244;                   // +0x244
+};
+
+class Class_004C3BC0_Part
+{
+public:
+    Class_004C3BC0_Settings* sub_004C6B90();
+};
+
+class WheeledLocomotion
+{
+public:
+    void sub_004C3BC0(int a1, bool a2);
+    int m_Field00;
+    Class_004C3BC0_Vehicle* m_Vehicle;  // +0x04
+    Class_004C3BC0_Part* m_Part;        // +0x08
+};
+
+void WheeledLocomotion::sub_004C3BC0(int a1, bool a2)
+{
+    if (!m_Vehicle->sub_004D08A0() || m_Vehicle->m_Field5B8) {
+        float strength = a2 ? m_Part->sub_004C6B90()->m_Field244 : 0.0f;
+        Class_004C3BC0_Vector push;
+        push.x = strength * m_Vehicle->m_Field210.x;
+        push.y = strength * m_Vehicle->m_Field210.y;
+        push.z = strength * m_Vehicle->m_Field210.z;
+        m_Vehicle->sub_004D2280(&push);
     }
 }
 
@@ -127271,6 +128020,31 @@ Class_004E0F20::~Class_004E0F20()
 }
 
 // ============================================================================
+// [VERIFIED] sub_004E0F80 (0x004E0F80, 34 B)
+// By: RRutherrfordd (Founder) | Flags: /O2 /Ot /Oy /G6 /Gd /GR /EHsc /Zp4
+// ============================================================================
+// bin: pc
+// va: 0x004E0F80
+// what: Sets the number at +0x14 of a wheeled vehicle's locomotion; anything below 0.001 becomes 1.0.
+// tool: Claude Opus 5.5
+
+class WheeledLocomotion
+{
+public:
+    void sub_004E0F80(float value);
+    char m_Pad00[0x14];
+    float m_Field14;    // +0x14
+};
+
+void WheeledLocomotion::sub_004E0F80(float value)
+{
+    m_Field14 = value;
+    if (value < 0.001f) {
+        m_Field14 = 1.0f;
+    }
+}
+
+// ============================================================================
 // [VERIFIED] sub_004E0FB0 (0x004E0FB0, 28 B)
 // By: dnb4ever | Flags: /O2 /Ot /Oy /G6 /Gd /GR /EHsc /Zp4
 // What it does: Returns 1 if a stored value is below a fixed threshold, otherwise 0.
@@ -127624,6 +128398,45 @@ void Class_004E1430::sub_004E1430(int a1, int a2, int a3)
     }
 L_4E:
     ;
+}
+
+// ============================================================================
+// [VERIFIED] sub_004E1D00 (0x004E1D00, 52 B)
+// By: RRutherrfordd (Founder) | Flags: /O2 /Ot /Oy /G7 /Gd /GR /EHsc /Zp4
+// ============================================================================
+// bin: pc
+// va: 0x004E1D00
+// what: When the locomotion has its vehicle (+4) and the vehicle's flag at +0x30 is clear, runs the two
+// what: updates 0x004E1AF0 and 0x004E1490 with the second argument and clears bit 1 of the flags at +0x8A.
+// tool: Claude Opus 5.5
+
+class Class_004E1D00_Vehicle
+{
+public:
+    bool IsActive() const { return m_Field30 == 0; }
+    char m_Pad00[0x30];
+    char m_Field30;     // +0x30
+};
+
+class WheeledLocomotion
+{
+public:
+    void sub_004E1D00(int a1, int a2);
+    void sub_004E1AF0(int a2);
+    void sub_004E1490(int a2);
+    int m_Field00;
+    Class_004E1D00_Vehicle* m_Vehicle;  // +0x04
+    char m_Pad08[0x82];
+    unsigned char m_Flags8A;            // +0x8A
+};
+
+void WheeledLocomotion::sub_004E1D00(int a1, int a2)
+{
+    if (m_Vehicle ? m_Vehicle->IsActive() : false) {
+        sub_004E1AF0(a2);
+        sub_004E1490(a2);
+        m_Flags8A &= ~2;
+    }
 }
 
 // ============================================================================
@@ -183249,6 +184062,177 @@ float __cdecl sub_00562110(float a, float b, float c, float d)
 }
 
 // ============================================================================
+// [VERIFIED] sub_00562180 (0x00562180, 132 B)
+// By: RRutherrfordd (Founder) | Flags: /O2 /Ot /Oy /G6 /Gd /GR /EHsc /Zp4
+// ============================================================================
+// bin: pc
+// va: 0x00562180
+// what: One step of an exponential filter on a vector: moves from the next value toward the previous one by
+// what: a weight that decays with the frame step over the time constant (no weight when the constant is 0).
+// tool: Claude Opus 5.5
+// Written from SPEC-021 (docs/cleanroom) and the game's own code.
+
+namespace math {
+struct Vector
+{
+    float x;
+    float y;
+    float z;
+    Vector() {}
+    Vector(float ax, float ay, float az) : x(ax), y(ay), z(az) {}
+    Vector& operator=(const Vector& o)
+    {
+        x = o.x;
+        y = o.y;
+        z = o.z;
+        return *this;
+    }
+    Vector& operator+=(const Vector& o)
+    {
+        x += o.x;
+        y += o.y;
+        z += o.z;
+        return *this;
+    }
+    Vector& operator-=(const Vector& o)
+    {
+        x -= o.x;
+        y -= o.y;
+        z -= o.z;
+        return *this;
+    }
+    Vector& operator*=(float s)
+    {
+        x *= s;
+        y *= s;
+        z *= s;
+        return *this;
+    }
+    Vector operator*(float s) const { return Vector(x * s, y * s, z * s); }
+    Vector operator+(const Vector& o) const { return Vector(x + o.x, y + o.y, z + o.z); }
+    Vector operator-(const Vector& o) const { return Vector(x - o.x, y - o.y, z - o.z); }
+};
+inline Vector operator*(float s, const Vector& v) { return Vector(s * v.x, s * v.y, s * v.z); }
+}
+
+// Turns a direction into radius, heading and pitch.
+extern "C" void __cdecl sub_00561F30(const math::Vector* direction, float* polar);
+
+// The per-frame camera request (0x1C bytes), handed to each step by reference.
+class Class_00563500
+{
+public:
+    void sub_00563500(float* horizontal, float* vertical) const;    // get angles, out of line
+    void GetAngles(float& horizontal, float& vertical) const
+    {
+        if (!m_PolarValid) {
+            float polar[3];
+            sub_00561F30(&m_Direction, polar);
+            m_Horizontal = polar[1];
+            m_Vertical = polar[2];
+            m_PolarValid = true;
+        }
+        horizontal = m_Horizontal;
+        vertical = m_Vertical;
+    }
+    void SetDirection(math::Vector direction)
+    {
+        m_Direction = direction;
+        m_CartesianValid = true;
+        m_PolarValid = false;
+    }
+    void SetAngles(float horizontal, float vertical)
+    {
+        m_Horizontal = horizontal;
+        m_Vertical = vertical;
+        m_PolarValid = true;
+        m_CartesianValid = false;
+    }
+    void SetSpeed(float speed) { m_Speed = speed; }
+    void SetPitch(bool pitch) { m_Pitch = pitch; }
+    math::Vector m_Direction;       // +0x00
+    mutable float m_Horizontal;     // +0x0C
+    mutable float m_Vertical;       // +0x10
+    float m_Speed;                  // +0x14: degrees a second; below 0 means no blending
+    bool m_CartesianValid;          // +0x18
+    mutable bool m_PolarValid;      // +0x19
+    bool m_Pitch;                   // +0x1A
+};
+
+inline float DegreesToRadians(float degrees) { return degrees * 3.14159265f / 180.0f; }
+inline float RadiansToDegrees(float radians) { return radians * 180.0f / 3.14159265f; }
+
+inline float Abs(float value)
+{
+    *(int*)&value &= 0x7FFFFFFF;
+    return value;
+}
+
+inline float SignedSquare(float value) { return value * Abs(value); }
+
+// The camera's controller input (0x24 bytes, at camera +0xAC).
+struct Class_GenericCharacterCamera_Input
+{
+    unsigned int m_ActionMap;   // +0x00: script handle
+    float m_LeftX;              // +0x04
+    float m_LeftY;              // +0x08
+    float m_RightX;             // +0x0C
+    float m_RightY;             // +0x10
+    float m_RightXSpeedUp;      // +0x14: -1 to 1
+    float m_LastRightX;         // +0x18
+    float m_LastRightY;         // +0x1C
+    bool m_Lock;                // +0x20
+    bool m_Recenter;            // +0x21
+};
+
+// A script object kept by its handle (two words); 0x004BF5D0 turns it into a pointer.
+struct Class_004BF5D0
+{
+    void* sub_004BF5D0(int id);
+    void* Get() { return sub_004BF5D0(m_Id); }
+    unsigned int m_Handle;
+    int m_Id;
+};
+
+template <class T> inline T Clamp(T value, const T& low, const T& high)
+{
+    if (!(value >= low && value <= high)) {
+        value = value > high ? high : low;
+    }
+    return value;
+}
+
+float __cdecl sub_00562090(float x);     // the exponential
+
+// The vector type's interpolation, as the camera uses it.
+struct Class_GenericCharacterCamera_Vector : public math::Vector
+{
+    void Interpolate(const math::Vector& a, const math::Vector& b, float t)
+    {
+        x = a.x + (b.x - a.x) * t;
+        y = a.y + (b.y - a.y) * t;
+        z = a.z + (b.z - a.z) * t;
+    }
+};
+
+class GenericCharacterCamera
+{
+public:
+    static math::Vector sub_00562180(math::Vector& previous, math::Vector& next, float timeConstant, float step);
+};
+
+math::Vector GenericCharacterCamera::sub_00562180(math::Vector& previous, math::Vector& next, float timeConstant, float step)
+{
+    float weight = 0.0f;
+    if (timeConstant != 0.0f) {
+        weight = sub_00562090(-(step / timeConstant));
+    }
+    Class_GenericCharacterCamera_Vector result;
+    result.Interpolate(next, previous, weight);
+    return result;
+}
+
+// ============================================================================
 // [VERIFIED] sub_00562440 (0x00562440, 74 B)
 // By: dnb4ever | Flags: /O2 /Ot /Oy /G7 /Gd /GR /EHsc /Zp4
 // What it does: Returns whether this object's timing check passes, depending on a flag and whether a stored value is still below zero.
@@ -183848,6 +184832,197 @@ int Class_00563570::sub_00563570()
 }
 
 // ============================================================================
+// [VERIFIED] sub_005635A0 (0x005635A0, 248 B)
+// By: RRutherrfordd (Founder) | Flags: /O2 /Ot /Oy /G6 /Gd /GR /EHsc /Zp4
+// ============================================================================
+// bin: pc
+// va: 0x005635A0
+// what: The point the camera looks at: the character's head point (+0xF8) in the character's space; in a
+// what: rage it moves towards the gun point (+0x104) as the rage zoom grows. Zero without a character.
+// tool: Claude Opus 5.5
+// Written from SPEC-021 (docs/cleanroom) and the game's own code.
+
+namespace math {
+struct Vector
+{
+    float x;
+    float y;
+    float z;
+    Vector() {}
+    Vector(float ax, float ay, float az) : x(ax), y(ay), z(az) {}
+    Vector& operator=(const Vector& o)
+    {
+        x = o.x;
+        y = o.y;
+        z = o.z;
+        return *this;
+    }
+    Vector& operator+=(const Vector& o)
+    {
+        x += o.x;
+        y += o.y;
+        z += o.z;
+        return *this;
+    }
+    Vector& operator-=(const Vector& o)
+    {
+        x -= o.x;
+        y -= o.y;
+        z -= o.z;
+        return *this;
+    }
+    Vector& operator*=(float s)
+    {
+        x *= s;
+        y *= s;
+        z *= s;
+        return *this;
+    }
+    Vector operator*(float s) const { return Vector(x * s, y * s, z * s); }
+    Vector operator+(const Vector& o) const { return Vector(x + o.x, y + o.y, z + o.z); }
+    Vector operator-(const Vector& o) const { return Vector(x - o.x, y - o.y, z - o.z); }
+};
+inline Vector operator*(float s, const Vector& v) { return Vector(s * v.x, s * v.y, s * v.z); }
+}
+
+// Turns a direction into radius, heading and pitch.
+extern "C" void __cdecl sub_00561F30(const math::Vector* direction, float* polar);
+
+// The per-frame camera request (0x1C bytes), handed to each step by reference.
+class Class_00563500
+{
+public:
+    void sub_00563500(float* horizontal, float* vertical) const;    // get angles, out of line
+    void GetAngles(float& horizontal, float& vertical) const
+    {
+        if (!m_PolarValid) {
+            float polar[3];
+            sub_00561F30(&m_Direction, polar);
+            m_Horizontal = polar[1];
+            m_Vertical = polar[2];
+            m_PolarValid = true;
+        }
+        horizontal = m_Horizontal;
+        vertical = m_Vertical;
+    }
+    void SetDirection(math::Vector direction)
+    {
+        m_Direction = direction;
+        m_CartesianValid = true;
+        m_PolarValid = false;
+    }
+    void SetAngles(float horizontal, float vertical)
+    {
+        m_Horizontal = horizontal;
+        m_Vertical = vertical;
+        m_PolarValid = true;
+        m_CartesianValid = false;
+    }
+    void SetSpeed(float speed) { m_Speed = speed; }
+    void SetPitch(bool pitch) { m_Pitch = pitch; }
+    math::Vector m_Direction;       // +0x00
+    mutable float m_Horizontal;     // +0x0C
+    mutable float m_Vertical;       // +0x10
+    float m_Speed;                  // +0x14: degrees a second; below 0 means no blending
+    bool m_CartesianValid;          // +0x18
+    mutable bool m_PolarValid;      // +0x19
+    bool m_Pitch;                   // +0x1A
+};
+
+inline float DegreesToRadians(float degrees) { return degrees * 3.14159265f / 180.0f; }
+inline float RadiansToDegrees(float radians) { return radians * 180.0f / 3.14159265f; }
+
+inline float Abs(float value)
+{
+    *(int*)&value &= 0x7FFFFFFF;
+    return value;
+}
+
+inline float SignedSquare(float value) { return value * Abs(value); }
+
+// The camera's controller input (0x24 bytes, at camera +0xAC).
+struct Class_GenericCharacterCamera_Input
+{
+    unsigned int m_ActionMap;   // +0x00: script handle
+    float m_LeftX;              // +0x04
+    float m_LeftY;              // +0x08
+    float m_RightX;             // +0x0C
+    float m_RightY;             // +0x10
+    float m_RightXSpeedUp;      // +0x14: -1 to 1
+    float m_LastRightX;         // +0x18
+    float m_LastRightY;         // +0x1C
+    bool m_Lock;                // +0x20
+    bool m_Recenter;            // +0x21
+};
+
+// A script object kept by its handle (two words); 0x004BF5D0 turns it into a pointer.
+struct Class_004BF5D0
+{
+    void* sub_004BF5D0(int id);
+    void* Get() { return sub_004BF5D0(m_Id); }
+    unsigned int m_Handle;
+    int m_Id;
+};
+
+template <class T> inline T Clamp(T value, const T& low, const T& high)
+{
+    if (!(value >= low && value <= high)) {
+        value = value > high ? high : low;
+    }
+    return value;
+}
+
+extern "C" float DAT_00825218;      // the rage zoom ratio, kept between calls
+extern "C" bool __cdecl sub_005865E0();     // rage is on
+
+class Class_005635A0_Rage
+{
+public:
+    float sub_00586900();   // the zoom ratio
+};
+
+extern "C" Class_005635A0_Rage* __cdecl sub_005868E0();
+
+namespace math {
+struct Matrix
+{
+    void sub_006610F0(const Vector* from, Vector* to) const;    // transforms a point
+    float m[4][4];
+};
+}
+
+class CharacterObject
+{
+public:
+    char m_Pad00[0x34];
+    math::Matrix m_Transform;   // +0x34
+};
+
+class GenericCharacterCamera
+{
+public:
+    math::Vector sub_005635A0(CharacterObject* character) const;
+    char m_Pad00[0xF8];
+    math::Vector m_HeadPoint;   // +0xF8
+    math::Vector m_GunPoint;    // +0x104
+};
+
+math::Vector GenericCharacterCamera::sub_005635A0(CharacterObject* character) const
+{
+    if (character) {
+        math::Vector point = m_HeadPoint;
+        if (sub_005865E0()) {
+            DAT_00825218 = sub_005868E0()->sub_00586900();
+            point *= DAT_00825218;
+            point += (1.0f - DAT_00825218) * m_GunPoint;
+        }
+        character->m_Transform.sub_006610F0(&point, &point);
+        return point;
+    }
+    return math::Vector(0.0f, 0.0f, 0.0f);
+}
+
+// ============================================================================
 // [VERIFIED] sub_005636A0 (0x005636A0, 67 B)
 // By: RRutherrfordd (Founder) | Flags: /O2 /Ot /Oy /G7 /Gd /GR /EHsc /Zp4
 // ============================================================================
@@ -183894,6 +185069,1718 @@ int Class_005636A0::sub_005636A0()
     }
 L_42:
     return r_eax;
+}
+
+// ============================================================================
+// [VERIFIED] sub_005636F0 (0x005636F0, 366 B)
+// By: RRutherrfordd (Founder) | Flags: /O2 /Ot /Oy /G7 /Gd /GR /EHsc /Zp4
+// ============================================================================
+// bin: pc
+// va: 0x005636F0
+// what: Blends the camera's requested rotation toward the last one at the requested speed (or takes it as it
+// what: is when no speed is given), then limits how fast it turns; a snap clears the turning speeds instead.
+// tool: Claude Opus 5.5
+// Written from SPEC-021 (docs/cleanroom) and the game's own code.
+
+namespace math {
+struct Vector
+{
+    float x;
+    float y;
+    float z;
+    Vector() {}
+    Vector(float ax, float ay, float az) : x(ax), y(ay), z(az) {}
+    Vector& operator=(const Vector& o)
+    {
+        x = o.x;
+        y = o.y;
+        z = o.z;
+        return *this;
+    }
+    Vector& operator+=(const Vector& o)
+    {
+        x += o.x;
+        y += o.y;
+        z += o.z;
+        return *this;
+    }
+    Vector& operator-=(const Vector& o)
+    {
+        x -= o.x;
+        y -= o.y;
+        z -= o.z;
+        return *this;
+    }
+    Vector& operator*=(float s)
+    {
+        x *= s;
+        y *= s;
+        z *= s;
+        return *this;
+    }
+    Vector operator*(float s) const { return Vector(x * s, y * s, z * s); }
+    Vector operator+(const Vector& o) const { return Vector(x + o.x, y + o.y, z + o.z); }
+    Vector operator-(const Vector& o) const { return Vector(x - o.x, y - o.y, z - o.z); }
+};
+inline Vector operator*(float s, const Vector& v) { return Vector(s * v.x, s * v.y, s * v.z); }
+}
+
+// Turns a direction into radius, heading and pitch.
+extern "C" void __cdecl sub_00561F30(const math::Vector* direction, float* polar);
+
+// The per-frame camera request (0x1C bytes), handed to each step by reference.
+class Class_00563500
+{
+public:
+    void sub_00563500(float* horizontal, float* vertical) const;    // get angles, out of line
+    void GetAngles(float& horizontal, float& vertical) const
+    {
+        if (!m_PolarValid) {
+            float polar[3];
+            sub_00561F30(&m_Direction, polar);
+            m_Horizontal = polar[1];
+            m_Vertical = polar[2];
+            m_PolarValid = true;
+        }
+        horizontal = m_Horizontal;
+        vertical = m_Vertical;
+    }
+    void SetDirection(math::Vector direction)
+    {
+        m_Direction = direction;
+        m_CartesianValid = true;
+        m_PolarValid = false;
+    }
+    void SetAngles(float horizontal, float vertical)
+    {
+        m_Horizontal = horizontal;
+        m_Vertical = vertical;
+        m_PolarValid = true;
+        m_CartesianValid = false;
+    }
+    void SetSpeed(float speed) { m_Speed = speed; }
+    void SetPitch(bool pitch) { m_Pitch = pitch; }
+    math::Vector m_Direction;       // +0x00
+    mutable float m_Horizontal;     // +0x0C
+    mutable float m_Vertical;       // +0x10
+    float m_Speed;                  // +0x14: degrees a second; below 0 means no blending
+    bool m_CartesianValid;          // +0x18
+    mutable bool m_PolarValid;      // +0x19
+    bool m_Pitch;                   // +0x1A
+};
+
+inline float DegreesToRadians(float degrees) { return degrees * 3.14159265f / 180.0f; }
+inline float RadiansToDegrees(float radians) { return radians * 180.0f / 3.14159265f; }
+
+inline float Abs(float value)
+{
+    *(int*)&value &= 0x7FFFFFFF;
+    return value;
+}
+
+inline float SignedSquare(float value) { return value * Abs(value); }
+
+// The camera's controller input (0x24 bytes, at camera +0xAC).
+struct Class_GenericCharacterCamera_Input
+{
+    unsigned int m_ActionMap;   // +0x00: script handle
+    float m_LeftX;              // +0x04
+    float m_LeftY;              // +0x08
+    float m_RightX;             // +0x0C
+    float m_RightY;             // +0x10
+    float m_RightXSpeedUp;      // +0x14: -1 to 1
+    float m_LastRightX;         // +0x18
+    float m_LastRightY;         // +0x1C
+    bool m_Lock;                // +0x20
+    bool m_Recenter;            // +0x21
+};
+
+// A script object kept by its handle (two words); 0x004BF5D0 turns it into a pointer.
+struct Class_004BF5D0
+{
+    void* sub_004BF5D0(int id);
+    void* Get() { return sub_004BF5D0(m_Id); }
+    unsigned int m_Handle;
+    int m_Id;
+};
+
+template <class T> inline T Clamp(T value, const T& low, const T& high)
+{
+    if (!(value >= low && value <= high)) {
+        value = value > high ? high : low;
+    }
+    return value;
+}
+
+extern "C" float __cdecl sub_00562210(float from, float to, float speed, float step, float slowDown);   // approach
+extern "C" float __cdecl sub_005623D0(float from, float to, float speed, float step, float slowDown);   // approach an angle
+extern "C" float __cdecl sub_00561B60(float from, float to, float* speed, float maxAcceleration, float step);
+extern "C" float __cdecl sub_00561A30(float from, float to, float* speed, float maxAcceleration, float step);
+
+class GenericCharacterCamera
+{
+public:
+    void sub_005636F0(Class_00563500& request, float step);
+    char m_Pad00[0x1E8];
+    float m_LastHorizontal;         // +0x1E8
+    float m_LastVertical;           // +0x1EC
+    float m_HorizontalSpeed;        // +0x1F0
+    float m_VerticalSpeed;          // +0x1F4
+    char m_Pad1F8[0xAA];
+    bool m_Snap;                    // +0x2A2
+};
+
+void GenericCharacterCamera::sub_005636F0(Class_00563500& request, float step)
+{
+    if (!m_Snap) {
+        float horizontal;
+        float vertical;
+        request.GetAngles(horizontal, vertical);
+        float speed = request.m_Speed;
+        float blendedHorizontal;
+        float blendedVertical;
+        if (speed < 0.0f) {
+            blendedHorizontal = horizontal;
+            blendedVertical = vertical;
+        } else {
+            speed = DegreesToRadians(speed);
+            const float slowDown = DegreesToRadians(20.0f);
+            blendedHorizontal = sub_005623D0(m_LastHorizontal, horizontal, speed, step, slowDown);
+            blendedVertical = sub_00562210(m_LastVertical, vertical, speed, step, slowDown);
+        }
+        {
+            static const float maxAcceleration = DegreesToRadians(2000.0f);
+            blendedHorizontal = sub_00561B60(m_LastHorizontal, blendedHorizontal, &m_HorizontalSpeed, maxAcceleration, step);
+        }
+        {
+            static const float maxAcceleration = DegreesToRadians(2000.0f);
+            blendedVertical = sub_00561A30(m_LastVertical, blendedVertical, &m_VerticalSpeed, maxAcceleration, step);
+        }
+        request.SetAngles(blendedHorizontal, blendedVertical);
+    } else {
+        m_HorizontalSpeed = 0.0f;
+        m_VerticalSpeed = 0.0f;
+    }
+}
+
+// ============================================================================
+// [VERIFIED] sub_00563B30 (0x00563B30, 178 B)
+// By: RRutherrfordd (Founder) | Flags: /O2 /Ot /Oy /G7 /Gd /GR /EHsc /Zp4
+// ============================================================================
+// bin: pc
+// va: 0x00563B30
+// what: Keeps the camera's pitch inside the allowed range (the vehicle range when the character is in a
+// what: vehicle, the on-foot range otherwise); a request that does not pitch gets the base pitch.
+// tool: Claude Opus 5.5
+// Written from SPEC-021 (docs/cleanroom) and the game's own code.
+
+namespace math {
+struct Vector
+{
+    float x;
+    float y;
+    float z;
+    Vector() {}
+    Vector(float ax, float ay, float az) : x(ax), y(ay), z(az) {}
+    Vector& operator=(const Vector& o)
+    {
+        x = o.x;
+        y = o.y;
+        z = o.z;
+        return *this;
+    }
+};
+}
+
+// Turns a direction into radius, heading and pitch.
+extern "C" void __cdecl sub_00561F30(const math::Vector* direction, float* polar);
+
+// The per-frame camera request (0x1C bytes), handed to each step by reference.
+class Class_00563500
+{
+public:
+    void sub_00563500(float* horizontal, float* vertical) const;    // get angles, out of line
+    void GetAngles(float& horizontal, float& vertical) const
+    {
+        if (!m_PolarValid) {
+            float polar[3];
+            sub_00561F30(&m_Direction, polar);
+            m_Horizontal = polar[1];
+            m_Vertical = polar[2];
+            m_PolarValid = true;
+        }
+        horizontal = m_Horizontal;
+        vertical = m_Vertical;
+    }
+    void SetDirection(math::Vector direction)
+    {
+        m_Direction = direction;
+        m_CartesianValid = true;
+        m_PolarValid = false;
+    }
+    void SetAngles(float horizontal, float vertical)
+    {
+        m_Horizontal = horizontal;
+        m_Vertical = vertical;
+        m_PolarValid = true;
+        m_CartesianValid = false;
+    }
+    void SetSpeed(float speed) { m_Speed = speed; }
+    void SetPitch(bool pitch) { m_Pitch = pitch; }
+    math::Vector m_Direction;       // +0x00
+    mutable float m_Horizontal;     // +0x0C
+    mutable float m_Vertical;       // +0x10
+    float m_Speed;                  // +0x14: degrees a second; below 0 means no blending
+    bool m_CartesianValid;          // +0x18
+    mutable bool m_PolarValid;      // +0x19
+    bool m_Pitch;                   // +0x1A
+};
+
+inline float DegreesToRadians(float degrees) { return degrees * 3.14159265f / 180.0f; }
+inline float RadiansToDegrees(float radians) { return radians * 180.0f / 3.14159265f; }
+
+inline float Abs(float value)
+{
+    *(int*)&value &= 0x7FFFFFFF;
+    return value;
+}
+
+inline float SignedSquare(float value) { return value * Abs(value); }
+
+// The camera's controller input (0x24 bytes, at camera +0xAC).
+struct Class_GenericCharacterCamera_Input
+{
+    unsigned int m_ActionMap;   // +0x00: script handle
+    float m_LeftX;              // +0x04
+    float m_LeftY;              // +0x08
+    float m_RightX;             // +0x0C
+    float m_RightY;             // +0x10
+    float m_RightXSpeedUp;      // +0x14: -1 to 1
+    float m_LastRightX;         // +0x18
+    float m_LastRightY;         // +0x1C
+    bool m_Lock;                // +0x20
+    bool m_Recenter;            // +0x21
+};
+
+// A script object kept by its handle (two words); 0x004BF5D0 turns it into a pointer.
+struct Class_004BF5D0
+{
+    void* sub_004BF5D0(int id);
+    void* Get() { return sub_004BF5D0(m_Id); }
+    unsigned int m_Handle;
+    int m_Id;
+};
+
+class CharacterObject
+{
+public:
+    bool sub_00572880();    // in a vehicle
+};
+
+// A lowest and a highest value.
+struct Class_004BF200
+{
+    void sub_004BF200(float& value) const;   // clamps the value in place
+    float m_Min;
+    float m_Max;
+};
+
+class GenericCharacterCamera
+{
+public:
+    void sub_00563B30(Class_00563500& request, CharacterObject* character, float step);
+    char m_Pad00[0xE0];
+    Class_004BF200 m_FootPitch;     // +0xE0: degrees
+    Class_004BF200 m_VehiclePitch;  // +0xE8: degrees
+    char m_PadF0[0x158];
+    float m_BasePitch;              // +0x248
+};
+
+void GenericCharacterCamera::sub_00563B30(Class_00563500& request, CharacterObject* character, float step)
+{
+    float horizontal;
+    float vertical;
+    request.GetAngles(horizontal, vertical);
+    if (request.m_Pitch) {
+        vertical = RadiansToDegrees(vertical);
+        if (character->sub_00572880()) {
+            m_VehiclePitch.sub_004BF200(vertical);
+        } else {
+            m_FootPitch.sub_004BF200(vertical);
+        }
+        vertical = DegreesToRadians(vertical);
+    } else {
+        vertical = m_BasePitch;
+    }
+    request.SetAngles(horizontal, vertical);
+}
+
+// ============================================================================
+// [VERIFIED] sub_00564490 (0x00564490, 326 B)
+// By: RRutherrfordd (Founder) | Flags: /O2 /Ot /Oy /G7 /Gd /GR /EHsc /Zp4
+// ============================================================================
+// bin: pc
+// va: 0x00564490
+// what: Works out the camera's field of view for this frame (sniping, locked, aiming, rage, indoors) and
+// what: eases the current one towards it, or jumps to it after a reset; then hands it to the camera.
+// tool: Claude Opus 5.5
+// Written from SPEC-021 (docs/cleanroom) and the game's own code.
+
+namespace math {
+struct Vector
+{
+    float x;
+    float y;
+    float z;
+    Vector() {}
+    Vector(float ax, float ay, float az) : x(ax), y(ay), z(az) {}
+    Vector& operator=(const Vector& o)
+    {
+        x = o.x;
+        y = o.y;
+        z = o.z;
+        return *this;
+    }
+    Vector& operator+=(const Vector& o)
+    {
+        x += o.x;
+        y += o.y;
+        z += o.z;
+        return *this;
+    }
+    Vector& operator-=(const Vector& o)
+    {
+        x -= o.x;
+        y -= o.y;
+        z -= o.z;
+        return *this;
+    }
+    Vector& operator*=(float s)
+    {
+        x *= s;
+        y *= s;
+        z *= s;
+        return *this;
+    }
+    Vector operator*(float s) const { return Vector(x * s, y * s, z * s); }
+    Vector operator+(const Vector& o) const { return Vector(x + o.x, y + o.y, z + o.z); }
+    Vector operator-(const Vector& o) const { return Vector(x - o.x, y - o.y, z - o.z); }
+};
+inline Vector operator*(float s, const Vector& v) { return Vector(s * v.x, s * v.y, s * v.z); }
+}
+
+// Turns a direction into radius, heading and pitch.
+extern "C" void __cdecl sub_00561F30(const math::Vector* direction, float* polar);
+
+// The per-frame camera request (0x1C bytes), handed to each step by reference.
+class Class_00563500
+{
+public:
+    void sub_00563500(float* horizontal, float* vertical) const;    // get angles, out of line
+    void GetAngles(float& horizontal, float& vertical) const
+    {
+        if (!m_PolarValid) {
+            float polar[3];
+            sub_00561F30(&m_Direction, polar);
+            m_Horizontal = polar[1];
+            m_Vertical = polar[2];
+            m_PolarValid = true;
+        }
+        horizontal = m_Horizontal;
+        vertical = m_Vertical;
+    }
+    void SetDirection(math::Vector direction)
+    {
+        m_Direction = direction;
+        m_CartesianValid = true;
+        m_PolarValid = false;
+    }
+    void SetAngles(float horizontal, float vertical)
+    {
+        m_Horizontal = horizontal;
+        m_Vertical = vertical;
+        m_PolarValid = true;
+        m_CartesianValid = false;
+    }
+    void SetSpeed(float speed) { m_Speed = speed; }
+    void SetPitch(bool pitch) { m_Pitch = pitch; }
+    math::Vector m_Direction;       // +0x00
+    mutable float m_Horizontal;     // +0x0C
+    mutable float m_Vertical;       // +0x10
+    float m_Speed;                  // +0x14: degrees a second; below 0 means no blending
+    bool m_CartesianValid;          // +0x18
+    mutable bool m_PolarValid;      // +0x19
+    bool m_Pitch;                   // +0x1A
+};
+
+inline float DegreesToRadians(float degrees) { return degrees * 3.14159265f / 180.0f; }
+inline float RadiansToDegrees(float radians) { return radians * 180.0f / 3.14159265f; }
+
+inline float Abs(float value)
+{
+    *(int*)&value &= 0x7FFFFFFF;
+    return value;
+}
+
+inline float SignedSquare(float value) { return value * Abs(value); }
+
+// The camera's controller input (0x24 bytes, at camera +0xAC).
+struct Class_GenericCharacterCamera_Input
+{
+    unsigned int m_ActionMap;   // +0x00: script handle
+    float m_LeftX;              // +0x04
+    float m_LeftY;              // +0x08
+    float m_RightX;             // +0x0C
+    float m_RightY;             // +0x10
+    float m_RightXSpeedUp;      // +0x14: -1 to 1
+    float m_LastRightX;         // +0x18
+    float m_LastRightY;         // +0x1C
+    bool m_Lock;                // +0x20
+    bool m_Recenter;            // +0x21
+};
+
+// A script object kept by its handle (two words); 0x004BF5D0 turns it into a pointer.
+struct Class_004BF5D0
+{
+    void* sub_004BF5D0(int id);
+    void* Get() { return sub_004BF5D0(m_Id); }
+    unsigned int m_Handle;
+    int m_Id;
+};
+
+template <class T> inline T Clamp(T value, const T& low, const T& high)
+{
+    if (!(value >= low && value <= high)) {
+        value = value > high ? high : low;
+    }
+    return value;
+}
+
+extern "C" bool __cdecl sub_005865E0();     // rage is on
+extern "C" bool __cdecl sub_00586600();
+extern "C" bool __cdecl sub_00586620();
+extern "C" float __cdecl sub_00562110(float from, float to, float timeConstant, float step);
+
+class Class_00564490_Sniper
+{
+public:
+    float GetFieldOfView() const { return m_FieldOfView; }
+    char m_Pad00[0x38];
+    float m_FieldOfView;    // +0x38
+};
+
+extern "C" Class_004BF5D0 DAT_00825264;     // the sniper state
+
+class CharacterObject
+{
+public:
+    bool IsSniping();       // 0x005729C0
+    bool sub_00572A70();    // holding a melee weapon
+    bool sub_0057A870();    // target locked
+    bool sub_0057A8B0();    // aiming by hand
+};
+
+class CameraObject
+{
+public:
+    void SetFOV(float degrees);
+};
+
+class GenericCharacterCamera : public CameraObject
+{
+public:
+    void sub_00564490(CharacterObject* character, float step);
+    char m_Pad00[0x164];
+    float m_OutsideDefaultFOV;      // +0x164
+    float m_OutsideAimingFOV;       // +0x168
+    float m_OutsideLockedFOV;       // +0x16C
+    float m_InsideDefaultFOV;       // +0x170
+    float m_InsideAimingFOV;        // +0x174
+    float m_InsideLockedFOV;        // +0x178
+    float m_RageFOV;                // +0x17C
+    char m_Pad180[0xB4];
+    bool m_Indoors;                 // +0x234
+    char m_Pad235[0xF];
+    float m_FieldOfView;            // +0x244
+    char m_Pad248[0x59];
+    bool m_ResetFieldOfView;        // +0x2A1
+};
+
+void GenericCharacterCamera::sub_00564490(CharacterObject* character, float step)
+{
+    Class_00564490_Sniper* sniper = (Class_00564490_Sniper*)DAT_00825264.Get();
+    bool sniperBlend = false;
+    float desired = m_Indoors ? m_InsideDefaultFOV : m_OutsideDefaultFOV;
+    if (character->IsSniping()) {
+        desired = sniper->GetFieldOfView();
+        sniperBlend = true;
+    } else if (!character->sub_00572A70()) {
+        if (character->sub_0057A870()) {
+            desired = m_Indoors ? m_InsideLockedFOV : m_OutsideLockedFOV;
+        } else if (character->sub_0057A8B0()) {
+            desired = m_Indoors ? m_InsideAimingFOV : m_OutsideAimingFOV;
+        }
+    }
+    if (sub_005865E0() && !sub_00586600() && !sub_00586620()) {
+        desired = m_RageFOV;
+        m_ResetFieldOfView = true;
+    }
+    if (m_ResetFieldOfView) {
+        m_FieldOfView = desired;
+    } else {
+        float timeConstant = sniperBlend ? 0.05f : 0.315f;
+        m_FieldOfView = sub_00562110(m_FieldOfView, desired, timeConstant, step);
+    }
+    SetFOV(m_FieldOfView);
+    m_ResetFieldOfView = false;
+}
+
+// ============================================================================
+// [VERIFIED] sub_005645E0 (0x005645E0, 500 B)
+// By: RRutherrfordd (Founder) | Flags: /O2 /Ot /Oy /G7 /Gd /GR /EHsc /Zp4
+// ============================================================================
+// bin: pc
+// va: 0x005645E0
+// what: The camera's offset from the character before it is turned: chosen by mode (dead, melee target),
+// what: weapon (rocket, aiming, locked) and whether the camera is indoors; scaled by the rage zoom in a rage.
+// tool: Claude Opus 5.5
+// Written from SPEC-021 (docs/cleanroom) and the game's own code.
+
+namespace math {
+struct Vector
+{
+    float x;
+    float y;
+    float z;
+    Vector() {}
+    Vector(float ax, float ay, float az) : x(ax), y(ay), z(az) {}
+    Vector& operator=(const Vector& o)
+    {
+        x = o.x;
+        y = o.y;
+        z = o.z;
+        return *this;
+    }
+    Vector& operator+=(const Vector& o)
+    {
+        x += o.x;
+        y += o.y;
+        z += o.z;
+        return *this;
+    }
+    Vector& operator-=(const Vector& o)
+    {
+        x -= o.x;
+        y -= o.y;
+        z -= o.z;
+        return *this;
+    }
+    Vector& operator*=(float s)
+    {
+        x *= s;
+        y *= s;
+        z *= s;
+        return *this;
+    }
+    Vector operator*(float s) const { return Vector(x * s, y * s, z * s); }
+    Vector operator+(const Vector& o) const { return Vector(x + o.x, y + o.y, z + o.z); }
+    Vector operator-(const Vector& o) const { return Vector(x - o.x, y - o.y, z - o.z); }
+};
+inline Vector operator*(float s, const Vector& v) { return Vector(s * v.x, s * v.y, s * v.z); }
+}
+
+// Turns a direction into radius, heading and pitch.
+extern "C" void __cdecl sub_00561F30(const math::Vector* direction, float* polar);
+
+// The per-frame camera request (0x1C bytes), handed to each step by reference.
+class Class_00563500
+{
+public:
+    void sub_00563500(float* horizontal, float* vertical) const;    // get angles, out of line
+    void GetAngles(float& horizontal, float& vertical) const
+    {
+        if (!m_PolarValid) {
+            float polar[3];
+            sub_00561F30(&m_Direction, polar);
+            m_Horizontal = polar[1];
+            m_Vertical = polar[2];
+            m_PolarValid = true;
+        }
+        horizontal = m_Horizontal;
+        vertical = m_Vertical;
+    }
+    void SetDirection(math::Vector direction)
+    {
+        m_Direction = direction;
+        m_CartesianValid = true;
+        m_PolarValid = false;
+    }
+    void SetAngles(float horizontal, float vertical)
+    {
+        m_Horizontal = horizontal;
+        m_Vertical = vertical;
+        m_PolarValid = true;
+        m_CartesianValid = false;
+    }
+    void SetSpeed(float speed) { m_Speed = speed; }
+    void SetPitch(bool pitch) { m_Pitch = pitch; }
+    math::Vector m_Direction;       // +0x00
+    mutable float m_Horizontal;     // +0x0C
+    mutable float m_Vertical;       // +0x10
+    float m_Speed;                  // +0x14: degrees a second; below 0 means no blending
+    bool m_CartesianValid;          // +0x18
+    mutable bool m_PolarValid;      // +0x19
+    bool m_Pitch;                   // +0x1A
+};
+
+inline float DegreesToRadians(float degrees) { return degrees * 3.14159265f / 180.0f; }
+inline float RadiansToDegrees(float radians) { return radians * 180.0f / 3.14159265f; }
+
+inline float Abs(float value)
+{
+    *(int*)&value &= 0x7FFFFFFF;
+    return value;
+}
+
+inline float SignedSquare(float value) { return value * Abs(value); }
+
+// The camera's controller input (0x24 bytes, at camera +0xAC).
+struct Class_GenericCharacterCamera_Input
+{
+    unsigned int m_ActionMap;   // +0x00: script handle
+    float m_LeftX;              // +0x04
+    float m_LeftY;              // +0x08
+    float m_RightX;             // +0x0C
+    float m_RightY;             // +0x10
+    float m_RightXSpeedUp;      // +0x14: -1 to 1
+    float m_LastRightX;         // +0x18
+    float m_LastRightY;         // +0x1C
+    bool m_Lock;                // +0x20
+    bool m_Recenter;            // +0x21
+};
+
+// A script object kept by its handle (two words); 0x004BF5D0 turns it into a pointer.
+struct Class_004BF5D0
+{
+    void* sub_004BF5D0(int id);
+    void* Get() { return sub_004BF5D0(m_Id); }
+    unsigned int m_Handle;
+    int m_Id;
+};
+
+template <class T> inline T Clamp(T value, const T& low, const T& high)
+{
+    if (!(value >= low && value <= high)) {
+        value = value > high ? high : low;
+    }
+    return value;
+}
+
+#include <math.h>
+
+extern "C" float DAT_00825254;      // the rage zoom ratio, kept between calls
+extern "C" bool __cdecl sub_005865E0();     // rage is on
+extern "C" int __cdecl sub_0063EFF0();      // the escape state
+
+class Class_005645E0_Rage
+{
+public:
+    float sub_00586900();   // the zoom ratio
+};
+
+extern "C" Class_005645E0_Rage* __cdecl sub_005868E0();
+
+class CharacterObject
+{
+public:
+    bool sub_00575670(int weaponType);
+    bool sub_00572A70();    // holding a melee weapon
+    bool sub_0057A870();    // target locked
+    bool sub_0057A8B0();    // aiming by hand
+};
+
+class GenericCharacterCamera
+{
+public:
+    math::Vector sub_005645E0(CharacterObject* character);
+    char m_Pad00[0xAC];
+    Class_GenericCharacterCamera_Input m_Input;    // +0xAC
+    char m_PadD0[0x20];
+    int m_Mode;                         // +0xF0: 2 melee target, 6 dead
+    char m_PadF4[0x1C];
+    math::Vector m_OutsideDefault;      // +0x110
+    math::Vector m_OutsideAiming;       // +0x11C
+    math::Vector m_OutsideLocked;       // +0x128
+    math::Vector m_InsideDefault;       // +0x134
+    math::Vector m_InsideAiming;        // +0x140
+    math::Vector m_InsideLocked;        // +0x14C
+    math::Vector m_RocketOffset;        // +0x158
+    char m_Pad164[0xD0];
+    bool m_Indoors;                     // +0x234
+    char m_Pad235[0x2F];
+    math::Vector m_MeleeOffset;         // +0x264
+};
+
+inline float Length(const math::Vector& v) { return sqrtf(v.x * v.x + v.y * v.y + v.z * v.z); }
+
+inline void Set(math::Vector& v, float x, float y, float z)
+{
+    v.x = x;
+    v.y = y;
+    v.z = z;
+}
+
+math::Vector GenericCharacterCamera::sub_005645E0(CharacterObject* character)
+{
+    bool inside = m_Indoors;
+    if (sub_0063EFF0() == 3) {
+        inside = true;
+    }
+    math::Vector result = inside ? m_InsideDefault : m_OutsideDefault;
+    if (m_Mode == 6) {
+        Set(result, 0.0f, -1.0f, -1.5f);
+    } else if (m_Mode == 2) {
+        float distance = 2.5f * Length(m_MeleeOffset);
+        distance = Clamp(distance, 3.0f, 7.5f);
+        Set(result, 0.0f, 0.0f, -distance);
+    } else if (m_Input.m_Lock && (character->sub_00575670(0x15) || character->sub_00575670(0x14))) {
+        result = m_RocketOffset;
+    } else if (!character->sub_00572A70()) {
+        if (character->sub_0057A870()) {
+            result = inside ? m_InsideLocked : m_OutsideLocked;
+        } else if (character->sub_0057A8B0()) {
+            result = inside ? m_InsideAiming : m_OutsideAiming;
+        }
+    }
+    if (sub_005865E0()) {
+        DAT_00825254 = sub_005868E0()->sub_00586900();
+        result *= DAT_00825254;
+    }
+    return result;
+}
+
+// ============================================================================
+// [VERIFIED] sub_005647E0 (0x005647E0, 420 B)
+// By: RRutherrfordd (Founder) | Flags: /O2 /Ot /Oy /G7 /Gd /GR /EHsc /Zp4
+// ============================================================================
+// bin: pc
+// va: 0x005647E0
+// what: Lock-on camera: when the locked target can be seen, aims from the camera at the target's lagged
+// what: position (with the height measured from the character), less the lock offsets; speed 600, pitch on.
+// tool: Claude Opus 5.5
+// Written from SPEC-021 (docs/cleanroom) and the game's own code.
+
+namespace math {
+struct Vector
+{
+    float x;
+    float y;
+    float z;
+    Vector() {}
+    Vector(float ax, float ay, float az) : x(ax), y(ay), z(az) {}
+    float NormalizeSafe();
+    Vector& operator=(const Vector& o)
+    {
+        x = o.x;
+        y = o.y;
+        z = o.z;
+        return *this;
+    }
+    Vector& operator+=(const Vector& o)
+    {
+        x += o.x;
+        y += o.y;
+        z += o.z;
+        return *this;
+    }
+    Vector& operator-=(const Vector& o)
+    {
+        x -= o.x;
+        y -= o.y;
+        z -= o.z;
+        return *this;
+    }
+    Vector& operator*=(float s)
+    {
+        x *= s;
+        y *= s;
+        z *= s;
+        return *this;
+    }
+    Vector operator*(float s) const { return Vector(x * s, y * s, z * s); }
+    Vector operator+(const Vector& o) const { return Vector(x + o.x, y + o.y, z + o.z); }
+    Vector operator-(const Vector& o) const { return Vector(x - o.x, y - o.y, z - o.z); }
+};
+inline Vector operator*(float s, const Vector& v) { return Vector(s * v.x, s * v.y, s * v.z); }
+}
+
+// Turns a direction into radius, heading and pitch.
+extern "C" void __cdecl sub_00561F30(const math::Vector* direction, float* polar);
+
+// The per-frame camera request (0x1C bytes), handed to each step by reference.
+class Class_00563500
+{
+public:
+    void sub_00563500(float* horizontal, float* vertical) const;    // get angles, out of line
+    void GetAngles(float& horizontal, float& vertical) const
+    {
+        if (!m_PolarValid) {
+            float polar[3];
+            sub_00561F30(&m_Direction, polar);
+            m_Horizontal = polar[1];
+            m_Vertical = polar[2];
+            m_PolarValid = true;
+        }
+        horizontal = m_Horizontal;
+        vertical = m_Vertical;
+    }
+    void SetDirection(math::Vector direction)
+    {
+        m_Direction = direction;
+        m_CartesianValid = true;
+        m_PolarValid = false;
+    }
+    void SetAngles(float horizontal, float vertical)
+    {
+        m_Horizontal = horizontal;
+        m_Vertical = vertical;
+        m_PolarValid = true;
+        m_CartesianValid = false;
+    }
+    void SetSpeed(float speed) { m_Speed = speed; }
+    void SetPitch(bool pitch) { m_Pitch = pitch; }
+    math::Vector m_Direction;       // +0x00
+    mutable float m_Horizontal;     // +0x0C
+    mutable float m_Vertical;       // +0x10
+    float m_Speed;                  // +0x14: degrees a second; below 0 means no blending
+    bool m_CartesianValid;          // +0x18
+    mutable bool m_PolarValid;      // +0x19
+    bool m_Pitch;                   // +0x1A
+};
+
+inline float DegreesToRadians(float degrees) { return degrees * 3.14159265f / 180.0f; }
+inline float RadiansToDegrees(float radians) { return radians * 180.0f / 3.14159265f; }
+
+inline float Abs(float value)
+{
+    *(int*)&value &= 0x7FFFFFFF;
+    return value;
+}
+
+inline float SignedSquare(float value) { return value * Abs(value); }
+
+// The camera's controller input (0x24 bytes, at camera +0xAC).
+struct Class_GenericCharacterCamera_Input
+{
+    unsigned int m_ActionMap;   // +0x00: script handle
+    float m_LeftX;              // +0x04
+    float m_LeftY;              // +0x08
+    float m_RightX;             // +0x0C
+    float m_RightY;             // +0x10
+    float m_RightXSpeedUp;      // +0x14: -1 to 1
+    float m_LastRightX;         // +0x18
+    float m_LastRightY;         // +0x1C
+    bool m_Lock;                // +0x20
+    bool m_Recenter;            // +0x21
+};
+
+// A script object kept by its handle (two words); 0x004BF5D0 turns it into a pointer.
+struct Class_004BF5D0
+{
+    void* sub_004BF5D0(int id);
+    void* Get() { return sub_004BF5D0(m_Id); }
+    unsigned int m_Handle;
+    int m_Id;
+};
+
+template <class T> inline T Clamp(T value, const T& low, const T& high)
+{
+    if (!(value >= low && value <= high)) {
+        value = value > high ? high : low;
+    }
+    return value;
+}
+
+class Class_005647E0_Targeting
+{
+public:
+    void* sub_005724F0();           // the locked target
+    bool sub_00611360();            // the locked target can be seen
+    static void __cdecl sub_00611190(void* object, math::Vector* position, int a3 = 0);   // an object's position
+};
+
+extern "C" Class_004BF5D0 DAT_0082526C;     // the targeting object
+
+class CharacterObject;
+
+class GenericCharacterCamera
+{
+public:
+    void sub_005647E0(Class_00563500& request, CharacterObject* character, float step);
+    static math::Vector sub_00562180(math::Vector& previous, math::Vector& next, float timeConstant, float step);
+    math::Vector GetDirection() const { return m_Forward; }
+    char m_Pad00[0x54];
+    math::Vector m_Forward;         // +0x54: the third row of the camera's matrix
+    char m_Pad60[4];
+    math::Vector m_Position;        // +0x64
+    char m_Pad70[0x158];
+    float m_LockHorizontal;         // +0x1C8: degrees
+    float m_LockVertical;           // +0x1CC: degrees
+    char m_Pad1D0[0x18];
+    float m_LastHorizontal;         // +0x1E8
+    float m_LastVertical;           // +0x1EC
+    char m_Pad1F0[0xA0];
+    math::Vector m_TargetPosition;  // +0x290: lagged
+    float m_TargetLag;              // +0x29C: time constant
+    bool m_NewTarget;               // +0x2A0
+};
+
+void GenericCharacterCamera::sub_005647E0(Class_00563500& request, CharacterObject* character, float step)
+{
+    Class_005647E0_Targeting* targeting = (Class_005647E0_Targeting*)DAT_0082526C.Get();
+    math::Vector toTarget = GetDirection();
+    void* target = targeting->sub_005724F0();
+    float horizontal = m_LastHorizontal;
+    float vertical = m_LastVertical;
+    if (target && targeting->sub_00611360()) {
+        math::Vector position;
+        Class_005647E0_Targeting::sub_00611190(target, &position);
+        if (m_NewTarget) {
+            m_NewTarget = false;
+            m_TargetPosition = position;
+        } else {
+            position = sub_00562180(m_TargetPosition, position, m_TargetLag, step);
+            m_TargetPosition = position;
+        }
+        toTarget = position - m_Position;
+        math::Vector characterPosition;
+        Class_005647E0_Targeting::sub_00611190(character, &characterPosition);
+        float height = position.y - characterPosition.y;
+        toTarget.y = height;
+        toTarget.NormalizeSafe();
+        {
+            float polar[3];
+            sub_00561F30(&toTarget, polar);
+            horizontal = polar[1];
+            vertical = polar[2];
+        }
+        vertical -= DegreesToRadians(m_LockVertical);
+        horizontal -= DegreesToRadians(m_LockHorizontal);
+    }
+    request.SetSpeed(600.0f);
+    request.SetPitch(true);
+    request.SetAngles(horizontal, vertical);
+}
+
+// ============================================================================
+// [VERIFIED] sub_00564990 (0x00564990, 71 B)
+// By: RRutherrfordd (Founder) | Flags: /O2 /Ot /Oy /G6 /Gd /GR /EHsc /Zp4
+// ============================================================================
+// bin: pc
+// va: 0x00564990
+// what: The camera mode that keeps the direction it faces: asks to keep facing its own forward direction,
+// what: turning at 515 degrees a second, without pitching.
+// tool: Claude Opus 5.5
+
+namespace math {
+struct Vector
+{
+    float x;
+    float y;
+    float z;
+    Vector() {}
+    Vector(float ax, float ay, float az) : x(ax), y(ay), z(az) {}
+    Vector& operator=(const Vector& o)
+    {
+        x = o.x;
+        y = o.y;
+        z = o.z;
+        return *this;
+    }
+};
+}
+
+// The per-frame camera request (0x1C bytes), handed to each step by reference.
+class Class_00563500
+{
+public:
+    void sub_00563500(float* horizontal, float* vertical) const;    // get angles, out of line
+    void SetDirection(math::Vector direction)
+    {
+        m_Direction = direction;
+        m_CartesianValid = true;
+        m_PolarValid = false;
+    }
+    void SetAngles(float horizontal, float vertical)
+    {
+        m_Horizontal = horizontal;
+        m_Vertical = vertical;
+        m_PolarValid = true;
+        m_CartesianValid = false;
+    }
+    void SetSpeed(float speed) { m_Speed = speed; }
+    void SetPitch(bool pitch) { m_Pitch = pitch; }
+    math::Vector m_Direction;       // +0x00
+    mutable float m_Horizontal;     // +0x0C
+    mutable float m_Vertical;       // +0x10
+    float m_Speed;                  // +0x14: degrees a second; below 0 means no blending
+    bool m_CartesianValid;          // +0x18
+    mutable bool m_PolarValid;      // +0x19
+    bool m_Pitch;                   // +0x1A
+};
+
+class GenericCharacterCamera
+{
+public:
+    void sub_00564990(Class_00563500& request, float step);
+    math::Vector GetDirection() const { return m_Forward; }
+    char m_Pad00[0x54];
+    math::Vector m_Forward;     // +0x54: the third row of the camera's matrix
+};
+
+void GenericCharacterCamera::sub_00564990(Class_00563500& request, float step)
+{
+    request.SetDirection(GetDirection());
+    request.SetSpeed(515.0f);
+    request.SetPitch(false);
+}
+
+// ============================================================================
+// [VERIFIED] sub_005649E0 (0x005649E0, 113 B)
+// By: RRutherrfordd (Founder) | Flags: /O2 /Ot /Oy /G6 /Gd /GR /EHsc /Zp4
+// ============================================================================
+// bin: pc
+// va: 0x005649E0
+// what: The camera mode for a dead character: looks the opposite way to the character's facing, straight
+// what: down (-1 up, normalised), turning at 275 degrees a second, pitching.
+// tool: Claude Opus 5.5
+// Written from SPEC-021 (docs/cleanroom) and the game's own code.
+
+namespace math {
+struct Vector
+{
+    float x;
+    float y;
+    float z;
+    Vector() {}
+    float NormalizeSafe();
+    Vector(float ax, float ay, float az) : x(ax), y(ay), z(az) {}
+    Vector& operator=(const Vector& o)
+    {
+        x = o.x;
+        y = o.y;
+        z = o.z;
+        return *this;
+    }
+};
+}
+
+// The per-frame camera request (0x1C bytes), handed to each step by reference.
+class Class_00563500
+{
+public:
+    void sub_00563500(float* horizontal, float* vertical) const;    // get angles, out of line
+    void SetDirection(math::Vector direction)
+    {
+        m_Direction = direction;
+        m_CartesianValid = true;
+        m_PolarValid = false;
+    }
+    void SetAngles(float horizontal, float vertical)
+    {
+        m_Horizontal = horizontal;
+        m_Vertical = vertical;
+        m_PolarValid = true;
+        m_CartesianValid = false;
+    }
+    void SetSpeed(float speed) { m_Speed = speed; }
+    void SetPitch(bool pitch) { m_Pitch = pitch; }
+    math::Vector m_Direction;       // +0x00
+    mutable float m_Horizontal;     // +0x0C
+    mutable float m_Vertical;       // +0x10
+    float m_Speed;                  // +0x14: degrees a second; below 0 means no blending
+    bool m_CartesianValid;          // +0x18
+    mutable bool m_PolarValid;      // +0x19
+    bool m_Pitch;                   // +0x1A
+};
+
+extern "C" const float DAT_007CE7B0;    // -1: the dead camera looks down
+
+namespace math {
+inline Vector operator-(const Vector& v) { return Vector(-v.x, -v.y, -v.z); }
+}
+
+class CharacterObject
+{
+public:
+    const math::Vector& GetDirection() const { return m_Forward; }
+    char m_Pad00[0x54];
+    math::Vector m_Forward;     // +0x54
+};
+
+class GenericCharacterCamera
+{
+public:
+    void sub_005649E0(Class_00563500& request, CharacterObject* character, float step);
+};
+
+void GenericCharacterCamera::sub_005649E0(Class_00563500& request, CharacterObject* character, float step)
+{
+    math::Vector direction = -character->GetDirection();
+    direction.y = DAT_007CE7B0;
+    direction.NormalizeSafe();
+    request.SetDirection(direction);
+    request.SetSpeed(275.0f);
+    request.SetPitch(true);
+}
+
+// ============================================================================
+// [VERIFIED] sub_00564A60 (0x00564A60, 220 B)
+// By: RRutherrfordd (Founder) | Flags: /O2 /Ot /Oy /G6 /Gd /GR /EHsc /Zp4
+// ============================================================================
+// bin: pc
+// va: 0x00564A60
+// what: Where the camera sits on a mounted gun: the gun's own position (its matrix from 0x0060F630), moved
+// what: 0.85 along the gun's forward direction and 0.35 along its up direction; the camera's position without a gun.
+// tool: Claude Opus 5.5
+// Written from SPEC-021 (docs/cleanroom) and the game's own code.
+
+namespace math {
+struct Vector
+{
+    float x;
+    float y;
+    float z;
+    Vector() {}
+    Vector(float ax, float ay, float az) : x(ax), y(ay), z(az) {}
+    Vector& operator=(const Vector& o)
+    {
+        x = o.x;
+        y = o.y;
+        z = o.z;
+        return *this;
+    }
+    Vector& operator+=(const Vector& o)
+    {
+        x += o.x;
+        y += o.y;
+        z += o.z;
+        return *this;
+    }
+    Vector& operator-=(const Vector& o)
+    {
+        x -= o.x;
+        y -= o.y;
+        z -= o.z;
+        return *this;
+    }
+    Vector& operator*=(float s)
+    {
+        x *= s;
+        y *= s;
+        z *= s;
+        return *this;
+    }
+    Vector operator*(float s) const { return Vector(x * s, y * s, z * s); }
+    Vector operator+(const Vector& o) const { return Vector(x + o.x, y + o.y, z + o.z); }
+    Vector operator-(const Vector& o) const { return Vector(x - o.x, y - o.y, z - o.z); }
+};
+inline Vector operator*(float s, const Vector& v) { return Vector(s * v.x, s * v.y, s * v.z); }
+}
+
+// Turns a direction into radius, heading and pitch.
+extern "C" void __cdecl sub_00561F30(const math::Vector* direction, float* polar);
+
+// The per-frame camera request (0x1C bytes), handed to each step by reference.
+class Class_00563500
+{
+public:
+    void sub_00563500(float* horizontal, float* vertical) const;    // get angles, out of line
+    void GetAngles(float& horizontal, float& vertical) const
+    {
+        if (!m_PolarValid) {
+            float polar[3];
+            sub_00561F30(&m_Direction, polar);
+            m_Horizontal = polar[1];
+            m_Vertical = polar[2];
+            m_PolarValid = true;
+        }
+        horizontal = m_Horizontal;
+        vertical = m_Vertical;
+    }
+    void SetDirection(math::Vector direction)
+    {
+        m_Direction = direction;
+        m_CartesianValid = true;
+        m_PolarValid = false;
+    }
+    void SetAngles(float horizontal, float vertical)
+    {
+        m_Horizontal = horizontal;
+        m_Vertical = vertical;
+        m_PolarValid = true;
+        m_CartesianValid = false;
+    }
+    void SetSpeed(float speed) { m_Speed = speed; }
+    void SetPitch(bool pitch) { m_Pitch = pitch; }
+    math::Vector m_Direction;       // +0x00
+    mutable float m_Horizontal;     // +0x0C
+    mutable float m_Vertical;       // +0x10
+    float m_Speed;                  // +0x14: degrees a second; below 0 means no blending
+    bool m_CartesianValid;          // +0x18
+    mutable bool m_PolarValid;      // +0x19
+    bool m_Pitch;                   // +0x1A
+};
+
+inline float DegreesToRadians(float degrees) { return degrees * 3.14159265f / 180.0f; }
+inline float RadiansToDegrees(float radians) { return radians * 180.0f / 3.14159265f; }
+
+inline float Abs(float value)
+{
+    *(int*)&value &= 0x7FFFFFFF;
+    return value;
+}
+
+inline float SignedSquare(float value) { return value * Abs(value); }
+
+// The camera's controller input (0x24 bytes, at camera +0xAC).
+struct Class_GenericCharacterCamera_Input
+{
+    unsigned int m_ActionMap;   // +0x00: script handle
+    float m_LeftX;              // +0x04
+    float m_LeftY;              // +0x08
+    float m_RightX;             // +0x0C
+    float m_RightY;             // +0x10
+    float m_RightXSpeedUp;      // +0x14: -1 to 1
+    float m_LastRightX;         // +0x18
+    float m_LastRightY;         // +0x1C
+    bool m_Lock;                // +0x20
+    bool m_Recenter;            // +0x21
+};
+
+// A script object kept by its handle (two words); 0x004BF5D0 turns it into a pointer.
+struct Class_004BF5D0
+{
+    void* sub_004BF5D0(int id);
+    void* Get() { return sub_004BF5D0(m_Id); }
+    unsigned int m_Handle;
+    int m_Id;
+};
+
+template <class T> inline T Clamp(T value, const T& low, const T& high)
+{
+    if (!(value >= low && value <= high)) {
+        value = value > high ? high : low;
+    }
+    return value;
+}
+
+namespace math {
+struct Matrix
+{
+    void Identity();
+    float m[4][4];
+    const Vector& Row(int i) const { return *(const Vector*)m[i]; }
+};
+}
+
+extern "C" const float DAT_007CE7B8;    // 0.85: forward
+extern "C" const float DAT_007CE7B4;    // 0.35: up
+
+class Class_00564A60_Gun
+{
+public:
+    void sub_0060F630(math::Matrix* matrix);
+};
+
+class CharacterObject
+{
+public:
+    Class_00564A60_Gun* sub_00575CE0();     // the held weapon
+};
+
+class GenericCharacterCamera
+{
+public:
+    math::Vector sub_00564A60(CharacterObject* character);
+    char m_Pad00[0x64];
+    math::Vector m_Position;    // +0x64
+};
+
+math::Vector GenericCharacterCamera::sub_00564A60(CharacterObject* character)
+{
+    math::Vector result = m_Position;
+    Class_00564A60_Gun* gun = character->sub_00575CE0();
+    if (gun) {
+        math::Matrix matrix;
+        matrix.Identity();
+        gun->sub_0060F630(&matrix);
+        result = matrix.Row(3);
+        result += matrix.Row(2) * DAT_007CE7B8;
+        result += matrix.Row(1) * DAT_007CE7B4;
+    }
+    return result;
+}
+
+// ============================================================================
+// [VERIFIED] sub_00564B40 (0x00564B40, 380 B)
+// By: RRutherrfordd (Founder) | Flags: /O2 /Ot /Oy /G6 /Gd /GR /EHsc /Zp4
+// ============================================================================
+// bin: pc
+// va: 0x00564B40
+// what: Where the camera sits in wall cover: the cover point (0x0056BB90) raised 1.6, moved back 2.8 along
+// what: the camera's facing and 1.1 to the side the character faces; the character's position without cover.
+// tool: Claude Opus 5.5
+// Written from SPEC-021 (docs/cleanroom) and the game's own code.
+
+namespace math {
+struct Vector
+{
+    float x;
+    float y;
+    float z;
+    Vector() {}
+    Vector(float ax, float ay, float az) : x(ax), y(ay), z(az) {}
+    Vector& operator=(const Vector& o)
+    {
+        x = o.x;
+        y = o.y;
+        z = o.z;
+        return *this;
+    }
+    Vector& operator+=(const Vector& o)
+    {
+        x += o.x;
+        y += o.y;
+        z += o.z;
+        return *this;
+    }
+    Vector& operator-=(const Vector& o)
+    {
+        x -= o.x;
+        y -= o.y;
+        z -= o.z;
+        return *this;
+    }
+    Vector& operator*=(float s)
+    {
+        x *= s;
+        y *= s;
+        z *= s;
+        return *this;
+    }
+    Vector operator*(float s) const { return Vector(x * s, y * s, z * s); }
+    Vector operator+(const Vector& o) const { return Vector(x + o.x, y + o.y, z + o.z); }
+    Vector operator-(const Vector& o) const { return Vector(x - o.x, y - o.y, z - o.z); }
+};
+inline Vector operator*(float s, const Vector& v) { return Vector(s * v.x, s * v.y, s * v.z); }
+}
+
+// Turns a direction into radius, heading and pitch.
+extern "C" void __cdecl sub_00561F30(const math::Vector* direction, float* polar);
+
+// The per-frame camera request (0x1C bytes), handed to each step by reference.
+class Class_00563500
+{
+public:
+    void sub_00563500(float* horizontal, float* vertical) const;    // get angles, out of line
+    void GetAngles(float& horizontal, float& vertical) const
+    {
+        if (!m_PolarValid) {
+            float polar[3];
+            sub_00561F30(&m_Direction, polar);
+            m_Horizontal = polar[1];
+            m_Vertical = polar[2];
+            m_PolarValid = true;
+        }
+        horizontal = m_Horizontal;
+        vertical = m_Vertical;
+    }
+    void SetDirection(math::Vector direction)
+    {
+        m_Direction = direction;
+        m_CartesianValid = true;
+        m_PolarValid = false;
+    }
+    void SetAngles(float horizontal, float vertical)
+    {
+        m_Horizontal = horizontal;
+        m_Vertical = vertical;
+        m_PolarValid = true;
+        m_CartesianValid = false;
+    }
+    void SetSpeed(float speed) { m_Speed = speed; }
+    void SetPitch(bool pitch) { m_Pitch = pitch; }
+    math::Vector m_Direction;       // +0x00
+    mutable float m_Horizontal;     // +0x0C
+    mutable float m_Vertical;       // +0x10
+    float m_Speed;                  // +0x14: degrees a second; below 0 means no blending
+    bool m_CartesianValid;          // +0x18
+    mutable bool m_PolarValid;      // +0x19
+    bool m_Pitch;                   // +0x1A
+};
+
+inline float DegreesToRadians(float degrees) { return degrees * 3.14159265f / 180.0f; }
+inline float RadiansToDegrees(float radians) { return radians * 180.0f / 3.14159265f; }
+
+inline float Abs(float value)
+{
+    *(int*)&value &= 0x7FFFFFFF;
+    return value;
+}
+
+inline float SignedSquare(float value) { return value * Abs(value); }
+
+// The camera's controller input (0x24 bytes, at camera +0xAC).
+struct Class_GenericCharacterCamera_Input
+{
+    unsigned int m_ActionMap;   // +0x00: script handle
+    float m_LeftX;              // +0x04
+    float m_LeftY;              // +0x08
+    float m_RightX;             // +0x0C
+    float m_RightY;             // +0x10
+    float m_RightXSpeedUp;      // +0x14: -1 to 1
+    float m_LastRightX;         // +0x18
+    float m_LastRightY;         // +0x1C
+    bool m_Lock;                // +0x20
+    bool m_Recenter;            // +0x21
+};
+
+// A script object kept by its handle (two words); 0x004BF5D0 turns it into a pointer.
+struct Class_004BF5D0
+{
+    void* sub_004BF5D0(int id);
+    void* Get() { return sub_004BF5D0(m_Id); }
+    unsigned int m_Handle;
+    int m_Id;
+};
+
+template <class T> inline T Clamp(T value, const T& low, const T& high)
+{
+    if (!(value >= low && value <= high)) {
+        value = value > high ? high : low;
+    }
+    return value;
+}
+
+extern "C" float DAT_00825258;    // up distance (0)
+extern "C" float DAT_007CE7BC;    // 1.1: to the side
+extern "C" float DAT_007CE7C0;    // -2.8: back
+
+class WallCover
+{
+public:
+    math::Vector sub_0056BB90();
+    bool sub_0056BB00();
+};
+
+extern "C" WallCover* __cdecl sub_0056C6E0();
+
+class CharacterObject
+{
+public:
+    char m_Pad00[0x64];
+    math::Vector m_Position;    // +0x64
+};
+
+class GenericCharacterCamera
+{
+public:
+    math::Vector sub_00564B40(CharacterObject* character);
+    char m_Pad00[0x44];
+    math::Vector m_Up;          // +0x44
+    char m_Pad50[4];
+    math::Vector m_Forward;     // +0x54
+};
+
+math::Vector GenericCharacterCamera::sub_00564B40(CharacterObject* character)
+{
+    math::Vector result = character->m_Position;
+    WallCover* cover = sub_0056C6E0();
+    if (cover) {
+        math::Vector direction = m_Forward;
+        math::Vector left;
+        left.x = -direction.z;
+        left.y = 0.0f;
+        left.z = direction.x;
+        result = cover->sub_0056BB90();
+        result.y += 1.6f;
+        result += DAT_00825258 * m_Up;
+        result += DAT_007CE7C0 * direction;
+        if (cover->sub_0056BB00()) {
+            result += DAT_007CE7BC * left;
+        } else {
+            result -= DAT_007CE7BC * left;
+        }
+    }
+    return result;
+}
+
+// ============================================================================
+// [VERIFIED] sub_00564CC0 (0x00564CC0, 129 B)
+// By: RRutherrfordd (Founder) | Flags: /O2 /Ot /Oy /G6 /Gd /GR /EHsc /Zp4
+// ============================================================================
+// bin: pc
+// va: 0x00564CC0
+// what: Where the sniper camera sits: the character's position, moved forward along the camera's facing by
+// what: +0x1B8 and up by +0x1BC.
+// tool: Claude Opus 5.5
+// Written from SPEC-021 (docs/cleanroom) and the game's own code.
+
+namespace math {
+struct Vector
+{
+    float x;
+    float y;
+    float z;
+    Vector() {}
+    Vector(float ax, float ay, float az) : x(ax), y(ay), z(az) {}
+    Vector& operator=(const Vector& o)
+    {
+        x = o.x;
+        y = o.y;
+        z = o.z;
+        return *this;
+    }
+    Vector& operator+=(const Vector& o)
+    {
+        x += o.x;
+        y += o.y;
+        z += o.z;
+        return *this;
+    }
+    Vector& operator-=(const Vector& o)
+    {
+        x -= o.x;
+        y -= o.y;
+        z -= o.z;
+        return *this;
+    }
+    Vector& operator*=(float s)
+    {
+        x *= s;
+        y *= s;
+        z *= s;
+        return *this;
+    }
+    Vector operator*(float s) const { return Vector(x * s, y * s, z * s); }
+    Vector operator+(const Vector& o) const { return Vector(x + o.x, y + o.y, z + o.z); }
+    Vector operator-(const Vector& o) const { return Vector(x - o.x, y - o.y, z - o.z); }
+};
+inline Vector operator*(float s, const Vector& v) { return Vector(s * v.x, s * v.y, s * v.z); }
+}
+
+// Turns a direction into radius, heading and pitch.
+extern "C" void __cdecl sub_00561F30(const math::Vector* direction, float* polar);
+
+// The per-frame camera request (0x1C bytes), handed to each step by reference.
+class Class_00563500
+{
+public:
+    void sub_00563500(float* horizontal, float* vertical) const;    // get angles, out of line
+    void GetAngles(float& horizontal, float& vertical) const
+    {
+        if (!m_PolarValid) {
+            float polar[3];
+            sub_00561F30(&m_Direction, polar);
+            m_Horizontal = polar[1];
+            m_Vertical = polar[2];
+            m_PolarValid = true;
+        }
+        horizontal = m_Horizontal;
+        vertical = m_Vertical;
+    }
+    void SetDirection(math::Vector direction)
+    {
+        m_Direction = direction;
+        m_CartesianValid = true;
+        m_PolarValid = false;
+    }
+    void SetAngles(float horizontal, float vertical)
+    {
+        m_Horizontal = horizontal;
+        m_Vertical = vertical;
+        m_PolarValid = true;
+        m_CartesianValid = false;
+    }
+    void SetSpeed(float speed) { m_Speed = speed; }
+    void SetPitch(bool pitch) { m_Pitch = pitch; }
+    math::Vector m_Direction;       // +0x00
+    mutable float m_Horizontal;     // +0x0C
+    mutable float m_Vertical;       // +0x10
+    float m_Speed;                  // +0x14: degrees a second; below 0 means no blending
+    bool m_CartesianValid;          // +0x18
+    mutable bool m_PolarValid;      // +0x19
+    bool m_Pitch;                   // +0x1A
+};
+
+inline float DegreesToRadians(float degrees) { return degrees * 3.14159265f / 180.0f; }
+inline float RadiansToDegrees(float radians) { return radians * 180.0f / 3.14159265f; }
+
+inline float Abs(float value)
+{
+    *(int*)&value &= 0x7FFFFFFF;
+    return value;
+}
+
+inline float SignedSquare(float value) { return value * Abs(value); }
+
+// The camera's controller input (0x24 bytes, at camera +0xAC).
+struct Class_GenericCharacterCamera_Input
+{
+    unsigned int m_ActionMap;   // +0x00: script handle
+    float m_LeftX;              // +0x04
+    float m_LeftY;              // +0x08
+    float m_RightX;             // +0x0C
+    float m_RightY;             // +0x10
+    float m_RightXSpeedUp;      // +0x14: -1 to 1
+    float m_LastRightX;         // +0x18
+    float m_LastRightY;         // +0x1C
+    bool m_Lock;                // +0x20
+    bool m_Recenter;            // +0x21
+};
+
+// A script object kept by its handle (two words); 0x004BF5D0 turns it into a pointer.
+struct Class_004BF5D0
+{
+    void* sub_004BF5D0(int id);
+    void* Get() { return sub_004BF5D0(m_Id); }
+    unsigned int m_Handle;
+    int m_Id;
+};
+
+template <class T> inline T Clamp(T value, const T& low, const T& high)
+{
+    if (!(value >= low && value <= high)) {
+        value = value > high ? high : low;
+    }
+    return value;
+}
+
+class CharacterObject
+{
+public:
+    char m_Pad00[0x64];
+    math::Vector m_Position;    // +0x64
+};
+
+class GenericCharacterCamera
+{
+public:
+    math::Vector sub_00564CC0(CharacterObject* character);
+    char m_Pad00[0x54];
+    math::Vector m_Forward;     // +0x54
+    char m_Pad60[0x158];
+    float m_SniperForward;      // +0x1B8
+    float m_SniperUp;           // +0x1BC
+};
+
+math::Vector GenericCharacterCamera::sub_00564CC0(CharacterObject* character)
+{
+    math::Vector result = character->m_Position;
+    result += m_SniperForward * m_Forward;
+    result.y += m_SniperUp;
+    return result;
 }
 
 // ============================================================================
@@ -183958,6 +186845,620 @@ extern "C" int DAT_00825260;
 void __cdecl sub_00564F80(void)
 {
     DAT_0082525C.sub_004BF5D0(DAT_00825260);
+}
+
+// ============================================================================
+// [VERIFIED] sub_00564FA0 (0x00564FA0, 189 B)
+// By: RRutherrfordd (Founder) | Flags: /O2 /Ot /Oy /G7 /Gd /GR /EHsc /Zp4
+// ============================================================================
+// bin: pc
+// va: 0x00564FA0
+// what: Keeps the camera inside the aim limits a tutorial sets: the pitch between +0x2A8 and +0x2AC, the
+// what: heading between +0x2B0 and +0x2B4 (0x00561E10).
+// tool: Claude Opus 5.5
+// Written from SPEC-021 (docs/cleanroom) and the game's own code.
+
+namespace math {
+struct Vector
+{
+    float x;
+    float y;
+    float z;
+    Vector() {}
+    Vector(float ax, float ay, float az) : x(ax), y(ay), z(az) {}
+    Vector& operator=(const Vector& o)
+    {
+        x = o.x;
+        y = o.y;
+        z = o.z;
+        return *this;
+    }
+};
+}
+
+// Turns a direction into radius, heading and pitch.
+extern "C" void __cdecl sub_00561F30(const math::Vector* direction, float* polar);
+
+// The per-frame camera request (0x1C bytes), handed to each step by reference.
+class Class_00563500
+{
+public:
+    void sub_00563500(float* horizontal, float* vertical) const;    // get angles, out of line
+    void GetAngles(float& horizontal, float& vertical) const
+    {
+        if (!m_PolarValid) {
+            float polar[3];
+            sub_00561F30(&m_Direction, polar);
+            m_Horizontal = polar[1];
+            m_Vertical = polar[2];
+            m_PolarValid = true;
+        }
+        horizontal = m_Horizontal;
+        vertical = m_Vertical;
+    }
+    void SetDirection(math::Vector direction)
+    {
+        m_Direction = direction;
+        m_CartesianValid = true;
+        m_PolarValid = false;
+    }
+    void SetAngles(float horizontal, float vertical)
+    {
+        m_Horizontal = horizontal;
+        m_Vertical = vertical;
+        m_PolarValid = true;
+        m_CartesianValid = false;
+    }
+    void SetSpeed(float speed) { m_Speed = speed; }
+    void SetPitch(bool pitch) { m_Pitch = pitch; }
+    math::Vector m_Direction;       // +0x00
+    mutable float m_Horizontal;     // +0x0C
+    mutable float m_Vertical;       // +0x10
+    float m_Speed;                  // +0x14: degrees a second; below 0 means no blending
+    bool m_CartesianValid;          // +0x18
+    mutable bool m_PolarValid;      // +0x19
+    bool m_Pitch;                   // +0x1A
+};
+
+inline float DegreesToRadians(float degrees) { return degrees * 3.14159265f / 180.0f; }
+inline float RadiansToDegrees(float radians) { return radians * 180.0f / 3.14159265f; }
+
+inline float Abs(float value)
+{
+    *(int*)&value &= 0x7FFFFFFF;
+    return value;
+}
+
+inline float SignedSquare(float value) { return value * Abs(value); }
+
+// The camera's controller input (0x24 bytes, at camera +0xAC).
+struct Class_GenericCharacterCamera_Input
+{
+    unsigned int m_ActionMap;   // +0x00: script handle
+    float m_LeftX;              // +0x04
+    float m_LeftY;              // +0x08
+    float m_RightX;             // +0x0C
+    float m_RightY;             // +0x10
+    float m_RightXSpeedUp;      // +0x14: -1 to 1
+    float m_LastRightX;         // +0x18
+    float m_LastRightY;         // +0x1C
+    bool m_Lock;                // +0x20
+    bool m_Recenter;            // +0x21
+};
+
+// A script object kept by its handle (two words); 0x004BF5D0 turns it into a pointer.
+struct Class_004BF5D0
+{
+    void* sub_004BF5D0(int id);
+    void* Get() { return sub_004BF5D0(m_Id); }
+    unsigned int m_Handle;
+    int m_Id;
+};
+
+template <class T> inline T Clamp(T value, const T& low, const T& high)
+{
+    if (!(value >= low && value <= high)) {
+        value = value > high ? high : low;
+    }
+    return value;
+}
+
+extern "C" float __cdecl sub_00561E10(float heading, float low, float high);
+
+class GenericCharacterCamera
+{
+public:
+    void sub_00564FA0(Class_00563500& request);
+    char m_Pad00[0x2A8];
+    float m_TutorialPitchMin;       // +0x2A8
+    float m_TutorialPitchMax;       // +0x2AC
+    float m_TutorialHeadingMin;     // +0x2B0
+    float m_TutorialHeadingMax;     // +0x2B4
+};
+
+void GenericCharacterCamera::sub_00564FA0(Class_00563500& request)
+{
+    float horizontal;
+    float vertical;
+    request.GetAngles(horizontal, vertical);
+    vertical = Clamp(vertical, m_TutorialPitchMin, m_TutorialPitchMax);
+    horizontal = sub_00561E10(horizontal, m_TutorialHeadingMin, m_TutorialHeadingMax);
+    request.SetAngles(horizontal, vertical);
+}
+
+// ============================================================================
+// [VERIFIED] sub_00565060 (0x00565060, 503 B)
+// By: RRutherrfordd (Founder) | Flags: /O2 /Ot /Oy /G7 /Gd /GR /EHsc /Zp4
+// ============================================================================
+// bin: pc
+// va: 0x00565060
+// what: Reads the camera's controller input each frame: both sticks, lock and recenter, inverted axes, and
+// what: the right stick's speed-up, which grows while the stick is held one way and dies away otherwise.
+// tool: Claude Opus 5.5
+// Written from SPEC-021 (docs/cleanroom) and the game's own code.
+
+namespace math {
+struct Vector
+{
+    float x;
+    float y;
+    float z;
+    Vector() {}
+    Vector(float ax, float ay, float az) : x(ax), y(ay), z(az) {}
+    Vector& operator=(const Vector& o)
+    {
+        x = o.x;
+        y = o.y;
+        z = o.z;
+        return *this;
+    }
+    Vector& operator+=(const Vector& o)
+    {
+        x += o.x;
+        y += o.y;
+        z += o.z;
+        return *this;
+    }
+    Vector& operator-=(const Vector& o)
+    {
+        x -= o.x;
+        y -= o.y;
+        z -= o.z;
+        return *this;
+    }
+    Vector& operator*=(float s)
+    {
+        x *= s;
+        y *= s;
+        z *= s;
+        return *this;
+    }
+    Vector operator*(float s) const { return Vector(x * s, y * s, z * s); }
+    Vector operator+(const Vector& o) const { return Vector(x + o.x, y + o.y, z + o.z); }
+    Vector operator-(const Vector& o) const { return Vector(x - o.x, y - o.y, z - o.z); }
+};
+inline Vector operator*(float s, const Vector& v) { return Vector(s * v.x, s * v.y, s * v.z); }
+}
+
+// Turns a direction into radius, heading and pitch.
+extern "C" void __cdecl sub_00561F30(const math::Vector* direction, float* polar);
+
+// The per-frame camera request (0x1C bytes), handed to each step by reference.
+class Class_00563500
+{
+public:
+    void sub_00563500(float* horizontal, float* vertical) const;    // get angles, out of line
+    void GetAngles(float& horizontal, float& vertical) const
+    {
+        if (!m_PolarValid) {
+            float polar[3];
+            sub_00561F30(&m_Direction, polar);
+            m_Horizontal = polar[1];
+            m_Vertical = polar[2];
+            m_PolarValid = true;
+        }
+        horizontal = m_Horizontal;
+        vertical = m_Vertical;
+    }
+    void SetDirection(math::Vector direction)
+    {
+        m_Direction = direction;
+        m_CartesianValid = true;
+        m_PolarValid = false;
+    }
+    void SetAngles(float horizontal, float vertical)
+    {
+        m_Horizontal = horizontal;
+        m_Vertical = vertical;
+        m_PolarValid = true;
+        m_CartesianValid = false;
+    }
+    void SetSpeed(float speed) { m_Speed = speed; }
+    void SetPitch(bool pitch) { m_Pitch = pitch; }
+    math::Vector m_Direction;       // +0x00
+    mutable float m_Horizontal;     // +0x0C
+    mutable float m_Vertical;       // +0x10
+    float m_Speed;                  // +0x14: degrees a second; below 0 means no blending
+    bool m_CartesianValid;          // +0x18
+    mutable bool m_PolarValid;      // +0x19
+    bool m_Pitch;                   // +0x1A
+};
+
+inline float DegreesToRadians(float degrees) { return degrees * 3.14159265f / 180.0f; }
+inline float RadiansToDegrees(float radians) { return radians * 180.0f / 3.14159265f; }
+
+inline float Abs(float value)
+{
+    *(int*)&value &= 0x7FFFFFFF;
+    return value;
+}
+
+inline float SignedSquare(float value) { return value * Abs(value); }
+
+// The camera's controller input (0x24 bytes, at camera +0xAC).
+struct Class_GenericCharacterCamera_Input
+{
+    unsigned int m_ActionMap;   // +0x00: script handle
+    float m_LeftX;              // +0x04
+    float m_LeftY;              // +0x08
+    float m_RightX;             // +0x0C
+    float m_RightY;             // +0x10
+    float m_RightXSpeedUp;      // +0x14: -1 to 1
+    float m_LastRightX;         // +0x18
+    float m_LastRightY;         // +0x1C
+    bool m_Lock;                // +0x20
+    bool m_Recenter;            // +0x21
+};
+
+// A script object kept by its handle (two words); 0x004BF5D0 turns it into a pointer.
+struct Class_004BF5D0
+{
+    void* sub_004BF5D0(int id);
+    void* Get() { return sub_004BF5D0(m_Id); }
+    unsigned int m_Handle;
+    int m_Id;
+};
+
+template <class T> inline T Clamp(T value, const T& low, const T& high)
+{
+    if (!(value >= low && value <= high)) {
+        value = value > high ? high : low;
+    }
+    return value;
+}
+
+extern "C" void* __cdecl sub_00443A00(unsigned int handle);     // LookUpHandle
+extern "C" void __cdecl sub_0055EAA0(void* map, float* x, float* y);     // right stick
+extern "C" void __cdecl sub_0055E7A0(void* map, float* x, float* y);     // left stick
+extern "C" bool __cdecl sub_0055E700(void* map);                         // lock button
+extern "C" bool __cdecl sub_0055E3E0(void* map);                         // recenter button
+extern "C" bool __cdecl sub_00448360();                                  // invert X
+extern "C" bool __cdecl sub_00448390();                                  // invert Y
+extern "C" float __cdecl sub_00416B50(const float& value);               // sign
+extern "C" float __cdecl sub_004029D0(const float& a, const float& b);   // the smaller
+extern "C" float __cdecl sub_004029F0(const float& a, const float& b);   // the larger
+
+template <class T> inline T Larger(const T& a, const T& b) { return a < b ? b : a; }
+template <class T> inline T Smaller(const T& a, const T& b) { return a < b ? a : b; }
+
+class Class_00565060_Input : public Class_GenericCharacterCamera_Input
+{
+public:
+    void sub_00565060(float threshold, float speedUpTime, float slowDownTime, float step);
+    void Reset()
+    {
+        m_RightX = 0.0f;
+        m_RightY = 0.0f;
+        m_LastRightX = 0.0f;
+        m_LastRightY = 0.0f;
+        m_RightXSpeedUp = 0.0f;
+        m_LeftX = 0.0f;
+        m_LeftY = 0.0f;
+        m_Recenter = false;
+        m_Lock = false;
+    }
+};
+
+void Class_00565060_Input::sub_00565060(float threshold, float speedUpTime, float slowDownTime, float step)
+{
+    m_LastRightX = m_RightX;
+    m_LastRightY = m_RightY;
+    void* map = 0;
+    if (sub_00443A00(m_ActionMap)) {
+        map = sub_00443A00(m_ActionMap);
+    }
+    if (!map) {
+        Reset();
+        return;
+    }
+    sub_0055EAA0(map, &m_RightX, &m_RightY);
+    sub_0055E7A0(map, &m_LeftX, &m_LeftY);
+    m_Lock = sub_0055E700(map);
+    m_Recenter = sub_0055E3E0(map);
+    if (sub_00448360()) {
+        m_RightX = -m_RightX;
+    }
+    if (sub_00448390()) {
+        m_RightY = -m_RightY;
+    }
+    if (Abs(m_RightX) >= threshold && m_LastRightX * m_RightX > 0.0f) {
+        if (speedUpTime <= 0.0f) {
+            m_RightXSpeedUp = sub_00416B50(m_RightX);
+        } else {
+            float change = step / speedUpTime;
+            if (m_RightX > 0.0f) {
+                m_RightXSpeedUp += change;
+                m_RightXSpeedUp = sub_004029D0(m_RightXSpeedUp, 1.0f);
+            } else {
+                m_RightXSpeedUp -= change;
+                m_RightXSpeedUp = sub_004029F0(m_RightXSpeedUp, -1.0f);
+            }
+        }
+    } else {
+        if (slowDownTime <= 0.0f) {
+            m_RightXSpeedUp = 0.0f;
+        } else {
+            float change = step / slowDownTime;
+            if (m_RightXSpeedUp >= 0.0f) {
+                m_RightXSpeedUp -= change;
+                m_RightXSpeedUp = Larger(m_RightXSpeedUp, 0.0f);
+            } else {
+                m_RightXSpeedUp += change;
+                m_RightXSpeedUp = Smaller(m_RightXSpeedUp, 0.0f);
+            }
+        }
+    }
+}
+
+// ============================================================================
+// [VERIFIED] sub_00565E90 (0x00565E90, 130 B)
+// By: RRutherrfordd (Founder) | Flags: /O2 /Ot /Oy /G7 /Gd /GR /EHsc /Zp4
+// ============================================================================
+// bin: pc
+// va: 0x00565E90
+// what: The follow camera mode: turns with the left stick (its signed square) at the follow speed, and eases
+// what: the pitch back to the base pitch at up to 60 degrees a second.
+// tool: Claude Opus 5.5
+// Written from SPEC-021 (docs/cleanroom) and the game's own code.
+
+namespace math {
+struct Vector
+{
+    float x;
+    float y;
+    float z;
+    Vector() {}
+    Vector(float ax, float ay, float az) : x(ax), y(ay), z(az) {}
+    Vector& operator=(const Vector& o)
+    {
+        x = o.x;
+        y = o.y;
+        z = o.z;
+        return *this;
+    }
+};
+}
+
+// The per-frame camera request (0x1C bytes), handed to each step by reference.
+class Class_00563500
+{
+public:
+    void sub_00563500(float* horizontal, float* vertical) const;    // get angles, out of line
+    void SetDirection(math::Vector direction)
+    {
+        m_Direction = direction;
+        m_CartesianValid = true;
+        m_PolarValid = false;
+    }
+    void SetAngles(float horizontal, float vertical)
+    {
+        m_Horizontal = horizontal;
+        m_Vertical = vertical;
+        m_PolarValid = true;
+        m_CartesianValid = false;
+    }
+    void SetSpeed(float speed) { m_Speed = speed; }
+    void SetPitch(bool pitch) { m_Pitch = pitch; }
+    math::Vector m_Direction;       // +0x00
+    mutable float m_Horizontal;     // +0x0C
+    mutable float m_Vertical;       // +0x10
+    float m_Speed;                  // +0x14: degrees a second; below 0 means no blending
+    bool m_CartesianValid;          // +0x18
+    mutable bool m_PolarValid;      // +0x19
+    bool m_Pitch;                   // +0x1A
+};
+
+extern "C" float __cdecl sub_00562210(float from, float to, float speed, float step, float slowDown);   // approach a value at a limited speed
+
+inline float DegreesToRadians(float degrees) { return degrees * 3.14159265f / 180.0f; }
+
+inline float Abs(float value)
+{
+    *(int*)&value &= 0x7FFFFFFF;
+    return value;
+}
+
+inline float SignedSquare(float value) { return value * Abs(value); }
+
+// The camera's controller input (0x24 bytes).
+struct Class_00565E90_Input
+{
+    unsigned int m_ActionMap;   // +0x00
+    float m_LeftX;              // +0x04
+    float m_LeftY;              // +0x08
+    float m_RightX;             // +0x0C
+    float m_RightY;             // +0x10
+    float m_RightXSpeedUp;      // +0x14
+    float m_LastRightX;         // +0x18
+    float m_LastRightY;         // +0x1C
+    bool m_Lock;                // +0x20
+    bool m_Recenter;            // +0x21
+};
+
+class GenericCharacterCamera
+{
+public:
+    void sub_00565E90(Class_00563500& request, float step);
+    char m_Pad00[0xAC];
+    Class_00565E90_Input m_Input;   // +0xAC
+    char m_PadD0[0xB0];
+    float m_FollowSpeed;            // +0x180: degrees a second
+    char m_Pad184[0x64];
+    float m_LastHorizontal;         // +0x1E8
+    float m_LastVertical;           // +0x1EC
+    char m_Pad1F0[0x58];
+    float m_BasePitch;              // +0x248
+};
+
+void GenericCharacterCamera::sub_00565E90(Class_00563500& request, float step)
+{
+    float maxSpeed = DegreesToRadians(m_FollowSpeed);
+    float input = m_Input.m_LeftX;
+    input = SignedSquare(input);
+    float horizontal = m_LastHorizontal + input * maxSpeed * step;
+    float pitchSpeed = DegreesToRadians(60.0f);
+    float slowDown = DegreesToRadians(10.0f);
+    float vertical = m_BasePitch;
+    vertical = sub_00562210(m_LastVertical, vertical, pitchSpeed, step, slowDown);
+    request.SetAngles(horizontal, vertical);
+    request.SetSpeed(-1.0f);
+    request.SetPitch(true);
+}
+
+// ============================================================================
+// [VERIFIED] sub_00565F20 (0x00565F20, 166 B)
+// By: RRutherrfordd (Founder) | Flags: /O2 /Ot /Oy /G7 /Gd /GR /EHsc /Zp4
+// ============================================================================
+// bin: pc
+// va: 0x00565F20
+// what: The melee-target camera mode: keeps the last heading at the base pitch, turning at 600 degrees a
+// what: second; with a target, the right stick also turns it at the free-look speed.
+// tool: Claude Opus 5.5
+// Written from SPEC-021 (docs/cleanroom) and the game's own code.
+
+namespace math {
+struct Vector
+{
+    float x;
+    float y;
+    float z;
+    Vector() {}
+    Vector(float ax, float ay, float az) : x(ax), y(ay), z(az) {}
+    Vector& operator=(const Vector& o)
+    {
+        x = o.x;
+        y = o.y;
+        z = o.z;
+        return *this;
+    }
+};
+}
+
+// The per-frame camera request (0x1C bytes), handed to each step by reference.
+class Class_00563500
+{
+public:
+    void sub_00563500(float* horizontal, float* vertical) const;    // get angles, out of line
+    void SetDirection(math::Vector direction)
+    {
+        m_Direction = direction;
+        m_CartesianValid = true;
+        m_PolarValid = false;
+    }
+    void SetAngles(float horizontal, float vertical)
+    {
+        m_Horizontal = horizontal;
+        m_Vertical = vertical;
+        m_PolarValid = true;
+        m_CartesianValid = false;
+    }
+    void SetSpeed(float speed) { m_Speed = speed; }
+    void SetPitch(bool pitch) { m_Pitch = pitch; }
+    math::Vector m_Direction;       // +0x00
+    mutable float m_Horizontal;     // +0x0C
+    mutable float m_Vertical;       // +0x10
+    float m_Speed;                  // +0x14: degrees a second; below 0 means no blending
+    bool m_CartesianValid;          // +0x18
+    mutable bool m_PolarValid;      // +0x19
+    bool m_Pitch;                   // +0x1A
+};
+
+inline float DegreesToRadians(float degrees) { return degrees * 3.14159265f / 180.0f; }
+inline float RadiansToDegrees(float radians) { return radians * 180.0f / 3.14159265f; }
+
+inline float Abs(float value)
+{
+    *(int*)&value &= 0x7FFFFFFF;
+    return value;
+}
+
+inline float SignedSquare(float value) { return value * Abs(value); }
+
+// The camera's controller input (0x24 bytes, at camera +0xAC).
+struct Class_GenericCharacterCamera_Input
+{
+    unsigned int m_ActionMap;   // +0x00: script handle
+    float m_LeftX;              // +0x04
+    float m_LeftY;              // +0x08
+    float m_RightX;             // +0x0C
+    float m_RightY;             // +0x10
+    float m_RightXSpeedUp;      // +0x14: -1 to 1
+    float m_LastRightX;         // +0x18
+    float m_LastRightY;         // +0x1C
+    bool m_Lock;                // +0x20
+    bool m_Recenter;            // +0x21
+};
+
+// A script object kept by its handle (two words); 0x004BF5D0 turns it into a pointer.
+struct Class_004BF5D0
+{
+    void* sub_004BF5D0(int id);
+    void* Get() { return sub_004BF5D0(m_Id); }
+    unsigned int m_Handle;
+    int m_Id;
+};
+
+class Class_00565F20_Targeting
+{
+public:
+    void* sub_005724F0();
+};
+
+extern "C" Class_004BF5D0 DAT_0082526C;     // the targeting object
+
+class GenericCharacterCamera
+{
+public:
+    void sub_00565F20(Class_00563500& request, float step);
+    char m_Pad00[0xAC];
+    Class_GenericCharacterCamera_Input m_Input;    // +0xAC
+    char m_PadD0[0xB4];
+    float m_FreeLookSpeedX;         // +0x184: degrees a second
+    char m_Pad188[0x54];
+    float m_MaxStickSpeedUp;        // +0x1DC
+    char m_Pad1E0[8];
+    float m_LastHorizontal;         // +0x1E8
+    float m_LastVertical;           // +0x1EC
+    char m_Pad1F0[0x58];
+    float m_BasePitch;              // +0x248
+};
+
+void GenericCharacterCamera::sub_00565F20(Class_00563500& request, float step)
+{
+    Class_00565F20_Targeting* targeting = (Class_00565F20_Targeting*)DAT_0082526C.Get();
+    void* target = targeting->sub_005724F0();
+    float horizontal = m_LastHorizontal;
+    float vertical = m_BasePitch;
+    if (target) {
+        float x = SignedSquare(m_Input.m_RightX) + m_Input.m_RightXSpeedUp * (m_MaxStickSpeedUp - 1.0f);
+        if (x != 0.0f) {
+            horizontal += DegreesToRadians(x * m_FreeLookSpeedX * step);
+            request.SetSpeed(-1.0f);
+        }
+    }
+    request.SetPitch(true);
+    request.SetSpeed(600.0f);
+    request.SetAngles(horizontal, vertical);
 }
 
 // ============================================================================
@@ -187191,6 +190692,61 @@ extern "C" int DAT_00825918;
 void __cdecl sub_0056C6E0(void)
 {
     DAT_00825914.sub_004BF5D0(DAT_00825918);
+}
+
+// ============================================================================
+// [VERIFIED] sub_0056C700 (0x0056C700, 68 B)
+// By: RRutherrfordd (Founder) | Flags: /O2 /Ot /Oy /G7 /Gd /GR /EHsc /Zp4
+// ============================================================================
+// bin: pc
+// va: 0x0056C700
+// what: Whether a character in wall cover is ready to shoot: not in cover answers false; otherwise true
+// what: when the cover record on the side the character faces is not blocked.
+// tool: Claude Opus 5.5
+// Written from SPEC-021 (docs/cleanroom) and the game's own code.
+
+namespace math {
+struct Vector
+{
+    float x;
+    float y;
+    float z;
+};
+}
+
+// One side of the cover (0x1C bytes).
+struct Class_0056C700_Side
+{
+    math::Vector m_Point;       // +0x00
+    math::Vector m_Normal;      // +0x0C
+    bool m_Blocked;             // +0x18
+};
+
+class WallCover
+{
+public:
+    bool sub_0056C700() const;
+    bool IsActive() const { return m_State != 0; }
+    bool FacesWest() const { return m_State == 2 || m_State == 8 || m_State == 9 || m_State == 7; }
+    bool FacesEast() const { return m_State == 3 || m_State == 5 || m_State == 6 || m_State == 4; }
+    char m_Pad00[0x30];
+    int m_State;                        // +0x30
+    char m_Pad34[4];
+    Class_0056C700_Side m_Sides[4];     // +0x38
+};
+
+bool WallCover::sub_0056C700() const
+{
+    if (!IsActive()) {
+        return false;
+    }
+    if (FacesWest()) {
+        return !m_Sides[1].m_Blocked;
+    }
+    if (FacesEast()) {
+        return !m_Sides[0].m_Blocked;
+    }
+    return false;
 }
 
 // ============================================================================
@@ -195163,6 +198719,374 @@ int Class_00574A50::sub_00574A50()
 }
 
 // ============================================================================
+// [VERIFIED] sub_00574AB0 (0x00574AB0, 233 B)
+// By: RRutherrfordd (Founder) | Flags: /O2 /Ot /Oy /G7 /Gd /GR /EHsc /Zp4
+// ============================================================================
+// bin: pc
+// va: 0x00574AB0
+// what: Works out what a character wants to do this frame: a dead one stops and looks ahead; otherwise its
+// what: gun-up, crouch, swimming, speed and idle states are processed, and the main character pressing 'use' acts.
+// tool: Claude Opus 5.5
+// Written from SPEC-021 (docs/cleanroom) and the game's own code.
+
+namespace math {
+struct Vector
+{
+    float x;
+    float y;
+    float z;
+    Vector() {}
+    Vector(float ax, float ay, float az) : x(ax), y(ay), z(az) {}
+    Vector& operator=(const Vector& other) { x = other.x; y = other.y; z = other.z; return *this; }
+};
+}
+
+// The frame's time record.
+struct Class_Character_FrameTime
+{
+    float m_Field00;
+    float m_Field04;
+    float m_Milliseconds;   // +0x08
+};
+
+class Class_Character_Engine
+{
+public:
+    void sub_004079E0(const Class_Character_FrameTime& frameTime, int a2 = 1, int a3 = 0);   // update before physics
+    void sub_00408940(const Class_Character_FrameTime& frameTime);  // update after physics
+    void* sub_004021A0();                                           // the pose
+    void sub_00402060(int locomotion);
+    void sub_004021D0(int weaponType);
+    void sub_004020B0(const math::Vector* direction, int ring, float scale);
+    void sub_00402230(const math::Vector* facing);
+    void sub_00402250();
+    void sub_00402260(bool gunUp);
+    void sub_004022A0(bool look, const math::Vector* direction, float blendTime);
+    const math::Vector& GetDirection() const { return m_Direction; }
+    const math::Vector& GetPosition() const { return m_Position; }
+    char m_Pad00[0x54];
+    math::Vector m_Direction;   // +0x54
+    char m_Pad60[0x30];
+    math::Vector m_Position;    // +0x90
+};
+
+float __cdecl sub_005709D0();   // the slow blend time
+
+class Class_Character_Context
+{
+public:
+    virtual ~Class_Character_Context();
+    void sub_0056FE80();        // execute
+};
+
+struct Class_Character_Part
+{
+    void sub_0057FE30();                                                    // gun-up state: process
+    void sub_0057F8A0(const Class_Character_FrameTime& frameTime);          // crouch state: process
+    void sub_0056EB20(const Class_Character_FrameTime& frameTime);          // swimming state: update
+    void sub_0058B1E0();                                                    // speed controller: update
+    int sub_0058B480(int ring);                                             // speed controller: filter a ring
+    void sub_0056E350(const Class_Character_FrameTime& frameTime);          // idle animations: update
+    void sub_00585FD0(const Class_Character_FrameTime& frameTime);          // vehicle riding: update
+    void sub_0058E740();                                                    // weapon state: process
+    bool sub_0058BE10();                                                    // weapon state: on a mounted gun
+    void* sub_0058BA40();                                                   // weapon state: held weapon
+};
+
+class Class_Character_Weapon2
+{
+public:
+    int sub_0060D710();     // weapon type
+};
+
+// What the character wants to do this frame (at +0x1B0).
+struct Class_Character_Intention
+{
+    bool sub_00570A90();                                // looking
+    void sub_00571380(class CharacterObject& character);   // update look direction
+    int GetRing() const { return m_Ring; }
+    float GetSpeedScale() const { return m_SpeedScale; }
+    const math::Vector& GetMotion() const { return m_Motion; }
+    const math::Vector& GetFacing() const { return m_Facing; }
+    short m_Buttons[32];            // +0x00
+    float m_RingSpeeds[4];          // +0x40
+    math::Vector m_Motion;          // +0x50
+    math::Vector m_Facing;          // +0x5C
+    math::Vector m_Look;            // +0x68
+    math::Vector m_Bullet;          // +0x74
+    math::Vector m_BulletStart;     // +0x80
+    char m_LookRequest[0x20];       // +0x8C
+    float m_LookBlendTime;          // +0xAC
+    int m_Ring;                     // +0xB0
+    float m_SpeedScale;             // +0xB4
+    signed char m_NavOverride;      // +0xB8
+    bool m_HasFled : 1;             // +0xB9
+    bool m_UseBulletStart : 1;
+    bool m_GunUp : 1;
+    bool m_Facing_ : 1;
+};
+
+class GameObject
+{
+public:
+    void sub_00442160(const math::Vector& direction);   // set direction
+    void SetPosition(const math::Vector& position) { m_Position = position; }
+    char m_Pad00[0x64];
+    math::Vector m_Position;    // +0x64
+};
+
+extern "C" class CharacterObject* DAT_00825A78;     // the main character
+
+class CharacterObject : public GameObject
+{
+public:
+    void sub_00576400(const Class_Character_FrameTime& frameTime);
+    void sub_00574AB0(const Class_Character_FrameTime& frameTime);
+    void sub_00574BA0();
+    Class_Character_Intention* GetIntention() { return &m_Intention; }
+    bool IsMainCharacter() const { return DAT_00825A78 && this == DAT_00825A78; }
+    bool IsDead() const { return m_Alert == 0 || m_Health <= 0; }
+    char m_Pad70[0x3C];
+    int m_Alert;                            // +0xAC: 0 dead
+    char m_PadB0[0x48];
+    Class_Character_Context* m_Context;     // +0xF8
+    char m_PadFC[0x60];
+    int m_Health;                           // +0x15C
+    char m_Pad160[0x4C];
+    Class_Character_Engine* m_Engine;       // +0x1AC
+    Class_Character_Intention m_Intention;  // +0x1B0
+    char m_Pad26C[0x31];
+    bool m_CutScene;                        // +0x29D: controlled by a cut-scene
+    char m_Pad29E[2];
+    Class_Character_Part m_Crouch;          // +0x2A0
+    char m_Pad2A1[0xB];
+    Class_Character_Part m_WeaponState;     // +0x2AC
+    char m_Pad2AD[0x2F];
+    Class_Character_Part m_Swimming;        // +0x2DC
+    char m_Pad2DD[0xB];
+    Class_Character_Part m_Riding;          // +0x2E8
+    char m_Pad2E9[0x97];
+    Class_Character_Part m_GunUp;           // +0x380
+    char m_Pad381[7];
+    Class_Character_Part m_Speed;           // +0x388
+    char m_Pad389[7];
+    Class_Character_Part m_Idle;            // +0x390
+};
+
+void CharacterObject::sub_00574AB0(const Class_Character_FrameTime& frameTime)
+{
+    Class_Character_Intention* intention = GetIntention();
+    if (!m_Engine) {
+        return;
+    }
+    if (m_WeaponState.sub_0058BE10()) {
+    }
+    bool alive = !IsDead();
+    if (!alive) {
+        math::Vector unused(0.0f, 0.0f, -1.0f);
+        m_Engine->sub_00402060(0);
+        m_Engine->sub_004022A0(false, &unused, sub_005709D0());
+        return;
+    }
+    if (!m_CutScene) {
+        m_GunUp.sub_0057FE30();
+        m_Crouch.sub_0057F8A0(frameTime);
+        m_Swimming.sub_0056EB20(frameTime);
+        m_Speed.sub_0058B1E0();
+        m_Idle.sub_0056E350(frameTime);
+        if (IsMainCharacter() && intention->m_Buttons[0] == 1) {
+            m_Context->sub_0056FE80();
+        }
+    }
+}
+
+// ============================================================================
+// [VERIFIED] sub_00574BA0 (0x00574BA0, 259 B)
+// By: RRutherrfordd (Founder) | Flags: /O2 /Ot /Oy /G7 /Gd /GR /EHsc /Zp4
+// ============================================================================
+// bin: pc
+// va: 0x00574BA0
+// what: Passes what a character wants to do to its engine object: weapon type, movement (direction, speed
+// what: ring, scale), facing, gun up, and where to look (or ahead when not looking).
+// tool: Claude Opus 5.5
+// Written from SPEC-021 (docs/cleanroom) and the game's own code.
+
+namespace math {
+struct Vector
+{
+    float x;
+    float y;
+    float z;
+    Vector() {}
+    Vector(float ax, float ay, float az) : x(ax), y(ay), z(az) {}
+    Vector& operator=(const Vector& other) { x = other.x; y = other.y; z = other.z; return *this; }
+};
+}
+
+// The frame's time record.
+struct Class_Character_FrameTime
+{
+    float m_Field00;
+    float m_Field04;
+    float m_Milliseconds;   // +0x08
+};
+
+class Class_Character_Engine
+{
+public:
+    void sub_004079E0(const Class_Character_FrameTime& frameTime, int a2 = 1, int a3 = 0);   // update before physics
+    void sub_00408940(const Class_Character_FrameTime& frameTime);  // update after physics
+    void* sub_004021A0();                                           // the pose
+    void sub_00402060(int locomotion);
+    void sub_004021D0(int weaponType);
+    void sub_004020B0(const math::Vector* direction, int ring, float scale);
+    void sub_00402230(const math::Vector* facing);
+    void sub_00402250();
+    void sub_00402260(bool gunUp);
+    void sub_004022A0(bool look, const math::Vector* direction, float blendTime);
+    const math::Vector& GetDirection() const { return m_Direction; }
+    const math::Vector& GetPosition() const { return m_Position; }
+    char m_Pad00[0x54];
+    math::Vector m_Direction;   // +0x54
+    char m_Pad60[0x30];
+    math::Vector m_Position;    // +0x90
+};
+
+float __cdecl sub_005709D0();   // the slow blend time
+
+class Class_Character_Context
+{
+public:
+    virtual ~Class_Character_Context();
+    void sub_0056FE80();        // execute
+};
+
+struct Class_Character_Part
+{
+    void sub_0057FE30();                                                    // gun-up state: process
+    void sub_0057F8A0(const Class_Character_FrameTime& frameTime);          // crouch state: process
+    void sub_0056EB20(const Class_Character_FrameTime& frameTime);          // swimming state: update
+    void sub_0058B1E0();                                                    // speed controller: update
+    int sub_0058B480(int ring);                                             // speed controller: filter a ring
+    void sub_0056E350(const Class_Character_FrameTime& frameTime);          // idle animations: update
+    void sub_00585FD0(const Class_Character_FrameTime& frameTime);          // vehicle riding: update
+    void sub_0058E740();                                                    // weapon state: process
+    bool sub_0058BE10();                                                    // weapon state: on a mounted gun
+    void* sub_0058BA40();                                                   // weapon state: held weapon
+};
+
+class Class_Character_Weapon2
+{
+public:
+    int sub_0060D710();     // weapon type
+};
+
+// What the character wants to do this frame (at +0x1B0).
+struct Class_Character_Intention
+{
+    bool sub_00570A90();                                // looking
+    void sub_00571380(class CharacterObject& character);   // update look direction
+    int GetRing() const { return m_Ring; }
+    float GetSpeedScale() const { return m_SpeedScale; }
+    const math::Vector& GetMotion() const { return m_Motion; }
+    const math::Vector& GetFacing() const { return m_Facing; }
+    short m_Buttons[32];            // +0x00
+    float m_RingSpeeds[4];          // +0x40
+    math::Vector m_Motion;          // +0x50
+    math::Vector m_Facing;          // +0x5C
+    math::Vector m_Look;            // +0x68
+    math::Vector m_Bullet;          // +0x74
+    math::Vector m_BulletStart;     // +0x80
+    char m_LookRequest[0x20];       // +0x8C
+    float m_LookBlendTime;          // +0xAC
+    int m_Ring;                     // +0xB0
+    float m_SpeedScale;             // +0xB4
+    signed char m_NavOverride;      // +0xB8
+    bool m_HasFled : 1;             // +0xB9
+    bool m_UseBulletStart : 1;
+    bool m_GunUp : 1;
+    bool m_Facing_ : 1;
+};
+
+class GameObject
+{
+public:
+    void sub_00442160(const math::Vector& direction);   // set direction
+    void SetPosition(const math::Vector& position) { m_Position = position; }
+    char m_Pad00[0x64];
+    math::Vector m_Position;    // +0x64
+};
+
+extern "C" class CharacterObject* DAT_00825A78;     // the main character
+
+class CharacterObject : public GameObject
+{
+public:
+    void sub_00576400(const Class_Character_FrameTime& frameTime);
+    void sub_00574AB0(const Class_Character_FrameTime& frameTime);
+    void sub_00574BA0();
+    Class_Character_Intention* GetIntention() { return &m_Intention; }
+    bool IsMainCharacter() const { return DAT_00825A78 && this == DAT_00825A78; }
+    bool IsDead() const { return m_Alert == 0 || m_Health <= 0; }
+    char m_Pad70[0x3C];
+    int m_Alert;                            // +0xAC: 0 dead
+    char m_PadB0[0x48];
+    Class_Character_Context* m_Context;     // +0xF8
+    char m_PadFC[0x60];
+    int m_Health;                           // +0x15C
+    char m_Pad160[0x4C];
+    Class_Character_Engine* m_Engine;       // +0x1AC
+    Class_Character_Intention m_Intention;  // +0x1B0
+    char m_Pad26C[0x31];
+    bool m_CutScene;                        // +0x29D: controlled by a cut-scene
+    char m_Pad29E[2];
+    Class_Character_Part m_Crouch;          // +0x2A0
+    char m_Pad2A1[0xB];
+    Class_Character_Part m_WeaponState;     // +0x2AC
+    char m_Pad2AD[0x2F];
+    Class_Character_Part m_Swimming;        // +0x2DC
+    char m_Pad2DD[0xB];
+    Class_Character_Part m_Riding;          // +0x2E8
+    char m_Pad2E9[0x97];
+    Class_Character_Part m_GunUp;           // +0x380
+    char m_Pad381[7];
+    Class_Character_Part m_Speed;           // +0x388
+    char m_Pad389[7];
+    Class_Character_Part m_Idle;            // +0x390
+};
+
+extern "C" math::Vector DAT_007C7274;    // (0, 0, -1)
+
+void CharacterObject::sub_00574BA0()
+{
+    Class_Character_Intention* intention = GetIntention();
+    if (m_Engine && !m_CutScene) {
+        int weaponType = 0;
+        Class_Character_Weapon2* weapon = (Class_Character_Weapon2*)m_WeaponState.sub_0058BA40();
+        if (weapon) {
+            weaponType = weapon->sub_0060D710();
+        }
+        m_Engine->sub_004021D0(weaponType);
+        int ring = m_Speed.sub_0058B480(intention->GetRing());
+        m_Engine->sub_004020B0(&intention->GetMotion(), ring, intention->GetSpeedScale());
+        if (intention->m_Facing_) {
+            m_Engine->sub_00402230(&intention->GetFacing());
+        } else {
+            m_Engine->sub_00402250();
+        }
+        m_Engine->sub_00402260(intention->m_GunUp);
+        if (intention->sub_00570A90()) {
+            intention->sub_00571380(*this);
+        }
+        if (intention->sub_00570A90()) {
+            m_Engine->sub_004022A0(true, &intention->m_Look, intention->m_LookBlendTime);
+        } else {
+            m_Engine->sub_004022A0(false, &DAT_007C7274, sub_005709D0());
+        }
+    }
+}
+
+// ============================================================================
 // [VERIFIED] sub_00575070 (0x00575070, 10 B)
 // By: RRutherrfordd (Founder) | Flags: /O2 /Ot /Oy /G6 /Gd /GR /EHsc /Zp4
 // ============================================================================
@@ -196275,6 +200199,161 @@ int Class_00575F10::sub_00575F10()
 }
 
 // ============================================================================
+// [VERIFIED] sub_00576160 = CharacterObject::~CharacterObject (0x00576160, 319 B)
+// By: RRutherrfordd (Founder) | Flags: /O2 /Ot /Oy /G7 /Gd /GR /EHsc /Zp4
+// ============================================================================
+// bin: pc
+// va: 0x00576160
+// verify: --match '??1CharacterObject@@'
+// what: Destroys a character: deletes its context object, takes it off the mission-critical list
+// what: when it was on it, destroys its parts in reverse order, then the InventoryOwner part.
+// tool: Claude Opus 5.5
+// Written from SPEC-021 (docs/cleanroom) and the game's own code.
+
+// A part whose destructor is empty in the game (the shared one-byte function 0x005E1BB0).
+struct Class_005E1BB0
+{
+    ~Class_005E1BB0();
+    char m_Field00;
+};
+
+struct Class_0052C290
+{
+    ~Class_0052C290();
+    char m_Field00;
+};
+
+class Class_Character_Context
+{
+public:
+    virtual ~Class_Character_Context();
+};
+
+// The list of mission-critical objects.
+class Class_Character_CriticalList
+{
+public:
+    static Class_Character_CriticalList* GetInstance() { return DAT_00822AF8; }
+    void sub_004E8AF0(int a1, int change);
+    static Class_Character_CriticalList* DAT_00822AF8;
+};
+
+class GameSimObject
+{
+public:
+    virtual ~GameSimObject();
+    virtual void vfunc_01();
+    virtual void vfunc_02();
+    virtual void vfunc_03();
+    virtual void vfunc_04();
+    virtual void vfunc_05();
+    virtual void vfunc_06();
+    virtual void vfunc_07();
+    virtual void vfunc_08();
+    virtual void vfunc_09();
+    virtual void vfunc_10();
+    virtual void vfunc_11();
+    virtual void vfunc_12();
+    virtual void vfunc_13();
+    virtual void vfunc_14();
+    virtual void vfunc_15();
+    virtual void vfunc_16();
+    virtual void vfunc_17();
+    virtual void vfunc_18();
+    virtual void vfunc_19();
+    virtual void vfunc_20();
+    virtual void vfunc_21();
+    virtual void vfunc_22();
+    virtual void vfunc_23();
+    virtual void vfunc_24();
+    virtual void vfunc_25();
+    virtual void vfunc_26();
+    virtual void vfunc_27();
+    virtual void vfunc_28();
+    virtual void vfunc_29();
+    virtual void vfunc_30();
+    virtual void vfunc_31();
+    virtual void vfunc_32();
+    virtual void vfunc_33();
+    virtual void vfunc_34();
+    virtual void vfunc_35();
+    virtual void vfunc_36();
+    virtual void vfunc_37();
+    virtual void vfunc_38();
+    virtual void vfunc_39();
+    virtual void vfunc_40();
+    virtual void vfunc_41();
+    virtual void vfunc_42();
+    virtual void vfunc_43();
+    virtual void vfunc_44();
+    virtual void vfunc_45();
+    virtual void vfunc_46();
+    virtual void vfunc_47();
+    virtual void vfunc_48();
+    virtual void vfunc_49();
+    virtual void vfunc_50();
+    virtual void vfunc_51();
+    virtual void vfunc_52();
+    virtual void vfunc_53();
+    virtual bool IsMissionCritical();
+    void SetMissionCriticalFlag(bool on) { m_MissionCritical = on; }
+    char m_Pad04[0xA1];
+    unsigned char m_Flag0 : 1;          // +0xA5
+    unsigned char m_Flag1 : 1;
+    unsigned char m_MissionCritical : 1;
+};
+
+// Between GameSimObject and CharacterObject in the game's type information; it declares no destructor.
+class InventoryOwner : public GameSimObject
+{
+public:
+};
+
+class CharacterObject : public InventoryOwner
+{
+public:
+    ~CharacterObject();
+    void SetMissionCritical(bool on)
+    {
+        if (IsMissionCritical() != on) {
+            GameSimObject::SetMissionCriticalFlag(on);
+            Class_Character_CriticalList::GetInstance()->sub_004E8AF0(0, IsMissionCritical() ? 1 : -1);
+        }
+    }
+    char m_PadA8[0x50];
+    Class_Character_Context* m_Context;     // +0xF8
+    char m_PadFC[0x34];
+    Class_005E1BB0 m_Part130;               // +0x130
+    char m_Pad131[3];
+    Class_005E1BB0 m_Part134;               // +0x134
+    char m_Pad135[3];
+    Class_005E1BB0 m_Part138;               // +0x138
+    char m_Pad139[0x77];
+    Class_005E1BB0 m_Intention;             // +0x1B0
+    char m_Pad1B1[0xFB];
+    Class_005E1BB0 m_WeaponState;           // +0x2AC
+    char m_Pad2AD[0x2F];
+    Class_005E1BB0 m_Swimming;              // +0x2DC
+    char m_Pad2DD[0xB];
+    Class_005E1BB0 m_Riding;                // +0x2E8
+    char m_Pad2E9[0x97];
+    Class_005E1BB0 m_GunUp;                 // +0x380
+    char m_Pad381[0xF];
+    Class_005E1BB0 m_Idle;                  // +0x390
+    char m_Pad391[0x17];
+    Class_0052C290 m_Part3A8;               // +0x3A8
+};
+
+CharacterObject::~CharacterObject()
+{
+    if (m_Context) {
+        delete m_Context;
+        m_Context = 0;
+    }
+    SetMissionCritical(false);
+}
+
+// ============================================================================
 // [VERIFIED] sub_00576330 (0x00576330, 193 B)
 // By: RRutherrfordd (Founder) | Flags: /O2 /Ot /Oy /G7 /Gd /GR /EHsc /Zp4
 // ============================================================================
@@ -196401,6 +200480,178 @@ void Class_00576330::sub_00576330(int a1)
 L_BC:
 L_BD:
     ;
+}
+
+// ============================================================================
+// [VERIFIED] sub_00576400 (0x00576400, 126 B)
+// By: RRutherrfordd (Founder) | Flags: /O2 /Ot /Oy /G7 /Gd /GR /EHsc /Zp4
+// ============================================================================
+// bin: pc
+// va: 0x00576400
+// what: A non-player character's update: one under a cut-scene's control works out and passes on what it
+// what: wants to do; then its engine object is updated and the character takes its position and direction.
+// tool: Claude Opus 5.5
+// Written from SPEC-021 (docs/cleanroom) and the game's own code.
+
+namespace math {
+struct Vector
+{
+    float x;
+    float y;
+    float z;
+    Vector() {}
+    Vector(float ax, float ay, float az) : x(ax), y(ay), z(az) {}
+    Vector& operator=(const Vector& other) { x = other.x; y = other.y; z = other.z; return *this; }
+};
+}
+
+// The frame's time record.
+struct Class_Character_FrameTime
+{
+    float m_Field00;
+    float m_Field04;
+    float m_Milliseconds;   // +0x08
+};
+
+class Class_Character_Engine
+{
+public:
+    void sub_004079E0(const Class_Character_FrameTime& frameTime, int a2 = 1, int a3 = 0);   // update before physics
+    void sub_00408940(const Class_Character_FrameTime& frameTime);  // update after physics
+    void* sub_004021A0();                                           // the pose
+    void sub_00402060(int locomotion);
+    void sub_004021D0(int weaponType);
+    void sub_004020B0(const math::Vector* direction, int ring, float scale);
+    void sub_00402230(const math::Vector* facing);
+    void sub_00402250();
+    void sub_00402260(bool gunUp);
+    void sub_004022A0(bool look, const math::Vector* direction, float blendTime);
+    const math::Vector& GetDirection() const { return m_Direction; }
+    const math::Vector& GetPosition() const { return m_Position; }
+    char m_Pad00[0x54];
+    math::Vector m_Direction;   // +0x54
+    char m_Pad60[0x30];
+    math::Vector m_Position;    // +0x90
+};
+
+float __cdecl sub_005709D0();   // the slow blend time
+
+class Class_Character_Context
+{
+public:
+    virtual ~Class_Character_Context();
+    void sub_0056FE80();        // execute
+};
+
+struct Class_Character_Part
+{
+    void sub_0057FE30();                                                    // gun-up state: process
+    void sub_0057F8A0(const Class_Character_FrameTime& frameTime);          // crouch state: process
+    void sub_0056EB20(const Class_Character_FrameTime& frameTime);          // swimming state: update
+    void sub_0058B1E0();                                                    // speed controller: update
+    int sub_0058B480(int ring);                                             // speed controller: filter a ring
+    void sub_0056E350(const Class_Character_FrameTime& frameTime);          // idle animations: update
+    void sub_00585FD0(const Class_Character_FrameTime& frameTime);          // vehicle riding: update
+    void sub_0058E740();                                                    // weapon state: process
+    bool sub_0058BE10();                                                    // weapon state: on a mounted gun
+    void* sub_0058BA40();                                                   // weapon state: held weapon
+};
+
+class Class_Character_Weapon2
+{
+public:
+    int sub_0060D710();     // weapon type
+};
+
+// What the character wants to do this frame (at +0x1B0).
+struct Class_Character_Intention
+{
+    bool sub_00570A90();                                // looking
+    void sub_00571380(class CharacterObject& character);   // update look direction
+    int GetRing() const { return m_Ring; }
+    float GetSpeedScale() const { return m_SpeedScale; }
+    const math::Vector& GetMotion() const { return m_Motion; }
+    const math::Vector& GetFacing() const { return m_Facing; }
+    short m_Buttons[32];            // +0x00
+    float m_RingSpeeds[4];          // +0x40
+    math::Vector m_Motion;          // +0x50
+    math::Vector m_Facing;          // +0x5C
+    math::Vector m_Look;            // +0x68
+    math::Vector m_Bullet;          // +0x74
+    math::Vector m_BulletStart;     // +0x80
+    char m_LookRequest[0x20];       // +0x8C
+    float m_LookBlendTime;          // +0xAC
+    int m_Ring;                     // +0xB0
+    float m_SpeedScale;             // +0xB4
+    signed char m_NavOverride;      // +0xB8
+    bool m_HasFled : 1;             // +0xB9
+    bool m_UseBulletStart : 1;
+    bool m_GunUp : 1;
+    bool m_Facing_ : 1;
+};
+
+class GameObject
+{
+public:
+    void sub_00442160(const math::Vector& direction);   // set direction
+    void SetPosition(const math::Vector& position) { m_Position = position; }
+    char m_Pad00[0x64];
+    math::Vector m_Position;    // +0x64
+};
+
+extern "C" class CharacterObject* DAT_00825A78;     // the main character
+
+class CharacterObject : public GameObject
+{
+public:
+    void sub_00576400(const Class_Character_FrameTime& frameTime);
+    void sub_00574AB0(const Class_Character_FrameTime& frameTime);
+    void sub_00574BA0();
+    Class_Character_Intention* GetIntention() { return &m_Intention; }
+    bool IsMainCharacter() const { return DAT_00825A78 && this == DAT_00825A78; }
+    bool IsDead() const { return m_Alert == 0 || m_Health <= 0; }
+    char m_Pad70[0x3C];
+    int m_Alert;                            // +0xAC: 0 dead
+    char m_PadB0[0x48];
+    Class_Character_Context* m_Context;     // +0xF8
+    char m_PadFC[0x60];
+    int m_Health;                           // +0x15C
+    char m_Pad160[0x4C];
+    Class_Character_Engine* m_Engine;       // +0x1AC
+    Class_Character_Intention m_Intention;  // +0x1B0
+    char m_Pad26C[0x31];
+    bool m_CutScene;                        // +0x29D: controlled by a cut-scene
+    char m_Pad29E[2];
+    Class_Character_Part m_Crouch;          // +0x2A0
+    char m_Pad2A1[0xB];
+    Class_Character_Part m_WeaponState;     // +0x2AC
+    char m_Pad2AD[0x2F];
+    Class_Character_Part m_Swimming;        // +0x2DC
+    char m_Pad2DD[0xB];
+    Class_Character_Part m_Riding;          // +0x2E8
+    char m_Pad2E9[0x97];
+    Class_Character_Part m_GunUp;           // +0x380
+    char m_Pad381[7];
+    Class_Character_Part m_Speed;           // +0x388
+    char m_Pad389[7];
+    Class_Character_Part m_Idle;            // +0x390
+};
+
+void CharacterObject::sub_00576400(const Class_Character_FrameTime& frameTime)
+{
+    if (m_CutScene) {
+        Class_Character_Intention* intention = GetIntention();
+        if (intention) {
+            sub_00574AB0(frameTime);
+            sub_00574BA0();
+        }
+    }
+    if (m_Engine) {
+        m_Engine->sub_004079E0(frameTime);
+        SetPosition(m_Engine->GetPosition());
+        GameObject::sub_00442160(m_Engine->GetDirection());
+        m_Riding.sub_00585FD0(frameTime);
+    }
 }
 
 // ============================================================================
@@ -273869,6 +278120,575 @@ L_61:
     }
 L_79:
     ;
+}
+
+// ============================================================================
+// [VERIFIED] sub_0060B330 (0x0060B330, 241 B)
+// By: RRutherrfordd (Founder) | Flags: /O2 /Ot /Oy /G7 /Gd /GR /EHsc /Zp4
+// ============================================================================
+// verify: python portal/verify.py reports/to_submit/pc_0060B330.cpp --va 0x0060B330 --bin pc --match 'sub_0060B330'
+// bin: pc
+// va: 0x0060B330
+// what: Sets a new state prop's members to their starting values (asleep, physics on, scale 1, no template,
+// what: engine object or listeners) and, when asked, adds it to the global set of state props.
+// tool: Claude Opus 5.5
+// Written from SPEC-021 (docs/cleanroom) and the game's own code.
+
+namespace math {
+struct Vector
+{
+    float x;
+    float y;
+    float z;
+    void Set(float ax, float ay, float az)
+    {
+        x = ax;
+        y = ay;
+        z = az;
+    }
+};
+struct Matrix
+{
+    const Vector& Position() const { return *(const Vector*)m[3]; }
+    float m[4][4];
+};
+}
+
+// A script object kept by its handle; assigning a pointer goes through 0x004BF5B0.
+struct Class_004BF5B0
+{
+    void sub_004BF5B0(void* object);
+    Class_004BF5B0& operator=(void* object)
+    {
+        sub_004BF5B0(object);
+        return *this;
+    }
+    unsigned int m_Handle;
+};
+
+// A script object pointer kept as a static (two words), read through 0x004BF5D0.
+struct Class_004BF5D0
+{
+    void* sub_004BF5D0(int id);
+    void* Get() { return sub_004BF5D0(m_Id); }
+    unsigned int m_Handle;
+    int m_Id;
+};
+
+class Class_0060B330_Set
+{
+public:
+    virtual void v00();
+    virtual void v01();
+    virtual void v02();
+    virtual void v03();
+    virtual void v04();
+    virtual void v05();
+    virtual void v06();
+    virtual void v07();
+    virtual void v08();
+    virtual void v09();
+    virtual void v10();
+    virtual void v11();
+    virtual void v12();
+    virtual void v13();
+    virtual void v14();
+    virtual void v15();
+    virtual void v16();
+    virtual void v17();
+    virtual void v18();
+    virtual void v19();
+    virtual void v20();
+    virtual void v21();
+    virtual void v22();
+    virtual void v23();
+    virtual void v24();
+    virtual void v25();
+    virtual void v26();
+    virtual void v27();
+    virtual void v28();
+    virtual void Add(void* object);     // +0x74
+};
+
+extern "C" Class_004BF5D0 DAT_0082FED8;     // the global set of state props
+
+// The sound marker (0x14 bytes).
+struct Class_0060B330_Marker
+{
+    void SetPosition(const math::Vector& position) { m_Position = &position; }
+    char m_Pad00[0xC];
+    const math::Vector* m_Position;     // +0x0C
+    char m_Pad10[4];
+};
+
+class StatePropObject
+{
+public:
+    void sub_0060B330(bool addToSet);
+    void AddToGlobalSet() { ((Class_0060B330_Set*)DAT_0082FED8.Get())->Add(this); }
+    char m_Pad00[0x34];
+    math::Matrix m_Transform;           // +0x34
+    char m_Pad74[0x38];
+    int m_HealthKey;                    // +0xAC
+    char* m_StartStateName;             // +0xB0
+    unsigned int m_StartStateKey;       // +0xB4
+    const char* m_ModelName;            // +0xB8
+    const char* m_TemplateName;         // +0xBC
+    Class_004BF5B0 m_Template;          // +0xC0
+    int m_Room;                         // +0xC4
+    void* m_Engine;                     // +0xC8
+    char m_PadCC[0xC];
+    char* m_SoundMarkerTemplate;        // +0xD8
+    int m_CollisionMask;                // +0xDC
+    float m_PriorityScale;              // +0xE0
+    int m_PickupValue;                  // +0xE4
+    void* m_DamageListener;             // +0xE8
+    void* m_DamageStateListener;        // +0xEC
+    void* m_DynamicBehaviours;          // +0xF0
+    Class_0060B330_Marker m_SoundMarker;    // +0xF4
+    void* m_SoundPlayer;                // +0x108
+    float m_TimeLeft;                   // +0x10C
+    math::Vector m_Scale;               // +0x110
+    void* m_WakeUpData;                 // +0x11C
+    unsigned int m_Light;               // +0x120
+    unsigned int m_FadeState : 2;       // +0x124
+    unsigned int m_FadeLevel : 8;
+    unsigned int m_Tint : 4;
+    bool m_ToBeCulled : 1;              // +0x128
+    bool m_EngineCreated : 1;
+    bool m_SleepingPre : 1;
+    bool m_SleepingPost : 1;
+    bool m_ToBeDeleted : 1;
+    bool m_VisibilitySuppressed : 1;
+    bool m_PhysicsOn : 1;
+    bool m_CollisionSuppressed : 1;
+    bool m_Instanced : 1;               // +0x129
+    bool m_PostKeptAwake : 1;
+    bool m_ResourceMissing : 1;
+    bool m_WokenByRadius : 1;
+    bool m_DeletedByParent : 1;
+    bool m_StateCallbacks : 1;
+    bool m_HighCullPriority : 1;
+    bool m_CarriedByPlayer : 1;
+    bool m_CarriedColliding : 1;        // +0x12A
+    bool m_InTargetSet : 1;
+    bool m_MarkedAsTarget : 1;
+    bool m_NeverCull : 1;
+    bool m_IsWeapon : 1;
+    bool m_HasDynamicLight : 1;
+    bool m_HasScriptContext : 1;
+    bool m_RemovedInCutScenes : 1;
+};
+
+void StatePropObject::sub_0060B330(bool addToSet)
+{
+    m_ModelName = 0;
+    m_Template = 0;
+    m_TemplateName = 0;
+    m_SleepingPre = true;
+    m_SleepingPost = true;
+    m_StartStateName = 0;
+    m_StartStateKey = 0;
+    m_Engine = 0;
+    m_EngineCreated = false;
+    m_Room = 0;
+    m_ToBeDeleted = false;
+    m_SoundMarkerTemplate = 0;
+    m_DamageListener = 0;
+    m_DamageStateListener = 0;
+    m_DynamicBehaviours = 0;
+    m_VisibilitySuppressed = false;
+    m_PhysicsOn = true;
+    m_CollisionSuppressed = false;
+    m_SoundPlayer = 0;
+    m_SoundMarker.SetPosition(m_Transform.Position());
+    m_CollisionMask = -1;
+    m_PriorityScale = 1.0f;
+    m_ToBeCulled = false;
+    m_Instanced = false;
+    m_TimeLeft = 0.0f;
+    m_WakeUpData = 0;
+    m_InTargetSet = false;
+    m_Scale.Set(1.0f, 1.0f, 1.0f);
+    m_PostKeptAwake = false;
+    m_ResourceMissing = false;
+    m_WokenByRadius = false;
+    m_DeletedByParent = false;
+    m_StateCallbacks = false;
+    m_HighCullPriority = false;
+    m_HealthKey = 0xE4;
+    m_CarriedByPlayer = false;
+    m_CarriedColliding = false;
+    m_MarkedAsTarget = false;
+    m_IsWeapon = false;
+    m_FadeState = 0;
+    m_FadeLevel = 0;
+    m_HasDynamicLight = false;
+    m_Light = 0;
+    m_HasScriptContext = false;
+    m_Tint = 0;
+    m_RemovedInCutScenes = false;
+    if (addToSet) {
+        AddToGlobalSet();
+    }
+}
+
+// ============================================================================
+// [VERIFIED] sub_0060B430 = StatePropObject::~StatePropObject (0x0060B430, 438 B)
+// By: RRutherrfordd (Founder) | Flags: /O2 /Ot /Oy /G7 /Gd /GR /EHsc /Zp4
+// ============================================================================
+// verify: python portal/verify.py reports/to_submit/pc_0060B430.cpp --va 0x0060B430 --bin pc --match '??1StatePropObject@@'
+// bin: pc
+// va: 0x0060B430
+// what: Destructor of StatePropObject: lets go of its wake-up data, tells its spawner it was culled, turns
+// what: off its light, frees its sound player and behaviours, leaves the global set and the prop manager,
+// what: releases its model and template, drops a carried prop, then destroys its members and base.
+// tool: Claude Opus 5.5
+// Written from SPEC-021 (docs/cleanroom) and the game's own code.
+
+class Class_0060B430_Spawner
+{
+public:
+    virtual void v00();
+    virtual void v01();
+    virtual void v02();
+    virtual void v03();
+    virtual void v04();
+    virtual void v05();
+    virtual void v06();
+    virtual void v07();
+    virtual void v08();
+    virtual void v09();
+    virtual void v10();
+    virtual void v11();
+    virtual void v12();
+    virtual void v13();
+    virtual void v14();
+    virtual void v15();
+    virtual void v16();
+    virtual void v17();
+    virtual void v18();
+    virtual void v19();
+    virtual void v20();
+    virtual void v21();
+    virtual void v22();
+    virtual void v23();
+    virtual void v24();
+    virtual void v25();
+    virtual void v26();
+    virtual void v27();
+    virtual void v28();
+    virtual void v29();
+    virtual void v30();
+    virtual void v31();
+    virtual void v32();
+    virtual void v33();
+    virtual void v34();
+    virtual void v35();
+    virtual void v36();
+    virtual void v37();
+    virtual void v38();
+    virtual void v39();
+    virtual void Culled(void* object, int reason);  // +0xA0
+};
+
+// GameSimObject, named for its destructor.
+class __declspec(novtable) Class_00443040
+{
+public:
+    Class_0060B430_Spawner* sub_00442E30();     // the spawner
+    ~Class_00443040();
+    virtual void vfunc_00();
+    char m_Pad04[0xA4];
+};
+
+class StatePropEngineListener
+{
+public:
+    virtual void vfunc_00() = 0;
+    virtual void vfunc_01() = 0;
+    virtual void vfunc_02() = 0;
+    virtual void vfunc_03() = 0;
+    virtual void vfunc_04() = 0;
+    virtual void vfunc_05() = 0;
+    virtual void vfunc_06() = 0;
+};
+
+class Class_0060B430_Manager
+{
+public:
+    void sub_004B0670(void** wakeUpData);
+    void sub_004B07B0(void* prop);
+};
+
+Class_0060B430_Manager* __cdecl sub_0042A180();
+
+class Class_0060B430_Lights
+{
+public:
+    void sub_0045FC30(unsigned int light);
+};
+
+extern "C" Class_0060B430_Lights* DAT_008111CC;     // the light manager
+extern "C" int DAT_0082CBA4;                        // props with high culling priority
+void __cdecl sub_0049AEC0(void* soundPlayer);
+void __cdecl sub_005E9960(unsigned int key, void* propTemplate);
+void __cdecl sub_005FD720(void* prop);
+extern "C" unsigned int __cdecl sub_006DC190(const char* name, int a2);
+extern "C" void* __cdecl sub_00443A00(unsigned int handle);     // LookUpHandle
+
+// A script object pointer kept as a static (two words), read through 0x004BF5D0.
+struct Class_004BF5D0
+{
+    void* sub_004BF5D0(int id);
+    void* Get() { return sub_004BF5D0(m_Id); }
+    unsigned int m_Handle;
+    int m_Id;
+};
+
+class Class_0060B430_Set
+{
+public:
+    virtual void v00();
+    virtual void v01();
+    virtual void v02();
+    virtual void v03();
+    virtual void v04();
+    virtual void v05();
+    virtual void v06();
+    virtual void v07();
+    virtual void v08();
+    virtual void v09();
+    virtual void v10();
+    virtual void v11();
+    virtual void v12();
+    virtual void v13();
+    virtual void v14();
+    virtual void v15();
+    virtual void v16();
+    virtual void v17();
+    virtual void v18();
+    virtual void v19();
+    virtual void v20();
+    virtual void v21();
+    virtual void v22();
+    virtual void v23();
+    virtual void v24();
+    virtual void v25();
+    virtual void v26();
+    virtual void v27();
+    virtual void v28();
+    virtual void v29();
+    virtual void Remove(void* object);  // +0x78
+};
+
+extern "C" Class_004BF5D0 DAT_0082FED8;     // the global set of state props
+
+class Class_0060B430_Provider
+{
+public:
+    virtual ~Class_0060B430_Provider();
+};
+
+// A script object kept by its handle; assigning a pointer goes through 0x004BF5B0.
+struct Class_004BF5B0
+{
+    void sub_004BF5B0(void* object);
+    void* Get() const { return sub_00443A00(m_Handle); }
+    Class_004BF5B0& operator=(void* object)
+    {
+        sub_004BF5B0(object);
+        return *this;
+    }
+    unsigned int m_Handle;
+};
+
+// The persistent state (12 bytes), named for its destructor.
+class Class_005E1BB0
+{
+public:
+    ~Class_005E1BB0();
+    char m_Pad00[0xC];
+};
+
+// The sound marker (0x14 bytes), named for its destructor.
+class Class_005F11A0
+{
+public:
+    ~Class_005F11A0();
+    char m_Pad00[0x14];
+};
+
+class StatePropObject : public Class_00443040, public StatePropEngineListener
+{
+public:
+    virtual ~StatePropObject();
+    virtual void vfunc_00();
+    void sub_0060A0B0();
+    void sub_0060AAB0(bool a1);
+    void sub_0060AF10(bool a1);
+    void RemoveFromGlobalSet() { ((Class_0060B430_Set*)DAT_0082FED8.Get())->Remove(this); }
+    void SetHighCullPriority(bool on)
+    {
+        if (m_HighCullPriority != on) {
+            m_HighCullPriority = on;
+            DAT_0082CBA4 += on ? 1 : -1;
+        }
+    }
+    char m_PadAC[0xC];
+    const char* m_ModelName;            // +0xB8
+    char m_PadBC[4];
+    Class_004BF5B0 m_Template;          // +0xC0
+    char m_PadC4[8];
+    Class_005E1BB0 m_State;             // +0xCC
+    char m_PadD8[0x18];
+    Class_0060B430_Provider* m_DynamicBehaviours;   // +0xF0
+    Class_005F11A0 m_SoundMarker;       // +0xF4
+    void* m_SoundPlayer;                // +0x108
+    char m_Pad10C[0x10];
+    void* m_WakeUpData;                 // +0x11C
+    unsigned int m_Light;               // +0x120
+    unsigned int m_Fade;                // +0x124
+    bool m_ToBeCulled : 1;              // +0x128
+    bool m_EngineCreated : 1;
+    bool m_SleepingPre : 1;
+    bool m_SleepingPost : 1;
+    bool m_ToBeDeleted : 1;
+    bool m_VisibilitySuppressed : 1;
+    bool m_PhysicsOn : 1;
+    bool m_CollisionSuppressed : 1;
+    bool m_Instanced : 1;               // +0x129
+    bool m_PostKeptAwake : 1;
+    bool m_ResourceMissing : 1;
+    bool m_WokenByRadius : 1;
+    bool m_DeletedByParent : 1;
+    bool m_StateCallbacks : 1;
+    bool m_HighCullPriority : 1;
+    bool m_CarriedByPlayer : 1;
+    bool m_CarriedColliding : 1;        // +0x12A
+    bool m_InTargetSet : 1;
+    bool m_MarkedAsTarget : 1;
+    bool m_NeverCull : 1;
+    bool m_IsWeapon : 1;
+    bool m_HasDynamicLight : 1;
+    bool m_HasScriptContext : 1;
+    bool m_RemovedInCutScenes : 1;
+};
+
+StatePropObject::~StatePropObject()
+{
+    if (m_WakeUpData) {
+        sub_0042A180()->sub_004B0670(&m_WakeUpData);
+    }
+    if (sub_00442E30()) {
+        sub_00442E30()->Culled(this, 5);
+    }
+    if (m_HasDynamicLight) {
+        m_HasDynamicLight = false;
+        DAT_008111CC->sub_0045FC30(m_Light);
+    }
+    if (m_SoundPlayer) {
+        sub_0049AEC0(m_SoundPlayer);
+        m_SoundPlayer = 0;
+    }
+    sub_0060A0B0();
+    RemoveFromGlobalSet();
+    sub_0060AAB0(false);
+    if (m_DynamicBehaviours) {
+        delete m_DynamicBehaviours;
+        m_DynamicBehaviours = 0;
+    }
+    sub_0042A180()->sub_004B07B0(this);
+    sub_005E9960(sub_006DC190(m_ModelName, 0), m_Template.Get());
+    m_Template = 0;
+    sub_005FD720(this);
+    if (m_CarriedByPlayer) {
+        m_ToBeDeleted = true;
+        sub_0060AF10(false);
+    }
+    SetHighCullPriority(false);
+}
+
+// ============================================================================
+// [VERIFIED] sub_0060C350 = StatePropObject::StatePropObject (0x0060C350, 145 B)
+// By: RRutherrfordd (Founder) | Flags: /O2 /Ot /Oy /G6 /Gd /GR /EHsc /Zp4
+// ============================================================================
+// verify: python portal/verify.py reports/to_submit/pc_0060C350.cpp --va 0x0060C350 --bin pc --match '??0StatePropObject@@'
+// bin: pc
+// va: 0x0060C350
+// what: Constructor of StatePropObject: builds its GameSimObject base with the name and allocator given,
+// what: its template handle, persistent state and sound marker, then sets its starting values and adds it
+// what: to the global set (0x0060B330).
+// tool: Claude Opus 5.5
+// Written from SPEC-021 (docs/cleanroom) and the game's own code.
+
+// GameSimObject, named for its destructor; its constructor (0x00442F50) takes the name and the allocator.
+class __declspec(novtable) Class_00443040
+{
+public:
+    Class_00443040(const char* name, int allocator) { sub_00442F50(name, allocator); }
+    void sub_00442F50(const char* name, int allocator);
+    ~Class_00443040();
+    virtual void vfunc_00();
+    char m_Pad04[0xA4];
+};
+
+class StatePropEngineListener
+{
+public:
+    StatePropEngineListener() {}
+    virtual void vfunc_00() = 0;
+    virtual void vfunc_01() = 0;
+    virtual void vfunc_02() = 0;
+    virtual void vfunc_03() = 0;
+    virtual void vfunc_04() = 0;
+    virtual void vfunc_05() = 0;
+    virtual void vfunc_06() = 0;
+};
+
+// A script object kept by its handle; starts empty.
+struct Class_0060C350_Handle
+{
+    Class_0060C350_Handle() : m_Handle(0) {}
+    unsigned int m_Handle;
+};
+
+// The persistent state (12 bytes), named for its constructor and destructor.
+class Class_004ACBD0_and_005E1BB0
+{
+public:
+    Class_004ACBD0_and_005E1BB0();
+    ~Class_004ACBD0_and_005E1BB0();
+    char m_Pad00[0xC];
+};
+
+// The sound marker (0x14 bytes), named for its constructor and destructor.
+class Class_005F1170_and_005F11A0
+{
+public:
+    Class_005F1170_and_005F11A0();
+    ~Class_005F1170_and_005F11A0();
+    char m_Pad00[0x14];
+};
+
+class StatePropObject : public Class_00443040, public StatePropEngineListener
+{
+public:
+    StatePropObject(const char* name, int allocator);
+    virtual void vfunc_00();
+    void sub_0060B330(bool addToSet);
+    char m_PadAC[0x14];
+    Class_0060C350_Handle m_Template;           // +0xC0
+    char m_PadC4[8];
+    Class_004ACBD0_and_005E1BB0 m_State;        // +0xCC
+    char m_PadD8[0x1C];
+    Class_005F1170_and_005F11A0 m_SoundMarker;  // +0xF4
+};
+
+StatePropObject::StatePropObject(const char* name, int allocator)
+    : Class_00443040(name, allocator)
+{
+    sub_0060B330(true);
 }
 
 // ============================================================================

@@ -1,9 +1,7 @@
 // ============================================================================
-// SCARFACE: THE WORLD IS YOURS — Retail PC Scarface.exe v1.00.2, engine/ExitConditionTrack.cpp (8 verified)
+// SCARFACE: THE WORLD IS YOURS — Retail PC Scarface.exe v1.00.2, engine/ExitConditionTrack.cpp (9 verified)
 // GENERATED from reports/verified_registry.json by portal/tools/registry_outputs.py. Do not edit.
-// PROGRESS: 8 of 9 functions matched (88.89%). NOT COMPLETE YET.
-// The 1 still to do are listed in their place in Original_Binary_Order_PC_1002.cpp as "// [TODO] address name (size)"
-// lines, so you can see what is missing and where; matched ones are the C++ itself.
+// PROGRESS: COMPLETE. All 9 functions are matched.
 // Every [VERIFIED] block compiled byte-for-byte with Microsoft (R) 32-bit C/C++ Optimizing Compiler Version 13.10.3052 for 80x86.
 // Blocks marked 'excerpt' are cut from the named source file and are built from that file;
 // every other block compiles on its own. The file as a whole is not one translation unit.
@@ -176,6 +174,70 @@ float ExitConditionTrack::vfunc_17()
         return m_Field2C - m_Field1C;
     }
     return m_Field20 - m_Field1C;
+}
+
+// ============================================================================
+// [VERIFIED] ExitConditionTrack::vfunc_20 (0x0041E080, 49 B)
+// By: RRutherrfordd (Founder) | Flags: /O2 /Ot /Oy /G7 /Gd /GR /EHsc /Zp4
+// ============================================================================
+// bin: pc
+// va: 0x0041E080
+// what: When the track is switched on (+0x39), makes the action it plays: an ExitConditionAction for this
+// what: track and the argument given (0x00418FE0, 32 bytes from heap 10). 0 otherwise.
+// tool: Claude Opus 5.5
+
+extern "C" void* __cdecl AllocateInHeap(unsigned int size, int heap);
+
+inline void* operator new(unsigned int size, int heap)
+{
+    return AllocateInHeap(size, heap);
+}
+
+class ExitConditionTrack;
+
+// ExitConditionAction, named for its constructor.
+class Class_00418FE0
+{
+public:
+    Class_00418FE0(ExitConditionTrack* track, int a2) throw();
+    char m_Pad00[0x20];
+};
+
+class ExitConditionTrack
+{
+public:
+    virtual void vfunc_00();
+    virtual void vfunc_01();
+    virtual void vfunc_02();
+    virtual void vfunc_03();
+    virtual void vfunc_04();
+    virtual void vfunc_05();
+    virtual void vfunc_06();
+    virtual void vfunc_07();
+    virtual void vfunc_08();
+    virtual void vfunc_09();
+    virtual void vfunc_10();
+    virtual void vfunc_11();
+    virtual void vfunc_12();
+    virtual void vfunc_13();
+    virtual void vfunc_14();
+    virtual void vfunc_15();
+    virtual void vfunc_16();
+    virtual void vfunc_17();
+    virtual void vfunc_18();
+    virtual void vfunc_19();
+    virtual Class_00418FE0* vfunc_20(int a1);
+    char m_Pad04[0x35];
+    bool m_Enabled;     // +0x39
+};
+
+Class_00418FE0* ExitConditionTrack::vfunc_20(int a1)
+{
+    Class_00418FE0* action = 0;
+    if (m_Enabled) {
+        action = new (10) Class_00418FE0(this, a1);
+    }
+    return action;
 }
 
 // ============================================================================
