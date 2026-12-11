@@ -1,8 +1,8 @@
 // ============================================================================
-// SCARFACE: THE WORLD IS YOURS — Retail PC Scarface.exe v1.00.2, engine/GlobalFunctions.cpp (11775 verified)
+// SCARFACE: THE WORLD IS YOURS — Retail PC Scarface.exe v1.00.2, engine/GlobalFunctions.cpp (11815 verified)
 // GENERATED from reports/verified_registry.json by portal/tools/registry_outputs.py. Do not edit.
-// PROGRESS: 11,775 of 16,930 functions matched (69.55%). NOT COMPLETE YET.
-// The 5,155 still to do are listed in their place in Original_Binary_Order_PC_1002.cpp as "// [TODO] address name (size)"
+// PROGRESS: 11,815 of 16,952 functions matched (69.70%). NOT COMPLETE YET.
+// The 5,137 still to do are listed in their place in Original_Binary_Order_PC_1002.cpp as "// [TODO] address name (size)"
 // lines, so you can see what is missing and where; matched ones are the C++ itself.
 // Every [VERIFIED] block compiled byte-for-byte with Microsoft (R) 32-bit C/C++ Optimizing Compiler Version 13.10.3052 for 80x86.
 // Blocks marked 'excerpt' are cut from the named source file and are built from that file;
@@ -559,6 +559,53 @@ Class_004014A0* Class_004014A0::sub_004014A0(Class_004014A0* a1)
     *(Vec3_004014A0*)this = *(Vec3_004014A0*)((char*)a1 + 0x64);
     *(Vec3_004014A0*)((char*)this + 0xC) = *(Vec3_004014A0*)((char*)a1 + 0x54);
     return this;
+}
+
+// ============================================================================
+// [VERIFIED] sub_004014E0 (0x004014E0, 72 B)
+// By: RRutherrfordd (Founder) | Flags: /O2 /Ot /Oy /G6 /Gd /GR /EHsc /Zp4
+// What it does: Makes a position-and-facing pair with both halves at zero.
+// ============================================================================
+// bin: pc
+// va: 0x004014E0
+// what: Makes a position-and-facing pair with both halves at zero.
+// tool: Claude Opus 5.5
+// Written from SPEC-027 (docs/cleanroom) and the game's own code.
+
+namespace math {
+struct Vector
+{
+    float x;
+    float y;
+    float z;
+    Vector() {}
+    Vector(float ax, float ay, float az) : x(ax), y(ay), z(az) {}
+    Vector& operator=(const Vector& o)
+    {
+        x = o.x;
+        y = o.y;
+        z = o.z;
+        return *this;
+    }
+};
+}
+
+// A position and a facing, kept together.
+struct PositionAndFacing
+{
+    PositionAndFacing() {}
+    PositionAndFacing(const math::Vector& position, const math::Vector& facing)
+        : m_Position(position), m_Facing(facing) {}
+    static PositionAndFacing sub_004014E0();
+
+    math::Vector m_Position;
+    math::Vector m_Facing;
+};
+
+PositionAndFacing PositionAndFacing::sub_004014E0()
+{
+    math::Vector zero(0.0f, 0.0f, 0.0f);
+    return PositionAndFacing(zero, zero);
 }
 
 // ============================================================================
@@ -73631,6 +73678,29 @@ void __cdecl sub_0047BA30(int a1, int a2, int a3)
 }
 
 // ============================================================================
+// [VERIFIED] sub_0047BA50 (0x0047BA50, 5 B)
+// By: RRutherrfordd (Founder) | Flags: /O2 /Ot /Oy /G6 /Gd /GR /EHsc /Zp4
+// ============================================================================
+// Same machine code as sub_00011500 (Proto 0x00011500), which was matched first;
+// its addresses and names were swapped for this function's.
+// sub_0047BA50 (0x0047BA50, 5 bytes)
+// Starter code written from the disassembly. Names and types are guesses; rename and
+// retype them as you work it out. Calls and globals already use their real addresses.
+
+extern "C" void __cdecl sub_0047F860(void);
+
+class Class_0047BA50
+{
+public:
+    void sub_0047BA50();
+};
+
+void Class_0047BA50::sub_0047BA50()
+{
+    sub_0047F860();
+}
+
+// ============================================================================
 // [VERIFIED] sub_0047BA60 = Script::UnloadAZoneInCode (0x0047BA60, 5 B)
 // By: RRutherrfordd (Founder) | Flags: /O2 /Ot /Oy /G6 /Gd /GR /EHsc /Zp4
 // ============================================================================
@@ -97167,6 +97237,56 @@ void __cdecl sub_004A4E40(int arg0, bool arg1) {
 }
 
 // ============================================================================
+// [VERIFIED] sub_004A5110 (0x004A5110, 107 B)
+// By: RRutherrfordd (Founder) | Flags: /O2 /Ot /Oy /G6 /Gd /GR /EHsc /Zp4
+// What it does: Makes a new firearm sound player from its pool and sets it up with a sound's position, velocity and name.
+// ============================================================================
+// bin: pc
+// va: 0x004A5110
+// what: Makes a new firearm sound player from its pool and sets it up with a sound's position, velocity and name.
+// tool: Claude Opus 5.5
+// Written from SPEC-026 (docs/cleanroom) and the game's own code.
+
+typedef unsigned int size_t;
+
+struct Vector { float x, y, z; };
+
+// What the sound manager needs to make a positional sound player.
+struct SoundPlayerDescription
+{
+    const Vector* m_Position;   // +0x00
+    const Vector* m_Velocity;   // +0x04
+    const char* m_SoundName;    // +0x08
+};
+
+extern "C" char DAT_007C5DF4[];             // the firearm sound players' pool
+void* __cdecl sub_006EE870(void* pool);     // allocate from a pool
+
+// The allocation operators of the firearm sound players (their pool), named for where operator delete is.
+class Class_004A4CB0
+{
+public:
+    static void* operator new(size_t) { return sub_006EE870(DAT_007C5DF4); }
+    static void operator delete(void* memory);
+};
+
+namespace SoundManager {
+class FirearmSoundPlayer : public Class_004A4CB0
+{
+public:
+    FirearmSoundPlayer();
+    void sub_004A4FB0(const Vector* position, const Vector* velocity, const char* soundName);
+};
+}
+
+SoundManager::FirearmSoundPlayer* __cdecl sub_004A5110(const SoundPlayerDescription& description)
+{
+    SoundManager::FirearmSoundPlayer* player = new SoundManager::FirearmSoundPlayer;
+    player->sub_004A4FB0(description.m_Position, description.m_Velocity, description.m_SoundName);
+    return player;
+}
+
+// ============================================================================
 // [VERIFIED] sub_004A5180 (0x004A5180, 13 B)
 // By: RRutherrfordd (Founder) | Flags: /O2 /Ot /Oy /G6 /Gd /GR /EHsc /Zp4
 // ============================================================================
@@ -104353,6 +104473,29 @@ void __cdecl sub_004B4240(int a1, int a2, int a3)
 }
 
 // ============================================================================
+// [VERIFIED] sub_004B4260 (0x004B4260, 5 B)
+// By: RRutherrfordd (Founder) | Flags: /O2 /Ot /Oy /G6 /Gd /GR /EHsc /Zp4
+// ============================================================================
+// Same machine code as sub_00011500 (Proto 0x00011500), which was matched first;
+// its addresses and names were swapped for this function's.
+// sub_004B4260 (0x004B4260, 5 bytes)
+// Starter code written from the disassembly. Names and types are guesses; rename and
+// retype them as you work it out. Calls and globals already use their real addresses.
+
+extern "C" void __cdecl sub_004B60E0(void);
+
+class Class_004B4260
+{
+public:
+    void sub_004B4260();
+};
+
+void Class_004B4260::sub_004B4260()
+{
+    sub_004B60E0();
+}
+
+// ============================================================================
 // [VERIFIED] sub_004B4270 = Script::GetCodeOverlayPriority (0x004B4270, 9 B)
 // By: RRutherrfordd (Founder) | Flags: /O2 /Ot /Oy /G6 /Gd /GR /EHsc /Zp4
 // ============================================================================
@@ -104424,6 +104567,29 @@ public:
 void Class_004B42A0::sub_004B42A0()
 {
     sub_004B4D60();
+}
+
+// ============================================================================
+// [VERIFIED] sub_004B42B0 (0x004B42B0, 5 B)
+// By: RRutherrfordd (Founder) | Flags: /O2 /Ot /Oy /G6 /Gd /GR /EHsc /Zp4
+// ============================================================================
+// Same machine code as sub_00011500 (Proto 0x00011500), which was matched first;
+// its addresses and names were swapped for this function's.
+// sub_004B42B0 (0x004B42B0, 5 bytes)
+// Starter code written from the disassembly. Names and types are guesses; rename and
+// retype them as you work it out. Calls and globals already use their real addresses.
+
+extern "C" void __cdecl sub_004B4CB0(void);
+
+class Class_004B42B0
+{
+public:
+    void sub_004B42B0();
+};
+
+void Class_004B42B0::sub_004B42B0()
+{
+    sub_004B4CB0();
 }
 
 // ============================================================================
@@ -108102,6 +108268,29 @@ extern "C" int __cdecl sub_004C05C0(int);
 void __cdecl sub_004BBD80(int a1, int a2, int* a3)
 {
     sub_004BC170(sub_004C05C0(a3[1]));
+}
+
+// ============================================================================
+// [VERIFIED] sub_004BBDA0 (0x004BBDA0, 5 B)
+// By: RRutherrfordd (Founder) | Flags: /O2 /Ot /Oy /G6 /Gd /GR /EHsc /Zp4
+// ============================================================================
+// Same machine code as sub_00011500 (Proto 0x00011500), which was matched first;
+// its addresses and names were swapped for this function's.
+// sub_004BBDA0 (0x004BBDA0, 5 bytes)
+// Starter code written from the disassembly. Names and types are guesses; rename and
+// retype them as you work it out. Calls and globals already use their real addresses.
+
+extern "C" void __cdecl sub_004BC180(void);
+
+class Class_004BBDA0
+{
+public:
+    void sub_004BBDA0();
+};
+
+void Class_004BBDA0::sub_004BBDA0()
+{
+    sub_004BC180();
 }
 
 // ============================================================================
@@ -114785,6 +114974,52 @@ public:
 void Class_004C5A30::sub_004C5A30(int a1, int a2, int a3)
 {
     sub_004C5870(a1, a2, m_Field20, m_Field24, m_Field28, m_Field2C, a3, m_Field5C, m_Field60, m_Field64, m_Field68, m_Field6C);
+}
+
+// ============================================================================
+// [VERIFIED] sub_004C5AC0 (0x004C5AC0, 56 B)
+// By: RRutherrfordd (Founder) | Flags: /O2 /Ot /Oy /G6 /Gd /GR /EHsc /Zp4
+// What it does: Sets up the boat's "on the ground" physics record with its default values (0, 0, 2, 0.2, 10, 60, the
+// ============================================================================
+// verify: python portal/verify.py reports/to_submit/pc_004C5AC0.cpp --va 0x004C5AC0 --bin pc --match '??0Class_004C5AC0@@'
+// bin: pc
+// va: 0x004C5AC0
+// what: Sets up the boat's "on the ground" physics record with its default values (0, 0, 2, 0.2, 10, 60, the
+// what: cosine of 60 degrees, off, 0.2).
+// tool: Claude Opus 5.5
+// Written from SPEC-026 (docs/cleanroom) and the game's own code.
+
+#define _DLL
+#include <math.h>
+
+
+// The engine's boat "on the ground" record (0x24 bytes), named for its constructor.
+class Class_004C5AC0
+{
+public:
+    Class_004C5AC0();
+    float m_Field00;    // +0x00
+    float m_Field04;    // +0x04
+    float m_Field08;    // +0x08
+    float m_Field0C;    // +0x0C
+    float m_Field10;    // +0x10
+    float m_Field14;    // +0x14
+    float m_CosAngle;   // +0x18
+    bool m_Field1C;     // +0x1C
+    float m_Field20;    // +0x20
+};
+
+Class_004C5AC0::Class_004C5AC0()
+    : m_Field00(0.0f),
+      m_Field04(0.0f),
+      m_Field08(2.0f),
+      m_Field0C(0.2f),
+      m_Field10(10.0f),
+      m_Field14(60.0f),
+      m_CosAngle((float)cos(60.0f * 0.017453292f)),   // 60 degrees
+      m_Field1C(false),
+      m_Field20(0.2f)
+{
 }
 
 // ============================================================================
@@ -139613,6 +139848,28 @@ L_27:
 }
 
 // ============================================================================
+// [VERIFIED] sub_004F5AD0 (0x004F5AD0, 11 B)
+// By: RRutherrfordd (Founder) | Flags: /O2 /Ot /Oy /G6 /Gd /GR /EHsc /Zp4
+// ============================================================================
+// Same machine code as sub_0001D640 (Proto 0x0001D640), which was matched first;
+// its addresses and names were swapped for this function's.
+// sub_004F5AD0 (0x004F5AD0, 11 bytes)
+// Starter code written from the disassembly. Names and types are guesses; rename and
+// retype them as you work it out. Calls and globals already use their real addresses.
+
+struct Object
+{
+    void sub_004F69C0();
+};
+
+extern "C" int DAT_008234F4;
+
+void __cdecl sub_004F5AD0(void)
+{
+    ((Object*)DAT_008234F4)->sub_004F69C0();
+}
+
+// ============================================================================
 // [VERIFIED] sub_004F5AE0 = Script::TutorialAddSequence (0x004F5AE0, 53 B)
 // By: RRutherrfordd (Founder) | Flags: /O2 /Ot /Oy /G6 /Gd /GR /EHsc /Zp4
 // What it does: Script command TutorialAddSequence: gives argument 1 as a float, the key of argument 2 and argument 3 to 0x233080 of 0x492910.
@@ -148666,6 +148923,35 @@ Class_0050FE20::Class_0050FE20(int a1, int a2)
 }
 
 // ============================================================================
+// [VERIFIED] sub_00510270 (0x00510270, 106 B)
+// By: RRutherrfordd (Founder) | Flags: /O2 /Ot /Oy /G7 /Gd /GR /EHsc /Zp4
+// What it does: The animation priority an idle character listening in a conversation uses, read once from the
+// ============================================================================
+// bin: pc
+// va: 0x00510270
+// what: The animation priority an idle character listening in a conversation uses, read once from the
+// what: console variable "gIdleTalkListenerPriority".
+// tool: Claude Opus 5.5
+// Written from SPEC-027 (docs/cleanroom) and the game's own code.
+
+#define _DLL
+#include <stdlib.h>
+
+const char* __cdecl sub_00491F50(const char* name);    // the console's "get variable"
+
+class AITask_IdleAction
+{
+public:
+    static int sub_00510270();
+};
+
+int AITask_IdleAction::sub_00510270()
+{
+    static int priority = atoi(sub_00491F50("gIdleTalkListenerPriority"));
+    return priority;
+}
+
+// ============================================================================
 // [VERIFIED] sub_005102F0 (0x005102F0, 97 B)
 // By: dnb4ever | Flags: /O2 /Ot /Oy /G6 /Gd /GR /EHsc /Zp4
 // What it does: Probably initializes this object from a looked-up source, copying three position values and resetting its sub-parts.
@@ -148794,6 +149080,93 @@ int Class_005103A0::sub_005103A0()
     }
 L_42:
     return 0;
+}
+
+// ============================================================================
+// [VERIFIED] sub_005103F0 (0x005103F0, 189 B)
+// By: RRutherrfordd (Founder) | Flags: /O2 /Ot /Oy /G6 /Gd /GR /EHsc /Zp4
+// What it does: Scores how good an attract point is for an idle character: 1 if it may use it, halved when someone
+// ============================================================================
+// bin: pc
+// va: 0x005103F0
+// what: Scores how good an attract point is for an idle character: 1 if it may use it, halved when someone
+// what: else holds it and the character is within its reservation range, 0 when it cannot wait or is too close.
+// tool: Claude Opus 5.5
+// Written from SPEC-027 (docs/cleanroom) and the game's own code.
+
+namespace math {
+struct Vector
+{
+    float x;
+    float y;
+    float z;
+};
+}
+
+class CharacterObject;
+
+// A small record made from a character, for the attract point's eligibility test (0x10 bytes).
+struct Class_00518020_Record
+{
+    Class_00518020_Record(CharacterObject* character) { sub_00518020(character); }
+    void sub_00518020(CharacterObject* character);
+    int m_Data[4];
+};
+
+struct AttractPointSuppression
+{
+    int m_Data[0x10];
+};
+
+class AttractPoint
+{
+public:
+    bool sub_00519E60(const Class_00518020_Record& user, const AttractPointSuppression& suppression,
+                      int sinceSpawn) const;                                    // eligible for use
+    bool sub_005187E0(unsigned int taskId) const;                              // occupied by someone else
+    bool sub_00518740(const math::Vector& position) const;                     // within the reservation range
+    int sub_00517EB0() const;                                                   // wait interval when busy
+    bool sub_00518790(const math::Vector& position, float distance) const;     // within a distance
+};
+
+class ElapsedTimer
+{
+public:
+    int sub_00401240() const;           // time since activation
+    int m_Data[2];
+};
+
+class AITask_IdleAction
+{
+public:
+    float sub_005103F0(const AttractPoint& point, const math::Vector& actorPosition) const;
+    CharacterObject* sub_0050D6B0() const;          // the character
+    unsigned int GetId() const { return m_Id; }
+
+    char m_Pad00[0x10];
+    unsigned int m_Id;                              // +0x10
+    char m_Pad14[0x168];
+    AttractPointSuppression m_Suppression;          // +0x17C
+    char m_Pad1BC[0x2C];
+    ElapsedTimer m_SinceSpawn;                      // +0x1E8
+};
+
+float AITask_IdleAction::sub_005103F0(const AttractPoint& point, const math::Vector& actorPosition) const
+{
+    float result = 0.0f;
+    if (point.sub_00519E60(sub_0050D6B0(), m_Suppression, m_SinceSpawn.sub_00401240())) {
+        result = 1.0f;
+        if (point.sub_005187E0(GetId()) && point.sub_00518740(actorPosition)) {
+            if ((float)point.sub_00517EB0() == 0.0f) {
+                result = 0.0f;
+            } else {
+                result /= 2.0f;
+                if (point.sub_00518790(actorPosition, 3.0f))
+                    result = 0.0f;
+            }
+        }
+    }
+    return result;
 }
 
 // ============================================================================
@@ -148947,6 +149320,167 @@ extern "C" void __stdcall sub_006E90F0(int* p, int a);
 extern "C" void __fastcall sub_00511160(int a)
 {
     sub_006E90F0(&DAT_005105B0, a);
+}
+
+// ============================================================================
+// [VERIFIED] sub_00511460 = AITask_IdleAction::AITask_IdleAction (0x00511460, 247 B)
+// By: RRutherrfordd (Founder) | Flags: /O2 /Ot /Oy /G6 /Gd /GR /EHsc /Zp4
+// What it does: Constructor of AITask_IdleAction, the AI task that has an idle character use nearby attract points:
+// ============================================================================
+// verify: python portal/verify.py reports/to_submit/pc_00511460.cpp --va 0x00511460 --bin pc --match '??0AITask_IdleAction@@'
+// bin: pc
+// va: 0x00511460
+// what: Constructor of AITask_IdleAction, the AI task that has an idle character use nearby attract points:
+// what: no target yet, not waiting, zeroed positions and ranges, its expiry timer run out and its clock started.
+// tool: Claude Opus 5.5
+// Written from SPEC-027 (docs/cleanroom) and the game's own code.
+
+namespace math {
+struct Vector
+{
+    float x;
+    float y;
+    float z;
+    Vector() {}
+    Vector(float ax, float ay, float az) : x(ax), y(ay), z(az) {}
+    Vector& operator=(const Vector& o)
+    {
+        x = o.x;
+        y = o.y;
+        z = o.z;
+        return *this;
+    }
+    void Clear() { x = y = z = 0.0f; }
+};
+}
+
+// A position and a facing, kept together.
+struct PositionAndFacing
+{
+    static PositionAndFacing sub_004014E0();    // both at zero
+    math::Vector m_Position;
+    math::Vector m_Facing;
+};
+
+// The bases of AIActionTreeCreatingTask, as far as this constructor sees them.
+class __declspec(novtable) AITaskPrimary
+{
+public:
+    virtual void vfunc_00() = 0;
+    char m_Pad04[0x48];
+};
+
+class __declspec(novtable) AITaskSecond
+{
+public:
+    virtual void vfunc_00() = 0;
+};
+
+class __declspec(novtable) AITaskThird
+{
+public:
+    virtual void vfunc_00() = 0;
+};
+
+class __declspec(novtable) AITaskFourth
+{
+public:
+    virtual void vfunc_00() = 0;
+};
+
+// AIActionTreeCreatingTask as its derived constructors see it: built by 0x004F8640 and destroyed by
+// 0x004F8770 (its destructor stores its tables too late for the checker to read them), so the class is named
+// for that destructor.
+class __declspec(novtable) Class_004F8770
+    : public AITaskPrimary, public AITaskSecond, public AITaskThird, public AITaskFourth
+{
+public:
+    Class_004F8770(const char* name, int allocator) { sub_004F8640(name, allocator); }
+    void sub_004F8640(const char* name, int allocator);
+    virtual ~Class_004F8770();
+    char m_Pad58[0x108];
+};
+
+class AttractPoint;
+
+// A script handle, built from an object by its out-of-line constructor.
+struct Class_004BF590
+{
+    Class_004BF590(AttractPoint* object) { sub_004BF590(object); }
+    void sub_004BF590(AttractPoint* object);     // the out-of-line constructor
+    unsigned int m_Handle;
+};
+
+// The attract-point suppression record (0x40 bytes), named for its constructor and destructor.
+class Class_00519150_and_00511400
+{
+public:
+    Class_00519150_and_00511400();
+    ~Class_00519150_and_00511400();
+    int m_Data[0x10];
+};
+
+// The engine's expiry timer, named for its constructor.
+class Class_00409CE0
+{
+public:
+    Class_00409CE0();
+    void sub_00401230();                // make sure it has expired
+    int m_Time;
+};
+
+// The engine's elapsed timer, named for its constructor.
+class Class_00401250
+{
+public:
+    Class_00401250();
+    void sub_00401490();                // activate
+    int m_Data[2];
+};
+
+// The stuck detector, named for its constructor.
+class Class_0051F490
+{
+public:
+    Class_0051F490();
+    int m_Data;
+};
+
+class AITask_IdleAction : public Class_004F8770
+{
+public:
+    enum WaitState { WAIT_NONE, WAIT_FOR_TARGET };
+
+    AITask_IdleAction(const char* name = 0, int allocator = 0);
+
+    Class_004BF590 m_ActiveTarget;                  // +0x160 an AttractPoint
+    math::Vector m_InteractPoint;                   // +0x164
+    WaitState m_WaitState;                          // +0x170
+    int m_WaitUntil;                                // +0x174 game time
+    bool m_SnappedAtSpawn;                          // +0x178
+    Class_00519150_and_00511400 m_Suppression;      // +0x17C
+    float m_ClosestNearMiss;                        // +0x1BC
+    math::Vector m_LastOutsideRanges;               // +0x1C0
+    PositionAndFacing m_Original;                   // +0x1CC
+    Class_00409CE0 m_ReturnToOriginalUntil;         // +0x1E4
+    Class_00401250 m_SinceSpawn;                    // +0x1E8
+    float m_LargestRange;                           // +0x1F0
+    Class_0051F490 m_StuckDetector;                 // +0x1F4
+};
+
+AITask_IdleAction::AITask_IdleAction(const char* name, int allocator)
+    : Class_004F8770(name, allocator),
+      m_ActiveTarget(0),
+      m_WaitState(WAIT_NONE),
+      m_WaitUntil(0),
+      m_SnappedAtSpawn(false),
+      m_ClosestNearMiss(0.0f),
+      m_Original(PositionAndFacing::sub_004014E0()),
+      m_LargestRange(0.0f)
+{
+    m_InteractPoint.Clear();
+    m_ReturnToOriginalUntil.sub_00401230();
+    m_SinceSpawn.sub_00401490();
 }
 
 // ============================================================================
@@ -152065,6 +152599,116 @@ int Class_00518680::sub_00518680(int a1, int a2, int a3)
     *(int*)(t2 + 56) = a2;
     *(int*)(t2 + 48) = a3;
     return t2;
+}
+
+// ============================================================================
+// [VERIFIED] sub_005186F0 (0x005186F0, 80 B)
+// By: RRutherrfordd (Founder) | Flags: /O2 /Ot /Oy /G6 /Gd /GR /EHsc /Zp4
+// What it does: Whether a position is within an attract point's attract range (its template's range, measured as a
+// ============================================================================
+// bin: pc
+// va: 0x005186F0
+// what: Whether a position is within an attract point's attract range (its template's range, measured as a
+// what: straight-line distance from the point).
+// tool: Claude Opus 5.5
+// Written from SPEC-027 (docs/cleanroom) and the game's own code.
+
+namespace math {
+struct Vector
+{
+    float x;
+    float y;
+    float z;
+    Vector() {}
+    Vector(float ax, float ay, float az) : x(ax), y(ay), z(az) {}
+    Vector operator-(const Vector& o) const { return Vector(x - o.x, y - o.y, z - o.z); }
+};
+}
+
+struct AttractPointTemplate
+{
+    char m_Pad00[0x3C];
+    float m_AttractRange;               // +0x3C
+    float m_ReservationRange;           // +0x40
+};
+
+class AttractPoint
+{
+public:
+    bool sub_005186F0(const math::Vector& position) const;
+    static bool WithinRange(const math::Vector& position, const math::Vector& point, float range)
+    {
+        math::Vector d = position - point;
+        float distanceSqr = d.x * d.x;
+        distanceSqr += d.z * d.z;
+        distanceSqr += d.y * d.y;
+        return distanceSqr <= range * range;
+    }
+
+    char m_Pad00[0x64];
+    math::Vector m_Position;            // +0x64
+    char m_Pad70[0x14];
+    AttractPointTemplate* m_Template;   // +0x84
+};
+
+bool AttractPoint::sub_005186F0(const math::Vector& position) const
+{
+    return WithinRange(position, m_Position, m_Template->m_AttractRange);
+}
+
+// ============================================================================
+// [VERIFIED] sub_00518740 (0x00518740, 80 B)
+// By: RRutherrfordd (Founder) | Flags: /O2 /Ot /Oy /G6 /Gd /GR /EHsc /Zp4
+// What it does: Whether a position is within an attract point's reservation range (its template's range, measured as
+// ============================================================================
+// bin: pc
+// va: 0x00518740
+// what: Whether a position is within an attract point's reservation range (its template's range, measured as
+// what: a straight-line distance from the point).
+// tool: Claude Opus 5.5
+// Written from SPEC-027 (docs/cleanroom) and the game's own code.
+
+namespace math {
+struct Vector
+{
+    float x;
+    float y;
+    float z;
+    Vector() {}
+    Vector(float ax, float ay, float az) : x(ax), y(ay), z(az) {}
+    Vector operator-(const Vector& o) const { return Vector(x - o.x, y - o.y, z - o.z); }
+};
+}
+
+struct AttractPointTemplate
+{
+    char m_Pad00[0x3C];
+    float m_AttractRange;               // +0x3C
+    float m_ReservationRange;           // +0x40
+};
+
+class AttractPoint
+{
+public:
+    bool sub_00518740(const math::Vector& position) const;
+    static bool WithinRange(const math::Vector& position, const math::Vector& point, float range)
+    {
+        math::Vector d = position - point;
+        float distanceSqr = d.x * d.x;
+        distanceSqr += d.z * d.z;
+        distanceSqr += d.y * d.y;
+        return distanceSqr <= range * range;
+    }
+
+    char m_Pad00[0x64];
+    math::Vector m_Position;            // +0x64
+    char m_Pad70[0x14];
+    AttractPointTemplate* m_Template;   // +0x84
+};
+
+bool AttractPoint::sub_00518740(const math::Vector& position) const
+{
+    return WithinRange(position, m_Position, m_Template->m_ReservationRange);
 }
 
 // ============================================================================
@@ -162811,6 +163455,28 @@ void __cdecl sub_00528310(int a1, int a2, int a3)
 
     t1 = DAT_00824978;
     ((Object*)t1)->sub_00528870(sub_006DC230(*(int*)(a3 + 4), 0));
+}
+
+// ============================================================================
+// [VERIFIED] sub_00528410 (0x00528410, 11 B)
+// By: RRutherrfordd (Founder) | Flags: /O2 /Ot /Oy /G6 /Gd /GR /EHsc /Zp4
+// ============================================================================
+// Same machine code as sub_0001D640 (Proto 0x0001D640), which was matched first;
+// its addresses and names were swapped for this function's.
+// sub_00528410 (0x00528410, 11 bytes)
+// Starter code written from the disassembly. Names and types are guesses; rename and
+// retype them as you work it out. Calls and globals already use their real addresses.
+
+struct Object
+{
+    void sub_00528960();
+};
+
+extern "C" int DAT_00824978;
+
+void __cdecl sub_00528410(void)
+{
+    ((Object*)DAT_00824978)->sub_00528960();
 }
 
 // ============================================================================
@@ -248701,6 +249367,22 @@ template <> ConcreteClassRep<SlotMachineHUD>::ConcreteClassRep(const char* name,
 }
 
 // ============================================================================
+// [VERIFIED] sub_005C0C80 (0x005C0C80, 9 B)
+// By: RRutherrfordd (Founder) | Flags: /O2 /Ot /Oy /G6 /Gd /GR /EHsc /Zp4
+// ============================================================================
+// Same machine code as sub_0001E830 (Proto 0x0001E830), which was matched first;
+// its addresses and names were swapped for this function's.
+struct Object
+{
+    void sub_005C1EE0();
+};
+
+void __cdecl sub_005C0C80(Object* object)
+{
+    object->sub_005C1EE0();
+}
+
+// ============================================================================
 // [VERIFIED] sub_005C0C90 = Script::TeleportHUD_SetBlendDestination (0x005C0C90, 151 B)
 // By: RRutherrfordd (Founder) | Flags: /O2 /Ot /Oy /G7 /Gd /GR /EHsc /Zp4
 // What it does: Script command TeleportHUD_SetBlendDestination: argument 1 as a vector (by value), 2 to 4 as floats, 5 as a flag go to 0x1AFA30 of the object.
@@ -252346,6 +253028,359 @@ L_1C:
 }
 
 // ============================================================================
+// [VERIFIED] sub_005CC200 (0x005CC200, 88 B)
+// By: RRutherrfordd (Founder) | Flags: /O2 /Ot /Oy /G7 /Gd /GR /EHsc /Zp4
+// What it does: Shows or hides the screen-effect parts that are in use: the letterbox bars and the fade box.
+// ============================================================================
+// bin: pc
+// va: 0x005CC200
+// what: Shows or hides the screen-effect parts that are in use: the letterbox bars and the fade box.
+// tool: Claude Opus 5.5
+// Written from SPEC-027 (docs/cleanroom) and the game's own code.
+
+class FEObject
+{
+public:
+    virtual void vfunc_00();
+    virtual void vfunc_01();
+    virtual void vfunc_02();
+    virtual void vfunc_03();
+    virtual void vfunc_04();
+    virtual void vfunc_05();
+    virtual void vfunc_06();
+    virtual void vfunc_07();
+    virtual void vfunc_08();
+    virtual void vfunc_09();
+    virtual void vfunc_10();
+    virtual void vfunc_11();
+    virtual void vfunc_12();
+    virtual void vfunc_13();
+    virtual void vfunc_14();
+    virtual void vfunc_15();
+    virtual void vfunc_16();
+    virtual void SetVisible(bool visible);                  // slot 17
+};
+
+class FELayerObject : public FEObject
+{
+};
+
+class FEBoxObject : public FEObject
+{
+public:
+    virtual void vfunc_18();
+    virtual void vfunc_19();
+    virtual void vfunc_20();
+    virtual void vfunc_21();
+    virtual void vfunc_22();
+    virtual void vfunc_23();
+    virtual void vfunc_24();
+    virtual void vfunc_25();
+    virtual void vfunc_26();
+    virtual void vfunc_27();
+    virtual void vfunc_28();
+    virtual void vfunc_29();
+    virtual void vfunc_30();
+    virtual void vfunc_31();
+    virtual void vfunc_32();
+    virtual void SetPosition(short x, short y);             // slot 33
+    virtual void GetPosition(short& x, short& y);           // slot 34
+    virtual void SetSize(short w, short h);                 // slot 35
+    virtual void GetSize(short& w, short& h);               // slot 36
+};
+
+class HUDScreenFX
+{
+public:
+    enum State { STATE_OFF, STATE_START, STATE_IDLE, STATE_END, STATE_FADE_IN, STATE_FADE_OUT, STATE_RED_FLASH };
+    enum Kind { KIND_RAGE, KIND_LETTERBOX, KIND_FADE, KIND_RENDER_EFFECT, KIND_COUNT };
+
+    void sub_005CC200(bool visible);
+
+    char m_Pad00[0x68];
+    State m_States[KIND_COUNT];         // +0x68
+    FELayerObject* m_LetterboxLayer;    // +0x78
+    FEBoxObject* m_LetterboxTop;        // +0x7C
+    FEBoxObject* m_LetterboxBottom;     // +0x80
+    FEBoxObject* m_FadeBox;             // +0x84
+};
+
+void HUDScreenFX::sub_005CC200(bool visible)
+{
+    bool letterbox = false;
+    bool fade = false;
+    if (m_States[KIND_FADE] != STATE_OFF)
+        fade = visible;
+    if (m_States[KIND_LETTERBOX] != STATE_OFF)
+        letterbox = visible;
+    m_LetterboxTop->SetVisible(letterbox);
+    m_LetterboxBottom->SetVisible(letterbox);
+    m_FadeBox->SetVisible(fade);
+}
+
+// ============================================================================
+// [VERIFIED] sub_005CC310 (0x005CC310, 448 B)
+// By: RRutherrfordd (Founder) | Flags: /O2 /Ot /Oy /G7 /Gd /GR /EHsc /Zp4
+// What it does: Moves a screen effect (letterbox, fade or render effect) on from the stage it is in to the next one,
+// ============================================================================
+// bin: pc
+// va: 0x005CC310
+// what: Moves a screen effect (letterbox, fade or render effect) on from the stage it is in to the next one,
+// what: restarting its timer; false when the effect is not in that stage or has no next one.
+// tool: Claude Opus 5.5
+// Written from SPEC-027 (docs/cleanroom) and the game's own code.
+
+class HUDScreenFX
+{
+public:
+    enum State { STATE_OFF, STATE_START, STATE_IDLE, STATE_END, STATE_FADE_IN, STATE_FADE_OUT, STATE_RED_FLASH };
+    enum Kind { KIND_RAGE, KIND_LETTERBOX, KIND_FADE, KIND_RENDER_EFFECT, KIND_COUNT };
+
+    bool sub_005CC310(State state, Kind kind);
+    bool sub_005CCD30(State state, Kind kind);  // start a state
+
+    char m_Pad00[0x68];
+    State m_States[KIND_COUNT];         // +0x68
+    char m_Pad78[0x1C];
+    float m_ElapsedLetterbox;           // +0x94
+    float m_ElapsedFade;                // +0x98
+    float m_ElapsedRenderEffect;        // +0x9C
+};
+
+bool HUDScreenFX::sub_005CC310(State state, Kind kind)
+{
+    if (m_States[kind] != state)
+        return false;
+    switch (kind) {
+    case KIND_RENDER_EFFECT:
+        switch (state) {
+        case STATE_START:
+            return sub_005CCD30(STATE_FADE_IN, KIND_RENDER_EFFECT);
+        case STATE_FADE_IN:
+            m_ElapsedRenderEffect = 0.0f;
+            return sub_005CCD30(STATE_IDLE, KIND_RENDER_EFFECT);
+        case STATE_IDLE:
+            m_ElapsedRenderEffect = 0.0f;
+            return sub_005CCD30(STATE_FADE_OUT, KIND_RENDER_EFFECT);
+        case STATE_FADE_OUT:
+            m_ElapsedRenderEffect = 0.0f;
+            return sub_005CCD30(STATE_OFF, KIND_RENDER_EFFECT);
+        }
+        return false;
+    case KIND_FADE:
+        switch (state) {
+        case STATE_START:
+            return sub_005CCD30(STATE_FADE_IN, KIND_FADE);
+        case STATE_FADE_IN:
+            m_ElapsedFade = 0.0f;
+            return sub_005CCD30(STATE_IDLE, KIND_FADE);
+        case STATE_IDLE:
+            m_ElapsedFade = 0.0f;
+            return sub_005CCD30(STATE_FADE_OUT, KIND_FADE);
+        case STATE_FADE_OUT:
+            m_ElapsedFade = 0.0f;
+            return sub_005CCD30(STATE_OFF, KIND_FADE);
+        }
+        return false;
+    case KIND_LETTERBOX:
+        switch (state) {
+        case STATE_END:
+            m_ElapsedLetterbox = 0.0f;
+            return sub_005CCD30(STATE_OFF, KIND_LETTERBOX);
+        case STATE_IDLE:
+            return sub_005CCD30(STATE_END, KIND_LETTERBOX);
+        case STATE_START:
+            m_ElapsedLetterbox = 0.0f;
+            return sub_005CCD30(STATE_IDLE, KIND_LETTERBOX);
+        }
+        return false;
+    }
+    return false;
+}
+
+// ============================================================================
+// [VERIFIED] sub_005CC4D0 (0x005CC4D0, 305 B)
+// By: RRutherrfordd (Founder) | Flags: /O2 /Ot /Oy /G7 /Gd /GR /EHsc /Zp4
+// What it does: Shows the letterbox bars when the letterbox is in (a fraction above 0) and stretches them to twice the
+// ============================================================================
+// bin: pc
+// va: 0x005CC4D0
+// what: Shows the letterbox bars when the letterbox is in (a fraction above 0) and stretches them to twice the
+// what: screen's width, starting a sixth of the width off its left edge.
+// tool: Claude Opus 5.5
+// Written from SPEC-027 (docs/cleanroom) and the game's own code.
+
+class FEObject
+{
+public:
+    virtual void vfunc_00();
+    virtual void vfunc_01();
+    virtual void vfunc_02();
+    virtual void vfunc_03();
+    virtual void vfunc_04();
+    virtual void vfunc_05();
+    virtual void vfunc_06();
+    virtual void vfunc_07();
+    virtual void vfunc_08();
+    virtual void vfunc_09();
+    virtual void vfunc_10();
+    virtual void vfunc_11();
+    virtual void vfunc_12();
+    virtual void vfunc_13();
+    virtual void vfunc_14();
+    virtual void vfunc_15();
+    virtual void vfunc_16();
+    virtual void SetVisible(bool visible);                  // slot 17
+};
+
+class FELayerObject : public FEObject
+{
+};
+
+class FEBoxObject : public FEObject
+{
+public:
+    virtual void vfunc_18();
+    virtual void vfunc_19();
+    virtual void vfunc_20();
+    virtual void vfunc_21();
+    virtual void vfunc_22();
+    virtual void vfunc_23();
+    virtual void vfunc_24();
+    virtual void vfunc_25();
+    virtual void vfunc_26();
+    virtual void vfunc_27();
+    virtual void vfunc_28();
+    virtual void vfunc_29();
+    virtual void vfunc_30();
+    virtual void vfunc_31();
+    virtual void vfunc_32();
+    virtual void SetPosition(short x, short y);             // slot 33
+    virtual void GetPosition(short& x, short& y);           // slot 34
+    virtual void SetSize(short w, short h);                 // slot 35
+    virtual void GetSize(short& w, short& h);               // slot 36
+};
+
+class Display
+{
+public:
+    virtual void vfunc_00();
+    virtual void vfunc_01();
+    virtual void vfunc_02();
+    virtual void vfunc_03();
+    virtual void vfunc_04();
+    virtual void vfunc_05();
+    virtual void vfunc_06();
+    virtual void vfunc_07();
+    virtual void vfunc_08();
+    virtual void vfunc_09();
+    virtual void vfunc_10();
+    virtual void vfunc_11();
+    virtual void vfunc_12();
+    virtual int GetHeight();            // slot 13
+    virtual int GetWidth();             // slot 14
+};
+
+extern "C" Display* DAT_00831680;
+
+inline short FloatToShort(float value) { return (short)value; }
+
+class HUDScreenFX
+{
+public:
+    void sub_005CC4D0(float fraction);
+
+    char m_Pad00[0x78];
+    FELayerObject* m_LetterboxLayer;    // +0x78
+    FEBoxObject* m_LetterboxTop;        // +0x7C
+    FEBoxObject* m_LetterboxBottom;     // +0x80
+    FEBoxObject* m_FadeBox;             // +0x84
+};
+
+void HUDScreenFX::sub_005CC4D0(float fraction)
+{
+    bool on = fraction > 0.0f;
+    m_LetterboxTop->SetVisible(on);
+    m_LetterboxBottom->SetVisible(on);
+
+    float width = (float)DAT_00831680->GetWidth();
+    float height = (float)DAT_00831680->GetHeight();
+
+    short x;
+    short y;
+    short w;
+    short h;
+    m_LetterboxTop->GetPosition(x, y);
+    m_LetterboxTop->GetSize(w, h);
+    m_LetterboxTop->SetPosition(FloatToShort(width * (-1.0f / 6.0f)), y);
+    m_LetterboxTop->SetSize(FloatToShort(width * 2.0f), h);
+
+    m_LetterboxBottom->GetPosition(x, y);
+    m_LetterboxBottom->GetSize(w, h);
+    m_LetterboxBottom->SetPosition(FloatToShort(width * (-1.0f / 6.0f)), y);
+    m_LetterboxBottom->SetSize(FloatToShort(width * 2.0f), h);
+}
+
+// ============================================================================
+// [VERIFIED] sub_005CC610 (0x005CC610, 460 B)
+// By: RRutherrfordd (Founder) | Flags: /O2 /Ot /Oy /G7 /Gd /GR /EHsc /Zp4
+// What it does: Blends the screen's colour effects (saturation, brightness, contrast, mid point, tint) from the
+// ============================================================================
+// bin: pc
+// va: 0x005CC610
+// what: Blends the screen's colour effects (saturation, brightness, contrast, mid point, tint) from the
+// what: original settings toward the render effect's target by a fraction, and hands them to the renderer.
+// tool: Claude Opus 5.5
+// Written from SPEC-027 (docs/cleanroom) and the game's own code.
+
+// The renderer's colour-effect settings.
+struct ColourEffects
+{
+    ColourEffects();                    // 0x00462000
+    float m_Saturation;                 // +0x00
+    float m_Brightness;                 // +0x04
+    float m_Contrast;                   // +0x08
+    int m_MidPoint;                     // +0x0C
+    int m_RedTint;                      // +0x10
+    int m_GreenTint;                    // +0x14
+    int m_BlueTint;                     // +0x18
+};
+
+void __cdecl sub_00462060(ColourEffects effects);  // the renderer: set the colour effects
+
+extern "C" ColourEffects DAT_00828938;  // the render effect's target
+
+inline int FloatToInt(float value) { return (int)value; }
+
+class HUDScreenFX
+{
+public:
+    void sub_005CC610(float fraction);
+
+    char m_Pad00[0xA0];
+    ColourEffects m_Current;            // +0xA0
+    ColourEffects m_Original;           // +0xBC
+};
+
+void HUDScreenFX::sub_005CC610(float fraction)
+{
+    if (fraction <= 0.0f) {
+        m_Current = m_Original;
+    } else if (fraction >= 1.0f) {
+        m_Current = DAT_00828938;
+    } else {
+        m_Current.m_Brightness = m_Original.m_Brightness - (m_Original.m_Brightness - DAT_00828938.m_Brightness) * fraction;
+        m_Current.m_Contrast = m_Original.m_Contrast - (m_Original.m_Contrast - DAT_00828938.m_Contrast) * fraction;
+        m_Current.m_MidPoint = m_Original.m_MidPoint - FloatToInt((m_Original.m_MidPoint - DAT_00828938.m_MidPoint) * fraction);
+        m_Current.m_Saturation = m_Original.m_Saturation - (m_Original.m_Saturation - DAT_00828938.m_Saturation) * fraction;
+        m_Current.m_BlueTint = m_Original.m_BlueTint - FloatToInt((m_Original.m_BlueTint - DAT_00828938.m_BlueTint) * fraction);
+        m_Current.m_RedTint = m_Original.m_RedTint - FloatToInt((m_Original.m_RedTint - DAT_00828938.m_RedTint) * fraction);
+        m_Current.m_GreenTint = m_Original.m_GreenTint - FloatToInt((m_Original.m_GreenTint - DAT_00828938.m_GreenTint) * fraction);
+    }
+    sub_00462060(m_Current);
+}
+
+// ============================================================================
 // [VERIFIED] sub_005CC7E0 (0x005CC7E0, 50 B)
 // By: dnb4ever | Flags: /O2 /Ot /Oy /G6 /Gd /GR /EHsc /Zp4
 // What it does: Stores four values, including a seven-entry table, into global game variables.
@@ -252445,6 +253480,214 @@ bool Class_005CC860::sub_005CC860()
 }
 
 // ============================================================================
+// [VERIFIED] sub_005CC870 = HUDScreenFX::HUDScreenFX (0x005CC870, 244 B)
+// By: RRutherrfordd (Founder) | Flags: /O2 /Ot /Oy /G7 /Gd /GR /EHsc /Zp4
+// What it does: Constructor of HUDScreenFX, the HUD part that draws the letterbox, screen fades and colour effects:
+// ============================================================================
+// verify: python portal/verify.py reports/to_submit/pc_005CC870.cpp --va 0x005CC870 --bin pc --match '??0HUDScreenFX@@'
+// bin: pc
+// va: 0x005CC870
+// what: Constructor of HUDScreenFX, the HUD part that draws the letterbox, screen fades and colour effects:
+// what: everything off and empty, fades to black, and it becomes the one screen-effects HUD.
+// tool: Claude Opus 5.5
+// Written from SPEC-027 (docs/cleanroom) and the game's own code.
+
+// HUDElement2 as its derived constructors see it: built by 0x005A37F0 and destroyed by 0x005A4720, so the
+// class is named for that destructor.
+class __declspec(novtable) Class_005A4720
+{
+public:
+    Class_005A4720(const char* name, int allocator) { sub_005A37F0(name, allocator); }
+    void sub_005A37F0(const char* name, int allocator);
+    virtual ~Class_005A4720();
+    char m_Pad04[0x5C];
+    bool m_UpdateMe : 1;                // +0x60
+};
+
+class SubscriberInterface
+{
+public:
+    SubscriberInterface() {}
+    virtual void Notify(unsigned int key, const void* post) = 0;
+};
+
+// The renderer's colour-effect settings, named for their default constructor.
+struct Class_00462000
+{
+    Class_00462000();
+    float m_Saturation;                 // +0x00
+    float m_Brightness;                 // +0x04
+    float m_Contrast;                   // +0x08
+    int m_MidPoint;                     // +0x0C
+    int m_RedTint;                      // +0x10
+    int m_GreenTint;                    // +0x14
+    int m_BlueTint;                     // +0x18
+};
+
+struct Colour
+{
+    void Set(int red, int green, int blue, int alpha = 255)
+    {
+        m_Value = (alpha << 24) | (red << 16) | (green << 8) | blue;
+    }
+    unsigned int m_Value;
+};
+
+class CallbackList
+{
+public:
+    void sub_004C0E70();                // clear
+    char m_Data[0x18];
+};
+
+class FELayerObject;
+class FEBoxObject;
+class FEObjectGroup;
+class BehaviourAnimFade;
+class HUDScreenFX;
+
+extern "C" Colour DAT_00828904;         // the fade colour
+extern "C" CallbackList DAT_00828908;
+extern "C" CallbackList DAT_00828920;
+extern "C" HUDScreenFX* DAT_00828900;   // the one instance
+
+class HUDScreenFX : public Class_005A4720, public SubscriberInterface
+{
+public:
+    enum State { STATE_OFF, STATE_START, STATE_IDLE, STATE_END, STATE_FADE_IN, STATE_FADE_OUT, STATE_RED_FLASH };
+    enum Kind { KIND_RAGE, KIND_LETTERBOX, KIND_FADE, KIND_RENDER_EFFECT, KIND_COUNT };
+
+    HUDScreenFX(const char* name = 0, int allocator = 0);
+    virtual void Notify(unsigned int key, const void* post);
+
+private:
+    void Reset()
+    {
+        m_UpdateMe = false;
+        m_States[KIND_LETTERBOX] = STATE_OFF;
+        m_States[KIND_FADE] = STATE_OFF;
+        m_States[KIND_RENDER_EFFECT] = STATE_OFF;
+        m_ElapsedLetterbox = 0.0f;
+        m_ElapsedFade = 0.0f;
+        m_ElapsedRenderEffect = 0.0f;
+        DAT_00828908.sub_004C0E70();
+        DAT_00828920.sub_004C0E70();
+    }
+
+    State m_States[KIND_COUNT];             // +0x68
+    FELayerObject* m_LetterboxLayer;        // +0x78
+    FEBoxObject* m_LetterboxTop;            // +0x7C
+    FEBoxObject* m_LetterboxBottom;         // +0x80
+    FEBoxObject* m_FadeBox;                 // +0x84
+    FEObjectGroup* m_FadeGroup;             // +0x88
+    BehaviourAnimFade* m_FadeBehaviour;     // +0x8C
+    float m_LetterboxTime;                  // +0x90
+    float m_ElapsedLetterbox;               // +0x94
+    float m_ElapsedFade;                    // +0x98
+    float m_ElapsedRenderEffect;            // +0x9C
+    Class_00462000 m_Current;               // +0xA0
+    Class_00462000 m_Original;              // +0xBC
+    bool m_OriginalColourEffectsEnabled;    // +0xD8
+    bool m_OriginalTimeOfDayEnabled;        // +0xD9
+};
+
+HUDScreenFX::HUDScreenFX(const char* name, int allocator)
+    : Class_005A4720(name, allocator),
+      m_LetterboxLayer(0),
+      m_LetterboxTop(0),
+      m_LetterboxBottom(0),
+      m_FadeBox(0),
+      m_FadeGroup(0),
+      m_FadeBehaviour(0),
+      m_ElapsedLetterbox(0.0f),
+      m_ElapsedFade(0.0f),
+      m_ElapsedRenderEffect(0.0f),
+      m_Current(),
+      m_Original(),
+      m_OriginalColourEffectsEnabled(false),
+      m_OriginalTimeOfDayEnabled(true)
+{
+    DAT_00828904.Set(0, 0, 0);
+    Reset();
+    DAT_00828900 = this;
+}
+
+// ============================================================================
+// [VERIFIED] sub_005CC980 = HUDScreenFX::~HUDScreenFX (0x005CC980, 147 B)
+// By: RRutherrfordd (Founder) | Flags: /O2 /Ot /Oy /G6 /Gd /GR /EHsc /Zp4
+// What it does: Destructor of HUDScreenFX: frees its fade group, forgets the fade behaviour, clears its two callback
+// ============================================================================
+// verify: python portal/verify.py reports/to_submit/pc_005CC980.cpp --va 0x005CC980 --bin pc --match '??1HUDScreenFX@@'
+// bin: pc
+// va: 0x005CC980
+// what: Destructor of HUDScreenFX: frees its fade group, forgets the fade behaviour, clears its two callback
+// what: lists and stops being the screen-effects HUD.
+// tool: Claude Opus 5.5
+// Written from SPEC-027 (docs/cleanroom) and the game's own code.
+
+void __cdecl OperatorDelete(void* pointer) throw();
+
+// HUDElement2, named for its destructor.
+class __declspec(novtable) Class_005A4720
+{
+public:
+    virtual ~Class_005A4720();
+    char m_Pad04[0x60];
+};
+
+class SubscriberInterface
+{
+public:
+    virtual void Notify(unsigned int key, const void* post) = 0;
+};
+
+// The front end's object group, named for its destructor (not virtual; the linker folded it with an
+// identical one).
+class Class_0055C110
+{
+public:
+    ~Class_0055C110();
+    static void operator delete(void* pointer) { OperatorDelete(pointer); }
+};
+
+class CallbackList
+{
+public:
+    void sub_004C0E70();                // clear
+    char m_Data[0x18];
+};
+
+class BehaviourAnimFade;
+class HUDScreenFX;
+
+extern "C" CallbackList DAT_00828908;
+extern "C" CallbackList DAT_00828920;
+extern "C" HUDScreenFX* DAT_00828900;   // the one instance
+
+class HUDScreenFX : public Class_005A4720, public SubscriberInterface
+{
+public:
+    virtual ~HUDScreenFX();
+    virtual void Notify(unsigned int key, const void* post);
+
+    char m_Pad68[0x20];
+    Class_0055C110* m_FadeGroup;            // +0x88
+    BehaviourAnimFade* m_FadeBehaviour;     // +0x8C
+};
+
+HUDScreenFX::~HUDScreenFX()
+{
+    if (m_FadeGroup) {
+        delete m_FadeGroup;
+        m_FadeGroup = 0;
+    }
+    m_FadeBehaviour = 0;
+    DAT_00828908.sub_004C0E70();
+    DAT_00828920.sub_004C0E70();
+    DAT_00828900 = 0;
+}
+
+// ============================================================================
 // [VERIFIED] sub_005CCAF0 (0x005CCAF0, 98 B)
 // By: dnb4ever | Flags: /O2 /Ot /Oy /G6 /Gd /GR /EHsc /Zp4
 // What it does: Advances a progress accumulator by the given amount and reports progress, or finishes the step once it is full.
@@ -252486,6 +253729,388 @@ bool Class_005CCAF0::sub_005CCAF0(S_005CCAF0* a1)
     if (acc >= DAT_007D5C24) return sub_005CC310(r, 1);
     sub_005CC4D0(t);
     return false;
+}
+
+// ============================================================================
+// [VERIFIED] sub_005CCB60 (0x005CCB60, 149 B)
+// By: RRutherrfordd (Founder) | Flags: /O2 /Ot /Oy /G6 /Gd /GR /EHsc /Zp4
+// What it does: Advances the screen fade each frame: while fading in or out it plays the fade until it ends; while
+// ============================================================================
+// bin: pc
+// va: 0x005CCB60
+// what: Advances the screen fade each frame: while fading in or out it plays the fade until it ends; while
+// what: holding, it counts the hold time (unless it holds forever) and then starts fading out.
+// tool: Claude Opus 5.5
+// Written from SPEC-027 (docs/cleanroom) and the game's own code.
+
+struct FrameTime
+{
+    char m_Pad00[0xC];
+    float m_Seconds;                    // +0x0C
+};
+
+class BehaviourAnimFade
+{
+public:
+    virtual void Update();              // slot 0
+    bool sub_005DAE30();                // is playing
+};
+
+extern "C" float DAT_008288F8;          // how long the fade holds, seconds (below 0: for ever)
+
+class HUDScreenFX
+{
+public:
+    enum State { STATE_OFF, STATE_START, STATE_IDLE, STATE_END, STATE_FADE_IN, STATE_FADE_OUT, STATE_RED_FLASH };
+    enum Kind { KIND_RAGE, KIND_LETTERBOX, KIND_FADE, KIND_RENDER_EFFECT, KIND_COUNT };
+
+    bool sub_005CC310(State state, Kind kind);  // end a state
+    bool sub_005CCD30(State state, Kind kind);  // start a state
+    bool sub_005CCB60(const FrameTime& time);
+
+    char m_Pad00[0x68];
+    State m_States[KIND_COUNT];         // +0x68
+    char m_Pad78[0x14];
+    BehaviourAnimFade* m_FadeBehaviour; // +0x8C
+    float m_LetterboxTime;              // +0x90
+    float m_ElapsedLetterbox;           // +0x94
+    float m_ElapsedFade;                // +0x98
+    float m_ElapsedRenderEffect;        // +0x9C
+};
+
+bool HUDScreenFX::sub_005CC310(State state, Kind kind)
+{
+    if (m_States[kind] != state)
+        return false;
+    switch (kind) {
+    case KIND_RENDER_EFFECT:
+        switch (state) {
+        case STATE_START:
+            return sub_005CCD30(STATE_FADE_IN, KIND_RENDER_EFFECT);
+        case STATE_FADE_IN:
+            m_ElapsedRenderEffect = 0.0f;
+            return sub_005CCD30(STATE_IDLE, KIND_RENDER_EFFECT);
+        case STATE_IDLE:
+            m_ElapsedRenderEffect = 0.0f;
+            return sub_005CCD30(STATE_FADE_OUT, KIND_RENDER_EFFECT);
+        case STATE_FADE_OUT:
+            m_ElapsedRenderEffect = 0.0f;
+            return sub_005CCD30(STATE_OFF, KIND_RENDER_EFFECT);
+        }
+        return false;
+    case KIND_FADE:
+        switch (state) {
+        case STATE_START:
+            return sub_005CCD30(STATE_FADE_IN, KIND_FADE);
+        case STATE_FADE_IN:
+            m_ElapsedFade = 0.0f;
+            return sub_005CCD30(STATE_IDLE, KIND_FADE);
+        case STATE_IDLE:
+            m_ElapsedFade = 0.0f;
+            return sub_005CCD30(STATE_FADE_OUT, KIND_FADE);
+        case STATE_FADE_OUT:
+            m_ElapsedFade = 0.0f;
+            return sub_005CCD30(STATE_OFF, KIND_FADE);
+        }
+        return false;
+    case KIND_LETTERBOX:
+        switch (state) {
+        case STATE_END:
+            m_ElapsedLetterbox = 0.0f;
+            return sub_005CCD30(STATE_OFF, KIND_LETTERBOX);
+        case STATE_IDLE:
+            return sub_005CCD30(STATE_END, KIND_LETTERBOX);
+        case STATE_START:
+            m_ElapsedLetterbox = 0.0f;
+            return sub_005CCD30(STATE_IDLE, KIND_LETTERBOX);
+        }
+        return false;
+    }
+    return false;
+}
+
+bool HUDScreenFX::sub_005CCB60(const FrameTime& time)
+{
+    if (m_States[KIND_FADE] == STATE_FADE_IN || m_States[KIND_FADE] == STATE_FADE_OUT) {
+        m_FadeBehaviour->Update();
+        if (!m_FadeBehaviour->sub_005DAE30())
+            return sub_005CC310(m_States[KIND_FADE], KIND_FADE);
+    } else if (m_States[KIND_FADE] == STATE_IDLE) {
+        if (DAT_008288F8 < 0.0f)
+            return false;
+        m_ElapsedFade += time.m_Seconds;
+        if (m_ElapsedFade > DAT_008288F8)
+            return sub_005CC310(STATE_IDLE, KIND_FADE);
+    }
+    return false;
+}
+
+// ============================================================================
+// [VERIFIED] sub_005CCC00 (0x005CCC00, 293 B)
+// By: RRutherrfordd (Founder) | Flags: /O2 /Ot /Oy /G6 /Gd /GR /EHsc /Zp4
+// What it does: Advances the render effect each frame: blends the colour effects in or out over half a second, and
+// ============================================================================
+// bin: pc
+// va: 0x005CCC00
+// what: Advances the render effect each frame: blends the colour effects in or out over half a second, and
+// what: after holding for its set time (unless it holds forever) starts blending out.
+// tool: Claude Opus 5.5
+// Written from SPEC-027 (docs/cleanroom) and the game's own code.
+
+struct FrameTime
+{
+    char m_Pad00[0xC];
+    float m_Seconds;                    // +0x0C
+};
+
+class BehaviourAnimFade
+{
+public:
+    virtual void Update();              // slot 0
+    bool sub_005DAE30();                // is playing
+};
+
+extern "C" float DAT_008288FC;          // how long the render effect holds, seconds (below 0: for ever)
+extern "C" float DAT_007D5C1C;          // render effect fade-in time, seconds (0.5)
+extern "C" float DAT_007D5C20;          // render effect fade-out time, seconds (0.5)
+
+class HUDScreenFX
+{
+public:
+    enum State { STATE_OFF, STATE_START, STATE_IDLE, STATE_END, STATE_FADE_IN, STATE_FADE_OUT, STATE_RED_FLASH };
+    enum Kind { KIND_RAGE, KIND_LETTERBOX, KIND_FADE, KIND_RENDER_EFFECT, KIND_COUNT };
+
+    bool sub_005CC310(State state, Kind kind);  // end a state
+    bool sub_005CCD30(State state, Kind kind);  // start a state
+    void sub_005CC610(float fraction);         // blend the colour effects
+    bool sub_005CCC00(const FrameTime& time);
+
+    char m_Pad00[0x68];
+    State m_States[KIND_COUNT];         // +0x68
+    char m_Pad78[0x14];
+    BehaviourAnimFade* m_FadeBehaviour; // +0x8C
+    float m_LetterboxTime;              // +0x90
+    float m_ElapsedLetterbox;           // +0x94
+    float m_ElapsedFade;                // +0x98
+    float m_ElapsedRenderEffect;        // +0x9C
+};
+
+bool HUDScreenFX::sub_005CC310(State state, Kind kind)
+{
+    if (m_States[kind] != state)
+        return false;
+    switch (kind) {
+    case KIND_RENDER_EFFECT:
+        switch (state) {
+        case STATE_START:
+            return sub_005CCD30(STATE_FADE_IN, KIND_RENDER_EFFECT);
+        case STATE_FADE_IN:
+            m_ElapsedRenderEffect = 0.0f;
+            return sub_005CCD30(STATE_IDLE, KIND_RENDER_EFFECT);
+        case STATE_IDLE:
+            m_ElapsedRenderEffect = 0.0f;
+            return sub_005CCD30(STATE_FADE_OUT, KIND_RENDER_EFFECT);
+        case STATE_FADE_OUT:
+            m_ElapsedRenderEffect = 0.0f;
+            return sub_005CCD30(STATE_OFF, KIND_RENDER_EFFECT);
+        }
+        return false;
+    case KIND_FADE:
+        switch (state) {
+        case STATE_START:
+            return sub_005CCD30(STATE_FADE_IN, KIND_FADE);
+        case STATE_FADE_IN:
+            m_ElapsedFade = 0.0f;
+            return sub_005CCD30(STATE_IDLE, KIND_FADE);
+        case STATE_IDLE:
+            m_ElapsedFade = 0.0f;
+            return sub_005CCD30(STATE_FADE_OUT, KIND_FADE);
+        case STATE_FADE_OUT:
+            m_ElapsedFade = 0.0f;
+            return sub_005CCD30(STATE_OFF, KIND_FADE);
+        }
+        return false;
+    case KIND_LETTERBOX:
+        switch (state) {
+        case STATE_END:
+            m_ElapsedLetterbox = 0.0f;
+            return sub_005CCD30(STATE_OFF, KIND_LETTERBOX);
+        case STATE_IDLE:
+            return sub_005CCD30(STATE_END, KIND_LETTERBOX);
+        case STATE_START:
+            m_ElapsedLetterbox = 0.0f;
+            return sub_005CCD30(STATE_IDLE, KIND_LETTERBOX);
+        }
+        return false;
+    }
+    return false;
+}
+
+bool HUDScreenFX::sub_005CCC00(const FrameTime& time)
+{
+    if (m_States[KIND_RENDER_EFFECT] == STATE_FADE_IN) {
+        m_ElapsedRenderEffect += time.m_Seconds;
+        sub_005CC610(m_ElapsedRenderEffect / DAT_007D5C1C);
+        if (m_ElapsedRenderEffect > DAT_007D5C1C)
+            return sub_005CC310(STATE_FADE_IN, KIND_RENDER_EFFECT);
+    } else if (m_States[KIND_RENDER_EFFECT] == STATE_FADE_OUT) {
+        m_ElapsedRenderEffect += time.m_Seconds;
+        sub_005CC610(1.0f - m_ElapsedRenderEffect / DAT_007D5C20);
+        if (m_ElapsedRenderEffect > DAT_007D5C20)
+            return sub_005CC310(STATE_FADE_OUT, KIND_RENDER_EFFECT);
+    } else if (m_States[KIND_RENDER_EFFECT] == STATE_IDLE) {
+        if (DAT_008288FC < 0.0f)
+            return false;
+        m_ElapsedRenderEffect += time.m_Seconds;
+        if (m_ElapsedRenderEffect > DAT_008288FC)
+            return sub_005CC310(STATE_IDLE, KIND_RENDER_EFFECT);
+    }
+    return false;
+}
+
+// ============================================================================
+// [VERIFIED] sub_005CD320 (0x005CD320, 214 B)
+// By: RRutherrfordd (Founder) | Flags: /O2 /Ot /Oy /G7 /Gd /GR /EHsc /Zp4
+// What it does: Switches a screen effect (letterbox, fade or render effect) on, starting it and showing its parts, or
+// ============================================================================
+// bin: pc
+// va: 0x005CD320
+// what: Switches a screen effect (letterbox, fade or render effect) on, starting it and showing its parts, or
+// what: off, moving it on to its ending stage when it is holding and stopping it otherwise.
+// tool: Claude Opus 5.5
+// Written from SPEC-027 (docs/cleanroom) and the game's own code.
+
+class HUDScreenFX
+{
+public:
+    enum State { STATE_OFF, STATE_START, STATE_IDLE, STATE_END, STATE_FADE_IN, STATE_FADE_OUT, STATE_RED_FLASH };
+    enum Kind { KIND_RAGE, KIND_LETTERBOX, KIND_FADE, KIND_RENDER_EFFECT, KIND_COUNT };
+
+    virtual void vfunc_00();
+    virtual void vfunc_01();
+    virtual void vfunc_02();
+    virtual void vfunc_03();
+    virtual void vfunc_04();
+    virtual void vfunc_05();
+    virtual void vfunc_06();
+    virtual void vfunc_07();
+    virtual void vfunc_08();
+    virtual void vfunc_09();
+    virtual void vfunc_10();
+    virtual void vfunc_11();
+    virtual void vfunc_12();
+    virtual void vfunc_13();
+    virtual void vfunc_14();
+    virtual void vfunc_15();
+    virtual void vfunc_16();
+    virtual void vfunc_17();
+    virtual void vfunc_18();
+    virtual void vfunc_19();
+    virtual void vfunc_20();
+    virtual void vfunc_21();
+    virtual void vfunc_22();
+    virtual void vfunc_23();
+    virtual void vfunc_24();
+    virtual void vfunc_25();
+    virtual void vfunc_26();
+    virtual void vfunc_27();
+    virtual void vfunc_28();
+    virtual void vfunc_29();
+    virtual void vfunc_30();
+    virtual void vfunc_31();
+    virtual void vfunc_32();
+    virtual void vfunc_33();
+    virtual void vfunc_34();
+    virtual void vfunc_35();
+    virtual void vfunc_36();
+    virtual bool SetVisibility(bool visible, bool force = false);   // slot 37
+
+    void sub_005CC200(bool visible);            // set the parts' visibility
+    bool sub_005CC310(State state, Kind kind);  // end a state
+    bool sub_005CCD30(State state, Kind kind);  // start a state
+    void sub_005CD320(bool on, Kind kind);
+
+    char m_Pad04[0x64];
+    State m_States[KIND_COUNT];         // +0x68
+    char m_Pad78[0x1C];
+    float m_ElapsedLetterbox;           // +0x94
+    float m_ElapsedFade;                // +0x98
+    float m_ElapsedRenderEffect;        // +0x9C
+};
+
+bool HUDScreenFX::sub_005CC310(State state, Kind kind)
+{
+    if (m_States[kind] != state)
+        return false;
+    switch (kind) {
+    case KIND_RENDER_EFFECT:
+        switch (state) {
+        case STATE_START:
+            return sub_005CCD30(STATE_FADE_IN, KIND_RENDER_EFFECT);
+        case STATE_FADE_IN:
+            m_ElapsedRenderEffect = 0.0f;
+            return sub_005CCD30(STATE_IDLE, KIND_RENDER_EFFECT);
+        case STATE_IDLE:
+            m_ElapsedRenderEffect = 0.0f;
+            return sub_005CCD30(STATE_FADE_OUT, KIND_RENDER_EFFECT);
+        case STATE_FADE_OUT:
+            m_ElapsedRenderEffect = 0.0f;
+            return sub_005CCD30(STATE_OFF, KIND_RENDER_EFFECT);
+        }
+        return false;
+    case KIND_FADE:
+        switch (state) {
+        case STATE_START:
+            return sub_005CCD30(STATE_FADE_IN, KIND_FADE);
+        case STATE_FADE_IN:
+            m_ElapsedFade = 0.0f;
+            return sub_005CCD30(STATE_IDLE, KIND_FADE);
+        case STATE_IDLE:
+            m_ElapsedFade = 0.0f;
+            return sub_005CCD30(STATE_FADE_OUT, KIND_FADE);
+        case STATE_FADE_OUT:
+            m_ElapsedFade = 0.0f;
+            return sub_005CCD30(STATE_OFF, KIND_FADE);
+        }
+        return false;
+    case KIND_LETTERBOX:
+        switch (state) {
+        case STATE_END:
+            m_ElapsedLetterbox = 0.0f;
+            return sub_005CCD30(STATE_OFF, KIND_LETTERBOX);
+        case STATE_IDLE:
+            return sub_005CCD30(STATE_END, KIND_LETTERBOX);
+        case STATE_START:
+            m_ElapsedLetterbox = 0.0f;
+            return sub_005CCD30(STATE_IDLE, KIND_LETTERBOX);
+        }
+        return false;
+    }
+    return false;
+}
+
+void HUDScreenFX::sub_005CD320(bool on, Kind kind)
+{
+    if (on) {
+        if (kind == KIND_FADE && m_States[kind] == STATE_FADE_IN)
+            return;
+        if (m_States[kind] == STATE_OFF) {
+            sub_005CCD30(STATE_START, kind);
+            if (SetVisibility(true))
+                sub_005CC200(true);
+        } else {
+            sub_005CCD30(STATE_START, kind);
+            if (SetVisibility(true))
+                sub_005CC200(true);
+        }
+    } else {
+        if (kind == KIND_FADE && m_States[kind] == STATE_FADE_OUT)
+            return;
+        if (m_States[kind] == STATE_IDLE)
+            sub_005CC310(STATE_IDLE, kind);
+        else
+            sub_005CCD30(STATE_OFF, kind);
+    }
 }
 
 // ============================================================================
@@ -262255,6 +263880,132 @@ int Class_005DCBA0::sub_005DCBA0()
 }
 
 // ============================================================================
+// [VERIFIED] sub_005DCBD0 (0x005DCBD0, 70 B)
+// By: RRutherrfordd (Founder) | Flags: /O2 /Ot /Oy /G6 /Gd /GR /EHsc /Zp4
+// What it does: Handles a pocket package having been unloaded: tells the resource manager (for A-zones and D-zones),
+// ============================================================================
+// bin: pc
+// va: 0x005DCBD0
+// what: Handles a pocket package having been unloaded: tells the resource manager (for A-zones and D-zones),
+// what: marks the data as no longer set up, and tells the instances which inventory went away.
+// tool: Claude Opus 5.5
+// Written from SPEC-026 (docs/cleanroom) and the game's own code.
+
+class LoadPackage;
+
+void __cdecl sub_0047ED70(int aZone, LoadPackage* package);    // the resource manager: a pocket was unloaded
+void __cdecl sub_005E9880(short inventory);                     // InstanceObject: a package was unloaded
+
+class StreamPackage
+{
+public:
+    char m_Pad00[0x1C];
+    short m_InventoryId;          // +0x1C
+};
+
+class LoadPackage
+{
+public:
+    enum Type { SUB_ZONE = 1, CONDITIONAL_SUB_ZONE = 2, A_ZONE = 4, D_ZONE = 8, POCKET = 12, SUB_ZONE_MASK = 3 };
+
+    void sub_005DCBD0();
+    short GetLoadInventory() const
+    {
+        if (m_StreamPackage)
+            return m_StreamPackage->m_InventoryId;
+        return -1;
+    }
+    char m_Pad00[0x4C];
+    StreamPackage* m_StreamPackage;     // +0x4C
+    Type m_Type : 6;                    // +0x50
+    bool m_DataSetUp : 1;               // +0x54
+    bool m_Sleeping : 1;
+};
+
+void LoadPackage::sub_005DCBD0()
+{
+    if (m_Type & A_ZONE)
+        sub_0047ED70(1, this);
+    else if (m_Type & D_ZONE)
+        sub_0047ED70(0, this);
+    m_DataSetUp = false;
+    sub_005E9880(GetLoadInventory());
+}
+
+// ============================================================================
+// [VERIFIED] sub_005DCCA0 = LoadPackage::LoadPackage (0x005DCCA0, 84 B)
+// By: RRutherrfordd (Founder) | Flags: /O2 /Ot /Oy /G7 /Gd /GR /EHsc /Zp4
+// What it does: Constructor of LoadPackage: a game group with no slot name, templates or stream package yet, of no
+// ============================================================================
+// verify: python portal/verify.py reports/to_submit/pc_005DCCA0.cpp --va 0x005DCCA0 --bin pc --match '??0LoadPackage@@'
+// bin: pc
+// va: 0x005DCCA0
+// what: Constructor of LoadPackage: a game group with no slot name, templates or stream package yet, of no
+// what: zone type, active.
+// tool: Claude Opus 5.5
+// Written from SPEC-026 (docs/cleanroom) and the game's own code.
+
+extern "C" short DAT_007BE7EC;
+struct Class_007BE7F0 { unsigned short m_Value; };
+extern "C" Class_007BE7F0 DAT_007BE7F0;
+
+class __declspec(novtable) GameGroup
+{
+public:
+    GameGroup(const char* name, int allocator, int a3 = DAT_007BE7EC, Class_007BE7F0 a4 = DAT_007BE7F0)
+    {
+        sub_00441A40(name, allocator, a3, a4);
+    }
+    void sub_00441A40(const char* name, int allocator, int a3, Class_007BE7F0 a4);
+    virtual ~GameGroup();
+    char m_Pad04[0x3C];
+};
+
+// The interface the stream packages call back through.
+class StreamClient
+{
+public:
+    StreamClient() {}
+    virtual void vfunc_00();
+};
+
+struct TemplateArray;
+class StreamPackage;
+
+class LoadPackage : public GameGroup, public StreamClient
+{
+public:
+    enum Type { SUB_ZONE = 1, CONDITIONAL_SUB_ZONE = 2, A_ZONE = 4, D_ZONE = 8, POCKET = 12, SUB_ZONE_MASK = 3 };
+
+    LoadPackage(const char* name = 0, int allocator = 0);
+    virtual ~LoadPackage();
+    virtual void vfunc_00();
+
+protected:
+    char* m_SlotName;                   // +0x44
+private:
+    TemplateArray* m_Templates;         // +0x48
+    StreamPackage* m_StreamPackage;     // +0x4C
+    Type m_Type : 6;                    // +0x50
+    bool m_DataSetUp : 1;               // +0x54
+    bool m_Sleeping : 1;
+protected:
+    bool m_Active;                      // +0x55
+};
+
+LoadPackage::LoadPackage(const char* name, int allocator)
+    : GameGroup(name, allocator),
+      m_SlotName(0),
+      m_Active(true),
+      m_Templates(0),
+      m_StreamPackage(0),
+      m_Type((Type)0),
+      m_DataSetUp(false),
+      m_Sleeping(false)
+{
+}
+
+// ============================================================================
 // [VERIFIED] sub_005DCD10 (0x005DCD10, 29 B)
 // By: RRutherrfordd (Founder) | Flags: /O2 /Ot /Oy /G6 /Gd /GR /EHsc /Zp4
 // ============================================================================
@@ -262335,6 +264086,208 @@ void Class_005DCE90::sub_005DCE90()
                 r_esi += 4;
             } while (r_esi != r_edi);
         }
+    }
+}
+
+// ============================================================================
+// [VERIFIED] sub_005DCED0 (0x005DCED0, 150 B)
+// By: RRutherrfordd (Founder) | Flags: /O2 /Ot /Oy /G6 /Gd /GR /EHsc /Zp4
+// What it does: Finishes loading a package: hands it to the loading contexts, points the script loader at the
+// ============================================================================
+// bin: pc
+// va: 0x005DCED0
+// what: Finishes loading a package: hands it to the loading contexts, points the script loader at the
+// what: mission, D-zone or A-zone script folder, tells its templates, prop spawns and instances it has loaded.
+// tool: Claude Opus 5.5
+// Written from SPEC-026 (docs/cleanroom) and the game's own code.
+
+class LoadPackage;
+
+class LoadingContext
+{
+public:
+    void sub_005DDC80(LoadPackage* package);
+};
+
+class LoadCompletionContext
+{
+public:
+    bool sub_005DDA70(LoadPackage* package);        // lock
+    void sub_00703300(int timeSlice);               // set the time slice (folded with an identical function)
+    void sub_005DDA40(const char* directory);       // set the script directory
+};
+
+extern "C" LoadingContext* DAT_0082A2C0;
+extern "C" LoadCompletionContext* DAT_0082A2C4;
+
+void __cdecl sub_005FD1B0(unsigned int hashKey);    // PropSpawnObject: package loading begins
+void __cdecl sub_005EA9B0(short inventory);         // InstanceObject: a package finished loading
+
+class StreamPackage
+{
+public:
+    char m_Pad00[0x1C];
+    short m_InventoryId;                // +0x1C
+};
+
+class LoadPackage
+{
+public:
+    enum Type { SUB_ZONE = 1, CONDITIONAL_SUB_ZONE = 2, A_ZONE = 4, D_ZONE = 8, POCKET = 12, SUB_ZONE_MASK = 3 };
+
+    void sub_005DCED0();
+    void sub_005DCE90();                // the templates' loading complete
+    unsigned int GetHashKey() const { return m_HashKey; }
+    short GetLoadInventory() const
+    {
+        if (m_StreamPackage)
+            return m_StreamPackage->m_InventoryId;
+        return -1;
+    }
+
+    char m_Pad00[0xC];
+    unsigned int m_HashKey;             // +0x0C
+    char m_Pad10[0x3C];
+    StreamPackage* m_StreamPackage;     // +0x4C
+    Type m_Type : 6;                    // +0x50
+};
+
+void LoadPackage::sub_005DCED0()
+{
+    DAT_0082A2C0->sub_005DDC80(this);
+    if (!DAT_0082A2C4->sub_005DDA70(this))
+        return;
+    if (m_Type & SUB_ZONE_MASK) {
+        DAT_0082A2C4->sub_00703300(5);
+        DAT_0082A2C4->sub_005DDA40("script/missions/z04/");
+    } else if (m_Type & D_ZONE) {
+        DAT_0082A2C4->sub_005DDA40("script/dzones/");
+    } else if (m_Type & A_ZONE) {
+        DAT_0082A2C4->sub_005DDA40("script/azones/");
+    }
+    sub_005DCE90();
+    if (m_Type & SUB_ZONE_MASK)
+        sub_005FD1B0(GetHashKey());
+    sub_005EA9B0(GetLoadInventory());
+}
+
+// ============================================================================
+// [VERIFIED] sub_005DD400 = LoadPackage::~LoadPackage (0x005DD400, 221 B)
+// By: RRutherrfordd (Founder) | Flags: /O2 /Ot /Oy /G7 /Gd /GR /EHsc /Zp4
+// What it does: Destructor of LoadPackage: lets go of its stream package (clearing and deactivating it), finishes the
+// ============================================================================
+// verify: python portal/verify.py reports/to_submit/pc_005DD400.cpp --va 0x005DD400 --bin pc --match '??1LoadPackage@@'
+// bin: pc
+// va: 0x005DD400
+// what: Destructor of LoadPackage: lets go of its stream package (clearing and deactivating it), finishes the
+// what: unload, reports the pocket as unloaded and frees its list of templates.
+// tool: Claude Opus 5.5
+// Written from SPEC-026 (docs/cleanroom) and the game's own code.
+
+void __cdecl OperatorDelete(void* pointer) throw();
+
+class LoadPackage;
+class StreamClient;
+
+void __cdecl sub_0047ED70(int aZone, LoadPackage* package);    // the resource manager: a pocket was unloaded
+void __cdecl sub_005E9880(short inventory);                     // InstanceObject: a package was unloaded
+
+class StreamPackage
+{
+public:
+    void sub_004B68D0();                // clear the shared name
+    void sub_004B66B0();                // clear the resources
+    void sub_004B6980(bool destroy);    // deactivate
+    void SetClient(StreamClient* client, void* data)
+    {
+        m_Client = client;
+        m_ClientData = data;
+    }
+    void* m_Vtable;
+    StreamClient* m_Client;             // +0x04
+    void* m_ClientData;                 // +0x08
+    char m_Pad0C[0x10];
+    short m_InventoryId;                // +0x1C
+};
+
+// An engine dynamic array of template pointers.
+struct TemplateArray
+{
+    ~TemplateArray()
+    {
+        m_End = m_Begin;
+        if (m_Begin)
+            OperatorDelete(m_Begin);
+    }
+    static void operator delete(void* pointer) { OperatorDelete(pointer); }
+    void** m_Begin;                     // +0x00
+    void** m_End;                       // +0x04
+};
+
+class __declspec(novtable) GameGroup
+{
+public:
+    virtual ~GameGroup();
+    char m_Pad04[0x3C];
+};
+
+// The interface the stream packages call back through.
+class StreamClient
+{
+public:
+    virtual void vfunc_00();
+};
+
+class LoadPackage : public GameGroup, public StreamClient
+{
+public:
+    enum Type { SUB_ZONE = 1, CONDITIONAL_SUB_ZONE = 2, A_ZONE = 4, D_ZONE = 8, POCKET = 12, SUB_ZONE_MASK = 3 };
+
+    virtual ~LoadPackage();
+    virtual void vfunc_00();
+    void sub_005DCF70(bool a1 = false);     // unload complete
+    void sub_005DCBD0();                    // the pocket was unloaded
+    short GetLoadInventory() const
+    {
+        if (m_StreamPackage)
+            return m_StreamPackage->m_InventoryId;
+        return -1;
+    }
+
+protected:
+    char* m_SlotName;                   // +0x44
+private:
+    TemplateArray* m_Templates;         // +0x48
+    StreamPackage* m_StreamPackage;     // +0x4C
+    Type m_Type : 6;                    // +0x50
+    bool m_DataSetUp : 1;               // +0x54
+    bool m_Sleeping : 1;
+protected:
+    bool m_Active;                      // +0x55
+};
+
+void LoadPackage::sub_005DCBD0()
+{
+    if (m_Type & A_ZONE)
+        sub_0047ED70(1, this);
+    else if (m_Type & D_ZONE)
+        sub_0047ED70(0, this);
+    m_DataSetUp = false;
+    sub_005E9880(GetLoadInventory());
+}
+
+LoadPackage::~LoadPackage()
+{
+    m_StreamPackage->sub_004B68D0();
+    m_StreamPackage->SetClient(0, 0);
+    m_StreamPackage->sub_004B66B0();
+    m_StreamPackage->sub_004B6980(true);
+    m_StreamPackage = 0;
+    sub_005DCF70();
+    sub_005DCBD0();
+    if (m_Templates) {
+        delete m_Templates;
+        m_Templates = 0;
     }
 }
 
@@ -271346,6 +273299,38 @@ void __cdecl TODObject_SetTime(Class_001D3900* object, int argc, const char** ar
 }
 
 // ============================================================================
+// [VERIFIED] sub_005EC280 (0x005EC280, 16 B)
+// By: RRutherrfordd (Founder) | Flags: /O2 /Ot /Oy /G6 /Gd /GR /EHsc /Zp4
+// ============================================================================
+// Same machine code as sub_0019B970 (Proto 0x0019B970), which was matched first;
+// its addresses and names were swapped for this function's.
+// verify: python portal/verify.py reports/to_submit/pc_005EC280.cpp --va 0x005EC280 --bin pc --match 'TODObject_IsUpdating'
+// bin: pc
+// va: 0x005EC280
+// what: Script command TODObject::IsUpdating: asks the object it is given (0x1D3940); false when there is none.
+// how: twin
+// unit: same source as xb 0x001D3460 (xb_001D3460): its verified C++ with the addresses renamed (portal/scripts/port_twins.py)
+// tool: Claude Fable 5.2 (from the bytes, by its verified twin) (the xb match), carried over by port_twins.py
+
+class Class_005EC280
+{
+public:
+    bool sub_005EC910();
+};
+
+namespace Script {
+
+bool __cdecl TODObject_IsUpdating(Class_005EC280* object)
+{
+    if (object) {
+        return object->sub_005EC910();
+    }
+    return false;
+}
+
+}
+
+// ============================================================================
 // [VERIFIED] sub_005EC290 = Script::TODObject_IsUpdating (0x005EC290, 16 B)
 // By: RRutherrfordd (Founder) | Flags: /O2 /Ot /Oy /G6 /Gd /GR /EHsc /Zp4
 // What it does: Script command TODObject::IsUpdating: asks the object it is given (0x1D3940); false when there is none.
@@ -271553,6 +273538,52 @@ template <> ConcreteClassRep<TODObject>::ConcreteClassRep(const char* name, int 
     m_Field18 = 0;
     m_Field28 = 9;
     sub_00495680(this);
+}
+
+// ============================================================================
+// [VERIFIED] sub_005EC450 (0x005EC450, 5 B)
+// By: RRutherrfordd (Founder) | Flags: /O2 /Ot /Oy /G6 /Gd /GR /EHsc /Zp4
+// ============================================================================
+// Same machine code as sub_00011500 (Proto 0x00011500), which was matched first;
+// its addresses and names were swapped for this function's.
+// sub_005EC450 (0x005EC450, 5 bytes)
+// Starter code written from the disassembly. Names and types are guesses; rename and
+// retype them as you work it out. Calls and globals already use their real addresses.
+
+extern "C" void __cdecl sub_005ED200(void);
+
+class Class_005EC450
+{
+public:
+    void sub_005EC450();
+};
+
+void Class_005EC450::sub_005EC450()
+{
+    sub_005ED200();
+}
+
+// ============================================================================
+// [VERIFIED] sub_005EC460 (0x005EC460, 5 B)
+// By: RRutherrfordd (Founder) | Flags: /O2 /Ot /Oy /G6 /Gd /GR /EHsc /Zp4
+// ============================================================================
+// Same machine code as sub_00011500 (Proto 0x00011500), which was matched first;
+// its addresses and names were swapped for this function's.
+// sub_005EC460 (0x005EC460, 5 bytes)
+// Starter code written from the disassembly. Names and types are guesses; rename and
+// retype them as you work it out. Calls and globals already use their real addresses.
+
+extern "C" void __cdecl sub_005ED340(void);
+
+class Class_005EC460
+{
+public:
+    void sub_005EC460();
+};
+
+void Class_005EC460::sub_005EC460()
+{
+    sub_005ED340();
 }
 
 // ============================================================================
@@ -272027,6 +274058,97 @@ extern "C" bool __cdecl sub_005EC970(int a4, int a8, int a12)
 }
 
 // ============================================================================
+// [VERIFIED] sub_005ECC20 = TraceFireObject::TraceFireObject (0x005ECC20, 203 B)
+// By: RRutherrfordd (Founder) | Flags: /O2 /Ot /Oy /G6 /Gd /GR /EHsc /Zp4
+// What it does: Constructor of TraceFireObject: a bullet's trace line, inactive, from the origin to one unit along x,
+// ============================================================================
+// verify: python portal/verify.py reports/to_submit/pc_005ECC20.cpp --va 0x005ECC20 --bin pc --match '??0TraceFireObject@@'
+// bin: pc
+// va: 0x005ECC20
+// what: Constructor of TraceFireObject: a bullet's trace line, inactive, from the origin to one unit along x,
+// what: with a range of 150 and full damage up to 100.
+// tool: Claude Opus 5.5
+// Written from SPEC-026 (docs/cleanroom) and the game's own code.
+
+namespace math {
+struct Vector
+{
+    float x;
+    float y;
+    float z;
+    Vector() {}
+    Vector(float ax, float ay, float az) : x(ax), y(ay), z(az) {}
+};
+}
+
+class __declspec(novtable) RCObject
+{
+public:
+    RCObject(const char* name, int allocator) { sub_00443500(name, allocator); }
+    void sub_00443500(const char* name, int allocator);     // the out-of-line constructor
+    virtual ~RCObject();
+    char m_Pad04[0xAC];
+};
+
+struct SurfaceType;
+struct CollisionObject;
+
+class TraceFireObject : public RCObject
+{
+public:
+    enum HitKind { HIT_NONE, HIT_WORLD, HIT_WATER };
+
+    TraceFireObject(const char* name = 0, int allocator = 0);
+
+    unsigned int m_TracerId;            // +0xB0 the renderer's tracer
+    SurfaceType* m_SurfaceType;         // +0xB4
+    math::Vector m_Start;               // +0xB8
+    math::Vector m_Finish;              // +0xC4
+    math::Vector m_WaterEffectPosition; // +0xD0
+    float m_Elapsed;                    // +0xDC milliseconds
+    int m_SourceId;                     // +0xE0
+    float m_Damage;                     // +0xE4
+    float m_Range;                      // +0xE8
+    float m_FullDamageRange;            // +0xEC
+    float m_StartAdjustment;            // +0xF0 how far along the line the drawn tracer starts
+    math::Vector m_SurfaceNormal;       // +0xF4
+    CollisionObject* m_HitObject;       // +0x100
+    unsigned short m_HitTriangle;       // +0x104
+    int m_WeaponId;                     // +0x108
+    HitKind m_HitKind;                  // +0x10C
+    bool m_Active;                      // +0x110
+    bool m_CollisionRun;                // +0x111
+    bool m_EffectsRun;                  // +0x112
+    bool m_UseAdjustedStart;            // +0x113
+    bool m_ShotgunSpread;               // +0x114
+};
+
+TraceFireObject::TraceFireObject(const char* name, int allocator)
+    : RCObject(name, allocator),
+      m_TracerId(0),
+      m_SurfaceType(0),
+      m_Start(0.0f, 0.0f, 0.0f),
+      m_Finish(1.0f, 0.0f, 0.0f),
+      m_Elapsed(0.0f),
+      m_SourceId(0),
+      m_Damage(0.0f),
+      m_Range(150.0f),
+      m_FullDamageRange(100.0f),
+      m_StartAdjustment(0.0f),
+      m_SurfaceNormal(0.0f, 0.0f, 0.0f),
+      m_HitObject(0),
+      m_HitTriangle(0),
+      m_WeaponId(0),
+      m_HitKind(HIT_NONE),
+      m_Active(false),
+      m_CollisionRun(false),
+      m_EffectsRun(false),
+      m_UseAdjustedStart(false),
+      m_ShotgunSpread(false)
+{
+}
+
+// ============================================================================
 // [VERIFIED] sub_005ECD00 = TraceFireObject::~TraceFireObject (0x005ECD00, 11 B)
 // By: RRutherrfordd (Founder) | Flags: /O2 /Ot /Oy /G6 /Gd /GR /EHsc /Zp4
 // ============================================================================
@@ -272382,6 +274504,128 @@ extern "C" void* sub_005ED3A0() {
         }
     }
     return 0;
+}
+
+// ============================================================================
+// [VERIFIED] sub_005ED8B0 (0x005ED8B0, 370 B)
+// By: RRutherrfordd (Founder) | Flags: /O2 /Ot /Oy /G7 /Gd /GR /EHsc /Zp4
+// What it does: Finds where a bullet's line first meets the world (shortening the line to that point and keeping the
+// ============================================================================
+// bin: pc
+// va: 0x005ED8B0
+// what: Finds where a bullet's line first meets the world (shortening the line to that point and keeping the
+// what: surface hit) or, when it ends under the sea, where it meets the water.
+// tool: Claude Opus 5.5
+// Written from SPEC-026 (docs/cleanroom) and the game's own code.
+
+namespace math {
+struct Vector
+{
+    float x;
+    float y;
+    float z;
+    Vector() {}
+    Vector(float ax, float ay, float az) : x(ax), y(ay), z(az) {}
+    Vector& operator=(const Vector& o)
+    {
+        x = o.x;
+        y = o.y;
+        z = o.z;
+        return *this;
+    }
+    void Set(float ax, float ay, float az)
+    {
+        x = ax;
+        y = ay;
+        z = az;
+    }
+};
+}
+
+struct CollisionObject;
+struct SurfaceType;
+
+// What a ray test against the world hands back.
+struct RayTestResult
+{
+    char m_Pad00[4];
+    CollisionObject* m_Object;          // +0x04
+    math::Vector m_Point;               // +0x08
+    math::Vector m_Normal;              // +0x14
+    char m_Pad20[4];
+    unsigned short m_Triangle;          // +0x24
+    void* m_Mesh;                       // +0x28
+    unsigned char m_SurfaceIndex;       // +0x2C
+};
+
+bool __cdecl sub_00424950(const math::Vector& start, const math::Vector& end, RayTestResult& result, bool a4,
+                          bool a5, bool a6 = true, bool a7 = true);     // world ray test
+SurfaceType* __cdecl sub_00421DA0(int index);                           // the surface type of an index
+
+class OceanObject
+{
+public:
+    float sub_005E0130();                                               // sea level
+    bool sub_005E0570(const math::Vector& start, const math::Vector& end, math::Vector& hit);    // ray cast
+};
+
+// A script object kept by its handle (two words); 0x004BF5D0 turns it into a pointer.
+template <class T> struct ScriptObjectPointer
+{
+    void* sub_004BF5D0(int handle);
+    T* Get() { return (T*)sub_004BF5D0(m_Handle); }
+    unsigned int m_Key;
+    int m_Handle;                       // +0x04
+};
+
+extern "C" ScriptObjectPointer<OceanObject> DAT_0082FF08;  // the ocean
+
+class TraceFireObject
+{
+public:
+    enum HitKind { HIT_NONE, HIT_WORLD, HIT_WATER };
+
+    void sub_005ED8B0();
+
+    char m_Pad00[0xB4];
+    SurfaceType* m_SurfaceType;         // +0xB4
+    math::Vector m_Start;               // +0xB8
+    math::Vector m_Finish;              // +0xC4
+    math::Vector m_WaterEffectPosition; // +0xD0
+    char m_PadDC[0x18];
+    math::Vector m_SurfaceNormal;       // +0xF4
+    CollisionObject* m_HitObject;       // +0x100
+    unsigned short m_HitTriangle;       // +0x104
+    int m_WeaponId;                     // +0x108
+    HitKind m_HitKind;                  // +0x10C
+};
+
+void TraceFireObject::sub_005ED8B0()
+{
+    m_HitKind = HIT_NONE;
+    RayTestResult result;
+    if (sub_00424950(m_Start, m_Finish, result, false, true)) {
+        m_HitKind = HIT_WORLD;
+        m_Finish = result.m_Point;
+        m_SurfaceNormal = result.m_Normal;
+        m_SurfaceType = sub_00421DA0(result.m_SurfaceIndex);
+        if (result.m_Mesh) {
+            m_HitObject = result.m_Object;
+            m_HitTriangle = result.m_Triangle;
+        } else {
+            m_HitObject = 0;
+        }
+    }
+    if (m_HitKind == HIT_NONE || m_Finish.y < DAT_0082FF08.Get()->sub_005E0130()) {
+        if (DAT_0082FF08.Get()) {
+            math::Vector hit(0.0f, 0.0f, 0.0f);
+            if (DAT_0082FF08.Get()->sub_005E0570(m_Start, m_Finish, hit)) {
+                m_WaterEffectPosition = hit;
+                m_HitKind = HIT_WATER;
+                m_SurfaceNormal.Set(0.0f, 1.0f, 0.0f);
+            }
+        }
+    }
 }
 
 // ============================================================================
@@ -274185,6 +276429,38 @@ int __cdecl TapeMixTape_GetTrackCount(Class_005F06F0* tape)
     return tape->m_Field20.vfunc_00();
 }
 
+}
+
+// ============================================================================
+// [VERIFIED] sub_005F0700 (0x005F0700, 9 B)
+// By: RRutherrfordd (Founder) | Flags: /O2 /Ot /Oy /G6 /Gd /GR /EHsc /Zp4
+// ============================================================================
+// Same machine code as sub_0001E830 (Proto 0x0001E830), which was matched first;
+// its addresses and names were swapped for this function's.
+struct Object
+{
+    void sub_005F16F0();
+};
+
+void __cdecl sub_005F0700(Object* object)
+{
+    object->sub_005F16F0();
+}
+
+// ============================================================================
+// [VERIFIED] sub_005F0710 (0x005F0710, 9 B)
+// By: RRutherrfordd (Founder) | Flags: /O2 /Ot /Oy /G6 /Gd /GR /EHsc /Zp4
+// ============================================================================
+// Same machine code as sub_0001E830 (Proto 0x0001E830), which was matched first;
+// its addresses and names were swapped for this function's.
+struct Object
+{
+    void sub_005F1740();
+};
+
+void __cdecl sub_005F0710(Object* object)
+{
+    object->sub_005F1740();
 }
 
 // ============================================================================
@@ -286536,6 +288812,22 @@ void __cdecl StatePropObject_CarriedObjectSetOffset(void* object, int argc, cons
 }
 
 // ============================================================================
+// [VERIFIED] sub_006089C0 (0x006089C0, 9 B)
+// By: RRutherrfordd (Founder) | Flags: /O2 /Ot /Oy /G6 /Gd /GR /EHsc /Zp4
+// ============================================================================
+// Same machine code as sub_0001E830 (Proto 0x0001E830), which was matched first;
+// its addresses and names were swapped for this function's.
+struct Object
+{
+    void sub_00609960();
+};
+
+void __cdecl sub_006089C0(Object* object)
+{
+    object->sub_00609960();
+}
+
+// ============================================================================
 // [VERIFIED] sub_006089D0 = Script::StatePropObject_RegisterForStateCallbacks (0x006089D0, 50 B)
 // By: RRutherrfordd (Founder) | Cleaned up by: RRutherrfordd (Founder) | Flags: /O2 /Ot /Oy /G6 /Gd /GR /EHsc /Zp4
 // ============================================================================
@@ -291171,6 +293463,74 @@ bool Class_0060D8C0::sub_0060D8C0(bool a1)
 }
 
 // ============================================================================
+// [VERIFIED] sub_0060DAF0 (0x0060DAF0, 113 B)
+// By: RRutherrfordd (Founder) | Flags: /O2 /Ot /Oy /G7 /Gd /GR /EHsc /Zp4
+// What it does: Whether a weapon never runs out of ammunition: its owner is in a cut-scene or has infinite ammo, its
+// ============================================================================
+// bin: pc
+// va: 0x0060DAF0
+// what: Whether a weapon never runs out of ammunition: its owner is in a cut-scene or has infinite ammo, its
+// what: template says so, or the player is in rage mode.
+// tool: Claude Opus 5.5
+// Written from SPEC-026 (docs/cleanroom) and the game's own code.
+
+void* __cdecl sub_00443A00(unsigned int handle);   // LookUpHandle
+bool __cdecl sub_005865E0();                        // RageState: rage on
+bool __cdecl sub_00586600();                        // RageState: rage intro
+bool __cdecl sub_00586620();                        // RageState: rage outro
+
+class CharacterObject
+{
+public:
+    bool sub_005722B0();                // controlled by a cut-scene
+    bool HasInfiniteAmmo() const { return m_InfiniteAmmo; }
+    char m_Pad00[0x2D8];
+    bool m_InfiniteAmmo;                // +0x2D8
+};
+
+extern "C" CharacterObject* DAT_00825A78;   // the main character
+
+inline bool IsMainCharacter(const CharacterObject* character)
+{
+    return DAT_00825A78 && character == DAT_00825A78;
+}
+
+struct WeaponTemplate
+{
+    char m_Pad00[0xC1];
+    bool m_InfiniteAmmo;                // +0xC1 "InfiniteAmmo"
+};
+
+template <class T> struct ScriptHandle
+{
+    T* Get() const { return (T*)sub_00443A00(m_Handle); }
+    unsigned int m_Handle;
+};
+
+class WeaponStateProp
+{
+public:
+    bool sub_0060DAF0() const;
+    char m_Pad00[0x150];
+    WeaponTemplate* m_Template;                 // +0x150
+    ScriptHandle<CharacterObject> m_Owner;      // +0x154
+};
+
+bool WeaponStateProp::sub_0060DAF0() const
+{
+    CharacterObject* owner = m_Owner.Get();
+    if (!owner)
+        return false;
+    if (owner->sub_005722B0() || owner->HasInfiniteAmmo())
+        return true;
+    if (m_Template && m_Template->m_InfiniteAmmo)
+        return true;
+    if (IsMainCharacter(owner) && sub_005865E0() && !sub_00586600() && !sub_00586620())
+        return true;
+    return false;
+}
+
+// ============================================================================
 // [VERIFIED] sub_0060DBD0 (0x0060DBD0, 29 B)
 // By: RRutherrfordd (Founder) | Flags: /O2 /Ot /Oy /G7 /Gd /GR /EHsc /Zp4
 // ============================================================================
@@ -291335,6 +293695,200 @@ void Class_0060DCE0::sub_0060DCE0() {
             sub_004A4E10(value);
         }
     }
+}
+
+// ============================================================================
+// [VERIFIED] sub_0060DDA0 (0x0060DDA0, 151 B)
+// By: RRutherrfordd (Founder) | Flags: /O2 /Ot /Oy /G6 /Gd /GR /EHsc /Zp4
+// What it does: Where a gun's muzzle joint is in the weapon's own space ("muzzle_position"); the origin for melee
+// ============================================================================
+// bin: pc
+// va: 0x0060DDA0
+// what: Where a gun's muzzle joint is in the weapon's own space ("muzzle_position"); the origin for melee
+// what: weapons or when the weapon has no pose.
+// tool: Claude Opus 5.5
+// Written from SPEC-026 (docs/cleanroom) and the game's own code.
+
+namespace math {
+struct Vector
+{
+    float x;
+    float y;
+    float z;
+    Vector() {}
+    Vector(float ax, float ay, float az) : x(ax), y(ay), z(az) {}
+    Vector& operator=(const Vector& o)
+    {
+        x = o.x;
+        y = o.y;
+        z = o.z;
+        return *this;
+    }
+};
+}
+
+unsigned int __cdecl sub_006DC230(const char* name, int seed);  // the key of a name
+
+class Pose
+{
+public:
+    virtual void vfunc_00();
+    virtual void vfunc_01();
+    virtual void vfunc_02();
+    virtual void vfunc_03();
+    virtual const math::Vector& GetJointTranslation(int joint);    // object space
+    int sub_00669520(unsigned int key);                             // find a joint
+    char m_Pad04[0x18];
+    unsigned char m_JointCount;                                     // +0x1C
+};
+
+class CompositeDrawable
+{
+public:
+    virtual void vfunc_00();
+    virtual void vfunc_01();
+    virtual void vfunc_02();
+    virtual void vfunc_03();
+    virtual void vfunc_04();
+    virtual void vfunc_05();
+    virtual void vfunc_06();
+    virtual void vfunc_07();
+    virtual void vfunc_08();
+    virtual void vfunc_09();
+    virtual void vfunc_10();
+    virtual void vfunc_11();
+    virtual void vfunc_12();
+    virtual Pose* GetPose();                                        // +0x34
+};
+
+struct EngineStateProp
+{
+    char m_Pad00[0x98];
+    CompositeDrawable* m_Drawable;  // +0x98
+};
+
+class StatePropEngine
+{
+public:
+    EngineStateProp* sub_004ACD60();
+};
+
+extern "C" const char* DAT_007DDC00;    // "muzzle_position"
+
+class WeaponStateProp
+{
+public:
+    virtual void vfunc_00();
+    virtual void vfunc_01();
+    virtual void vfunc_02();
+    virtual void vfunc_03();
+    virtual void vfunc_04();
+    virtual void vfunc_05();
+    virtual void vfunc_06();
+    virtual void vfunc_07();
+    virtual void vfunc_08();
+    virtual void vfunc_09();
+    virtual void vfunc_10();
+    virtual void vfunc_11();
+    virtual void vfunc_12();
+    virtual void vfunc_13();
+    virtual void vfunc_14();
+    virtual void vfunc_15();
+    virtual void vfunc_16();
+    virtual void vfunc_17();
+    virtual void vfunc_18();
+    virtual void vfunc_19();
+    virtual void vfunc_20();
+    virtual void vfunc_21();
+    virtual void vfunc_22();
+    virtual void vfunc_23();
+    virtual void vfunc_24();
+    virtual void vfunc_25();
+    virtual void vfunc_26();
+    virtual void vfunc_27();
+    virtual void vfunc_28();
+    virtual void vfunc_29();
+    virtual void vfunc_30();
+    virtual void vfunc_31();
+    virtual void vfunc_32();
+    virtual void vfunc_33();
+    virtual void vfunc_34();
+    virtual void vfunc_35();
+    virtual void vfunc_36();
+    virtual void vfunc_37();
+    virtual void vfunc_38();
+    virtual void vfunc_39();
+    virtual void vfunc_40();
+    virtual void vfunc_41();
+    virtual void vfunc_42();
+    virtual void vfunc_43();
+    virtual void vfunc_44();
+    virtual void vfunc_45();
+    virtual void vfunc_46();
+    virtual void vfunc_47();
+    virtual void vfunc_48();
+    virtual void vfunc_49();
+    virtual void vfunc_50();
+    virtual void vfunc_51();
+    virtual void vfunc_52();
+    virtual void vfunc_53();
+    virtual void vfunc_54();
+    virtual void vfunc_55();
+    virtual void vfunc_56();
+    virtual void vfunc_57();
+    virtual void vfunc_58();
+    virtual void vfunc_59();
+    virtual void vfunc_60();
+    virtual void vfunc_61();
+    virtual void vfunc_62();
+    virtual void vfunc_63();
+    virtual void vfunc_64();
+    virtual void vfunc_65();
+    virtual void vfunc_66();
+    virtual void vfunc_67();
+    virtual void vfunc_68();
+    virtual void vfunc_69();
+    virtual void vfunc_70();
+    virtual void vfunc_71();
+    virtual void vfunc_72();
+    virtual void vfunc_73();
+    virtual void vfunc_74();
+    virtual void vfunc_75();
+    virtual void vfunc_76();
+    virtual void vfunc_77();
+    virtual void vfunc_78();
+    virtual bool IsMeleeWeapon();       // slot 79
+
+    math::Vector sub_0060DDA0();
+    Pose* GetPose()
+    {
+        if (!m_Engine)
+            return 0;
+        EngineStateProp* prop = m_Engine->sub_004ACD60();
+        if (!prop)
+            return 0;
+        CompositeDrawable* drawable = prop->m_Drawable;
+        if (!drawable)
+            return 0;
+        return drawable->GetPose();
+    }
+
+    char m_Pad04[0xC4];
+    StatePropEngine* m_Engine;          // +0xC8
+};
+
+math::Vector WeaponStateProp::sub_0060DDA0()
+{
+    if (!IsMeleeWeapon()) {
+        Pose* pose = GetPose();
+        if (pose) {
+            const char* jointName = DAT_007DDC00;
+            int joint = pose->sub_00669520(sub_006DC230(jointName, 0));
+            if ((unsigned int)joint < pose->m_JointCount)
+                return pose->GetJointTranslation(joint);
+        }
+    }
+    return math::Vector(0.0f, 0.0f, 0.0f);
 }
 
 // ============================================================================
@@ -291848,6 +294402,93 @@ public:
 void Class_0060E800::sub_0060E800()
 {
     ((Object*)(int)this + 360)->sub_004BF5B0();
+}
+
+// ============================================================================
+// [VERIFIED] sub_0060E810 = WeaponStateProp::WeaponStateProp (0x0060E810, 178 B)
+// By: RRutherrfordd (Founder) | Flags: /O2 /Ot /Oy /G6 /Gd /GR /EHsc /Zp4
+// What it does: Constructor of WeaponStateProp: builds the state prop with the name and allocator given, then starts
+// ============================================================================
+// verify: python portal/verify.py reports/to_submit/pc_0060E810.cpp --va 0x0060E810 --bin pc --match '??0WeaponStateProp@@'
+// bin: pc
+// va: 0x0060E810
+// what: Constructor of WeaponStateProp: builds the state prop with the name and allocator given, then starts
+// what: with no owner or template, an empty clip, 50 rounds in reserve and 3 alternate rounds.
+// tool: Claude Opus 5.5
+// Written from SPEC-026 (docs/cleanroom) and the game's own code.
+
+// The script-object handle type's assignment (out of line).
+struct Class_004BF5B0
+{
+    Class_004BF5B0() : m_Handle(0) {}
+    Class_004BF5B0& sub_004BF5B0(void* object);
+    unsigned int m_Handle;
+};
+
+class CharacterObject;
+struct WeaponTemplate;
+
+class __declspec(novtable) StatePropObjectPrimary
+{
+public:
+    virtual void vfunc_00();
+    char m_Pad04[0xA4];
+};
+
+class __declspec(novtable) StatePropEngineListener
+{
+public:
+    virtual void vfunc_00() = 0;
+};
+
+class __declspec(novtable) StatePropObject : public StatePropObjectPrimary, public StatePropEngineListener
+{
+public:
+    StatePropObject(const char* name, int allocator) { sub_0060C350(name, allocator); }
+    void sub_0060C350(const char* name, int allocator);
+    ~StatePropObject();
+    virtual void vfunc_00();
+    char m_PadAC[0x80];
+};
+
+class WeaponStateProp : public StatePropObject
+{
+public:
+    enum PropState { STATE_NONE, STATE_IDLE, STATE_FIRING, STATE_SECONDARY_FIRING };
+
+    WeaponStateProp(const char* name = 0, int allocator = 0);
+    virtual void vfunc_00();
+
+    unsigned int m_LastPrimaryShot;     // +0x12C game milliseconds
+    unsigned int m_LastSecondaryShot;   // +0x130
+    unsigned int m_TracerCount;         // +0x134
+    int m_Clip;                         // +0x138
+    int m_Reserve;                      // +0x13C
+    int m_BurstCount;                   // +0x140
+    int m_AlternateClip;                // +0x144
+    int m_AlternateReserve;             // +0x148
+    const char* m_TemplateName;         // +0x14C
+    WeaponTemplate* m_Template;         // +0x150
+    Class_004BF5B0 m_Owner;             // +0x154 a CharacterObject
+    PropState m_PropState;              // +0x158
+    bool m_Disabled;                    // +0x15C
+};
+
+WeaponStateProp::WeaponStateProp(const char* name, int allocator)
+    : StatePropObject(name, allocator)
+{
+    m_LastPrimaryShot = 0;
+    m_LastSecondaryShot = 0;
+    m_TracerCount = 0;
+    m_Reserve = 50;
+    m_Clip = 0;
+    m_Template = 0;
+    m_Owner.sub_004BF5B0(0);
+    m_Disabled = false;
+    m_TemplateName = 0;
+    m_PropState = STATE_NONE;
+    m_AlternateClip = 0;
+    m_AlternateReserve = 3;
 }
 
 // ============================================================================
@@ -298626,6 +301267,187 @@ void Class_0061C2F0::sub_0061C2F0()
     sub_0061C170(m_Field470, (int)(&m_Field474), (int)(&m_Field3DC), (int)DAT_007600E8);
     sub_0061C1F0(m_Field478, (int)(&m_Field47C), (int)(&m_Field3E0), (int)DAT_007600C8);
     sub_0061C270(m_Field480, (int)(&m_Field484), (int)(&m_Field94), (int)DAT_007600B0);
+}
+
+// ============================================================================
+// [VERIFIED] sub_0061C420 (0x0061C420, 420 B)
+// By: RRutherrfordd (Founder) | Flags: /O2 /Ot /Oy /G6 /Gd /GR /EHsc /Zp4
+// What it does: Constructor of BoatPhysicsTemplate: builds the vehicle physics template, the boat's thirteen physics
+// ============================================================================
+// verify: python portal/verify.py reports/to_submit/pc_0061C420.cpp --va 0x0061C420 --bin pc --match '??0BoatPhysicsTemplate@@'
+// bin: pc
+// va: 0x0061C420
+// what: Constructor of BoatPhysicsTemplate: builds the vehicle physics template, the boat's thirteen physics
+// what: records (linked from the general one) and five empty named property slots, then works out the values
+// what: that depend on the others.
+// tool: Claude Opus 5.5
+// Written from SPEC-026 (docs/cleanroom) and the game's own code.
+
+// VehiclePhysicsTemplate as its derived constructors see it: built by 0x0062ACD0 and, should a later part
+// fail, destroyed by Template::~Template (0x00619F60), so the class is named for that destructor.
+class __declspec(novtable) Class_00619F60
+{
+public:
+    Class_00619F60(const char* name, int allocator) { sub_0062ACD0(name, allocator); }
+    void sub_0062ACD0(const char* name, int allocator);
+    virtual ~Class_00619F60();
+    char m_Pad04[0x6C];
+};
+
+// The engine's boat attribute records, each named for its out-of-line default constructor.
+class Class_004CCB90         // the boat's general physics record
+{
+public:
+    Class_004CCB90();
+    void* m_Buoyancy;           // +0x00
+    void* m_Speed;              // +0x04
+    void* m_Drag;               // +0x08
+    void* m_Propulsion;         // +0x0C
+    void* m_Skimming;           // +0x10
+    void* m_Steering;           // +0x14
+    void* m_PitchAndRoll;       // +0x18
+    void* m_WipeOut;            // +0x1C
+    char m_Pad20[8];
+    void* m_OnTheGround;        // +0x28
+    void* m_InTheAir;           // +0x2C
+    void* m_InTheWater;         // +0x30
+    void* m_PlayerControl;      // +0x34
+};
+class Class_004C5B50         // speed
+{
+public:
+    Class_004C5B50();
+    char m_Data[0x48];
+};
+class Class_004C4D30         // buoyancy
+{
+public:
+    Class_004C4D30();
+    char m_Data[0xC];
+};
+class Class_004C5B90         // drag
+{
+public:
+    Class_004C5B90();
+    char m_Data[0x48];
+};
+class Class_004C5C00         // propulsion
+{
+public:
+    Class_004C5C00();
+    char m_Data[0x44];
+};
+class Class_004C5C60         // skimming
+{
+public:
+    Class_004C5C60();
+    char m_Data[0x30];
+};
+class Class_004C4C20         // steering
+{
+public:
+    Class_004C4C20();
+    char m_Data[0xB0];
+};
+class Class_004C5CA0         // pitch and roll
+{
+public:
+    Class_004C5CA0();
+    char m_Data[0xEC];
+};
+class Class_004C5D20         // wipe-out
+{
+public:
+    Class_004C5D20();
+    char m_Data[0x88];
+};
+class Class_004C5AC0         // on the ground
+{
+public:
+    Class_004C5AC0();
+    char m_Data[0x24];
+};
+class Class_004C5B00         // in the air
+{
+public:
+    Class_004C5B00();
+    char m_Data[0x40];
+};
+class Class_004C4B60         // in the water
+{
+public:
+    Class_004C4B60();
+    char m_Data[0x1C];
+};
+class Class_004C4B80         // player control
+{
+public:
+    Class_004C4B80();
+    char m_Data[0x4];
+};
+// A script object held by pointer; starts empty.
+template <class T> struct ScriptObjectPointer
+{
+    ScriptObjectPointer() : m_Object(0) {}
+    T* m_Object;
+};
+
+class VehicleSuspensionProperties;
+class VehicleInterpolatedFeedbackProperties;
+class BoatPitchClampProperties;
+
+class BoatPhysicsTemplate : public Class_00619F60
+{
+public:
+    BoatPhysicsTemplate(const char* name, int allocator);
+    void sub_0061C2F0();        // work out the values that depend on the others
+
+    Class_004CCB90 m_General;               // +0x070
+    Class_004C5B50 m_Speed;                 // +0x0A8
+    Class_004C4D30 m_Buoyancy;              // +0x0F0
+    Class_004C5B90 m_Drag;                  // +0x0FC
+    Class_004C5C00 m_Propulsion;            // +0x144
+    Class_004C5C60 m_Skimming;              // +0x188
+    Class_004C4C20 m_Steering;              // +0x1B8
+    Class_004C5CA0 m_PitchAndRoll;          // +0x268
+    Class_004C5D20 m_WipeOut;               // +0x354
+    Class_004C5AC0 m_OnTheGround;           // +0x3DC
+    Class_004C5B00 m_InTheAir;              // +0x400
+    Class_004C4B60 m_InTheWater;            // +0x440
+    Class_004C4B80 m_PlayerControl;         // +0x45C
+    char* m_BuoyancySuspensionName;                                         // +0x460
+    ScriptObjectPointer<VehicleSuspensionProperties> m_BuoyancySuspension;  // +0x464
+    char* m_BuoyancyFeedbackName;                                           // +0x468
+    ScriptObjectPointer<VehicleInterpolatedFeedbackProperties> m_BuoyancyFeedback;
+    char* m_GroundSuspensionName;                                           // +0x470
+    ScriptObjectPointer<VehicleSuspensionProperties> m_GroundSuspension;
+    char* m_GroundFeedbackName;                                             // +0x478
+    ScriptObjectPointer<VehicleInterpolatedFeedbackProperties> m_GroundFeedback;
+    char* m_PitchClampName;                                                 // +0x480
+    ScriptObjectPointer<BoatPitchClampProperties> m_PitchClamp;             // +0x484
+};
+
+BoatPhysicsTemplate::BoatPhysicsTemplate(const char* name, int allocator)
+    : Class_00619F60(name, allocator),
+      m_BuoyancySuspensionName(0),
+      m_BuoyancyFeedbackName(0),
+      m_GroundSuspensionName(0),
+      m_GroundFeedbackName(0),
+      m_PitchClampName(0)
+{
+    m_General.m_Speed = &m_Speed;
+    m_General.m_Drag = &m_Drag;
+    m_General.m_Propulsion = &m_Propulsion;
+    m_General.m_Skimming = &m_Skimming;
+    m_General.m_Steering = &m_Steering;
+    m_General.m_PitchAndRoll = &m_PitchAndRoll;
+    m_General.m_WipeOut = &m_WipeOut;
+    m_General.m_Buoyancy = &m_Buoyancy;
+    m_General.m_OnTheGround = &m_OnTheGround;
+    m_General.m_InTheAir = &m_InTheAir;
+    m_General.m_InTheWater = &m_InTheWater;
+    m_General.m_PlayerControl = &m_PlayerControl;
+    sub_0061C2F0();
 }
 
 // ============================================================================

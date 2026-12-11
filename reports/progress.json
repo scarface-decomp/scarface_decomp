@@ -1,14 +1,14 @@
 {
   "schema": "scarface_progress_v1",
-  "updated_at": "2026-12-10 22:50:44",
+  "updated_at": "2026-12-11 02:14:48",
   "compiler": "Microsoft (R) 32-bit C/C++ Optimizing Compiler Version 13.10.3052 for 80x86",
   "verified": {
-    "pc": 17509,
+    "pc": 17562,
     "xb": 13805,
     "proto": 12776,
     "ps2": 3793,
-    "total": 31314,
-    "bytes": 1711291,
+    "total": 31367,
+    "bytes": 1719855,
     "ps2_bytes": 36032,
     "stubs": 2230
   },
@@ -21,10 +21,10 @@
   },
   "source": {
     "member_functions": {
-      "pc": 5734,
+      "pc": 5747,
       "xb": 4996,
       "proto": 4801,
-      "total": 10730
+      "total": 10743
     },
     "shared_class": {
       "pc": 159,
@@ -33,20 +33,20 @@
       "total": 3032
     },
     "named": {
-      "pc": 5823,
+      "pc": 5830,
       "xb": 2928,
       "proto": 2395,
-      "total": 8751
+      "total": 8758
     }
   },
   "described": {
-    "pc": 4894,
+    "pc": 4934,
     "xb": 4056,
     "proto": 2121,
     "ps2": 0,
-    "total": 8950,
+    "total": 8990,
     "how": {
-      "human": 4788,
+      "human": 4828,
       "read": 826,
       "bound": 0,
       "shape": 2030,
@@ -54,32 +54,32 @@
     }
   },
   "size_buckets": {
-    "1-9 B": 3645,
-    "10-19 B": 4273,
+    "1-9 B": 3655,
+    "10-19 B": 4276,
     "20-39 B": 10508,
-    "40-79 B": 7473,
-    "80+ B": 5415
+    "40-79 B": 7478,
+    "80+ B": 5450
   },
   "contributors": {
-    "RRutherrfordd (Founder)": 39157,
+    "RRutherrfordd (Founder)": 39210,
     "NoahBPeterson": 6198,
     "dnb4ever": 2406,
     "lemiur": 122
   },
   "unattributed": 0,
   "queue": {
-    "pc": 6288,
+    "pc": 6257,
     "xb": 0,
     "proto": 0,
     "ps2": 0,
-    "total": 6288,
+    "total": 6257,
     "tiers": {
-      "TIER_1_QUICK": 20,
-      "TIER_2_SMALL": 125,
-      "TIER_3_MEDIUM": 601,
-      "TIER_4_LARGE": 5542
+      "TIER_1_QUICK": 19,
+      "TIER_2_SMALL": 127,
+      "TIER_3_MEDIUM": 597,
+      "TIER_4_LARGE": 5514
     },
-    "bytes": 2071440,
+    "bytes": 2066833,
     "stubs": 0
   },
   "good_first": [
@@ -121,11 +121,11 @@
     }
   ],
   "pc_game": {
-    "verified": 17509,
-    "functions": 23797,
-    "verified_bytes": 1016173,
-    "bytes": 3087613,
-    "described": 4894,
+    "verified": 17562,
+    "functions": 23819,
+    "verified_bytes": 1024737,
+    "bytes": 3091570,
+    "described": 4934,
     "readable": 216
   },
   "archived": {

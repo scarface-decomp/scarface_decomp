@@ -1,8 +1,8 @@
 // ============================================================================
-// SCARFACE: THE WORLD IS YOURS — Retail PC Scarface.exe v1.00.2, engine/AITask_IdleAction.cpp (8 verified)
+// SCARFACE: THE WORLD IS YOURS — Retail PC Scarface.exe v1.00.2, engine/AITask_IdleAction.cpp (9 verified)
 // GENERATED from reports/verified_registry.json by portal/tools/registry_outputs.py. Do not edit.
-// PROGRESS: 8 of 11 functions matched (72.73%). NOT COMPLETE YET.
-// The 3 still to do are listed in their place in Original_Binary_Order_PC_1002.cpp as "// [TODO] address name (size)"
+// PROGRESS: 9 of 11 functions matched (81.82%). NOT COMPLETE YET.
+// The 2 still to do are listed in their place in Original_Binary_Order_PC_1002.cpp as "// [TODO] address name (size)"
 // lines, so you can see what is missing and where; matched ones are the C++ itself.
 // Every [VERIFIED] block compiled byte-for-byte with Microsoft (R) 32-bit C/C++ Optimizing Compiler Version 13.10.3052 for 80x86.
 // Blocks marked 'excerpt' are cut from the named source file and are built from that file;
@@ -340,6 +340,131 @@ int Obj_00510530::sub_00510530() {
         return conv;
     }
     return edi;
+}
+
+// ============================================================================
+// [VERIFIED] AITask_IdleAction::vfunc_39 (0x005105D0, 251 B)
+// By: RRutherrfordd (Founder) | Flags: /O2 /Ot /Oy /G7 /Gd /GR /EHsc /Zp4
+// What it does: Retires an idle-action task: lets go of its attract point (stops using it, cancels its reservation,
+// ============================================================================
+// verify: python portal/verify.py reports/to_submit/pc_005105D0.cpp --va 0x005105D0 --bin pc --match 'sub_005105D0@'
+// bin: pc
+// va: 0x005105D0
+// what: Retires an idle-action task: lets go of its attract point (stops using it, cancels its reservation,
+// what: stops targeting it), ends the listening animation, stops the character's behaviour and aiming.
+// tool: Claude Opus 5.5
+// Written from SPEC-027 (docs/cleanroom) and the game's own code.
+
+void* __cdecl sub_00443A00(unsigned int handle);   // LookUpHandle
+
+class ScriptObject
+{
+public:
+    virtual void vfunc_00();
+};
+
+ScriptObject* __cdecl sub_00443A30(unsigned int id, int a2);   // find an object by its id
+
+template <class T> inline T* FindById(unsigned int id)
+{
+    ScriptObject* found = sub_00443A30(id, 0);
+    return dynamic_cast<T*>(found);
+}
+
+class AIBehavior : public ScriptObject
+{
+public:
+    void sub_004FB480(bool a1, bool a2 = false);    // stop
+    void sub_004F9C80(bool a1);                     // stop aiming
+};
+
+class AttractPoint
+{
+public:
+    void sub_00517EE0(bool inUse);                  // an actor is using it
+    void sub_00517E90(unsigned int taskId);         // cancel the reservation
+    void sub_00517E50();                            // remove a targeter
+};
+
+// A script handle to an object; 0x004BF5B0 is its assignment.
+template <class T> struct ScriptHandle
+{
+    T* Get() const { return (T*)sub_00443A00(m_Handle); }
+    ScriptHandle& sub_004BF5B0(T* object);
+    unsigned int m_Handle;
+};
+
+class CharacterObject
+{
+public:
+    int sub_00572250();                             // animation priority
+    void sub_00574990(int a1 = 0);                  // clear the animation
+    char m_Pad00[0xD8];
+    unsigned int m_BehaviorId;                      // +0xD8
+};
+
+class AITaskFourth;
+void __cdecl sub_00511EE0(AITaskFourth* task);      // no longer the active danger task
+
+class AITaskPrimary
+{
+public:
+    virtual void vfunc_00();
+    char m_Pad04[0xC];
+    unsigned int m_Id;                              // +0x10 the task's id
+    char m_Pad14[0x38];
+};
+
+class AITaskSecond { public: virtual void vfunc_00(); };
+class AITaskThird { public: virtual void vfunc_00(); };
+class AITaskFourth { public: virtual void vfunc_00(); };
+
+class AIActionTreeCreatingTask : public AITaskPrimary, public AITaskSecond, public AITaskThird, public AITaskFourth
+{
+public:
+    CharacterObject* sub_0050D6B0() const;          // the character
+    void sub_004F7C00();                            // make sure there is no tree action
+    bool HasTreeAction() const { return m_TreeAction != 0; }
+    void* m_TreeAction;                             // +0x58
+    char m_Pad5C[0x104];
+};
+
+class AITask_IdleAction : public AIActionTreeCreatingTask
+{
+public:
+    void sub_005105D0();
+    bool sub_005103A0();                            // has the reservation
+    static int sub_00510270();                      // the listen priority
+    void Disengage()
+    {
+        m_ActiveTarget.Get()->sub_00517EE0(false);
+        sub_004F7C00();
+    }
+    unsigned int GetId() const { return m_Id; }
+
+    ScriptHandle<AttractPoint> m_ActiveTarget;      // +0x160
+    char m_Pad164[0x14];
+    bool m_SnappedAtSpawn;                          // +0x178
+};
+
+void AITask_IdleAction::sub_005105D0()
+{
+    if (m_ActiveTarget.Get()) {
+        if (HasTreeAction())
+            Disengage();
+        if (sub_005103A0())
+            m_ActiveTarget.Get()->sub_00517E90(GetId());
+        m_ActiveTarget.Get()->sub_00517E50();
+        m_ActiveTarget.sub_004BF5B0(0);
+    }
+    int priority = sub_0050D6B0()->sub_00572250();
+    if (priority == sub_00510270())
+        sub_0050D6B0()->sub_00574990();
+    AIBehavior* behavior = FindById<AIBehavior>(sub_0050D6B0()->m_BehaviorId);
+    behavior->sub_004FB480(true);
+    behavior->sub_004F9C80(true);
+    m_SnappedAtSpawn = false;
+    sub_00511EE0(this);
 }
 
 // ============================================================================

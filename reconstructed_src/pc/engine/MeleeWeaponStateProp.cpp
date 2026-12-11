@@ -1,9 +1,7 @@
 // ============================================================================
-// SCARFACE: THE WORLD IS YOURS — Retail PC Scarface.exe v1.00.2, engine/MeleeWeaponStateProp.cpp (26 verified)
+// SCARFACE: THE WORLD IS YOURS — Retail PC Scarface.exe v1.00.2, engine/MeleeWeaponStateProp.cpp (32 verified)
 // GENERATED from reports/verified_registry.json by portal/tools/registry_outputs.py. Do not edit.
-// PROGRESS: 26 of 32 functions matched (81.25%). NOT COMPLETE YET.
-// The 6 still to do are listed in their place in Original_Binary_Order_PC_1002.cpp as "// [TODO] address name (size)"
-// lines, so you can see what is missing and where; matched ones are the C++ itself.
+// PROGRESS: COMPLETE. All 32 functions are matched.
 // Every [VERIFIED] block compiled byte-for-byte with Microsoft (R) 32-bit C/C++ Optimizing Compiler Version 13.10.3052 for 80x86.
 // Blocks marked 'excerpt' are cut from the named source file and are built from that file;
 // every other block compiles on its own. The file as a whole is not one translation unit.
@@ -1984,6 +1982,49 @@ void StatePropObject::sub_0060C4F0(const Class_0060C4F0_FrameTime& frameTime)
 }
 
 // ============================================================================
+// [VERIFIED] MeleeWeaponStateProp::vfunc_64 (0x0060D610, 55 B)
+// By: RRutherrfordd (Founder) | Flags: /O2 /Ot /Oy /G6 /Gd /GR /EHsc /Zp4
+// What it does: Creates the firearm sound player for a weapon's sound, at a position and velocity.
+// ============================================================================
+// bin: pc
+// va: 0x0060D610
+// what: Creates the firearm sound player for a weapon's sound, at a position and velocity.
+// tool: Claude Opus 5.5
+// Written from SPEC-026 (docs/cleanroom) and the game's own code.
+
+#define _DLL
+#include <string.h>
+
+struct Vector { float x, y, z; };
+
+// What the sound manager needs to make a positional sound player.
+struct SoundPlayerDescription
+{
+    const Vector* m_Position;   // +0x00
+    const Vector* m_Velocity;   // +0x04
+    const char* m_SoundName;    // +0x08
+};
+
+struct FirearmSoundPlayer;
+FirearmSoundPlayer* __cdecl sub_004A5110(const SoundPlayerDescription& description);
+
+class WeaponStateProp
+{
+public:
+    FirearmSoundPlayer* sub_0060D610(const char* soundName, const Vector* position, const Vector* velocity);
+};
+
+FirearmSoundPlayer* WeaponStateProp::sub_0060D610(const char* soundName, const Vector* position, const Vector* velocity)
+{
+    SoundPlayerDescription description;
+    memset(&description, 0, sizeof(description));
+    description.m_SoundName = soundName;
+    description.m_Position = position;
+    description.m_Velocity = velocity;
+    return sub_004A5110(description);
+}
+
+// ============================================================================
 // [VERIFIED] MeleeWeaponStateProp::vfunc_77 (0x0060D7C0, 16 B)
 // By: RRutherrfordd (Founder) | Flags: /O2 /Ot /Oy /G7 /Gd /GR /EHsc /Zp4
 // ============================================================================
@@ -2085,6 +2126,582 @@ public:
 int MeleeWeaponStateProp::vfunc_77()
 {
     return !vfunc_79();
+}
+
+// ============================================================================
+// [VERIFIED] MeleeWeaponStateProp::vfunc_74 (0x0060D9C0, 304 B)
+// By: RRutherrfordd (Founder) | Flags: /O2 /Ot /Oy /G7 /Gd /GR /EHsc /Zp4
+// What it does: Whether a weapon may fire now: not disabled, automatic fire allowed, and enough time gone since the
+// ============================================================================
+// verify: python portal/verify.py reports/to_submit/pc_0060D9C0.cpp --va 0x0060D9C0 --bin pc --match 'sub_0060D9C0@'
+// bin: pc
+// va: 0x0060D9C0
+// what: Whether a weapon may fire now: not disabled, automatic fire allowed, and enough time gone since the
+// what: last shot for its firing rate (faster for the player in rage mode).
+// tool: Claude Opus 5.5
+// Written from SPEC-026 (docs/cleanroom) and the game's own code.
+
+void* __cdecl sub_00443A00(unsigned int handle);   // LookUpHandle
+bool __cdecl sub_005865E0();                        // RageState: rage on
+
+class RageState
+{
+public:
+    float GetFireRateMultiplier() const { return m_FireRateMultiplier; }
+    char m_Pad00[0x58];
+    float m_FireRateMultiplier;         // +0x58
+};
+
+RageState* __cdecl sub_005868E0();                  // the rage state
+
+class CharacterObject;
+extern "C" CharacterObject* DAT_00825A78;   // the main character
+
+inline bool IsMainCharacter(const CharacterObject* character)
+{
+    return DAT_00825A78 && character == DAT_00825A78;
+}
+
+class FlowManager
+{
+public:
+    unsigned int GetGameTime() const { return m_GameTime; }
+    char m_Pad00[0x2C];
+    unsigned int m_GameTime;            // +0x2C milliseconds
+};
+
+extern "C" FlowManager* DAT_0080AC04;
+
+inline unsigned int GetGameTime() { return DAT_0080AC04->GetGameTime(); }
+
+struct WeaponTemplate
+{
+    char m_Pad00[0x28];
+    unsigned int m_FiringRate;              // +0x28 "FiringRate"
+    unsigned int m_FiringCadence;           // +0x2C "FiringCadence"
+    unsigned int m_AlternateFiringRate;     // +0x30 "AlternateFiringRate"
+    unsigned int m_AlternateFiringCadence;  // +0x34 "AlternateFiringCadence"
+    bool m_AutomaticFire;                   // +0x38 "AutomaticFire"
+    bool m_AutomaticAlternateFire;          // +0x39 "AutomaticAlternateFire"
+    char m_Pad3A[0xE];
+    int m_BurstSize;                        // +0x48 "BurstSize"
+};
+
+template <class T> struct ScriptHandle
+{
+    T* Get() const { return (T*)sub_00443A00(m_Handle); }
+    unsigned int m_Handle;
+};
+
+inline float IntToFloat(int value) { return (float)value; }
+inline int FloatToInt(float value) { return (int)value; }
+
+class WeaponStateProp
+{
+public:
+    virtual void vfunc_00();
+    virtual void vfunc_01();
+    virtual void vfunc_02();
+    virtual void vfunc_03();
+    virtual void vfunc_04();
+    virtual void vfunc_05();
+    virtual void vfunc_06();
+    virtual void vfunc_07();
+    virtual void vfunc_08();
+    virtual void vfunc_09();
+    virtual void vfunc_10();
+    virtual void vfunc_11();
+    virtual void vfunc_12();
+    virtual void vfunc_13();
+    virtual void vfunc_14();
+    virtual void vfunc_15();
+    virtual void vfunc_16();
+    virtual void vfunc_17();
+    virtual void vfunc_18();
+    virtual void vfunc_19();
+    virtual void vfunc_20();
+    virtual void vfunc_21();
+    virtual void vfunc_22();
+    virtual void vfunc_23();
+    virtual void vfunc_24();
+    virtual void vfunc_25();
+    virtual void vfunc_26();
+    virtual void vfunc_27();
+    virtual void vfunc_28();
+    virtual void vfunc_29();
+    virtual void vfunc_30();
+    virtual void vfunc_31();
+    virtual void vfunc_32();
+    virtual void vfunc_33();
+    virtual void vfunc_34();
+    virtual void vfunc_35();
+    virtual void vfunc_36();
+    virtual void vfunc_37();
+    virtual void vfunc_38();
+    virtual void vfunc_39();
+    virtual void vfunc_40();
+    virtual void vfunc_41();
+    virtual void vfunc_42();
+    virtual void vfunc_43();
+    virtual void vfunc_44();
+    virtual void vfunc_45();
+    virtual void vfunc_46();
+    virtual void vfunc_47();
+    virtual void vfunc_48();
+    virtual void vfunc_49();
+    virtual void vfunc_50();
+    virtual void vfunc_51();
+    virtual void vfunc_52();
+    virtual void vfunc_53();
+    virtual void vfunc_54();
+    virtual void vfunc_55();
+    virtual void vfunc_56();
+    virtual void vfunc_57();
+    virtual void vfunc_58();
+    virtual void vfunc_59();
+    virtual void vfunc_60();
+    virtual void vfunc_61();
+    virtual void vfunc_62();
+    virtual void vfunc_63();
+    virtual void vfunc_64();
+    virtual void vfunc_65();
+    virtual void vfunc_66();
+    virtual void vfunc_67();
+    virtual void vfunc_68();
+    virtual void vfunc_69();
+    virtual void vfunc_70();
+    virtual void vfunc_71();
+    virtual void vfunc_72();
+    virtual void vfunc_73();
+    virtual bool sub_0060D9C0(bool automatic, bool secondary);     // slot 74
+    virtual bool HasAlternateClip();                                // slot 75
+
+    char m_Pad04[0x128];
+    unsigned int m_LastPrimaryShot;         // +0x12C
+    unsigned int m_LastSecondaryShot;       // +0x130
+    char m_Pad134[0xC];
+    int m_BurstCount;                       // +0x140
+    char m_Pad144[0xC];
+    WeaponTemplate* m_Template;             // +0x150
+    ScriptHandle<CharacterObject> m_Owner;  // +0x154
+    char m_Pad158[4];
+    bool m_Disabled;                        // +0x15C
+};
+
+bool WeaponStateProp::sub_0060D9C0(bool automatic, bool secondary)
+{
+    if (m_Disabled)
+        return false;
+    if (automatic) {
+        if (!secondary) {
+            if (!m_Template->m_AutomaticFire)
+                return false;
+        } else if (m_Template->m_BurstSize > 0) {
+            if (m_BurstCount >= m_Template->m_BurstSize)
+                return false;
+        } else if (!m_Template->m_AutomaticAlternateFire) {
+            return false;
+        }
+    }
+
+    unsigned int now = GetGameTime();
+    unsigned int elapsed;
+    if (HasAlternateClip() && secondary)
+        elapsed = now - m_LastSecondaryShot;
+    else
+        elapsed = now - m_LastPrimaryShot;
+
+    unsigned int interval = 0;
+    if (automatic) {
+        if (secondary)
+            interval = m_Template->m_AlternateFiringRate;
+        else
+            interval = m_Template->m_FiringRate;
+    } else {
+        if (secondary)
+            interval = m_Template->m_AlternateFiringCadence;
+        else
+            interval = m_Template->m_FiringCadence;
+    }
+
+    float multiplier = 1.0f;
+    if (IsMainCharacter(m_Owner.Get())) {
+        RageState* rage = sub_005868E0();
+        if (sub_005865E0())
+            multiplier = rage->GetFireRateMultiplier();
+    }
+    float scaled = IntToFloat(interval);
+    scaled /= multiplier;
+    interval = FloatToInt(scaled);
+    return elapsed >= interval;
+}
+
+// ============================================================================
+// [VERIFIED] MeleeWeaponStateProp::vfunc_81 (0x0060DB70, 88 B)
+// By: RRutherrfordd (Founder) | Flags: /O2 /Ot /Oy /G7 /Gd /GR /EHsc /Zp4
+// What it does: Uses up one round of a weapon's clip (unless it has infinite ammo) and tells the player's weapon state
+// ============================================================================
+// verify: python portal/verify.py reports/to_submit/pc_0060DB70.cpp --va 0x0060DB70 --bin pc --match 'sub_0060DB70@'
+// bin: pc
+// va: 0x0060DB70
+// what: Uses up one round of a weapon's clip (unless it has infinite ammo) and tells the player's weapon state
+// what: when the last bullet has been fired.
+// tool: Claude Opus 5.5
+// Written from SPEC-026 (docs/cleanroom) and the game's own code.
+
+void* __cdecl sub_00443A00(unsigned int handle);   // LookUpHandle
+
+struct CharacterWeaponState
+{
+    void sub_0058B6A0();                // the last bullet was fired
+};
+
+class CharacterObject
+{
+public:
+    char m_Pad00[0x2AC];
+    CharacterWeaponState m_WeaponState; // +0x2AC
+    CharacterWeaponState* GetWeaponState() { return &m_WeaponState; }
+};
+
+extern "C" CharacterObject* DAT_00825A78;   // the main character
+
+inline bool IsMainCharacter(const CharacterObject* character)
+{
+    return DAT_00825A78 && character == DAT_00825A78;
+}
+
+template <class T> struct ScriptHandle
+{
+    T* Get() const { return (T*)sub_00443A00(m_Handle); }
+    unsigned int m_Handle;
+};
+
+class WeaponStateProp
+{
+public:
+    bool sub_0060DAF0() const;          // has infinite ammunition
+    void sub_0060DB70();
+    char m_Pad00[0x138];
+    int m_Clip;                                 // +0x138
+    int m_Reserve;                              // +0x13C
+    char m_Pad140[0x14];
+    ScriptHandle<CharacterObject> m_Owner;      // +0x154
+};
+
+void WeaponStateProp::sub_0060DB70()
+{
+    if (sub_0060DAF0())
+        return;
+    --m_Clip;
+    if (m_Clip == 0 && m_Reserve == 0) {
+        if (IsMainCharacter(m_Owner.Get()))
+            m_Owner.Get()->GetWeaponState()->sub_0058B6A0();
+    }
+}
+
+// ============================================================================
+// [VERIFIED] MeleeWeaponStateProp::vfunc_70 (0x0060DC60, 53 B)
+// By: RRutherrfordd (Founder) | Flags: /O2 /Ot /Oy /G7 /Gd /GR /EHsc /Zp4
+// What it does: Refills a weapon's clip to the size its weapon template gives (unless told to keep it) and empties the reserve.
+// ============================================================================
+// verify: python portal/verify.py reports/to_submit/pc_0060DC60.cpp --va 0x0060DC60 --bin pc --match 'sub_0060DC60@'
+// bin: pc
+// va: 0x0060DC60
+// what: Refills a weapon's clip to the size its weapon template gives (unless told to keep it) and empties the reserve.
+// tool: Claude Opus 5.5
+// Written from SPEC-026 (docs/cleanroom) and the game's own code.
+
+struct WeaponTemplate
+{
+    char m_Pad00[0x44];
+    int m_ClipSize;                 // +0x44 "ClipSize"
+};
+
+class WeaponStateProp
+{
+public:
+    void sub_0060DC60(bool keepClip);
+    int GetClipSize() const { return m_Template ? m_Template->m_ClipSize : 0; }
+
+    char m_Pad00[0x138];
+    int m_Clip;                     // +0x138 rounds in the clip
+    int m_Reserve;                  // +0x13C rounds in reserve
+    char m_Pad140[0x10];
+    WeaponTemplate* m_Template;     // +0x150
+};
+
+void WeaponStateProp::sub_0060DC60(bool keepClip)
+{
+    if (!keepClip)
+        m_Clip = GetClipSize();
+    m_Reserve = 0;
+}
+
+// ============================================================================
+// [VERIFIED] MeleeWeaponStateProp::vfunc_32 (0x0060F1F0, 454 B)
+// By: RRutherrfordd (Founder) | Flags: /O2 /Ot /Oy /G6 /Gd /GR /EHsc /Zp4
+// What it does: Places a weapon by a transform, turned to sit in the hand (and twisted further for the player in rage
+// ============================================================================
+// verify: python portal/verify.py reports/to_submit/pc_0060F1F0.cpp --va 0x0060F1F0 --bin pc --match 'sub_0060F1F0@'
+// bin: pc
+// va: 0x0060F1F0
+// what: Places a weapon by a transform, turned to sit in the hand (and twisted further for the player in rage
+// what: mode); an M240 also has its pose reset to rest.
+// tool: Claude Opus 5.5
+// Written from SPEC-026 (docs/cleanroom) and the game's own code.
+
+namespace math {
+struct Vector
+{
+    float x;
+    float y;
+    float z;
+    Vector() {}
+    Vector(float ax, float ay, float az) : x(ax), y(ay), z(az) {}
+    Vector& operator=(const Vector& o)
+    {
+        x = o.x;
+        y = o.y;
+        z = o.z;
+        return *this;
+    }
+};
+struct Matrix
+{
+    void Identity();                                            // 0x006608C0
+    void sub_006616D0(const Vector& axis, float radians);       // FillRotation (about an axis)
+    void FillRotateZ(float radians);                            // 0x00660A30
+    void sub_006614D0(const Matrix& a, const Matrix& b);        // this = a x b
+    Vector& Row(int i) { return *(Vector*)m[i]; }
+    const Vector& Row(int i) const { return *(const Vector*)m[i]; }
+    float m[4][4];
+};
+}
+
+inline float DegreesToRadians(float degrees) { return degrees * 0.017453292f; }
+
+void* __cdecl sub_00443A00(unsigned int handle);   // LookUpHandle
+bool __cdecl sub_005865E0();                        // RageState: rage on
+bool __cdecl sub_00586600();                        // RageState: rage intro
+bool __cdecl sub_00586620();                        // RageState: rage outro
+
+class CharacterObject;
+extern "C" CharacterObject* DAT_00825A78;   // the main character
+
+inline bool IsMainCharacter(const CharacterObject* character)
+{
+    return DAT_00825A78 && character == DAT_00825A78;
+}
+
+template <class T> struct ScriptHandle
+{
+    T* Get() const { return (T*)sub_00443A00(m_Handle); }
+    unsigned int m_Handle;
+};
+
+struct WeaponTemplate
+{
+    char m_Pad00[0x24];
+    int m_WeaponType;                   // +0x24 (26: the M240)
+};
+
+class Pose
+{
+public:
+    virtual void vfunc_00();
+    virtual void vfunc_01();
+    virtual void vfunc_02();
+    virtual void vfunc_03();
+    virtual void vfunc_04();
+    virtual void vfunc_05();
+    virtual void vfunc_06();
+    virtual void vfunc_07();
+    virtual void vfunc_08();
+    virtual void vfunc_09();
+    virtual void vfunc_10();
+    virtual void ResetToRestPose();     // +0x2C
+};
+
+class CompositeDrawable
+{
+public:
+    virtual void vfunc_00();
+    virtual void vfunc_01();
+    virtual void vfunc_02();
+    virtual void vfunc_03();
+    virtual void vfunc_04();
+    virtual void vfunc_05();
+    virtual void vfunc_06();
+    virtual void vfunc_07();
+    virtual void vfunc_08();
+    virtual void vfunc_09();
+    virtual void vfunc_10();
+    virtual void vfunc_11();
+    virtual void vfunc_12();
+    virtual Pose* GetPose();            // +0x34
+};
+
+struct EngineStateProp
+{
+    char m_Pad00[0x98];
+    CompositeDrawable* m_Drawable;      // +0x98
+};
+
+class StatePropEngine
+{
+public:
+    EngineStateProp* sub_004ACD60();
+};
+
+class StatePropObject
+{
+public:
+    void sub_0060BEC0(const math::Matrix& transform);   // set the transform
+};
+
+class WeaponStateProp : public StatePropObject
+{
+public:
+    void sub_0060F1F0(const math::Matrix& transform);
+    Pose* GetPose()
+    {
+        if (!m_Engine)
+            return 0;
+        EngineStateProp* prop = m_Engine->sub_004ACD60();
+        if (!prop)
+            return 0;
+        CompositeDrawable* drawable = prop->m_Drawable;
+        if (!drawable)
+            return 0;
+        return drawable->GetPose();
+    }
+
+    char m_Pad00[0xC8];
+    StatePropEngine* m_Engine;              // +0xC8
+    char m_PadCC[0x84];
+    WeaponTemplate* m_Template;             // +0x150
+    ScriptHandle<CharacterObject> m_Owner;  // +0x154
+};
+
+void WeaponStateProp::sub_0060F1F0(const math::Matrix& transform)
+{
+    math::Matrix m = transform;
+    math::Matrix r;
+    CharacterObject* owner = m_Owner.Get();
+    if (owner && IsMainCharacter(owner) && sub_005865E0() && !sub_00586600() && !sub_00586620()) {
+        math::Vector axis = transform.Row(0);
+        math::Vector position = m.Row(3);
+        r.Identity();
+        static float rageTurn = 90.0f;
+        r.sub_006616D0(axis, DegreesToRadians(rageTurn));
+        m.sub_006614D0(m, r);
+        math::Vector axis2 = transform.Row(2);
+        r.Identity();
+        static float rageTilt = -110.0f;
+        r.sub_006616D0(axis2, DegreesToRadians(rageTilt));
+        m.sub_006614D0(m, r);
+        m.Row(3) = position;
+    }
+    r.Identity();
+    r.FillRotateZ(DegreesToRadians(-90.0f));
+    m.sub_006614D0(r, m);
+    if (m_Template && m_Template->m_WeaponType == 26) {
+        Pose* pose = GetPose();
+        if (pose)
+            pose->ResetToRestPose();
+    }
+    StatePropObject::sub_0060BEC0(m);
+}
+
+// ============================================================================
+// [VERIFIED] MeleeWeaponStateProp::vfunc_71 (0x0060FA90, 177 B)
+// By: RRutherrfordd (Founder) | Flags: /O2 /Ot /Oy /G6 /Gd /GR /EHsc /Zp4
+// What it does: Where a gun's muzzle is in the world; for an owner drawn at low detail, a point 1.5 above the owner's
+// ============================================================================
+// verify: python portal/verify.py reports/to_submit/pc_0060FA90.cpp --va 0x0060FA90 --bin pc --match 'sub_0060FA90@'
+// bin: pc
+// va: 0x0060FA90
+// what: Where a gun's muzzle is in the world; for an owner drawn at low detail, a point 1.5 above the owner's
+// what: position instead.
+// tool: Claude Opus 5.5
+// Written from SPEC-026 (docs/cleanroom) and the game's own code.
+
+namespace math {
+struct Vector
+{
+    float x;
+    float y;
+    float z;
+    Vector() {}
+    Vector(float ax, float ay, float az) : x(ax), y(ay), z(az) {}
+    Vector& operator=(const Vector& o)
+    {
+        x = o.x;
+        y = o.y;
+        z = o.z;
+        return *this;
+    }
+    void sub_006606D0(const struct Matrix& m);   // transform by a matrix
+};
+struct Matrix
+{
+    float m[4][4];
+};
+}
+
+void* __cdecl sub_00443A00(unsigned int handle);   // LookUpHandle
+
+template <class T> struct ScriptHandle
+{
+    T* Get() const { return (T*)sub_00443A00(m_Handle); }
+    unsigned int m_Handle;
+};
+
+class CharacterObject
+{
+public:
+    const math::Vector& GetPosition() const { return m_Position; }
+    bool IsMotionRootOnly() const { return (m_VisualDetail >> 6) & 1; }
+    char m_Pad00[0x64];
+    math::Vector m_Position;            // +0x64
+    char m_Pad70[0x138];
+    unsigned int m_VisualDetail;        // +0x1A8 level-of-detail flags
+};
+
+class WeaponStateProp
+{
+public:
+    math::Vector sub_0060FA90() const;
+    math::Vector sub_0060DDA0() const;  // the muzzle joint's position
+    const math::Vector& GetPosition() const { return *(const math::Vector*)m_Transform.m[3]; }
+    bool UseOwnerPosition(math::Vector& position) const
+    {
+        CharacterObject* owner = m_Owner.Get();
+        if (owner && owner->IsMotionRootOnly()) {
+            static const float kAboveOwner = 1.5f;
+            position = owner->GetPosition();
+            position.y += kAboveOwner;
+            return true;
+        }
+        return false;
+    }
+
+    void* m_Vtable;
+    char m_Pad04[0x30];
+    math::Matrix m_Transform;               // +0x34 (its last row is the position, +0x64)
+    char m_Pad74[0xE0];
+    ScriptHandle<CharacterObject> m_Owner;  // +0x154
+};
+
+math::Vector WeaponStateProp::sub_0060FA90() const
+{
+    math::Vector position = GetPosition();
+    if (!UseOwnerPosition(position)) {
+        position = sub_0060DDA0();
+        position.sub_006606D0(m_Transform);
+    }
+    return position;
 }
 
 // ============================================================================

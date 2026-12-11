@@ -5,356 +5,356 @@
   <link href="https://scarface-decomp.pages.dev/feed.xml" rel="self"/>
   <link href="https://scarface-decomp.pages.dev/"/>
   <id>tag:scarface-decomp.pages.dev,2026:matches</id>
-  <updated>2026-12-10T22:50:44Z</updated>
+  <updated>2026-12-11T02:14:48Z</updated>
   <author><name>Scarface decomp contributors</name></author>
   <entry>
-    <title>sub_005BA5E0 (PC, 137 bytes) by RRutherrfordd (Founder)</title>
-    <link href="https://scarface-decomp.pages.dev/function.html?f=pc%3A0x005BA5E0"/>
-    <id>tag:scarface-decomp.pages.dev,2026:pc:0x005BA5E0</id>
-    <updated>2026-12-10T22:50:44Z</updated>
-    <summary>0x005BA5E0 in the PC version, matched byte for byte with its original.</summary>
+    <title>MeleeWeaponStateProp::vfunc_71 (PC, 177 bytes) by RRutherrfordd (Founder)</title>
+    <link href="https://scarface-decomp.pages.dev/function.html?f=pc%3A0x0060FA90"/>
+    <id>tag:scarface-decomp.pages.dev,2026:pc:0x0060FA90</id>
+    <updated>2026-12-11T02:14:48Z</updated>
+    <summary>Where a gun's muzzle is in the world; for an owner drawn at low detail, a point 1.5 above the owner's 0x0060FA90 in the PC version, matched byte for byte with its original.</summary>
   </entry>
   <entry>
-    <title>CarAIBehavior::vfunc_37 (PC, 707 bytes) by RRutherrfordd (Founder)</title>
-    <link href="https://scarface-decomp.pages.dev/function.html?f=pc%3A0x0054DAC0"/>
-    <id>tag:scarface-decomp.pages.dev,2026:pc:0x0054DAC0</id>
-    <updated>2026-12-10T22:50:44Z</updated>
-    <summary>0x0054DAC0 in the PC version, matched byte for byte with its original.</summary>
+    <title>MeleeWeaponStateProp::vfunc_32 (PC, 454 bytes) by RRutherrfordd (Founder)</title>
+    <link href="https://scarface-decomp.pages.dev/function.html?f=pc%3A0x0060F1F0"/>
+    <id>tag:scarface-decomp.pages.dev,2026:pc:0x0060F1F0</id>
+    <updated>2026-12-11T02:14:46Z</updated>
+    <summary>Places a weapon by a transform, turned to sit in the hand (and twisted further for the player in rage 0x0060F1F0 in the PC version, matched byte for byte with its original.</summary>
   </entry>
   <entry>
-    <title>HUDTapePlayer::vfunc_60 (PC, 202 bytes) by RRutherrfordd (Founder)</title>
-    <link href="https://scarface-decomp.pages.dev/function.html?f=pc%3A0x005CE900"/>
-    <id>tag:scarface-decomp.pages.dev,2026:pc:0x005CE900</id>
-    <updated>2026-12-10T22:40:27Z</updated>
-    <summary>0x005CE900 in the PC version, matched byte for byte with its original.</summary>
+    <title>MeleeWeaponStateProp::vfunc_70 (PC, 53 bytes) by RRutherrfordd (Founder)</title>
+    <link href="https://scarface-decomp.pages.dev/function.html?f=pc%3A0x0060DC60"/>
+    <id>tag:scarface-decomp.pages.dev,2026:pc:0x0060DC60</id>
+    <updated>2026-12-11T02:14:45Z</updated>
+    <summary>Refills a weapon's clip to the size its weapon template gives (unless told to keep it) and empties the reserve. 0x0060DC60 in the PC version, matched byte for byte with its original.</summary>
   </entry>
   <entry>
-    <title>HUDTapePlayer::vfunc_00 (PC, 68 bytes) by RRutherrfordd (Founder)</title>
-    <link href="https://scarface-decomp.pages.dev/function.html?f=pc%3A0x005CE8B0"/>
-    <id>tag:scarface-decomp.pages.dev,2026:pc:0x005CE8B0</id>
-    <updated>2026-12-10T22:40:27Z</updated>
-    <summary>0x005CE8B0 in the PC version, matched byte for byte with its original.</summary>
+    <title>MeleeWeaponStateProp::vfunc_81 (PC, 88 bytes) by RRutherrfordd (Founder)</title>
+    <link href="https://scarface-decomp.pages.dev/function.html?f=pc%3A0x0060DB70"/>
+    <id>tag:scarface-decomp.pages.dev,2026:pc:0x0060DB70</id>
+    <updated>2026-12-11T02:14:43Z</updated>
+    <summary>Uses up one round of a weapon's clip (unless it has infinite ammo) and tells the player's weapon state 0x0060DB70 in the PC version, matched byte for byte with its original.</summary>
   </entry>
   <entry>
-    <title>sub_005CE7D0 (PC, 220 bytes) by RRutherrfordd (Founder)</title>
-    <link href="https://scarface-decomp.pages.dev/function.html?f=pc%3A0x005CE7D0"/>
-    <id>tag:scarface-decomp.pages.dev,2026:pc:0x005CE7D0</id>
-    <updated>2026-12-10T22:40:26Z</updated>
-    <summary>0x005CE7D0 in the PC version, matched byte for byte with its original.</summary>
+    <title>MeleeWeaponStateProp::vfunc_74 (PC, 304 bytes) by RRutherrfordd (Founder)</title>
+    <link href="https://scarface-decomp.pages.dev/function.html?f=pc%3A0x0060D9C0"/>
+    <id>tag:scarface-decomp.pages.dev,2026:pc:0x0060D9C0</id>
+    <updated>2026-12-11T02:14:42Z</updated>
+    <summary>Whether a weapon may fire now: not disabled, automatic fire allowed, and enough time gone since the 0x0060D9C0 in the PC version, matched byte for byte with its original.</summary>
   </entry>
   <entry>
-    <title>sub_005CE6D0 (PC, 206 bytes) by RRutherrfordd (Founder)</title>
-    <link href="https://scarface-decomp.pages.dev/function.html?f=pc%3A0x005CE6D0"/>
-    <id>tag:scarface-decomp.pages.dev,2026:pc:0x005CE6D0</id>
-    <updated>2026-12-10T22:40:26Z</updated>
-    <summary>0x005CE6D0 in the PC version, matched byte for byte with its original.</summary>
+    <title>TraceFireObject::vfunc_15 (PC, 239 bytes) by RRutherrfordd (Founder)</title>
+    <link href="https://scarface-decomp.pages.dev/function.html?f=pc%3A0x005EDB70"/>
+    <id>tag:scarface-decomp.pages.dev,2026:pc:0x005EDB70</id>
+    <updated>2026-12-11T02:14:40Z</updated>
+    <summary>Fires a bullet trace: unless it starts under the sea, places and aims it along its line, finds what 0x005EDB70 in the PC version, matched byte for byte with its original.</summary>
   </entry>
   <entry>
-    <title>HUDTapePlayer::vfunc_45 (PC, 206 bytes) by RRutherrfordd (Founder)</title>
-    <link href="https://scarface-decomp.pages.dev/function.html?f=pc%3A0x005CE040"/>
-    <id>tag:scarface-decomp.pages.dev,2026:pc:0x005CE040</id>
-    <updated>2026-12-10T22:40:26Z</updated>
-    <summary>0x005CE040 in the PC version, matched byte for byte with its original.</summary>
+    <title>TraceFireObject::vfunc_09 (PC, 494 bytes) by RRutherrfordd (Founder)</title>
+    <link href="https://scarface-decomp.pages.dev/function.html?f=pc%3A0x005ED6C0"/>
+    <id>tag:scarface-decomp.pages.dev,2026:pc:0x005ED6C0</id>
+    <updated>2026-12-11T02:14:39Z</updated>
+    <summary>Once a bullet trace's collision has run, draws its tracer (starting a little way along the line when 0x005ED6C0 in the PC version, matched byte for byte with its original.</summary>
   </entry>
   <entry>
-    <title>sub_005CD9F0 (PC, 188 bytes) by RRutherrfordd (Founder)</title>
-    <link href="https://scarface-decomp.pages.dev/function.html?f=pc%3A0x005CD9F0"/>
-    <id>tag:scarface-decomp.pages.dev,2026:pc:0x005CD9F0</id>
-    <updated>2026-12-10T22:40:26Z</updated>
-    <summary>0x005CD9F0 in the PC version, matched byte for byte with its original.</summary>
+    <title>TraceFireObject::vfunc_04 (PC, 424 bytes) by RRutherrfordd (Founder)</title>
+    <link href="https://scarface-decomp.pages.dev/function.html?f=pc%3A0x005ECFC0"/>
+    <id>tag:scarface-decomp.pages.dev,2026:pc:0x005ECFC0</id>
+    <updated>2026-12-11T02:14:37Z</updated>
+    <summary>Applies a bullet trace's settings: (re)makes its drawn tracer from the "GunTraceFireTemplate" model when 0x005ECFC0 in the PC version, matched byte for byte with its original.</summary>
   </entry>
   <entry>
-    <title>HUDTapePlayer::vfunc_54 (PC, 244 bytes) by RRutherrfordd (Founder)</title>
-    <link href="https://scarface-decomp.pages.dev/function.html?f=pc%3A0x005CD7B0"/>
-    <id>tag:scarface-decomp.pages.dev,2026:pc:0x005CD7B0</id>
-    <updated>2026-12-10T22:40:26Z</updated>
-    <summary>0x005CD7B0 in the PC version, matched byte for byte with its original.</summary>
+    <title>TraceFireObject::vfunc_08 (PC, 177 bytes) by RRutherrfordd (Founder)</title>
+    <link href="https://scarface-decomp.pages.dev/function.html?f=pc%3A0x005ECE10"/>
+    <id>tag:scarface-decomp.pages.dev,2026:pc:0x005ECE10</id>
+    <updated>2026-12-11T02:14:36Z</updated>
+    <summary>Each frame before the simulation, a live bullet trace switches its collision line on once (from its 0x005ECE10 in the PC version, matched byte for byte with its original.</summary>
   </entry>
   <entry>
-    <title>sub_005BA050 (PC, 67 bytes) by RRutherrfordd (Founder)</title>
-    <link href="https://scarface-decomp.pages.dev/function.html?f=pc%3A0x005BA050"/>
-    <id>tag:scarface-decomp.pages.dev,2026:pc:0x005BA050</id>
-    <updated>2026-12-10T22:40:25Z</updated>
-    <summary>0x005BA050 in the PC version, matched byte for byte with its original.</summary>
+    <title>LoadPackage::vfunc_04 (PC, 262 bytes) by RRutherrfordd (Founder)</title>
+    <link href="https://scarface-decomp.pages.dev/function.html?f=pc%3A0x005DC900"/>
+    <id>tag:scarface-decomp.pages.dev,2026:pc:0x005DC900</id>
+    <updated>2026-12-11T02:14:34Z</updated>
+    <summary>Applies a load package's settings: decides whether an undecided pocket is a D-zone or an A-zone from 0x005DC900 in the PC version, matched byte for byte with its original.</summary>
   </entry>
   <entry>
-    <title>sub_005B6050 (PC, 169 bytes) by RRutherrfordd (Founder)</title>
-    <link href="https://scarface-decomp.pages.dev/function.html?f=pc%3A0x005B6050"/>
-    <id>tag:scarface-decomp.pages.dev,2026:pc:0x005B6050</id>
-    <updated>2026-12-10T22:40:25Z</updated>
-    <summary>0x005B6050 in the PC version, matched byte for byte with its original.</summary>
+    <title>sub_006089C0 (PC, 9 bytes) by RRutherrfordd (Founder)</title>
+    <link href="https://scarface-decomp.pages.dev/function.html?f=pc%3A0x006089C0"/>
+    <id>tag:scarface-decomp.pages.dev,2026:pc:0x006089C0</id>
+    <updated>2026-12-11T02:14:24Z</updated>
+    <summary>0x006089C0 in the PC version, matched byte for byte with its original.</summary>
   </entry>
   <entry>
-    <title>IntimidationHUD::vfunc_42 (PC, 227 bytes) by RRutherrfordd (Founder)</title>
-    <link href="https://scarface-decomp.pages.dev/function.html?f=pc%3A0x005A8800"/>
-    <id>tag:scarface-decomp.pages.dev,2026:pc:0x005A8800</id>
-    <updated>2026-12-10T22:40:25Z</updated>
-    <summary>0x005A8800 in the PC version, matched byte for byte with its original.</summary>
+    <title>sub_005EC280 (PC, 16 bytes) by RRutherrfordd (Founder)</title>
+    <link href="https://scarface-decomp.pages.dev/function.html?f=pc%3A0x005EC280"/>
+    <id>tag:scarface-decomp.pages.dev,2026:pc:0x005EC280</id>
+    <updated>2026-12-11T02:14:24Z</updated>
+    <summary>0x005EC280 in the PC version, matched byte for byte with its original.</summary>
   </entry>
   <entry>
-    <title>sub_00566FF0 (PC, 187 bytes) by RRutherrfordd (Founder)</title>
-    <link href="https://scarface-decomp.pages.dev/function.html?f=pc%3A0x00566FF0"/>
-    <id>tag:scarface-decomp.pages.dev,2026:pc:0x00566FF0</id>
-    <updated>2026-12-10T22:40:24Z</updated>
-    <summary>0x00566FF0 in the PC version, matched byte for byte with its original.</summary>
+    <title>sub_005F0710 (PC, 9 bytes) by RRutherrfordd (Founder)</title>
+    <link href="https://scarface-decomp.pages.dev/function.html?f=pc%3A0x005F0710"/>
+    <id>tag:scarface-decomp.pages.dev,2026:pc:0x005F0710</id>
+    <updated>2026-12-11T02:14:23Z</updated>
+    <summary>0x005F0710 in the PC version, matched byte for byte with its original.</summary>
   </entry>
   <entry>
-    <title>GenericVehicleCamera::vfunc_39 (PC, 421 bytes) by RRutherrfordd (Founder)</title>
-    <link href="https://scarface-decomp.pages.dev/function.html?f=pc%3A0x00566E30"/>
-    <id>tag:scarface-decomp.pages.dev,2026:pc:0x00566E30</id>
-    <updated>2026-12-10T22:40:24Z</updated>
-    <summary>0x00566E30 in the PC version, matched byte for byte with its original.</summary>
+    <title>sub_005F0700 (PC, 9 bytes) by RRutherrfordd (Founder)</title>
+    <link href="https://scarface-decomp.pages.dev/function.html?f=pc%3A0x005F0700"/>
+    <id>tag:scarface-decomp.pages.dev,2026:pc:0x005F0700</id>
+    <updated>2026-12-11T02:14:23Z</updated>
+    <summary>0x005F0700 in the PC version, matched byte for byte with its original.</summary>
   </entry>
   <entry>
-    <title>sub_00566D40 (PC, 135 bytes) by RRutherrfordd (Founder)</title>
-    <link href="https://scarface-decomp.pages.dev/function.html?f=pc%3A0x00566D40"/>
-    <id>tag:scarface-decomp.pages.dev,2026:pc:0x00566D40</id>
-    <updated>2026-12-10T22:40:24Z</updated>
-    <summary>0x00566D40 in the PC version, matched byte for byte with its original.</summary>
+    <title>sub_005C0C80 (PC, 9 bytes) by RRutherrfordd (Founder)</title>
+    <link href="https://scarface-decomp.pages.dev/function.html?f=pc%3A0x005C0C80"/>
+    <id>tag:scarface-decomp.pages.dev,2026:pc:0x005C0C80</id>
+    <updated>2026-12-11T02:14:23Z</updated>
+    <summary>0x005C0C80 in the PC version, matched byte for byte with its original.</summary>
   </entry>
   <entry>
-    <title>GenericVehicleCamera::vfunc_42 (PC, 125 bytes) by RRutherrfordd (Founder)</title>
-    <link href="https://scarface-decomp.pages.dev/function.html?f=pc%3A0x00566C90"/>
-    <id>tag:scarface-decomp.pages.dev,2026:pc:0x00566C90</id>
-    <updated>2026-12-10T22:40:24Z</updated>
-    <summary>0x00566C90 in the PC version, matched byte for byte with its original.</summary>
+    <title>sub_00528410 (PC, 11 bytes) by RRutherrfordd (Founder)</title>
+    <link href="https://scarface-decomp.pages.dev/function.html?f=pc%3A0x00528410"/>
+    <id>tag:scarface-decomp.pages.dev,2026:pc:0x00528410</id>
+    <updated>2026-12-11T02:14:22Z</updated>
+    <summary>0x00528410 in the PC version, matched byte for byte with its original.</summary>
   </entry>
   <entry>
-    <title>sub_00566A40 (PC, 142 bytes) by RRutherrfordd (Founder)</title>
-    <link href="https://scarface-decomp.pages.dev/function.html?f=pc%3A0x00566A40"/>
-    <id>tag:scarface-decomp.pages.dev,2026:pc:0x00566A40</id>
-    <updated>2026-12-10T22:40:24Z</updated>
-    <summary>0x00566A40 in the PC version, matched byte for byte with its original.</summary>
+    <title>sub_004F5AD0 (PC, 11 bytes) by RRutherrfordd (Founder)</title>
+    <link href="https://scarface-decomp.pages.dev/function.html?f=pc%3A0x004F5AD0"/>
+    <id>tag:scarface-decomp.pages.dev,2026:pc:0x004F5AD0</id>
+    <updated>2026-12-11T02:14:22Z</updated>
+    <summary>0x004F5AD0 in the PC version, matched byte for byte with its original.</summary>
   </entry>
   <entry>
-    <title>sub_005666D0 (PC, 442 bytes) by RRutherrfordd (Founder)</title>
-    <link href="https://scarface-decomp.pages.dev/function.html?f=pc%3A0x005666D0"/>
-    <id>tag:scarface-decomp.pages.dev,2026:pc:0x005666D0</id>
-    <updated>2026-12-10T22:40:23Z</updated>
-    <summary>0x005666D0 in the PC version, matched byte for byte with its original.</summary>
+    <title>sub_005EC460 (PC, 5 bytes) by RRutherrfordd (Founder)</title>
+    <link href="https://scarface-decomp.pages.dev/function.html?f=pc%3A0x005EC460"/>
+    <id>tag:scarface-decomp.pages.dev,2026:pc:0x005EC460</id>
+    <updated>2026-12-11T02:12:56Z</updated>
+    <summary>0x005EC460 in the PC version, matched byte for byte with its original.</summary>
   </entry>
   <entry>
-    <title>sub_0055BB80 (PC, 48 bytes) by RRutherrfordd (Founder)</title>
-    <link href="https://scarface-decomp.pages.dev/function.html?f=pc%3A0x0055BB80"/>
-    <id>tag:scarface-decomp.pages.dev,2026:pc:0x0055BB80</id>
-    <updated>2026-12-10T22:40:23Z</updated>
-    <summary>0x0055BB80 in the PC version, matched byte for byte with its original.</summary>
+    <title>sub_005EC450 (PC, 5 bytes) by RRutherrfordd (Founder)</title>
+    <link href="https://scarface-decomp.pages.dev/function.html?f=pc%3A0x005EC450"/>
+    <id>tag:scarface-decomp.pages.dev,2026:pc:0x005EC450</id>
+    <updated>2026-12-11T02:12:51Z</updated>
+    <summary>0x005EC450 in the PC version, matched byte for byte with its original.</summary>
   </entry>
   <entry>
-    <title>IntersectionObject::vfunc_08 (PC, 342 bytes) by RRutherrfordd (Founder)</title>
-    <link href="https://scarface-decomp.pages.dev/function.html?f=pc%3A0x0055A3D0"/>
-    <id>tag:scarface-decomp.pages.dev,2026:pc:0x0055A3D0</id>
-    <updated>2026-12-10T22:40:23Z</updated>
-    <summary>0x0055A3D0 in the PC version, matched byte for byte with its original.</summary>
+    <title>sub_004BBDA0 (PC, 5 bytes) by RRutherrfordd (Founder)</title>
+    <link href="https://scarface-decomp.pages.dev/function.html?f=pc%3A0x004BBDA0"/>
+    <id>tag:scarface-decomp.pages.dev,2026:pc:0x004BBDA0</id>
+    <updated>2026-12-11T02:12:40Z</updated>
+    <summary>0x004BBDA0 in the PC version, matched byte for byte with its original.</summary>
   </entry>
   <entry>
-    <title>sub_0055A210 (PC, 438 bytes) by RRutherrfordd (Founder)</title>
-    <link href="https://scarface-decomp.pages.dev/function.html?f=pc%3A0x0055A210"/>
-    <id>tag:scarface-decomp.pages.dev,2026:pc:0x0055A210</id>
-    <updated>2026-12-10T22:40:23Z</updated>
-    <summary>0x0055A210 in the PC version, matched byte for byte with its original.</summary>
+    <title>sub_004B42B0 (PC, 5 bytes) by RRutherrfordd (Founder)</title>
+    <link href="https://scarface-decomp.pages.dev/function.html?f=pc%3A0x004B42B0"/>
+    <id>tag:scarface-decomp.pages.dev,2026:pc:0x004B42B0</id>
+    <updated>2026-12-11T02:12:39Z</updated>
+    <summary>0x004B42B0 in the PC version, matched byte for byte with its original.</summary>
   </entry>
   <entry>
-    <title>sub_00559600 (PC, 924 bytes) by RRutherrfordd (Founder)</title>
-    <link href="https://scarface-decomp.pages.dev/function.html?f=pc%3A0x00559600"/>
-    <id>tag:scarface-decomp.pages.dev,2026:pc:0x00559600</id>
-    <updated>2026-12-10T22:40:22Z</updated>
-    <summary>0x00559600 in the PC version, matched byte for byte with its original.</summary>
+    <title>sub_004B4260 (PC, 5 bytes) by RRutherrfordd (Founder)</title>
+    <link href="https://scarface-decomp.pages.dev/function.html?f=pc%3A0x004B4260"/>
+    <id>tag:scarface-decomp.pages.dev,2026:pc:0x004B4260</id>
+    <updated>2026-12-11T02:12:39Z</updated>
+    <summary>0x004B4260 in the PC version, matched byte for byte with its original.</summary>
   </entry>
   <entry>
-    <title>sub_00559560 (PC, 138 bytes) by RRutherrfordd (Founder)</title>
-    <link href="https://scarface-decomp.pages.dev/function.html?f=pc%3A0x00559560"/>
-    <id>tag:scarface-decomp.pages.dev,2026:pc:0x00559560</id>
-    <updated>2026-12-10T22:40:22Z</updated>
-    <summary>0x00559560 in the PC version, matched byte for byte with its original.</summary>
+    <title>sub_0047BA50 (PC, 5 bytes) by RRutherrfordd (Founder)</title>
+    <link href="https://scarface-decomp.pages.dev/function.html?f=pc%3A0x0047BA50"/>
+    <id>tag:scarface-decomp.pages.dev,2026:pc:0x0047BA50</id>
+    <updated>2026-12-11T02:12:39Z</updated>
+    <summary>0x0047BA50 in the PC version, matched byte for byte with its original.</summary>
   </entry>
   <entry>
-    <title>sub_00551370 (PC, 171 bytes) by RRutherrfordd (Founder)</title>
-    <link href="https://scarface-decomp.pages.dev/function.html?f=pc%3A0x00551370"/>
-    <id>tag:scarface-decomp.pages.dev,2026:pc:0x00551370</id>
-    <updated>2026-12-10T22:40:22Z</updated>
-    <summary>0x00551370 in the PC version, matched byte for byte with its original.</summary>
+    <title>AITask_IdleAction::vfunc_39 (PC, 251 bytes) by RRutherrfordd (Founder)</title>
+    <link href="https://scarface-decomp.pages.dev/function.html?f=pc%3A0x005105D0"/>
+    <id>tag:scarface-decomp.pages.dev,2026:pc:0x005105D0</id>
+    <updated>2026-12-11T02:01:31Z</updated>
+    <summary>Retires an idle-action task: lets go of its attract point (stops using it, cancels its reservation, 0x005105D0 in the PC version, matched byte for byte with its original.</summary>
   </entry>
   <entry>
-    <title>CarAIBehavior::vfunc_31 (PC, 48 bytes) by RRutherrfordd (Founder)</title>
-    <link href="https://scarface-decomp.pages.dev/function.html?f=pc%3A0x00550DE0"/>
-    <id>tag:scarface-decomp.pages.dev,2026:pc:0x00550DE0</id>
-    <updated>2026-12-10T22:40:21Z</updated>
-    <summary>0x00550DE0 in the PC version, matched byte for byte with its original.</summary>
+    <title>sub_0061C420 (PC, 420 bytes) by RRutherrfordd (Founder)</title>
+    <link href="https://scarface-decomp.pages.dev/function.html?f=pc%3A0x0061C420"/>
+    <id>tag:scarface-decomp.pages.dev,2026:pc:0x0061C420</id>
+    <updated>2026-12-11T01:48:04Z</updated>
+    <summary>Constructor of BoatPhysicsTemplate: builds the vehicle physics template, the boat's thirteen physics 0x0061C420 in the PC version, matched byte for byte with its original.</summary>
   </entry>
   <entry>
-    <title>sub_005508D0 (PC, 159 bytes) by RRutherrfordd (Founder)</title>
-    <link href="https://scarface-decomp.pages.dev/function.html?f=pc%3A0x005508D0"/>
-    <id>tag:scarface-decomp.pages.dev,2026:pc:0x005508D0</id>
-    <updated>2026-12-10T22:40:21Z</updated>
-    <summary>0x005508D0 in the PC version, matched byte for byte with its original.</summary>
+    <title>sub_0060E810 (PC, 178 bytes) by RRutherrfordd (Founder)</title>
+    <link href="https://scarface-decomp.pages.dev/function.html?f=pc%3A0x0060E810"/>
+    <id>tag:scarface-decomp.pages.dev,2026:pc:0x0060E810</id>
+    <updated>2026-12-11T01:48:00Z</updated>
+    <summary>Constructor of WeaponStateProp: builds the state prop with the name and allocator given, then starts 0x0060E810 in the PC version, matched byte for byte with its original.</summary>
   </entry>
   <entry>
-    <title>sub_00550610 (PC, 681 bytes) by RRutherrfordd (Founder)</title>
-    <link href="https://scarface-decomp.pages.dev/function.html?f=pc%3A0x00550610"/>
-    <id>tag:scarface-decomp.pages.dev,2026:pc:0x00550610</id>
-    <updated>2026-12-10T22:40:21Z</updated>
-    <summary>0x00550610 in the PC version, matched byte for byte with its original.</summary>
+    <title>sub_0060DDA0 (PC, 151 bytes) by RRutherrfordd (Founder)</title>
+    <link href="https://scarface-decomp.pages.dev/function.html?f=pc%3A0x0060DDA0"/>
+    <id>tag:scarface-decomp.pages.dev,2026:pc:0x0060DDA0</id>
+    <updated>2026-12-11T01:47:58Z</updated>
+    <summary>Where a gun's muzzle joint is in the weapon's own space ("muzzle_position"); the origin for melee 0x0060DDA0 in the PC version, matched byte for byte with its original.</summary>
   </entry>
   <entry>
-    <title>sub_005503E0 (PC, 177 bytes) by RRutherrfordd (Founder)</title>
-    <link href="https://scarface-decomp.pages.dev/function.html?f=pc%3A0x005503E0"/>
-    <id>tag:scarface-decomp.pages.dev,2026:pc:0x005503E0</id>
-    <updated>2026-12-10T22:40:21Z</updated>
-    <summary>0x005503E0 in the PC version, matched byte for byte with its original.</summary>
+    <title>sub_0060DAF0 (PC, 113 bytes) by RRutherrfordd (Founder)</title>
+    <link href="https://scarface-decomp.pages.dev/function.html?f=pc%3A0x0060DAF0"/>
+    <id>tag:scarface-decomp.pages.dev,2026:pc:0x0060DAF0</id>
+    <updated>2026-12-11T01:47:53Z</updated>
+    <summary>Whether a weapon never runs out of ammunition: its owner is in a cut-scene or has infinite ammo, its 0x0060DAF0 in the PC version, matched byte for byte with its original.</summary>
   </entry>
   <entry>
-    <title>CarAIBehavior::vfunc_35 (PC, 231 bytes) by RRutherrfordd (Founder)</title>
-    <link href="https://scarface-decomp.pages.dev/function.html?f=pc%3A0x0054E4C0"/>
-    <id>tag:scarface-decomp.pages.dev,2026:pc:0x0054E4C0</id>
-    <updated>2026-12-10T22:40:20Z</updated>
-    <summary>0x0054E4C0 in the PC version, matched byte for byte with its original.</summary>
+    <title>MeleeWeaponStateProp::vfunc_64 (PC, 55 bytes) by RRutherrfordd (Founder)</title>
+    <link href="https://scarface-decomp.pages.dev/function.html?f=pc%3A0x0060D610"/>
+    <id>tag:scarface-decomp.pages.dev,2026:pc:0x0060D610</id>
+    <updated>2026-12-11T01:47:50Z</updated>
+    <summary>Creates the firearm sound player for a weapon's sound, at a position and velocity. 0x0060D610 in the PC version, matched byte for byte with its original.</summary>
   </entry>
   <entry>
-    <title>sub_0054DA30 (PC, 137 bytes) by RRutherrfordd (Founder)</title>
-    <link href="https://scarface-decomp.pages.dev/function.html?f=pc%3A0x0054DA30"/>
-    <id>tag:scarface-decomp.pages.dev,2026:pc:0x0054DA30</id>
-    <updated>2026-12-10T22:40:20Z</updated>
-    <summary>0x0054DA30 in the PC version, matched byte for byte with its original.</summary>
+    <title>sub_005ED8B0 (PC, 370 bytes) by RRutherrfordd (Founder)</title>
+    <link href="https://scarface-decomp.pages.dev/function.html?f=pc%3A0x005ED8B0"/>
+    <id>tag:scarface-decomp.pages.dev,2026:pc:0x005ED8B0</id>
+    <updated>2026-12-11T01:47:47Z</updated>
+    <summary>Finds where a bullet's line first meets the world (shortening the line to that point and keeping the 0x005ED8B0 in the PC version, matched byte for byte with its original.</summary>
   </entry>
   <entry>
-    <title>sub_0054D950 (PC, 212 bytes) by RRutherrfordd (Founder)</title>
-    <link href="https://scarface-decomp.pages.dev/function.html?f=pc%3A0x0054D950"/>
-    <id>tag:scarface-decomp.pages.dev,2026:pc:0x0054D950</id>
-    <updated>2026-12-10T22:40:20Z</updated>
-    <summary>0x0054D950 in the PC version, matched byte for byte with its original.</summary>
+    <title>sub_005ECC20 (PC, 203 bytes) by RRutherrfordd (Founder)</title>
+    <link href="https://scarface-decomp.pages.dev/function.html?f=pc%3A0x005ECC20"/>
+    <id>tag:scarface-decomp.pages.dev,2026:pc:0x005ECC20</id>
+    <updated>2026-12-11T01:47:42Z</updated>
+    <summary>Constructor of TraceFireObject: a bullet's trace line, inactive, from the origin to one unit along x, 0x005ECC20 in the PC version, matched byte for byte with its original.</summary>
   </entry>
   <entry>
-    <title>sub_0054C370 (PC, 514 bytes) by RRutherrfordd (Founder)</title>
-    <link href="https://scarface-decomp.pages.dev/function.html?f=pc%3A0x0054C370"/>
-    <id>tag:scarface-decomp.pages.dev,2026:pc:0x0054C370</id>
-    <updated>2026-12-10T22:40:19Z</updated>
-    <summary>0x0054C370 in the PC version, matched byte for byte with its original.</summary>
+    <title>sub_005DD400 (PC, 221 bytes) by RRutherrfordd (Founder)</title>
+    <link href="https://scarface-decomp.pages.dev/function.html?f=pc%3A0x005DD400"/>
+    <id>tag:scarface-decomp.pages.dev,2026:pc:0x005DD400</id>
+    <updated>2026-12-11T01:47:40Z</updated>
+    <summary>Destructor of LoadPackage: lets go of its stream package (clearing and deactivating it), finishes the 0x005DD400 in the PC version, matched byte for byte with its original.</summary>
   </entry>
   <entry>
-    <title>CarAIBehavior::vfunc_36 (PC, 103 bytes) by RRutherrfordd (Founder)</title>
-    <link href="https://scarface-decomp.pages.dev/function.html?f=pc%3A0x0054BEE0"/>
-    <id>tag:scarface-decomp.pages.dev,2026:pc:0x0054BEE0</id>
-    <updated>2026-12-10T22:40:19Z</updated>
-    <summary>0x0054BEE0 in the PC version, matched byte for byte with its original.</summary>
+    <title>sub_005DCED0 (PC, 150 bytes) by RRutherrfordd (Founder)</title>
+    <link href="https://scarface-decomp.pages.dev/function.html?f=pc%3A0x005DCED0"/>
+    <id>tag:scarface-decomp.pages.dev,2026:pc:0x005DCED0</id>
+    <updated>2026-12-11T01:47:38Z</updated>
+    <summary>Finishes loading a package: hands it to the loading contexts, points the script loader at the 0x005DCED0 in the PC version, matched byte for byte with its original.</summary>
   </entry>
   <entry>
-    <title>sub_0054ADF0 (PC, 159 bytes) by RRutherrfordd (Founder)</title>
-    <link href="https://scarface-decomp.pages.dev/function.html?f=pc%3A0x0054ADF0"/>
-    <id>tag:scarface-decomp.pages.dev,2026:pc:0x0054ADF0</id>
-    <updated>2026-12-10T22:40:19Z</updated>
-    <summary>0x0054ADF0 in the PC version, matched byte for byte with its original.</summary>
+    <title>sub_005DCCA0 (PC, 84 bytes) by RRutherrfordd (Founder)</title>
+    <link href="https://scarface-decomp.pages.dev/function.html?f=pc%3A0x005DCCA0"/>
+    <id>tag:scarface-decomp.pages.dev,2026:pc:0x005DCCA0</id>
+    <updated>2026-12-11T01:47:36Z</updated>
+    <summary>Constructor of LoadPackage: a game group with no slot name, templates or stream package yet, of no 0x005DCCA0 in the PC version, matched byte for byte with its original.</summary>
   </entry>
   <entry>
-    <title>sub_005488C0 (PC, 104 bytes) by RRutherrfordd (Founder)</title>
-    <link href="https://scarface-decomp.pages.dev/function.html?f=pc%3A0x005488C0"/>
-    <id>tag:scarface-decomp.pages.dev,2026:pc:0x005488C0</id>
-    <updated>2026-12-10T22:40:18Z</updated>
-    <summary>0x005488C0 in the PC version, matched byte for byte with its original.</summary>
+    <title>sub_005DCBD0 (PC, 70 bytes) by RRutherrfordd (Founder)</title>
+    <link href="https://scarface-decomp.pages.dev/function.html?f=pc%3A0x005DCBD0"/>
+    <id>tag:scarface-decomp.pages.dev,2026:pc:0x005DCBD0</id>
+    <updated>2026-12-11T01:47:35Z</updated>
+    <summary>Handles a pocket package having been unloaded: tells the resource manager (for A-zones and D-zones), 0x005DCBD0 in the PC version, matched byte for byte with its original.</summary>
   </entry>
   <entry>
-    <title>BoatAIBehaviour::vfunc_37 (PC, 233 bytes) by RRutherrfordd (Founder)</title>
-    <link href="https://scarface-decomp.pages.dev/function.html?f=pc%3A0x00548400"/>
-    <id>tag:scarface-decomp.pages.dev,2026:pc:0x00548400</id>
-    <updated>2026-12-10T22:40:18Z</updated>
-    <summary>0x00548400 in the PC version, matched byte for byte with its original.</summary>
+    <title>HUDScreenFX::vfunc_00 (PC, 237 bytes) by RRutherrfordd (Founder)</title>
+    <link href="https://scarface-decomp.pages.dev/function.html?f=pc%3A0x005CD580"/>
+    <id>tag:scarface-decomp.pages.dev,2026:pc:0x005CD580</id>
+    <updated>2026-12-11T01:47:32Z</updated>
+    <summary>Reacts to the game's posted screen-effect values: a fade, letterbox or render-effect value above 0 0x005CD580 in the PC version, matched byte for byte with its original.</summary>
   </entry>
   <entry>
-    <title>sub_005482E0 (PC, 250 bytes) by RRutherrfordd (Founder)</title>
-    <link href="https://scarface-decomp.pages.dev/function.html?f=pc%3A0x005482E0"/>
-    <id>tag:scarface-decomp.pages.dev,2026:pc:0x005482E0</id>
-    <updated>2026-12-10T22:40:18Z</updated>
-    <summary>0x005482E0 in the PC version, matched byte for byte with its original.</summary>
+    <title>sub_005CD320 (PC, 214 bytes) by RRutherrfordd (Founder)</title>
+    <link href="https://scarface-decomp.pages.dev/function.html?f=pc%3A0x005CD320"/>
+    <id>tag:scarface-decomp.pages.dev,2026:pc:0x005CD320</id>
+    <updated>2026-12-11T01:47:30Z</updated>
+    <summary>Switches a screen effect (letterbox, fade or render effect) on, starting it and showing its parts, or 0x005CD320 in the PC version, matched byte for byte with its original.</summary>
   </entry>
   <entry>
-    <title>sub_0051C770 (PC, 92 bytes) by RRutherrfordd (Founder)</title>
-    <link href="https://scarface-decomp.pages.dev/function.html?f=pc%3A0x0051C770"/>
-    <id>tag:scarface-decomp.pages.dev,2026:pc:0x0051C770</id>
-    <updated>2026-12-10T22:40:18Z</updated>
-    <summary>0x0051C770 in the PC version, matched byte for byte with its original.</summary>
+    <title>sub_005CCC00 (PC, 293 bytes) by RRutherrfordd (Founder)</title>
+    <link href="https://scarface-decomp.pages.dev/function.html?f=pc%3A0x005CCC00"/>
+    <id>tag:scarface-decomp.pages.dev,2026:pc:0x005CCC00</id>
+    <updated>2026-12-11T01:47:28Z</updated>
+    <summary>Advances the render effect each frame: blends the colour effects in or out over half a second, and 0x005CCC00 in the PC version, matched byte for byte with its original.</summary>
   </entry>
   <entry>
-    <title>sub_0051C550 (PC, 105 bytes) by RRutherrfordd (Founder)</title>
-    <link href="https://scarface-decomp.pages.dev/function.html?f=pc%3A0x0051C550"/>
-    <id>tag:scarface-decomp.pages.dev,2026:pc:0x0051C550</id>
-    <updated>2026-12-10T22:40:17Z</updated>
-    <summary>0x0051C550 in the PC version, matched byte for byte with its original.</summary>
+    <title>sub_005CCB60 (PC, 149 bytes) by RRutherrfordd (Founder)</title>
+    <link href="https://scarface-decomp.pages.dev/function.html?f=pc%3A0x005CCB60"/>
+    <id>tag:scarface-decomp.pages.dev,2026:pc:0x005CCB60</id>
+    <updated>2026-12-11T01:47:27Z</updated>
+    <summary>Advances the screen fade each frame: while fading in or out it plays the fade until it ends; while 0x005CCB60 in the PC version, matched byte for byte with its original.</summary>
   </entry>
   <entry>
-    <title>sub_0051C480 (PC, 198 bytes) by RRutherrfordd (Founder)</title>
-    <link href="https://scarface-decomp.pages.dev/function.html?f=pc%3A0x0051C480"/>
-    <id>tag:scarface-decomp.pages.dev,2026:pc:0x0051C480</id>
-    <updated>2026-12-10T22:40:17Z</updated>
-    <summary>0x0051C480 in the PC version, matched byte for byte with its original.</summary>
+    <title>sub_005CC980 (PC, 147 bytes) by RRutherrfordd (Founder)</title>
+    <link href="https://scarface-decomp.pages.dev/function.html?f=pc%3A0x005CC980"/>
+    <id>tag:scarface-decomp.pages.dev,2026:pc:0x005CC980</id>
+    <updated>2026-12-11T01:47:25Z</updated>
+    <summary>Destructor of HUDScreenFX: frees its fade group, forgets the fade behaviour, clears its two callback 0x005CC980 in the PC version, matched byte for byte with its original.</summary>
   </entry>
   <entry>
-    <title>sub_0050A2B0 (PC, 108 bytes) by RRutherrfordd (Founder)</title>
-    <link href="https://scarface-decomp.pages.dev/function.html?f=pc%3A0x0050A2B0"/>
-    <id>tag:scarface-decomp.pages.dev,2026:pc:0x0050A2B0</id>
-    <updated>2026-12-10T22:40:17Z</updated>
-    <summary>0x0050A2B0 in the PC version, matched byte for byte with its original.</summary>
+    <title>sub_005CC870 (PC, 244 bytes) by RRutherrfordd (Founder)</title>
+    <link href="https://scarface-decomp.pages.dev/function.html?f=pc%3A0x005CC870"/>
+    <id>tag:scarface-decomp.pages.dev,2026:pc:0x005CC870</id>
+    <updated>2026-12-11T01:47:23Z</updated>
+    <summary>Constructor of HUDScreenFX, the HUD part that draws the letterbox, screen fades and colour effects: 0x005CC870 in the PC version, matched byte for byte with its original.</summary>
   </entry>
   <entry>
-    <title>sub_0050A090 (PC, 121 bytes) by RRutherrfordd (Founder)</title>
-    <link href="https://scarface-decomp.pages.dev/function.html?f=pc%3A0x0050A090"/>
-    <id>tag:scarface-decomp.pages.dev,2026:pc:0x0050A090</id>
-    <updated>2026-12-10T22:40:17Z</updated>
-    <summary>0x0050A090 in the PC version, matched byte for byte with its original.</summary>
+    <title>sub_005CC610 (PC, 460 bytes) by RRutherrfordd (Founder)</title>
+    <link href="https://scarface-decomp.pages.dev/function.html?f=pc%3A0x005CC610"/>
+    <id>tag:scarface-decomp.pages.dev,2026:pc:0x005CC610</id>
+    <updated>2026-12-11T01:47:21Z</updated>
+    <summary>Blends the screen's colour effects (saturation, brightness, contrast, mid point, tint) from the 0x005CC610 in the PC version, matched byte for byte with its original.</summary>
   </entry>
   <entry>
-    <title>sub_004FEE50 (PC, 58 bytes) by RRutherrfordd (Founder)</title>
-    <link href="https://scarface-decomp.pages.dev/function.html?f=pc%3A0x004FEE50"/>
-    <id>tag:scarface-decomp.pages.dev,2026:pc:0x004FEE50</id>
-    <updated>2026-12-10T22:40:16Z</updated>
-    <summary>0x004FEE50 in the PC version, matched byte for byte with its original.</summary>
+    <title>sub_005CC4D0 (PC, 305 bytes) by RRutherrfordd (Founder)</title>
+    <link href="https://scarface-decomp.pages.dev/function.html?f=pc%3A0x005CC4D0"/>
+    <id>tag:scarface-decomp.pages.dev,2026:pc:0x005CC4D0</id>
+    <updated>2026-12-11T01:47:19Z</updated>
+    <summary>Shows the letterbox bars when the letterbox is in (a fraction above 0) and stretches them to twice the 0x005CC4D0 in the PC version, matched byte for byte with its original.</summary>
   </entry>
   <entry>
-    <title>sub_004FE3E0 (PC, 91 bytes) by RRutherrfordd (Founder)</title>
-    <link href="https://scarface-decomp.pages.dev/function.html?f=pc%3A0x004FE3E0"/>
-    <id>tag:scarface-decomp.pages.dev,2026:pc:0x004FE3E0</id>
-    <updated>2026-12-10T22:40:16Z</updated>
-    <summary>0x004FE3E0 in the PC version, matched byte for byte with its original.</summary>
+    <title>sub_005CC310 (PC, 448 bytes) by RRutherrfordd (Founder)</title>
+    <link href="https://scarface-decomp.pages.dev/function.html?f=pc%3A0x005CC310"/>
+    <id>tag:scarface-decomp.pages.dev,2026:pc:0x005CC310</id>
+    <updated>2026-12-11T01:47:17Z</updated>
+    <summary>Moves a screen effect (letterbox, fade or render effect) on from the stage it is in to the next one, 0x005CC310 in the PC version, matched byte for byte with its original.</summary>
   </entry>
   <entry>
-    <title>sub_004FB480 (PC, 202 bytes) by RRutherrfordd (Founder)</title>
-    <link href="https://scarface-decomp.pages.dev/function.html?f=pc%3A0x004FB480"/>
-    <id>tag:scarface-decomp.pages.dev,2026:pc:0x004FB480</id>
-    <updated>2026-12-10T22:40:16Z</updated>
-    <summary>0x004FB480 in the PC version, matched byte for byte with its original.</summary>
+    <title>sub_005CC200 (PC, 88 bytes) by RRutherrfordd (Founder)</title>
+    <link href="https://scarface-decomp.pages.dev/function.html?f=pc%3A0x005CC200"/>
+    <id>tag:scarface-decomp.pages.dev,2026:pc:0x005CC200</id>
+    <updated>2026-12-11T01:47:16Z</updated>
+    <summary>Shows or hides the screen-effect parts that are in use: the letterbox bars and the fade box. 0x005CC200 in the PC version, matched byte for byte with its original.</summary>
   </entry>
   <entry>
-    <title>ActiveVehicleObject::vfunc_09 (PC, 222 bytes) by RRutherrfordd (Founder)</title>
-    <link href="https://scarface-decomp.pages.dev/function.html?f=pc%3A0x00639CE0"/>
-    <id>tag:scarface-decomp.pages.dev,2026:pc:0x00639CE0</id>
-    <updated>2026-12-10T22:17:52Z</updated>
-    <summary>0x00639CE0 in the PC version, matched byte for byte with its original.</summary>
+    <title>sub_00518740 (PC, 80 bytes) by RRutherrfordd (Founder)</title>
+    <link href="https://scarface-decomp.pages.dev/function.html?f=pc%3A0x00518740"/>
+    <id>tag:scarface-decomp.pages.dev,2026:pc:0x00518740</id>
+    <updated>2026-12-11T01:47:14Z</updated>
+    <summary>Whether a position is within an attract point's reservation range (its template's range, measured as 0x00518740 in the PC version, matched byte for byte with its original.</summary>
   </entry>
   <entry>
-    <title>ActiveWheeledVehicleObject::vfunc_03 (PC, 222 bytes) by RRutherrfordd (Founder)</title>
-    <link href="https://scarface-decomp.pages.dev/function.html?f=pc%3A0x00638D50"/>
-    <id>tag:scarface-decomp.pages.dev,2026:pc:0x00638D50</id>
-    <updated>2026-12-10T22:17:52Z</updated>
-    <summary>0x00638D50 in the PC version, matched byte for byte with its original.</summary>
+    <title>sub_005186F0 (PC, 80 bytes) by RRutherrfordd (Founder)</title>
+    <link href="https://scarface-decomp.pages.dev/function.html?f=pc%3A0x005186F0"/>
+    <id>tag:scarface-decomp.pages.dev,2026:pc:0x005186F0</id>
+    <updated>2026-12-11T01:47:12Z</updated>
+    <summary>Whether a position is within an attract point's attract range (its template's range, measured as a 0x005186F0 in the PC version, matched byte for byte with its original.</summary>
   </entry>
   <entry>
-    <title>sub_00638C60 (PC, 237 bytes) by RRutherrfordd (Founder)</title>
-    <link href="https://scarface-decomp.pages.dev/function.html?f=pc%3A0x00638C60"/>
-    <id>tag:scarface-decomp.pages.dev,2026:pc:0x00638C60</id>
-    <updated>2026-12-10T22:17:52Z</updated>
-    <summary>0x00638C60 in the PC version, matched byte for byte with its original.</summary>
+    <title>sub_00511460 (PC, 247 bytes) by RRutherrfordd (Founder)</title>
+    <link href="https://scarface-decomp.pages.dev/function.html?f=pc%3A0x00511460"/>
+    <id>tag:scarface-decomp.pages.dev,2026:pc:0x00511460</id>
+    <updated>2026-12-11T01:47:11Z</updated>
+    <summary>Constructor of AITask_IdleAction, the AI task that has an idle character use nearby attract points: 0x00511460 in the PC version, matched byte for byte with its original.</summary>
   </entry>
   <entry>
-    <title>sub_00638970 (PC, 319 bytes) by RRutherrfordd (Founder)</title>
-    <link href="https://scarface-decomp.pages.dev/function.html?f=pc%3A0x00638970"/>
-    <id>tag:scarface-decomp.pages.dev,2026:pc:0x00638970</id>
-    <updated>2026-12-10T22:17:51Z</updated>
-    <summary>0x00638970 in the PC version, matched byte for byte with its original.</summary>
+    <title>sub_005103F0 (PC, 189 bytes) by RRutherrfordd (Founder)</title>
+    <link href="https://scarface-decomp.pages.dev/function.html?f=pc%3A0x005103F0"/>
+    <id>tag:scarface-decomp.pages.dev,2026:pc:0x005103F0</id>
+    <updated>2026-12-11T01:47:07Z</updated>
+    <summary>Scores how good an attract point is for an idle character: 1 if it may use it, halved when someone 0x005103F0 in the PC version, matched byte for byte with its original.</summary>
   </entry>
   <entry>
-    <title>ActiveWheeledVehicleObject::vfunc_09 (PC, 150 bytes) by RRutherrfordd (Founder)</title>
-    <link href="https://scarface-decomp.pages.dev/function.html?f=pc%3A0x00632C50"/>
-    <id>tag:scarface-decomp.pages.dev,2026:pc:0x00632C50</id>
-    <updated>2026-12-10T22:17:51Z</updated>
-    <summary>0x00632C50 in the PC version, matched byte for byte with its original.</summary>
+    <title>sub_00510270 (PC, 106 bytes) by RRutherrfordd (Founder)</title>
+    <link href="https://scarface-decomp.pages.dev/function.html?f=pc%3A0x00510270"/>
+    <id>tag:scarface-decomp.pages.dev,2026:pc:0x00510270</id>
+    <updated>2026-12-11T01:47:06Z</updated>
+    <summary>The animation priority an idle character listening in a conversation uses, read once from the 0x00510270 in the PC version, matched byte for byte with its original.</summary>
   </entry>
 </feed>
