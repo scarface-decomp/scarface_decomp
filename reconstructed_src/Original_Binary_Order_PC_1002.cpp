@@ -1,8 +1,8 @@
 // ============================================================================
 // SCARFACE: THE WORLD IS YOURS — Retail PC Scarface.exe v1.00.2, every function in address order
 // GENERATED from reports/verified_registry.json by portal/tools/registry_outputs.py. Do not edit.
-// PROGRESS: 17,415 of 23,797 functions matched (73.18%). NOT COMPLETE YET.
-// The 6,382 still to do are listed in their place below as "// [TODO] address name (size)"
+// PROGRESS: 17,417 of 23,797 functions matched (73.19%). NOT COMPLETE YET.
+// The 6,380 still to do are listed in their place below as "// [TODO] address name (size)"
 // lines, so you can see what is missing and where; matched ones are the C++ itself.
 // Every [VERIFIED] block compiled byte-for-byte with Microsoft (R) 32-bit C/C++ Optimizing Compiler Version 13.10.3052 for 80x86.
 // Blocks marked 'excerpt' are cut from the named source file and are built from that file;
@@ -8599,7 +8599,57 @@ pure3d::Animation* __cdecl sub_0040D110(const Class_0040D110_Name* name, const c
     return FindAnimation(name->m_Text, sectionName);
 }
 
-// [TODO] 0x0040D150 sub_0040D150 (83 B)
+// ============================================================================
+// [VERIFIED] sub_0040D150 (0x0040D150, 83 B)
+// By: RRutherrfordd (Founder) | Flags: /O2 /Ot /Oy /G7 /Gd /GR /EHsc /Zp4
+// ============================================================================
+// bin: pc
+// va: 0x0040D150
+// what: Runs the three per-frame steps 0x0040C690, 0x0040CDD0 and 0x0040C6D0 with the argument given, when
+// what: there is something at +0x0C, the owner's key (+0xB8 of the object at +0x50 of the part at +8) is not
+// what: one of the three kept keys (MatchesAnyOfThreeCachedKeys) and 0x005722B0 of that object says no.
+// tool: Claude Opus 5.5
+
+extern "C" bool __cdecl MatchesAnyOfThreeCachedKeys(int key);
+
+class Class_0040D150_Owner
+{
+public:
+    bool sub_005722B0();
+    char m_Pad00[0xB8];
+    int GetKey() const { return m_Key; }
+    int m_Key;              // +0xB8
+};
+
+struct Class_0040D150_Part
+{
+    char m_Pad00[0x50];
+    Class_0040D150_Owner* m_Owner;  // +0x50
+};
+
+class Class_0040D150
+{
+public:
+    void sub_0040D150(int a1);
+    Class_0040D150_Owner* GetOwner() { return m_Part->m_Owner; }
+    void sub_0040C690(int a1);
+    void sub_0040CDD0(int a1);
+    void sub_0040C6D0(int a1);
+    int m_Field00;
+    int m_Field04;
+    Class_0040D150_Part* m_Part;    // +0x08
+    void* m_Field0C;                // +0x0C
+};
+
+void Class_0040D150::sub_0040D150(int a1)
+{
+    if (m_Field0C && !MatchesAnyOfThreeCachedKeys(GetOwner()->GetKey()) && !GetOwner()->sub_005722B0()) {
+        sub_0040C690(a1);
+        sub_0040CDD0(a1);
+        sub_0040C6D0(a1);
+    }
+}
+
 // [TODO] 0x0040D1B0 sub_0040D1B0 (161 B)
 // ============================================================================
 // [VERIFIED] sub_0040D260 (0x0040D260, 72 B)
@@ -266056,7 +266106,246 @@ void GenericCharacterCamera::sub_005636F0(Class_00563500& request, float step)
     }
 }
 
-// [TODO] 0x00563860 sub_00563860 (707 B)
+// ============================================================================
+// [VERIFIED] sub_00563860 (0x00563860, 707 B)
+// By: RRutherrfordd (Founder) | Flags: /O2 /Ot /Oy /G7 /Gd /GR /EHsc /Zp4
+// ============================================================================
+// bin: pc
+// va: 0x00563860
+// what: Keeps the camera within limits: in wall cover the heading stays in a swing either side of the wall
+// what: (wider out to the open side when ready to shoot) and the pitch within 45 degrees; on a mounted gun the gun limits it.
+// tool: Claude Opus 5.5
+// Written from SPEC-021 (docs/cleanroom) and the game's own code.
+
+namespace math {
+struct Vector
+{
+    float x;
+    float y;
+    float z;
+    Vector() {}
+    Vector(float ax, float ay, float az) : x(ax), y(ay), z(az) {}
+    Vector operator-() const { return Vector(-x, -y, -z); }
+    Vector& operator=(const Vector& o)
+    {
+        x = o.x;
+        y = o.y;
+        z = o.z;
+        return *this;
+    }
+    Vector& operator+=(const Vector& o)
+    {
+        x += o.x;
+        y += o.y;
+        z += o.z;
+        return *this;
+    }
+    Vector& operator-=(const Vector& o)
+    {
+        x -= o.x;
+        y -= o.y;
+        z -= o.z;
+        return *this;
+    }
+    Vector& operator*=(float s)
+    {
+        x *= s;
+        y *= s;
+        z *= s;
+        return *this;
+    }
+    Vector operator*(float s) const { return Vector(x * s, y * s, z * s); }
+    Vector operator+(const Vector& o) const { return Vector(x + o.x, y + o.y, z + o.z); }
+    Vector operator-(const Vector& o) const { return Vector(x - o.x, y - o.y, z - o.z); }
+};
+inline Vector operator*(float s, const Vector& v) { return Vector(s * v.x, s * v.y, s * v.z); }
+}
+
+// Turns a direction into radius, heading and pitch.
+extern "C" void __cdecl sub_00561F30(const math::Vector* direction, float* polar);
+
+// The per-frame camera request (0x1C bytes), handed to each step by reference.
+class Class_00563500
+{
+public:
+    void sub_00563500(float* horizontal, float* vertical) const;    // get angles, out of line
+    void GetAngles(float& horizontal, float& vertical) const
+    {
+        if (!m_PolarValid) {
+            float polar[3];
+            sub_00561F30(&m_Direction, polar);
+            m_Horizontal = polar[1];
+            m_Vertical = polar[2];
+            m_PolarValid = true;
+        }
+        horizontal = m_Horizontal;
+        vertical = m_Vertical;
+    }
+    void SetDirection(math::Vector direction)
+    {
+        m_Direction = direction;
+        m_CartesianValid = true;
+        m_PolarValid = false;
+    }
+    void SetAngles(float horizontal, float vertical)
+    {
+        m_Horizontal = horizontal;
+        m_Vertical = vertical;
+        m_PolarValid = true;
+        m_CartesianValid = false;
+    }
+    void SetSpeed(float speed) { m_Speed = speed; }
+    void SetPitch(bool pitch) { m_Pitch = pitch; }
+    math::Vector m_Direction;       // +0x00
+    mutable float m_Horizontal;     // +0x0C
+    mutable float m_Vertical;       // +0x10
+    float m_Speed;                  // +0x14: degrees a second; below 0 means no blending
+    bool m_CartesianValid;          // +0x18
+    mutable bool m_PolarValid;      // +0x19
+    bool m_Pitch;                   // +0x1A
+};
+
+inline float DegreesToRadians(float degrees) { return degrees * 3.14159265f / 180.0f; }
+inline float RadiansToDegrees(float radians) { return radians * 180.0f / 3.14159265f; }
+
+inline float Abs(float value)
+{
+    *(int*)&value &= 0x7FFFFFFF;
+    return value;
+}
+
+inline float SignedSquare(float value) { return value * Abs(value); }
+
+// The camera's controller input (0x24 bytes, at camera +0xAC).
+struct Class_GenericCharacterCamera_Input
+{
+    unsigned int m_ActionMap;   // +0x00: script handle
+    float m_LeftX;              // +0x04
+    float m_LeftY;              // +0x08
+    float m_RightX;             // +0x0C
+    float m_RightY;             // +0x10
+    float m_RightXSpeedUp;      // +0x14: -1 to 1
+    float m_LastRightX;         // +0x18
+    float m_LastRightY;         // +0x1C
+    bool m_Lock;                // +0x20
+    bool m_Recenter;            // +0x21
+};
+
+// A script object kept by its handle (two words); 0x004BF5D0 turns it into a pointer.
+struct Class_004BF5D0
+{
+    void* sub_004BF5D0(int id);
+    void* Get() { return sub_004BF5D0(m_Id); }
+    unsigned int m_Handle;
+    int m_Id;
+};
+
+template <class T> inline T Clamp(T value, const T& low, const T& high)
+{
+    if (!(value >= low && value <= high)) {
+        value = value > high ? high : low;
+    }
+    return value;
+}
+
+extern "C" float __cdecl sub_00561850(float angle, float reference);        // an angle brought near another
+extern "C" float __cdecl sub_00562110(float from, float to, float timeConstant, float step);   // exponential filter
+
+class WallCover
+{
+public:
+    static WallCover* __cdecl sub_0056C6E0();   // the main character's wall cover
+    bool sub_0056B9D0();                // in cover
+    bool sub_0056B9F0();                // active
+    math::Vector sub_0056BA00();        // the wall's normal
+    bool sub_0056BB00();                // on the other side
+    bool sub_0056C700() const;          // ready to shoot
+};
+
+class Class_00563860_MountedGun
+{
+public:
+    void sub_006100E0(float* horizontal, float* vertical);     // the gun's limits
+};
+
+class CharacterObject
+{
+public:
+    bool sub_005729B0();                            // on a mounted gun
+    Class_00563860_MountedGun* sub_00575CE0();      // the held weapon
+};
+
+extern "C" const float DAT_0074717C;    // pi
+
+inline float Heading(const math::Vector& direction)
+{
+    float polar[3];
+    sub_00561F30(&direction, polar);
+    return polar[1];
+}
+
+class GenericCharacterCamera
+{
+public:
+    void sub_00563860(Class_00563500& request, CharacterObject* character, float step);
+    char m_Pad00[0x1E8];
+    float m_LastHorizontal;         // +0x1E8
+};
+
+void GenericCharacterCamera::sub_00563860(Class_00563500& request, CharacterObject* character, float step)
+{
+    WallCover* wallCover = WallCover::sub_0056C6E0();
+    if (wallCover && wallCover->sub_0056B9F0()) {
+        float horizontal;
+        float vertical;
+        request.sub_00563500(&horizontal, &vertical);
+        math::Vector negativeNormal = -wallCover->sub_0056BA00();
+        float wallHorizontal = Heading(negativeNormal);
+        float wallBehind = wallHorizontal - DAT_0074717C;
+        horizontal = sub_00561850(horizontal, wallBehind);
+        float minimum = 0.0f;
+        float maximum = 0.0f;
+        if (wallCover->sub_0056C700() || !wallCover->sub_0056B9D0()) {
+            static const float swingOutMinimum = DegreesToRadians(4.0f);
+            static const float swingOutMaximum = DegreesToRadians(80.0f);
+            if (wallCover->sub_0056BB00()) {
+                minimum = -swingOutMaximum;
+                maximum = swingOutMinimum;
+            } else {
+                minimum = -swingOutMinimum;
+                maximum = swingOutMaximum;
+            }
+        } else {
+            static const float onWallMaximum = DegreesToRadians(80.0f);
+            minimum = -onWallMaximum;
+            maximum = onWallMaximum;
+        }
+        minimum += wallHorizontal;
+        maximum += wallHorizontal;
+        float last = sub_00561850(m_LastHorizontal, wallBehind);
+        if (horizontal < minimum) {
+            horizontal = sub_00562110(last, minimum, 0.05f, step);
+        } else if (horizontal > maximum) {
+            horizontal = sub_00562110(last, maximum, 0.05f, step);
+        }
+        static const float pitchMinimum = DegreesToRadians(-45.0f);
+        static const float pitchMaximum = DegreesToRadians(45.0f);
+        if (vertical < pitchMinimum) {
+            vertical = sub_00562110(vertical, pitchMinimum, 0.05f, step);
+        } else if (vertical > pitchMaximum) {
+            vertical = sub_00562110(vertical, pitchMaximum, 0.05f, step);
+        }
+        request.SetAngles(horizontal, vertical);
+    } else if (character->sub_005729B0()) {
+        float horizontal;
+        float vertical;
+        request.GetAngles(horizontal, vertical);
+        Class_00563860_MountedGun* gun = character->sub_00575CE0();
+        gun->sub_006100E0(&horizontal, &vertical);
+        request.SetAngles(horizontal, vertical);
+    }
+}
+
 // ============================================================================
 // [VERIFIED] sub_00563B30 (0x00563B30, 178 B)
 // By: RRutherrfordd (Founder) | Flags: /O2 /Ot /Oy /G7 /Gd /GR /EHsc /Zp4
