@@ -1,8 +1,8 @@
 // ============================================================================
-// SCARFACE: THE WORLD IS YOURS — Retail PC Scarface.exe v1.00.2, engine/CharacterObject.cpp (31 verified)
+// SCARFACE: THE WORLD IS YOURS — Retail PC Scarface.exe v1.00.2, engine/CharacterObject.cpp (33 verified)
 // GENERATED from reports/verified_registry.json by portal/tools/registry_outputs.py. Do not edit.
-// PROGRESS: 31 of 35 functions matched (88.57%). NOT COMPLETE YET.
-// The 4 still to do are listed in their place in Original_Binary_Order_PC_1002.cpp as "// [TODO] address name (size)"
+// PROGRESS: 33 of 35 functions matched (94.29%). NOT COMPLETE YET.
+// The 2 still to do are listed in their place in Original_Binary_Order_PC_1002.cpp as "// [TODO] address name (size)"
 // lines, so you can see what is missing and where; matched ones are the C++ itself.
 // Every [VERIFIED] block compiled byte-for-byte with Microsoft (R) 32-bit C/C++ Optimizing Compiler Version 13.10.3052 for 80x86.
 // Blocks marked 'excerpt' are cut from the named source file and are built from that file;
@@ -2550,6 +2550,162 @@ void CharacterObject::vfunc_49(float ms, bool forRemoval, bool onlyThisOne)
 }
 
 // ============================================================================
+// [VERIFIED] CharacterObject::vfunc_04 (0x005766C0, 331 B)
+// By: RRutherrfordd (Founder) | Flags: /O2 /Ot /Oy /G7 /Gd /GR /EHsc /Zp4
+// ============================================================================
+// bin: pc
+// va: 0x005766C0
+// verify: --match '?sub_004430D0@CharacterObject@@' --flags '/O2 /Ot /Oy /G7 /Gd /GR /EHsc /Zp4'
+// what: A character's apply changes: after the base's, when it is first set up and it is the main character,
+// what: it gets its context object, becomes the main-character pointer, is streamed around, and takes its maximum health.
+// tool: Claude Opus 5.5
+// Written from SPEC-024 (docs/cleanroom) and the game's own code.
+
+unsigned int __cdecl sub_006DC230(const char* text, int a2 = 0);     // make a key from a text
+void __cdecl sub_004B4FD0(unsigned int id);      // the streamer's "push object of interest"
+
+class Class_0043C710_and_0043C730
+{
+public:
+    Class_0043C710_and_0043C730(int heap);
+    ~Class_0043C710_and_0043C730();
+    int m_Field00;
+};
+
+class DataBroker
+{
+public:
+    static DataBroker* __cdecl sub_00430570();          // the instance
+    float sub_00430590(int key, int a2 = 0);            // get as float
+};
+
+class GameSimObject
+{
+public:
+    virtual ~GameSimObject();
+    virtual void vfunc_01();
+    virtual void vfunc_02();
+    virtual void vfunc_03();
+    virtual void sub_004430D0(bool onInit);
+    virtual void vfunc_05();
+    virtual void vfunc_06();
+    virtual void vfunc_07();
+    virtual void vfunc_08();
+    virtual void vfunc_09();
+    virtual void vfunc_10();
+    virtual void vfunc_11();
+    virtual void vfunc_12();
+    virtual void vfunc_13();
+    virtual void vfunc_14();
+    virtual void vfunc_15();
+    virtual void vfunc_16();
+    virtual void vfunc_17();
+    virtual void vfunc_18();
+    virtual void vfunc_19();
+    virtual void vfunc_20();
+    virtual void vfunc_21();
+    virtual void vfunc_22();
+    virtual void vfunc_23();
+    virtual void vfunc_24();
+    virtual void vfunc_25();
+    virtual void vfunc_26();
+    virtual void vfunc_27();
+    virtual void vfunc_28();
+    virtual void vfunc_29();
+    virtual void vfunc_30();
+    virtual void vfunc_31();
+    virtual void vfunc_32();
+    virtual void vfunc_33();
+    virtual void vfunc_34();
+    virtual void vfunc_35();
+    virtual void vfunc_36();
+    virtual void vfunc_37();
+    virtual void vfunc_38();
+    virtual void vfunc_39();
+    virtual void vfunc_40();
+    virtual void vfunc_41();
+    virtual void vfunc_42();
+    virtual void vfunc_43();
+    virtual void vfunc_44();
+    virtual void vfunc_45();
+    virtual void vfunc_46();
+    virtual void vfunc_47();
+    virtual void vfunc_48();
+    virtual void vfunc_49();
+    virtual void vfunc_50();
+    virtual void vfunc_51();
+    virtual void vfunc_52();
+    virtual void vfunc_53();
+    virtual void vfunc_54();
+    virtual void vfunc_55();
+    virtual void vfunc_56();
+    virtual void vfunc_57();
+    virtual void vfunc_58();
+    virtual void vfunc_59();
+    virtual void vfunc_60();
+    virtual void SetSpawnUsage(int usage);
+    unsigned int GetKey() const { return m_Key; }
+    unsigned int GetId() const { return m_Id; }
+    char m_Pad04[8];
+    unsigned int m_Key;     // +0x0C: the name key
+    unsigned int m_Id;      // +0x10
+};
+
+GameSimObject* __cdecl FindObject(const char* name, int a2 = 0);
+
+class InventoryOwner : public GameSimObject
+{
+public:
+};
+
+class CharacterObject;
+
+// The character's context object (0x68 bytes); its constructor takes the character.
+class Class_0056FDF0
+{
+public:
+    Class_0056FDF0(CharacterObject* character);
+    char m_pad00[0x68];
+};
+
+extern "C" CharacterObject* DAT_00825A78;   // the main character
+
+class CharacterObject : public InventoryOwner
+{
+public:
+    virtual void sub_004430D0(bool onInit);
+    void HealthChanged();
+    static CharacterObject* LookUpMainCharacter() { return static_cast<CharacterObject*>(FindObject("MainCharacter")); }
+    char m_Pad14[0xE4];
+    Class_0056FDF0* m_Context;      // +0xF8
+    char m_PadFC[0x60];
+    int m_Health;                   // +0x15C
+    int m_MaxHealth;                // +0x160
+};
+
+void CharacterObject::sub_004430D0(bool onInit)
+{
+    static const unsigned int mainCharacterKey = sub_006DC230("MainCharacter");
+    Class_0043C710_and_0043C730 heap(10);
+    GameSimObject::sub_004430D0(onInit);
+    if (!onInit) {
+        return;
+    }
+    if (mainCharacterKey == GetKey()) {
+        if (m_Context == 0) {
+            m_Context = new Class_0056FDF0(this);
+        }
+        if (!DAT_00825A78) {
+            DAT_00825A78 = LookUpMainCharacter();
+        }
+        sub_004B4FD0(GetId());
+        SetSpawnUsage(0x40);
+        m_MaxHealth = static_cast<int>(DataBroker::sub_00430570()->sub_00430590(0x26));
+        HealthChanged();
+    }
+}
+
+// ============================================================================
 // [VERIFIED] CharacterObject::vfunc_01 (0x00577F00, 30 B)
 // By: RRutherrfordd (Founder) | Flags: /O2 /Ot /Oy /G6 /Gd /GR /EHsc /Zp4
 // ============================================================================
@@ -2576,6 +2732,255 @@ CharacterObject* CharacterObject::vfunc_01(int a1)
         sub_0043CE70((int)this);
     }
     return this;
+}
+
+// ============================================================================
+// [VERIFIED] CharacterObject::vfunc_13 (0x00577F20, 575 B)
+// By: RRutherrfordd (Founder) | Flags: /O2 /Ot /Oy /G7 /Gd /GR /EHsc /Zp4
+// ============================================================================
+// bin: pc
+// va: 0x00577F20
+// verify: --match '?sub_00577F20@CharacterObject@@'
+// what: A character's initialise: unless dead, a non-player character gets its AI behaviour, task group and
+// what: attackers set (the player only an attackers set and a place in the character list); every character gets a weapon inventory set.
+// tool: Claude Opus 5.5
+// Written from SPEC-024 (docs/cleanroom) and the game's own code.
+
+class Class_0043C710_and_0043C730
+{
+public:
+    Class_0043C710_and_0043C730(int heap);
+    ~Class_0043C710_and_0043C730();
+    int m_Field00;
+};
+
+class ScriptObject
+{
+public:
+    virtual ~ScriptObject();
+    virtual void vfunc_01();
+    virtual void vfunc_02();
+    virtual void vfunc_03();
+    virtual void vfunc_04();
+    virtual void vfunc_05();
+    virtual void vfunc_06();
+    virtual void vfunc_07();
+    void sub_004453D0(const char* field, int index, const char* value);      // set a text field
+    bool sub_004454A0(const char* field, int index, ScriptObject* object);   // set an object field
+    unsigned int GetId() const { return m_Id; }
+    char m_Pad04[0xC];
+    unsigned int m_Id;      // +0x10
+};
+
+// A class's representation object: its slot 1 makes an object of the class.
+class Class_ScriptClassRep
+{
+public:
+    virtual void vfunc_00();
+    virtual ScriptObject* vfunc_01();
+};
+
+class GameGroup : public ScriptObject
+{
+public:
+    virtual void vfunc_01();
+    virtual void vfunc_02();
+    virtual void vfunc_03();
+    virtual void vfunc_04();
+    virtual void vfunc_05();
+    virtual void vfunc_06();
+    virtual void vfunc_08();
+    virtual void vfunc_09();
+    virtual void vfunc_10();
+    virtual void vfunc_11();
+    virtual void vfunc_12();
+    virtual void vfunc_13();
+    virtual void vfunc_14();
+    virtual void vfunc_15();
+    virtual void vfunc_16();
+    virtual void vfunc_17();
+    virtual void vfunc_18();
+    virtual void vfunc_19();
+    virtual void vfunc_20();
+    virtual void vfunc_21();
+    virtual void vfunc_22();
+    virtual void vfunc_23();
+    virtual void vfunc_24();
+    virtual void vfunc_25();
+    virtual void vfunc_26();
+    virtual void vfunc_27();
+    virtual void vfunc_28();
+    virtual void vfunc_29(ScriptObject* object);
+    static Class_ScriptClassRep* GetClassRep() { return &DAT_0080EFC0; }
+    static Class_ScriptClassRep DAT_0080EFC0;
+};
+
+class GameSet : public ScriptObject
+{
+public:
+    virtual void vfunc_01();
+    virtual void vfunc_02();
+    virtual void vfunc_03();
+    virtual void vfunc_04();
+    virtual void vfunc_05();
+    virtual void vfunc_06();
+    virtual void vfunc_08();
+    virtual void vfunc_09();
+    virtual void vfunc_10();
+    virtual void vfunc_11();
+    virtual void vfunc_12();
+    virtual void vfunc_13();
+    virtual void vfunc_14();
+    virtual void vfunc_15();
+    virtual void vfunc_16();
+    virtual void vfunc_17();
+    virtual void vfunc_18();
+    virtual void vfunc_19();
+    virtual void vfunc_20();
+    virtual void vfunc_21();
+    virtual void vfunc_22();
+    virtual void vfunc_23();
+    virtual void vfunc_24();
+    virtual void vfunc_25();
+    virtual void vfunc_26();
+    virtual void vfunc_27();
+    virtual void vfunc_28();
+    virtual void vfunc_29(ScriptObject* object);
+    static Class_ScriptClassRep* GetClassRep() { return &DAT_0080F09C; }
+    static Class_ScriptClassRep DAT_0080F09C;
+};
+
+class CharacterObject;
+
+class AIBehavior : public ScriptObject
+{
+public:
+    void sub_004FA770(CharacterObject* character);      // set the owner character
+    static Class_ScriptClassRep* GetClassRep() { return &DAT_00823BA4; }
+    static Class_ScriptClassRep DAT_00823BA4;
+    char m_Pad14[0x14];
+    unsigned int m_CharacterId;     // +0x28
+};
+
+// Makes a script object of a class, names it and initialises it.
+template <class T>
+inline T* CreateScriptObject(void* parent, const char* name)
+{
+    T* object = static_cast<T*>(T::GetClassRep()->vfunc_01());
+    object->sub_004453D0("name", 0, name);
+    object->vfunc_07();
+    return object;
+}
+
+// A script-object pointer kept as a static (two words).
+struct Class_004BF5D0
+{
+    ScriptObject* sub_004BF5D0(int id);
+    ScriptObject* Get() { return sub_004BF5D0(m_Id); }
+    unsigned int m_Handle;
+    int m_Id;
+};
+
+// A script-object pointer.
+class Class_004BF5B0
+{
+public:
+    void sub_004BF5B0(ScriptObject* object);
+    Class_004BF5B0& operator=(ScriptObject* object) { sub_004BF5B0(object); return *this; }
+    int m_Field00;
+};
+
+class CVManager
+{
+public:
+    static CVManager* GetInstance() { return DAT_00822AF8; }
+    static CVManager* DAT_00822AF8;
+    char m_Pad00[0x40];
+    GameSet* m_Characters;      // +0x40
+};
+
+extern "C" CharacterObject* DAT_00825A78;   // the main character
+
+class CharacterObject : public ScriptObject
+{
+public:
+    void sub_00577F20();
+    void sub_00573FD0(unsigned int behaviourId);        // set the AI behaviour by id
+    void sub_00577040(int alert, int a2 = 0);           // set the alert status
+    void sub_00574020(ScriptObject* set)
+    {
+        if (!set) {
+            m_Attackers = 0;
+            return;
+        }
+        m_Attackers = dynamic_cast<GameSet*>(set);
+    }
+    bool IsMainCharacter() const { return DAT_00825A78 && this == DAT_00825A78; }
+    int GetHealth() const { return m_Health; }
+    static GameGroup* GetBehaviourGroup() { return static_cast<GameGroup*>(DAT_00825B24.Get()); }
+    static GameGroup* GetInventoryGroup() { return static_cast<GameGroup*>(DAT_00825B2C.Get()); }
+    static GameGroup* GetCleanupGroup() { return static_cast<GameGroup*>(DAT_00825B34.Get()); }
+    static Class_004BF5D0 DAT_00825B24;
+    static Class_004BF5D0 DAT_00825B2C;
+    static Class_004BF5D0 DAT_00825B34;
+    char m_Pad14[0x98];
+    int m_Alert;                    // +0xAC: 0 dead
+    char m_PadB0[0x28];
+    unsigned int m_BehaviourId;     // +0xD8
+    unsigned int m_TaskGroupId;     // +0xDC
+    char m_PadE0[4];
+    Class_004BF5B0 m_Attackers;     // +0xE4
+    char m_PadE8[0x18];
+    int m_DialogueCount;            // +0x100
+    char m_Pad104[0x58];
+    int m_Health;                   // +0x15C
+    char m_Pad160[0x14C];
+    unsigned int m_WeaponInventoryId;   // +0x2AC
+    char m_Pad2B0[0x174];
+    unsigned char m_Bit0 : 1;           // +0x424
+    unsigned char m_CutSceneCharacter : 1;
+};
+
+void CharacterObject::sub_00577F20()
+{
+    AIBehavior* behaviour;
+    GameSet* attackers;
+    GameGroup* behaviourGroup;
+    GameGroup* taskList;
+    GameSet* weaponInventory;
+    m_DialogueCount = 0;
+    Class_0043C710_and_0043C730 heap(9);
+    if (GetHealth() > 0) {
+        if (!IsMainCharacter()) {
+            if (!m_CutSceneCharacter) {
+                behaviourGroup = GetBehaviourGroup();
+                behaviour = CreateScriptObject<AIBehavior>(0, "AI behavior");
+                m_BehaviourId = behaviour->GetId();
+                sub_00573FD0(m_BehaviourId);
+                behaviour->m_CharacterId = GetId();
+                behaviour->sub_004FA770(this);
+                behaviourGroup->vfunc_29(behaviour);
+                taskList = CreateScriptObject<GameGroup>(0, "AI task group");
+                m_TaskGroupId = taskList->GetId();
+                behaviourGroup->vfunc_29(taskList);
+                attackers = CreateScriptObject<GameSet>(0, "NPCAttackers");
+                behaviourGroup->vfunc_29(attackers);
+                sub_00574020(attackers);
+                if (m_Alert == 0) {
+                    sub_00577040(2);
+                }
+            }
+        } else {
+            attackers = CreateScriptObject<GameSet>(0, "NPCAttackers");
+            GetCleanupGroup()->vfunc_29(attackers);
+            sub_00574020(attackers);
+            CVManager::GetInstance()->m_Characters->vfunc_29(this);
+        }
+    }
+    weaponInventory = CreateScriptObject<GameSet>(0, "WeaponInventorySet");
+    m_WeaponInventoryId = weaponInventory->GetId();
+    weaponInventory->sub_004454A0("character", 0, this);
+    GetInventoryGroup()->vfunc_29(weaponInventory);
 }
 
 // ============================================================================

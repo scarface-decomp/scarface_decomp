@@ -1,8 +1,8 @@
 // ============================================================================
-// SCARFACE: THE WORLD IS YOURS — Retail PC Scarface.exe v1.00.2, engine/CopSpawnObject.cpp (7 verified)
+// SCARFACE: THE WORLD IS YOURS — Retail PC Scarface.exe v1.00.2, engine/CopSpawnObject.cpp (9 verified)
 // GENERATED from reports/verified_registry.json by portal/tools/registry_outputs.py. Do not edit.
-// PROGRESS: 7 of 10 functions matched (70.00%). NOT COMPLETE YET.
-// The 3 still to do are listed in their place in Original_Binary_Order_PC_1002.cpp as "// [TODO] address name (size)"
+// PROGRESS: 9 of 10 functions matched (90.00%). NOT COMPLETE YET.
+// The 1 still to do are listed in their place in Original_Binary_Order_PC_1002.cpp as "// [TODO] address name (size)"
 // lines, so you can see what is missing and where; matched ones are the C++ itself.
 // Every [VERIFIED] block compiled byte-for-byte with Microsoft (R) 32-bit C/C++ Optimizing Compiler Version 13.10.3052 for 80x86.
 // Blocks marked 'excerpt' are cut from the named source file and are built from that file;
@@ -34,6 +34,356 @@ public:
 void CopSpawnObject::vfunc_04()
 {
     sub_006043A0();
+}
+
+// ============================================================================
+// [VERIFIED] CopSpawnObject::vfunc_40 (0x005F3C10, 339 B)
+// By: RRutherrfordd (Founder) | Flags: /O2 /Ot /Oy /G7 /Gd /GR /EHsc /Zp4
+// ============================================================================
+// bin: pc
+// va: 0x005F3C10
+// verify: --match 'vfunc_40@CopSpawnObject@'
+// what: A cop spawner's object was culled: the matching spawned count goes down (DEA van, which also leaves
+// what: the vans-out list, SWAT van or car; SWAT, DEA or beat cop; helicopter).
+// tool: Claude Opus 5.5
+// Written from SPEC-024 (docs/cleanroom) and the game's own code.
+
+class CVTemplate;
+
+// A template record the spawners load.
+class CVLoadObject
+{
+public:
+    bool IsLoaded() const { return (m_State & 0x7F) == 0; }
+    CVTemplate* sub_006E9820();     // the streamed template
+    char m_Pad00[0x16];
+    unsigned char m_State;      // +0x16
+};
+
+class GameObject
+{
+public:
+    virtual void vfunc_00();
+};
+
+class VehicleObject : public GameObject
+{
+public:
+    CVTemplate* GetTemplate() const { return m_Template; }
+    char m_Pad04[0xA8];
+    CVTemplate* m_Template;     // +0xAC
+};
+
+class CharacterObject : public GameObject
+{
+public:
+    CVTemplate* GetTemplate() const { return m_Template; }
+    char m_Pad04[0xB0];
+    CVTemplate* m_Template;     // +0xB4
+};
+
+class GameSimObject : public GameObject
+{
+public:
+    void sub_0065AE30(void* spawner);       // set the spawner
+};
+
+class SpawnObject
+{
+public:
+    virtual void vfunc_00();
+    virtual void vfunc_01();
+    virtual void vfunc_02();
+    virtual void vfunc_03();
+    virtual void vfunc_04();
+    virtual void vfunc_05();
+    virtual void vfunc_06();
+    virtual void vfunc_07();
+    virtual void vfunc_08();
+    virtual void vfunc_09();
+    virtual void vfunc_10();
+    virtual void vfunc_11();
+    virtual void vfunc_12();
+    virtual void vfunc_13();
+    virtual void vfunc_14();
+    virtual void vfunc_15();
+    virtual void vfunc_16();
+    virtual void vfunc_17();
+    virtual void vfunc_18();
+    virtual void vfunc_19();
+    virtual void vfunc_20();
+    virtual void vfunc_21();
+    virtual void vfunc_22();
+    virtual void vfunc_23();
+    virtual void vfunc_24();
+    virtual void vfunc_25();
+    virtual void vfunc_26();
+    virtual void vfunc_27();
+    virtual void vfunc_28();
+    virtual void vfunc_29();
+    virtual void vfunc_30();
+    virtual void vfunc_31();
+    virtual void vfunc_32();
+    virtual void vfunc_33();
+    virtual void vfunc_34();
+    virtual void vfunc_35();
+    virtual void vfunc_36();
+    virtual void vfunc_37();
+    virtual void vfunc_38();
+    virtual void vfunc_39();
+    virtual void vfunc_40(GameObject* object, int type);
+    virtual void vfunc_41(GameObject* object, int type);
+    static unsigned int __cdecl sub_006043C0();     // start a timer
+    char m_Pad04[0x74];
+};
+
+class CopSpawnObject : public SpawnObject
+{
+public:
+    void vfunc_40(GameObject* object, int type);
+    void vfunc_41(GameObject* object, int type);
+    bool m_TemplatesFound;          // +0x78
+    CVLoadObject* m_Cops[3];        // +0x7C
+    bool m_CopsAcquired[3];         // +0x88
+    CVLoadObject* m_PatrolCar;      // +0x8C
+    bool m_PatrolCarAcquired;       // +0x90
+    CVLoadObject* m_SWATVan;        // +0x94
+    bool m_SWATVanAcquired;         // +0x98
+    CVLoadObject* m_DEAVan;         // +0x9C
+    bool m_DEAVanAcquired;          // +0xA0
+    CVLoadObject* m_SWAT[2];        // +0xA4
+    bool m_SWATAcquired[2];         // +0xAC
+    CVLoadObject* m_DEA[2];         // +0xB0
+    bool m_DEAAcquired[2];          // +0xB8
+    CVLoadObject* m_Helicopter;     // +0xBC
+    bool m_HelicopterAcquired;      // +0xC0
+    GameObject* m_DEAVans[2];       // +0xC4: the DEA vans out now
+    int m_Counts[6];                // +0xCC
+    int m_CopsSpawned;              // +0xE4
+    int m_CarsSpawned;              // +0xE8
+    int m_SWATVansSpawned;          // +0xEC
+    int m_DEAVansSpawned;           // +0xF0
+    int m_HelicoptersSpawned;       // +0xF4
+    int m_SWATSpawned;              // +0xF8
+    int m_DEASpawned;               // +0xFC
+    int m_Waiting[5];               // +0x100
+    unsigned int m_DEATimer;        // +0x114
+    float m_TimeBeforeDEA;          // +0x118
+    bool m_SpawnDEA;                // +0x11C
+    unsigned int m_HelicopterTimer; // +0x120
+    bool m_SpawnHelicopter;         // +0x124
+};
+
+void CopSpawnObject::vfunc_40(GameObject* object, int type)
+{
+    if (type == 1) {
+        CVTemplate* vehicleTemplate = static_cast<VehicleObject*>(object)->GetTemplate();
+        if (m_DEAVan->IsLoaded() && vehicleTemplate == m_DEAVan->sub_006E9820()) {
+            m_DEAVansSpawned--;
+            bool matched = false;
+            for (int i = 0; i < 2; i++) {
+                if (m_DEAVans[i] == object) {
+                    m_DEAVans[i] = 0;
+                    matched = true;
+                    break;
+                }
+            }
+        } else if (m_SWATVan->IsLoaded() && vehicleTemplate == m_SWATVan->sub_006E9820()) {
+            m_SWATVansSpawned--;
+        } else {
+            m_CarsSpawned--;
+        }
+    } else if (type == 0) {
+        CVTemplate* characterTemplate = static_cast<CharacterObject*>(object)->GetTemplate();
+        bool swat = false;
+        bool dea = false;
+        for (int i = 0; i < 2; i++) {
+            if (m_SWAT[i]->IsLoaded() && characterTemplate == m_SWAT[i]->sub_006E9820()) {
+                swat = true;
+            }
+        }
+        if (!swat) {
+            for (int i = 0; i < 2; i++) {
+                if (m_DEA[i]->IsLoaded() && characterTemplate == m_DEA[i]->sub_006E9820()) {
+                    dea = true;
+                }
+            }
+        }
+        swat ? m_SWATSpawned-- : dea ? m_DEASpawned-- : m_CopsSpawned--;
+    } else if (type == 4) {
+        m_HelicoptersSpawned--;
+    }
+}
+
+// ============================================================================
+// [VERIFIED] CopSpawnObject::vfunc_41 (0x005F3D70, 302 B)
+// By: RRutherrfordd (Founder) | Flags: /O2 /Ot /Oy /G7 /Gd /GR /EHsc /Zp4
+// ============================================================================
+// bin: pc
+// va: 0x005F3D70
+// verify: --match 'vfunc_41@CopSpawnObject@'
+// what: A cop spawner's object was killed: the matching spawned count goes down (DEA van, which also leaves
+// what: the vans-out list, or car; SWAT or beat cop; helicopter, which restarts its timer); the object forgets its spawner.
+// tool: Claude Opus 5.5
+// Written from SPEC-024 (docs/cleanroom) and the game's own code.
+
+class CVTemplate;
+
+// A template record the spawners load.
+class CVLoadObject
+{
+public:
+    bool IsLoaded() const { return (m_State & 0x7F) == 0; }
+    CVTemplate* sub_006E9820();     // the streamed template
+    char m_Pad00[0x16];
+    unsigned char m_State;      // +0x16
+};
+
+class GameObject
+{
+public:
+    virtual void vfunc_00();
+};
+
+class VehicleObject : public GameObject
+{
+public:
+    CVTemplate* GetTemplate() const { return m_Template; }
+    char m_Pad04[0xA8];
+    CVTemplate* m_Template;     // +0xAC
+};
+
+class CharacterObject : public GameObject
+{
+public:
+    CVTemplate* GetTemplate() const { return m_Template; }
+    char m_Pad04[0xB0];
+    CVTemplate* m_Template;     // +0xB4
+};
+
+class GameSimObject : public GameObject
+{
+public:
+    void sub_0065AE30(void* spawner);       // set the spawner
+};
+
+class SpawnObject
+{
+public:
+    virtual void vfunc_00();
+    virtual void vfunc_01();
+    virtual void vfunc_02();
+    virtual void vfunc_03();
+    virtual void vfunc_04();
+    virtual void vfunc_05();
+    virtual void vfunc_06();
+    virtual void vfunc_07();
+    virtual void vfunc_08();
+    virtual void vfunc_09();
+    virtual void vfunc_10();
+    virtual void vfunc_11();
+    virtual void vfunc_12();
+    virtual void vfunc_13();
+    virtual void vfunc_14();
+    virtual void vfunc_15();
+    virtual void vfunc_16();
+    virtual void vfunc_17();
+    virtual void vfunc_18();
+    virtual void vfunc_19();
+    virtual void vfunc_20();
+    virtual void vfunc_21();
+    virtual void vfunc_22();
+    virtual void vfunc_23();
+    virtual void vfunc_24();
+    virtual void vfunc_25();
+    virtual void vfunc_26();
+    virtual void vfunc_27();
+    virtual void vfunc_28();
+    virtual void vfunc_29();
+    virtual void vfunc_30();
+    virtual void vfunc_31();
+    virtual void vfunc_32();
+    virtual void vfunc_33();
+    virtual void vfunc_34();
+    virtual void vfunc_35();
+    virtual void vfunc_36();
+    virtual void vfunc_37();
+    virtual void vfunc_38();
+    virtual void vfunc_39();
+    virtual void vfunc_40(GameObject* object, int type);
+    virtual void vfunc_41(GameObject* object, int type);
+    static unsigned int __cdecl sub_006043C0();     // start a timer
+    char m_Pad04[0x74];
+};
+
+class CopSpawnObject : public SpawnObject
+{
+public:
+    void vfunc_40(GameObject* object, int type);
+    void vfunc_41(GameObject* object, int type);
+    bool m_TemplatesFound;          // +0x78
+    CVLoadObject* m_Cops[3];        // +0x7C
+    bool m_CopsAcquired[3];         // +0x88
+    CVLoadObject* m_PatrolCar;      // +0x8C
+    bool m_PatrolCarAcquired;       // +0x90
+    CVLoadObject* m_SWATVan;        // +0x94
+    bool m_SWATVanAcquired;         // +0x98
+    CVLoadObject* m_DEAVan;         // +0x9C
+    bool m_DEAVanAcquired;          // +0xA0
+    CVLoadObject* m_SWAT[2];        // +0xA4
+    bool m_SWATAcquired[2];         // +0xAC
+    CVLoadObject* m_DEA[2];         // +0xB0
+    bool m_DEAAcquired[2];          // +0xB8
+    CVLoadObject* m_Helicopter;     // +0xBC
+    bool m_HelicopterAcquired;      // +0xC0
+    GameObject* m_DEAVans[2];       // +0xC4: the DEA vans out now
+    int m_Counts[6];                // +0xCC
+    int m_CopsSpawned;              // +0xE4
+    int m_CarsSpawned;              // +0xE8
+    int m_SWATVansSpawned;          // +0xEC
+    int m_DEAVansSpawned;           // +0xF0
+    int m_HelicoptersSpawned;       // +0xF4
+    int m_SWATSpawned;              // +0xF8
+    int m_DEASpawned;               // +0xFC
+    int m_Waiting[5];               // +0x100
+    unsigned int m_DEATimer;        // +0x114
+    float m_TimeBeforeDEA;          // +0x118
+    bool m_SpawnDEA;                // +0x11C
+    unsigned int m_HelicopterTimer; // +0x120
+    bool m_SpawnHelicopter;         // +0x124
+};
+
+void CopSpawnObject::vfunc_41(GameObject* object, int type)
+{
+    if (type == 1) {
+        CVTemplate* vehicleTemplate = static_cast<VehicleObject*>(object)->GetTemplate();
+        if (m_DEAVan->IsLoaded() && vehicleTemplate == m_DEAVan->sub_006E9820()) {
+            m_DEAVansSpawned--;
+            bool matched = false;
+            for (int i = 0; i < 2; i++) {
+                if (m_DEAVans[i] == object) {
+                    m_DEAVans[i] = 0;
+                    matched = true;
+                    break;
+                }
+            }
+        } else {
+            m_CarsSpawned--;
+        }
+    } else if (type == 0) {
+        CVTemplate* characterTemplate = static_cast<CharacterObject*>(object)->GetTemplate();
+        bool swat = false;
+        for (int i = 0; i < 2; i++) {
+            if (m_SWAT[i]->IsLoaded() && characterTemplate == m_SWAT[i]->sub_006E9820()) {
+                swat = true;
+            }
+        }
+        swat ? m_SWATSpawned-- : m_CopsSpawned--;
+    } else if (type == 4) {
+        m_HelicoptersSpawned--;
+        m_HelicopterTimer = SpawnObject::sub_006043C0();
+    }
+    ((GameSimObject*)object)->sub_0065AE30(0);
 }
 
 // ============================================================================

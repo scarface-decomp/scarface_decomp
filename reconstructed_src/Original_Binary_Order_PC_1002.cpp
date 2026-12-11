@@ -1,8 +1,8 @@
 // ============================================================================
 // SCARFACE: THE WORLD IS YOURS — Retail PC Scarface.exe v1.00.2, every function in address order
 // GENERATED from reports/verified_registry.json by portal/tools/registry_outputs.py. Do not edit.
-// PROGRESS: 17,446 of 23,797 functions matched (73.31%). NOT COMPLETE YET.
-// The 6,351 still to do are listed in their place below as "// [TODO] address name (size)"
+// PROGRESS: 17,464 of 23,797 functions matched (73.39%). NOT COMPLETE YET.
+// The 6,333 still to do are listed in their place below as "// [TODO] address name (size)"
 // lines, so you can see what is missing and where; matched ones are the C++ itself.
 // Every [VERIFIED] block compiled byte-for-byte with Microsoft (R) 32-bit C/C++ Optimizing Compiler Version 13.10.3052 for 80x86.
 // Blocks marked 'excerpt' are cut from the named source file and are built from that file;
@@ -266780,7 +266780,158 @@ void GenericCharacterCamera::sub_00563D30(Class_00563500& output, CharacterObjec
     }
 }
 
-// [TODO] 0x00563FF0 sub_00563FF0 (350 B)
+// ============================================================================
+// [VERIFIED] sub_00563FF0 (0x00563FF0, 350 B)
+// By: RRutherrfordd (Founder) | Flags: /O2 /Ot /Oy /G7 /Gd /GR /EHsc /Zp4
+// ============================================================================
+// bin: pc
+// va: 0x00563FF0
+// what: Rage camera shake: while rage is on, nudges the camera's angles by a random amount, always the
+// what: full shake size either way (+0x1C0 across, +0x1C4 up and down).
+// tool: Claude Opus 5.5
+// Written from SPEC-024 (docs/cleanroom) and the game's own code.
+
+#include <math.h>
+
+namespace math {
+struct Vector
+{
+    float x;
+    float y;
+    float z;
+    Vector() {}
+    Vector(float ax, float ay, float az) : x(ax), y(ay), z(az) {}
+    Vector& operator=(const Vector& o)
+    {
+        x = o.x;
+        y = o.y;
+        z = o.z;
+        return *this;
+    }
+    float NormalizeSafe();
+    float Magnitude() const { return sqrtf(x * x + y * y + z * z); }
+    void Scale(float s)
+    {
+        x *= s;
+        y *= s;
+        z *= s;
+    }
+    Vector& operator-=(const Vector& o)
+    {
+        x -= o.x;
+        y -= o.y;
+        z -= o.z;
+        return *this;
+    }
+};
+}
+
+inline float Abs(float value)
+{
+    *(int*)&value &= 0x7FFFFFFF;
+    return value;
+}
+
+inline float Cos(float value) { return (float)cos(value); }
+inline float DegreesToRadians(float degrees) { return degrees * 3.14159265f / 180.0f; }
+
+// Radius, heading and pitch of a direction.
+class Class_00561F30_Polar
+{
+public:
+    Class_00561F30_Polar() {}
+    float m_Radius;
+    float m_Horizontal;
+    float m_Vertical;
+};
+
+void sub_00561F30(const math::Vector& direction, Class_00561F30_Polar& polar);
+
+inline void ToPolar(const math::Vector& direction, float& radius, float& horizontal, float& vertical)
+{
+    Class_00561F30_Polar polar;
+    sub_00561F30(direction, polar);
+    radius = polar.m_Radius;
+    horizontal = polar.m_Horizontal;
+    vertical = polar.m_Vertical;
+}
+
+// The per-frame camera request.
+class Class_00563500
+{
+public:
+    void sub_00563500(float& horizontal, float& vertical) const;   // get angles
+    void SetAngles(float horizontal, float vertical);
+    mutable math::Vector m_Direction;   // +0x00
+    mutable float m_Horizontal;         // +0x0C
+    mutable float m_Vertical;           // +0x10
+    float m_Speed;                      // +0x14
+    mutable bool m_CartesianValid;      // +0x18
+    mutable bool m_PolarValid;          // +0x19
+    bool m_Pitch;                       // +0x1A
+};
+
+void Class_00563500::sub_00563500(float& horizontal, float& vertical) const
+{
+    if (!m_PolarValid) {
+        float radius;
+        ToPolar(m_Direction, radius, m_Horizontal, m_Vertical);
+        m_PolarValid = true;
+    }
+    horizontal = m_Horizontal;
+    vertical = m_Vertical;
+}
+
+void Class_00563500::SetAngles(float horizontal, float vertical)
+{
+    m_Horizontal = horizontal;
+    m_Vertical = vertical;
+    m_PolarValid = true;
+    m_CartesianValid = false;
+}
+
+// The engine's random-number generator (Randomizer); its constructor takes a seed.
+class Class_006604D0
+{
+public:
+    Class_006604D0(int seed = 0);
+    float sub_0042B070(float minimum, float maximum);   // a float in the range
+    char m_Data[8];
+};
+
+class RageState
+{
+public:
+    static bool __cdecl sub_005865E0();     // is rage on
+};
+
+class GenericCharacterCamera
+{
+public:
+    void sub_00563FF0(Class_00563500& output, float step);
+    char m_Pad00[0x1C0];
+    float m_RageShakeHorizontal;    // +0x1C0
+    float m_RageShakeVertical;      // +0x1C4
+};
+
+void GenericCharacterCamera::sub_00563FF0(Class_00563500& output, float step)
+{
+    static Class_006604D0 random;
+    if (RageState::sub_005865E0()) {
+        float horizontal = random.sub_0042B070(-m_RageShakeHorizontal, m_RageShakeHorizontal);
+        float vertical = random.sub_0042B070(-m_RageShakeVertical, m_RageShakeVertical);
+        if (horizontal > 0) horizontal = m_RageShakeHorizontal;
+        if (horizontal < 0) horizontal = -m_RageShakeHorizontal;
+        if (vertical > 0) vertical = m_RageShakeVertical;
+        if (vertical < 0) vertical = -m_RageShakeVertical;
+        float horizontalAngle, verticalAngle;
+        output.sub_00563500(horizontalAngle, verticalAngle);
+        horizontalAngle += horizontal;
+        verticalAngle += vertical;
+        output.SetAngles(horizontalAngle, verticalAngle);
+    }
+}
+
 // ============================================================================
 // [VERIFIED] sub_00564150 (0x00564150, 822 B)
 // By: RRutherrfordd (Founder) | Flags: /O2 /Ot /Oy /G7 /Gd /GR /EHsc /Zp4
@@ -268872,7 +269023,233 @@ void Class_00565060_Input::sub_00565060(float threshold, float speedUpTime, floa
     }
 }
 
-// [TODO] 0x00565260 sub_00565260 (977 B)
+// ============================================================================
+// [VERIFIED] sub_00565260 = GenericCharacterCamera::GenericCharacterCamera (0x00565260, 977 B)
+// By: RRutherrfordd (Founder) | Flags: /O2 /Ot /Oy /G6 /Gd /GR /EHsc /Zp4
+// ============================================================================
+// bin: pc
+// va: 0x00565260
+// verify: --match '??0GenericCharacterCamera@@'
+// what: The character camera's constructor: every tunable starts at its default (speeds, fields of view,
+// what: reticle pulls, stick acceleration), then the base camera is marked a character camera and given the field of view.
+// tool: Claude Opus 5.5
+// Written from SPEC-024 (docs/cleanroom) and the game's own code.
+
+struct Vector
+{
+    float x;
+    float y;
+    float z;
+    Vector(float ax, float ay, float az) : x(ax), y(ay), z(az) {}
+};
+
+
+// A script handle kept from a pointer (the action map); its constructor from a pointer is out of line.
+class Class_004BF590
+{
+public:
+    Class_004BF590(void* object);
+    unsigned int m_Handle;
+};
+
+// A script handle whose default constructor stores 0.
+class Class_ScriptHandle
+{
+public:
+    Class_ScriptHandle() : m_Handle(0) {}
+    unsigned int m_Handle;
+};
+
+// A minimum/maximum pair.
+class Class_004BF1E0
+{
+public:
+    Class_004BF1E0(float minimum, float maximum);
+    float m_Minimum;
+    float m_Maximum;
+};
+
+class CameraObject
+{
+public:
+    CameraObject(const char* name, int allocator);      // 0x00561730
+    virtual ~CameraObject();
+    void SetFOV(float degrees);                                 // 0x005616E0
+    char m_Pad04[0x7C];
+    int m_CameraType;       // +0x80
+    char m_Pad84[0x28];
+};
+
+struct Class_GenericCharacterCamera_Input
+{
+    Class_GenericCharacterCamera_Input()
+        : m_ActionMap(0), m_LeftX(0.0f), m_LeftY(0.0f), m_RightX(0.0f), m_RightY(0.0f),
+          m_RightXSpeedUp(0.0f), m_LastRightX(0.0f), m_LastRightY(0.0f), m_Lock(false), m_Recenter(false)
+    {
+    }
+    Class_004BF590 m_ActionMap; // +0x00
+    float m_LeftX;              // +0x04
+    float m_LeftY;              // +0x08
+    float m_RightX;             // +0x0C
+    float m_RightY;             // +0x10
+    float m_RightXSpeedUp;      // +0x14
+    float m_LastRightX;         // +0x18
+    float m_LastRightY;         // +0x1C
+    bool m_Lock;                // +0x20
+    bool m_Recenter;            // +0x21
+};
+
+class GenericCharacterCamera : public CameraObject
+{
+public:
+    GenericCharacterCamera(const char* name, int allocator);
+    virtual ~GenericCharacterCamera();
+    Class_GenericCharacterCamera_Input m_Input;     // +0x0AC
+    float m_VehicleHeading;         // +0x0D0
+    float m_PitchA;                 // +0x0D4
+    float m_PitchB;                 // +0x0D8
+    float m_PitchC;                 // +0x0DC
+    Class_004BF1E0 m_PitchRangeA;   // +0x0E0
+    Class_004BF1E0 m_PitchRangeB;   // +0x0E8
+    int m_Mode;                     // +0x0F0
+    bool m_ModeChanged;             // +0x0F4
+    Vector m_HeadPoint;             // +0x0F8
+    Vector m_GunPoint;              // +0x104
+    Vector m_Offset0;               // +0x110
+    Vector m_Offset1;               // +0x11C
+    Vector m_Offset2;               // +0x128
+    Vector m_Offset3;               // +0x134
+    Vector m_Offset4;               // +0x140
+    Vector m_Offset5;               // +0x14C
+    Vector m_RocketOffset;          // +0x158
+    float m_FOVOutside;             // +0x164
+    float m_FOV1;                   // +0x168
+    float m_FOV2;                   // +0x16C
+    float m_FOV3;                   // +0x170
+    float m_FOV4;                   // +0x174
+    float m_FOV5;                   // +0x178
+    float m_FOV6;                   // +0x17C
+    float m_FollowTurnSpeed;        // +0x180
+    float m_FreeLookSpeedX;         // +0x184
+    float m_FreeLookSpeedY;         // +0x188
+    float m_GunSpeedX;              // +0x18C
+    float m_GunSpeedY;              // +0x190
+    float m_RageSpeedX;             // +0x194
+    float m_RageSpeedY;             // +0x198
+    float m_NearStrafePull;         // +0x19C
+    float m_UnderStrafePull;        // +0x1A0
+    float m_NearPanPull;            // +0x1A4
+    float m_UnderPanPull;           // +0x1A8
+    float m_OffsetTimeConstant;     // +0x1AC
+    float m_SniperEntryA;           // +0x1B0
+    float m_SniperEntryB;           // +0x1B4
+    float m_SniperOffsetA;          // +0x1B8
+    float m_SniperOffsetB;          // +0x1BC
+    float m_RageShakeHorizontal;    // +0x1C0
+    float m_RageShakeVertical;      // +0x1C4
+    float m_LockedCorrectionA;      // +0x1C8
+    float m_LockedCorrectionB;      // +0x1CC
+    float m_StickThreshold;         // +0x1D0
+    float m_SpeedUpTime;            // +0x1D4
+    float m_SlowDownTime;           // +0x1D8
+    float m_MaxStickSpeedUp;        // +0x1DC
+    float m_MinHeight;              // +0x1E0
+    float m_MaxHeight;              // +0x1E4
+    float m_LastHorizontal;         // +0x1E8
+    float m_LastVertical;           // +0x1EC
+    float m_HorizontalSpeed;        // +0x1F0
+    float m_VerticalSpeed;          // +0x1F4
+    bool m_Flag1F8;                 // +0x1F8
+    bool m_Flag1F9;                 // +0x1F9
+    float m_SniperEntryAngleA;      // +0x1FC
+    float m_SniperEntryAngleB;      // +0x200
+    float m_BlendTimer;             // +0x204
+    float m_BlendTimeConstant;      // +0x208
+    float m_RecoilKickA;            // +0x20C
+    float m_RecoilKickB;            // +0x210
+    float m_RecoilTime;             // +0x214
+    Vector m_Recoil;                // +0x218
+    float m_SwayDisplacementA;      // +0x224
+    float m_SwayDisplacementB;      // +0x228
+    float m_SwaySpeedA;             // +0x22C
+    float m_SwaySpeedB;             // +0x230
+    bool m_Indoors;                 // +0x234
+    bool m_Flag235;                 // +0x235
+    bool m_Flag236;                 // +0x236
+    bool m_Flag237;                 // +0x237
+    Vector m_RecenterDirection;     // +0x238
+    float m_CurrentFOV;             // +0x244
+    float m_BasePitch;              // +0x248
+    Vector m_UnrotatedOffset;       // +0x24C
+    Vector m_LastPosition;          // +0x258
+    Vector m_MeleeOffset;           // +0x264
+    Vector m_BlendTarget;           // +0x270
+    Vector m_PreviousTarget;        // +0x27C
+    int m_SnapObject;               // +0x288
+    Class_ScriptHandle m_Character; // +0x28C
+    Vector m_LastTargetPosition;    // +0x290
+    float m_LockOnLag;              // +0x29C
+    bool m_NewTarget;               // +0x2A0
+    bool m_Flag2A1;                 // +0x2A1
+    bool m_Snap;                    // +0x2A2
+    bool m_SnapRequested;           // +0x2A3
+    bool m_MainCharacterVisible;    // +0x2A4
+    bool m_Tutorial;                // +0x2A5
+    float m_TutorialLimits[4];      // +0x2A8
+};
+
+GenericCharacterCamera::GenericCharacterCamera(const char* name, int allocator)
+    : CameraObject(name, allocator),
+      m_Input(),
+      m_VehicleHeading(0.f),
+      m_PitchA(0.0f), m_PitchB(0.0f), m_PitchC(0.0f),
+      m_PitchRangeA(-45.0f, 45.0f),
+      m_PitchRangeB(-45.0f, 45.0f),
+      m_Mode(0),
+      m_ModeChanged(false),
+      m_HeadPoint(0.f, 0.f, 0.f), m_GunPoint(0.f, 0.f, 0.f),
+      m_Offset0(0.f, 0.f, 0.f), m_Offset1(0.f, 0.f, 0.f), m_Offset2(0.f, 0.f, 0.f),
+      m_Offset3(0.f, 0.f, 0.f), m_Offset4(0.f, 0.f, 0.f), m_Offset5(0.f, 0.f, 0.f),
+      m_RocketOffset(0.f, 0.f, 0.f),
+      m_FOVOutside(60.0f), m_FOV1(60.0f), m_FOV2(60.0f), m_FOV3(60.0f), m_FOV4(60.0f), m_FOV5(60.0f), m_FOV6(60.0f),
+      m_FollowTurnSpeed(60.0f),
+      m_FreeLookSpeedX(200.0f), m_FreeLookSpeedY(100.0f),
+      m_GunSpeedX(150.0f), m_GunSpeedY(100.0f),
+      m_RageSpeedX(300.0f), m_RageSpeedY(100.0f),
+      m_NearStrafePull(0.5f), m_UnderStrafePull(0.7f), m_NearPanPull(0.5f), m_UnderPanPull(0.7f),
+      m_OffsetTimeConstant(0.1f),
+      m_SniperEntryA(0.0f), m_SniperEntryB(0.0f), m_SniperOffsetA(0.0f), m_SniperOffsetB(0.0f),
+      m_RageShakeHorizontal(0.0f), m_RageShakeVertical(0.0f),
+      m_LockedCorrectionA(3.0f), m_LockedCorrectionB(7.0f),
+      m_StickThreshold(0.9f), m_SpeedUpTime(1.0f), m_SlowDownTime(0.1f), m_MaxStickSpeedUp(3.0f),
+      m_MinHeight(0.0f), m_MaxHeight(0.0f),
+      m_LastHorizontal(0.f), m_LastVertical(0.f), m_HorizontalSpeed(0.f), m_VerticalSpeed(0.f),
+      m_Flag1F8(false), m_Flag1F9(false),
+      m_SniperEntryAngleA(0.f), m_SniperEntryAngleB(0.f),
+      m_SwayDisplacementA(0.f), m_SwayDisplacementB(0.f), m_SwaySpeedA(0.f), m_SwaySpeedB(0.f),
+      m_BlendTimer(0.f), m_BlendTimeConstant(0.f),
+      m_RecoilKickA(0.f), m_RecoilKickB(0.f), m_RecoilTime(0.f),
+      m_Recoil(0.f, 0.f, 0.f),
+      m_Indoors(false),
+      m_Flag235(false), m_Flag236(false), m_Flag237(false),
+      m_RecenterDirection(1.f, 0.f, 0.f),
+      m_CurrentFOV(m_FOVOutside),
+      m_UnrotatedOffset(0.f, 0.f, 0.f), m_LastPosition(0.f, 0.f, 0.f), m_MeleeOffset(0.f, 0.f, 0.f),
+      m_BlendTarget(0.f, 0.f, 0.f),
+      m_PreviousTarget(0.f, 0.f, 0.f),
+      m_SnapObject(0),
+      m_LastTargetPosition(0.f, 0.f, 0.f),
+      m_LockOnLag(0.1f),
+      m_NewTarget(true),
+      m_Flag2A1(false),
+      m_Snap(false), m_SnapRequested(false),
+      m_MainCharacterVisible(true),
+      m_Tutorial(false)
+{
+    m_CameraType = 1;
+    SetFOV(m_CurrentFOV);
+}
+
 // ============================================================================
 // [VERIFIED] GenericCharacterCamera::vfunc_37 (0x00565640, 110 B)
 // By: dnb4ever | Flags: /O2 /Ot /Oy /G7 /Gd /GR /EHsc /Zp4
@@ -269499,8 +269876,581 @@ void GenericCharacterCamera::sub_00565F20(Class_00563500& request, float step)
     request.SetAngles(horizontal, vertical);
 }
 
-// [TODO] 0x00565FD0 sub_00565FD0 (998 B)
-// [TODO] 0x005663C0 GenericCharacterCamera::vfunc_08 (776 B)
+// ============================================================================
+// [VERIFIED] sub_00565FD0 (0x00565FD0, 998 B)
+// By: RRutherrfordd (Founder) | Flags: /O2 /Ot /Oy /G7 /Gd /GR /EHsc /Zp4
+// ============================================================================
+// bin: pc
+// va: 0x00565FD0
+// what: Free-look and gun camera: turns by the right stick at the mode's speed (gun, sniper scope or rage),
+// what: and near an enemy blends the turn toward following the target as the character moves.
+// tool: Claude Opus 5.5
+// Written from SPEC-024 (docs/cleanroom) and the game's own code.
+
+#include <math.h>
+
+namespace math {
+struct Vector
+{
+    float x;
+    float y;
+    float z;
+    Vector() {}
+    Vector(float ax, float ay, float az) : x(ax), y(ay), z(az) {}
+    Vector& operator=(const Vector& o)
+    {
+        x = o.x;
+        y = o.y;
+        z = o.z;
+        return *this;
+    }
+    float NormalizeSafe();
+    bool sub_00660770(const Vector& other, float tolerance) const;      // equal within a tolerance
+    Vector operator+(const Vector& o) const { return Vector(x + o.x, y + o.y, z + o.z); }
+    Vector operator-(const Vector& o) const { return Vector(x - o.x, y - o.y, z - o.z); }
+    Vector operator*(float s) const { return Vector(x * s, y * s, z * s); }
+    float Magnitude() const { return sqrtf(x * x + y * y + z * z); }
+    void Scale(float s)
+    {
+        x *= s;
+        y *= s;
+        z *= s;
+    }
+    Vector& operator-=(const Vector& o)
+    {
+        x -= o.x;
+        y -= o.y;
+        z -= o.z;
+        return *this;
+    }
+};
+}
+
+inline float Abs(float value)
+{
+    *(int*)&value &= 0x7FFFFFFF;
+    return value;
+}
+
+inline float Cos(float value) { return (float)cos(value); }
+inline float DegreesToRadians(float degrees) { return degrees * 3.14159265f / 180.0f; }
+
+// Radius, heading and pitch of a direction.
+class Class_00561F30_Polar
+{
+public:
+    Class_00561F30_Polar() {}
+    float m_Radius;
+    float m_Horizontal;
+    float m_Vertical;
+};
+
+void sub_00561F30(const math::Vector& direction, Class_00561F30_Polar& polar);
+
+inline void ToPolar(const math::Vector& direction, float& radius, float& horizontal, float& vertical)
+{
+    Class_00561F30_Polar polar;
+    sub_00561F30(direction, polar);
+    radius = polar.m_Radius;
+    horizontal = polar.m_Horizontal;
+    vertical = polar.m_Vertical;
+}
+
+// The per-frame camera request.
+class Class_00563500
+{
+public:
+    void sub_00563500(float& horizontal, float& vertical) const;   // get angles
+    void SetAngles(float horizontal, float vertical);
+    void SetSpeed(float speed);
+    void SetPitch(bool pitch);
+    mutable math::Vector m_Direction;   // +0x00
+    mutable float m_Horizontal;         // +0x0C
+    mutable float m_Vertical;           // +0x10
+    float m_Speed;                      // +0x14
+    mutable bool m_CartesianValid;      // +0x18
+    mutable bool m_PolarValid;          // +0x19
+    bool m_Pitch;                       // +0x1A
+};
+
+void Class_00563500::sub_00563500(float& horizontal, float& vertical) const
+{
+    if (!m_PolarValid) {
+        float radius;
+        ToPolar(m_Direction, radius, m_Horizontal, m_Vertical);
+        m_PolarValid = true;
+    }
+    horizontal = m_Horizontal;
+    vertical = m_Vertical;
+}
+
+void Class_00563500::SetAngles(float horizontal, float vertical)
+{
+    m_Horizontal = horizontal;
+    m_Vertical = vertical;
+    m_PolarValid = true;
+    m_CartesianValid = false;
+}
+
+
+void Class_00563500::SetSpeed(float speed)
+{
+    m_Speed = speed;
+}
+
+void Class_00563500::SetPitch(bool pitch)
+{
+    m_Pitch = pitch;
+}
+
+float __cdecl sub_00561850(float angle, float rangeStart);     // wrap an angle
+
+inline float WrapAngle(float angle) { return sub_00561850(angle, -3.14159265f); }
+inline float SignedSquare(float value) { return value * Abs(value); }
+inline float Lerp(float t, float a, float b) { return a + (b - a) * t; }
+
+// A script object kept by its handle (two words); 0x004BF5D0 turns it into a pointer.
+struct Class_004BF5D0
+{
+    void* sub_004BF5D0(int id);
+    void* Get() { return sub_004BF5D0(m_Id); }
+    unsigned int m_Handle;
+    int m_Id;
+};
+
+extern "C" Class_004BF5D0 DAT_00825264;     // the sniper state
+extern "C" Class_004BF5D0 DAT_0082526C;     // the targeting object
+
+class GameSimObject
+{
+public:
+    const math::Vector& GetPosition() const { return m_Position; }
+    char m_Pad00[0x64];
+    math::Vector m_Position;    // +0x64
+};
+
+class SniperState
+{
+public:
+    float sub_0058AD30();       // horizontal camera speed
+    float sub_0058AD40();       // vertical camera speed
+};
+
+class Targeting
+{
+public:
+    bool sub_006113D0(GameSimObject** target = 0) const;    // reticle near an enemy
+    bool sub_006113A0(GameSimObject** target = 0) const;    // reticle over an enemy
+};
+
+class RageState
+{
+public:
+    static bool __cdecl sub_005865E0();     // is rage on
+};
+
+class CharacterObject : public GameSimObject
+{
+public:
+    bool IsSniping() const;                         // 0x005729C0
+    const math::Vector& sub_00572E60() const;       // the velocity
+};
+
+struct Class_GenericCharacterCamera_Input
+{
+    unsigned int m_ActionMap;   // +0x00
+    float m_LeftX;              // +0x04
+    float m_LeftY;              // +0x08
+    float m_RightX;             // +0x0C
+    float m_RightY;             // +0x10
+    float m_RightXSpeedUp;      // +0x14
+    float m_LastRightX;         // +0x18
+    float m_LastRightY;         // +0x1C
+    bool m_Lock;                // +0x20
+    bool m_Recenter;            // +0x21
+};
+
+class GenericCharacterCamera
+{
+public:
+    void sub_00565FD0(Class_00563500& output, CharacterObject* character, float step);
+    char m_Pad00[0xAC];
+    Class_GenericCharacterCamera_Input m_Input;     // +0xAC
+    char m_PadD0[0x20];
+    int m_Mode;                     // +0xF0
+    char m_PadF4[0x90];
+    float m_FreeLookSpeedX;         // +0x184
+    float m_FreeLookSpeedY;         // +0x188
+    float m_GunSpeedX;              // +0x18C
+    float m_GunSpeedY;              // +0x190
+    float m_RageSpeedX;             // +0x194
+    float m_RageSpeedY;             // +0x198
+    float m_NearStrafePull;         // +0x19C
+    float m_UnderStrafePull;        // +0x1A0
+    float m_NearPanPull;            // +0x1A4
+    float m_UnderPanPull;           // +0x1A8
+    char m_Pad1AC[0x30];
+    float m_MaxStickSpeedUp;        // +0x1DC
+    char m_Pad1E0[8];
+    float m_LastHorizontal;         // +0x1E8
+    float m_LastVertical;           // +0x1EC
+};
+
+void GenericCharacterCamera::sub_00565FD0(Class_00563500& output, CharacterObject* character, float step)
+{
+    SniperState* sniper = (SniperState*)DAT_00825264.Get();
+    Targeting* targeting = (Targeting*)DAT_0082526C.Get();
+    float wantedVertical = m_LastVertical;
+    float wantedHorizontal = m_LastHorizontal;
+    float speedX = m_FreeLookSpeedX;
+    float speedY = m_FreeLookSpeedY;
+    float accelerationLimit = m_MaxStickSpeedUp;
+    GameSimObject* target = 0;
+    bool slowOverTarget = false;
+    if (m_Mode == 5) {
+        speedX = m_GunSpeedX;
+        speedY = m_GunSpeedY;
+    } else if (character->IsSniping()) {
+        speedX = sniper->sub_0058AD30();
+        speedY = sniper->sub_0058AD40();
+    } else if (RageState::sub_005865E0()) {
+        speedX = m_RageSpeedX;
+        speedY = m_RageSpeedY;
+        accelerationLimit = 1.0f;
+    } else if (targeting->sub_006113D0(&target) && target != 0) {
+        slowOverTarget = true;
+    }
+    float controlX = SignedSquare(m_Input.m_RightX) + m_Input.m_RightXSpeedUp * (accelerationLimit - 1.0f);
+    float controlY = SignedSquare(m_Input.m_RightY);
+    float rotationX = controlX * DegreesToRadians(speedX) * step;
+    float rotationY = controlY * DegreesToRadians(speedY) * step;
+    if (slowOverTarget) {
+        math::Vector targetPosition = target->GetPosition();
+        const math::Vector& velocity = character->sub_00572E60();
+        const float verySlow = 0.01f;
+        float targetRotationX = 0.0f;
+        float targetRotationY = 0.0f;
+        if (!velocity.sub_00660770(math::Vector(0.0f, 0.0f, 0.0f), verySlow)) {
+            math::Vector position0 = character->GetPosition();
+            math::Vector position1 = position0 + velocity * step;
+            Class_00561F30_Polar polar0, polar1;
+            sub_00561F30(targetPosition - position0, polar0);
+            sub_00561F30(targetPosition - position1, polar1);
+            targetRotationX = WrapAngle(polar1.m_Horizontal - polar0.m_Horizontal);
+            targetRotationY = polar1.m_Vertical - polar0.m_Vertical;
+        }
+        float strafePull = m_NearStrafePull;
+        float panPull = m_NearPanPull;
+        if (targeting->sub_006113A0(0)) {
+            strafePull = m_UnderStrafePull;
+            panPull = m_UnderPanPull;
+        }
+        float panFraction, blend;
+        panFraction = 0.0f;
+        if (rotationX != 0.0f) {
+            panFraction = Abs(rotationX) / (Abs(targetRotationX) + Abs(rotationX));
+        }
+        blend = Lerp(panFraction, strafePull, panPull);
+        rotationX = Lerp(blend, rotationX, targetRotationX);
+        panFraction = 0.0f;
+        if (rotationY != 0.0f) {
+            panFraction = Abs(rotationY) / (Abs(targetRotationY) + Abs(rotationY));
+        }
+        blend = Lerp(panFraction, strafePull, panPull);
+        rotationY = Lerp(blend, rotationY, targetRotationY);
+    }
+    wantedHorizontal += rotationX;
+    wantedVertical += rotationY;
+    output.SetAngles(wantedHorizontal, wantedVertical);
+    output.SetSpeed(-1.0f);
+    output.SetPitch(true);
+}
+
+// ============================================================================
+// [VERIFIED] GenericCharacterCamera::vfunc_08 (0x005663C0, 776 B)
+// By: RRutherrfordd (Founder) | Flags: /O2 /Ot /Oy /G7 /Gd /GR /EHsc /Zp4
+// ============================================================================
+// bin: pc
+// va: 0x005663C0
+// verify: --match 'vfunc_08@GenericCharacterCamera@'
+// what: The character camera's update before physics: follows the character's pitch and offset (snapping
+// what: when asked), reads the stick, runs the current mode and the limits, then points the camera.
+// tool: Claude Opus 5.5
+// Written from SPEC-024 (docs/cleanroom) and the game's own code.
+
+#include <math.h>
+
+namespace math {
+struct Vector
+{
+    float x;
+    float y;
+    float z;
+    Vector() {}
+    Vector(float ax, float ay, float az) : x(ax), y(ay), z(az) {}
+    Vector& operator=(const Vector& o)
+    {
+        x = o.x;
+        y = o.y;
+        z = o.z;
+        return *this;
+    }
+    float NormalizeSafe();
+    float Magnitude() const { return sqrtf(x * x + y * y + z * z); }
+    void Scale(float s)
+    {
+        x *= s;
+        y *= s;
+        z *= s;
+    }
+    Vector& operator-=(const Vector& o)
+    {
+        x -= o.x;
+        y -= o.y;
+        z -= o.z;
+        return *this;
+    }
+};
+}
+
+inline float Abs(float value)
+{
+    *(int*)&value &= 0x7FFFFFFF;
+    return value;
+}
+
+inline float Cos(float value) { return (float)cos(value); }
+inline float DegreesToRadians(float degrees) { return degrees * 3.14159265f / 180.0f; }
+
+// Radius, heading and pitch of a direction.
+class Class_00561F30_Polar
+{
+public:
+    Class_00561F30_Polar() {}
+    float m_Radius;
+    float m_Horizontal;
+    float m_Vertical;
+};
+
+void sub_00561F30(const math::Vector& direction, Class_00561F30_Polar& polar);
+
+inline void ToPolar(const math::Vector& direction, float& radius, float& horizontal, float& vertical)
+{
+    Class_00561F30_Polar polar;
+    sub_00561F30(direction, polar);
+    radius = polar.m_Radius;
+    horizontal = polar.m_Horizontal;
+    vertical = polar.m_Vertical;
+}
+
+// The per-frame camera request.
+class Class_00563500
+{
+public:
+    void sub_00563500(float& horizontal, float& vertical) const;   // get angles
+    Class_00563500();
+    void SetAngles(float horizontal, float vertical);
+    math::Vector sub_005634A0() const;     // get direction
+    mutable math::Vector m_Direction;   // +0x00
+    mutable float m_Horizontal;         // +0x0C
+    mutable float m_Vertical;           // +0x10
+    float m_Speed;                      // +0x14
+    mutable bool m_CartesianValid;      // +0x18
+    mutable bool m_PolarValid;          // +0x19
+    bool m_Pitch;                       // +0x1A
+};
+
+void Class_00563500::sub_00563500(float& horizontal, float& vertical) const
+{
+    if (!m_PolarValid) {
+        float radius;
+        ToPolar(m_Direction, radius, m_Horizontal, m_Vertical);
+        m_PolarValid = true;
+    }
+    horizontal = m_Horizontal;
+    vertical = m_Vertical;
+}
+
+void Class_00563500::SetAngles(float horizontal, float vertical)
+{
+    m_Horizontal = horizontal;
+    m_Vertical = vertical;
+    m_PolarValid = true;
+    m_CartesianValid = false;
+}
+
+
+Class_00563500::Class_00563500()
+    : m_Direction(math::Vector(0.0f, 0.0f, 1.0f)), m_Horizontal(0.0f), m_Vertical(0.0f), m_Speed(0.f),
+      m_CartesianValid(true), m_PolarValid(true), m_Pitch(true)
+{
+}
+
+extern "C" void* __cdecl sub_00443A00(unsigned int handle);     // LookUpHandle
+bool __cdecl sub_00461D40();        // the main character is inside an interior
+float __cdecl sub_00562110(float from, float to, float timeConstant, float step);
+math::Vector __cdecl sub_00562180(math::Vector& from, math::Vector& to, float timeConstant, float step);
+
+struct Class_FrameTime
+{
+    char m_Pad00[0xC];
+    float m_Seconds;        // +0x0C
+};
+
+class CharacterObject;
+
+class Class_GenericCharacterCamera_Input
+{
+public:
+    void sub_00565060(float threshold, float speedUpTime, float slowDownTime, float step);
+    char m_Data[0x24];
+};
+
+class GenericCharacterCamera
+{
+public:
+    virtual void vfunc_00();
+    virtual void vfunc_01();
+    virtual void vfunc_02();
+    virtual void vfunc_03();
+    virtual void vfunc_04();
+    virtual void vfunc_05();
+    virtual void vfunc_06();
+    virtual void vfunc_07();
+    virtual void vfunc_08(const Class_FrameTime& time);
+    virtual void vfunc_09();
+    virtual void vfunc_10();
+    virtual void vfunc_11();
+    virtual void vfunc_12();
+    virtual void vfunc_13();
+    virtual void vfunc_14();
+    virtual void vfunc_15();
+    virtual void vfunc_16();
+    virtual void vfunc_17();
+    virtual void vfunc_18();
+    virtual void vfunc_19();
+    virtual void vfunc_20();
+    virtual void vfunc_21();
+    virtual void vfunc_22();
+    virtual void vfunc_23();
+    virtual void vfunc_24();
+    virtual void vfunc_25();
+    virtual void vfunc_26();
+    virtual void vfunc_27();
+    virtual void vfunc_28();
+    virtual void vfunc_29();
+    virtual void vfunc_30(const math::Vector& direction);
+    float sub_005632D0(CharacterObject* character);                     // base pitch
+    math::Vector sub_005645E0(CharacterObject* character);              // the offset wanted
+    void sub_00565FD0(Class_00563500& output, CharacterObject* character, float step);
+    void sub_00565E90(Class_00563500& output, float step);
+    void sub_005647E0(Class_00563500& output, CharacterObject* character, float step);
+    void sub_00565F20(Class_00563500& output, float step);
+    void sub_00564990(Class_00563500& output, float step);
+    void sub_005649E0(Class_00563500& output, CharacterObject* character, float step);
+    void sub_00565D60(Class_00563500& output, float step);
+    void sub_00564FA0(Class_00563500& output);
+    void sub_005636F0(Class_00563500& output, float step);
+    void sub_00563B30(Class_00563500& output, CharacterObject* character, float step);
+    void sub_00563860(Class_00563500& output, CharacterObject* character, float step);
+    void sub_00563D30(Class_00563500& output, CharacterObject* character, float step);
+    void sub_00563FF0(Class_00563500& output, float step);
+    void sub_00564150(Class_00563500& output, CharacterObject* character, float step);
+    void sub_00564490(CharacterObject* character, float step);
+    char m_Pad04[0xA8];
+    Class_GenericCharacterCamera_Input m_Input;     // +0xAC
+    char m_PadD0[0x20];
+    int m_Mode;                     // +0xF0
+    char m_PadF4[0xB8];
+    float m_OffsetTimeConstant;     // +0x1AC
+    char m_Pad1B0[0x20];
+    float m_StickThreshold;         // +0x1D0
+    float m_SpeedUpTime;            // +0x1D4
+    float m_SlowDownTime;           // +0x1D8
+    char m_Pad1DC[0xC];
+    float m_LastHorizontal;         // +0x1E8
+    float m_LastVertical;           // +0x1EC
+    char m_Pad1F0[0x44];
+    bool m_Indoors;                 // +0x234
+    char m_Pad235[0x13];
+    float m_BasePitch;              // +0x248
+    math::Vector m_UnrotatedOffset; // +0x24C
+    char m_Pad258[0x34];
+    unsigned int m_Character;       // +0x28C: script handle
+    char m_Pad290[0x12];
+    bool m_Snap;                    // +0x2A2
+    bool m_SnapRequested;           // +0x2A3
+    bool m_Pad2A4;
+    bool m_Tutorial;                // +0x2A5
+};
+
+void GenericCharacterCamera::vfunc_08(const Class_FrameTime& time)
+{
+    CharacterObject* character = (CharacterObject*)sub_00443A00(m_Character);
+    if (!character) {
+        return;
+    }
+    if (m_SnapRequested) {
+        m_SnapRequested = false;
+        m_Snap = true;
+    }
+    m_Indoors = sub_00461D40();
+    float wantedPitch = sub_005632D0(character);
+    math::Vector wantedOffset = sub_005645E0(character);
+    if (m_Snap) {
+        m_BasePitch = wantedPitch;
+        m_UnrotatedOffset = wantedOffset;
+    } else {
+        m_BasePitch = sub_00562110(m_BasePitch, wantedPitch, m_OffsetTimeConstant, time.m_Seconds);
+        m_UnrotatedOffset = sub_00562180(m_UnrotatedOffset, wantedOffset, m_OffsetTimeConstant, time.m_Seconds);
+    }
+    m_Input.sub_00565060(m_StickThreshold, m_SpeedUpTime, m_SlowDownTime, time.m_Seconds);
+    Class_00563500 request;
+    switch (m_Mode) {
+    case 5:
+        sub_00565FD0(request, character, time.m_Seconds);
+        break;
+    case 0:
+        sub_00565E90(request, time.m_Seconds);
+        break;
+    case 1:
+        sub_005647E0(request, character, time.m_Seconds);
+        break;
+    case 2:
+        sub_00565F20(request, time.m_Seconds);
+        break;
+    case 4:
+        sub_00565FD0(request, character, time.m_Seconds);
+        break;
+    case 3:
+        sub_00564990(request, time.m_Seconds);
+        break;
+    case 6:
+        sub_005649E0(request, character, time.m_Seconds);
+        break;
+    default:
+        break;
+    }
+    sub_00565D60(request, time.m_Seconds);
+    if (m_Tutorial) {
+        sub_00564FA0(request);
+        sub_005636F0(request, time.m_Seconds);
+    } else {
+        sub_00563B30(request, character, time.m_Seconds);
+        sub_00563860(request, character, time.m_Seconds);
+        sub_005636F0(request, time.m_Seconds);
+        sub_00563D30(request, character, time.m_Seconds);
+        sub_00563FF0(request, time.m_Seconds);
+        sub_00564150(request, character, time.m_Seconds);
+    }
+    math::Vector direction = request.sub_005634A0();
+    {
+        vfunc_30(direction);
+    }
+    request.sub_00563500(m_LastHorizontal, m_LastVertical);
+    sub_00564490(character, time.m_Seconds);
+}
+
 // [TODO] 0x005666D0 sub_005666D0 (442 B)
 // ============================================================================
 // [VERIFIED] GenericVehicleCamera::vfunc_00 (0x00566890, 6 B)
@@ -286971,7 +287921,162 @@ void CharacterObject::sub_00576400(const Class_Character_FrameTime& frameTime)
 
 // [TODO] 0x00576480 sub_00576480 (431 B)
 // [TODO] 0x00576630 sub_00576630 (130 B)
-// [TODO] 0x005766C0 CharacterObject::vfunc_04 (331 B)
+// ============================================================================
+// [VERIFIED] CharacterObject::vfunc_04 (0x005766C0, 331 B)
+// By: RRutherrfordd (Founder) | Flags: /O2 /Ot /Oy /G7 /Gd /GR /EHsc /Zp4
+// ============================================================================
+// bin: pc
+// va: 0x005766C0
+// verify: --match '?sub_004430D0@CharacterObject@@' --flags '/O2 /Ot /Oy /G7 /Gd /GR /EHsc /Zp4'
+// what: A character's apply changes: after the base's, when it is first set up and it is the main character,
+// what: it gets its context object, becomes the main-character pointer, is streamed around, and takes its maximum health.
+// tool: Claude Opus 5.5
+// Written from SPEC-024 (docs/cleanroom) and the game's own code.
+
+unsigned int __cdecl sub_006DC230(const char* text, int a2 = 0);     // make a key from a text
+void __cdecl sub_004B4FD0(unsigned int id);      // the streamer's "push object of interest"
+
+class Class_0043C710_and_0043C730
+{
+public:
+    Class_0043C710_and_0043C730(int heap);
+    ~Class_0043C710_and_0043C730();
+    int m_Field00;
+};
+
+class DataBroker
+{
+public:
+    static DataBroker* __cdecl sub_00430570();          // the instance
+    float sub_00430590(int key, int a2 = 0);            // get as float
+};
+
+class GameSimObject
+{
+public:
+    virtual ~GameSimObject();
+    virtual void vfunc_01();
+    virtual void vfunc_02();
+    virtual void vfunc_03();
+    virtual void sub_004430D0(bool onInit);
+    virtual void vfunc_05();
+    virtual void vfunc_06();
+    virtual void vfunc_07();
+    virtual void vfunc_08();
+    virtual void vfunc_09();
+    virtual void vfunc_10();
+    virtual void vfunc_11();
+    virtual void vfunc_12();
+    virtual void vfunc_13();
+    virtual void vfunc_14();
+    virtual void vfunc_15();
+    virtual void vfunc_16();
+    virtual void vfunc_17();
+    virtual void vfunc_18();
+    virtual void vfunc_19();
+    virtual void vfunc_20();
+    virtual void vfunc_21();
+    virtual void vfunc_22();
+    virtual void vfunc_23();
+    virtual void vfunc_24();
+    virtual void vfunc_25();
+    virtual void vfunc_26();
+    virtual void vfunc_27();
+    virtual void vfunc_28();
+    virtual void vfunc_29();
+    virtual void vfunc_30();
+    virtual void vfunc_31();
+    virtual void vfunc_32();
+    virtual void vfunc_33();
+    virtual void vfunc_34();
+    virtual void vfunc_35();
+    virtual void vfunc_36();
+    virtual void vfunc_37();
+    virtual void vfunc_38();
+    virtual void vfunc_39();
+    virtual void vfunc_40();
+    virtual void vfunc_41();
+    virtual void vfunc_42();
+    virtual void vfunc_43();
+    virtual void vfunc_44();
+    virtual void vfunc_45();
+    virtual void vfunc_46();
+    virtual void vfunc_47();
+    virtual void vfunc_48();
+    virtual void vfunc_49();
+    virtual void vfunc_50();
+    virtual void vfunc_51();
+    virtual void vfunc_52();
+    virtual void vfunc_53();
+    virtual void vfunc_54();
+    virtual void vfunc_55();
+    virtual void vfunc_56();
+    virtual void vfunc_57();
+    virtual void vfunc_58();
+    virtual void vfunc_59();
+    virtual void vfunc_60();
+    virtual void SetSpawnUsage(int usage);
+    unsigned int GetKey() const { return m_Key; }
+    unsigned int GetId() const { return m_Id; }
+    char m_Pad04[8];
+    unsigned int m_Key;     // +0x0C: the name key
+    unsigned int m_Id;      // +0x10
+};
+
+GameSimObject* __cdecl FindObject(const char* name, int a2 = 0);
+
+class InventoryOwner : public GameSimObject
+{
+public:
+};
+
+class CharacterObject;
+
+// The character's context object (0x68 bytes); its constructor takes the character.
+class Class_0056FDF0
+{
+public:
+    Class_0056FDF0(CharacterObject* character);
+    char m_pad00[0x68];
+};
+
+extern "C" CharacterObject* DAT_00825A78;   // the main character
+
+class CharacterObject : public InventoryOwner
+{
+public:
+    virtual void sub_004430D0(bool onInit);
+    void HealthChanged();
+    static CharacterObject* LookUpMainCharacter() { return static_cast<CharacterObject*>(FindObject("MainCharacter")); }
+    char m_Pad14[0xE4];
+    Class_0056FDF0* m_Context;      // +0xF8
+    char m_PadFC[0x60];
+    int m_Health;                   // +0x15C
+    int m_MaxHealth;                // +0x160
+};
+
+void CharacterObject::sub_004430D0(bool onInit)
+{
+    static const unsigned int mainCharacterKey = sub_006DC230("MainCharacter");
+    Class_0043C710_and_0043C730 heap(10);
+    GameSimObject::sub_004430D0(onInit);
+    if (!onInit) {
+        return;
+    }
+    if (mainCharacterKey == GetKey()) {
+        if (m_Context == 0) {
+            m_Context = new Class_0056FDF0(this);
+        }
+        if (!DAT_00825A78) {
+            DAT_00825A78 = LookUpMainCharacter();
+        }
+        sub_004B4FD0(GetId());
+        SetSpawnUsage(0x40);
+        m_MaxHealth = static_cast<int>(DataBroker::sub_00430570()->sub_00430590(0x26));
+        HealthChanged();
+    }
+}
+
 // [TODO] 0x00576810 sub_00576810 (316 B)
 // [TODO] 0x00576950 sub_00576950 (217 B)
 // ============================================================================
@@ -287910,7 +289015,255 @@ CharacterObject* CharacterObject::vfunc_01(int a1)
     return this;
 }
 
-// [TODO] 0x00577F20 CharacterObject::vfunc_13 (575 B)
+// ============================================================================
+// [VERIFIED] CharacterObject::vfunc_13 (0x00577F20, 575 B)
+// By: RRutherrfordd (Founder) | Flags: /O2 /Ot /Oy /G7 /Gd /GR /EHsc /Zp4
+// ============================================================================
+// bin: pc
+// va: 0x00577F20
+// verify: --match '?sub_00577F20@CharacterObject@@'
+// what: A character's initialise: unless dead, a non-player character gets its AI behaviour, task group and
+// what: attackers set (the player only an attackers set and a place in the character list); every character gets a weapon inventory set.
+// tool: Claude Opus 5.5
+// Written from SPEC-024 (docs/cleanroom) and the game's own code.
+
+class Class_0043C710_and_0043C730
+{
+public:
+    Class_0043C710_and_0043C730(int heap);
+    ~Class_0043C710_and_0043C730();
+    int m_Field00;
+};
+
+class ScriptObject
+{
+public:
+    virtual ~ScriptObject();
+    virtual void vfunc_01();
+    virtual void vfunc_02();
+    virtual void vfunc_03();
+    virtual void vfunc_04();
+    virtual void vfunc_05();
+    virtual void vfunc_06();
+    virtual void vfunc_07();
+    void sub_004453D0(const char* field, int index, const char* value);      // set a text field
+    bool sub_004454A0(const char* field, int index, ScriptObject* object);   // set an object field
+    unsigned int GetId() const { return m_Id; }
+    char m_Pad04[0xC];
+    unsigned int m_Id;      // +0x10
+};
+
+// A class's representation object: its slot 1 makes an object of the class.
+class Class_ScriptClassRep
+{
+public:
+    virtual void vfunc_00();
+    virtual ScriptObject* vfunc_01();
+};
+
+class GameGroup : public ScriptObject
+{
+public:
+    virtual void vfunc_01();
+    virtual void vfunc_02();
+    virtual void vfunc_03();
+    virtual void vfunc_04();
+    virtual void vfunc_05();
+    virtual void vfunc_06();
+    virtual void vfunc_08();
+    virtual void vfunc_09();
+    virtual void vfunc_10();
+    virtual void vfunc_11();
+    virtual void vfunc_12();
+    virtual void vfunc_13();
+    virtual void vfunc_14();
+    virtual void vfunc_15();
+    virtual void vfunc_16();
+    virtual void vfunc_17();
+    virtual void vfunc_18();
+    virtual void vfunc_19();
+    virtual void vfunc_20();
+    virtual void vfunc_21();
+    virtual void vfunc_22();
+    virtual void vfunc_23();
+    virtual void vfunc_24();
+    virtual void vfunc_25();
+    virtual void vfunc_26();
+    virtual void vfunc_27();
+    virtual void vfunc_28();
+    virtual void vfunc_29(ScriptObject* object);
+    static Class_ScriptClassRep* GetClassRep() { return &DAT_0080EFC0; }
+    static Class_ScriptClassRep DAT_0080EFC0;
+};
+
+class GameSet : public ScriptObject
+{
+public:
+    virtual void vfunc_01();
+    virtual void vfunc_02();
+    virtual void vfunc_03();
+    virtual void vfunc_04();
+    virtual void vfunc_05();
+    virtual void vfunc_06();
+    virtual void vfunc_08();
+    virtual void vfunc_09();
+    virtual void vfunc_10();
+    virtual void vfunc_11();
+    virtual void vfunc_12();
+    virtual void vfunc_13();
+    virtual void vfunc_14();
+    virtual void vfunc_15();
+    virtual void vfunc_16();
+    virtual void vfunc_17();
+    virtual void vfunc_18();
+    virtual void vfunc_19();
+    virtual void vfunc_20();
+    virtual void vfunc_21();
+    virtual void vfunc_22();
+    virtual void vfunc_23();
+    virtual void vfunc_24();
+    virtual void vfunc_25();
+    virtual void vfunc_26();
+    virtual void vfunc_27();
+    virtual void vfunc_28();
+    virtual void vfunc_29(ScriptObject* object);
+    static Class_ScriptClassRep* GetClassRep() { return &DAT_0080F09C; }
+    static Class_ScriptClassRep DAT_0080F09C;
+};
+
+class CharacterObject;
+
+class AIBehavior : public ScriptObject
+{
+public:
+    void sub_004FA770(CharacterObject* character);      // set the owner character
+    static Class_ScriptClassRep* GetClassRep() { return &DAT_00823BA4; }
+    static Class_ScriptClassRep DAT_00823BA4;
+    char m_Pad14[0x14];
+    unsigned int m_CharacterId;     // +0x28
+};
+
+// Makes a script object of a class, names it and initialises it.
+template <class T>
+inline T* CreateScriptObject(void* parent, const char* name)
+{
+    T* object = static_cast<T*>(T::GetClassRep()->vfunc_01());
+    object->sub_004453D0("name", 0, name);
+    object->vfunc_07();
+    return object;
+}
+
+// A script-object pointer kept as a static (two words).
+struct Class_004BF5D0
+{
+    ScriptObject* sub_004BF5D0(int id);
+    ScriptObject* Get() { return sub_004BF5D0(m_Id); }
+    unsigned int m_Handle;
+    int m_Id;
+};
+
+// A script-object pointer.
+class Class_004BF5B0
+{
+public:
+    void sub_004BF5B0(ScriptObject* object);
+    Class_004BF5B0& operator=(ScriptObject* object) { sub_004BF5B0(object); return *this; }
+    int m_Field00;
+};
+
+class CVManager
+{
+public:
+    static CVManager* GetInstance() { return DAT_00822AF8; }
+    static CVManager* DAT_00822AF8;
+    char m_Pad00[0x40];
+    GameSet* m_Characters;      // +0x40
+};
+
+extern "C" CharacterObject* DAT_00825A78;   // the main character
+
+class CharacterObject : public ScriptObject
+{
+public:
+    void sub_00577F20();
+    void sub_00573FD0(unsigned int behaviourId);        // set the AI behaviour by id
+    void sub_00577040(int alert, int a2 = 0);           // set the alert status
+    void sub_00574020(ScriptObject* set)
+    {
+        if (!set) {
+            m_Attackers = 0;
+            return;
+        }
+        m_Attackers = dynamic_cast<GameSet*>(set);
+    }
+    bool IsMainCharacter() const { return DAT_00825A78 && this == DAT_00825A78; }
+    int GetHealth() const { return m_Health; }
+    static GameGroup* GetBehaviourGroup() { return static_cast<GameGroup*>(DAT_00825B24.Get()); }
+    static GameGroup* GetInventoryGroup() { return static_cast<GameGroup*>(DAT_00825B2C.Get()); }
+    static GameGroup* GetCleanupGroup() { return static_cast<GameGroup*>(DAT_00825B34.Get()); }
+    static Class_004BF5D0 DAT_00825B24;
+    static Class_004BF5D0 DAT_00825B2C;
+    static Class_004BF5D0 DAT_00825B34;
+    char m_Pad14[0x98];
+    int m_Alert;                    // +0xAC: 0 dead
+    char m_PadB0[0x28];
+    unsigned int m_BehaviourId;     // +0xD8
+    unsigned int m_TaskGroupId;     // +0xDC
+    char m_PadE0[4];
+    Class_004BF5B0 m_Attackers;     // +0xE4
+    char m_PadE8[0x18];
+    int m_DialogueCount;            // +0x100
+    char m_Pad104[0x58];
+    int m_Health;                   // +0x15C
+    char m_Pad160[0x14C];
+    unsigned int m_WeaponInventoryId;   // +0x2AC
+    char m_Pad2B0[0x174];
+    unsigned char m_Bit0 : 1;           // +0x424
+    unsigned char m_CutSceneCharacter : 1;
+};
+
+void CharacterObject::sub_00577F20()
+{
+    AIBehavior* behaviour;
+    GameSet* attackers;
+    GameGroup* behaviourGroup;
+    GameGroup* taskList;
+    GameSet* weaponInventory;
+    m_DialogueCount = 0;
+    Class_0043C710_and_0043C730 heap(9);
+    if (GetHealth() > 0) {
+        if (!IsMainCharacter()) {
+            if (!m_CutSceneCharacter) {
+                behaviourGroup = GetBehaviourGroup();
+                behaviour = CreateScriptObject<AIBehavior>(0, "AI behavior");
+                m_BehaviourId = behaviour->GetId();
+                sub_00573FD0(m_BehaviourId);
+                behaviour->m_CharacterId = GetId();
+                behaviour->sub_004FA770(this);
+                behaviourGroup->vfunc_29(behaviour);
+                taskList = CreateScriptObject<GameGroup>(0, "AI task group");
+                m_TaskGroupId = taskList->GetId();
+                behaviourGroup->vfunc_29(taskList);
+                attackers = CreateScriptObject<GameSet>(0, "NPCAttackers");
+                behaviourGroup->vfunc_29(attackers);
+                sub_00574020(attackers);
+                if (m_Alert == 0) {
+                    sub_00577040(2);
+                }
+            }
+        } else {
+            attackers = CreateScriptObject<GameSet>(0, "NPCAttackers");
+            GetCleanupGroup()->vfunc_29(attackers);
+            sub_00574020(attackers);
+            CVManager::GetInstance()->m_Characters->vfunc_29(this);
+        }
+    }
+    weaponInventory = CreateScriptObject<GameSet>(0, "WeaponInventorySet");
+    m_WeaponInventoryId = weaponInventory->GetId();
+    weaponInventory->sub_004454A0("character", 0, this);
+    GetInventoryGroup()->vfunc_29(weaponInventory);
+}
+
 // [TODO] 0x00578160 CharacterObject::vfunc_14 (675 B)
 // [TODO] 0x00578410 sub_00578410 (576 B)
 // [TODO] 0x00578650 sub_00578650 (958 B)
@@ -288167,7 +289520,154 @@ L_37:
 // [TODO] 0x0057A8B0 sub_0057A8B0 (139 B)
 // [TODO] 0x0057A940 sub_0057A940 (340 B)
 // [TODO] 0x0057AAA0 sub_0057AAA0 (184 B)
-// [TODO] 0x0057AB60 sub_0057AB60 (306 B)
+// ============================================================================
+// [VERIFIED] sub_0057AB60 (0x0057AB60, 306 B)
+// By: RRutherrfordd (Founder) | Flags: /O2 /Ot /Oy /G7 /Gd /GR /EHsc /Zp4
+// ============================================================================
+// bin: pc
+// va: 0x0057AB60
+// verify: --flags '/O2 /Ot /Oy /G7 /Gd /GR /EHsc /Zp4'
+// what: The player character's update: runs its context, reads the controller into the intention (unless a
+// what: cut-scene has it), then updates the engine object (slowed in rage) and takes its position and direction.
+// tool: Claude Opus 5.5
+// Written from SPEC-024 (docs/cleanroom) and the game's own code.
+
+namespace math {
+struct Vector
+{
+    float x;
+    float y;
+    float z;
+    Vector& operator=(const Vector& other) { x = other.x; y = other.y; z = other.z; return *this; }
+};
+}
+
+extern "C" void* __cdecl sub_00443A00(unsigned int handle);     // LookUpHandle
+
+// The frame's time record; its constructor from microseconds is out of line.
+struct Class_00437770
+{
+    Class_00437770(unsigned int microseconds, float scale = 1.0f);
+    unsigned int m_Microseconds;    // +0x00
+    char m_Pad04[0x24];
+};
+
+class RageState
+{
+public:
+    static RageState* __cdecl sub_005868E0();       // the instance
+    static bool __cdecl sub_005865E0();             // is rage on
+    float sub_00586320();                           // the time scale
+};
+
+class Class_Character_Engine
+{
+public:
+    void sub_004079E0(const Class_00437770& time, int a2 = 1, int a3 = 0);     // update before physics
+    const math::Vector& GetDirection() const { return m_Direction; }
+    const math::Vector& GetPosition() const { return m_Position; }
+    char m_Pad00[0x54];
+    math::Vector m_Direction;   // +0x54
+    char m_Pad60[0x30];
+    math::Vector m_Position;    // +0x90
+};
+
+class Class_Character_Context
+{
+public:
+    void sub_005705A0(const Class_00437770& time);      // update
+};
+
+class Class_Character_ActionMap;
+
+// A script handle kept as a class static; it is turned into its pointer when used.
+struct Class_Character_ActionMapHandle
+{
+    operator Class_Character_ActionMap*() const { return (Class_Character_ActionMap*)sub_00443A00(m_Handle); }
+    unsigned int m_Handle;
+};
+
+// The player's controller reader.
+class Class_Character_ControllerReader
+{
+public:
+    void sub_0057E310(Class_Character_ActionMap* actionMap);
+    int m_Field00;
+};
+
+struct Class_Character_Part
+{
+    void sub_00585FD0(const Class_00437770& time);      // vehicle riding: update
+    char m_Field00;
+};
+
+struct Class_Character_Intention
+{
+    char m_Data[0xBC];
+};
+
+class GameObject
+{
+public:
+    void sub_00442160(const math::Vector& direction);   // set direction
+    void SetPosition(const math::Vector& position) { m_Position = position; }
+    char m_Pad00[0x64];
+    math::Vector m_Position;    // +0x64
+};
+
+class CharacterObject : public GameObject
+{
+public:
+    void sub_0057AB60(const Class_00437770& time);
+    void sub_0057A130(const Class_00437770& time);      // fill the intention from the controller
+    void sub_00578410();                                // the talk-target update
+    void sub_00574AB0(const Class_00437770& time);
+    void sub_00574BA0();
+    void sub_00576EE0();                                // the sound update
+    Class_Character_Intention* GetIntention() { return &m_Intention; }
+    static Class_Character_ActionMapHandle DAT_00825AD0;
+    static Class_Character_ControllerReader DAT_00825AD8;
+    char m_Pad70[0x88];
+    Class_Character_Context* m_Context;     // +0xF8
+    char m_PadFC[0xB0];
+    Class_Character_Engine* m_Engine;       // +0x1AC
+    Class_Character_Intention m_Intention;  // +0x1B0
+    char m_Pad26C[0x31];
+    bool m_CutScene;                        // +0x29D: controlled by a cut-scene
+    char m_Pad29E[0x4A];
+    Class_Character_Part m_Riding;          // +0x2E8
+};
+
+void CharacterObject::sub_0057AB60(const Class_00437770& time)
+{
+    m_Context->sub_005705A0(time);
+    Class_Character_Intention* intention = GetIntention();
+    if (intention != 0) {
+        if (!m_CutScene) {
+            DAT_00825AD8.sub_0057E310(DAT_00825AD0);
+            sub_0057A130(time);
+        }
+        sub_00578410();
+        sub_00574AB0(time);
+        sub_00574BA0();
+    }
+    sub_00576EE0();
+    if (m_Engine) {
+        m_Riding.sub_00585FD0(time);
+        RageState* rage = RageState::sub_005868E0();
+        if (rage && RageState::sub_005865E0()) {
+            Class_00437770 scaled((unsigned int)(time.m_Microseconds * rage->sub_00586320()));
+            m_Engine->sub_004079E0(scaled);
+        } else {
+            m_Engine->sub_004079E0(time);
+        }
+        const math::Vector& position = m_Engine->GetPosition();
+        SetPosition(position);
+        const math::Vector& direction = m_Engine->GetDirection();
+        sub_00442160(direction);
+    }
+}
+
 // ============================================================================
 // [VERIFIED] CharacterObject::vfunc_64 (0x0057ACA0, 73 B)
 // By: RRutherrfordd (Founder) | Flags: /O2 /Ot /Oy /G6 /Gd /GR /EHsc /Zp4
@@ -409592,8 +411092,356 @@ L_53:
     return r_eax;
 }
 
-// [TODO] 0x005F3C10 CopSpawnObject::vfunc_40 (339 B)
-// [TODO] 0x005F3D70 CopSpawnObject::vfunc_41 (302 B)
+// ============================================================================
+// [VERIFIED] CopSpawnObject::vfunc_40 (0x005F3C10, 339 B)
+// By: RRutherrfordd (Founder) | Flags: /O2 /Ot /Oy /G7 /Gd /GR /EHsc /Zp4
+// ============================================================================
+// bin: pc
+// va: 0x005F3C10
+// verify: --match 'vfunc_40@CopSpawnObject@'
+// what: A cop spawner's object was culled: the matching spawned count goes down (DEA van, which also leaves
+// what: the vans-out list, SWAT van or car; SWAT, DEA or beat cop; helicopter).
+// tool: Claude Opus 5.5
+// Written from SPEC-024 (docs/cleanroom) and the game's own code.
+
+class CVTemplate;
+
+// A template record the spawners load.
+class CVLoadObject
+{
+public:
+    bool IsLoaded() const { return (m_State & 0x7F) == 0; }
+    CVTemplate* sub_006E9820();     // the streamed template
+    char m_Pad00[0x16];
+    unsigned char m_State;      // +0x16
+};
+
+class GameObject
+{
+public:
+    virtual void vfunc_00();
+};
+
+class VehicleObject : public GameObject
+{
+public:
+    CVTemplate* GetTemplate() const { return m_Template; }
+    char m_Pad04[0xA8];
+    CVTemplate* m_Template;     // +0xAC
+};
+
+class CharacterObject : public GameObject
+{
+public:
+    CVTemplate* GetTemplate() const { return m_Template; }
+    char m_Pad04[0xB0];
+    CVTemplate* m_Template;     // +0xB4
+};
+
+class GameSimObject : public GameObject
+{
+public:
+    void sub_0065AE30(void* spawner);       // set the spawner
+};
+
+class SpawnObject
+{
+public:
+    virtual void vfunc_00();
+    virtual void vfunc_01();
+    virtual void vfunc_02();
+    virtual void vfunc_03();
+    virtual void vfunc_04();
+    virtual void vfunc_05();
+    virtual void vfunc_06();
+    virtual void vfunc_07();
+    virtual void vfunc_08();
+    virtual void vfunc_09();
+    virtual void vfunc_10();
+    virtual void vfunc_11();
+    virtual void vfunc_12();
+    virtual void vfunc_13();
+    virtual void vfunc_14();
+    virtual void vfunc_15();
+    virtual void vfunc_16();
+    virtual void vfunc_17();
+    virtual void vfunc_18();
+    virtual void vfunc_19();
+    virtual void vfunc_20();
+    virtual void vfunc_21();
+    virtual void vfunc_22();
+    virtual void vfunc_23();
+    virtual void vfunc_24();
+    virtual void vfunc_25();
+    virtual void vfunc_26();
+    virtual void vfunc_27();
+    virtual void vfunc_28();
+    virtual void vfunc_29();
+    virtual void vfunc_30();
+    virtual void vfunc_31();
+    virtual void vfunc_32();
+    virtual void vfunc_33();
+    virtual void vfunc_34();
+    virtual void vfunc_35();
+    virtual void vfunc_36();
+    virtual void vfunc_37();
+    virtual void vfunc_38();
+    virtual void vfunc_39();
+    virtual void vfunc_40(GameObject* object, int type);
+    virtual void vfunc_41(GameObject* object, int type);
+    static unsigned int __cdecl sub_006043C0();     // start a timer
+    char m_Pad04[0x74];
+};
+
+class CopSpawnObject : public SpawnObject
+{
+public:
+    void vfunc_40(GameObject* object, int type);
+    void vfunc_41(GameObject* object, int type);
+    bool m_TemplatesFound;          // +0x78
+    CVLoadObject* m_Cops[3];        // +0x7C
+    bool m_CopsAcquired[3];         // +0x88
+    CVLoadObject* m_PatrolCar;      // +0x8C
+    bool m_PatrolCarAcquired;       // +0x90
+    CVLoadObject* m_SWATVan;        // +0x94
+    bool m_SWATVanAcquired;         // +0x98
+    CVLoadObject* m_DEAVan;         // +0x9C
+    bool m_DEAVanAcquired;          // +0xA0
+    CVLoadObject* m_SWAT[2];        // +0xA4
+    bool m_SWATAcquired[2];         // +0xAC
+    CVLoadObject* m_DEA[2];         // +0xB0
+    bool m_DEAAcquired[2];          // +0xB8
+    CVLoadObject* m_Helicopter;     // +0xBC
+    bool m_HelicopterAcquired;      // +0xC0
+    GameObject* m_DEAVans[2];       // +0xC4: the DEA vans out now
+    int m_Counts[6];                // +0xCC
+    int m_CopsSpawned;              // +0xE4
+    int m_CarsSpawned;              // +0xE8
+    int m_SWATVansSpawned;          // +0xEC
+    int m_DEAVansSpawned;           // +0xF0
+    int m_HelicoptersSpawned;       // +0xF4
+    int m_SWATSpawned;              // +0xF8
+    int m_DEASpawned;               // +0xFC
+    int m_Waiting[5];               // +0x100
+    unsigned int m_DEATimer;        // +0x114
+    float m_TimeBeforeDEA;          // +0x118
+    bool m_SpawnDEA;                // +0x11C
+    unsigned int m_HelicopterTimer; // +0x120
+    bool m_SpawnHelicopter;         // +0x124
+};
+
+void CopSpawnObject::vfunc_40(GameObject* object, int type)
+{
+    if (type == 1) {
+        CVTemplate* vehicleTemplate = static_cast<VehicleObject*>(object)->GetTemplate();
+        if (m_DEAVan->IsLoaded() && vehicleTemplate == m_DEAVan->sub_006E9820()) {
+            m_DEAVansSpawned--;
+            bool matched = false;
+            for (int i = 0; i < 2; i++) {
+                if (m_DEAVans[i] == object) {
+                    m_DEAVans[i] = 0;
+                    matched = true;
+                    break;
+                }
+            }
+        } else if (m_SWATVan->IsLoaded() && vehicleTemplate == m_SWATVan->sub_006E9820()) {
+            m_SWATVansSpawned--;
+        } else {
+            m_CarsSpawned--;
+        }
+    } else if (type == 0) {
+        CVTemplate* characterTemplate = static_cast<CharacterObject*>(object)->GetTemplate();
+        bool swat = false;
+        bool dea = false;
+        for (int i = 0; i < 2; i++) {
+            if (m_SWAT[i]->IsLoaded() && characterTemplate == m_SWAT[i]->sub_006E9820()) {
+                swat = true;
+            }
+        }
+        if (!swat) {
+            for (int i = 0; i < 2; i++) {
+                if (m_DEA[i]->IsLoaded() && characterTemplate == m_DEA[i]->sub_006E9820()) {
+                    dea = true;
+                }
+            }
+        }
+        swat ? m_SWATSpawned-- : dea ? m_DEASpawned-- : m_CopsSpawned--;
+    } else if (type == 4) {
+        m_HelicoptersSpawned--;
+    }
+}
+
+// ============================================================================
+// [VERIFIED] CopSpawnObject::vfunc_41 (0x005F3D70, 302 B)
+// By: RRutherrfordd (Founder) | Flags: /O2 /Ot /Oy /G7 /Gd /GR /EHsc /Zp4
+// ============================================================================
+// bin: pc
+// va: 0x005F3D70
+// verify: --match 'vfunc_41@CopSpawnObject@'
+// what: A cop spawner's object was killed: the matching spawned count goes down (DEA van, which also leaves
+// what: the vans-out list, or car; SWAT or beat cop; helicopter, which restarts its timer); the object forgets its spawner.
+// tool: Claude Opus 5.5
+// Written from SPEC-024 (docs/cleanroom) and the game's own code.
+
+class CVTemplate;
+
+// A template record the spawners load.
+class CVLoadObject
+{
+public:
+    bool IsLoaded() const { return (m_State & 0x7F) == 0; }
+    CVTemplate* sub_006E9820();     // the streamed template
+    char m_Pad00[0x16];
+    unsigned char m_State;      // +0x16
+};
+
+class GameObject
+{
+public:
+    virtual void vfunc_00();
+};
+
+class VehicleObject : public GameObject
+{
+public:
+    CVTemplate* GetTemplate() const { return m_Template; }
+    char m_Pad04[0xA8];
+    CVTemplate* m_Template;     // +0xAC
+};
+
+class CharacterObject : public GameObject
+{
+public:
+    CVTemplate* GetTemplate() const { return m_Template; }
+    char m_Pad04[0xB0];
+    CVTemplate* m_Template;     // +0xB4
+};
+
+class GameSimObject : public GameObject
+{
+public:
+    void sub_0065AE30(void* spawner);       // set the spawner
+};
+
+class SpawnObject
+{
+public:
+    virtual void vfunc_00();
+    virtual void vfunc_01();
+    virtual void vfunc_02();
+    virtual void vfunc_03();
+    virtual void vfunc_04();
+    virtual void vfunc_05();
+    virtual void vfunc_06();
+    virtual void vfunc_07();
+    virtual void vfunc_08();
+    virtual void vfunc_09();
+    virtual void vfunc_10();
+    virtual void vfunc_11();
+    virtual void vfunc_12();
+    virtual void vfunc_13();
+    virtual void vfunc_14();
+    virtual void vfunc_15();
+    virtual void vfunc_16();
+    virtual void vfunc_17();
+    virtual void vfunc_18();
+    virtual void vfunc_19();
+    virtual void vfunc_20();
+    virtual void vfunc_21();
+    virtual void vfunc_22();
+    virtual void vfunc_23();
+    virtual void vfunc_24();
+    virtual void vfunc_25();
+    virtual void vfunc_26();
+    virtual void vfunc_27();
+    virtual void vfunc_28();
+    virtual void vfunc_29();
+    virtual void vfunc_30();
+    virtual void vfunc_31();
+    virtual void vfunc_32();
+    virtual void vfunc_33();
+    virtual void vfunc_34();
+    virtual void vfunc_35();
+    virtual void vfunc_36();
+    virtual void vfunc_37();
+    virtual void vfunc_38();
+    virtual void vfunc_39();
+    virtual void vfunc_40(GameObject* object, int type);
+    virtual void vfunc_41(GameObject* object, int type);
+    static unsigned int __cdecl sub_006043C0();     // start a timer
+    char m_Pad04[0x74];
+};
+
+class CopSpawnObject : public SpawnObject
+{
+public:
+    void vfunc_40(GameObject* object, int type);
+    void vfunc_41(GameObject* object, int type);
+    bool m_TemplatesFound;          // +0x78
+    CVLoadObject* m_Cops[3];        // +0x7C
+    bool m_CopsAcquired[3];         // +0x88
+    CVLoadObject* m_PatrolCar;      // +0x8C
+    bool m_PatrolCarAcquired;       // +0x90
+    CVLoadObject* m_SWATVan;        // +0x94
+    bool m_SWATVanAcquired;         // +0x98
+    CVLoadObject* m_DEAVan;         // +0x9C
+    bool m_DEAVanAcquired;          // +0xA0
+    CVLoadObject* m_SWAT[2];        // +0xA4
+    bool m_SWATAcquired[2];         // +0xAC
+    CVLoadObject* m_DEA[2];         // +0xB0
+    bool m_DEAAcquired[2];          // +0xB8
+    CVLoadObject* m_Helicopter;     // +0xBC
+    bool m_HelicopterAcquired;      // +0xC0
+    GameObject* m_DEAVans[2];       // +0xC4: the DEA vans out now
+    int m_Counts[6];                // +0xCC
+    int m_CopsSpawned;              // +0xE4
+    int m_CarsSpawned;              // +0xE8
+    int m_SWATVansSpawned;          // +0xEC
+    int m_DEAVansSpawned;           // +0xF0
+    int m_HelicoptersSpawned;       // +0xF4
+    int m_SWATSpawned;              // +0xF8
+    int m_DEASpawned;               // +0xFC
+    int m_Waiting[5];               // +0x100
+    unsigned int m_DEATimer;        // +0x114
+    float m_TimeBeforeDEA;          // +0x118
+    bool m_SpawnDEA;                // +0x11C
+    unsigned int m_HelicopterTimer; // +0x120
+    bool m_SpawnHelicopter;         // +0x124
+};
+
+void CopSpawnObject::vfunc_41(GameObject* object, int type)
+{
+    if (type == 1) {
+        CVTemplate* vehicleTemplate = static_cast<VehicleObject*>(object)->GetTemplate();
+        if (m_DEAVan->IsLoaded() && vehicleTemplate == m_DEAVan->sub_006E9820()) {
+            m_DEAVansSpawned--;
+            bool matched = false;
+            for (int i = 0; i < 2; i++) {
+                if (m_DEAVans[i] == object) {
+                    m_DEAVans[i] = 0;
+                    matched = true;
+                    break;
+                }
+            }
+        } else {
+            m_CarsSpawned--;
+        }
+    } else if (type == 0) {
+        CVTemplate* characterTemplate = static_cast<CharacterObject*>(object)->GetTemplate();
+        bool swat = false;
+        for (int i = 0; i < 2; i++) {
+            if (m_SWAT[i]->IsLoaded() && characterTemplate == m_SWAT[i]->sub_006E9820()) {
+                swat = true;
+            }
+        }
+        swat ? m_SWATSpawned-- : m_CopsSpawned--;
+    } else if (type == 4) {
+        m_HelicoptersSpawned--;
+        m_HelicopterTimer = SpawnObject::sub_006043C0();
+    }
+    ((GameSimObject*)object)->sub_0065AE30(0);
+}
+
 // ============================================================================
 // [VERIFIED] sub_005F3EA0 (0x005F3EA0, 52 B)
 // By: dnb4ever | Flags: /O2 /Ot /Oy /G7 /Gd /GR /EHsc /Zp4
@@ -413799,7 +415647,181 @@ extern "C" int __cdecl sub_005FABD0(int obj, int obj2)
 
 // [TODO] 0x005FAC00 sub_005FAC00 (77 B)
 // [TODO] 0x005FAC50 sub_005FAC50 (77 B)
-// [TODO] 0x005FACA0 AddressSpawnObject::vfunc_04 (157 B)
+// ============================================================================
+// [VERIFIED] AddressSpawnObject::vfunc_04 (0x005FACA0, 157 B)
+// By: RRutherrfordd (Founder) | Flags: /O2 /Ot /Oy /G7 /Gd /GR /EHsc /Zp4
+// ============================================================================
+// bin: pc
+// va: 0x005FACA0
+// verify: --match '?sub_006043A0@GenericSpawnObject@@'
+// what: GenericSpawnObject's apply changes: each passenger's template is looked up by name and added to the
+// what: character templates when it is not there yet, and counted as a passenger; then the base's apply changes.
+// tool: Claude Opus 5.5
+// Written from SPEC-024 (docs/cleanroom) and the game's own code.
+
+namespace math {
+struct Vector
+{
+    float x;
+    float y;
+    float z;
+};
+}
+
+inline void* operator new(unsigned int, void* p) { return p; }
+
+void __cdecl sub_006DC430(int allocator, void* pointer);     // free from a numbered allocator
+
+// The engine's array (16 bytes).
+template <class T> class Class_Array
+{
+public:
+    Class_Array() : m_Begin(0), m_End(0), m_CapacityEnd(0) {}
+    unsigned int Size() const { return m_End - m_Begin; }
+    T& operator[](int i) { return m_Begin[i]; }
+    void PushBack(const T& x)
+    {
+        if (m_End < m_CapacityEnd) {
+            new (m_End++) T(x);
+        }
+    }
+    ~Class_Array()
+    {
+        m_End = m_Begin;
+        if (m_Begin) {
+            sub_006DC430(9, m_Begin);
+        }
+    }
+    T* m_Begin;
+    T* m_End;
+    T* m_CapacityEnd;
+    int m_Field0C;
+};
+
+// A bit-field object; its words start at +4.
+struct Class_SpawnBits
+{
+    int m_Count;
+    unsigned int m_Words[1];
+};
+
+// One passenger's data (0x1C bytes); its default constructor is out of line.
+struct Class_00604320
+{
+    Class_00604320();
+    char m_Pad00[0xC];
+    const char* m_TemplateName;     // +0x0C
+    char m_Pad10[0xC];
+};
+
+class CVLoadObject;
+
+class SpawnTemplateManager
+{
+public:
+    static SpawnTemplateManager* GetInstance() { return DAT_0082C020; }
+    CVLoadObject* sub_006027F0(const char* name, int type);      // find a template by name and type
+    static SpawnTemplateManager* DAT_0082C020;
+};
+class CVWeaponTemplate;
+
+// SpawnObject, named for its constructor and destructor.
+class Class_00604520_and_00604340
+{
+public:
+    Class_00604520_and_00604340(const char* name, int allocator);
+    virtual ~Class_00604520_and_00604340();
+    virtual void vfunc_01();
+    virtual void vfunc_02();
+    virtual void vfunc_03();
+    virtual void sub_006043A0(bool onInit);      // apply changes
+    char m_Pad04[0x74];
+};
+
+extern "C" const math::Vector DAT_00831664;     // the zero vector
+
+class GenericSpawnObject : public Class_00604520_and_00604340
+{
+public:
+    GenericSpawnObject(const char* name, int allocator);
+    virtual ~GenericSpawnObject();
+    virtual void sub_006043A0(bool onInit);
+    bool sub_005FB120(const math::Vector& centre, bool acquired, bool forceDump);    // acquire resources
+    void ReleaseResources() { m_ResourcesAcquired = sub_005FB120(DAT_00831664, m_ResourcesAcquired, true); }
+    int m_LoadPolicy;                               // +0x78
+    int m_SpawnPolicy;                              // +0x7C
+    int m_MaxCharacterTemplates;                    // +0x80
+    int m_MaxVehicleTemplates;                      // +0x84
+    Class_Array<math::Vector> m_Locators;           // +0x88
+    Class_Array<CVLoadObject*> m_CharacterTemplates;    // +0x98
+    Class_SpawnBits* m_CharacterAcquired;           // +0xA8
+    Class_Array<CVLoadObject*> m_VehicleTemplates;  // +0xAC
+    Class_SpawnBits* m_VehicleAcquired;             // +0xBC
+    Class_Array<CVWeaponTemplate*> m_WeaponTemplates;   // +0xC0
+    void* m_TemplateGroup;                          // +0xD0
+    int m_TemplateGroupUsage;                       // +0xD4
+    void* m_Trigger;                                // +0xD8
+    float m_LoadDistance;                           // +0xDC
+    float m_SpawnDistance;                          // +0xE0
+    float m_MinSpawnDistance;                       // +0xE4
+    bool m_ResourcesAcquired;                       // +0xE8
+    int m_Total;                                    // +0xEC
+    int m_Spawned;                                  // +0xF0
+    int m_Alive;                                    // +0xF4
+    int m_CoExisting;                               // +0xF8
+    int m_BeforeRespawn;                            // +0xFC
+    float m_TimeBeforeRespawn;                      // +0x100
+    unsigned int m_RespawnTimer;                    // +0x104
+    bool m_DoneRespawning;                          // +0x108
+    void* m_Nest;                                   // +0x10C
+    unsigned char m_TimeOfDay[4][3];                // +0x110
+    int m_TimeOfDayCount;                           // +0x11C
+    float m_TimeOfDayMultiplier;                    // +0x120
+    int m_LastLocator;                              // +0x124
+    const char* m_SpawnName;                        // +0x128
+    const char* m_ClassName;                        // +0x12C
+    const char* m_ScriptClass;                      // +0x130
+    const char* m_Team;                             // +0x134
+    unsigned char m_IdleBehaviour;                  // +0x138
+    unsigned char m_CombatBehaviour;                // +0x139
+    bool m_AllowOnCamera;                           // +0x13A
+    bool m_UniqueSuffix;                            // +0x13B
+    int m_PaletteIndex;                             // +0x13C
+    int m_PassengerCount;                           // +0x140
+    Class_00604320 m_Passengers[6];                 // +0x144
+    bool m_DeleteWhenFinished;                      // +0x1EC
+    bool m_DeleteWhenKilled;                        // +0x1ED
+    bool m_DeleteWhenCulled;                        // +0x1EE
+    bool m_OverWater;                               // +0x1EF
+    bool m_AmbientPriority;                         // +0x1F0
+    bool m_GangPriority;                            // +0x1F1
+    bool m_CopPriority;                             // +0x1F2
+    bool m_SpawnInPairs;                            // +0x1F3
+};
+
+
+void GenericSpawnObject::sub_006043A0(bool onInit)
+{
+    for (int i = 0; i < 6; i++) {
+        if (m_Passengers[i].m_TemplateName != 0) {
+            CVLoadObject* loadObject = SpawnTemplateManager::GetInstance()->sub_006027F0(m_Passengers[i].m_TemplateName, 0);
+            bool found = false;
+            int count = m_CharacterTemplates.Size();
+            for (int i = 0; i < count; i++) {
+                if (m_CharacterTemplates[i] == loadObject) {
+                    found = true;
+                    break;
+                }
+            }
+            if (!found) {
+                m_CharacterTemplates.PushBack(loadObject);
+            }
+            m_PassengerCount++;
+        }
+    }
+    Class_00604520_and_00604340::sub_006043A0(onInit);
+}
+
 // [TODO] 0x005FAD40 AddressSpawnObject::vfunc_55 (977 B)
 // [TODO] 0x005FB120 sub_005FB120 (1089 B)
 // [TODO] 0x005FB570 sub_005FB570 (66 B)
@@ -414034,7 +416056,140 @@ L_17:
     return r_eax;
 }
 
-// [TODO] 0x005FB9E0 sub_005FB9E0 (185 B)
+// ============================================================================
+// [VERIFIED] sub_005FB9E0 (0x005FB9E0, 185 B)
+// By: RRutherrfordd (Founder) | Flags: /O2 /Ot /Oy /G7 /Gd /GR /EHsc /Zp4
+// ============================================================================
+// bin: pc
+// va: 0x005FB9E0
+// verify: --match '??0GenericSpawnObject@@'
+// what: GenericSpawnObject's constructor from a name and an allocator: only the base, the four arrays and
+// what: the six passenger records are built.
+// tool: Claude Opus 5.5
+// Written from SPEC-024 (docs/cleanroom) and the game's own code.
+
+namespace math {
+struct Vector
+{
+    float x;
+    float y;
+    float z;
+};
+}
+
+void __cdecl sub_006DC430(int allocator, void* pointer);     // free from a numbered allocator
+
+// The engine's array (16 bytes).
+template <class T> class Class_Array
+{
+public:
+    Class_Array() : m_Begin(0), m_End(0), m_CapacityEnd(0) {}
+    ~Class_Array()
+    {
+        m_End = m_Begin;
+        if (m_Begin) {
+            sub_006DC430(9, m_Begin);
+        }
+    }
+    T* m_Begin;
+    T* m_End;
+    T* m_CapacityEnd;
+    int m_Field0C;
+};
+
+// A bit-field object; its words start at +4.
+struct Class_SpawnBits
+{
+    int m_Count;
+    unsigned int m_Words[1];
+};
+
+// One passenger's data (0x1C bytes); its default constructor is out of line.
+struct Class_00604320
+{
+    Class_00604320();
+    char m_Pad00[0xC];
+    const char* m_TemplateName;     // +0x0C
+    char m_Pad10[0xC];
+};
+
+class CVLoadObject;
+class CVWeaponTemplate;
+
+// SpawnObject, named for its constructor and destructor.
+class Class_00604520_and_00604340
+{
+public:
+    Class_00604520_and_00604340(const char* name, int allocator);
+    virtual ~Class_00604520_and_00604340();
+    char m_Pad04[0x74];
+};
+
+extern "C" const math::Vector DAT_00831664;     // the zero vector
+
+class GenericSpawnObject : public Class_00604520_and_00604340
+{
+public:
+    GenericSpawnObject(const char* name, int allocator);
+    virtual ~GenericSpawnObject();
+    bool sub_005FB120(const math::Vector& centre, bool acquired, bool forceDump);    // acquire resources
+    void ReleaseResources() { m_ResourcesAcquired = sub_005FB120(DAT_00831664, m_ResourcesAcquired, true); }
+    int m_LoadPolicy;                               // +0x78
+    int m_SpawnPolicy;                              // +0x7C
+    int m_MaxCharacterTemplates;                    // +0x80
+    int m_MaxVehicleTemplates;                      // +0x84
+    Class_Array<math::Vector> m_Locators;           // +0x88
+    Class_Array<CVLoadObject*> m_CharacterTemplates;    // +0x98
+    Class_SpawnBits* m_CharacterAcquired;           // +0xA8
+    Class_Array<CVLoadObject*> m_VehicleTemplates;  // +0xAC
+    Class_SpawnBits* m_VehicleAcquired;             // +0xBC
+    Class_Array<CVWeaponTemplate*> m_WeaponTemplates;   // +0xC0
+    void* m_TemplateGroup;                          // +0xD0
+    int m_TemplateGroupUsage;                       // +0xD4
+    void* m_Trigger;                                // +0xD8
+    float m_LoadDistance;                           // +0xDC
+    float m_SpawnDistance;                          // +0xE0
+    float m_MinSpawnDistance;                       // +0xE4
+    bool m_ResourcesAcquired;                       // +0xE8
+    int m_Total;                                    // +0xEC
+    int m_Spawned;                                  // +0xF0
+    int m_Alive;                                    // +0xF4
+    int m_CoExisting;                               // +0xF8
+    int m_BeforeRespawn;                            // +0xFC
+    float m_TimeBeforeRespawn;                      // +0x100
+    unsigned int m_RespawnTimer;                    // +0x104
+    bool m_DoneRespawning;                          // +0x108
+    void* m_Nest;                                   // +0x10C
+    unsigned char m_TimeOfDay[4][3];                // +0x110
+    int m_TimeOfDayCount;                           // +0x11C
+    float m_TimeOfDayMultiplier;                    // +0x120
+    int m_LastLocator;                              // +0x124
+    const char* m_SpawnName;                        // +0x128
+    const char* m_ClassName;                        // +0x12C
+    const char* m_ScriptClass;                      // +0x130
+    const char* m_Team;                             // +0x134
+    unsigned char m_IdleBehaviour;                  // +0x138
+    unsigned char m_CombatBehaviour;                // +0x139
+    bool m_AllowOnCamera;                           // +0x13A
+    bool m_UniqueSuffix;                            // +0x13B
+    int m_PaletteIndex;                             // +0x13C
+    int m_PassengerCount;                           // +0x140
+    Class_00604320 m_Passengers[6];                 // +0x144
+    bool m_DeleteWhenFinished;                      // +0x1EC
+    bool m_DeleteWhenKilled;                        // +0x1ED
+    bool m_DeleteWhenCulled;                        // +0x1EE
+    bool m_OverWater;                               // +0x1EF
+    bool m_AmbientPriority;                         // +0x1F0
+    bool m_GangPriority;                            // +0x1F1
+    bool m_CopPriority;                             // +0x1F2
+    bool m_SpawnInPairs;                            // +0x1F3
+};
+
+GenericSpawnObject::GenericSpawnObject(const char* name, int allocator)
+    : Class_00604520_and_00604340(name, allocator)
+{
+}
+
 // ============================================================================
 // [VERIFIED] GenericSpawnObject::vfunc_00 (0x005FBAA0, 6 B)
 // By: RRutherrfordd (Founder) | Flags: /O2 /Ot /Oy /G6 /Gd /GR /EHsc /Zp4
@@ -414059,7 +416214,146 @@ void* GenericSpawnObject::vfunc_00()
 }
 
 // [TODO] 0x005FBAB0 sub_005FBAB0 (911 B)
-// [TODO] 0x005FBE40 sub_005FBE40 (265 B)
+// ============================================================================
+// [VERIFIED] sub_005FBE40 = GenericSpawnObject::~GenericSpawnObject (0x005FBE40, 265 B)
+// By: RRutherrfordd (Founder) | Flags: /O2 /Ot /Oy /G7 /Gd /GR /EHsc /Zp4
+// ============================================================================
+// bin: pc
+// va: 0x005FBE40
+// verify: --match '??1GenericSpawnObject@@'
+// what: GenericSpawnObject's destructor: releases its resources, deletes the two acquired-bit objects, then
+// what: the arrays and the base go.
+// tool: Claude Opus 5.5
+// Written from SPEC-024 (docs/cleanroom) and the game's own code.
+
+namespace math {
+struct Vector
+{
+    float x;
+    float y;
+    float z;
+};
+}
+
+void __cdecl sub_006DC430(int allocator, void* pointer);     // free from a numbered allocator
+
+// The engine's array (16 bytes).
+template <class T> class Class_Array
+{
+public:
+    Class_Array() : m_Begin(0), m_End(0), m_CapacityEnd(0) {}
+    ~Class_Array()
+    {
+        m_End = m_Begin;
+        if (m_Begin) {
+            sub_006DC430(9, m_Begin);
+        }
+    }
+    T* m_Begin;
+    T* m_End;
+    T* m_CapacityEnd;
+    int m_Field0C;
+};
+
+// A bit-field object; its words start at +4.
+struct Class_SpawnBits
+{
+    int m_Count;
+    unsigned int m_Words[1];
+};
+
+// One passenger's data (0x1C bytes); its default constructor is out of line.
+struct Class_00604320
+{
+    Class_00604320();
+    char m_Pad00[0xC];
+    const char* m_TemplateName;     // +0x0C
+    char m_Pad10[0xC];
+};
+
+class CVLoadObject;
+class CVWeaponTemplate;
+
+// SpawnObject, named for its constructor and destructor.
+class Class_00604520_and_00604340
+{
+public:
+    Class_00604520_and_00604340(const char* name, int allocator);
+    virtual ~Class_00604520_and_00604340();
+    char m_Pad04[0x74];
+};
+
+extern "C" const math::Vector DAT_00831664;     // the zero vector
+
+class GenericSpawnObject : public Class_00604520_and_00604340
+{
+public:
+    GenericSpawnObject(const char* name, int allocator);
+    virtual ~GenericSpawnObject();
+    bool sub_005FB120(const math::Vector& centre, bool acquired, bool forceDump);    // acquire resources
+    void ReleaseResources() { m_ResourcesAcquired = sub_005FB120(DAT_00831664, m_ResourcesAcquired, true); }
+    int m_LoadPolicy;                               // +0x78
+    int m_SpawnPolicy;                              // +0x7C
+    int m_MaxCharacterTemplates;                    // +0x80
+    int m_MaxVehicleTemplates;                      // +0x84
+    Class_Array<math::Vector> m_Locators;           // +0x88
+    Class_Array<CVLoadObject*> m_CharacterTemplates;    // +0x98
+    Class_SpawnBits* m_CharacterAcquired;           // +0xA8
+    Class_Array<CVLoadObject*> m_VehicleTemplates;  // +0xAC
+    Class_SpawnBits* m_VehicleAcquired;             // +0xBC
+    Class_Array<CVWeaponTemplate*> m_WeaponTemplates;   // +0xC0
+    void* m_TemplateGroup;                          // +0xD0
+    int m_TemplateGroupUsage;                       // +0xD4
+    void* m_Trigger;                                // +0xD8
+    float m_LoadDistance;                           // +0xDC
+    float m_SpawnDistance;                          // +0xE0
+    float m_MinSpawnDistance;                       // +0xE4
+    bool m_ResourcesAcquired;                       // +0xE8
+    int m_Total;                                    // +0xEC
+    int m_Spawned;                                  // +0xF0
+    int m_Alive;                                    // +0xF4
+    int m_CoExisting;                               // +0xF8
+    int m_BeforeRespawn;                            // +0xFC
+    float m_TimeBeforeRespawn;                      // +0x100
+    unsigned int m_RespawnTimer;                    // +0x104
+    bool m_DoneRespawning;                          // +0x108
+    void* m_Nest;                                   // +0x10C
+    unsigned char m_TimeOfDay[4][3];                // +0x110
+    int m_TimeOfDayCount;                           // +0x11C
+    float m_TimeOfDayMultiplier;                    // +0x120
+    int m_LastLocator;                              // +0x124
+    const char* m_SpawnName;                        // +0x128
+    const char* m_ClassName;                        // +0x12C
+    const char* m_ScriptClass;                      // +0x130
+    const char* m_Team;                             // +0x134
+    unsigned char m_IdleBehaviour;                  // +0x138
+    unsigned char m_CombatBehaviour;                // +0x139
+    bool m_AllowOnCamera;                           // +0x13A
+    bool m_UniqueSuffix;                            // +0x13B
+    int m_PaletteIndex;                             // +0x13C
+    int m_PassengerCount;                           // +0x140
+    Class_00604320 m_Passengers[6];                 // +0x144
+    bool m_DeleteWhenFinished;                      // +0x1EC
+    bool m_DeleteWhenKilled;                        // +0x1ED
+    bool m_DeleteWhenCulled;                        // +0x1EE
+    bool m_OverWater;                               // +0x1EF
+    bool m_AmbientPriority;                         // +0x1F0
+    bool m_GangPriority;                            // +0x1F1
+    bool m_CopPriority;                             // +0x1F2
+    bool m_SpawnInPairs;                            // +0x1F3
+};
+
+GenericSpawnObject::~GenericSpawnObject()
+{
+    ReleaseResources();
+    if (m_CharacterAcquired) {
+        delete m_CharacterAcquired;
+    }
+    if (m_VehicleAcquired) {
+        delete m_VehicleAcquired;
+    }
+}
+
 // [TODO] 0x005FBF50 AddressSpawnObject::vfunc_38 (1828 B)
 // ============================================================================
 // [VERIFIED] sub_005FC680 (0x005FC680, 57 B)
@@ -479987,7 +482281,163 @@ int ConcreteSurfaceTypeTranslator::vfunc_03(int a1)
     return 0;
 }
 
-// [TODO] 0x00632A70 sub_00632A70 (159 B)
+// ============================================================================
+// [VERIFIED] sub_00632A70 = ActiveWheeledVehicleObject::ActiveWheeledVehicleObject (0x00632A70, 159 B)
+// By: RRutherrfordd (Founder) | Flags: /O2 /Ot /Oy /G6 /Gd /GR /EHsc /Zp4
+// ============================================================================
+// bin: pc
+// va: 0x00632A70
+// verify: --match '??0ActiveWheeledVehicleObject@@'
+// what: ActiveWheeledVehicleObject's constructor: the base with the vehicle and template, the wheeled
+// what: template, intention calculator and wheeled engine; it is a car, and no cover objects are made yet.
+// tool: Claude Opus 5.5
+// Written from SPEC-024 (docs/cleanroom) and the game's own code.
+
+#include <string.h>
+
+namespace math {
+struct Vector
+{
+    float x;
+    float y;
+    float z;
+};
+}
+
+class Class_0043C710_and_0043C730
+{
+public:
+    Class_0043C710_and_0043C730(int heap);
+    ~Class_0043C710_and_0043C730();
+    int m_Field00;
+};
+
+class VehicleObject;
+class VehicleTemplate;
+class WheeledVehicleTemplate;
+
+// A script-object pointer built from a pointer.
+class Class_004BF590
+{
+public:
+    Class_004BF590(void* object) { sub_004BF590(object); }
+    void sub_004BF590(void* object);
+    unsigned int m_Handle;
+};
+
+// The engine's motion state; its first float is the speed.
+struct Class_MotionState
+{
+    float m_Speed;
+};
+
+// The vehicle's engine object (0x5D4 bytes).
+class Class_VehicleEngine
+{
+public:
+    const Class_MotionState& GetMotionState() const { return m_Motion; }
+    int m_Field000;
+    char m_Pad004[0x1C0];
+    Class_MotionState m_Motion;     // +0x1C4
+    char m_Pad1C8[0x40C];
+};
+
+// ActiveVehicleObject, named for its constructor and destructor.
+class Class_00638970_and_00638AB0
+{
+public:
+    Class_00638970_and_00638AB0(VehicleObject* vehicle, VehicleTemplate* vehicleTemplate);
+    ~Class_00638970_and_00638AB0();
+    virtual void vfunc_01();
+    virtual void vfunc_02();
+    virtual void vfunc_03();
+    virtual void vfunc_04();
+    virtual void vfunc_05();
+    virtual void vfunc_06();
+    virtual void vfunc_07();
+    virtual void vfunc_08();
+    virtual void sub_00639CE0();
+    Class_VehicleEngine* GetEngine() { return &m_Engine; }
+    void SetIntentions(void* intention) { m_PlayerIntention = intention; }
+    char m_Pad04[0x3C];
+    void* m_PlayerIntention;            // +0x040
+    bool m_EngineCreated;               // +0x044
+    Class_VehicleEngine m_Engine;       // +0x048
+    char m_Pad61C[0x28];
+    int m_SpawnType;                    // +0x644
+    char m_Pad648[0x10];
+};
+
+class Class_004E5B70;
+
+// PlayerWheeledVehicleIntentionCalculator (0x20 bytes).
+class Class_004CB2A0_and_004CB200
+{
+public:
+    Class_004CB2A0_and_004CB200();
+    ~Class_004CB2A0_and_004CB200();
+    void sub_004CB170(Class_004E5B70* wheeledEngine, Class_VehicleEngine* engine);      // init
+    char m_Pad00[0x20];
+};
+
+// The steering block of the physics attributes.
+class Class_SteeringAttributes
+{
+public:
+    float sub_004E5520(float speed) const;  // the steering drop-off at a speed
+};
+
+struct Class_PhysicsAttributes
+{
+    char m_Pad000[0x108];
+    Class_SteeringAttributes m_Steering;    // +0x108
+};
+
+// The wheeled engine wrapper (0x124 bytes).
+class Class_004E5B70
+{
+public:
+    Class_004E5B70(Class_VehicleEngine* engine);
+    const Class_PhysicsAttributes* sub_004C6B90();      // the physics attributes
+    void SetMaxWheelTurnAngle(float angle) { m_MaxWheelTurnAngle = angle; }
+    char m_Pad00[0x20];
+    float m_MaxWheelTurnAngle;      // +0x20
+    char m_Pad24[0x100];
+};
+
+class ActiveWheeledVehicleObject : public Class_00638970_and_00638AB0
+{
+public:
+    ActiveWheeledVehicleObject(VehicleObject* vehicle, WheeledVehicleTemplate* wheeledTemplate);
+    virtual void sub_00639CE0();
+    void UpdateSteeringDropOff()
+    {
+        const Class_PhysicsAttributes* properties = m_WheeledEngine.sub_004C6B90();
+        if (!properties) {
+            return;
+        }
+        const Class_MotionState& motion = GetEngine()->GetMotionState();
+        float angle = properties->m_Steering.sub_004E5520(motion.m_Speed);
+        m_WheeledEngine.SetMaxWheelTurnAngle(angle);
+    }
+    Class_004BF590 m_WheeledTemplate;                   // +0x658
+    Class_004CB2A0_and_004CB200 m_Intention;            // +0x65C
+    Class_004E5B70 m_WheeledEngine;                     // +0x67C
+    unsigned int m_CoverIds[4];                         // +0x7A0
+    math::Vector m_CoverPosition;                       // +0x7B0
+    bool m_CoverMade;                                   // +0x7BC
+};
+
+ActiveWheeledVehicleObject::ActiveWheeledVehicleObject(VehicleObject* vehicle, WheeledVehicleTemplate* wheeledTemplate)
+    : Class_00638970_and_00638AB0(vehicle, (VehicleTemplate*)wheeledTemplate),
+      m_WheeledTemplate(wheeledTemplate),
+      m_WheeledEngine(GetEngine()),
+      m_CoverMade(false)
+{
+    m_SpawnType = 1;
+    memset(&m_CoverIds[0], 0, sizeof(m_CoverIds[0]) * 4);
+}
+
 // ============================================================================
 // [VERIFIED] ActiveWheeledVehicleObject::vfunc_10 (0x00632B10, 11 B)
 // By: RRutherrfordd (Founder) | Flags: /O2 /Ot /Oy /G6 /Gd /GR /EHsc /Zp4
@@ -480152,7 +482602,162 @@ void Class_00632BD0::sub_00632BD0()
     }
 }
 
-// [TODO] 0x00632C50 ActiveWheeledVehicleObject::vfunc_09 (150 B)
+// ============================================================================
+// [VERIFIED] ActiveWheeledVehicleObject::vfunc_09 (0x00632C50, 150 B)
+// By: RRutherrfordd (Founder) | Flags: /O2 /Ot /Oy /G6 /Gd /GR /EHsc /Zp4
+// ============================================================================
+// bin: pc
+// va: 0x00632C50
+// verify: --match '?sub_00639CE0@ActiveWheeledVehicleObject@@'
+// what: ActiveWheeledVehicleObject's create internal state: the base's, then the intention calculator is set
+// what: up on the engines and becomes the player intention, and the wheel turn angle follows the steering drop-off at the current speed.
+// tool: Claude Opus 5.5
+// Written from SPEC-024 (docs/cleanroom) and the game's own code.
+
+#include <string.h>
+
+namespace math {
+struct Vector
+{
+    float x;
+    float y;
+    float z;
+};
+}
+
+class Class_0043C710_and_0043C730
+{
+public:
+    Class_0043C710_and_0043C730(int heap);
+    ~Class_0043C710_and_0043C730();
+    int m_Field00;
+};
+
+class VehicleObject;
+class VehicleTemplate;
+class WheeledVehicleTemplate;
+
+// A script-object pointer built from a pointer.
+class Class_004BF590
+{
+public:
+    Class_004BF590(void* object) { sub_004BF590(object); }
+    void sub_004BF590(void* object);
+    unsigned int m_Handle;
+};
+
+// The engine's motion state; its first float is the speed.
+struct Class_MotionState
+{
+    float m_Speed;
+};
+
+// The vehicle's engine object (0x5D4 bytes).
+class Class_VehicleEngine
+{
+public:
+    const Class_MotionState& GetMotionState() const { return m_Motion; }
+    int m_Field000;
+    char m_Pad004[0x1C0];
+    Class_MotionState m_Motion;     // +0x1C4
+    char m_Pad1C8[0x40C];
+};
+
+// ActiveVehicleObject, named for its constructor and destructor.
+class Class_00638970_and_00638AB0
+{
+public:
+    Class_00638970_and_00638AB0(VehicleObject* vehicle, VehicleTemplate* vehicleTemplate);
+    ~Class_00638970_and_00638AB0();
+    virtual void vfunc_01();
+    virtual void vfunc_02();
+    virtual void vfunc_03();
+    virtual void vfunc_04();
+    virtual void vfunc_05();
+    virtual void vfunc_06();
+    virtual void vfunc_07();
+    virtual void vfunc_08();
+    virtual void sub_00639CE0();
+    Class_VehicleEngine* GetEngine() { return &m_Engine; }
+    void SetIntentions(void* intention) { m_PlayerIntention = intention; }
+    char m_Pad04[0x3C];
+    void* m_PlayerIntention;            // +0x040
+    bool m_EngineCreated;               // +0x044
+    Class_VehicleEngine m_Engine;       // +0x048
+    char m_Pad61C[0x28];
+    int m_SpawnType;                    // +0x644
+    char m_Pad648[0x10];
+};
+
+class Class_004E5B70;
+
+// PlayerWheeledVehicleIntentionCalculator (0x20 bytes).
+class Class_004CB2A0_and_004CB200
+{
+public:
+    Class_004CB2A0_and_004CB200();
+    ~Class_004CB2A0_and_004CB200();
+    void sub_004CB170(Class_004E5B70* wheeledEngine, Class_VehicleEngine* engine);      // init
+    char m_Pad00[0x20];
+};
+
+// The steering block of the physics attributes.
+class Class_SteeringAttributes
+{
+public:
+    float sub_004E5520(float speed) const;  // the steering drop-off at a speed
+};
+
+struct Class_PhysicsAttributes
+{
+    char m_Pad000[0x108];
+    Class_SteeringAttributes m_Steering;    // +0x108
+};
+
+// The wheeled engine wrapper (0x124 bytes).
+class Class_004E5B70
+{
+public:
+    Class_004E5B70(Class_VehicleEngine* engine);
+    const Class_PhysicsAttributes* sub_004C6B90();      // the physics attributes
+    void SetMaxWheelTurnAngle(float angle) { m_MaxWheelTurnAngle = angle; }
+    char m_Pad00[0x20];
+    float m_MaxWheelTurnAngle;      // +0x20
+    char m_Pad24[0x100];
+};
+
+class ActiveWheeledVehicleObject : public Class_00638970_and_00638AB0
+{
+public:
+    ActiveWheeledVehicleObject(VehicleObject* vehicle, WheeledVehicleTemplate* wheeledTemplate);
+    virtual void sub_00639CE0();
+    void UpdateSteeringDropOff()
+    {
+        const Class_PhysicsAttributes* properties = m_WheeledEngine.sub_004C6B90();
+        if (!properties) {
+            return;
+        }
+        const Class_MotionState& motion = GetEngine()->GetMotionState();
+        float angle = properties->m_Steering.sub_004E5520(motion.m_Speed);
+        m_WheeledEngine.SetMaxWheelTurnAngle(angle);
+    }
+    Class_004BF590 m_WheeledTemplate;                   // +0x658
+    Class_004CB2A0_and_004CB200 m_Intention;            // +0x65C
+    Class_004E5B70 m_WheeledEngine;                     // +0x67C
+    unsigned int m_CoverIds[4];                         // +0x7A0
+    math::Vector m_CoverPosition;                       // +0x7B0
+    bool m_CoverMade;                                   // +0x7BC
+};
+
+void ActiveWheeledVehicleObject::sub_00639CE0()
+{
+    Class_0043C710_and_0043C730 heap(13);
+    Class_00638970_and_00638AB0::sub_00639CE0();
+    m_Intention.sub_004CB170(&m_WheeledEngine, GetEngine());
+    SetIntentions(&m_Intention);
+    UpdateSteeringDropOff();
+}
+
 // [TODO] 0x00632CF0 ActiveWheeledVehicleObject::vfunc_04 (580 B)
 // ============================================================================
 // [VERIFIED] sub_00632F40 (0x00632F40, 41 B)
@@ -487998,7 +490603,128 @@ L_24:
     return 0;
 }
 
-// [TODO] 0x00638970 sub_00638970 (319 B)
+// ============================================================================
+// [VERIFIED] sub_00638970 = ActiveVehicleObject::ActiveVehicleObject (0x00638970, 319 B)
+// By: RRutherrfordd (Founder) | Flags: /O2 /Ot /Oy /G7 /Gd /GR /EHsc /Zp4
+// ============================================================================
+// bin: pc
+// va: 0x00638970
+// verify: --match '??0ActiveVehicleObject@@'
+// what: ActiveVehicleObject's constructor: keeps the vehicle and its template, builds the behaviour
+// what: collection and the engine object, sets the defaults, and clears the locomotion and the four plug-in state props.
+// tool: Claude Opus 5.5
+// Written from SPEC-024 (docs/cleanroom) and the game's own code.
+
+class Class_0043C710_and_0043C730
+{
+public:
+    Class_0043C710_and_0043C730(int heap);
+    ~Class_0043C710_and_0043C730();
+    int m_Field00;
+};
+
+class VehicleObject;
+class VehicleTemplate;
+class StatePropObject;
+class GameObject;
+
+// A script-object pointer built from a pointer (out of line).
+class Class_004BF590
+{
+public:
+    Class_004BF590(void* object) { sub_004BF590(object); }
+    void sub_004BF590(void* object);
+    unsigned int m_Handle;
+};
+
+// A script-object pointer: zero by default; its assignment from a pointer is out of line.
+template <class T> class Class_ScriptPointer
+{
+public:
+    Class_ScriptPointer() : m_Handle(0) {}
+    void sub_004BF5B0(T* object);
+    unsigned int m_Handle;
+};
+
+// The behaviour collection (16 bytes).
+class Class_004D04A0_and_004D04D0
+{
+public:
+    Class_004D04A0_and_004D04D0();
+    ~Class_004D04A0_and_004D04D0();
+    char m_Pad00[0x10];
+};
+
+// The vehicle's engine object (0x5D4 bytes).
+class Class_004D3100_and_004D3370
+{
+public:
+    Class_004D3100_and_004D3370();
+    ~Class_004D3100_and_004D3370();
+    int m_Field000;
+    char m_Pad004[0x5D0];
+};
+
+class ActiveVehicleObject
+{
+public:
+    ActiveVehicleObject(VehicleObject* vehicle, VehicleTemplate* vehicleTemplate);
+    virtual ~ActiveVehicleObject();
+protected:
+    unsigned int m_LastDamager;                         // +0x004
+public:
+    Class_004BF590 m_Vehicle;                           // +0x008
+    VehicleTemplate* m_Template;                        // +0x00C
+    void* m_Locomotion;                                 // +0x010
+    int m_SoundCollisionType;                           // +0x014
+    void* m_SoundPlayer;                                // +0x018
+    void* m_CutSceneLocomotion;                         // +0x01C
+    Class_ScriptPointer<StatePropObject> m_PlugIns[4];  // +0x020
+    Class_004D04A0_and_004D04D0 m_Behaviours;           // +0x030
+    void* m_PlayerIntention;                            // +0x040
+    bool m_EngineCreated;                               // +0x044
+    Class_004D3100_and_004D3370 m_Engine;               // +0x048
+    int m_PhysicsLOD;                                   // +0x61C
+    float m_StoppedTimer;                               // +0x620
+    Class_ScriptPointer<GameObject> m_Characters[6];    // +0x624
+    bool m_CanBeDriven;                                 // +0x63C
+    bool m_UseParticles;                                // +0x63D
+    bool m_Locked;                                      // +0x63E
+    float m_DamageScale;                                // +0x640
+    int m_SpawnType;                                    // +0x644
+    Class_ScriptPointer<GameObject> m_Fire;             // +0x648
+    bool m_HealthMeterShown;                            // +0x64C
+    int m_HealthState;                                  // +0x650
+    int m_ResetMotionCount;                             // +0x654
+};
+
+ActiveVehicleObject::ActiveVehicleObject(VehicleObject* vehicle, VehicleTemplate* vehicleTemplate)
+    : m_Vehicle(vehicle),
+      m_Template(vehicleTemplate),
+      m_SoundPlayer(0),
+      m_CutSceneLocomotion(0),
+      m_EngineCreated(false),
+      m_PlayerIntention(0),
+      m_PhysicsLOD(2),
+      m_StoppedTimer(0.f),
+      m_UseParticles(false),
+      m_CanBeDriven(true),
+      m_Locked(false),
+      m_HealthMeterShown(false),
+      m_SpawnType(5),
+      m_HealthState(0),
+      m_ResetMotionCount(0)
+{
+    Class_0043C710_and_0043C730 heap(13);
+    m_Locomotion = 0;
+    int plugIn;
+    for (plugIn = 0; plugIn < 4; ++plugIn) {
+        m_PlugIns[plugIn].sub_004BF5B0(0);
+    }
+    m_SoundCollisionType = -1;
+    m_LastDamager = 0;
+}
+
 // [TODO] 0x00638AB0 sub_00638AB0 (252 B)
 // ============================================================================
 // [VERIFIED] ActiveAirplaneObject::vfunc_02 (0x00638BB0, 162 B)
@@ -488134,8 +490860,625 @@ L_9B:
     ;
 }
 
-// [TODO] 0x00638C60 sub_00638C60 (237 B)
-// [TODO] 0x00638D50 ActiveWheeledVehicleObject::vfunc_03 (222 B)
+// ============================================================================
+// [VERIFIED] sub_00638C60 (0x00638C60, 237 B)
+// By: RRutherrfordd (Founder) | Flags: /O2 /Ot /Oy /G7 /Gd /GR /EHsc /Zp4
+// ============================================================================
+// bin: pc
+// va: 0x00638C60
+// what: ActiveVehicleObject's create the engine: rebuilds the engine object for the vehicle, hides the
+// what: vehicle when the engine has nothing to draw, and builds the zone mesh and behaviours from the art template.
+// tool: Claude Opus 5.5
+// Written from SPEC-024 (docs/cleanroom) and the game's own code.
+
+namespace math {
+struct Vector
+{
+    float x;
+    float y;
+    float z;
+    Vector(float ax, float ay, float az) : x(ax), y(ay), z(az) {}
+};
+}
+
+extern "C" void* __cdecl sub_00443A00(unsigned int handle);     // LookUpHandle
+void __cdecl sub_0049AEC0(void* soundPlayer);                   // destroy a sound player
+
+class Class_0043C710_and_0043C730
+{
+public:
+    Class_0043C710_and_0043C730(int heap);
+    ~Class_0043C710_and_0043C730();
+    int m_Field00;
+};
+
+class DataBroker
+{
+public:
+    static DataBroker* __cdecl sub_00430570();                  // the instance
+    void sub_00431110(int key, float value, int a3 = 0);        // post a float
+};
+
+// A script-object pointer: a handle looked up at every use.
+template <class T> class Class_ScriptPointer
+{
+public:
+    operator T*() const { return (T*)sub_00443A00(m_Handle); }
+    T* operator->() const { return (T*)sub_00443A00(m_Handle); }
+    unsigned int m_Handle;
+};
+
+class ActiveVehicleObject;
+class Class_VehicleEngine;
+
+class VehicleObject
+{
+public:
+    virtual void vfunc_00();
+    virtual void vfunc_01();
+    virtual void vfunc_02();
+    virtual void vfunc_03();
+    virtual void vfunc_04();
+    virtual void vfunc_05();
+    virtual void vfunc_06();
+    virtual void vfunc_07();
+    virtual void vfunc_08();
+    virtual void vfunc_09();
+    virtual void vfunc_10();
+    virtual void vfunc_11();
+    virtual void vfunc_12();
+    virtual void vfunc_13();
+    virtual void vfunc_14();
+    virtual void vfunc_15();
+    virtual void vfunc_16();
+    virtual void vfunc_17(bool visible);
+    virtual void vfunc_18();
+    virtual void vfunc_19();
+    virtual void vfunc_20();
+    virtual void vfunc_21();
+    virtual void vfunc_22();
+    virtual void vfunc_23();
+    virtual void vfunc_24();
+    virtual void vfunc_25();
+    virtual void vfunc_26();
+    virtual void vfunc_27();
+    virtual void vfunc_28();
+    virtual void vfunc_29();
+    virtual void vfunc_30(const math::Vector& direction);
+    virtual void vfunc_31();
+    virtual void vfunc_32();
+    virtual void vfunc_33();
+    virtual void vfunc_34();
+    virtual void vfunc_35();
+    virtual void vfunc_36();
+    virtual void vfunc_37();
+    virtual void vfunc_38();
+    virtual void vfunc_39();
+    virtual void vfunc_40();
+    virtual void vfunc_41();
+    virtual void vfunc_42();
+    virtual void vfunc_43();
+    virtual void vfunc_44();
+    virtual void vfunc_45();
+    virtual bool vfunc_46();
+    const math::Vector& GetDirection() const { return m_Direction; }
+    char m_Pad04[0x50];
+    math::Vector m_Direction;   // +0x54: the third row
+};
+
+class StatePropObject
+{
+public:
+    void sub_0060AA40();        // reset
+};
+
+class Class_ZoneMesh
+{
+public:
+    void sub_0062C640(Class_VehicleEngine& engine);
+};
+
+class Class_BehaviourTemplate
+{
+public:
+    virtual void vfunc_00();
+    virtual void vfunc_01();
+    virtual void vfunc_02();
+    virtual void vfunc_03();
+    virtual void vfunc_04();
+    virtual void vfunc_05();
+    virtual void vfunc_06();
+    virtual void vfunc_07();
+    virtual void vfunc_08();
+    virtual void vfunc_09();
+    virtual void vfunc_10();
+    virtual void vfunc_11();
+    virtual void vfunc_12();
+    virtual void vfunc_13();
+    virtual void vfunc_14();
+    virtual void vfunc_15();
+    virtual void vfunc_16();
+    virtual void vfunc_17();
+    virtual void vfunc_18();
+    virtual void vfunc_19();
+    virtual void vfunc_20();
+    virtual void vfunc_21();
+    virtual void vfunc_22();
+    virtual void vfunc_23();
+    virtual void vfunc_24();
+    virtual void vfunc_25();
+    virtual void vfunc_26();
+    virtual void vfunc_27();
+    virtual void vfunc_28();
+    virtual void vfunc_29();
+    virtual void vfunc_30();
+    virtual void vfunc_31(ActiveVehicleObject* vehicle);
+};
+
+class Class_ArtTemplate
+{
+public:
+    char m_Pad00[0xE4];
+    Class_ScriptPointer<Class_BehaviourTemplate> m_Behaviours[5];   // +0xE4
+    Class_ScriptPointer<Class_ZoneMesh> m_ZoneMesh;                 // +0xF8
+};
+
+class Class_PhysicsTemplate;
+
+class VehicleTemplate
+{
+public:
+    char m_Pad00[0x90];
+    Class_ScriptPointer<Class_ArtTemplate> m_Art;           // +0x90
+    Class_ScriptPointer<Class_PhysicsTemplate> m_Physics;   // +0x94
+};
+
+class Class_Locomotion
+{
+public:
+    virtual ~Class_Locomotion();
+    virtual void vfunc_01();
+    virtual void vfunc_02();
+    virtual void vfunc_03();
+    virtual void vfunc_04();        // reset
+};
+
+class Class_BehaviourCollection
+{
+public:
+    void sub_004D0390();        // init
+    void sub_004D03C0();        // reset
+    char m_Pad00[0x10];
+};
+
+// The vehicle's engine object (at +0x48).
+class Class_VehicleEngine
+{
+public:
+    void sub_004D1680(VehicleObject* vehicle);     // set the game object
+    void sub_004D61D0();                            // create
+    bool sub_004D07F0();                            // has a renderable
+    void sub_004D0860(int room);                    // set the room index
+    void sub_004D61E0();                            // reset
+    float sub_004D0AB0();                           // current health
+    void SetLocomotion(Class_Locomotion* locomotion) { m_Locomotion = locomotion; }
+    bool IsPlayerControlled() const { return m_PlayerControlled; }
+    int m_Field000;
+    char m_Pad004[0x2A4];
+    Class_Locomotion* m_Locomotion; // +0x2A8
+    char m_Pad2AC[0x30E];
+    bool m_PlayerControlled;        // +0x5BA
+    char m_Pad5BB[0x19];
+};
+
+class ActiveVehicleObject
+{
+public:
+    virtual ~ActiveVehicleObject();
+    virtual void vfunc_01();
+    virtual void vfunc_02();
+    virtual void vfunc_03();
+    virtual void vfunc_04();
+    virtual void vfunc_05();
+    virtual void vfunc_06();
+    virtual void vfunc_07();
+    virtual void vfunc_08();
+    virtual void vfunc_09();
+    virtual void vfunc_10();
+    virtual void vfunc_11();
+    virtual void vfunc_12();
+    virtual void vfunc_13();
+    virtual void vfunc_14();
+    virtual void vfunc_15();
+    virtual void vfunc_16();
+    virtual void vfunc_17();
+    virtual void vfunc_18();
+    void sub_00638C60();        // create the engine
+    void sub_00636E00();        // destroy the engine
+    void sub_00637420();        // stop the vehicle fire
+    bool IsPlayerControlled() const
+    {
+        if (m_EngineCreated) {
+            return m_Engine.IsPlayerControlled();
+        }
+        return false;
+    }
+    float CurrentHealth()
+    {
+        if (m_EngineCreated) {
+            return m_Engine.sub_004D0AB0();
+        }
+        return 1.0f;    // the initial health; folded away here, so its value is not in these bytes
+    }
+    void UpdateHUDHealth()
+    {
+        if (IsPlayerControlled()) {
+            DataBroker::sub_00430570()->sub_00431110(0x27, CurrentHealth());
+        }
+    }
+    unsigned int m_LastDamager;                             // +0x004
+    Class_ScriptPointer<VehicleObject> m_Vehicle;           // +0x008
+    VehicleTemplate* m_Template;                            // +0x00C
+    Class_Locomotion* m_Locomotion;                         // +0x010
+    int m_SoundCollisionType;                               // +0x014
+    void* m_SoundPlayer;                                    // +0x018
+    void* m_CutSceneLocomotion;                             // +0x01C
+    Class_ScriptPointer<StatePropObject> m_PlugIns[4];      // +0x020
+    Class_BehaviourCollection m_Behaviours;                 // +0x030
+    void* m_PlayerIntention;                                // +0x040
+    bool m_EngineCreated;                                   // +0x044
+    Class_VehicleEngine m_Engine;                           // +0x048
+    int m_PhysicsLOD;                                       // +0x61C
+    float m_StoppedTimer;                                   // +0x620
+    Class_ScriptPointer<VehicleObject> m_Characters[6];     // +0x624
+    bool m_CanBeDriven;                                     // +0x63C
+    bool m_UseParticles;                                    // +0x63D
+    bool m_Locked;                                          // +0x63E
+    float m_DamageScale;                                    // +0x640
+    int m_SpawnType;                                        // +0x644
+    unsigned int m_Fire;                                    // +0x648
+    bool m_HealthMeterShown;                                // +0x64C
+    int m_HealthState;                                      // +0x650
+    int m_ResetMotionCount;                                 // +0x654
+};
+
+void ActiveVehicleObject::sub_00638C60()
+{
+    if (m_EngineCreated) {
+        sub_00636E00();
+    }
+    m_Engine.sub_004D1680(m_Vehicle);
+    if (m_Template) {
+        m_Engine.sub_004D61D0();
+        if (m_Vehicle->vfunc_46() && !m_Engine.sub_004D07F0()) {
+            m_Vehicle->vfunc_17(false);
+        }
+        m_Engine.sub_004D0860(0);
+        m_EngineCreated = true;
+        int templateIndex;
+        Class_ArtTemplate* art = m_Template->m_Art;
+        if (art) {
+            Class_ZoneMesh* zoneMesh = art->m_ZoneMesh;
+            if (zoneMesh) {
+                zoneMesh->sub_0062C640(m_Engine);
+            }
+            for (templateIndex = 0; templateIndex < 5; ++templateIndex) {
+                Class_BehaviourTemplate* behaviour = art->m_Behaviours[templateIndex];
+                if (behaviour) {
+                    behaviour->vfunc_31(this);
+                }
+            }
+        }
+        m_Behaviours.sub_004D0390();
+    }
+}
+
+// ============================================================================
+// [VERIFIED] ActiveWheeledVehicleObject::vfunc_03 (0x00638D50, 222 B)
+// By: RRutherrfordd (Founder) | Flags: /O2 /Ot /Oy /G7 /Gd /GR /EHsc /Zp4
+// ============================================================================
+// bin: pc
+// va: 0x00638D50
+// verify: --match 'vfunc_03@ActiveVehicleObject@'
+// what: ActiveVehicleObject's reset: levels the vehicle's direction, stops its fire, resets the engine,
+// what: locomotion, plug-in state props and behaviours, clears the health state and posts the health for the player.
+// tool: Claude Opus 5.5
+// Written from SPEC-024 (docs/cleanroom) and the game's own code.
+
+namespace math {
+struct Vector
+{
+    float x;
+    float y;
+    float z;
+    Vector(float ax, float ay, float az) : x(ax), y(ay), z(az) {}
+};
+}
+
+extern "C" void* __cdecl sub_00443A00(unsigned int handle);     // LookUpHandle
+void __cdecl sub_0049AEC0(void* soundPlayer);                   // destroy a sound player
+
+class Class_0043C710_and_0043C730
+{
+public:
+    Class_0043C710_and_0043C730(int heap);
+    ~Class_0043C710_and_0043C730();
+    int m_Field00;
+};
+
+class DataBroker
+{
+public:
+    static DataBroker* __cdecl sub_00430570();                  // the instance
+    void sub_00431110(int key, float value, int a3 = 0);        // post a float
+};
+
+// A script-object pointer: a handle looked up at every use.
+template <class T> class Class_ScriptPointer
+{
+public:
+    operator T*() const { return (T*)sub_00443A00(m_Handle); }
+    T* operator->() const { return (T*)sub_00443A00(m_Handle); }
+    unsigned int m_Handle;
+};
+
+class ActiveVehicleObject;
+class Class_VehicleEngine;
+
+class VehicleObject
+{
+public:
+    virtual void vfunc_00();
+    virtual void vfunc_01();
+    virtual void vfunc_02();
+    virtual void vfunc_03();
+    virtual void vfunc_04();
+    virtual void vfunc_05();
+    virtual void vfunc_06();
+    virtual void vfunc_07();
+    virtual void vfunc_08();
+    virtual void vfunc_09();
+    virtual void vfunc_10();
+    virtual void vfunc_11();
+    virtual void vfunc_12();
+    virtual void vfunc_13();
+    virtual void vfunc_14();
+    virtual void vfunc_15();
+    virtual void vfunc_16();
+    virtual void vfunc_17(bool visible);
+    virtual void vfunc_18();
+    virtual void vfunc_19();
+    virtual void vfunc_20();
+    virtual void vfunc_21();
+    virtual void vfunc_22();
+    virtual void vfunc_23();
+    virtual void vfunc_24();
+    virtual void vfunc_25();
+    virtual void vfunc_26();
+    virtual void vfunc_27();
+    virtual void vfunc_28();
+    virtual void vfunc_29();
+    virtual void vfunc_30(const math::Vector& direction);
+    virtual void vfunc_31();
+    virtual void vfunc_32();
+    virtual void vfunc_33();
+    virtual void vfunc_34();
+    virtual void vfunc_35();
+    virtual void vfunc_36();
+    virtual void vfunc_37();
+    virtual void vfunc_38();
+    virtual void vfunc_39();
+    virtual void vfunc_40();
+    virtual void vfunc_41();
+    virtual void vfunc_42();
+    virtual void vfunc_43();
+    virtual void vfunc_44();
+    virtual void vfunc_45();
+    virtual bool vfunc_46();
+    const math::Vector& GetDirection() const { return m_Direction; }
+    char m_Pad04[0x50];
+    math::Vector m_Direction;   // +0x54: the third row
+};
+
+class StatePropObject
+{
+public:
+    void sub_0060AA40();        // reset
+};
+
+class Class_ZoneMesh
+{
+public:
+    void sub_0062C640(Class_VehicleEngine& engine);
+};
+
+class Class_BehaviourTemplate
+{
+public:
+    virtual void vfunc_00();
+    virtual void vfunc_01();
+    virtual void vfunc_02();
+    virtual void vfunc_03();
+    virtual void vfunc_04();
+    virtual void vfunc_05();
+    virtual void vfunc_06();
+    virtual void vfunc_07();
+    virtual void vfunc_08();
+    virtual void vfunc_09();
+    virtual void vfunc_10();
+    virtual void vfunc_11();
+    virtual void vfunc_12();
+    virtual void vfunc_13();
+    virtual void vfunc_14();
+    virtual void vfunc_15();
+    virtual void vfunc_16();
+    virtual void vfunc_17();
+    virtual void vfunc_18();
+    virtual void vfunc_19();
+    virtual void vfunc_20();
+    virtual void vfunc_21();
+    virtual void vfunc_22();
+    virtual void vfunc_23();
+    virtual void vfunc_24();
+    virtual void vfunc_25();
+    virtual void vfunc_26();
+    virtual void vfunc_27();
+    virtual void vfunc_28();
+    virtual void vfunc_29();
+    virtual void vfunc_30();
+    virtual void vfunc_31(ActiveVehicleObject* vehicle);
+};
+
+class Class_ArtTemplate
+{
+public:
+    char m_Pad00[0xE4];
+    Class_ScriptPointer<Class_BehaviourTemplate> m_Behaviours[5];   // +0xE4
+    Class_ScriptPointer<Class_ZoneMesh> m_ZoneMesh;                 // +0xF8
+};
+
+class Class_PhysicsTemplate;
+
+class VehicleTemplate
+{
+public:
+    char m_Pad00[0x90];
+    Class_ScriptPointer<Class_ArtTemplate> m_Art;           // +0x90
+    Class_ScriptPointer<Class_PhysicsTemplate> m_Physics;   // +0x94
+};
+
+class Class_Locomotion
+{
+public:
+    virtual ~Class_Locomotion();
+    virtual void vfunc_01();
+    virtual void vfunc_02();
+    virtual void vfunc_03();
+    virtual void vfunc_04();        // reset
+};
+
+class Class_BehaviourCollection
+{
+public:
+    void sub_004D0390();        // init
+    void sub_004D03C0();        // reset
+    char m_Pad00[0x10];
+};
+
+// The vehicle's engine object (at +0x48).
+class Class_VehicleEngine
+{
+public:
+    void sub_004D1680(VehicleObject* vehicle);     // set the game object
+    void sub_004D61D0();                            // create
+    bool sub_004D07F0();                            // has a renderable
+    void sub_004D0860(int room);                    // set the room index
+    void sub_004D61E0();                            // reset
+    float sub_004D0AB0();                           // current health
+    void SetLocomotion(Class_Locomotion* locomotion) { m_Locomotion = locomotion; }
+    bool IsPlayerControlled() const { return m_PlayerControlled; }
+    int m_Field000;
+    char m_Pad004[0x2A4];
+    Class_Locomotion* m_Locomotion; // +0x2A8
+    char m_Pad2AC[0x30E];
+    bool m_PlayerControlled;        // +0x5BA
+    char m_Pad5BB[0x19];
+};
+
+class ActiveVehicleObject
+{
+public:
+    virtual ~ActiveVehicleObject();
+    virtual void vfunc_01();
+    virtual void vfunc_02();
+    virtual void vfunc_03();
+    virtual void vfunc_04();
+    virtual void vfunc_05();
+    virtual void vfunc_06();
+    virtual void vfunc_07();
+    virtual void vfunc_08();
+    virtual void vfunc_09();
+    virtual void vfunc_10();
+    virtual void vfunc_11();
+    virtual void vfunc_12();
+    virtual void vfunc_13();
+    virtual void vfunc_14();
+    virtual void vfunc_15();
+    virtual void vfunc_16();
+    virtual void vfunc_17();
+    virtual void vfunc_18();
+    void sub_00638C60();        // create the engine
+    void sub_00636E00();        // destroy the engine
+    void sub_00637420();        // stop the vehicle fire
+    bool IsPlayerControlled() const
+    {
+        if (m_EngineCreated) {
+            return m_Engine.IsPlayerControlled();
+        }
+        return false;
+    }
+    float CurrentHealth()
+    {
+        if (m_EngineCreated) {
+            return m_Engine.sub_004D0AB0();
+        }
+        return 1.0f;    // the initial health; folded away here, so its value is not in these bytes
+    }
+    void UpdateHUDHealth()
+    {
+        if (IsPlayerControlled()) {
+            DataBroker::sub_00430570()->sub_00431110(0x27, CurrentHealth());
+        }
+    }
+    unsigned int m_LastDamager;                             // +0x004
+    Class_ScriptPointer<VehicleObject> m_Vehicle;           // +0x008
+    VehicleTemplate* m_Template;                            // +0x00C
+    Class_Locomotion* m_Locomotion;                         // +0x010
+    int m_SoundCollisionType;                               // +0x014
+    void* m_SoundPlayer;                                    // +0x018
+    void* m_CutSceneLocomotion;                             // +0x01C
+    Class_ScriptPointer<StatePropObject> m_PlugIns[4];      // +0x020
+    Class_BehaviourCollection m_Behaviours;                 // +0x030
+    void* m_PlayerIntention;                                // +0x040
+    bool m_EngineCreated;                                   // +0x044
+    Class_VehicleEngine m_Engine;                           // +0x048
+    int m_PhysicsLOD;                                       // +0x61C
+    float m_StoppedTimer;                                   // +0x620
+    Class_ScriptPointer<VehicleObject> m_Characters[6];     // +0x624
+    bool m_CanBeDriven;                                     // +0x63C
+    bool m_UseParticles;                                    // +0x63D
+    bool m_Locked;                                          // +0x63E
+    float m_DamageScale;                                    // +0x640
+    int m_SpawnType;                                        // +0x644
+    unsigned int m_Fire;                                    // +0x648
+    bool m_HealthMeterShown;                                // +0x64C
+    int m_HealthState;                                      // +0x650
+    int m_ResetMotionCount;                                 // +0x654
+};
+
+void ActiveVehicleObject::vfunc_03()
+{
+    m_Vehicle->vfunc_30(math::Vector(m_Vehicle->GetDirection().x, 0.0f, m_Vehicle->GetDirection().z));
+    sub_00637420();
+    if (m_EngineCreated) {
+        m_Engine.sub_004D61E0();
+    }
+    if (m_Locomotion) {
+        m_Locomotion->vfunc_04();
+    }
+    int i;
+    for (i = 0; i < 4; ++i) {
+        StatePropObject* plugIn = m_PlugIns[i];
+        if (plugIn) {
+            plugIn->sub_0060AA40();
+        }
+    }
+    m_Behaviours.sub_004D03C0();
+    m_HealthMeterShown = false;
+    m_HealthState = 0;
+    UpdateHUDHealth();
+}
+
 // [TODO] 0x00638E30 sub_00638E30 (120 B)
 // [TODO] 0x00638EB0 sub_00638EB0 (312 B)
 // [TODO] 0x00638FF0 sub_00638FF0 (80 B)
@@ -488672,7 +492015,316 @@ ActiveVehicleObject* ActiveVehicleObject::vfunc_00(int a1)
     return this;
 }
 
-// [TODO] 0x00639CE0 ActiveVehicleObject::vfunc_09 (222 B)
+// ============================================================================
+// [VERIFIED] ActiveVehicleObject::vfunc_09 (0x00639CE0, 222 B)
+// By: RRutherrfordd (Founder) | Flags: /O2 /Ot /Oy /G7 /Gd /GR /EHsc /Zp4
+// ============================================================================
+// bin: pc
+// va: 0x00639CE0
+// verify: --match 'vfunc_09@ActiveVehicleObject@'
+// what: ActiveVehicleObject's create internal state: with a template, drops any old sound player and
+// what: locomotion; when the art and physics templates exist, assigns the locomotion, creates the engine, assigns the sound and resets.
+// tool: Claude Opus 5.5
+// Written from SPEC-024 (docs/cleanroom) and the game's own code.
+
+namespace math {
+struct Vector
+{
+    float x;
+    float y;
+    float z;
+    Vector(float ax, float ay, float az) : x(ax), y(ay), z(az) {}
+};
+}
+
+extern "C" void* __cdecl sub_00443A00(unsigned int handle);     // LookUpHandle
+void __cdecl sub_0049AEC0(void* soundPlayer);                   // destroy a sound player
+
+class Class_0043C710_and_0043C730
+{
+public:
+    Class_0043C710_and_0043C730(int heap);
+    ~Class_0043C710_and_0043C730();
+    int m_Field00;
+};
+
+class DataBroker
+{
+public:
+    static DataBroker* __cdecl sub_00430570();                  // the instance
+    void sub_00431110(int key, float value, int a3 = 0);        // post a float
+};
+
+// A script-object pointer: a handle looked up at every use.
+template <class T> class Class_ScriptPointer
+{
+public:
+    operator T*() const { return (T*)sub_00443A00(m_Handle); }
+    T* operator->() const { return (T*)sub_00443A00(m_Handle); }
+    unsigned int m_Handle;
+};
+
+class ActiveVehicleObject;
+class Class_VehicleEngine;
+
+class VehicleObject
+{
+public:
+    virtual void vfunc_00();
+    virtual void vfunc_01();
+    virtual void vfunc_02();
+    virtual void vfunc_03();
+    virtual void vfunc_04();
+    virtual void vfunc_05();
+    virtual void vfunc_06();
+    virtual void vfunc_07();
+    virtual void vfunc_08();
+    virtual void vfunc_09();
+    virtual void vfunc_10();
+    virtual void vfunc_11();
+    virtual void vfunc_12();
+    virtual void vfunc_13();
+    virtual void vfunc_14();
+    virtual void vfunc_15();
+    virtual void vfunc_16();
+    virtual void vfunc_17(bool visible);
+    virtual void vfunc_18();
+    virtual void vfunc_19();
+    virtual void vfunc_20();
+    virtual void vfunc_21();
+    virtual void vfunc_22();
+    virtual void vfunc_23();
+    virtual void vfunc_24();
+    virtual void vfunc_25();
+    virtual void vfunc_26();
+    virtual void vfunc_27();
+    virtual void vfunc_28();
+    virtual void vfunc_29();
+    virtual void vfunc_30(const math::Vector& direction);
+    virtual void vfunc_31();
+    virtual void vfunc_32();
+    virtual void vfunc_33();
+    virtual void vfunc_34();
+    virtual void vfunc_35();
+    virtual void vfunc_36();
+    virtual void vfunc_37();
+    virtual void vfunc_38();
+    virtual void vfunc_39();
+    virtual void vfunc_40();
+    virtual void vfunc_41();
+    virtual void vfunc_42();
+    virtual void vfunc_43();
+    virtual void vfunc_44();
+    virtual void vfunc_45();
+    virtual bool vfunc_46();
+    const math::Vector& GetDirection() const { return m_Direction; }
+    char m_Pad04[0x50];
+    math::Vector m_Direction;   // +0x54: the third row
+};
+
+class StatePropObject
+{
+public:
+    void sub_0060AA40();        // reset
+};
+
+class Class_ZoneMesh
+{
+public:
+    void sub_0062C640(Class_VehicleEngine& engine);
+};
+
+class Class_BehaviourTemplate
+{
+public:
+    virtual void vfunc_00();
+    virtual void vfunc_01();
+    virtual void vfunc_02();
+    virtual void vfunc_03();
+    virtual void vfunc_04();
+    virtual void vfunc_05();
+    virtual void vfunc_06();
+    virtual void vfunc_07();
+    virtual void vfunc_08();
+    virtual void vfunc_09();
+    virtual void vfunc_10();
+    virtual void vfunc_11();
+    virtual void vfunc_12();
+    virtual void vfunc_13();
+    virtual void vfunc_14();
+    virtual void vfunc_15();
+    virtual void vfunc_16();
+    virtual void vfunc_17();
+    virtual void vfunc_18();
+    virtual void vfunc_19();
+    virtual void vfunc_20();
+    virtual void vfunc_21();
+    virtual void vfunc_22();
+    virtual void vfunc_23();
+    virtual void vfunc_24();
+    virtual void vfunc_25();
+    virtual void vfunc_26();
+    virtual void vfunc_27();
+    virtual void vfunc_28();
+    virtual void vfunc_29();
+    virtual void vfunc_30();
+    virtual void vfunc_31(ActiveVehicleObject* vehicle);
+};
+
+class Class_ArtTemplate
+{
+public:
+    char m_Pad00[0xE4];
+    Class_ScriptPointer<Class_BehaviourTemplate> m_Behaviours[5];   // +0xE4
+    Class_ScriptPointer<Class_ZoneMesh> m_ZoneMesh;                 // +0xF8
+};
+
+class Class_PhysicsTemplate;
+
+class VehicleTemplate
+{
+public:
+    char m_Pad00[0x90];
+    Class_ScriptPointer<Class_ArtTemplate> m_Art;           // +0x90
+    Class_ScriptPointer<Class_PhysicsTemplate> m_Physics;   // +0x94
+};
+
+class Class_Locomotion
+{
+public:
+    virtual ~Class_Locomotion();
+    virtual void vfunc_01();
+    virtual void vfunc_02();
+    virtual void vfunc_03();
+    virtual void vfunc_04();        // reset
+};
+
+class Class_BehaviourCollection
+{
+public:
+    void sub_004D0390();        // init
+    void sub_004D03C0();        // reset
+    char m_Pad00[0x10];
+};
+
+// The vehicle's engine object (at +0x48).
+class Class_VehicleEngine
+{
+public:
+    void sub_004D1680(VehicleObject* vehicle);     // set the game object
+    void sub_004D61D0();                            // create
+    bool sub_004D07F0();                            // has a renderable
+    void sub_004D0860(int room);                    // set the room index
+    void sub_004D61E0();                            // reset
+    float sub_004D0AB0();                           // current health
+    void SetLocomotion(Class_Locomotion* locomotion) { m_Locomotion = locomotion; }
+    bool IsPlayerControlled() const { return m_PlayerControlled; }
+    int m_Field000;
+    char m_Pad004[0x2A4];
+    Class_Locomotion* m_Locomotion; // +0x2A8
+    char m_Pad2AC[0x30E];
+    bool m_PlayerControlled;        // +0x5BA
+    char m_Pad5BB[0x19];
+};
+
+class ActiveVehicleObject
+{
+public:
+    virtual ~ActiveVehicleObject();
+    virtual void vfunc_01();
+    virtual void vfunc_02();
+    virtual void vfunc_03();
+    virtual void vfunc_04();
+    virtual void vfunc_05();
+    virtual void vfunc_06();
+    virtual void vfunc_07();
+    virtual void vfunc_08();
+    virtual void vfunc_09();
+    virtual void vfunc_10();
+    virtual void vfunc_11();
+    virtual void vfunc_12();
+    virtual void vfunc_13();
+    virtual void vfunc_14();
+    virtual void vfunc_15();
+    virtual void vfunc_16();
+    virtual void vfunc_17();
+    virtual void vfunc_18();
+    void sub_00638C60();        // create the engine
+    void sub_00636E00();        // destroy the engine
+    void sub_00637420();        // stop the vehicle fire
+    bool IsPlayerControlled() const
+    {
+        if (m_EngineCreated) {
+            return m_Engine.IsPlayerControlled();
+        }
+        return false;
+    }
+    float CurrentHealth()
+    {
+        if (m_EngineCreated) {
+            return m_Engine.sub_004D0AB0();
+        }
+        return 1.0f;    // the initial health; folded away here, so its value is not in these bytes
+    }
+    void UpdateHUDHealth()
+    {
+        if (IsPlayerControlled()) {
+            DataBroker::sub_00430570()->sub_00431110(0x27, CurrentHealth());
+        }
+    }
+    unsigned int m_LastDamager;                             // +0x004
+    Class_ScriptPointer<VehicleObject> m_Vehicle;           // +0x008
+    VehicleTemplate* m_Template;                            // +0x00C
+    Class_Locomotion* m_Locomotion;                         // +0x010
+    int m_SoundCollisionType;                               // +0x014
+    void* m_SoundPlayer;                                    // +0x018
+    void* m_CutSceneLocomotion;                             // +0x01C
+    Class_ScriptPointer<StatePropObject> m_PlugIns[4];      // +0x020
+    Class_BehaviourCollection m_Behaviours;                 // +0x030
+    void* m_PlayerIntention;                                // +0x040
+    bool m_EngineCreated;                                   // +0x044
+    Class_VehicleEngine m_Engine;                           // +0x048
+    int m_PhysicsLOD;                                       // +0x61C
+    float m_StoppedTimer;                                   // +0x620
+    Class_ScriptPointer<VehicleObject> m_Characters[6];     // +0x624
+    bool m_CanBeDriven;                                     // +0x63C
+    bool m_UseParticles;                                    // +0x63D
+    bool m_Locked;                                          // +0x63E
+    float m_DamageScale;                                    // +0x640
+    int m_SpawnType;                                        // +0x644
+    unsigned int m_Fire;                                    // +0x648
+    bool m_HealthMeterShown;                                // +0x64C
+    int m_HealthState;                                      // +0x650
+    int m_ResetMotionCount;                                 // +0x654
+};
+
+void ActiveVehicleObject::vfunc_09()
+{
+    Class_0043C710_and_0043C730 heap(13);
+    if (!m_Template) {
+        // nothing to build from
+        return;
+    }
+    if (m_SoundPlayer) {
+        sub_0049AEC0(m_SoundPlayer);
+        m_SoundPlayer = 0;
+    }
+    if (m_Locomotion) {
+        delete m_Locomotion;
+        m_Locomotion = 0;
+    }
+    Class_ArtTemplate* art = m_Template->m_Art;
+    Class_PhysicsTemplate* physics = m_Template->m_Physics;
+    if ((!art) || (!physics)) {
+        return;
+    }
+    vfunc_18();
+    m_Engine.SetLocomotion(m_Locomotion);
+    sub_00638C60();
+    vfunc_16();
+    vfunc_03();
+}
+
 // [TODO] 0x00639DC0 sub_00639DC0 (617 B)
 // ============================================================================
 // [VERIFIED] ActiveAirplaneObject::vfunc_07 (0x0063A030, 72 B)

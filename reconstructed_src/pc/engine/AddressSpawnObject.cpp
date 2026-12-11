@@ -1,8 +1,8 @@
 // ============================================================================
-// SCARFACE: THE WORLD IS YOURS — Retail PC Scarface.exe v1.00.2, engine/AddressSpawnObject.cpp (12 verified)
+// SCARFACE: THE WORLD IS YOURS — Retail PC Scarface.exe v1.00.2, engine/AddressSpawnObject.cpp (13 verified)
 // GENERATED from reports/verified_registry.json by portal/tools/registry_outputs.py. Do not edit.
-// PROGRESS: 12 of 18 functions matched (66.67%). NOT COMPLETE YET.
-// The 6 still to do are listed in their place in Original_Binary_Order_PC_1002.cpp as "// [TODO] address name (size)"
+// PROGRESS: 13 of 18 functions matched (72.22%). NOT COMPLETE YET.
+// The 5 still to do are listed in their place in Original_Binary_Order_PC_1002.cpp as "// [TODO] address name (size)"
 // lines, so you can see what is missing and where; matched ones are the C++ itself.
 // Every [VERIFIED] block compiled byte-for-byte with Microsoft (R) 32-bit C/C++ Optimizing Compiler Version 13.10.3052 for 80x86.
 // Blocks marked 'excerpt' are cut from the named source file and are built from that file;
@@ -940,6 +940,181 @@ void GenericSpawnObject::vfunc_41(GameObject* object, int type)
         character->sub_00573100(vfunc_39((GameSimObject*)character, 0));
     }
     ((GameSimObject*)object)->sub_0065AE30(0);
+}
+
+// ============================================================================
+// [VERIFIED] AddressSpawnObject::vfunc_04 (0x005FACA0, 157 B)
+// By: RRutherrfordd (Founder) | Flags: /O2 /Ot /Oy /G7 /Gd /GR /EHsc /Zp4
+// ============================================================================
+// bin: pc
+// va: 0x005FACA0
+// verify: --match '?sub_006043A0@GenericSpawnObject@@'
+// what: GenericSpawnObject's apply changes: each passenger's template is looked up by name and added to the
+// what: character templates when it is not there yet, and counted as a passenger; then the base's apply changes.
+// tool: Claude Opus 5.5
+// Written from SPEC-024 (docs/cleanroom) and the game's own code.
+
+namespace math {
+struct Vector
+{
+    float x;
+    float y;
+    float z;
+};
+}
+
+inline void* operator new(unsigned int, void* p) { return p; }
+
+void __cdecl sub_006DC430(int allocator, void* pointer);     // free from a numbered allocator
+
+// The engine's array (16 bytes).
+template <class T> class Class_Array
+{
+public:
+    Class_Array() : m_Begin(0), m_End(0), m_CapacityEnd(0) {}
+    unsigned int Size() const { return m_End - m_Begin; }
+    T& operator[](int i) { return m_Begin[i]; }
+    void PushBack(const T& x)
+    {
+        if (m_End < m_CapacityEnd) {
+            new (m_End++) T(x);
+        }
+    }
+    ~Class_Array()
+    {
+        m_End = m_Begin;
+        if (m_Begin) {
+            sub_006DC430(9, m_Begin);
+        }
+    }
+    T* m_Begin;
+    T* m_End;
+    T* m_CapacityEnd;
+    int m_Field0C;
+};
+
+// A bit-field object; its words start at +4.
+struct Class_SpawnBits
+{
+    int m_Count;
+    unsigned int m_Words[1];
+};
+
+// One passenger's data (0x1C bytes); its default constructor is out of line.
+struct Class_00604320
+{
+    Class_00604320();
+    char m_Pad00[0xC];
+    const char* m_TemplateName;     // +0x0C
+    char m_Pad10[0xC];
+};
+
+class CVLoadObject;
+
+class SpawnTemplateManager
+{
+public:
+    static SpawnTemplateManager* GetInstance() { return DAT_0082C020; }
+    CVLoadObject* sub_006027F0(const char* name, int type);      // find a template by name and type
+    static SpawnTemplateManager* DAT_0082C020;
+};
+class CVWeaponTemplate;
+
+// SpawnObject, named for its constructor and destructor.
+class Class_00604520_and_00604340
+{
+public:
+    Class_00604520_and_00604340(const char* name, int allocator);
+    virtual ~Class_00604520_and_00604340();
+    virtual void vfunc_01();
+    virtual void vfunc_02();
+    virtual void vfunc_03();
+    virtual void sub_006043A0(bool onInit);      // apply changes
+    char m_Pad04[0x74];
+};
+
+extern "C" const math::Vector DAT_00831664;     // the zero vector
+
+class GenericSpawnObject : public Class_00604520_and_00604340
+{
+public:
+    GenericSpawnObject(const char* name, int allocator);
+    virtual ~GenericSpawnObject();
+    virtual void sub_006043A0(bool onInit);
+    bool sub_005FB120(const math::Vector& centre, bool acquired, bool forceDump);    // acquire resources
+    void ReleaseResources() { m_ResourcesAcquired = sub_005FB120(DAT_00831664, m_ResourcesAcquired, true); }
+    int m_LoadPolicy;                               // +0x78
+    int m_SpawnPolicy;                              // +0x7C
+    int m_MaxCharacterTemplates;                    // +0x80
+    int m_MaxVehicleTemplates;                      // +0x84
+    Class_Array<math::Vector> m_Locators;           // +0x88
+    Class_Array<CVLoadObject*> m_CharacterTemplates;    // +0x98
+    Class_SpawnBits* m_CharacterAcquired;           // +0xA8
+    Class_Array<CVLoadObject*> m_VehicleTemplates;  // +0xAC
+    Class_SpawnBits* m_VehicleAcquired;             // +0xBC
+    Class_Array<CVWeaponTemplate*> m_WeaponTemplates;   // +0xC0
+    void* m_TemplateGroup;                          // +0xD0
+    int m_TemplateGroupUsage;                       // +0xD4
+    void* m_Trigger;                                // +0xD8
+    float m_LoadDistance;                           // +0xDC
+    float m_SpawnDistance;                          // +0xE0
+    float m_MinSpawnDistance;                       // +0xE4
+    bool m_ResourcesAcquired;                       // +0xE8
+    int m_Total;                                    // +0xEC
+    int m_Spawned;                                  // +0xF0
+    int m_Alive;                                    // +0xF4
+    int m_CoExisting;                               // +0xF8
+    int m_BeforeRespawn;                            // +0xFC
+    float m_TimeBeforeRespawn;                      // +0x100
+    unsigned int m_RespawnTimer;                    // +0x104
+    bool m_DoneRespawning;                          // +0x108
+    void* m_Nest;                                   // +0x10C
+    unsigned char m_TimeOfDay[4][3];                // +0x110
+    int m_TimeOfDayCount;                           // +0x11C
+    float m_TimeOfDayMultiplier;                    // +0x120
+    int m_LastLocator;                              // +0x124
+    const char* m_SpawnName;                        // +0x128
+    const char* m_ClassName;                        // +0x12C
+    const char* m_ScriptClass;                      // +0x130
+    const char* m_Team;                             // +0x134
+    unsigned char m_IdleBehaviour;                  // +0x138
+    unsigned char m_CombatBehaviour;                // +0x139
+    bool m_AllowOnCamera;                           // +0x13A
+    bool m_UniqueSuffix;                            // +0x13B
+    int m_PaletteIndex;                             // +0x13C
+    int m_PassengerCount;                           // +0x140
+    Class_00604320 m_Passengers[6];                 // +0x144
+    bool m_DeleteWhenFinished;                      // +0x1EC
+    bool m_DeleteWhenKilled;                        // +0x1ED
+    bool m_DeleteWhenCulled;                        // +0x1EE
+    bool m_OverWater;                               // +0x1EF
+    bool m_AmbientPriority;                         // +0x1F0
+    bool m_GangPriority;                            // +0x1F1
+    bool m_CopPriority;                             // +0x1F2
+    bool m_SpawnInPairs;                            // +0x1F3
+};
+
+
+void GenericSpawnObject::sub_006043A0(bool onInit)
+{
+    for (int i = 0; i < 6; i++) {
+        if (m_Passengers[i].m_TemplateName != 0) {
+            CVLoadObject* loadObject = SpawnTemplateManager::GetInstance()->sub_006027F0(m_Passengers[i].m_TemplateName, 0);
+            bool found = false;
+            int count = m_CharacterTemplates.Size();
+            for (int i = 0; i < count; i++) {
+                if (m_CharacterTemplates[i] == loadObject) {
+                    found = true;
+                    break;
+                }
+            }
+            if (!found) {
+                m_CharacterTemplates.PushBack(loadObject);
+            }
+            m_PassengerCount++;
+        }
+    }
+    Class_00604520_and_00604340::sub_006043A0(onInit);
 }
 
 // ============================================================================

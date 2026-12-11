@@ -1217,6 +1217,35 @@ E.13 0x0063AAF0; F.1 0x005CAD10, F.2 0x005CAEB0.
 5. C.12: the name temporaries' class needs its real out-of-line constructor and destructor declared
    (`Class_00668440_and_005E1BB0`) to tie the exception frame.
 
-**Not yet attempted:** Part A (four camera functions), C.5, C.6, C.8, D.3, D.4, D.8, D.9, D.12, D.13, E.2-E.5,
-E.9, E.10.
+**Second pass, matched (MATCH, every address checked), 18 more:** A.1 0x00563FF0, A.2 0x005663C0, A.3
+0x00565FD0, A.4 0x00565260; C.5 0x005766C0, C.6 0x00577F20, C.8 0x0057AB60; D.3 0x005FB9E0, D.4 0x005FBE40, D.9
+0x005FACA0, D.12 0x005F3C10, D.13 0x005F3D70; E.2 0x00638970, E.3 0x00639CE0, E.4 0x00638C60, E.5 0x00638D50,
+E.9 0x00632A70, E.10 0x00632C50.
+
+6. C.8: the page's two signatures are swapped. The frame-time record's constructor 0x00437770 takes **two**
+   arguments, `(unsigned int microseconds, float scale = 1.0f)` (`ret 8`), and the record is 0x28 bytes (the
+   constructor zeroes ten words); the rage state's 0x00586320 takes **none** (plain `ret`). The `push
+   0x3F800000` is the constructor's default, left on the stack across the call to 0x00586320.
+7. C.5: the key-making function 0x006DC230 must be declared as a C++ function, not `extern "C"`. Under `/EHsc`
+   an `extern "C"` function is assumed not to throw, and the guarded static then gets no exception state; the
+   game's state 0 around it needs a function that may throw. The id passed to 0x004B4FD0 goes through an
+   inline id getter (it picks `eax` for the next virtual call).
+8. C.6: the expanded attackers assignment is an inline `operator=` on the script-object pointer that forwards
+   to 0x004BF5B0 (`m_Attackers = dynamic_cast<GameSet*>(set);`); a direct call of 0x004BF5B0 pushes the cast's
+   result before forming `this`, the game forms `this` first. The class representations are reached through
+   an inline static getter returning their address, so the call stays virtual.
+9. E.2: the same with the vehicle pointer's constructor: an inline constructor forwarding to the out-of-line
+   0x004BF590 gives the game's `lea ecx` before the push. The behaviour collection and the engine object are
+   named for their constructors and destructors (0x004D04A0/0x004D04D0, 0x004D3100/0x004D3370) to tie the frame.
+10. E.5: the HUD health line is a single call to the "update the vehicle health on the HUD" inline; the doubled
+    `if (is player controlled) update…;` form reads the flag into `al` and compares it with `bl`.
+11. E.9: the base is named for its constructor and destructor (0x00638970/0x00638AB0), the intention calculator
+    likewise (0x004CB2A0/0x004CB200).
+12. A.4: the base constructor 0x00561730 is `(const char* name, int allocator)`; reports/names.json now gives it
+    as decorated `??0CameraObject@@QAE@PBDH@Z` so the call is checked.
+
+**Not matched:** D.8 0x005FA260 (354 of 359 bytes). The game reads the "most templates" member twice (once for
+the `<= 0` test, again for the minimum); every source shape tried here (value or reference minimum, explicit
+conditional, separate `if`s, nested `if`) either keeps it in a register or takes the minimum's arguments by
+address.
 
