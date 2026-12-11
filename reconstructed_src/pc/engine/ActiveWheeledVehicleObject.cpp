@@ -1,8 +1,8 @@
 // ============================================================================
-// SCARFACE: THE WORLD IS YOURS — Retail PC Scarface.exe v1.00.2, engine/ActiveWheeledVehicleObject.cpp (13 verified)
+// SCARFACE: THE WORLD IS YOURS — Retail PC Scarface.exe v1.00.2, engine/ActiveWheeledVehicleObject.cpp (15 verified)
 // GENERATED from reports/verified_registry.json by portal/tools/registry_outputs.py. Do not edit.
-// PROGRESS: 13 of 17 functions matched (76.47%). NOT COMPLETE YET.
-// The 4 still to do are listed in their place in Original_Binary_Order_PC_1002.cpp as "// [TODO] address name (size)"
+// PROGRESS: 15 of 17 functions matched (88.24%). NOT COMPLETE YET.
+// The 2 still to do are listed in their place in Original_Binary_Order_PC_1002.cpp as "// [TODO] address name (size)"
 // lines, so you can see what is missing and where; matched ones are the C++ itself.
 // Every [VERIFIED] block compiled byte-for-byte with Microsoft (R) 32-bit C/C++ Optimizing Compiler Version 13.10.3052 for 80x86.
 // Blocks marked 'excerpt' are cut from the named source file and are built from that file;
@@ -252,6 +252,162 @@ void Class_00632BD0::sub_00632BD0()
 }
 
 // ============================================================================
+// [VERIFIED] ActiveWheeledVehicleObject::vfunc_09 (0x00632C50, 150 B)
+// By: RRutherrfordd (Founder) | Flags: /O2 /Ot /Oy /G6 /Gd /GR /EHsc /Zp4
+// ============================================================================
+// bin: pc
+// va: 0x00632C50
+// verify: --match '?sub_00639CE0@ActiveWheeledVehicleObject@@'
+// what: ActiveWheeledVehicleObject's create internal state: the base's, then the intention calculator is set
+// what: up on the engines and becomes the player intention, and the wheel turn angle follows the steering drop-off at the current speed.
+// tool: Claude Opus 5.5
+// Written from SPEC-024 (docs/cleanroom) and the game's own code.
+
+#include <string.h>
+
+namespace math {
+struct Vector
+{
+    float x;
+    float y;
+    float z;
+};
+}
+
+class Class_0043C710_and_0043C730
+{
+public:
+    Class_0043C710_and_0043C730(int heap);
+    ~Class_0043C710_and_0043C730();
+    int m_Field00;
+};
+
+class VehicleObject;
+class VehicleTemplate;
+class WheeledVehicleTemplate;
+
+// A script-object pointer built from a pointer.
+class Class_004BF590
+{
+public:
+    Class_004BF590(void* object) { sub_004BF590(object); }
+    void sub_004BF590(void* object);
+    unsigned int m_Handle;
+};
+
+// The engine's motion state; its first float is the speed.
+struct Class_MotionState
+{
+    float m_Speed;
+};
+
+// The vehicle's engine object (0x5D4 bytes).
+class Class_VehicleEngine
+{
+public:
+    const Class_MotionState& GetMotionState() const { return m_Motion; }
+    int m_Field000;
+    char m_Pad004[0x1C0];
+    Class_MotionState m_Motion;     // +0x1C4
+    char m_Pad1C8[0x40C];
+};
+
+// ActiveVehicleObject, named for its constructor and destructor.
+class Class_00638970_and_00638AB0
+{
+public:
+    Class_00638970_and_00638AB0(VehicleObject* vehicle, VehicleTemplate* vehicleTemplate);
+    ~Class_00638970_and_00638AB0();
+    virtual void vfunc_01();
+    virtual void vfunc_02();
+    virtual void vfunc_03();
+    virtual void vfunc_04();
+    virtual void vfunc_05();
+    virtual void vfunc_06();
+    virtual void vfunc_07();
+    virtual void vfunc_08();
+    virtual void sub_00639CE0();
+    Class_VehicleEngine* GetEngine() { return &m_Engine; }
+    void SetIntentions(void* intention) { m_PlayerIntention = intention; }
+    char m_Pad04[0x3C];
+    void* m_PlayerIntention;            // +0x040
+    bool m_EngineCreated;               // +0x044
+    Class_VehicleEngine m_Engine;       // +0x048
+    char m_Pad61C[0x28];
+    int m_SpawnType;                    // +0x644
+    char m_Pad648[0x10];
+};
+
+class Class_004E5B70;
+
+// PlayerWheeledVehicleIntentionCalculator (0x20 bytes).
+class Class_004CB2A0_and_004CB200
+{
+public:
+    Class_004CB2A0_and_004CB200();
+    ~Class_004CB2A0_and_004CB200();
+    void sub_004CB170(Class_004E5B70* wheeledEngine, Class_VehicleEngine* engine);      // init
+    char m_Pad00[0x20];
+};
+
+// The steering block of the physics attributes.
+class Class_SteeringAttributes
+{
+public:
+    float sub_004E5520(float speed) const;  // the steering drop-off at a speed
+};
+
+struct Class_PhysicsAttributes
+{
+    char m_Pad000[0x108];
+    Class_SteeringAttributes m_Steering;    // +0x108
+};
+
+// The wheeled engine wrapper (0x124 bytes).
+class Class_004E5B70
+{
+public:
+    Class_004E5B70(Class_VehicleEngine* engine);
+    const Class_PhysicsAttributes* sub_004C6B90();      // the physics attributes
+    void SetMaxWheelTurnAngle(float angle) { m_MaxWheelTurnAngle = angle; }
+    char m_Pad00[0x20];
+    float m_MaxWheelTurnAngle;      // +0x20
+    char m_Pad24[0x100];
+};
+
+class ActiveWheeledVehicleObject : public Class_00638970_and_00638AB0
+{
+public:
+    ActiveWheeledVehicleObject(VehicleObject* vehicle, WheeledVehicleTemplate* wheeledTemplate);
+    virtual void sub_00639CE0();
+    void UpdateSteeringDropOff()
+    {
+        const Class_PhysicsAttributes* properties = m_WheeledEngine.sub_004C6B90();
+        if (!properties) {
+            return;
+        }
+        const Class_MotionState& motion = GetEngine()->GetMotionState();
+        float angle = properties->m_Steering.sub_004E5520(motion.m_Speed);
+        m_WheeledEngine.SetMaxWheelTurnAngle(angle);
+    }
+    Class_004BF590 m_WheeledTemplate;                   // +0x658
+    Class_004CB2A0_and_004CB200 m_Intention;            // +0x65C
+    Class_004E5B70 m_WheeledEngine;                     // +0x67C
+    unsigned int m_CoverIds[4];                         // +0x7A0
+    math::Vector m_CoverPosition;                       // +0x7B0
+    bool m_CoverMade;                                   // +0x7BC
+};
+
+void ActiveWheeledVehicleObject::sub_00639CE0()
+{
+    Class_0043C710_and_0043C730 heap(13);
+    Class_00638970_and_00638AB0::sub_00639CE0();
+    m_Intention.sub_004CB170(&m_WheeledEngine, GetEngine());
+    SetIntentions(&m_Intention);
+    UpdateSteeringDropOff();
+}
+
+// ============================================================================
 // [VERIFIED] ActiveWheeledVehicleObject::vfunc_00 (0x006333C0, 30 B)
 // By: RRutherrfordd (Founder) | Flags: /O2 /Ot /Oy /G6 /Gd /GR /EHsc /Zp4
 // ============================================================================
@@ -310,6 +466,312 @@ extern "C" void __fastcall sub_00633A20(char* value, int unused, int value2)
     ((C_006337A0*)(int)value)->sub_006337A0((unsigned int)value2);
     ((C_004e60d0*)ptr)->sub_004E60D0((unsigned int)value2);
     return;
+}
+
+// ============================================================================
+// [VERIFIED] ActiveWheeledVehicleObject::vfunc_03 (0x00638D50, 222 B)
+// By: RRutherrfordd (Founder) | Flags: /O2 /Ot /Oy /G7 /Gd /GR /EHsc /Zp4
+// ============================================================================
+// bin: pc
+// va: 0x00638D50
+// verify: --match 'vfunc_03@ActiveVehicleObject@'
+// what: ActiveVehicleObject's reset: levels the vehicle's direction, stops its fire, resets the engine,
+// what: locomotion, plug-in state props and behaviours, clears the health state and posts the health for the player.
+// tool: Claude Opus 5.5
+// Written from SPEC-024 (docs/cleanroom) and the game's own code.
+
+namespace math {
+struct Vector
+{
+    float x;
+    float y;
+    float z;
+    Vector(float ax, float ay, float az) : x(ax), y(ay), z(az) {}
+};
+}
+
+extern "C" void* __cdecl sub_00443A00(unsigned int handle);     // LookUpHandle
+void __cdecl sub_0049AEC0(void* soundPlayer);                   // destroy a sound player
+
+class Class_0043C710_and_0043C730
+{
+public:
+    Class_0043C710_and_0043C730(int heap);
+    ~Class_0043C710_and_0043C730();
+    int m_Field00;
+};
+
+class DataBroker
+{
+public:
+    static DataBroker* __cdecl sub_00430570();                  // the instance
+    void sub_00431110(int key, float value, int a3 = 0);        // post a float
+};
+
+// A script-object pointer: a handle looked up at every use.
+template <class T> class Class_ScriptPointer
+{
+public:
+    operator T*() const { return (T*)sub_00443A00(m_Handle); }
+    T* operator->() const { return (T*)sub_00443A00(m_Handle); }
+    unsigned int m_Handle;
+};
+
+class ActiveVehicleObject;
+class Class_VehicleEngine;
+
+class VehicleObject
+{
+public:
+    virtual void vfunc_00();
+    virtual void vfunc_01();
+    virtual void vfunc_02();
+    virtual void vfunc_03();
+    virtual void vfunc_04();
+    virtual void vfunc_05();
+    virtual void vfunc_06();
+    virtual void vfunc_07();
+    virtual void vfunc_08();
+    virtual void vfunc_09();
+    virtual void vfunc_10();
+    virtual void vfunc_11();
+    virtual void vfunc_12();
+    virtual void vfunc_13();
+    virtual void vfunc_14();
+    virtual void vfunc_15();
+    virtual void vfunc_16();
+    virtual void vfunc_17(bool visible);
+    virtual void vfunc_18();
+    virtual void vfunc_19();
+    virtual void vfunc_20();
+    virtual void vfunc_21();
+    virtual void vfunc_22();
+    virtual void vfunc_23();
+    virtual void vfunc_24();
+    virtual void vfunc_25();
+    virtual void vfunc_26();
+    virtual void vfunc_27();
+    virtual void vfunc_28();
+    virtual void vfunc_29();
+    virtual void vfunc_30(const math::Vector& direction);
+    virtual void vfunc_31();
+    virtual void vfunc_32();
+    virtual void vfunc_33();
+    virtual void vfunc_34();
+    virtual void vfunc_35();
+    virtual void vfunc_36();
+    virtual void vfunc_37();
+    virtual void vfunc_38();
+    virtual void vfunc_39();
+    virtual void vfunc_40();
+    virtual void vfunc_41();
+    virtual void vfunc_42();
+    virtual void vfunc_43();
+    virtual void vfunc_44();
+    virtual void vfunc_45();
+    virtual bool vfunc_46();
+    const math::Vector& GetDirection() const { return m_Direction; }
+    char m_Pad04[0x50];
+    math::Vector m_Direction;   // +0x54: the third row
+};
+
+class StatePropObject
+{
+public:
+    void sub_0060AA40();        // reset
+};
+
+class Class_ZoneMesh
+{
+public:
+    void sub_0062C640(Class_VehicleEngine& engine);
+};
+
+class Class_BehaviourTemplate
+{
+public:
+    virtual void vfunc_00();
+    virtual void vfunc_01();
+    virtual void vfunc_02();
+    virtual void vfunc_03();
+    virtual void vfunc_04();
+    virtual void vfunc_05();
+    virtual void vfunc_06();
+    virtual void vfunc_07();
+    virtual void vfunc_08();
+    virtual void vfunc_09();
+    virtual void vfunc_10();
+    virtual void vfunc_11();
+    virtual void vfunc_12();
+    virtual void vfunc_13();
+    virtual void vfunc_14();
+    virtual void vfunc_15();
+    virtual void vfunc_16();
+    virtual void vfunc_17();
+    virtual void vfunc_18();
+    virtual void vfunc_19();
+    virtual void vfunc_20();
+    virtual void vfunc_21();
+    virtual void vfunc_22();
+    virtual void vfunc_23();
+    virtual void vfunc_24();
+    virtual void vfunc_25();
+    virtual void vfunc_26();
+    virtual void vfunc_27();
+    virtual void vfunc_28();
+    virtual void vfunc_29();
+    virtual void vfunc_30();
+    virtual void vfunc_31(ActiveVehicleObject* vehicle);
+};
+
+class Class_ArtTemplate
+{
+public:
+    char m_Pad00[0xE4];
+    Class_ScriptPointer<Class_BehaviourTemplate> m_Behaviours[5];   // +0xE4
+    Class_ScriptPointer<Class_ZoneMesh> m_ZoneMesh;                 // +0xF8
+};
+
+class Class_PhysicsTemplate;
+
+class VehicleTemplate
+{
+public:
+    char m_Pad00[0x90];
+    Class_ScriptPointer<Class_ArtTemplate> m_Art;           // +0x90
+    Class_ScriptPointer<Class_PhysicsTemplate> m_Physics;   // +0x94
+};
+
+class Class_Locomotion
+{
+public:
+    virtual ~Class_Locomotion();
+    virtual void vfunc_01();
+    virtual void vfunc_02();
+    virtual void vfunc_03();
+    virtual void vfunc_04();        // reset
+};
+
+class Class_BehaviourCollection
+{
+public:
+    void sub_004D0390();        // init
+    void sub_004D03C0();        // reset
+    char m_Pad00[0x10];
+};
+
+// The vehicle's engine object (at +0x48).
+class Class_VehicleEngine
+{
+public:
+    void sub_004D1680(VehicleObject* vehicle);     // set the game object
+    void sub_004D61D0();                            // create
+    bool sub_004D07F0();                            // has a renderable
+    void sub_004D0860(int room);                    // set the room index
+    void sub_004D61E0();                            // reset
+    float sub_004D0AB0();                           // current health
+    void SetLocomotion(Class_Locomotion* locomotion) { m_Locomotion = locomotion; }
+    bool IsPlayerControlled() const { return m_PlayerControlled; }
+    int m_Field000;
+    char m_Pad004[0x2A4];
+    Class_Locomotion* m_Locomotion; // +0x2A8
+    char m_Pad2AC[0x30E];
+    bool m_PlayerControlled;        // +0x5BA
+    char m_Pad5BB[0x19];
+};
+
+class ActiveVehicleObject
+{
+public:
+    virtual ~ActiveVehicleObject();
+    virtual void vfunc_01();
+    virtual void vfunc_02();
+    virtual void vfunc_03();
+    virtual void vfunc_04();
+    virtual void vfunc_05();
+    virtual void vfunc_06();
+    virtual void vfunc_07();
+    virtual void vfunc_08();
+    virtual void vfunc_09();
+    virtual void vfunc_10();
+    virtual void vfunc_11();
+    virtual void vfunc_12();
+    virtual void vfunc_13();
+    virtual void vfunc_14();
+    virtual void vfunc_15();
+    virtual void vfunc_16();
+    virtual void vfunc_17();
+    virtual void vfunc_18();
+    void sub_00638C60();        // create the engine
+    void sub_00636E00();        // destroy the engine
+    void sub_00637420();        // stop the vehicle fire
+    bool IsPlayerControlled() const
+    {
+        if (m_EngineCreated) {
+            return m_Engine.IsPlayerControlled();
+        }
+        return false;
+    }
+    float CurrentHealth()
+    {
+        if (m_EngineCreated) {
+            return m_Engine.sub_004D0AB0();
+        }
+        return 1.0f;    // the initial health; folded away here, so its value is not in these bytes
+    }
+    void UpdateHUDHealth()
+    {
+        if (IsPlayerControlled()) {
+            DataBroker::sub_00430570()->sub_00431110(0x27, CurrentHealth());
+        }
+    }
+    unsigned int m_LastDamager;                             // +0x004
+    Class_ScriptPointer<VehicleObject> m_Vehicle;           // +0x008
+    VehicleTemplate* m_Template;                            // +0x00C
+    Class_Locomotion* m_Locomotion;                         // +0x010
+    int m_SoundCollisionType;                               // +0x014
+    void* m_SoundPlayer;                                    // +0x018
+    void* m_CutSceneLocomotion;                             // +0x01C
+    Class_ScriptPointer<StatePropObject> m_PlugIns[4];      // +0x020
+    Class_BehaviourCollection m_Behaviours;                 // +0x030
+    void* m_PlayerIntention;                                // +0x040
+    bool m_EngineCreated;                                   // +0x044
+    Class_VehicleEngine m_Engine;                           // +0x048
+    int m_PhysicsLOD;                                       // +0x61C
+    float m_StoppedTimer;                                   // +0x620
+    Class_ScriptPointer<VehicleObject> m_Characters[6];     // +0x624
+    bool m_CanBeDriven;                                     // +0x63C
+    bool m_UseParticles;                                    // +0x63D
+    bool m_Locked;                                          // +0x63E
+    float m_DamageScale;                                    // +0x640
+    int m_SpawnType;                                        // +0x644
+    unsigned int m_Fire;                                    // +0x648
+    bool m_HealthMeterShown;                                // +0x64C
+    int m_HealthState;                                      // +0x650
+    int m_ResetMotionCount;                                 // +0x654
+};
+
+void ActiveVehicleObject::vfunc_03()
+{
+    m_Vehicle->vfunc_30(math::Vector(m_Vehicle->GetDirection().x, 0.0f, m_Vehicle->GetDirection().z));
+    sub_00637420();
+    if (m_EngineCreated) {
+        m_Engine.sub_004D61E0();
+    }
+    if (m_Locomotion) {
+        m_Locomotion->vfunc_04();
+    }
+    int i;
+    for (i = 0; i < 4; ++i) {
+        StatePropObject* plugIn = m_PlugIns[i];
+        if (plugIn) {
+            plugIn->sub_0060AA40();
+        }
+    }
+    m_Behaviours.sub_004D03C0();
+    m_HealthMeterShown = false;
+    m_HealthState = 0;
+    UpdateHUDHealth();
 }
 
 // ============================================================================

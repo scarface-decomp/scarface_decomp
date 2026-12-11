@@ -1,8 +1,8 @@
 // ============================================================================
-// SCARFACE: THE WORLD IS YOURS — Retail PC Scarface.exe v1.00.2, engine/GenericCharacterCamera.cpp (9 verified)
+// SCARFACE: THE WORLD IS YOURS — Retail PC Scarface.exe v1.00.2, engine/GenericCharacterCamera.cpp (10 verified)
 // GENERATED from reports/verified_registry.json by portal/tools/registry_outputs.py. Do not edit.
-// PROGRESS: 9 of 11 functions matched (81.82%). NOT COMPLETE YET.
-// The 2 still to do are listed in their place in Original_Binary_Order_PC_1002.cpp as "// [TODO] address name (size)"
+// PROGRESS: 10 of 11 functions matched (90.91%). NOT COMPLETE YET.
+// The 1 still to do are listed in their place in Original_Binary_Order_PC_1002.cpp as "// [TODO] address name (size)"
 // lines, so you can see what is missing and where; matched ones are the C++ itself.
 // Every [VERIFIED] block compiled byte-for-byte with Microsoft (R) 32-bit C/C++ Optimizing Compiler Version 13.10.3052 for 80x86.
 // Blocks marked 'excerpt' are cut from the named source file and are built from that file;
@@ -409,5 +409,290 @@ L_56:
     }
 L_A2:
     m_Field2A3 = true;
+}
+
+// ============================================================================
+// [VERIFIED] GenericCharacterCamera::vfunc_08 (0x005663C0, 776 B)
+// By: RRutherrfordd (Founder) | Flags: /O2 /Ot /Oy /G7 /Gd /GR /EHsc /Zp4
+// ============================================================================
+// bin: pc
+// va: 0x005663C0
+// verify: --match 'vfunc_08@GenericCharacterCamera@'
+// what: The character camera's update before physics: follows the character's pitch and offset (snapping
+// what: when asked), reads the stick, runs the current mode and the limits, then points the camera.
+// tool: Claude Opus 5.5
+// Written from SPEC-024 (docs/cleanroom) and the game's own code.
+
+#include <math.h>
+
+namespace math {
+struct Vector
+{
+    float x;
+    float y;
+    float z;
+    Vector() {}
+    Vector(float ax, float ay, float az) : x(ax), y(ay), z(az) {}
+    Vector& operator=(const Vector& o)
+    {
+        x = o.x;
+        y = o.y;
+        z = o.z;
+        return *this;
+    }
+    float NormalizeSafe();
+    float Magnitude() const { return sqrtf(x * x + y * y + z * z); }
+    void Scale(float s)
+    {
+        x *= s;
+        y *= s;
+        z *= s;
+    }
+    Vector& operator-=(const Vector& o)
+    {
+        x -= o.x;
+        y -= o.y;
+        z -= o.z;
+        return *this;
+    }
+};
+}
+
+inline float Abs(float value)
+{
+    *(int*)&value &= 0x7FFFFFFF;
+    return value;
+}
+
+inline float Cos(float value) { return (float)cos(value); }
+inline float DegreesToRadians(float degrees) { return degrees * 3.14159265f / 180.0f; }
+
+// Radius, heading and pitch of a direction.
+class Class_00561F30_Polar
+{
+public:
+    Class_00561F30_Polar() {}
+    float m_Radius;
+    float m_Horizontal;
+    float m_Vertical;
+};
+
+void sub_00561F30(const math::Vector& direction, Class_00561F30_Polar& polar);
+
+inline void ToPolar(const math::Vector& direction, float& radius, float& horizontal, float& vertical)
+{
+    Class_00561F30_Polar polar;
+    sub_00561F30(direction, polar);
+    radius = polar.m_Radius;
+    horizontal = polar.m_Horizontal;
+    vertical = polar.m_Vertical;
+}
+
+// The per-frame camera request.
+class Class_00563500
+{
+public:
+    void sub_00563500(float& horizontal, float& vertical) const;   // get angles
+    Class_00563500();
+    void SetAngles(float horizontal, float vertical);
+    math::Vector sub_005634A0() const;     // get direction
+    mutable math::Vector m_Direction;   // +0x00
+    mutable float m_Horizontal;         // +0x0C
+    mutable float m_Vertical;           // +0x10
+    float m_Speed;                      // +0x14
+    mutable bool m_CartesianValid;      // +0x18
+    mutable bool m_PolarValid;          // +0x19
+    bool m_Pitch;                       // +0x1A
+};
+
+void Class_00563500::sub_00563500(float& horizontal, float& vertical) const
+{
+    if (!m_PolarValid) {
+        float radius;
+        ToPolar(m_Direction, radius, m_Horizontal, m_Vertical);
+        m_PolarValid = true;
+    }
+    horizontal = m_Horizontal;
+    vertical = m_Vertical;
+}
+
+void Class_00563500::SetAngles(float horizontal, float vertical)
+{
+    m_Horizontal = horizontal;
+    m_Vertical = vertical;
+    m_PolarValid = true;
+    m_CartesianValid = false;
+}
+
+
+Class_00563500::Class_00563500()
+    : m_Direction(math::Vector(0.0f, 0.0f, 1.0f)), m_Horizontal(0.0f), m_Vertical(0.0f), m_Speed(0.f),
+      m_CartesianValid(true), m_PolarValid(true), m_Pitch(true)
+{
+}
+
+extern "C" void* __cdecl sub_00443A00(unsigned int handle);     // LookUpHandle
+bool __cdecl sub_00461D40();        // the main character is inside an interior
+float __cdecl sub_00562110(float from, float to, float timeConstant, float step);
+math::Vector __cdecl sub_00562180(math::Vector& from, math::Vector& to, float timeConstant, float step);
+
+struct Class_FrameTime
+{
+    char m_Pad00[0xC];
+    float m_Seconds;        // +0x0C
+};
+
+class CharacterObject;
+
+class Class_GenericCharacterCamera_Input
+{
+public:
+    void sub_00565060(float threshold, float speedUpTime, float slowDownTime, float step);
+    char m_Data[0x24];
+};
+
+class GenericCharacterCamera
+{
+public:
+    virtual void vfunc_00();
+    virtual void vfunc_01();
+    virtual void vfunc_02();
+    virtual void vfunc_03();
+    virtual void vfunc_04();
+    virtual void vfunc_05();
+    virtual void vfunc_06();
+    virtual void vfunc_07();
+    virtual void vfunc_08(const Class_FrameTime& time);
+    virtual void vfunc_09();
+    virtual void vfunc_10();
+    virtual void vfunc_11();
+    virtual void vfunc_12();
+    virtual void vfunc_13();
+    virtual void vfunc_14();
+    virtual void vfunc_15();
+    virtual void vfunc_16();
+    virtual void vfunc_17();
+    virtual void vfunc_18();
+    virtual void vfunc_19();
+    virtual void vfunc_20();
+    virtual void vfunc_21();
+    virtual void vfunc_22();
+    virtual void vfunc_23();
+    virtual void vfunc_24();
+    virtual void vfunc_25();
+    virtual void vfunc_26();
+    virtual void vfunc_27();
+    virtual void vfunc_28();
+    virtual void vfunc_29();
+    virtual void vfunc_30(const math::Vector& direction);
+    float sub_005632D0(CharacterObject* character);                     // base pitch
+    math::Vector sub_005645E0(CharacterObject* character);              // the offset wanted
+    void sub_00565FD0(Class_00563500& output, CharacterObject* character, float step);
+    void sub_00565E90(Class_00563500& output, float step);
+    void sub_005647E0(Class_00563500& output, CharacterObject* character, float step);
+    void sub_00565F20(Class_00563500& output, float step);
+    void sub_00564990(Class_00563500& output, float step);
+    void sub_005649E0(Class_00563500& output, CharacterObject* character, float step);
+    void sub_00565D60(Class_00563500& output, float step);
+    void sub_00564FA0(Class_00563500& output);
+    void sub_005636F0(Class_00563500& output, float step);
+    void sub_00563B30(Class_00563500& output, CharacterObject* character, float step);
+    void sub_00563860(Class_00563500& output, CharacterObject* character, float step);
+    void sub_00563D30(Class_00563500& output, CharacterObject* character, float step);
+    void sub_00563FF0(Class_00563500& output, float step);
+    void sub_00564150(Class_00563500& output, CharacterObject* character, float step);
+    void sub_00564490(CharacterObject* character, float step);
+    char m_Pad04[0xA8];
+    Class_GenericCharacterCamera_Input m_Input;     // +0xAC
+    char m_PadD0[0x20];
+    int m_Mode;                     // +0xF0
+    char m_PadF4[0xB8];
+    float m_OffsetTimeConstant;     // +0x1AC
+    char m_Pad1B0[0x20];
+    float m_StickThreshold;         // +0x1D0
+    float m_SpeedUpTime;            // +0x1D4
+    float m_SlowDownTime;           // +0x1D8
+    char m_Pad1DC[0xC];
+    float m_LastHorizontal;         // +0x1E8
+    float m_LastVertical;           // +0x1EC
+    char m_Pad1F0[0x44];
+    bool m_Indoors;                 // +0x234
+    char m_Pad235[0x13];
+    float m_BasePitch;              // +0x248
+    math::Vector m_UnrotatedOffset; // +0x24C
+    char m_Pad258[0x34];
+    unsigned int m_Character;       // +0x28C: script handle
+    char m_Pad290[0x12];
+    bool m_Snap;                    // +0x2A2
+    bool m_SnapRequested;           // +0x2A3
+    bool m_Pad2A4;
+    bool m_Tutorial;                // +0x2A5
+};
+
+void GenericCharacterCamera::vfunc_08(const Class_FrameTime& time)
+{
+    CharacterObject* character = (CharacterObject*)sub_00443A00(m_Character);
+    if (!character) {
+        return;
+    }
+    if (m_SnapRequested) {
+        m_SnapRequested = false;
+        m_Snap = true;
+    }
+    m_Indoors = sub_00461D40();
+    float wantedPitch = sub_005632D0(character);
+    math::Vector wantedOffset = sub_005645E0(character);
+    if (m_Snap) {
+        m_BasePitch = wantedPitch;
+        m_UnrotatedOffset = wantedOffset;
+    } else {
+        m_BasePitch = sub_00562110(m_BasePitch, wantedPitch, m_OffsetTimeConstant, time.m_Seconds);
+        m_UnrotatedOffset = sub_00562180(m_UnrotatedOffset, wantedOffset, m_OffsetTimeConstant, time.m_Seconds);
+    }
+    m_Input.sub_00565060(m_StickThreshold, m_SpeedUpTime, m_SlowDownTime, time.m_Seconds);
+    Class_00563500 request;
+    switch (m_Mode) {
+    case 5:
+        sub_00565FD0(request, character, time.m_Seconds);
+        break;
+    case 0:
+        sub_00565E90(request, time.m_Seconds);
+        break;
+    case 1:
+        sub_005647E0(request, character, time.m_Seconds);
+        break;
+    case 2:
+        sub_00565F20(request, time.m_Seconds);
+        break;
+    case 4:
+        sub_00565FD0(request, character, time.m_Seconds);
+        break;
+    case 3:
+        sub_00564990(request, time.m_Seconds);
+        break;
+    case 6:
+        sub_005649E0(request, character, time.m_Seconds);
+        break;
+    default:
+        break;
+    }
+    sub_00565D60(request, time.m_Seconds);
+    if (m_Tutorial) {
+        sub_00564FA0(request);
+        sub_005636F0(request, time.m_Seconds);
+    } else {
+        sub_00563B30(request, character, time.m_Seconds);
+        sub_00563860(request, character, time.m_Seconds);
+        sub_005636F0(request, time.m_Seconds);
+        sub_00563D30(request, character, time.m_Seconds);
+        sub_00563FF0(request, time.m_Seconds);
+        sub_00564150(request, character, time.m_Seconds);
+    }
+    math::Vector direction = request.sub_005634A0();
+    {
+        vfunc_30(direction);
+    }
+    request.sub_00563500(m_LastHorizontal, m_LastVertical);
+    sub_00564490(character, time.m_Seconds);
 }
 

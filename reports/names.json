@@ -67791,6 +67791,7 @@
     },
     "pc:0x00561730": {
       "name": "CameraObject::CameraObject",
+      "decorated": "??0CameraObject@@QAE@PBDH@Z",
       "by": "the game's run-time type information and virtual tables (portal/tools/class_map.py), Claude for RRutherrfordd, 2026-12-08",
       "why": "It stores the virtual table whose type information names CameraObject at offset 0 of `this` and returns `this`: the class's constructor."
     },
