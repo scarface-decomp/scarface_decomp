@@ -10,6 +10,11 @@
 // held in ebx; ours calls the emitter first. Tried: operands either way round, `!=` with continue, a local for the
 // settings' value (frame shrinks by 4: 730), an inline member of the settings, no emitter local (418). (2) In the
 // frame-controller case, releasing the loaded object uses edx/eax the other way round (two bytes).
+// Later the same day: writing the test as an inline member of the emitter that takes the settings' value,
+// `emitter->IsKind(m_Settings[i]->vfunc_04())` with `IsKind(k) { return vfunc_17() == k; }`, gives the game's call
+// order, but the emitter then stays in ebx for the whole loop and the frame is 4 bytes smaller than the game's
+// (0x144 for 0x148; 730 bytes match because every stack offset moves). The game keeps the emitter in a stack slot
+// ([esp+0x14]) and reloads ebx from it at the top of each pass. An address-taken emitter local did not change that.
 
 class DataStream
 {

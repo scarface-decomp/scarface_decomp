@@ -649,6 +649,42 @@
    "va": "0x0064BF50",
    "value": "0x00500001",
    "why": "One of the drawing library's extension numbers: `sub edx, 0x500001` in the switch of the Direct3D context's VerifyExtension, whose other cases are 0x101..0x106, 0x200200, 0x200400 and 0x500004 (three more than this one)."
+  },
+  {
+   "file": "Scarface.exe",
+   "va": "0x006932A0",
+   "value": "0x00445746",
+   "why": "A three-letter tag, not an address: `cmp eax, 0x445746` compares a value read from the file with the character constant 'DWF'; the same switch compares four-letter tags such as 'DAHS' and 'XTRV' (the multi-controller loader)."
+  },
+  {
+   "file": "Scarface.exe",
+   "va": "0x006932A0",
+   "value": "0x00505845",
+   "why": "A three-letter tag, not an address: `cmp eax, 0x505845` compares a value read from the file with the character constant 'PXE'; the same switch compares four-letter tags such as 'DAHS' and 'XTRV' (the multi-controller loader)."
+  },
+  {
+   "file": "Scarface.exe",
+   "va": "0x006932A0",
+   "value": "0x00475142",
+   "why": "A three-letter tag, not an address: `cmp eax, 0x475142` compares a value read from the file with the character constant 'GQB'; the same switch compares four-letter tags such as 'DAHS' and 'XTRV' (the multi-controller loader)."
+  },
+  {
+   "file": "Scarface.exe",
+   "va": "0x006932A0",
+   "value": "0x004D4143",
+   "why": "A three-letter tag, not an address: `cmp eax, 0x4d4143` compares a value read from the file with the character constant 'MAC'; the same switch compares four-letter tags such as 'DAHS' and 'XTRV' (the multi-controller loader)."
+  },
+  {
+   "file": "Scarface.exe",
+   "va": "0x006932A0",
+   "value": "0x00584554",
+   "why": "A three-letter tag, not an address: `cmp eax, 0x584554` compares a value read from the file with the character constant 'XET'; the same switch compares four-letter tags such as 'DAHS' and 'XTRV' (the multi-controller loader)."
+  },
+  {
+   "file": "Scarface.exe",
+   "va": "0x006932A0",
+   "value": "0x00584645",
+   "why": "A three-letter tag, not an address: `cmp eax, 0x584645` compares a value read from the file with the character constant 'XFE'; the same switch compares four-letter tags such as 'DAHS' and 'XTRV' (the multi-controller loader)."
   }
  ]
 }
