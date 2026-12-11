@@ -5,8 +5,22 @@
   <link href="https://scarface-decomp.pages.dev/feed.xml" rel="self"/>
   <link href="https://scarface-decomp.pages.dev/"/>
   <id>tag:scarface-decomp.pages.dev,2026:matches</id>
-  <updated>2026-12-10T22:40:27Z</updated>
+  <updated>2026-12-10T22:50:44Z</updated>
   <author><name>Scarface decomp contributors</name></author>
+  <entry>
+    <title>sub_005BA5E0 (PC, 137 bytes) by RRutherrfordd (Founder)</title>
+    <link href="https://scarface-decomp.pages.dev/function.html?f=pc%3A0x005BA5E0"/>
+    <id>tag:scarface-decomp.pages.dev,2026:pc:0x005BA5E0</id>
+    <updated>2026-12-10T22:50:44Z</updated>
+    <summary>0x005BA5E0 in the PC version, matched byte for byte with its original.</summary>
+  </entry>
+  <entry>
+    <title>CarAIBehavior::vfunc_37 (PC, 707 bytes) by RRutherrfordd (Founder)</title>
+    <link href="https://scarface-decomp.pages.dev/function.html?f=pc%3A0x0054DAC0"/>
+    <id>tag:scarface-decomp.pages.dev,2026:pc:0x0054DAC0</id>
+    <updated>2026-12-10T22:50:44Z</updated>
+    <summary>0x0054DAC0 in the PC version, matched byte for byte with its original.</summary>
+  </entry>
   <entry>
     <title>HUDTapePlayer::vfunc_60 (PC, 202 bytes) by RRutherrfordd (Founder)</title>
     <link href="https://scarface-decomp.pages.dev/function.html?f=pc%3A0x005CE900"/>
@@ -342,19 +356,5 @@
     <id>tag:scarface-decomp.pages.dev,2026:pc:0x00632C50</id>
     <updated>2026-12-10T22:17:51Z</updated>
     <summary>0x00632C50 in the PC version, matched byte for byte with its original.</summary>
-  </entry>
-  <entry>
-    <title>sub_00632A70 (PC, 159 bytes) by RRutherrfordd (Founder)</title>
-    <link href="https://scarface-decomp.pages.dev/function.html?f=pc%3A0x00632A70"/>
-    <id>tag:scarface-decomp.pages.dev,2026:pc:0x00632A70</id>
-    <updated>2026-12-10T22:17:51Z</updated>
-    <summary>0x00632A70 in the PC version, matched byte for byte with its original.</summary>
-  </entry>
-  <entry>
-    <title>sub_005FBE40 (PC, 265 bytes) by RRutherrfordd (Founder)</title>
-    <link href="https://scarface-decomp.pages.dev/function.html?f=pc%3A0x005FBE40"/>
-    <id>tag:scarface-decomp.pages.dev,2026:pc:0x005FBE40</id>
-    <updated>2026-12-10T22:17:51Z</updated>
-    <summary>0x005FBE40 in the PC version, matched byte for byte with its original.</summary>
   </entry>
 </feed>

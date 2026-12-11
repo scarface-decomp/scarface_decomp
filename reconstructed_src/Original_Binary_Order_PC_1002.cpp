@@ -1,8 +1,8 @@
 // ============================================================================
 // SCARFACE: THE WORLD IS YOURS — Retail PC Scarface.exe v1.00.2, every function in address order
 // GENERATED from reports/verified_registry.json by portal/tools/registry_outputs.py. Do not edit.
-// PROGRESS: 17,507 of 23,797 functions matched (73.57%). NOT COMPLETE YET.
-// The 6,290 still to do are listed in their place below as "// [TODO] address name (size)"
+// PROGRESS: 17,509 of 23,797 functions matched (73.58%). NOT COMPLETE YET.
+// The 6,288 still to do are listed in their place below as "// [TODO] address name (size)"
 // lines, so you can see what is missing and where; matched ones are the C++ itself.
 // Every [VERIFIED] block compiled byte-for-byte with Microsoft (R) 32-bit C/C++ Optimizing Compiler Version 13.10.3052 for 80x86.
 // Blocks marked 'excerpt' are cut from the named source file and are built from that file;
@@ -258811,7 +258811,489 @@ void CarAIBehavior::sub_0054DA30()
     }
 }
 
-// [TODO] 0x0054DAC0 CarAIBehavior::vfunc_37 (707 B)
+// ============================================================================
+// [VERIFIED] CarAIBehavior::vfunc_37 (0x0054DAC0, 707 B)
+// By: RRutherrfordd (Founder) | Flags: /O2 /Ot /Oy /G7 /Gd /GR /EHsc /Zp4
+// ============================================================================
+// bin: pc
+// va: 0x0054DAC0
+// verify: --match 'vfunc_37@CarAIBehavior@'
+// what: A car AI takes its vehicle's members (vehicle, engines, intention), may vary its speed, builds its road path
+// what: from an intersection spawn (or finds one for a fleeing car), starts it at its initial speed and works out its lowest speed cap.
+// tool: Claude Opus 5.5
+// Written from SPEC-025 (docs/cleanroom) and the game's own code.
+
+#include <math.h>
+
+namespace math {
+inline float Cos(float angle) { return (float)cos(angle); }
+inline float DegreesToRadians(float degrees) { return degrees * (3.14159265f / 180.0f); }
+struct Vector
+{
+    float x;
+    float y;
+    float z;
+    Vector() {}
+    Vector(float ax, float ay, float az) : x(ax), y(ay), z(az) {}
+    Vector operator-(const Vector& o) const { return Vector(x - o.x, y - o.y, z - o.z); }
+    Vector& operator*=(float s)
+    {
+        x *= s;
+        y *= s;
+        z *= s;
+        return *this;
+    }
+    float MagnitudeSquared() const { return x * x + y * y + z * z; }
+    float Dot(const Vector& o) const { return x * o.x + y * o.y + z * o.z; }
+    void CrossProduct(const Vector& o)
+    {
+        float cx = y * o.z - z * o.y;
+        float cy = z * o.x - x * o.z;
+        float cz = x * o.y - y * o.x;
+        x = cx;
+        y = cy;
+        z = cz;
+    }
+    float sub_006605D0();                                           // normalise safely
+    bool sub_00660770(const Vector& other, float tolerance) const;  // equal within a tolerance
+};
+template <class T> inline T Min(const T& a, const T& b) { return a < b ? a : b; }
+inline float Abs(float value)
+{
+    float copy = value;
+    *(unsigned int*)&copy &= 0x7FFFFFFF;
+    return copy;
+}
+}
+
+extern "C" void* __cdecl sub_00443A00(unsigned int handle);     // LookUpHandle
+// The frame-time record.
+struct Class_00437770
+{
+    Class_00437770(unsigned int microseconds = 0, float scale = 1.0f);
+    unsigned int m_Microseconds;    // +0x00
+    unsigned int m_Milliseconds;    // +0x04
+    int m_Field08;
+    float m_Seconds;                // +0x0C
+    char m_Pad10[0x18];
+};
+class IntersectionObject;
+class ScriptObject;
+class Class_RoadPath;
+class NavMesh
+{
+public:
+    void sub_0044C320(Class_RoadPath* path, char intersectionA, char intersectionB, short firstCell, bool a5 = true);
+    IntersectionObject* sub_00449190(int intersection);       // the controlled intersection
+};
+bool __cdecl sub_0044ED80(NavMesh* mesh);       // is the nav mesh loaded
+bool __cdecl sub_0044EE00(const math::Vector& position, const math::Vector& direction, Class_RoadPath* path, bool a4 = true);
+unsigned int __cdecl sub_00401330(unsigned int minimum, unsigned int maximum);     // a random unsigned in a range
+
+class HUDCallout2
+{
+public:
+    static HUDCallout2* GetInstance() { return DAT_00829E88; }
+    void sub_005D8470(int type, const char* text);
+    static HUDCallout2* DAT_00829E88;
+};
+
+// A script-object pointer to an intersection.
+class Class_IntersectionPointer
+{
+public:
+    void sub_004BF5B0(ScriptObject* object);
+    void sub_0055F0E0(IntersectionObject* object);
+    unsigned int m_Handle;
+};
+
+class NavMesh;
+
+// One element of a road path (0x14 bytes).
+struct Class_RoadPathElement
+{
+    math::Vector m_Position;    // +0x00
+    NavMesh* m_NavMesh;         // +0x0C
+    int m_Field10;
+};
+
+// The road path (0x48 bytes).
+class Class_RoadPath
+{
+public:
+    virtual void vfunc_00();
+    virtual bool vfunc_01();        // is valid
+    void sub_0044D820(bool a1 = false);     // clear
+    void sub_0044D580(int& lane);           // shift to a lane
+    bool sub_0044D460();                    // is a valid street
+    int GetEndIntersection() const { return m_EndIntersection; }
+    NavMesh* GetEndNavMesh() const { return m_Elements[(short)(m_Count - 1)].m_NavMesh; }
+    int Size() const { return m_Count; }
+    const Class_RoadPathElement& operator[](short i) const { return m_Elements[i]; }
+    Class_RoadPathElement* m_Elements;  // +0x04
+    int m_Field08;
+    short m_Count;                  // +0x0C
+    char m_Pad0E[0x1A];
+    int m_EndIntersection;          // +0x28
+    char m_Pad2C[0x1C];
+};
+
+// The engine vehicle's object-collision record (at engine +0x88).
+struct Class_ObjectCollisionState
+{
+    class Class_EngineVehicle* sub_004DE6E0() const;   // the other vehicle
+    char m_Pad00[0x44];
+    math::Vector m_PreviousNormal;          // +0x44
+    char m_Pad50[0xC];
+    math::Vector m_PreviousOtherVelocity;   // +0x5C
+    int m_Field68;
+    float m_PreviousTangentialSpeed;        // +0x6C
+    float m_PreviousNormalSpeed;            // +0x70
+    char m_Pad74[4];
+    unsigned char m_Bit0 : 1;               // +0x78
+    unsigned char m_WasInCollision : 1;
+};
+
+// The engine vehicle's motion state.
+struct Class_MotionState
+{
+    char m_Pad00[0x58];
+    math::Vector m_HeadsUpHeading;      // +0x58 (engine +0x21C)
+    char m_Pad64[0xC];
+    math::Vector m_HeadsUpSpeed;        // +0x70 (engine +0x234)
+};
+
+class Class_RigidBody
+{
+public:
+    void sub_006C81F0(const math::Vector& velocity);     // set the linear velocity
+    void sub_006C8230(const math::Vector& velocity);     // set the angular velocity
+};
+
+class GameSimObject;
+
+class Class_EngineVehicle
+{
+public:
+    GameSimObject* sub_004D1690() const;     // the game object
+    int sub_004D08A0() const;                // the AI state type
+    int GetDestructionState() const { return m_DestructionState; }
+    bool IsPlayerControlled() const { return m_PlayerControlled; }
+    const Class_ObjectCollisionState& GetCollisionState() const { return m_Collision; }
+    const Class_MotionState& GetMotionState() const { return m_Motion; }
+    Class_RigidBody* GetRigidBody() const { return m_RigidBody; }
+    char m_Pad00[0x28];
+    Class_RigidBody* m_RigidBody;           // +0x28
+    char m_Pad2C[0x5C];
+    Class_ObjectCollisionState m_Collision; // +0x88
+    char m_Pad10[0x1C4 - 0x88 - sizeof(Class_ObjectCollisionState)];
+    Class_MotionState m_Motion;             // +0x1C4
+    char m_Pad240[0x578 - 0x1C4 - sizeof(Class_MotionState)];
+    int m_DestructionState;                 // +0x578
+    char m_Pad57C[0x3E];
+    bool m_PlayerControlled;                // +0x5BA
+};
+
+struct Class_PhysicsAttributes
+{
+    char m_Pad00[0x1C];
+    float m_FourthGearSpeed;    // +0x1C
+};
+
+struct Class_WheeledIntention;
+
+class Class_WheeledEngine
+{
+public:
+    float sub_004E6080();       // the roll dot product
+    const Class_PhysicsAttributes* sub_004C6B90();      // the physics attributes
+    Class_WheeledIntention& GetIntention() { return *(Class_WheeledIntention*)m_Intention; }
+    char m_Pad00[8];
+    char m_Intention[0x10];     // +0x08
+};
+
+// The wheeled intention record.
+struct Class_WheeledIntention
+{
+    float m_Steering;           // +0x00
+    float m_Thrust;             // +0x04
+    float m_Brake;              // +0x08
+    bool m_EmergencyBrake;      // +0x0C
+    bool m_WantReverse;         // +0x0D
+};
+
+class CharacterObject;
+class GameObject;
+class ActiveVehicleObject
+{
+public:
+    GameObject* sub_00637370(int role);     // the character with a role
+    Class_WheeledEngine* GetWheeledEngine() { return &m_WheeledEngine; }
+    char m_Pad000[0x67C];
+    Class_WheeledEngine m_WheeledEngine;    // +0x67C
+};
+
+class ScriptObject
+{
+public:
+    virtual ~ScriptObject();
+    char m_Pad04[0x1C];
+};
+
+class Class_EngineVehicle;
+
+// The intersection-spawn record a car carries.
+struct Class_IntersectionSpawn
+{
+    bool IsValid() const { return m_NavMesh != 0 && m_IntersectionA >= 0 && m_IntersectionB >= 0 && m_FirstCell >= 0; }
+    NavMesh* m_NavMesh;         // +0x00
+    float m_InitialSpeed;       // +0x04
+    int m_IntersectionA;        // +0x08
+    int m_IntersectionB;        // +0x0C
+    int m_FirstCell;            // +0x10
+    int m_Lane;                 // +0x14
+};
+
+class WheeledVehicleObject : public ScriptObject
+{
+public:
+    virtual void vfunc_01();
+    virtual void vfunc_02();
+    virtual void vfunc_03();
+    virtual void vfunc_04();
+    virtual void vfunc_05();
+    virtual void vfunc_06();
+    virtual void vfunc_07();
+    virtual void vfunc_08();
+    virtual void vfunc_09();
+    virtual void vfunc_10();
+    virtual void vfunc_11();
+    virtual void vfunc_12();
+    virtual void vfunc_13();
+    virtual void vfunc_14();
+    virtual void vfunc_15();
+    virtual void vfunc_16();
+    virtual void vfunc_17();
+    virtual bool vfunc_18();
+    ActiveVehicleObject* sub_00636650();        // the active object
+    bool sub_004444E0(int callback);            // is the script callback defined
+    Class_EngineVehicle* sub_00636740();        // the engine vehicle
+    const math::Vector& GetPosition() const { return m_Position; }
+    const math::Vector& GetDirection() const { return m_Direction; }
+    Class_IntersectionSpawn* GetIntersectionSpawn() { return &m_IntersectionSpawn; }
+    char m_Pad20[0x34];
+    math::Vector m_Direction;   // +0x54
+    char m_Pad60[4];
+    math::Vector m_Position;    // +0x64
+    char m_Pad70[0x7C];
+    Class_IntersectionSpawn m_IntersectionSpawn;    // +0xEC
+};
+
+// The engine's expiry timer.
+class Class_ExpiryTimer
+{
+public:
+    bool sub_00401220() const;                      // is expired
+    int sub_00401240() const;                       // time since expiry
+    void sub_00401230();                            // ensure expired
+    void sub_00401460(int minimum, int maximum);    // set randomly within range
+    int m_Time;
+};
+
+class VehicleAI : public ScriptObject
+{
+public:
+    virtual void vfunc_01();
+    virtual void vfunc_02();
+    virtual void vfunc_03();
+    virtual void vfunc_04();
+    virtual void vfunc_05();
+    virtual void vfunc_06();
+    virtual void vfunc_07();
+    virtual void vfunc_08();
+    virtual void vfunc_09();
+    virtual void vfunc_10();
+    virtual void vfunc_11();
+    virtual void vfunc_12();
+    virtual void vfunc_13();
+    virtual void vfunc_14();
+    virtual void vfunc_15();
+    virtual void vfunc_16();
+    virtual void vfunc_17();
+    virtual void vfunc_18();
+    virtual void vfunc_19();
+    virtual void vfunc_20();
+    virtual void vfunc_21();
+    virtual void vfunc_22();
+    virtual void vfunc_23();
+    virtual void vfunc_24();
+    virtual void vfunc_25();
+    virtual void vfunc_26();
+    virtual void vfunc_27();
+    virtual void vfunc_28();
+    virtual void vfunc_29();
+    virtual bool vfunc_30(const Class_00437770& time);
+    virtual bool vfunc_31(const Class_00437770& time);
+    virtual void vfunc_32();
+    virtual void vfunc_33();
+    virtual void vfunc_34();
+    virtual void vfunc_35(NavMesh* mesh);
+    virtual int vfunc_36() const;
+    virtual void vfunc_37();
+    float GetDesiredSpeedMPS() const { return m_DesiredSpeedKMH / 3.6f; }
+    unsigned int m_VehicleId;       // +0x20
+    unsigned int m_EngageTargetId;  // +0x24
+    float m_DesiredSpeedKMH;        // +0x28
+    int m_LOD;                      // +0x2C
+};
+
+class CarAIBehavior : public VehicleAI
+{
+public:
+    virtual void vfunc_37();
+    bool sub_0054D110(const math::Vector& position, const int lookAhead, int& closest, float& distance, math::Vector& closestPoint, float& distanceAlong);
+    void sub_0054D010();        // calculate the lowest speed cap
+    int GetState() const { return m_State; }
+    CharacterObject* GetDriver() const
+    {
+        ActiveVehicleObject* active = m_Vehicle->sub_00636650();
+        return (CharacterObject*)active->sub_00637370(0);
+    }
+    int m_AvoidanceMode;                        // +0x030
+    Class_RoadPath m_RoadPath;                  // +0x034
+    math::Vector m_Destination;                 // +0x07C
+    math::Vector m_LastHeading;                 // +0x088
+    WheeledVehicleObject* m_Vehicle;            // +0x094
+    Class_EngineVehicle* m_EngineVehicle;       // +0x098
+    Class_WheeledEngine* m_WheeledEngine;       // +0x09C
+    Class_WheeledIntention* m_Intention;        // +0x0A0
+    Class_IntersectionPointer m_HeadedIntersection;     // +0x0A4
+    int m_State;                                // +0x0A8
+    int m_StateBeforeCrash;                     // +0x0AC
+    int m_EvasionState;                         // +0x0B0
+    int m_CollisionState;                       // +0x0B4
+    int m_CollisionFlags;                       // +0x0B8
+    int m_EvasionFlags;                         // +0x0BC
+    int m_ClosestWaypoint;                      // +0x0C0
+    bool m_StopForMainCharacter;                // +0x0C4
+    unsigned int m_Field0C8;                    // +0x0C8
+    unsigned int m_ScriptedWaypoints;           // +0x0CC
+    unsigned int m_WaypointsVersion;            // +0x0D0
+    int m_Laps;                                 // +0x0D4
+    int m_CurrentLap;                           // +0x0D8
+    int m_RaceWaypoint;                         // +0x0DC
+    float m_RaceDifficulty;                     // +0x0E0
+    char m_RaceSolution[0x10];                  // +0x0E4
+    int m_RaceNode;                             // +0x0F4
+    float m_LaneShift;                          // +0x0F8
+    float m_MaxCornering;                       // +0x0FC
+    float m_ApproachDistance;                   // +0x100
+    float m_DistanceLeft;                       // +0x104
+    float m_SpeedVariance;                      // +0x108
+    float m_EvasionTimer;                       // +0x10C
+    float m_ChangeLaneTimer;                    // +0x110
+    float m_LowestSpeedCap;                     // +0x114
+    float m_StateTimer;                         // +0x118
+    float m_CrashedControlsTime;                // +0x11C
+    float m_CollisionStunTime;                  // +0x120
+    float m_StunImpactScale;                    // +0x124
+    float m_StuckTimer;                         // +0x128
+    float m_RamTimer;                           // +0x12C
+    float m_LastGoalSpeed;                      // +0x130
+    float m_TrafficJamTimer;                    // +0x134
+    float m_StoppedTimer;                       // +0x138
+    float m_HornTimer;                          // +0x13C
+    int m_OverrideStopUntil;                    // +0x140
+    int m_NextRayCast;                          // +0x144
+    int m_SleepStartCell;                       // +0x148
+    int m_SleepEndCell;                         // +0x14C
+    int m_WakeUpCounter;                        // +0x150
+    Class_ExpiryTimer m_HonkTimer;              // +0x154
+    char m_SpeedCaps[0x10];                     // +0x158
+    unsigned int m_CollisionMask[2];            // +0x168
+    bool m_ObstacleAhead;                       // +0x170
+    bool m_AtEndOfPath : 1;                     // +0x171
+    bool m_Avoiding : 1;
+    bool m_PullingOverStarted : 1;
+    bool m_ObeyingSpeedLimits : 1;
+    bool m_GoingToDestination : 1;
+    bool m_Arrived : 1;
+    bool m_ApproachingDestination : 1;
+    bool m_Sleeping : 1;
+    bool m_DoneScream : 1;                      // +0x172
+    bool m_Stuck : 1;
+    bool m_TrafficFleeing : 1;
+    bool m_FleeingGunfire : 1;
+    bool m_BurningAhead : 1;
+    bool m_BurningBehind : 1;
+};
+
+static const float s_SpeedVariance = 15.0f;
+
+void CarAIBehavior::vfunc_37()
+{
+    WheeledVehicleObject* car = static_cast<WheeledVehicleObject*>((ScriptObject*)sub_00443A00(m_VehicleId));
+    ActiveVehicleObject* active = car->sub_00636650();
+    m_Vehicle = car;
+    m_EngineVehicle = car->sub_00636740();
+    m_WheeledEngine = active->GetWheeledEngine();
+    m_Intention = &m_WheeledEngine->GetIntention();
+    m_ObstacleAhead = false;
+    m_DoneScream = false;
+    const Class_PhysicsAttributes* attributes = m_WheeledEngine->sub_004C6B90();
+    const float maximumSpeed = attributes->m_FourthGearSpeed / 3.6f;
+    const static float fastCar = 145.0f;
+    const static int varianceChance = 75;
+    if (maximumSpeed >= fastCar && sub_00401330(0, 100) > varianceChance) {
+        m_SpeedVariance = s_SpeedVariance;
+    }
+    Class_IntersectionSpawn* spawnData = car->GetIntersectionSpawn();
+    if (spawnData->IsValid() && sub_0044ED80(spawnData->m_NavMesh)) {
+        int lane = spawnData->m_Lane;
+        m_RoadPath.sub_0044D820();
+        m_ClosestWaypoint = 0;
+        spawnData->m_NavMesh->sub_0044C320(&m_RoadPath, spawnData->m_IntersectionA, spawnData->m_IntersectionB, spawnData->m_FirstCell);
+        if (!m_RoadPath.vfunc_01()) {
+            HUDCallout2* callout = HUDCallout2::GetInstance();
+            if (callout) {
+                callout->sub_005D8470(1, "INVALID ROAD PATH");
+            }
+        }
+        if (m_RoadPath.vfunc_01() && m_RoadPath.Size() > 1) {
+            m_RoadPath.sub_0044D580(lane);
+            int size = m_RoadPath.Size();
+            float distance, distanceAlong;
+            math::Vector closestPoint;
+            m_ClosestWaypoint = 0;
+            sub_0054D110(car->GetPosition(), m_RoadPath.Size(), m_ClosestWaypoint, distance, closestPoint, distanceAlong);
+            m_HeadedIntersection.sub_004BF5B0(0);
+            if (m_RoadPath.sub_0044D460()) {
+                m_HeadedIntersection.sub_0055F0E0(m_RoadPath.GetEndNavMesh()->sub_00449190(m_RoadPath.GetEndIntersection()));
+            }
+        } else {
+            m_RoadPath.sub_0044D820();
+            m_ClosestWaypoint = 0;
+        }
+    } else if (car && m_State == 6 && !m_RoadPath.vfunc_01()) {
+        m_RoadPath.sub_0044D820();
+        m_ClosestWaypoint = 0;
+        bool found = false;
+        found = sub_0044EE00(car->GetPosition(), car->GetDirection(), &m_RoadPath);
+        if (found) {
+            int unused;
+        }
+    }
+    if (spawnData && spawnData->m_InitialSpeed > 0.0f) {
+        math::Vector velocity = m_Vehicle->GetDirection();
+        velocity *= spawnData->m_InitialSpeed;
+        if (m_EngineVehicle->GetRigidBody()) {
+            m_EngineVehicle->GetRigidBody()->sub_006C81F0(velocity);
+            m_EngineVehicle->GetRigidBody()->sub_006C8230(math::Vector(0, 0, 0));
+        }
+    }
+    sub_0054D010();
+}
+
 // [TODO] 0x0054DD90 sub_0054DD90 (527 B)
 // [TODO] 0x0054DFA0 sub_0054DFA0 (665 B)
 // [TODO] 0x0054E240 sub_0054E240 (640 B)
@@ -357231,7 +357713,259 @@ void sub_005BA590_Obj::sub_005BA590()
     }
 }
 
-// [TODO] 0x005BA5E0 sub_005BA5E0 (137 B)
+// ============================================================================
+// [VERIFIED] sub_005BA5E0 (0x005BA5E0, 137 B)
+// By: RRutherrfordd (Founder) | Flags: /O2 /Ot /Oy /G7 /Gd /GR /EHsc /Zp4
+// ============================================================================
+// bin: pc
+// va: 0x005BA5E0
+// what: HUDTapePlayer plays or stops the selected menu item: a whole mix or one of its songs, or stops when it
+// what: should not play.
+// tool: Claude Opus 5.5
+// Written from SPEC-025 (docs/cleanroom) and the game's own code.
+
+#define _DLL
+#include <stdlib.h>
+
+const char* __cdecl sub_004922D0(const char* text, int a2 = 0, int a3 = 0, int a4 = 0, int a5 = -1);     // the console's evaluate
+
+class SoundManager
+{
+public:
+    static bool __cdecl sub_0049ACB0();     // is the tape player's song active
+};
+
+class DataBroker
+{
+public:
+    static DataBroker* __cdecl sub_00430570();          // the instance
+    int sub_00430580(int key, int a2 = 0);              // get as int
+};
+
+// The engine's frame-time record.
+struct Class_FrameTime
+{
+    unsigned int m_Microseconds;    // +0x00
+    unsigned int m_Milliseconds;    // +0x04
+};
+
+struct Class_PostData
+{
+    char m_Pad00[8];
+    int m_Value;        // +0x08
+};
+
+class Class_Sprite
+{
+public:
+    void sub_00438270(float degrees);       // rotate about the centre
+};
+
+class Class_MenuClient
+{
+public:
+    virtual ~Class_MenuClient();
+    virtual void vfunc_01(const Class_FrameTime& time);
+    virtual void vfunc_02();
+    virtual void vfunc_03();
+    virtual void vfunc_04();
+    virtual void vfunc_05();
+    virtual void vfunc_06();
+    virtual void vfunc_07();
+    virtual void* vfunc_08(int index);
+    int GetSelectedDataIndex() const { int index = m_Field28; return index + m_Field38; }
+    char m_Pad04[0x24];
+    int m_Field28;      // +0x28
+    char m_Pad2C[0xC];
+    int m_Field38;      // +0x38
+};
+
+class Class_Scroller
+{
+public:
+    virtual ~Class_Scroller();
+    virtual void vfunc_01(const Class_FrameTime& time, int a2 = 0);
+};
+
+// A scroll bar: its destructor is the shared empty function.
+class Class_005E1BB0
+{
+public:
+    ~Class_005E1BB0();
+    int m_Field00;
+};
+
+struct Class_TapeItem
+{
+    char m_Pad00[8];
+    int m_Mix;          // +0x08
+    int m_BibleSong;    // +0x0C
+    int m_Song;         // +0x10
+};
+
+// The save-game record that holds the mixes.
+class Class_MixRecord
+{
+public:
+    static Class_MixRecord* __cdecl sub_005CD6D0();     // the instance
+    char m_Pad00[0xC];
+    signed char m_Mixes[13][108];   // +0x0C
+};
+
+unsigned int __cdecl sub_00401330(unsigned int minimum, unsigned int maximum);     // a random unsigned in a range
+
+// HUDElement2, named for its constructor and destructor.
+class Class_005A37F0_and_005A4720
+{
+public:
+    Class_005A37F0_and_005A4720(const char* name, int allocator);
+    virtual ~Class_005A37F0_and_005A4720();
+    virtual void vfunc_01();
+    virtual void vfunc_02();
+    virtual void vfunc_03();
+    virtual void vfunc_04();
+    virtual void vfunc_05();
+    virtual void vfunc_06();
+    virtual void vfunc_07();
+    virtual void vfunc_08();
+    virtual void vfunc_09();
+    virtual void vfunc_10();
+    virtual void vfunc_11();
+    virtual void vfunc_12();
+    virtual void vfunc_13();
+    virtual void vfunc_14();
+    virtual void vfunc_15();
+    virtual void vfunc_16();
+    virtual void vfunc_17();
+    virtual void vfunc_18();
+    virtual void vfunc_19();
+    virtual void vfunc_20();
+    virtual void vfunc_21();
+    virtual void vfunc_22();
+    virtual void vfunc_23();
+    virtual void vfunc_24();
+    virtual void vfunc_25();
+    virtual void vfunc_26();
+    virtual void vfunc_27();
+    virtual void vfunc_28();
+    virtual void vfunc_29();
+    virtual void vfunc_30();
+    virtual void vfunc_31();
+    virtual void vfunc_32();
+    virtual void vfunc_33();
+    virtual void vfunc_34();
+    virtual void vfunc_35();
+    virtual void vfunc_36(bool activated, bool a2 = true);
+    virtual void vfunc_37();
+    virtual void vfunc_38();
+    virtual void vfunc_39();
+    virtual void vfunc_40();
+    virtual void vfunc_41();
+    virtual void vfunc_42();
+    virtual void vfunc_43();
+    virtual void vfunc_44();
+    virtual bool sub_005A44F0(bool autoVisible);
+    virtual void vfunc_46();
+    virtual void vfunc_47();
+    virtual void vfunc_48();
+    virtual void vfunc_49();
+    virtual void vfunc_50();
+    virtual void vfunc_51();
+    virtual void vfunc_52();
+    virtual void vfunc_53();
+    virtual void sub_005A3990(const Class_FrameTime& time);
+    char m_Pad04[0x5C];
+    unsigned char m_Update : 1;     // +0x60
+};
+
+class Class_DataBrokerSubscriber
+{
+public:
+    virtual void vfunc_00(int key, const Class_PostData* const data);
+};
+
+class Class_GenericScroller
+{
+public:
+    virtual void vfunc_00();
+};
+
+class HUDTapePlayer : public Class_005A37F0_and_005A4720, public Class_DataBrokerSubscriber, public Class_GenericScroller
+{
+public:
+    HUDTapePlayer(const char* name, int allocator = 0);
+    virtual ~HUDTapePlayer();
+    virtual bool sub_005A44F0(bool autoVisible);
+    virtual void sub_005A3990(const Class_FrameTime& time);
+    virtual void vfunc_00(int key, const Class_PostData* const data);
+    virtual void vfunc_55();
+    virtual void vfunc_56();
+    virtual void vfunc_57();
+    virtual void vfunc_58();
+    virtual void vfunc_59();
+    virtual void vfunc_60(int mix);
+    virtual void vfunc_61(unsigned int fade = 500, bool resetMix = false, bool playSound = true);
+    virtual bool vfunc_62() { return DAT_00828958 == 3; }
+    virtual int vfunc_63() { return DAT_007D5C94; }
+    virtual int vfunc_64() { return DAT_007D5C94; }
+    void sub_005CE3D0();                    // load the hard-coded mixes
+    void sub_005CE110(int mix, int song);   // play a song
+    void sub_005BA050(const Class_FrameTime& time);
+    void sub_005BA5E0();
+    void sub_005CD9F0(bool play);
+    static void SetShuffle(bool shuffle) { DAT_00828954 = shuffle; }
+    static bool DAT_00828954;               // shuffle
+    static bool DAT_00828955;               // playing in the car
+    static int DAT_00828958;                // play state
+    static bool DAT_0082895C;               // start a new song when done stopping
+    static Class_MenuClient* DAT_00828960;  // the current menu client
+    static float DAT_00828968;              // elapsed time
+    static int DAT_007D5C90;                // the current song in the mix
+    static int DAT_007D5C94;                // the current mix
+    static bool DAT_007D5C98;               // should play
+    void* m_Background;                     // +0x6C
+    void* m_LeftPane;                       // +0x70
+    void* m_RightPane;                      // +0x74
+    void* m_TapePane;                       // +0x78
+    void* m_Artist;                         // +0x7C
+    void* m_Track;                          // +0x80
+    void* m_Details;                        // +0x84
+    void* m_AddRemove;                      // +0x88
+    void* m_PlayStop;                       // +0x8C
+    void* m_Shuffle;                        // +0x90
+    void* m_MixBackground;                  // +0x94
+    void* m_LibraryBackground;              // +0x98
+    Class_Sprite* m_LeftSprocket;           // +0x9C
+    Class_Sprite* m_RightSprocket;          // +0xA0
+    Class_MenuClient* m_MixMenu;            // +0xA4
+    Class_MenuClient* m_LibraryMenu;        // +0xA8
+    Class_Scroller* m_Scroller;             // +0xAC
+    Class_005E1BB0* m_MixScrollBar;         // +0xB0
+    Class_005E1BB0* m_LibraryScrollBar;     // +0xB4
+};
+
+void HUDTapePlayer::sub_005BA5E0()
+{
+    Class_TapeItem* data = static_cast<Class_TapeItem*>(DAT_00828960->vfunc_08(DAT_00828960->GetSelectedDataIndex()));
+    int bibleSong = data->m_BibleSong;
+    int mix = data->m_Mix;
+    int song = data->m_Song;
+    DAT_00828955 = false;
+    if (-1 == song && -1 == bibleSong) {
+        if (DAT_007D5C98) {
+            vfunc_60(mix);
+        } else {
+            vfunc_61();
+        }
+    } else {
+        if (DAT_007D5C98) {
+            sub_005CE110(mix, song);
+        } else {
+            vfunc_61();
+        }
+    }
+}
+
 // [TODO] 0x005BA670 HUDTapePlayer::HUDTapePlayerMenuItem::vfunc_05 (539 B)
 // ============================================================================
 // [VERIFIED] HUDTapePlayer::vfunc_00 (0x005BA890, 15 B)
