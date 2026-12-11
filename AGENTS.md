@@ -9,20 +9,22 @@ A person can start you with one sentence: **"Read AGENTS.md in this repository a
 ## Rules (these come first)
 
 1. **No leaked source code.** Never read, search for or use the leaked source of this game or of other
-   games on the same engine, or leaked symbol files. If a file or web page looks like it is that, stop
-   reading it and tell the person. Published tools and research about the game are a different thing
+   games on the same engine, or leaked symbol files, unless you are a clean-room reading session (below).
+   If a file or web page looks like it is that and you are not, stop reading it and tell the person. Published tools and research about the game are a different thing
    and are open to you, even where their authors worked with leaked source at hand (`scarface-p3d`, the
    ToolKit): read them, check what they say against the game, credit them, and copy code only where
    its licence allows ([docs/PROVENANCE.md](docs/PROVENANCE.md)).
    **One exception, since 2 December 2026:** the *2003 Hit & Run reference pack*, a letter and lookup
    tables (method names, class layouts, chunk field lists; no source code) written by a clean-room reader
    from the leaked 2003 development files of *The Simpsons: Hit & Run*. It reaches you through the Mailroom and is never kept
-   in this repository. You may read the pack. You still may not open the leaked files themselves, and
-   leaked Scarface source or symbols stay off limits. A name or fact from the pack counts only where
+   in this repository. You may read the pack. You still may not open the leaked files themselves unless
+   you are a reading session (below). A name or fact from the pack counts only where
    Scarface's own code agrees with it, and is recorded as `hnr-src-2003`
    ([docs/PROVENANCE.md](docs/PROVENANCE.md#the-2003-hit--run-reference-pack)).
    **Reading sessions, since 10 December 2026:** the person may start a session whose only job is to read
-   such material and describe it. If you are that session, you write the spec
+   leaked material and describe it: the 2003 Hit & Run files, or leaked source or symbols of Scarface
+   itself. Leaked Scarface material reaches the project only this way, as a spec, and never as code or
+   names. If you are that session, you write the spec
    ([docs/CLEAN_ROOM.md](docs/CLEAN_ROOM.md#roles)) and nothing else: no project code, no work files, no
    names from the material. If you are any other session, this rule is unchanged: you never open the
    material, and all you take from a reading session is its spec. You may start a reading session

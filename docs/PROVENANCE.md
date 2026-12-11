@@ -87,8 +87,9 @@ too, each marked, where the earlier specs carried no name from leaked material.
   `reports/names.json`, and in the pull request), so it can always be told apart from work based on the
   game alone, and removed if the rule changes again.
 * **What stays out:** the leaked files themselves; any code copied or reworded from them; the pack and its
-  tables (they live in the Mailroom, not in this repository or anywhere else in the project). Leaked
-  *Scarface* source and symbols remain behind the wall with no exception.
+  tables (they live in the Mailroom, not in this repository or anywhere else in the project). The pack's
+  widening does not reach leaked *Scarface* source and symbols: no name or class shape from them crosses.
+  They may be studied only through the clean room (a reading session's spec, [above](#studying-leaked-material-the-clean-room)).
 * **Who reads what:** contributors and AI agents may read the pack. Only its reader has opened the leaked
   files; nobody else is asked to.
 

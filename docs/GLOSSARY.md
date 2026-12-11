@@ -13,7 +13,8 @@ do the same thing: the bytes must be identical. That is how anyone can check the
 [METHODOLOGY.md](METHODOLOGY.md)
 
 **Clean room.** Leaked source code and leaked symbol files of this game (or of other games on its engine) are
-never read or used here. What can be learned from leaked material reaches the project only as a written
+read only by a clean-room reader (a person, or a separate reading session of an AI assistant), never by whoever
+writes the code. What can be learned from leaked material reaches the project only as a written
 description, and the code is written fresh by someone who never saw it. This keeps the project's code its own.
 Published tools and research are fine to read. [CLEAN_ROOM.md](CLEAN_ROOM.md), [PROVENANCE.md](PROVENANCE.md)
 
