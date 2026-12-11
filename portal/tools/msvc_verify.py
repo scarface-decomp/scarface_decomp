@@ -973,7 +973,17 @@ def static_local_of(fn_name: str, sym, coff: "CoffObject") -> bool:
     if coff.sections[sym.section - 1].chars & IMAGE_SCN_CNT_CODE:
         return False
     # the scope's number: one digit, or letters A-P closed by @ (`?x@?1??f..`, `?x@?M@??f..`)
-    return bool(re.match(r"\?[A-Za-z_$][\w$]*@\?(?:[0-9]|[A-P]+@)\?" + re.escape(fn_name) + "@", sym.name))
+    if re.match(r"\?[A-Za-z_$][\w$]*@\?(?:[0-9]|[A-P]+@)\?" + re.escape(fn_name) + "@", sym.name):
+        return True
+    # Inside a static's name the function's name is nested one level deeper, so its name back-references
+    # (`@1@` for a name used earlier, as with a class nested in the function's own class) can come out
+    # renumbered (`Request@1@` in the function, `Request@2@` in its static). Compare with them masked.
+    m = re.match(r"\?[A-Za-z_$][\w$]*@\?(?:[0-9]|[A-P]+@)\?(.+)@[0-9A-Z]+$", sym.name)
+    if not m:
+        return False
+    def mask(name: str) -> str:
+        return re.sub(r"(?<=@)[0-9](?=@)", "#", name)
+    return mask(m.group(1)) == mask(fn_name)
 
 
 def tie_static(statics: Dict[str, int], sym, image, va: int) -> Tuple[str, str]:

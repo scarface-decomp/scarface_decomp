@@ -1,5 +1,13 @@
 [
   {
+    "time": "2026-12-10 21:09:02",
+    "user": "RRutherrfordd (Founder)",
+    "action": "VERIFIED",
+    "symbol": "4 function(s) submitted by RRutherrfordd (Founder)",
+    "va": "",
+    "bytes": "checked again on import"
+  },
+  {
     "time": "2026-12-10 20:10:55",
     "user": "RRutherrfordd (Founder)",
     "action": "VERIFIED",
@@ -1987,13 +1995,5 @@
     "symbol": "om::MetaAttribScalar<float>::vfunc_00",
     "va": "PC 0x004A7F70",
     "bytes": "68/68 B"
-  },
-  {
-    "time": "2026-12-07 01:43:47",
-    "user": "RRutherrfordd (Founder)",
-    "action": "VERIFIED",
-    "symbol": "1 look-alike(s) of sub_004A7A30",
-    "va": "PC 0x004A7A30",
-    "bytes": "same code, own addresses"
   }
 ]

@@ -253,6 +253,11 @@ def test_function_local_statics_are_tied_by_agreement():
     assert not MV.static_local_of("?Other@@YAHXZ", cache, Coff)          # another function's static
     assert not MV.static_local_of(fn, Sym("?table@@3HA"), Coff)          # a global
     assert not MV.static_local_of(fn, Sym(cache.name, 1), Coff)          # code, not data
+    # a member taking a class nested in its own class: the back-reference is renumbered inside the static
+    nested = "?f@C@@QAEXAAVRequest@1@PAVX@@M@Z"
+    assert MV.static_local_of(nested, Sym("?s@?BD@??f@C@@QAEXAAVRequest@2@PAVX@@M@Z@4MA"), Coff)
+    assert MV.static_local_of(nested, Sym("?$S1@?BD@??f@C@@QAEXAAVRequest@2@PAVX@@M@Z@4IA"), Coff)
+    assert not MV.static_local_of(nested, Sym("?s@?BD@??g@C@@QAEXAAVRequest@2@PAVX@@M@Z@4MA"), Coff)
     seen = {}
     assert MV.tie_static(seen, cache, Image(), 0x0081C6E4)[0] == "ok"
     assert MV.tie_static(seen, cache, Image(), 0x0081C6E4)[0] == "ok"
