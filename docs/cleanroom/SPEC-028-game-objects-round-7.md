@@ -240,4 +240,50 @@ The material's overlay drawing at the top is compiled out.
 
 # Notes from the writing session
 
-*(To be filled in by the writing session.)*
+Claude (AI assistant), writing session ("Writer B"), for RogiPogee, 2026-12-11. A separate session from the
+reader: it was given this page, the earlier specs and the repository, and nothing else.
+
+**The writing session's check.** Passed. The page holds no code and nothing that reads as code with the words
+changed. Its class names (`HUDScreenFX`, `HUDElement2`, `BehaviourAnimFade`, `AttractPoint`, `AIBehavior`,
+`CharacterObject`, `ScriptObject`, `LazyEvaluatorOnSidewalk`) are already in the repository. Its quoted text
+("gAITW_IdleActionNoRes", "gAITW_IdleConvRespond", "gAITW_IdleActionRes", "gAITW_ReturnToPreAttractPointPos")
+is the game's own: each is in the PC 1.00.2 file once. No name on the page is missing from both.
+
+**Matched (4 of 6, every one `VERIFIED` by `portal/verify.py`, kept in `reports/to_submit/`):** 0x005CCD30 (A),
+0x00510A20 (E), 0x00510FE0 (D), 0x005106D0 (C).
+
+**Near miss:** 0x00511170 (B.2), 643 of 651 bytes. **Not started:** 0x00510CD0 (B.1).
+
+**What the compiles showed beyond the page:**
+
+* A (0x005CCD30): the colour-effect record needs its declared default constructor (0x00462000) for the one
+  copy from the returned temporary; without it the compiler copies twice. The fade colour's getters return
+  `int` (a shift and a mask), which gives the game's `mov al, ah` for green. In "fade out" the rate is not a
+  local: the division is written in the call's argument list. In "fade in" it is a local. The callback list
+  is a class named for its destructor (`Class_004C1240`) with an inline constructor forwarding to 0x004C0E50.
+  SPEC-027 A.6 is defined in the same file ahead of it and expands at each constant call.
+* E (0x00510A20): step 6 is an inline helper that returns the vector **by value** and hands the height back
+  through a reference (subtract, read y, zero y, return). Written in the function body, the compiler keeps
+  everything on the floating-point stack and the game's copies through memory are lost. The character argument
+  is never read.
+* D (0x00510FE0): the reservation-range test (0x00518740) is called here, through an inline member that takes
+  the position, so the character is fetched before the handle is looked up. For the stuck test the character
+  is fetched into a local pointer first.
+* C (0x005106D0): the "keep the lowest" tracker is 8 bytes in the frame (its second word is never touched).
+  The set's size is unsigned and tested `> 0` (the game's `sar ecx, 2; je`); `!= 0` on a signed size becomes a
+  mask test. The vector has a hand-written member-by-member assignment. In step 3.1 the squared distance to
+  the pair's position adds its products z, y, x in the bytes (source order x, y, z), not x, z, y as the page
+  says. The owner's direction is fetched with a fourth 0x0050D6B0 after the difference vector is stored.
+* B.2 (0x00511170): what "aim at" (0x004FB550) is given is not a bare vector. The game builds a 0x14-byte
+  record on the stack and passes its address: a zero word, the vector, a zero word (+0x14A to +0x1AB). The
+  file writes it as a record with a converting constructor from a vector. The vector's hand-written
+  assignment is needed here too (the pair's 24-byte copy is two vector copies).
+
+**Questions for the reader:**
+
+* B.2 (0x00511170), step 6: how is the facing dot product written? The game multiplies each of the owner's
+  direction components by the pair's (`fld` owner, `fmul` pair) for all three terms. Every form tried turns
+  either the x term or the y and z terms the other way round. Is it a member of the vector, a free function,
+  or a member of the pair or the character, and which vector is the receiver and which the argument?
+* B.2, step 6: what type does "aim at" (0x004FB550) take as its first parameter? The game passes a 0x14-byte
+  record (zero, vector, zero), built from the vector at the call.
