@@ -741,6 +741,26 @@
       "by": "hnr-src-2003: the 2003 Hit & Run reference pack (reader: Claude for RRutherrfordd), checked against the PC 1.00.2 code",
       "why": "The 2003 engine's own source of `void RadicalMathLibrary::Matrix::FillRotation(RadicalMathLibrary::Quaternion const &)`, compiled unchanged with the project's compiler, gives exactly this function's 13 bytes (addresses aside), and no other PC function has those bytes. The 2003 namespace RadicalMathLibrary is written math, as Scarface's own names have it. The argument types are that declaration's, not checked one by one here."
     },
+    "pc:0x00660970": {
+      "name": "math::Matrix::FillRotateX",
+      "by": "hnr-src-2003: the 2003 Hit & Run reference pack (reader: Claude for RRutherrfordd), checked against the PC 1.00.2 code",
+      "why": "The 2003 matrix file's members run FillRotation(const Quaternion&), FillRotateX(float), FillRotateY(float), FillRotateZ(float), FillRotation(const Vector&, float), FillRotateXYZ(float, float, float). In the PC game math::Matrix::FillRotation(const Quaternion&) is 0x00660960 and the next four functions are the X, Y, Z and three-angle fills in that order (the axis-and-angle fill is elsewhere, 0x006616D0, still open). This one fills the 3x3 part with the rotation about X (1 at [0][0]) and is matched as such (2003 declaration: `void RadicalMathLibrary::Matrix::FillRotateX(float)`). Its bytes differ from the 2003 build (Scarface uses one fsincos per angle), so the name rests on the order and the code, not on identical bytes."
+    },
+    "pc:0x006609D0": {
+      "name": "math::Matrix::FillRotateY",
+      "by": "hnr-src-2003: the 2003 Hit & Run reference pack (reader: Claude for RRutherrfordd), checked against the PC 1.00.2 code",
+      "why": "The 2003 matrix file's members run FillRotation(const Quaternion&), FillRotateX(float), FillRotateY(float), FillRotateZ(float), FillRotation(const Vector&, float), FillRotateXYZ(float, float, float). In the PC game math::Matrix::FillRotation(const Quaternion&) is 0x00660960 and the next four functions are the X, Y, Z and three-angle fills in that order (the axis-and-angle fill is elsewhere, 0x006616D0, still open). This one fills the 3x3 part with the rotation about Y (1 at [1][1]) and is matched as such (2003 declaration: `void RadicalMathLibrary::Matrix::FillRotateY(float)`). Its bytes differ from the 2003 build (Scarface uses one fsincos per angle), so the name rests on the order and the code, not on identical bytes."
+    },
+    "pc:0x00660A30": {
+      "name": "math::Matrix::FillRotateZ",
+      "by": "hnr-src-2003: the 2003 Hit & Run reference pack (reader: Claude for RRutherrfordd), checked against the PC 1.00.2 code",
+      "why": "The 2003 matrix file's members run FillRotation(const Quaternion&), FillRotateX(float), FillRotateY(float), FillRotateZ(float), FillRotation(const Vector&, float), FillRotateXYZ(float, float, float). In the PC game math::Matrix::FillRotation(const Quaternion&) is 0x00660960 and the next four functions are the X, Y, Z and three-angle fills in that order (the axis-and-angle fill is elsewhere, 0x006616D0, still open). This one fills the 3x3 part with the rotation about Z (1 at [2][2]) and is matched as such (2003 declaration: `void RadicalMathLibrary::Matrix::FillRotateZ(float)`). Its bytes differ from the 2003 build (Scarface uses one fsincos per angle), so the name rests on the order and the code, not on identical bytes."
+    },
+    "pc:0x00660A90": {
+      "name": "math::Matrix::FillRotateXYZ",
+      "by": "hnr-src-2003: the 2003 Hit & Run reference pack (reader: Claude for RRutherrfordd), checked against the PC 1.00.2 code",
+      "why": "The 2003 matrix file's members run FillRotation(const Quaternion&), FillRotateX(float), FillRotateY(float), FillRotateZ(float), FillRotation(const Vector&, float), FillRotateXYZ(float, float, float). In the PC game math::Matrix::FillRotation(const Quaternion&) is 0x00660960 and the next four functions are the X, Y, Z and three-angle fills in that order (the axis-and-angle fill is elsewhere, 0x006616D0, still open). This one fills the 3x3 part from three angles applied X, then Y, then Z and is matched as such (2003 declaration: `void RadicalMathLibrary::Matrix::FillRotateXYZ(float, float, float)`). Its bytes differ from the 2003 build (Scarface uses one fsincos per angle), so the name rests on the order and the code, not on identical bytes."
+    },
     "pc:0x00660C90": {
       "name": "math::Matrix::FillTranslate",
       "by": "hnr-src-2003: the 2003 Hit & Run reference pack (reader: Claude for RRutherrfordd), checked against the PC 1.00.2 code",

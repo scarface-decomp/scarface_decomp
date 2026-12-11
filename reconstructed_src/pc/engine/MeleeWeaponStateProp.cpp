@@ -1,8 +1,8 @@
 // ============================================================================
-// SCARFACE: THE WORLD IS YOURS — Retail PC Scarface.exe v1.00.2, engine/MeleeWeaponStateProp.cpp (25 verified)
+// SCARFACE: THE WORLD IS YOURS — Retail PC Scarface.exe v1.00.2, engine/MeleeWeaponStateProp.cpp (26 verified)
 // GENERATED from reports/verified_registry.json by portal/tools/registry_outputs.py. Do not edit.
-// PROGRESS: 25 of 32 functions matched (78.12%). NOT COMPLETE YET.
-// The 7 still to do are listed in their place in Original_Binary_Order_PC_1002.cpp as "// [TODO] address name (size)"
+// PROGRESS: 26 of 32 functions matched (81.25%). NOT COMPLETE YET.
+// The 6 still to do are listed in their place in Original_Binary_Order_PC_1002.cpp as "// [TODO] address name (size)"
 // lines, so you can see what is missing and where; matched ones are the C++ itself.
 // Every [VERIFIED] block compiled byte-for-byte with Microsoft (R) 32-bit C/C++ Optimizing Compiler Version 13.10.3052 for 80x86.
 // Blocks marked 'excerpt' are cut from the named source file and are built from that file;
@@ -1181,6 +1181,156 @@ void Class_0060A250::sub_0060A250(Class_0060A250_Engine* engine)
         if (explosion) {
             explosion->Explode(&Whole()->m_Transform, m_Engine->m_FieldD0, 1.0f, Whole()->m_Id, 0, 0);
         }
+    }
+}
+
+// ============================================================================
+// [VERIFIED] MeleeWeaponStateProp::vfunc_08 (0x0060A5B0, 259 B)
+// By: RRutherrfordd (Founder) | Flags: /O2 /Ot /Oy /G7 /Gd /GR /EHsc /Zp4
+// ============================================================================
+// verify: python portal/verify.py reports/to_submit/pc_0060A5B0.cpp --va 0x0060A5B0 --bin pc --match 'sub_0060A5B0'
+// bin: pc
+// va: 0x0060A5B0
+// what: A state prop's update before the physics step: updates its engine object, notes whether its rigid
+// what: body is at rest and takes its transform; steps its fade (25 a frame, up to 145) and, when
+// what: nothing moved, sleeps until needed (0x0060A450).
+// tool: Claude Opus 5.5
+// Written from SPEC-021 and SPEC-022 (docs/cleanroom) and the game's own code.
+
+extern "C" void* __cdecl sub_00443A00(unsigned int handle);     // LookUpHandle
+
+namespace math { struct Vector { float x; float y; float z; }; }
+
+// A script object kept by its handle.
+template <class T> struct Class_StateProp_Handle
+{
+    T* Get() const { return (T*)sub_00443A00(m_Handle); }
+    unsigned int m_Handle;
+};
+
+struct StatePropBehaviourTemplate
+{
+    virtual void vfunc_00();
+};
+
+struct StatePropTemplate
+{
+    char m_Pad00[0x110];
+    float m_LifeTime;                                               // +0x110: seconds
+    char m_Pad114[0x28];
+    Class_StateProp_Handle<StatePropBehaviourTemplate> m_Behaviours[2];   // +0x13C
+    unsigned int m_Explosion;                                       // +0x144: script handle
+    char m_Pad148[0x20];
+    unsigned int m_ScriptContext;                                   // +0x168: script handle
+};
+
+// The prop's engine object.
+class Class_StateProp_Engine
+{
+public:
+    int sub_004AD0E0();     // current state
+    float sub_004ACD80();   // current health
+};
+
+// One-call listeners the prop holds.
+struct Class_StateProp_Listener0
+{
+    virtual void Call();
+};
+
+namespace math { struct Matrix { float m[4][4]; }; }
+
+static int DAT_007DDA14 = 25;        // fade step
+static int DAT_007DDA18 = 145;       // most fade
+static float DAT_007DDA1C = 255.0f;  // fade divisor
+
+inline float IntToFloat(int value) { return (float)value; }
+
+struct Class_0060A5B0_RigidBody
+{
+    bool AtRest() const { return (m_Flags & 1) != 0; }
+    unsigned char m_Flags;
+};
+
+struct Class_0060A5B0_Collision
+{
+    char m_Pad00[0x2C];
+    Class_0060A5B0_RigidBody* m_RigidBody;  // +0x2C
+};
+
+class Class_0060A5B0_Engine
+{
+public:
+    void sub_004ADC40(const void* frameTime);
+    Class_0060A5B0_Collision* sub_004ACDD0();
+    const math::Matrix& GetTransform() const { return m_Transform; }
+    char m_Pad00[0x54];
+    math::Matrix m_Transform;   // +0x54
+};
+
+class GameObject
+{
+public:
+    virtual void v00(); virtual void v01(); virtual void v02(); virtual void v03(); virtual void v04();
+    virtual void v05(); virtual void v06(); virtual void v07(); virtual void v08(); virtual void v09();
+    virtual void v10(); virtual void v11(); virtual void v12(); virtual void v13(); virtual void v14();
+    virtual void v15(); virtual void v16(); virtual void v17(); virtual void v18(); virtual void v19();
+    virtual void v20(); virtual void v21(); virtual void v22(); virtual void v23(); virtual void v24();
+    virtual void v25(); virtual void v26(); virtual void v27(); virtual void v28(); virtual void v29();
+    virtual void v30(); virtual void v31(); virtual void v32(); virtual void v33(); virtual void v34();
+    virtual void v35(); virtual void v36(); virtual void v37(); virtual void v38(); virtual void v39();
+    virtual void v40(); virtual void v41(); virtual void v42(); virtual void v43(); virtual void v44();
+    virtual void v45(); virtual void v46(); virtual void v47(); virtual void v48(); virtual void v49();
+    virtual void v50(); virtual void v51();
+    virtual void SetFadeLevel(float level);     // +0xD0
+    void sub_00442090(const math::Matrix& transform);   // set the transform
+};
+
+class StatePropObject : public GameObject
+{
+public:
+    void sub_0060A5B0(const void* frameTime);
+    void sub_0060A450();
+    char m_Pad04[0xC4];
+    Class_0060A5B0_Engine* m_Engine;    // +0xC8
+    char m_PadCC[0xA];
+    unsigned char m_AtRest : 1;         // +0xD6
+    char m_PadD7[0x4D];
+    unsigned int m_FadeState : 2;       // +0x124: 0 off, 1 fading in
+    unsigned int m_FadeLevel : 8;
+    unsigned int m_Tint : 4;
+};
+
+void StatePropObject::sub_0060A5B0(const void* frameTime)
+{
+    bool needsUpdate = false;
+    if (m_Engine) {
+        m_Engine->sub_004ADC40(frameTime);
+        Class_0060A5B0_Collision* collision = m_Engine->sub_004ACDD0();
+        if (collision && collision->m_RigidBody && !collision->m_RigidBody->AtRest()) {
+            needsUpdate = true;
+            m_AtRest = false;
+        } else {
+            m_AtRest = true;
+        }
+        GameObject::sub_00442090(m_Engine->GetTransform());
+    }
+    if (m_FadeState != 0) {
+        int level = m_FadeLevel;
+        level += m_FadeState == 1 ? -DAT_007DDA14 : DAT_007DDA14;
+        level = level > DAT_007DDA18 ? DAT_007DDA18 : (level < 0 ? 0 : level);
+        m_FadeLevel = level;
+        float fade = IntToFloat(level) / DAT_007DDA1C;
+        SetFadeLevel(fade);
+        needsUpdate = true;
+        if (level == 0) {
+            m_FadeState = 0;
+        } else {
+            m_FadeState = 1;
+        }
+    }
+    if (!needsUpdate) {
+        sub_0060A450();
     }
 }
 
