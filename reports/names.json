@@ -63687,7 +63687,8 @@
     "pc:0x00683B70": {
       "name": "pure3d::DrawableContainer::DrawableContainer",
       "by": "scarface-p3d by aap (published research, MIT; its author worked with leaked source at hand), the class checked against the game's run-time type information by Claude for RRutherrfordd, 2026-12-08",
-      "why": "It stores the vtable whose type information names pure3d::DrawableContainer at offset 0 of `this`, so it is that class's constructor (scarface-p3d calls it pure3d::DrawableContainer::ctor)."
+      "why": "It stores the vtable whose type information names pure3d::DrawableContainer at offset 0 of `this`, so it is that class's constructor (scarface-p3d calls it pure3d::DrawableContainer::ctor).",
+      "decorated": "??0DrawableContainer@pure3d@@QAE@I@Z"
     },
     "pc:0x00685F70": {
       "name": "pure3d::DrawablePrimitive::DrawablePrimitive",
@@ -73284,6 +73285,18 @@
       "name": "pure3d::VertexAnimObject::~VertexAnimObject",
       "by": "the game's run-time type information and virtual tables (portal/tools/class_map.py), Claude for RRutherrfordd, 2026-12-08",
       "why": "pure3d::VertexAnimObject's scalar deleting destructor (0x006AA540) calls it before freeing the object, and it stores the class's virtual table at offset 0 of `this` without returning it: the class's destructor."
+    },
+    "pc:0x006AA470": {
+      "name": "pure3d::VertexAnimObject::VertexAnimObject",
+      "decorated": "??0VertexAnimObject@pure3d@@QAE@PAVPolySkin@1@@Z",
+      "by": "the game's run-time type information, read by Claude for RRutherrfordd and checked in the code, 2026-12-11",
+      "why": "It stores the vtable 0x0076C6C8, whose type information names pure3d::VertexAnimObject, at offset 0 of `this` and clears its fields; the poly-skin loader (0x006954F0) calls it on 0x18 bytes fresh from operator new, with the skin it is loading as its one argument. The argument is written as pure3d::PolySkin*."
+    },
+    "pc:0x006AA560": {
+      "name": "pure3d::VertexAnimObject::VertexAnimObject",
+      "decorated": "??0VertexAnimObject@pure3d@@QAE@PAVGeometry@1@@Z",
+      "by": "the game's run-time type information, read by Claude for RRutherrfordd and checked in the code, 2026-12-11",
+      "why": "It stores the vtable 0x0076C6C8, whose type information names pure3d::VertexAnimObject, at offset 0 of `this` and clears its fields; the geometry loader (0x0069C7B0) calls it on 0x18 bytes fresh from operator new, with the geometry it is loading as its one argument. The other constructor, for a skin, is at 0x006AA470. The argument is written as pure3d::Geometry*."
     },
     "pc:0x006AA540": {
       "name": "pure3d::VertexAnimObject::ScalarDeletingDestructor",

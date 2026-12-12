@@ -126004,7 +126004,7 @@ L_31:
 // [TODO] 0x000F6B90 sub_000F6B90 (68 B)
 // [TODO] 0x000F6BE0 sub_000F6BE0 (91 B)
 // [TODO] 0x000F6C40 sub_000F6C40 (757 B)
-// [TODO] 0x000F6F40 sub_000F6F40 (1412 B)
+// [TODO] 0x000F6F40 sub_000F6F40 (1033 B)
 // [TODO] 0x000F74D0 sub_000F74D0 (454 B)
 // [TODO] 0x000F76A0 sub_000F76A0 (2577 B)
 // [TODO] 0x000F80C0 sub_000F80C0 (1181 B)
@@ -295425,7 +295425,7 @@ template <> void ConcreteClassRep<RandomWaterObjectTemplate>::vfunc_02()
     sub_00202410();
 }
 
-// [TODO] 0x002026E0 sub_002026E0 (5369 B)
+// [TODO] 0x002026E0 sub_002026E0 (3230 B)
 // ============================================================================
 // [VERIFIED] sub_00203BE0 (0x00203BE0, 166 B)
 // By: RRutherrfordd (Founder) | Flags: /O2 /Ot /Oy /G6 /Gd /GR /Zp4
@@ -482981,7 +482981,7 @@ int Class_002EB250::sub_002EB250(int a1, int a2)
 // [TODO] 0x002EBBC0 sub_002EBBC0 (223 B)
 // [TODO] 0x002EBCA0 sub_002EBCA0 (153 B)
 // [TODO] 0x002EBD40 sub_002EBD40 (165 B)
-// [TODO] 0x002EBDF0 sub_002EBDF0 (647 B)
+// [TODO] 0x002EBDF0 sub_002EBDF0 (451 B)
 // ============================================================================
 // [VERIFIED] ravenphysics::BroadPhaseDetectorSweepAndPrune::vfunc_07 (0x002EC080, 7 B)
 // By: NoahBPeterson | Flags: /O2 /Ot /Oy /G6 /Gd /GR /EHsc /Zp4

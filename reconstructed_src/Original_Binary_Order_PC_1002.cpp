@@ -1,8 +1,8 @@
 // ============================================================================
 // SCARFACE: THE WORLD IS YOURS — Retail PC Scarface.exe v1.00.2, every function in address order
 // GENERATED from reports/verified_registry.json by portal/tools/registry_outputs.py. Do not edit.
-// PROGRESS: 17,604 of 23,819 functions matched (73.91%). NOT COMPLETE YET.
-// The 6,215 still to do are listed in their place below as "// [TODO] address name (size)"
+// PROGRESS: 17,604 of 23,810 functions matched (73.94%). NOT COMPLETE YET.
+// The 6,206 still to do are listed in their place below as "// [TODO] address name (size)"
 // lines, so you can see what is missing and where; matched ones are the C++ itself.
 // Every [VERIFIED] block compiled byte-for-byte with Microsoft (R) 32-bit C/C++ Optimizing Compiler Version 13.10.3052 for 80x86.
 // Blocks marked 'excerpt' are cut from the named source file and are built from that file;
@@ -73223,7 +73223,6 @@ template <> Made* ConcreteClassRep<GameGroup>::vfunc_01()
     return 0;
 }
 
-// [TODO] 0x00445E20 sub_00445E20 (1108 B)
 // ============================================================================
 // [VERIFIED] sub_00446280 = CScript::Method0<void>::Method0 (0x00446280, 103 B)
 // By: RRutherrfordd (Founder) | Flags: /O2 /Ot /Oy /G6 /Gd /GR /EHsc /Zp4
@@ -123542,7 +123541,6 @@ void __cdecl sub_00492EC0(int a1, int a2, int a3)
 }
 
 // [TODO] 0x00492EE0 sub_00492EE0 (160 B)
-// [TODO] 0x00492F80 sub_00492F80 (50 B)
 // ============================================================================
 // [VERIFIED] sub_00492FC0 = Script::GetNewObjectParentGroup (0x00492FC0, 16 B)
 // By: RRutherrfordd (Founder) | Flags: /O2 /Ot /Oy /G6 /Gd /GR /EHsc /Zp4
@@ -222183,7 +222181,6 @@ void __cdecl sub_005281E0(int a1, int a2, int a3)
     ((Object*)DAT_00823A20)->sub_0051E2D0(*(int*)(a3 + 4), *(int*)(a3 + 8));
 }
 
-// [TODO] 0x00528200 sub_00528200 (42 B)
 // ============================================================================
 // [VERIFIED] sub_00528230 = Script::NME_SetWeaponPickerWeights (0x00528230, 20 B)
 // By: RRutherrfordd (Founder) | Flags: /O2 /Ot /Oy /G6 /Gd /GR /EHsc /Zp4
@@ -247562,7 +247559,6 @@ void AICommandSequencer::Wait_AimingAtMe(unsigned int a1, const char* a2)
     }
 }
 
-// [TODO] 0x00540C50 sub_00540C50 (272 B)
 // ============================================================================
 // [VERIFIED] sub_00540D60 = AICommandSequencer::Wait_DistanceFromObject (0x00540D60, 282 B)
 // By: RRutherrfordd (Founder) | Flags: /O2 /Ot /Oy /G7 /Gd /GR /EHsc /Zp4
@@ -248082,8 +248078,6 @@ void AICommandSequencer::Wait_ScriptField(unsigned int a1, const char* a2, const
     }
 }
 
-// [TODO] 0x00541300 sub_00541300 (272 B)
-// [TODO] 0x00541410 sub_00541410 (272 B)
 // [TODO] 0x00541520 sub_00541520 (37 B)
 // ============================================================================
 // [VERIFIED] sub_00541550 (0x00541550, 5 B)
@@ -285335,7 +285329,7 @@ void Class_0056C970::sub_0056C970()
 // [TODO] 0x0056CD20 sub_0056CD20 (512 B)
 // [TODO] 0x0056CF20 sub_0056CF20 (1173 B)
 // [TODO] 0x0056D3C0 ActionState::vfunc_08 (528 B)
-// [TODO] 0x0056D5D0 WallCover::vfunc_08 (1024 B)
+// [TODO] 0x0056D5D0 WallCover::vfunc_08 (1068 B)
 // ============================================================================
 // [VERIFIED] AnimationLoaderObject::vfunc_00 (0x0056DA00, 6 B)
 // By: RRutherrfordd (Founder) | Flags: /O2 /Ot /Oy /G6 /Gd /GR /EHsc /Zp4
@@ -340814,7 +340808,7 @@ void Class_0059FFF0::sub_0059FFF0()
     m_Field1A4 = true;
 }
 
-// [TODO] 0x005A0050 sub_005A0050 (124 B)
+// [TODO] 0x005A0050 sub_005A0050 (9 B)
 // ============================================================================
 // [VERIFIED] sub_005A00D0 (0x005A00D0, 133 B)
 // By: dnb4ever | Flags: /O2 /Ot /Oy /G6 /Gd /GR /EHsc /Zp4
@@ -349403,7 +349397,6 @@ Class_005A9A50::~Class_005A9A50()
 
 // [TODO] 0x005A9B20 MapHUD2::vfunc_29 (505 B)
 // [TODO] 0x005A9D20 sub_005A9D20 (703 B)
-// [TODO] 0x005A9FE0 sub_005A9FE0 (844 B)
 // [TODO] 0x005AA1DE sub_005AA1DE (334 B)
 // ============================================================================
 // [VERIFIED] sub_005AA330 = MapHUD2::DeactivateMaxiMap (0x005AA330, 124 B)
@@ -364574,7 +364567,7 @@ void __cdecl sub_005C0020(Object* object)
     object->sub_005A5020();
 }
 
-// [TODO] 0x005C0030 sub_005C0030 (115 B)
+// [TODO] 0x005C0030 sub_005C0030 (45 B)
 // ============================================================================
 // [VERIFIED] ConcreteClassRep<LaunderCashHUD>::vfunc_01 (0x005C00B0, 45 B)
 // By: RRutherrfordd (Founder) | Flags: /O2 /Ot /Oy /G6 /Gd /GR /EHsc /Zp4
@@ -503153,7 +503146,6 @@ void __cdecl VehicleObject_Explode(Class_00636650* object)
 
 }
 
-// [TODO] 0x00635500 sub_00635500 (21 B)
 // ============================================================================
 // [VERIFIED] sub_00635520 = Script::VehicleObject_SetZoneDamageScaler (0x00635520, 91 B)
 // By: RRutherrfordd (Founder) | Flags: /O2 /Ot /Oy /G6 /Gd /GR /EHsc /Zp4 | 1 external relocation(s) unchecked
@@ -503574,7 +503566,6 @@ void __cdecl VehicleObject_ApplyDamage(Class_00217380_00216660* object, int argc
 
 }
 
-// [TODO] 0x006358B0 sub_006358B0 (21 B)
 // ============================================================================
 // [VERIFIED] sub_006358D0 = InnerQueryOrFalse (0x006358D0, 35 B)
 // By: RRutherrfordd (Founder) | Flags: /O2 /Ot /Oy /G6 /Gd /GR /EHsc /Zp4
@@ -572476,7 +572467,7 @@ int AsciiToUnicode(const char* ascii, unsigned short* unicode, int maxLength)
 // [TODO] 0x006764B0 sub_006764B0 (457 B)
 // [TODO] 0x00676680 sub_00676680 (779 B)
 // [TODO] 0x00676990 sub_00676990 (732 B)
-// [TODO] 0x00676C70 sub_00676C70 (1022 B)
+// [TODO] 0x00676C70 sub_00676C70 (510 B)
 // ============================================================================
 // [VERIFIED] content::LoadInventory::DynamicCaster<pure3d::frontend::Page>::vfunc_00 (0x00677070, 30 B)
 // By: RRutherrfordd (Founder) | Flags: /O2 /Ot /Oy /G6 /Gd /GR /EHsc /Zp4
@@ -679049,7 +679040,7 @@ d3dSpecularShader* d3dSpecularShader::vfunc_03(int a1)
 
 }
 
-// [TODO] 0x00706BE0 pure3d::d3dSpecularShader::vfunc_15 (683 B)
+// [TODO] 0x00706BE0 pure3d::d3dSpecularShader::vfunc_15 (385 B)
 // [TODO] 0x00706E90 sub_00706E90 (1067 B)
 // [TODO] 0x007072C0 pure3d::d3dSpecularShader::vfunc_25 (77 B)
 // ============================================================================

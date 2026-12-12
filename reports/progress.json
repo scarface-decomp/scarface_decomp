@@ -68,35 +68,35 @@
   },
   "unattributed": 0,
   "queue": {
-    "pc": 6215,
+    "pc": 6206,
     "xb": 0,
     "proto": 0,
     "ps2": 0,
-    "total": 6215,
+    "total": 6206,
     "tiers": {
-      "TIER_1_QUICK": 19,
-      "TIER_2_SMALL": 127,
-      "TIER_3_MEDIUM": 593,
-      "TIER_4_LARGE": 5476
+      "TIER_1_QUICK": 20,
+      "TIER_2_SMALL": 125,
+      "TIER_3_MEDIUM": 592,
+      "TIER_4_LARGE": 5469
     },
-    "bytes": 2060822,
+    "bytes": 2056969,
     "stubs": 0
   },
   "good_first": [
-    {
-      "id": "pc_006ED660",
-      "bin": "pc",
-      "va": "PC 0x006ED660",
-      "symbol": "om::TRbTree<audio::SeqTrack, 0>::Comp<audio::SeqTrack, 0, om::Name<om::CaseSensitive32BitKey>>::vfunc_00",
-      "size": 29,
-      "why": "the game's class information names it",
-      "kind": "named"
-    },
     {
       "id": "pc_006ED680",
       "bin": "pc",
       "va": "PC 0x006ED680",
       "symbol": "om::TRbTree<audio::SeqBuss, 0>::Comp<audio::SeqBuss, 0, om::Name<om::CaseSensitive32BitKey>>::vfunc_00",
+      "size": 29,
+      "why": "the game's class information names it",
+      "kind": "named"
+    },
+    {
+      "id": "pc_006ED660",
+      "bin": "pc",
+      "va": "PC 0x006ED660",
+      "symbol": "om::TRbTree<audio::SeqTrack, 0>::Comp<audio::SeqTrack, 0, om::Name<om::CaseSensitive32BitKey>>::vfunc_00",
       "size": 29,
       "why": "the game's class information names it",
       "kind": "named"
@@ -122,9 +122,9 @@
   ],
   "pc_game": {
     "verified": 17604,
-    "functions": 23819,
+    "functions": 23810,
     "verified_bytes": 1030748,
-    "bytes": 3091570,
+    "bytes": 3087717,
     "described": 4974,
     "readable": 217
   },
