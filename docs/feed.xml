@@ -5,8 +5,92 @@
   <link href="https://scarface-decomp.pages.dev/feed.xml" rel="self"/>
   <link href="https://scarface-decomp.pages.dev/"/>
   <id>tag:scarface-decomp.pages.dev,2026:matches</id>
-  <updated>2026-12-12T03:14:55Z</updated>
+  <updated>2026-12-12T04:32:11Z</updated>
   <author><name>Scarface decomp contributors</name></author>
+  <entry>
+    <title>AirplaneObject::vfunc_57 (PC, 128 bytes) by RRutherrfordd (Founder)</title>
+    <link href="https://scarface-decomp.pages.dev/function.html?f=pc%3A0x0063A0A0"/>
+    <id>tag:scarface-decomp.pages.dev,2026:pc:0x0063A0A0</id>
+    <updated>2026-12-12T04:32:11Z</updated>
+    <summary>Updates a sleeping vehicle: its driving AI, keeps everyone inside placed just above it, and runs its tasks. 0x0063A0A0 in the PC version, matched byte for byte with its original.</summary>
+  </entry>
+  <entry>
+    <title>AirplaneObject::vfunc_37 (PC, 149 bytes) by RRutherrfordd (Founder)</title>
+    <link href="https://scarface-decomp.pages.dev/function.html?f=pc%3A0x00639A40"/>
+    <id>tag:scarface-decomp.pages.dev,2026:pc:0x00639A40</id>
+    <updated>2026-12-12T04:32:09Z</updated>
+    <summary>Whether a vehicle may be removed from the world: not while the player is in it or just left it, or while it or anyone in it is needed by a mission. 0x00639A40 in the PC version, matched byte for byte with its original.</summary>
+  </entry>
+  <entry>
+    <title>sub_006383F0 (PC, 262 bytes) by RRutherrfordd (Founder)</title>
+    <link href="https://scarface-decomp.pages.dev/function.html?f=pc%3A0x006383F0"/>
+    <id>tag:scarface-decomp.pages.dev,2026:pc:0x006383F0</id>
+    <updated>2026-12-12T04:32:07Z</updated>
+    <summary>How far a point is from the nearer end of the vehicle (front or back), or from its middle when it has no engine. 0x006383F0 in the PC version, matched byte for byte with its original.</summary>
+  </entry>
+  <entry>
+    <title>sub_006381D0 (PC, 102 bytes) by RRutherrfordd (Founder)</title>
+    <link href="https://scarface-decomp.pages.dev/function.html?f=pc%3A0x006381D0"/>
+    <id>tag:scarface-decomp.pages.dev,2026:pc:0x006381D0</id>
+    <updated>2026-12-12T04:32:06Z</updated>
+    <summary>The world position of one of the vehicle entry points ("Entry1", "Entry2" and so on). 0x006381D0 in the PC version, matched byte for byte with its original.</summary>
+  </entry>
+  <entry>
+    <title>sub_006380F0 (PC, 131 bytes) by RRutherrfordd (Founder)</title>
+    <link href="https://scarface-decomp.pages.dev/function.html?f=pc%3A0x006380F0"/>
+    <id>tag:scarface-decomp.pages.dev,2026:pc:0x006380F0</id>
+    <updated>2026-12-12T04:32:04Z</updated>
+    <summary>Whether anyone in the vehicle (or only its gunners) is hostile to the given character. 0x006380F0 in the PC version, matched byte for byte with its original.</summary>
+  </entry>
+  <entry>
+    <title>AirplaneObject::vfunc_29 (PC, 64 bytes) by RRutherrfordd (Founder)</title>
+    <link href="https://scarface-decomp.pages.dev/function.html?f=pc%3A0x00637E90"/>
+    <id>tag:scarface-decomp.pages.dev,2026:pc:0x00637E90</id>
+    <updated>2026-12-12T04:32:02Z</updated>
+    <summary>Moves a vehicle to a new position and hands its new placement to the vehicle engine. 0x00637E90 in the PC version, matched byte for byte with its original.</summary>
+  </entry>
+  <entry>
+    <title>AirplaneObject::vfunc_36 (PC, 92 bytes) by RRutherrfordd (Founder)</title>
+    <link href="https://scarface-decomp.pages.dev/function.html?f=pc%3A0x00637DC0"/>
+    <id>tag:scarface-decomp.pages.dev,2026:pc:0x00637DC0</id>
+    <updated>2026-12-12T04:32:01Z</updated>
+    <summary>Whether a vehicle still has health left (its engine health, or full health when it has no engine). 0x00637DC0 in the PC version, matched byte for byte with its original.</summary>
+  </entry>
+  <entry>
+    <title>AirplaneObject::vfunc_17 (PC, 71 bytes) by RRutherrfordd (Founder)</title>
+    <link href="https://scarface-decomp.pages.dev/function.html?f=pc%3A0x006376E0"/>
+    <id>tag:scarface-decomp.pages.dev,2026:pc:0x006376E0</id>
+    <updated>2026-12-12T04:31:59Z</updated>
+    <summary>Shows or hides a vehicle: hides or shows the object, turns its collision on or off, and tells the loaded vehicle. 0x006376E0 in the PC version, matched byte for byte with its original.</summary>
+  </entry>
+  <entry>
+    <title>sub_00637650 (PC, 143 bytes) by RRutherrfordd (Founder)</title>
+    <link href="https://scarface-decomp.pages.dev/function.html?f=pc%3A0x00637650"/>
+    <id>tag:scarface-decomp.pages.dev,2026:pc:0x00637650</id>
+    <updated>2026-12-12T04:31:57Z</updated>
+    <summary>Sets how much detail a vehicle is simulated with: full while the player drives it, else what its driving AI asks for. 0x00637650 in the PC version, matched byte for byte with its original.</summary>
+  </entry>
+  <entry>
+    <title>AirplaneObject::vfunc_19 (PC, 122 bytes) by RRutherrfordd (Founder)</title>
+    <link href="https://scarface-decomp.pages.dev/function.html?f=pc%3A0x006375D0"/>
+    <id>tag:scarface-decomp.pages.dev,2026:pc:0x006375D0</id>
+    <updated>2026-12-12T04:31:56Z</updated>
+    <summary>Puts a vehicle and everyone in it to sleep or wakes them, if its driving AI agrees. 0x006375D0 in the PC version, matched byte for byte with its original.</summary>
+  </entry>
+  <entry>
+    <title>AirplaneObject::vfunc_63 (PC, 62 bytes) by RRutherrfordd (Founder)</title>
+    <link href="https://scarface-decomp.pages.dev/function.html?f=pc%3A0x00637530"/>
+    <id>tag:scarface-decomp.pages.dev,2026:pc:0x00637530</id>
+    <updated>2026-12-12T04:31:54Z</updated>
+    <summary>Whether a vehicle cannot be hurt: true while the player is inside and is invincible, else its own setting. 0x00637530 in the PC version, matched byte for byte with its original.</summary>
+  </entry>
+  <entry>
+    <title>sub_006367D0 (PC, 127 bytes) by RRutherrfordd (Founder)</title>
+    <link href="https://scarface-decomp.pages.dev/function.html?f=pc%3A0x006367D0"/>
+    <id>tag:scarface-decomp.pages.dev,2026:pc:0x006367D0</id>
+    <updated>2026-12-12T04:30:32Z</updated>
+    <summary>Reads the transform of a named locator on the vehicle model into the matrix given; false when there is none. 0x006367D0 in the PC version, matched byte for byte with its original.</summary>
+  </entry>
   <entry>
     <title>sub_0063F650 (PC, 66 bytes) by RRutherrfordd (Founder)</title>
     <link href="https://scarface-decomp.pages.dev/function.html?f=pc%3A0x0063F650"/>
@@ -272,89 +356,5 @@
     <id>tag:scarface-decomp.pages.dev,2026:pc:0x005D0830</id>
     <updated>2026-12-12T03:13:39Z</updated>
     <summary>Makes an inventory menu item with its animation. 0x005D0830 in the PC version, matched byte for byte with its original.</summary>
-  </entry>
-  <entry>
-    <title>sub_005CFB40 (PC, 190 bytes) by RRutherrfordd (Founder)</title>
-    <link href="https://scarface-decomp.pages.dev/function.html?f=pc%3A0x005CFB40"/>
-    <id>tag:scarface-decomp.pages.dev,2026:pc:0x005CFB40</id>
-    <updated>2026-12-12T03:13:36Z</updated>
-    <summary>Makes a trackable HUD marker and empties its two unit texts. 0x005CFB40 in the PC version, matched byte for byte with its original.</summary>
-  </entry>
-  <entry>
-    <title>HUDMissionReadout::vfunc_59 (PC, 69 bytes) by RRutherrfordd (Founder)</title>
-    <link href="https://scarface-decomp.pages.dev/function.html?f=pc%3A0x005CFAF0"/>
-    <id>tag:scarface-decomp.pages.dev,2026:pc:0x005CFAF0</id>
-    <updated>2026-12-12T03:13:34Z</updated>
-    <summary>Passes the float alpha, as a byte, to the parts at +0x74 and +0xA0 when they are set. 0x005CFAF0 in the PC version, matched byte for byte with its original.</summary>
-  </entry>
-  <entry>
-    <title>HUDTrackable::vfunc_59 (PC, 33 bytes) by RRutherrfordd (Founder)</title>
-    <link href="https://scarface-decomp.pages.dev/function.html?f=pc%3A0x005CF6F0"/>
-    <id>tag:scarface-decomp.pages.dev,2026:pc:0x005CF6F0</id>
-    <updated>2026-12-12T03:13:32Z</updated>
-    <summary>When the part at +0x74 is set, passes it the float argument as a whole number through its slot 29. 0x005CF6F0 in the PC version, matched byte for byte with its original.</summary>
-  </entry>
-  <entry>
-    <title>sub_005CF390 (PC, 136 bytes) by RRutherrfordd (Founder)</title>
-    <link href="https://scarface-decomp.pages.dev/function.html?f=pc%3A0x005CF390"/>
-    <id>tag:scarface-decomp.pages.dev,2026:pc:0x005CF390</id>
-    <updated>2026-12-12T03:13:31Z</updated>
-    <summary>Tears down the trackable marker. 0x005CF390 in the PC version, matched byte for byte with its original.</summary>
-  </entry>
-  <entry>
-    <title>sub_005CEF50 (PC, 165 bytes) by RRutherrfordd (Founder)</title>
-    <link href="https://scarface-decomp.pages.dev/function.html?f=pc%3A0x005CEF50"/>
-    <id>tag:scarface-decomp.pages.dev,2026:pc:0x005CEF50</id>
-    <updated>2026-12-12T03:13:28Z</updated>
-    <summary>Tears down the timer. 0x005CEF50 in the PC version, matched byte for byte with its original.</summary>
-  </entry>
-  <entry>
-    <title>sub_005C7980 (PC, 187 bytes) by RRutherrfordd (Founder)</title>
-    <link href="https://scarface-decomp.pages.dev/function.html?f=pc%3A0x005C7980"/>
-    <id>tag:scarface-decomp.pages.dev,2026:pc:0x005C7980</id>
-    <updated>2026-12-12T03:13:26Z</updated>
-    <summary>Tears down the health meter: deletes its two fade groups. 0x005C7980 in the PC version, matched byte for byte with its original.</summary>
-  </entry>
-  <entry>
-    <title>sub_005C7870 (PC, 243 bytes) by RRutherrfordd (Founder)</title>
-    <link href="https://scarface-decomp.pages.dev/function.html?f=pc%3A0x005C7870"/>
-    <id>tag:scarface-decomp.pages.dev,2026:pc:0x005C7870</id>
-    <updated>2026-12-12T03:13:23Z</updated>
-    <summary>Makes the health meter and its two fade groups. 0x005C7870 in the PC version, matched byte for byte with its original.</summary>
-  </entry>
-  <entry>
-    <title>sub_005C6160 (PC, 96 bytes) by RRutherrfordd (Founder)</title>
-    <link href="https://scarface-decomp.pages.dev/function.html?f=pc%3A0x005C6160"/>
-    <id>tag:scarface-decomp.pages.dev,2026:pc:0x005C6160</id>
-    <updated>2026-12-12T03:13:21Z</updated>
-    <summary>Tears down the menu client: its menu, then its list. 0x005C6160 in the PC version, matched byte for byte with its original.</summary>
-  </entry>
-  <entry>
-    <title>sub_005C4420 (PC, 122 bytes) by RRutherrfordd (Founder)</title>
-    <link href="https://scarface-decomp.pages.dev/function.html?f=pc%3A0x005C4420"/>
-    <id>tag:scarface-decomp.pages.dev,2026:pc:0x005C4420</id>
-    <updated>2026-12-12T03:13:19Z</updated>
-    <summary>Tears down the image display. 0x005C4420 in the PC version, matched byte for byte with its original.</summary>
-  </entry>
-  <entry>
-    <title>sub_005C3A40 (PC, 63 bytes) by RRutherrfordd (Founder)</title>
-    <link href="https://scarface-decomp.pages.dev/function.html?f=pc%3A0x005C3A40"/>
-    <id>tag:scarface-decomp.pages.dev,2026:pc:0x005C3A40</id>
-    <updated>2026-12-12T03:13:16Z</updated>
-    <summary>Makes the error screen. 0x005C3A40 in the PC version, matched byte for byte with its original.</summary>
-  </entry>
-  <entry>
-    <title>sub_005C3790 (PC, 84 bytes) by RRutherrfordd (Founder)</title>
-    <link href="https://scarface-decomp.pages.dev/function.html?f=pc%3A0x005C3790"/>
-    <id>tag:scarface-decomp.pages.dev,2026:pc:0x005C3790</id>
-    <updated>2026-12-12T03:13:14Z</updated>
-    <summary>Makes the empire screen. 0x005C3790 in the PC version, matched byte for byte with its original.</summary>
-  </entry>
-  <entry>
-    <title>sub_005C3600 (PC, 173 bytes) by RRutherrfordd (Founder)</title>
-    <link href="https://scarface-decomp.pages.dev/function.html?f=pc%3A0x005C3600"/>
-    <id>tag:scarface-decomp.pages.dev,2026:pc:0x005C3600</id>
-    <updated>2026-12-12T03:13:12Z</updated>
-    <summary>Makes the drug wars screen. 0x005C3600 in the PC version, matched byte for byte with its original.</summary>
   </entry>
 </feed>
