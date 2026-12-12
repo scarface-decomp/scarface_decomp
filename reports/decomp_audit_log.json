@@ -1,5 +1,101 @@
 [
   {
+    "time": "2026-12-12 04:32:11",
+    "user": "RRutherrfordd (Founder)",
+    "action": "VERIFIED",
+    "symbol": "AirplaneObject::vfunc_57",
+    "va": "PC 0x0063A0A0",
+    "bytes": "128/128 B"
+  },
+  {
+    "time": "2026-12-12 04:32:10",
+    "user": "RRutherrfordd (Founder)",
+    "action": "VERIFIED",
+    "symbol": "AirplaneObject::vfunc_37",
+    "va": "PC 0x00639A40",
+    "bytes": "149/149 B"
+  },
+  {
+    "time": "2026-12-12 04:32:08",
+    "user": "RRutherrfordd (Founder)",
+    "action": "VERIFIED",
+    "symbol": "sub_006383F0",
+    "va": "PC 0x006383F0",
+    "bytes": "262/262 B"
+  },
+  {
+    "time": "2026-12-12 04:32:06",
+    "user": "RRutherrfordd (Founder)",
+    "action": "VERIFIED",
+    "symbol": "sub_006381D0",
+    "va": "PC 0x006381D0",
+    "bytes": "102/102 B"
+  },
+  {
+    "time": "2026-12-12 04:32:04",
+    "user": "RRutherrfordd (Founder)",
+    "action": "VERIFIED",
+    "symbol": "sub_006380F0",
+    "va": "PC 0x006380F0",
+    "bytes": "131/131 B"
+  },
+  {
+    "time": "2026-12-12 04:32:03",
+    "user": "RRutherrfordd (Founder)",
+    "action": "VERIFIED",
+    "symbol": "AirplaneObject::vfunc_29",
+    "va": "PC 0x00637E90",
+    "bytes": "64/64 B"
+  },
+  {
+    "time": "2026-12-12 04:32:01",
+    "user": "RRutherrfordd (Founder)",
+    "action": "VERIFIED",
+    "symbol": "AirplaneObject::vfunc_36",
+    "va": "PC 0x00637DC0",
+    "bytes": "92/92 B"
+  },
+  {
+    "time": "2026-12-12 04:32:00",
+    "user": "RRutherrfordd (Founder)",
+    "action": "VERIFIED",
+    "symbol": "AirplaneObject::vfunc_17",
+    "va": "PC 0x006376E0",
+    "bytes": "71/71 B"
+  },
+  {
+    "time": "2026-12-12 04:31:58",
+    "user": "RRutherrfordd (Founder)",
+    "action": "VERIFIED",
+    "symbol": "sub_00637650",
+    "va": "PC 0x00637650",
+    "bytes": "143/143 B"
+  },
+  {
+    "time": "2026-12-12 04:31:56",
+    "user": "RRutherrfordd (Founder)",
+    "action": "VERIFIED",
+    "symbol": "AirplaneObject::vfunc_19",
+    "va": "PC 0x006375D0",
+    "bytes": "122/122 B"
+  },
+  {
+    "time": "2026-12-12 04:31:55",
+    "user": "RRutherrfordd (Founder)",
+    "action": "VERIFIED",
+    "symbol": "AirplaneObject::vfunc_63",
+    "va": "PC 0x00637530",
+    "bytes": "62/62 B"
+  },
+  {
+    "time": "2026-12-12 04:31:53",
+    "user": "RRutherrfordd (Founder)",
+    "action": "VERIFIED",
+    "symbol": "sub_006367D0",
+    "va": "PC 0x006367D0",
+    "bytes": "127/127 B"
+  },
+  {
     "time": "2026-12-12 03:14:56",
     "user": "RRutherrfordd (Founder)",
     "action": "VERIFIED",
@@ -1902,101 +1998,5 @@
     "symbol": "57 function(s) submitted by RRutherrfordd (Founder)",
     "va": "",
     "bytes": "checked again on import"
-  },
-  {
-    "time": "2026-12-10 18:37:54",
-    "user": "RRutherrfordd (Founder)",
-    "action": "VERIFIED",
-    "symbol": "1 look-alike(s) of sub_0040D0D0",
-    "va": "PC 0x0040D0D0",
-    "bytes": "same code, own addresses"
-  },
-  {
-    "time": "2026-12-10 17:12:30",
-    "user": "RRutherrfordd (Founder)",
-    "action": "VERIFIED",
-    "symbol": "1 function(s) submitted by RRutherrfordd (Founder)",
-    "va": "",
-    "bytes": "checked again on import"
-  },
-  {
-    "time": "2026-12-10 17:10:58",
-    "user": "RRutherrfordd (Founder)",
-    "action": "VERIFIED",
-    "symbol": "3 function(s) submitted by RRutherrfordd (Founder)",
-    "va": "",
-    "bytes": "checked again on import"
-  },
-  {
-    "time": "2026-12-10 17:00:54",
-    "user": "RRutherrfordd (Founder)",
-    "action": "VERIFIED",
-    "symbol": "11 function(s) submitted by RRutherrfordd (Founder)",
-    "va": "",
-    "bytes": "checked again on import"
-  },
-  {
-    "time": "2026-12-10 16:14:01",
-    "user": "RRutherrfordd (Founder)",
-    "action": "VERIFIED",
-    "symbol": "28 function(s) submitted by RRutherrfordd (Founder)",
-    "va": "",
-    "bytes": "checked again on import"
-  },
-  {
-    "time": "2026-12-10 15:31:59",
-    "user": "RRutherrfordd (Founder)",
-    "action": "VERIFIED",
-    "symbol": "11 function(s) submitted by RRutherrfordd (Founder)",
-    "va": "",
-    "bytes": "checked again on import"
-  },
-  {
-    "time": "2026-12-10 12:46:23",
-    "user": "RRutherrfordd (Founder)",
-    "action": "VERIFIED",
-    "symbol": "11 function(s) submitted by RRutherrfordd (Founder)",
-    "va": "",
-    "bytes": "checked again on import"
-  },
-  {
-    "time": "2026-12-10 12:28:48",
-    "user": "RRutherrfordd (Founder)",
-    "action": "VERIFIED",
-    "symbol": "33 function(s) submitted by RRutherrfordd (Founder)",
-    "va": "",
-    "bytes": "checked again on import"
-  },
-  {
-    "time": "2026-12-10 11:54:56",
-    "user": "RRutherrfordd (Founder)",
-    "action": "VERIFIED",
-    "symbol": "7 function(s) submitted by RRutherrfordd (Founder)",
-    "va": "",
-    "bytes": "checked again on import"
-  },
-  {
-    "time": "2026-12-10 07:54:59",
-    "user": "RRutherrfordd (Founder)",
-    "action": "VERIFIED",
-    "symbol": "10 function(s) submitted by RRutherrfordd (Founder)",
-    "va": "",
-    "bytes": "checked again on import"
-  },
-  {
-    "time": "2026-12-10 07:36:33",
-    "user": "RRutherrfordd (Founder)",
-    "action": "VERIFIED",
-    "symbol": "14 function(s) submitted by RRutherrfordd (Founder)",
-    "va": "",
-    "bytes": "checked again on import"
-  },
-  {
-    "time": "2026-12-10 07:36:00",
-    "user": "RRutherrfordd (Founder)",
-    "action": "VERIFIED",
-    "symbol": "1 look-alike(s) of sub_00529DD0",
-    "va": "PC 0x00529DD0",
-    "bytes": "same code, own addresses"
   }
 ]
