@@ -144,3 +144,4 @@ files that contain it). They do not count toward the verified totals.
 | [PC 0x00418450](near_misses/pc_00418450.cpp) DismemberAction::vfunc_07: places the dismemberment effect at the bone | 1383/1384 (/G7) | operand order of one `lea`. Tries listed in the file |
 | [PC 0x005A7C00](near_misses/pc_005A7C00.cpp) HUD element constructor: defaults, eleven list entries, six text fields | 1775/1797 (/G7) | position of one argument push. Tries listed in the file |
 | [PC 0x0065BE70](near_misses/pc_0065BE70.cpp) d3dSimpleShader::vfunc_15: a shader's render-state setup | 968/1295 (/G7) | register use around one render-state call and the shared pixel-shader tail. Tries listed in the file |
+| [PC 0x00653560](near_misses/pc_00653560.cpp) classifies the graphics card by vendor and device id | 1361/2695 (/G6) | a few explicit default-valued cases in the 0x1002 device switch. Method in the file |
