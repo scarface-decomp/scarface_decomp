@@ -81,41 +81,46 @@ take their names from that map where their bytes are found exactly once in Scarf
 
 ## Roles
 
-* **Examiner.** Reads the outside research and writes a **spec** in `docs/cleanroom/`: what the game's
-  files contain and what the game does with them, in their own words. No code, no pseudo-code, no
-  names from the research. Names allowed in a spec are the ones this repository already has (from the
-  game's own type information and strings) and text stored in the game's files. Every statement must be
-  something anyone can check on their own copy of the game. An examiner doesn't implement that spec.
-* **Reviewer.** Checks the spec before anyone builds from it: no code, no names that only the outside
-  research has (compare every identifier against the repository and against the research's name lists),
-  nothing copied word for word. Records the result below.
-* **Implementer.** Builds from the spec, the repository, their own copy of the game and published research,
-  and **never opens the outside research** (leaked source, leaked symbol files, or anything built from
-  them such as a leaked tree's build outputs). If the spec is unclear or wrong, the
-  implementer checks the game files or asks the examiner a question in an issue. The answer goes into
-  the spec, so the record stays complete.
+The wall stands between whoever reads leaked material and whoever writes code from it. Each side can be a
+person or a session of a contributor's AI assistant. The record below calls them the **examiner** (the
+reader) and the **implementer** (the writer).
 
-Anyone can be an examiner, but once you have read the outside research you can't be the implementer
-for anything it covers. Say which side you are on in your pull request.
+* **Examiner (reader).** Reads the leaked material and writes a **spec** in `docs/cleanroom/`, in their own
+  words: what the game's files contain and what the game does with them. A spec has no code, no
+  pseudo-code, and no names that come only from the material. It may use names this repository already
+  has (from the game's own type information and strings) and text stored in the game's files. Anyone
+  must be able to check every statement on their own copy of the game. The examiner writes the spec and
+  nothing else: no project code and no work files. Once you have read leaked material, you can't be the
+  implementer for anything it covers.
+* **Implementer (writer).** Builds from the spec, the repository, their own copy of the game and published
+  research. The implementer **never opens leaked material**, including anything built from it, such as a
+  leaked tree's build outputs, and is never shown it. If a spec is unclear or wrong, the implementer checks
+  the game files or asks the examiner a question in an issue. The answer goes into the spec, so the record
+  stays complete.
+* **Check before building.** Before anyone builds from a spec, it is checked for code, for anything that
+  reads as code with the words changed, and for any identifier that is not already in this repository or
+  in the game's own files. Compare every identifier against the repository and against the material's
+  name lists. A spec that fails is not used, and a new one is asked for. A separate reviewer who has seen
+  neither the material nor the implementation can make this check, or the implementer makes it. The
+  result goes in the record.
 
-**One contributor's AI on both sides, since 10 December 2026.** By the founder's decision the clean room
-no longer needs a second person. One contributor's AI assistant may do the reading and the describing,
-and the same assistant may write the code, as long as the two are **separate sessions**:
+Say which side you are on in your pull request.
 
-* **The reading session** is started for that one job. It opens the outside material, writes the spec
-  (`docs/cleanroom/`) and nothing else: no project code, no work files, no names from the material. It
-  ends when the spec is written. Questions go to a reading session and the answers go into the spec.
-* **The writing session** never opens the outside material and is never shown it. It is given the spec
-  and nothing else from the reading session: no notes, no summary, no chat history, no memory. The folder
-  the material is in is not opened by it.
-* **The wall is between sessions.** A session that has opened the material writes no code for what the
-  material covers, exactly as before. What changed is who may be on each side, not what crosses.
-* **The check that was the reviewer's** is made by the writing session before it builds from a spec: no
-  code and nothing that reads as code with the words changed, and every identifier either already in this
-  repository or text in the game's own files. A spec that fails the check is not used; a new one is asked
-  for. A separate reviewer is welcome and no longer required.
-* **The record says so.** The row names the assistant, the contributor it works for, and that the reader
+**One contributor's AI on both sides, since 10 December 2026.** By the founder's decision, the clean room
+no longer needs a second person. One contributor's AI assistant may be both examiner and implementer, as
+long as each role is a **separate session**:
+
+* **The reading session** is started for that one job. It opens the leaked material, writes the spec and
+  ends. Later questions go to a reading session, and the answers go into the spec.
+* **The writing session** never opens the leaked material, or the folder that holds it. It gets the spec
+  and nothing else from the reading session: no notes, no summary, no chat history and no memory.
+* **The wall is between sessions.** A session that has opened leaked material writes no code for what the
+  material covers. This decision changed who may be on each side of the wall, not what crosses it.
+* **The record says so.** Its row names the assistant, the contributor it works for, and that the reader
   and the writer were separate sessions.
+
+This is a wall between sessions, not between people, because one contributor directs both. Say that
+plainly when you describe the project. It is a narrower claim than two people who never met.
 
 This is a wall between sessions, not between people: one contributor directs both. Say that plainly when
 describing the project; it is a narrower claim than two people who never met.
