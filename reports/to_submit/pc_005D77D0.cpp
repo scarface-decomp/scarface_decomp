@@ -1,6 +1,6 @@
 // bin: pc
 // va: 0x005D77D0
-// what: Puts a piece of text (at most 82 characters, not blank) into one of four text slots: the slot already holding the same id if there is one, otherwise a free one, moving or clearing the other slots as needed.
+// what: Puts a text (non-blank, at most 82 characters) into one of four slots: the one already holding its id, else a free one, moving or clearing the others as needed.
 // tool: Claude Opus 5.5
 
 struct Class_005D6A70;

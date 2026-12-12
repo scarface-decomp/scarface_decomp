@@ -1,6 +1,6 @@
 // bin: pc
 // va: 0x005A4970
-// what: Runs the cash-laundering screen step by step: takes the dirty cash, works out the fee (a percentage, rounded up), shows the three amounts, then hands over the rest and closes.
+// what: Runs the cash-laundering screen in steps: takes the dirty cash, works out the fee (a percentage, rounded up), shows the three amounts, hands over the rest.
 // tool: Claude Opus 5.5
 
 // LaunderCashHUD::vfunc_54 (PC 0x005A4970, 1054 bytes)

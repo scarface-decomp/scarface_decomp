@@ -1,6 +1,6 @@
 // bin: pc
 // va: 0x00658320
-// what: Puts the rendering context back to its default settings: the camera view (90-degree field of view, 4:3 aspect, far plane 1000), render flags and eight light slots.
+// what: Puts the rendering context back to its defaults: the camera view (90-degree field of view, 4:3 aspect, far plane 1000), render flags and eight light slots.
 // tool: Claude Opus 5.5
 
 // pure3d::d3dContext::vfunc_120 (PC 0x00658320, 2300 bytes)

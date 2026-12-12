@@ -1,6 +1,6 @@
 // bin: pc
 // va: 0x005B3910
-// what: Sets up the vehicle selection screen: reads which vehicles are unlocked, fills the list with one entry per available vehicle (skipping a few in some modes), and builds its buttons and labels.
+// what: Sets up the vehicle selection screen: reads which vehicles are unlocked, fills the list with one entry per available vehicle, and builds its buttons and labels.
 // tool: Claude Opus 5.5
 
 // VehicleSelectionHUD::vfunc_44 (PC 0x005B3910, 1211 bytes)

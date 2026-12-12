@@ -1,6 +1,6 @@
 // bin: pc
 // va: 0x00596AA0
-// what: With its heap made current, creates 37 named objects and adds each valid one to one of two shared tables of up to 128 entries (7 to the first, 30 to the second), taking a reference to each.
+// what: With its heap made current, creates 37 named objects and adds each valid one to one of two shared 128-entry tables (7 and 30), taking a reference to each.
 // tool: Claude Opus 5.5
 
 // sub_00596AA0 (PC 0x00596AA0, 3048 bytes)

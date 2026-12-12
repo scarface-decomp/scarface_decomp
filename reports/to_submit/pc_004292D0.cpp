@@ -1,6 +1,6 @@
 // bin: pc
 // va: 0x004292D0
-// what: Sets up the collision handlers: makes each handler and registers which pairs of collision types (player, characters, props, cars, boats, planes and the rest) it deals with.
+// what: Sets up the collision handlers: makes each one and registers which pairs of collision types (player, characters, props, vehicles and the rest) it deals with.
 // tool: the portal's starter code (no AI), checked by Claude Opus 5.5
 
 // sub_004292D0 (PC 0x004292D0, 3733 bytes)

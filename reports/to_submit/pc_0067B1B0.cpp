@@ -1,6 +1,6 @@
 // bin: pc
 // va: 0x0067B1B0
-// what: When asked, switches to the object's memory heap, allocates each of its 76-byte entry lists at the size counted so far (one at the size given), clears the counts and marks it ready.
+// what: When asked, switches to the object's heap, allocates each of its 76-byte entry lists at the size counted so far, clears the counts and marks it ready.
 // tool: Claude Opus 5.5 (the packet's starter, with the parameter types corrected)
 
 // sub_0067B1B0 (PC 0x0067B1B0, 1658 bytes)
