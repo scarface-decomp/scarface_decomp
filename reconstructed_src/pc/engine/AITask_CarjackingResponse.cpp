@@ -1,13 +1,58 @@
 // ============================================================================
-// SCARFACE: THE WORLD IS YOURS — Retail PC Scarface.exe v1.00.2, engine/AITask_CarjackingResponse.cpp (5 verified)
+// SCARFACE: THE WORLD IS YOURS — Retail PC Scarface.exe v1.00.2, engine/AITask_CarjackingResponse.cpp (6 verified)
 // GENERATED from reports/verified_registry.json by portal/tools/registry_outputs.py. Do not edit.
-// PROGRESS: 5 of 7 functions matched (71.43%). NOT COMPLETE YET.
-// The 2 still to do are listed in their place in Original_Binary_Order_PC_1002.cpp as "// [TODO] address name (size)"
+// PROGRESS: 6 of 7 functions matched (85.71%). NOT COMPLETE YET.
+// The 1 still to do are listed in their place in Original_Binary_Order_PC_1002.cpp as "// [TODO] address name (size)"
 // lines, so you can see what is missing and where; matched ones are the C++ itself.
 // Every [VERIFIED] block compiled byte-for-byte with Microsoft (R) 32-bit C/C++ Optimizing Compiler Version 13.10.3052 for 80x86.
 // Blocks marked 'excerpt' are cut from the named source file and are built from that file;
 // every other block compiles on its own. The file as a whole is not one translation unit.
 // ============================================================================
+
+// ============================================================================
+// [VERIFIED] AITask_CarjackingResponse::vfunc_45 (0x00536EB0, 47 B)
+// By: RRutherrfordd (Founder) | Flags: /O2 /Ot /Oy /G6 /Gd /GR /EHsc /Zp4
+// What it does: After 3 seconds of the monitor, clears the byte +0x64 and asks the character.
+// ============================================================================
+// verify: python portal/verify.py reports/to_submit/pc_00536EB0.cpp --va 0x00536EB0 --bin pc --match '?sub_00536EB0@'
+// bin: pc
+// va: 0x00536EB0
+// what: After 3 seconds of the monitor, clears the byte +0x64 and asks the character.
+// how: clean room, written from docs/cleanroom/SPEC-047-ai-tasks-idle-chat-danger-reactions-carjacking-and-loop-monitor.md section 9
+// tool: claude-opus-5-5
+
+class CharacterObject
+{
+public:
+    bool sub_005775F0();
+};
+
+class Class_005293B0
+{
+public:
+    bool sub_005293B0(int time);
+    char m_pad[0x0C];
+};
+
+class AITask_CarjackingResponse
+{
+public:
+    bool sub_00536EB0();
+    CharacterObject* sub_0050D6B0();    // the task's character
+    char m_pad00[0x58];
+    Class_005293B0 m_Monitor;           // +0x58
+    bool m_Field64;                     // +0x64
+};
+
+bool AITask_CarjackingResponse::sub_00536EB0()
+{
+    bool result = false;
+    if (m_Monitor.sub_005293B0(3000)) {
+        m_Field64 = result;
+        result = sub_0050D6B0()->sub_005775F0();
+    }
+    return result;
+}
 
 // ============================================================================
 // [VERIFIED] AITask_CarjackingResponse::vfunc_47 (0x00536EE0, 101 B)

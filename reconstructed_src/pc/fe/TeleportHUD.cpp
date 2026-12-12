@@ -1,9 +1,7 @@
 // ============================================================================
-// SCARFACE: THE WORLD IS YOURS — Retail PC Scarface.exe v1.00.2, fe/TeleportHUD.cpp (8 verified)
+// SCARFACE: THE WORLD IS YOURS — Retail PC Scarface.exe v1.00.2, fe/TeleportHUD.cpp (9 verified)
 // GENERATED from reports/verified_registry.json by portal/tools/registry_outputs.py. Do not edit.
-// PROGRESS: 8 of 9 functions matched (88.89%). NOT COMPLETE YET.
-// The 1 still to do are listed in their place in Original_Binary_Order_PC_1002.cpp as "// [TODO] address name (size)"
-// lines, so you can see what is missing and where; matched ones are the C++ itself.
+// PROGRESS: COMPLETE. All 9 functions are matched.
 // Every [VERIFIED] block compiled byte-for-byte with Microsoft (R) 32-bit C/C++ Optimizing Compiler Version 13.10.3052 for 80x86.
 // Blocks marked 'excerpt' are cut from the named source file and are built from that file;
 // every other block compiles on its own. The file as a whole is not one translation unit.
@@ -288,6 +286,61 @@ bool Obj::sub_005C1D70(int a1, int a2, int a3) {
   Obj2* r = (Obj2*)((int (__stdcall*)(int, int))sub_00430570)(0xdf, (int)x);
   r->sub_004309D0();
   return false;
+}
+
+// ============================================================================
+// [VERIFIED] TeleportHUD::vfunc_36 (0x005C1DE0, 84 B)
+// By: RRutherrfordd (Founder) | Flags: /O2 /Ot /Oy /G7 /Gd /GR /EHsc /Zp4
+// What it does: Shows or hides the teleport screen.
+// ============================================================================
+// verify: python portal/verify.py reports/to_submit/pc_005C1DE0.cpp --va 0x005C1DE0 --bin pc --match '?sub_005C1DE0@'
+// bin: pc
+// va: 0x005C1DE0
+// what: Shows or hides the teleport screen.
+// how: clean room, written from docs/cleanroom/SPEC-051-hud-members-weapons-timer-trackables-and-dialogs.md section 4
+// tool: claude-opus-5-5
+
+struct Class_005C1DE0_Player
+{
+    char m_pad00[0x59];
+    unsigned char m_Bits0 : 5;
+    unsigned char m_Teleporting : 1;    // +0x59 bit 5
+    unsigned char m_Bits6 : 2;
+};
+extern Class_005C1DE0_Player* DAT_00827508;
+
+class CalloutHUD
+{
+public:
+    void sub_005D7DB0(int a1);
+    char m_pad00[0x60];
+    unsigned char m_Bits0 : 3;
+    unsigned char m_Shown : 1;          // +0x60 bit 3
+};
+extern CalloutHUD* DAT_00829E88;        // the callout HUD
+extern bool DAT_00822C1D;
+
+class HUDElement2
+{
+public:
+    bool sub_005A42F0(bool show, int x);    // slot 36
+};
+
+class TeleportHUD : public HUDElement2
+{
+public:
+    bool sub_005C1DE0(bool show, int x);
+};
+
+bool TeleportHUD::sub_005C1DE0(bool show, int x)
+{
+    if (show) {
+        DAT_00827508->m_Teleporting = show;
+        if (DAT_00829E88 && DAT_00829E88->m_Shown)
+            DAT_00829E88->sub_005D7DB0(-1);
+        DAT_00822C1D = true;
+    }
+    return HUDElement2::sub_005A42F0(show, x) ? true : false;
 }
 
 // ============================================================================
