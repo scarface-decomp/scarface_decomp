@@ -5,8 +5,15 @@
   <link href="https://scarface-decomp.pages.dev/feed.xml" rel="self"/>
   <link href="https://scarface-decomp.pages.dev/"/>
   <id>tag:scarface-decomp.pages.dev,2026:matches</id>
-  <updated>2026-12-11T03:02:46Z</updated>
+  <updated>2026-12-11T20:15:15Z</updated>
   <author><name>Scarface decomp contributors</name></author>
+  <entry>
+    <title>sub_00413B10 (PC, 1537 bytes) by RRutherrfordd (Founder)</title>
+    <link href="https://scarface-decomp.pages.dev/function.html?f=pc%3A0x00413B10"/>
+    <id>tag:scarface-decomp.pages.dev,2026:pc:0x00413B10</id>
+    <updated>2026-12-11T20:15:15Z</updated>
+    <summary>Creates nineteen named objects and adds each valid one to a shared table of up to 128 entries, taking a reference to it. 0x00413B10 in the PC version, matched byte for byte with its original.</summary>
+  </entry>
   <entry>
     <title>sub_00700AD0 (PC, 114 bytes) by dnb4ever</title>
     <link href="https://scarface-decomp.pages.dev/function.html?f=pc%3A0x00700AD0"/>
@@ -349,12 +356,5 @@
     <id>tag:scarface-decomp.pages.dev,2026:pc:0x005ED6C0</id>
     <updated>2026-12-11T02:14:39Z</updated>
     <summary>Once a bullet trace's collision has run, draws its tracer (starting a little way along the line when 0x005ED6C0 in the PC version, matched byte for byte with its original.</summary>
-  </entry>
-  <entry>
-    <title>TraceFireObject::vfunc_04 (PC, 424 bytes) by RRutherrfordd (Founder)</title>
-    <link href="https://scarface-decomp.pages.dev/function.html?f=pc%3A0x005ECFC0"/>
-    <id>tag:scarface-decomp.pages.dev,2026:pc:0x005ECFC0</id>
-    <updated>2026-12-11T02:14:37Z</updated>
-    <summary>Applies a bullet trace's settings: (re)makes its drawn tracer from the "GunTraceFireTemplate" model when 0x005ECFC0 in the PC version, matched byte for byte with its original.</summary>
   </entry>
 </feed>
