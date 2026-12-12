@@ -1,8 +1,8 @@
 // ============================================================================
-// SCARFACE: THE WORLD IS YOURS — Retail PC Scarface.exe v1.00.2, engine/AITask_MonitorCustomLoopState.cpp (6 verified)
+// SCARFACE: THE WORLD IS YOURS — Retail PC Scarface.exe v1.00.2, engine/AITask_MonitorCustomLoopState.cpp (7 verified)
 // GENERATED from reports/verified_registry.json by portal/tools/registry_outputs.py. Do not edit.
-// PROGRESS: 6 of 9 functions matched (66.67%). NOT COMPLETE YET.
-// The 3 still to do are listed in their place in Original_Binary_Order_PC_1002.cpp as "// [TODO] address name (size)"
+// PROGRESS: 7 of 9 functions matched (77.78%). NOT COMPLETE YET.
+// The 2 still to do are listed in their place in Original_Binary_Order_PC_1002.cpp as "// [TODO] address name (size)"
 // lines, so you can see what is missing and where; matched ones are the C++ itself.
 // Every [VERIFIED] block compiled byte-for-byte with Microsoft (R) 32-bit C/C++ Optimizing Compiler Version 13.10.3052 for 80x86.
 // Blocks marked 'excerpt' are cut from the named source file and are built from that file;
@@ -38,6 +38,45 @@ void Class_00534060::sub_00534060()
         a = 0;
     }
     sub_00511EC0(a);
+}
+
+// ============================================================================
+// [VERIFIED] AITask_MonitorCustomLoopState::vfunc_39 (0x00534080, 39 B)
+// By: RRutherrfordd (Founder) | Flags: /O2 /Ot /Oy /G6 /Gd /GR /EHsc /Zp4
+// What it does: Runs the base step, then passes its danger-reaction part on.
+// ============================================================================
+// verify: python portal/verify.py reports/to_submit/pc_00534080.cpp --va 0x00534080 --bin pc --match '?sub_00534080@'
+// bin: pc
+// va: 0x00534080
+// what: Runs the base step, then passes its danger-reaction part on.
+// how: clean room, written from docs/cleanroom/SPEC-047-ai-tasks-idle-chat-danger-reactions-carjacking-and-loop-monitor.md section 5
+// tool: claude-opus-5-5
+
+class Class_004F7C00
+{
+public:
+    void sub_004F7C00();
+    char m_pad00[0x54];
+};
+
+class AITask_DangerReactionTask
+{
+public:
+    char m_pad00[0x04];
+};
+
+void __cdecl sub_00511EE0(AITask_DangerReactionTask* task);
+
+class AITask_MonitorCustomLoopState : public Class_004F7C00, public AITask_DangerReactionTask
+{
+public:
+    void sub_00534080();
+};
+
+void AITask_MonitorCustomLoopState::sub_00534080()
+{
+    sub_004F7C00();
+    sub_00511EE0(this);
 }
 
 // ============================================================================
