@@ -1,29 +1,33 @@
 # Clean-room work
 
-Some useful material can't come into this project: leaked source code and leaked symbol files. Their
-*code* and *names* stay out ([PROVENANCE.md](PROVENANCE.md)); since 2 December 2026 one body of material, the 2003 *Hit & Run*
-development files, was looked into through the clean room with one widening: its method names and class shapes may cross the wall, marked (see below). What it shows about the game's files and behaviour can come in, whatever
-the material is, through a
-[clean-room](https://en.wikipedia.org/wiki/Clean-room_design) process: the knowledge crosses over as a
-written description, and the code is written fresh by someone who never saw the original.
+Leaked material is source code, symbol files or development files of this game, or of other games on the
+same engine, that reached the public by a leak. It can inform this project only through a
+[clean room](https://en.wikipedia.org/wiki/Clean-room_design). A reading session reads the material and
+writes down what it shows about the game's files and behaviour as a spec, in its own words. A separate
+writing session, which has never seen the material, writes the code fresh from that spec. Code and names
+from leaked material stay out ([PROVENANCE.md](PROVENANCE.md)). There is one recorded widening. Since
+2 December 2026, the 2003 *Hit & Run* reference pack may also bring method names and class shapes across
+the wall, and each one is marked `hnr-src-2003` (see below). In the roles below, "outside research" and
+"outside material" mean leaked material. Until 25 November 2026 they also meant published research that
+was written with leaked material at hand.
 
-**What this does and doesn't cover.** The clean room here is this one path: leaked material, read by an
-examiner, reaching the project only as specs ("outside research" below means leaked source and leaked
-symbol files; until 25 November 2026 it also meant published research written with them at hand). It does not make the project as a whole a clean-room
-reimplementation. A matching decompilation reads the original program: the game's own machine code is the
-reference every function is checked against. So the claim the project makes is narrower and should be
-worded that way: **no leaked source code is in the repository, nor any code taken from it, nor any name taken from leaked
-*Scarface* material; since 2 December 2026, method names and class shapes taken from the leaked 2003 *Hit & Run*
-development files are used, through a clean-room reference pack, and marked `hnr-src-2003`; what
-examiners learned from leaked material comes in only as specs that are checked before they are used
-(since 10 December 2026 the reader and the writer may be separate sessions of one contributor's AI assistant); published research whose authors
-had leaked source at hand is read, checked against the game and credited; you need your own copy of the
-game.** Don't describe the decompilation itself as "clean room".
+**What this does and doesn't cover.** The clean room is this one path: leaked material, read in a reading
+session, reaching the project only as specs. It does not make the project as a whole a clean-room
+reimplementation. A matching decompilation reads the original program, and every function is checked
+against the game's own machine code. So the project's claim is narrower and should be worded that way:
+**no leaked source code is in the repository, nor any code taken from it, nor any name taken from leaked
+*Scarface* material; since 2 December 2026, method names and class shapes taken from the leaked 2003
+*Hit & Run* development files are used through a clean-room reference pack and marked `hnr-src-2003`;
+whatever is learned from leaked material comes in only as specs that are checked before they are used
+(since 10 December 2026 the reader and the writer may be separate sessions of one contributor's AI
+assistant); published research whose authors had leaked source at hand is read, checked against the game
+and credited; you need your own copy of the game.** Don't describe the decompilation itself as
+"clean room".
 
-**What is not behind the wall.** Anything a contributor holds their own copy of: the game, prototype and
-review builds, other games, development kits and manuals, and whatever those discs carry, linker maps
-included. Anyone may read those directly, implementers too ([PROVENANCE.md](PROVENANCE.md)). The wall is
-for leaked source and leaked symbol files only.
+**What is not behind the wall.** Anything a contributor holds their own copy of is outside the wall: the
+game, prototype and review builds, other games, development kits and manuals, and whatever those discs
+carry, linker maps included. Anyone may read those directly, implementers too
+([PROVENANCE.md](PROVENANCE.md)). The wall is for leaked material only.
 
 **The 2003 Hit & Run reference pack, since 2 December 2026.** By the founder's decision, method names, class
 layouts and chunk field lists from the leaked 2003 development files of *The Simpsons: Hit & Run* may be used
