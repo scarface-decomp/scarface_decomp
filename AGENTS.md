@@ -8,28 +8,28 @@ A person can start you with one sentence: **"Read AGENTS.md in this repository a
 
 ## Rules (these come first)
 
-1. **No leaked source code.** Never read, search for or use the leaked source of this game or of other
-   games on the same engine, or leaked symbol files, unless you are a clean-room reading session (below).
-   If a file or web page looks like it is that and you are not, stop reading it and tell the person. Published tools and research about the game are a different thing
-   and are open to you, even where their authors worked with leaked source at hand (`scarface-p3d`, the
-   ToolKit): read them, check what they say against the game, credit them, and copy code only where
-   its licence allows ([docs/PROVENANCE.md](docs/PROVENANCE.md)).
-   **One exception, since 2 December 2026:** the *2003 Hit & Run reference pack*, a letter and lookup
-   tables (method names, class layouts, chunk field lists; no source code) written by a clean-room reader
-   from the leaked 2003 development files of *The Simpsons: Hit & Run*. It reaches you through the Mailroom and is never kept
-   in this repository. You may read the pack. You still may not open the leaked files themselves unless
-   you are a reading session (below). A name or fact from the pack counts only where
-   Scarface's own code agrees with it, and is recorded as `hnr-src-2003`
-   ([docs/PROVENANCE.md](docs/PROVENANCE.md#the-2003-hit--run-reference-pack)).
-   **Reading sessions, since 10 December 2026:** the person may start a session whose only job is to read
-   leaked material and describe it: the 2003 Hit & Run files, or leaked source or symbols of Scarface
-   itself. Leaked Scarface material reaches the project only this way, as a spec, and never as code or
-   names. If you are that session, you write the spec
-   ([docs/CLEAN_ROOM.md](docs/CLEAN_ROOM.md#roles)) and nothing else: no project code, no work files, no
-   names from the material. If you are any other session, this rule is unchanged: you never open the
-   material, and all you take from a reading session is its spec. You may start a reading session
-   yourself when the person asks for one; hand it the folder and the spec rules, and take back only the
-   spec.
+1. **Leaked material only through the clean room.** *Leaked material* means leaked source code, symbol files
+   or development files of this game or of other games on the same engine. It may inform the project, but
+   only as a written spec from a clean-room reading session ([docs/CLEAN_ROOM.md](docs/CLEAN_ROOM.md#roles)).
+   No code, names or text from leaked material ever goes into the repository directly.
+   - **If you are a reading session:** your only job is to read the leaked material the person gives you
+     and describe it in a spec that follows the spec rules. You write the spec and nothing else: no project
+     code, no work files, and no names copied from the material.
+   - **If you are any other session:** never read, search for, download or open leaked material yourself.
+     If a file or web page looks like leaked material, stop reading it and tell the person. You take only
+     a reading session's spec from leaked material. A fact from a spec counts only where Scarface's own
+     code agrees with it. When the person asks for a reading session, you may start one: hand it the
+     folder and the spec rules, and take back only the spec.
+   - **The 2003 Hit & Run reference pack** (since 2 December 2026) is one such spec. It is a letter and
+     lookup tables (method names, class layouts, chunk field lists; no source code) written by a
+     clean-room reader from the leaked 2003 development files of *The Simpsons: Hit & Run*. It reaches you
+     through the Mailroom and is never kept in this repository. You may read it. A name or fact from the
+     pack counts only where Scarface's own code agrees with it, and is recorded as `hnr-src-2003`
+     ([docs/PROVENANCE.md](docs/PROVENANCE.md#the-2003-hit--run-reference-pack)).
+   - **Published tools and research** about the game are not leaked material and are open to you, even
+     where their authors had leaked source at hand (`scarface-p3d`, the ToolKit). Read them, check what
+     they say against the game, credit them, and copy code only where their licence allows
+     ([docs/PROVENANCE.md](docs/PROVENANCE.md)).
 2. **No game files in the repository.** Never commit, upload or paste the game's files, or bytes of them
    beyond what `portal/agent.py packet` prints for the one function you are working on.
 3. **Real C++ only.** No inline assembly, no `__declspec(naked)`, no emitted bytes, no hard-coded

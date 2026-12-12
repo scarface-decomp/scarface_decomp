@@ -1,8 +1,8 @@
 // ============================================================================
-// SCARFACE: THE WORLD IS YOURS — Retail PC Scarface.exe v1.00.2, engine/DealerSpawnObject.cpp (7 verified)
+// SCARFACE: THE WORLD IS YOURS — Retail PC Scarface.exe v1.00.2, engine/DealerSpawnObject.cpp (8 verified)
 // GENERATED from reports/verified_registry.json by portal/tools/registry_outputs.py. Do not edit.
-// PROGRESS: 7 of 9 functions matched (77.78%). NOT COMPLETE YET.
-// The 2 still to do are listed in their place in Original_Binary_Order_PC_1002.cpp as "// [TODO] address name (size)"
+// PROGRESS: 8 of 9 functions matched (88.89%). NOT COMPLETE YET.
+// The 1 still to do are listed in their place in Original_Binary_Order_PC_1002.cpp as "// [TODO] address name (size)"
 // lines, so you can see what is missing and where; matched ones are the C++ itself.
 // Every [VERIFIED] block compiled byte-for-byte with Microsoft (R) 32-bit C/C++ Optimizing Compiler Version 13.10.3052 for 80x86.
 // Blocks marked 'excerpt' are cut from the named source file and are built from that file;
@@ -271,6 +271,46 @@ public:
 void* DealerSpawnObject::vfunc_00()
 {
     return DAT_0082BF44;
+}
+
+// ============================================================================
+// [VERIFIED] DealerSpawnObject::vfunc_41 (0x005F7FC0, 38 B)
+// By: RRutherrfordd (Founder) | Flags: /O2 /Ot /Oy /G6 /Gd /GR /EHsc /Zp4
+// What it does: Marks the given object position as a place not to spawn.
+// ============================================================================
+// verify: python portal/verify.py reports/to_submit/pc_005F7FC0.cpp --va 0x005F7FC0 --bin pc --match '?sub_005F7FC0@'
+// bin: pc
+// va: 0x005F7FC0
+// what: Marks the given object position as a place not to spawn.
+// how: clean room, written from docs/cleanroom/SPEC-054-spawn-objects-instances-markers-sounds-and-world-objects.md
+// tool: claude-opus-5-5
+
+namespace math
+{
+    class Vector
+    {
+    public:
+        float x, y, z;
+    };
+}
+
+class Class_005F7FC0
+{
+public:
+    char m_pad00[0x64];
+    math::Vector m_Position;            // +0x64
+};
+
+class DealerSpawnObject
+{
+public:
+    void DontSpawnHere(math::Vector position);
+    void sub_005F7FC0(Class_005F7FC0* object, int unused);
+};
+
+void DealerSpawnObject::sub_005F7FC0(Class_005F7FC0* object, int unused)
+{
+    DontSpawnHere(object->m_Position);
 }
 
 // ============================================================================
