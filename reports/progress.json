@@ -1,14 +1,14 @@
 {
   "schema": "scarface_progress_v1",
-  "updated_at": "2026-12-12 03:14:55",
+  "updated_at": "2026-12-12 04:32:11",
   "compiler": "Microsoft (R) 32-bit C/C++ Optimizing Compiler Version 13.10.3052 for 80x86",
   "verified": {
-    "pc": 17789,
+    "pc": 17801,
     "xb": 13805,
     "proto": 12776,
     "ps2": 3793,
-    "total": 31594,
-    "bytes": 1798103,
+    "total": 31606,
+    "bytes": 1799556,
     "ps2_bytes": 36032,
     "stubs": 2230
   },
@@ -21,10 +21,10 @@
   },
   "source": {
     "member_functions": {
-      "pc": 5811,
+      "pc": 5818,
       "xb": 4996,
       "proto": 4801,
-      "total": 10807
+      "total": 10814
     },
     "shared_class": {
       "pc": 159,
@@ -40,13 +40,13 @@
     }
   },
   "described": {
-    "pc": 5158,
+    "pc": 5170,
     "xb": 4056,
     "proto": 2121,
     "ps2": 0,
-    "total": 9214,
+    "total": 9226,
     "how": {
-      "human": 5012,
+      "human": 5024,
       "read": 866,
       "bound": 0,
       "shape": 2030,
@@ -57,29 +57,29 @@
     "1-9 B": 3655,
     "10-19 B": 4281,
     "20-39 B": 10525,
-    "40-79 B": 7523,
-    "80+ B": 5610
+    "40-79 B": 7526,
+    "80+ B": 5619
   },
   "contributors": {
-    "RRutherrfordd (Founder)": 39395,
+    "RRutherrfordd (Founder)": 39407,
     "NoahBPeterson": 6198,
     "dnb4ever": 2448,
     "lemiur": 122
   },
   "unattributed": 0,
   "queue": {
-    "pc": 6030,
+    "pc": 6018,
     "xb": 0,
     "proto": 0,
     "ps2": 0,
-    "total": 6030,
+    "total": 6018,
     "tiers": {
       "TIER_1_QUICK": 14,
       "TIER_2_SMALL": 110,
-      "TIER_3_MEDIUM": 552,
-      "TIER_4_LARGE": 5354
+      "TIER_3_MEDIUM": 549,
+      "TIER_4_LARGE": 5345
     },
-    "bytes": 1988585,
+    "bytes": 1987132,
     "stubs": 0
   },
   "good_first": [
@@ -121,11 +121,11 @@
     }
   ],
   "pc_game": {
-    "verified": 17789,
+    "verified": 17801,
     "functions": 23819,
-    "verified_bytes": 1102985,
+    "verified_bytes": 1104438,
     "bytes": 3091570,
-    "described": 5158,
+    "described": 5170,
     "readable": 219
   },
   "archived": {
