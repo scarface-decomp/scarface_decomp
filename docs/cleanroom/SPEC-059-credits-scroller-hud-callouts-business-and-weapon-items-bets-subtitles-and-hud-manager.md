@@ -147,10 +147,11 @@ text box, +0x08 a text object, floats +0xB0 (the time shown) and +0xB4 (the time
    +0xB0 + the float at P. Return 1.
 
 **`HUDManager2` slots 1 and 3, 0x005A5480 (177 bytes, `ret 8`).** Table 0x0074E76C. The first argument A is passed on; the second is
-not used. Record 0x007B1768, handler 0x00715C88, one state: a local at frame offset -0x10 (cleanup 0x004B4250).
+not used. Record 0x007B1768, handler 0x00715C88, one state: a local at frame offset -0x10 (cleanup 0x004B4250). 0x005E1BB0 is
+the one-byte function (a bare `ret`) that many tables share; the local's construction and destruction each call it.
 
-1. The matched cdecl 0x005E1BB0 with 6 (it starts the local). Frame state 0 (from `ebx` = 0).
+1. 0x005E1BB0 with 6 pushed and cleaned by the caller. Frame state 0 (from `ebx` = 0).
 2. The list +0x18 / +0x1C: its count is taken once; for each index below it (a `lea ecx, [ecx]` pad), a non-null entry's slot 32
    (+0x80) with A.
 3. When bit 1 of byte +0x58 is set, the same over the list +0x08 / +0x0C (a `nop` pad).
-4. Frame state -1; 0x005E1BB0 again (it ends the local; nothing new is pushed). Return 4.
+4. Frame state -1; 0x005E1BB0 again, with nothing pushed. Return 4.
