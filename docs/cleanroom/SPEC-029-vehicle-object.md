@@ -378,6 +378,47 @@ Takes the vehicle, returns an `int`, `__cdecl`. The cache is two global pointers
    active part with no null test.
 6. Return the index.
 
+# Notes from the writing session
+
+Claude (AI assistant, claude-opus-5-5), writing session for RRutherrfordd, 2026-12-11. A separate session
+from the reader: it never opened the material and was given this page, LAYOUT-VehicleObject, the earlier
+specs and the repository.
+
+**The writing session's check.** Passed. No code and nothing that reads as code with the words changed;
+every name on the page is already in the repository or is text in the PC 1.00.2 file.
+
+**Matched (16 of 23, each `MATCH` under `portal/agent.py check`, in `reports/to_submit/`):** A.2 0x006398A0,
+B.1 0x006376E0, B.2 0x006375D0, B.3 0x00637E90, B.4 0x00637DC0, B.5 0x00639A40, B.6 0x0063A0A0,
+B.7 0x00637530, C.1 0x00637650, C.2 0x00637FD0, C.3 0x006380F0, C.4 0x006383F0, C.5 0x00638500,
+C.6 0x00636850, C.7 0x006381D0, D.1 0x006367D0.
+
+**Not yet (near misses):** A.1 0x006397D0 (only the place of the +0xEA bit clear and the door's -1 among the
+member stores differs), B.9 0x00637CA0 (the compiler loads the character's id once before the branch; the
+game loads it in each branch), B.10 0x00639B20 (the game keeps the local active part on the stack, the
+compile in a register), D.2 0x00636AE0 (the "return -1" block is placed in the middle, the game's at the end),
+C.8 0x00638630 (the offset along the third row and the sum with the fourth). Not tried: B.8 0x00637950,
+C.9 0x00638790.
+
+**What the compiles showed beyond the page:**
+
+* The position (+0x64) is the fourth row of the transform (+0x34, 16 floats). B.3 writes it through a float
+  pointer to that row, one float at a time; written as a member vector, the compiler moves the template test
+  above the stores.
+* "The player is in this vehicle" compares `this` with the character's vehicle (`this` first): that gives
+  `cmp esi, eax`. Inside an argument list (C.1) it is written with the true case first.
+* The six characters are read through an inline accessor of the active part (`LookUpHandle` of the handle by
+  role); written out in the loop, the registers swap.
+* B.6's vector is built with a three-float constructor (x, y + 5.0, z).
+* B.4 reads the safe active part with a local that starts null and takes +0xC4 when the template is set;
+  the conditional-expression form changes the branch layout. B.10 starts the same way.
+* C.2's two guards are written under the names carrying their destructors' addresses (`Class_0043C730` for
+  the heap guard, as matched code already does, and `Class_00420AD0`), each with an inline constructor
+  calling the non-inline one; the allocator guard is 8 bytes.
+* C.3's loop is tested at the bottom (the first role is 0 or 4, set by an `if`).
+* C.4's ends come back by value (a hidden result pointer), and the square roots are `sqrt` on floats.
+* D.1 and C.6 must be in one file (D.1 takes its arguments in registers); D.1 keeps a result flag that is set
+  to true at the end of the nested tests and returned once.
+
 ## Answers
 
 No writer question was waiting for this class when the page was written.
