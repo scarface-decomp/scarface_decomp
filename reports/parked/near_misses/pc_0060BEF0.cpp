@@ -1,349 +1,336 @@
 // bin: pc
 // va: 0x0060BEF0
-// PARKED, Claude Opus 5.5, writer run 11 (2026-12-11). 1010 bytes, same length as the game's; 23 differing lines of
-// about 330 (the byte count reads 289/1010 because a few early instructions shift). Lead: renderer::RenderFlowClient.
-// It sets up the object's render instance: scoped heap, `new` of the 0x154-byte instance with the position, then
-// its model, flags, owner and lists.
-// Help found: plain `if` blocks (not the starter's gotos) give the two epilogues, with an explicit `return;` at the
-// end of the main path; the position is a local struct filled field by field (a struct copy loads through lea);
-// the flag arguments are bool; `vfunc_17(vfunc_46())` shares the vtable load; the scoped heap object is 4 bytes;
-// the pointer for sub_004AD1B0 is taken before the `if (m_FieldC8)`.
-// Left: (1) at +0xE5 the game loads m_FieldC8 into ecx before extracting bit 25 of +0x170 (ours after, so other
-// registers); (2) at +0x118 the game keeps a dead `add eax, 0x134` (an inline accessor returning a reference did not
-// reproduce it); (3) the register for four global loads at +0x220..+0x265; (4) +0x2C4 load order.
-// what: 
-// tool: 
+// PARKED at 1008/1010 bytes (/G7; 266 of 268 instructions in place).
+// Builds the render instance and sets its model, flags, owner and transform.
+// Left: The game loads the renderer into EAX and uses it to fetch the data pointer for sub_004227A0. Ours uses
+// EDX for the renderer.
+// Exact difference (jumps whose targets only shift left out):
+//   +0x2C4 game: mov eax,dword ptr [esi+0xc8]; mov eax,dword ptr [eax+0xd0]
+//          ours: mov edx,dword ptr [esi+0xc8]; mov eax,dword ptr [edx+0xd0]
+// Tried, do not repeat: Named temporaries, register hints, volatile reads, direct field access, references and
+// a typed queue entry. Inlining the call as a member gets EAX but moves the vector address from ECX to EDX at
+// +0x2D0. Keep the allocation base's operator delete for the constructor failure path. Focused permuter 14,272
+// variants, stages 0/3: no change.
+// what:
+// tool: Codex Astra + Claude Opus 5.5 (Dnb4ever near-miss passes)
 
-// sub_0060BEF0 (PC 0x0060BEF0, 1010 bytes)
-// Starter code written from the disassembly. Names and types are guesses; rename and
-// retype them as you work it out. Calls and globals already use their real addresses.
-// Note: it has a C++ exception frame for 2 object(s) with destructors (reports/eh_frames_pc.json).
-
-struct FieldC8
+struct Self;
+struct Vec
 {
-    void sub_004ACCF0(int);
-    void sub_004ACD20(int);
-    void sub_004ACD30(int);
-    void sub_004ACD60();
-    int sub_004ACDE0();
-    int sub_004ACDF0();
-    void sub_004ACF70(bool);
-    void sub_004ACF90(bool);
-    void sub_004AD0D0(int);
-    void sub_004AD1B0(int);
-    void sub_004ADEC0(int);
-    void sub_004AE1B0(bool);
-    void sub_004AED60(int, int);
-    void sub_004AED70(bool);
+    float x, y, z;
+    Vec(const Vec& r):x(r.x), y(r.y), z(r.z) {}
 };
 
-struct Object
+extern "C"
 {
-    virtual void vfunc_00();
-    virtual void vfunc_01();
-    virtual void vfunc_02();
-    virtual void vfunc_03();
-    virtual void vfunc_04();
-    virtual void vfunc_05();
-    virtual void vfunc_06();
-    virtual void vfunc_07();
-    virtual void vfunc_08();
-    virtual void vfunc_09();
-    virtual void vfunc_10();
-    virtual void vfunc_11();
-    virtual void vfunc_12();
-    virtual void vfunc_13();
-    virtual void vfunc_14();
-    virtual void vfunc_15();
-    virtual void vfunc_16();
-    virtual void vfunc_17();
-    virtual void vfunc_18();
-    virtual void vfunc_19();
-    virtual void vfunc_20();
-    virtual void vfunc_21();
-    virtual void vfunc_22();
-    virtual void vfunc_23();
-    virtual void vfunc_24();
-    virtual void vfunc_25();
-    virtual void vfunc_26();
-    virtual void vfunc_27();
-    virtual void vfunc_28();
-    virtual void vfunc_29(int);
-    void sub_004ACBF0();
-    void sub_004ACC70(int);
+    extern int DAT_007C6480, DAT_0082CBA0, DAT_0082CBAC;
+    extern unsigned char DAT_0082CBA8, DAT_0082C8BC[];
+    extern int DAT_0082C8B8[];
+    extern char DAT_0073A638[];
+    extern unsigned DAT_007DDA00;
+    extern float DAT_0072F994;
+    void* __cdecl sub_004ACCB0(unsigned);
+    void __cdecl OperatorDelete(void*);
+    void __cdecl sub_00492520(Self*, int, const char*);
+    void __cdecl sub_004227A0(void*, void*, const Vec*);
+}
+
+struct Class_0043C710_and_0043C730
+{
+    int previousHeap;
+    Class_0043C710_and_0043C730(int);
+    ~Class_0043C710_and_0043C730();
+};
+
+struct Obj
+{
+    virtual void v0();
+    virtual void v1();
+    virtual void v2();
+    virtual void v3();
+    virtual void v4();
+    virtual void v5();
+    virtual void v6();
+    virtual void v7();
+    virtual void v8();
+    virtual void v9();
+    virtual void v10();
+    virtual void v11();
+    virtual void v12();
+    virtual void v13();
+    virtual void v14();
+    virtual void v15();
+    virtual void v16();
+    virtual void v17();
+    virtual void v18();
+    virtual void v19();
+    virtual void v20();
+    virtual void v21();
+    virtual void v22();
+    virtual void v23();
+    virtual void v24();
+    virtual void v25();
+    virtual void v26();
+    virtual void v27();
+    virtual void v28();
+    virtual void v29(Self*);
+    char pad[30];
+    bool active;
+    char p23;
+    char vec[0x110];
+    unsigned link;
+    char p138[56];
+    unsigned flags;
+    int isActive() const {
+        return active;
+    }
+};
+
+extern "C" Obj* __cdecl sub_00443A00(unsigned);
+extern "C" Obj* __cdecl sub_00427230(unsigned, int);
+struct Handle
+{
+    unsigned id;
+    void sub_004BF5B0(Obj*);
+    Obj* get() {
+        return sub_00443A00(id);
+    }
+};
+
+extern "C" Handle DAT_0082CBC0;
+struct Extra
+{
+    void sub_006C8230(void*);
+};
+
+struct Options
+{
+    char pad[12];
+    float a, b;
+    unsigned char active;
+    char p15[3];
+    Vec pos, col;
     void sub_004AEF00();
-    void sub_004AF6B0(int);
-    void sub_004BF5B0(int);
-    void sub_006C8230(int);
 };
 
-// ScopedHeap, written under the name that carries its destructor's address
-class Class_0043C730
+struct Allocator
 {
-public:
-    Class_0043C730(int a1) { sub_0043C710(a1); }
-    void sub_0043C710(int);
-    ~Class_0043C730();
-    char m_pad00[0x4];
+    void sub_004AF6B0();
 };
 
-extern "C" float DAT_0072F994;
-extern "C" char DAT_0073A638[];
-extern "C" int DAT_007C6480;
-extern "C" int DAT_007DDA00;
-struct PendingEntry
+extern "C" Allocator* __stdcall sub_0042A180(Options*);
+struct Pair
 {
-    int m_Id;
-    bool m_Pending;
-};
-extern "C" PendingEntry DAT_0082C8B8[];
-extern "C" int DAT_0082CBA0;
-extern "C" unsigned char DAT_0082CBA8;
-extern "C" int DAT_0082CBAC;
-extern "C" int DAT_0082CBC0;
-void __cdecl sub_004227A0(int, int, int);
-int __cdecl sub_00427230(int, int);
-int __cdecl sub_0042A180(void);
-void __cdecl sub_0043CE70(int);
-int __cdecl sub_00443A00(int);
-void __cdecl sub_00492520(int, int, int);
-int __cdecl sub_004ACCB0(int);
-
-class Class_004ACCD0
-{
-public:
-    static void* operator new(unsigned int n) { return (void*)sub_004ACCB0(n); }
-    static void operator delete(void* p);
+    Self* owner;
+    int value;
+    void sub_004ACBF0();
 };
 
-class Class_004AE3C0 : public Class_004ACCD0
+struct Small
 {
-public:
-    Class_004AE3C0(int);
-    char m_pad00[0x154];
+    void sub_004ACC70(int);
 };
 
-struct Vector3
+struct Class_004ACCD0
 {
-    int x, y, z;
+    static void operator delete(void*);
 };
 
-struct Flags170
+struct Class_004AE3C0 : Class_004ACCD0
 {
-    char m_pad00[0x170];
-    unsigned int : 25;
-    unsigned int m_Bit25 : 1;
+    char pad[0xc4];
+    Small small;
+    char pC5[11];
+    void* data;
+    char rest[0x80];
+    static void* operator new(unsigned n) {
+        return sub_004ACCB0(n);
+    }
+    Class_004AE3C0(const Vec&);
+    void sub_004ACCF0(void*);
+    void sub_004ACF90(bool);
+    void sub_004ACD20(void*);
+    void sub_004ACF70(bool);
+    void sub_004AD0D0(Self*);
+    void sub_004ACD30(void*);
+    void sub_004ADEC0(void*);
+    void sub_004AED60(Handle*, Pair*);
+    void sub_004AED70(bool);
+    void sub_004AE1B0(bool);
+    void* getData() {
+        return data;
+    }
+    void sub_004ACD60();
+    void sub_004AD1B0(Vec*);
+    bool sub_004ACDF0();
+    Extra* sub_004ACDE0();
 };
 
-class Class_0060BEF0
+typedef int(__fastcall*Get)(Self*);
+typedef void(__fastcall*Set)(Self*, int, int);
+typedef void(__fastcall*NoArg)(Self*);
+typedef void(__fastcall*Add)(Obj*, int, Self*);
+#define F(T,o) (*(T*)((char*)this+(o)))
+struct Self
 {
-public:
-    virtual void vfunc_00();
-    virtual void vfunc_01();
-    virtual void vfunc_02();
-    virtual void vfunc_03();
-    virtual void vfunc_04();
-    virtual void vfunc_05();
-    virtual void vfunc_06();
-    virtual void vfunc_07();
-    virtual void vfunc_08();
-    virtual void vfunc_09();
-    virtual void vfunc_10();
-    virtual void vfunc_11();
-    virtual void vfunc_12();
-    virtual void vfunc_13();
-    virtual void vfunc_14();
-    virtual void vfunc_15();
-    virtual void vfunc_16();
-    virtual void vfunc_17(int);
-    virtual void vfunc_18();
-    virtual void vfunc_19();
-    virtual void vfunc_20();
-    virtual void vfunc_21();
-    virtual void vfunc_22();
-    virtual void vfunc_23();
-    virtual void vfunc_24();
-    virtual void vfunc_25();
-    virtual void vfunc_26();
-    virtual void vfunc_27();
-    virtual void vfunc_28();
-    virtual void vfunc_29();
-    virtual void vfunc_30();
-    virtual void vfunc_31();
-    virtual void vfunc_32();
-    virtual void vfunc_33();
-    virtual void vfunc_34();
-    virtual void vfunc_35();
-    virtual void vfunc_36();
-    virtual void vfunc_37();
-    virtual void vfunc_38();
-    virtual void vfunc_39();
-    virtual void vfunc_40();
-    virtual void vfunc_41();
-    virtual void vfunc_42();
-    virtual void vfunc_43();
-    virtual void vfunc_44();
-    virtual void vfunc_45();
-    virtual int vfunc_46();
-    virtual void vfunc_47();
-    virtual void vfunc_48();
-    virtual void vfunc_49();
-    virtual void vfunc_50();
-    virtual void vfunc_51();
-    virtual void vfunc_52();
-    virtual void vfunc_53();
-    virtual void vfunc_54();
-    virtual void vfunc_55();
-    virtual void vfunc_56();
-    virtual void vfunc_57();
-    virtual void vfunc_58();
-    virtual void vfunc_59();
-    virtual void vfunc_60();
-    virtual void vfunc_61();
-    virtual void vfunc_62();
-    virtual void vfunc_63();
-    virtual void vfunc_64();
-    virtual void vfunc_65();
-    virtual void vfunc_66();
-    virtual void vfunc_67();
-    virtual void vfunc_68();
-    virtual void vfunc_69();
-    void sub_0060BEF0();
-    void sub_0060A400();
-    void sub_0060A450();
-    void sub_0060A880(int, int);
+    virtual void v0();
+    virtual void v1();
+    virtual void v2();
+    virtual void v3();
+    virtual void v4();
+    virtual void v5();
+    virtual void v6();
+    virtual void v7();
+    virtual void v8();
+    virtual void v9();
+    virtual void v10();
+    virtual void v11();
+    virtual void v12();
+    virtual void v13();
+    virtual void v14();
+    virtual void v15();
+    virtual void v16();
+    virtual void v17(bool);
+    virtual void v18();
+    virtual void v19();
+    virtual void v20();
+    virtual void v21();
+    virtual void v22();
+    virtual void v23();
+    virtual void v24();
+    virtual void v25();
+    virtual void v26();
+    virtual void v27();
+    virtual void v28();
+    virtual void v29();
+    virtual void v30();
+    virtual void v31();
+    virtual void v32();
+    virtual void v33();
+    virtual void v34();
+    virtual void v35();
+    virtual void v36();
+    virtual void v37();
+    virtual void v38();
+    virtual void v39();
+    virtual void v40();
+    virtual void v41();
+    virtual void v42();
+    virtual void v43();
+    virtual void v44();
+    virtual void v45();
+    virtual bool v46();
+    virtual void v47();
+    virtual void v48();
+    virtual void v49();
+    virtual void v50();
+    virtual void v51();
+    virtual void v52();
+    virtual void v53();
+    virtual void v54();
+    virtual void v55();
+    virtual void v56();
+    virtual void v57();
+    virtual void v58();
+    virtual void v59();
+    virtual void v60();
+    virtual void v61();
+    virtual void v62();
+    virtual void v63();
+    virtual void v64();
+    virtual void v65();
+    virtual void v66();
+    virtual void v67();
+    virtual void v68();
+    virtual void v69();
+    char p[0xbc];
+    unsigned id;
+    int count;
+    Class_004AE3C0* renderer;
+    Handle handle;
+    char pD0[12];
+    int dc;
+    char pE0[48];
+    Vec pos;
+    Options* options;
+    char p120[8];
+    unsigned char flags128, flags129;
     void sub_0060AAB0(int);
-    char m_pad04[0xC];
-    int m_Field10; // +0x10
-    char m_pad14[0x20];
-    int m_Field34; // +0x34
-    char m_pad38[0x70];
-    int m_FieldA8; // +0xA8
-    char m_padAC[0x14];
-    int m_FieldC0; // +0xC0
-    int m_FieldC4; // +0xC4
-    FieldC8* m_FieldC8; // +0xC8
-    int m_FieldCC; // +0xCC
-    char m_padD0[0xC];
-    int m_FieldDC; // +0xDC
-    char m_padE0[0x30];
-    int m_Field110; // +0x110
-    int m_Field114; // +0x114
-    int m_Field118; // +0x118
-    int m_Field11C; // +0x11C
-    char m_pad120[0x8];
-    unsigned char m_Field128; // +0x128
-    unsigned char : 5;
-    unsigned char m_Field129_bit5 : 1; // +0x129, bit 5
+    void sub_0060A450();
+    void sub_0060A880(float, float);
+    void sub_0060A400();
+    void sub_0060BEF0();
 };
 
-void Class_0060BEF0::sub_0060BEF0()
+void Self::sub_0060BEF0()
 {
-    int local_20[2], r_eax, r_ebp, t3, t5, t15, t47, t56;
-
-    Class_0043C730 heap(DAT_007C6480);
-    if (m_Field128 & 2) {
-        sub_0060AAB0(1);
-    }
-    r_eax = sub_00443A00(m_FieldC0);
-    if (r_eax && *(unsigned char*)(r_eax + 34)) {
-    Vector3 position;
-    position.x = m_Field110;
-    position.y = m_Field114;
-    position.z = m_Field118;
-    m_FieldC8 = (FieldC8*)(new Class_004AE3C0((int)&position));
-    if (m_FieldC8) {
-    DAT_0082CBA0 += 1;
-    r_eax = m_FieldC0;
-    r_eax = sub_00443A00(r_eax);
-    r_eax += 36;
-    m_FieldC8->sub_004ACCF0(r_eax);
-    r_eax = sub_00443A00(m_FieldC0);
-    m_FieldC8->sub_004ACF90(((Flags170*)r_eax)->m_Bit25);
-    r_eax = m_FieldC0;
-    r_eax = sub_00443A00(r_eax);
-    t15 = *(int*)(r_eax + 308);
-    r_eax += 308;
-    r_eax = sub_00443A00(t15);
-    if (r_eax) {
-        r_eax += 36;
-        m_FieldC8->sub_004ACD20(r_eax);
-    }
-    m_FieldC8->sub_004ACF70(m_Field129_bit5);
-    m_FieldC8->sub_004AD0D0((int)this);
-    r_eax = (int)(&m_FieldA8);
-    m_FieldC8->sub_004ACD30((int)(&m_FieldA8));
-    r_ebp = (int)(&m_Field34);
-    m_FieldC8->sub_004ADEC0((int)(&m_Field34));
-    ((Object*)((int)(&local_20[0])))->sub_004ACBF0();
-    r_eax = (int)(&m_FieldCC);
-    local_20[1] = m_FieldDC;
-    local_20[0] = (int)this;
-    m_FieldC8->sub_004AED60((int)(&m_FieldCC), (int)(&local_20[0]));
-    r_eax = m_FieldC4;
-    if (r_eax > 0) {
-        ((Object*)((int)m_FieldC8 + 196))->sub_004ACC70(r_eax);
-    }
-    vfunc_17(vfunc_46());
-    m_FieldC8->sub_004AED70(m_Field128 >> 7);
-    m_FieldC8->sub_004AE1B0(((unsigned char)(m_Field128 >> 6)) & 1);
-    r_eax = m_FieldC0;
-    r_eax = sub_00443A00(r_eax);
-    if (*(unsigned char*)(r_eax + 304)) {
-        r_eax = sub_00443A00(DAT_0082CBC0);
-        if (!r_eax) {
-            r_eax = sub_00427230(DAT_007DDA00, r_eax);
-            ((Object*)(int)&DAT_0082CBC0)->sub_004BF5B0(r_eax);
+    Class_0043C710_and_0043C730 guard(DAT_007C6480);
+    if (flags128&2) sub_0060AAB0(1);
+    Obj* src = sub_00443A00(id);
+    if (!src || !src->isActive()) return;
+    Class_004AE3C0* render;
+    Vec v(pos);
+    render = new Class_004AE3C0(v);
+    renderer = render;
+    if (!render) return;
+    ++DAT_0082CBA0;
+    renderer->sub_004ACCF0((char*) sub_00443A00(id)+0x24);
+    renderer->sub_004ACF90(((sub_00443A00(id)->flags>>25)&1) != 0);
+    Obj* parent = ((Handle*)((char*) sub_00443A00(id)+0x134))->get();
+    if (parent) renderer->sub_004ACD20((char*) parent+0x24);
+    renderer->sub_004ACF70(((flags129>>5)&1) != 0);
+    renderer->sub_004AD0D0(this);
+    renderer->sub_004ACD30((char*) this+0xa8);
+    void* matrix = (char*) this+0x34;
+    renderer->sub_004ADEC0(matrix);
+    Pair pair;
+    pair.sub_004ACBF0();
+    pair.value = dc;
+    pair.owner = this;
+    renderer->sub_004AED60((Handle*)((char*) this+0xcc), &pair);
+    if (count>0) renderer->small.sub_004ACC70(count);
+    v17(v46());
+    renderer->sub_004AED70((flags128>>7) != 0);
+    renderer->sub_004AE1B0(((flags128>>6)&1) != 0);
+    if (*((unsigned char*) sub_00443A00(id)+0x130)) {
+        if (!DAT_0082CBC0.get()) DAT_0082CBC0.sub_004BF5B0(sub_00427230(DAT_007DDA00, 0));
+        if (DAT_0082CBC0.get()) {
+            Obj* p = DAT_0082CBC0.get();
+            p->v29(this);
         }
-        r_eax = DAT_0082CBC0;
-        r_eax = sub_00443A00(r_eax);
-        if (!r_eax) goto L_27C;
-        r_eax = sub_00443A00(DAT_0082CBC0);
-        ((Object*)r_eax)->vfunc_29((int)this);
     }
-L_27C:
-    m_Field128 |= 2;
+    flags128 |= 2;
     sub_0060A450();
-    if (!DAT_0082CBA8) {
-        sub_00492520((int)this, 1, (int)DAT_0073A638);
-    } else {
-        DAT_0082C8B8[DAT_0082CBAC].m_Pending = true;
-        DAT_0082C8B8[DAT_0082CBAC].m_Id = m_Field10;
-        DAT_0082CBAC++;
+    if (!DAT_0082CBA8) sub_00492520(this, 1, DAT_0073A638);
+    else {
+        int i = DAT_0082CBAC;
+        DAT_0082C8BC[i*8] = 1;
+        DAT_0082C8B8[i*2] = F(int, 0x10);
+        DAT_0082CBAC = i+1;
     }
-    r_eax = (int)m_FieldC8;
-    r_eax = *(int*)(r_eax + 208);
-    sub_004227A0(r_eax, r_ebp, (int)(&position));
-    m_FieldC8->sub_004ACD60();
-    vfunc_69();
-    t47 = m_Field11C;
-    if (!m_Field11C) goto L_3AE;
-    if (*(float*)(t47 + 12) > DAT_0072F994) {
-        r_eax = *(int*)(t47 + 16);
-        sub_0060A880(*(int*)(t47 + 12), r_eax);
-    }
-    if (*(unsigned char*)(m_Field11C + 20)) {
-        int target = m_Field11C + 24;
-        if (m_FieldC8) {
-            sub_0060A400();
-            m_FieldC8->sub_004AD1B0(target);
+    sub_004227A0(renderer->getData(), matrix, &v);
+    renderer->sub_004ACD60();
+    v69();
+    Options* opt = options;
+    if (opt) {
+        if (opt->a>DAT_0072F994) sub_0060A880(opt->a, opt->b);
+        if (options->active) {
+            Vec* p = &options->pos;
+            if (renderer) {
+                sub_0060A400();
+                renderer->sub_004AD1B0(p);
+            }
+            if (renderer->sub_004ACDF0()) {
+                Extra* extra = renderer->sub_004ACDE0();
+                extra->sub_006C8230(&options->col);
+            }
         }
-        r_eax = m_FieldC8->sub_004ACDF0();
-        if (!((unsigned char)r_eax)) goto L_377;
-        r_eax = m_FieldC8->sub_004ACDE0();
-        ((Object*)r_eax)->sub_006C8230(m_Field11C + 36);
-    }
-L_377:
-    r_eax = m_Field11C;
-    ((Object*)sub_0042A180())->sub_004AF6B0(r_eax);
-    t56 = m_Field11C;
-    if (m_Field11C) {
-        ((Object*)t56)->sub_004AEF00();
-        sub_0043CE70(t56);
-    }
-    m_Field11C = 0;
-L_3AE:
-    return;
-    }
+        sub_0042A180(options)->sub_004AF6B0();
+        Options* p = options;
+        if (p) {
+            p->sub_004AEF00();
+            OperatorDelete(p);
+        }
+        options = 0;
     }
 }

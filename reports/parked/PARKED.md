@@ -134,7 +134,7 @@ files that contain it). They do not count toward the verified totals.
 | [PC 0x00668EC0](near_misses/pc_00668EC0.cpp) pure3d::SkeletonLoader: loads a skeleton | 137/1431 (/G7; 169 differing lines of about 600) | structure matches; register choice (`this` and the joint count), two name buffers in swapped stack slots, and the static string-copy helper's register argument. Tries listed in the file |
 | [PC 0x0064AC70](near_misses/pc_0064AC70.cpp) pure3d::d3dDevice (lead): checks which texture formats the device supports | 1332/1340 -> 1340/1340, **matched 15 December 2026, waiting to be recorded** | nothing: the research swarm (T9) closed it: the unit is built without /EHsc (`--flags '/O2 /Ot /Oy /G7 /Gd /GR /Zp4'`), and the frame needs a 24-byte struct local of which only two fields are used (kept by the study, waiting in its reports/to_submit/). The file can go once the registry has it |
 | [PC 0x005A7330](near_misses/pc_005A7330.cpp) IntimidationHUD::vfunc_29: lays out the intimidation meter | 1163/1165 -> 1165/1165, **matched 15 December 2026, waiting to be recorded** | nothing: the research swarm (T6) closed it with `IntimidationHUD* self = this;` and every member access and call through `self->` (kept by the study, waiting in its reports/to_submit/). The file can go once the registry has it |
-| [PC 0x0060BEF0](near_misses/pc_0060BEF0.cpp) renderer::RenderFlowClient (lead): sets up the object's render instance | same length, 23 differing lines of about 330 (/G7) | register choice in four places and one dead `add`. Shape and tries listed in the file |
+| [PC 0x0060BEF0](near_misses/pc_0060BEF0.cpp) renderer::RenderFlowClient (lead): sets up the object's render instance | 1008/1010 (/G7; 266/268 instructions) | the renderer pointer fetched through EAX in the game, EDX here, at +0x2C4. Dnb4ever near-miss passes; tries listed in the file |
 | [PC 0x00651330](near_misses/pc_00651330.cpp) pure3d::d3dExtFramebufferEffects::vfunc_14: draws the frame-buffer effect | 1136/1150 (/G7) | register choice for two arguments of one call. Tries listed in the file |
 | [PC 0x0040DBF0](near_misses/pc_0040DBF0.cpp) constructor: three members with destructors, a lookup of its object, then `new` of a 0x18-byte helper | 687/1066 (/G7) | stack slots of the lookup key and result; one vtable load hoisted. Tries listed in the file |
 | [PC 0x00418450](near_misses/pc_00418450.cpp) DismemberAction::vfunc_07: places the dismemberment effect at the bone | 1383/1384 (/G7) | operand order of one `lea`. Tries listed in the file |
@@ -210,3 +210,17 @@ function's name does not pick it. Most are working drafts (starter names, permut
 | [PC 0x00615AE0](near_misses/pc_00615AE0.cpp) CharacterTemplate::vfunc_10 (a ScopedHeap and a registration call) | 199/209 (/G7; 60/67 instructions) | the order around the call at +0x8C: the game loads the short at +0x20 into AX and calls, then loads +0x88 and +0x80 and pushes them with the string; ours pushes the short through ECX and interleaves the loads. Swarm T1; tries listed in the file |
 | [PC 0x00630C00](near_misses/pc_00630C00.cpp) EffectCollectionTemplate's destructor | 101/115 (/G7; 19/33 instructions) | `this` and the container swapped: the game keeps `this` in ESI and the container in EDI, ours the other way round. Swarm T4; tries listed in the file |
 | [PC 0x0064C040](near_misses/pc_0064C040.cpp) a sort comparator by view-space depth (nearer first) | 146/152 (/G7; 49/55 instructions) | the registers of the second of two identical `view->vfunc_15(&e->m4C, &v)->sub_006610F0()` calls: the game uses EAX for the vtable and EDX/ECX for the addresses, cl EDX/EAX both times. Swarm T7; tries listed in the file |
+
+## Near misses from Dnb4ever (16 December 2026)
+
+The closest PC drafts left after two agent passes and a focused permuter run (stages 0 and 3) on each. Byte counts
+are from `portal/agent.py check`; instruction counts align the two listings as above. Each file lists what was
+tried.
+
+| Function | Best | What is left |
+|---|---:|---|
+| [PC 0x00614D80](near_misses/pc_00614D80.cpp) picks a position or offset for the component at +0x24, then calls sub_00614CA0 | 703/706 (/G6; 223/224 instructions) | the vector address pushed before the last x87 add in the game, after it here (+0x7E) |
+| [PC 0x00477680](near_misses/pc_00477680.cpp) reads a model name and sets up the mesh materials and their children | 783/787 (/G7; 230/231 instructions) | EBP reloaded before EDX at the end of the inner loop in the game, the other way round here (+0x2A6) |
+| [PC 0x004EE3D0](near_misses/pc_004EE3D0.cpp) chooses a spawn point, creates a vehicle by kind and optionally sets up its driver | 2756/2760 (/G7; 820/823 instructions) | the special path's switch index formed in EAX in the game (EDI kept), in EDI here (+0x743, +0x748, +0x751) |
+| [PC 0x006A58B0](near_misses/pc_006A58B0.cpp) copies indexed triples and pairs into the free arrays in the pool | 839/843 (/G7; 283/284 instructions) | after the first unrolled loop the game reloads the index before the count, ours the count first (+0x100) |
+| [PC 0x004F5F10](near_misses/pc_004F5F10.cpp) advances the startup sequence through timed screens and profile selection | 976/982 (/G7; 301/302 instructions) | ESI restored before the state is set to 1 in the game, after it here (+0x178) |
